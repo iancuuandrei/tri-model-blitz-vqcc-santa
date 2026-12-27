@@ -1,0 +1,72 @@
+{
+  "task": "invsqrt n_p=10 wave 7: Stage 1 Q38 scale-bit fold on the certified Q39 champion; Stage 2 exact m=6 Q35 analysis",
+  "date": "2026-12-26",
+  "certified_new_circuit": null,
+  "official_verifier_runs": 0,
+  "kaggle_uploads": 0,
+  "best_certified_clean_source_unchanged": {
+    "score_3salt_mean": 62965.17147,
+    "Q": 39,
+    "kmb_sha256": "acc44a886394ba289d5e333551f458a53f42348a195d284d63db58b408b3aed7",
+    "path": "../invsqrt_astra_q35_clean/best/output/invsqrt.kmb"
+  },
+  "stage1_q38_fold": {
+    "verdict": "not achievable as a netlist fold on the V155-derived champion; needs generator redesign",
+    "break_even_toffoli_equivalents": 42.5,
+    "width_runs_at_39": {"total": 293, "clusters": ["2112-2224 DIV1", "3487-4870", "5037-13429 MAIN+END+MAIN undo (241)", "13617-18383 H1/DIV2/DIV1 undo"]},
+    "k_flags": {"q23": "k0", "q24": "k1", "q34": "k2", "q35": "k3", "idle": [[415, 6904], [7507, 20641]], "END_uses_of_k3": 75},
+    "xor_reencode": "k_i ^= k3 maps k=8,9,10 to patterns 7,6,5; care set x<4096; every k3 input has a same-n twin",
+    "q29_fold": {
+      "wire": "q29 DIV2 dividend LSB, const 1 over ops 2505-3292 (mirror 16214-17691), only global data constant before MAIN",
+      "bit_lost_for_x": [1, 2, 4, 8, 16, 32, 58],
+      "lost_at_ops": "4061-4081 (DIV2 measured-carry tail)",
+      "undo_exact_inverse": false,
+      "oracle_full_run_x_restored_k3_inputs": "0 of 63"
+    },
+    "main_genericity": {
+      "perturb_N0_q28_at_op": 5100,
+      "exact_mirror_ranges": [[5101, 6441], [8561, 13961]],
+      "N0_reference_support_care_set": [17, 18],
+      "k3_support_at_END_entry_care_x_lt_4096": 14,
+      "k3_support_at_END_entry_care_x_lt_256": 11
+    },
+    "cap38_with_k3_kept_MAIN_premium": 197,
+    "needed_for_q38": ["DIV2 that keeps its LSB exactly + tiny-care-set END recovery", "H1 freeing c0 before MAIN", "24-wire MAIN head"],
+    "local_note": "DIV1 7-carry rows: top-carry ancilla removable (CX,CX,CCX into target) at equal Toffoli cost; does not affect the MAIN cluster"
+  },
+  "stage2_m6": {
+    "bounds": {
+      "delta": [-32576, 32700],
+      "t": [-8.0, 7.9997],
+      "u": [-7.7519e-3, 7.7515e-3],
+      "eps_delta_over_64d2": [-1.5444e-2, 1.5563e-2],
+      "delta_over_16d2": [-6.178e-2, 6.225e-2],
+      "C_cr_max": 8128.5,
+      "C_dd_max": 12161.2,
+      "C_record_m7_max": 2040.0,
+      "P_bits_signed": {"CR": 20, "DD": 21},
+      "HO_pairs_ge_1_half_quarter_LSB": {"m7_record": [35, 42, 48], "m6": [48, 56, 63]}
+    },
+    "main_head_collisions": {
+      "m7": {"R14_W23": [136, 356], "R13_W22": [390, 1038], "cheap_implicit_rows": 3, "min_field": 24},
+      "m6": {"R16_W22": [107, 275], "R16_W23_bits": 4, "R16_W24_bits": 5, "R15_W23": [267, 714], "R15_W22": [992, 2669], "R14_W22": [921, 2454], "cheap_implicit_rows": 2, "plus_one_row_needing_v_plus_5_bits": true, "min_field": 24},
+      "note": "dividend capped at 2^27+2^20-1 (15 perfect squares -1 LSB); uncapped, those inputs break rows 18-16"
+    },
+    "main_width_m6_q35": "6 d + 3 k (needs k fold) + 24 field + 2 carries = 35, HO must free its carry before MAIN",
+    "lp": {
+      "ideal": {"33": [487357471, 221.995], "32": [353262484, 217.156]},
+      "exact_N_main26": {"33": [454054009, 222.467], "32": [321980597, 217.756]},
+      "exact_N_main_tail6": {"33": [401277667, 223.290], "32": [279186292, 218.677]},
+      "noise_pm2": {"33": [299677644, 225.236], "32": [168256065, 221.950]},
+      "noise_pm4": {"33": [144973463, 230.076], "32": [11467332, 239.311]}
+    },
+    "rows": {"CR": {"DIV1": "~19 root rows (growing register)", "DIV2": 20}, "DD": {"DIV1": 20, "DIV2": 20, "measured_toffoli_each": 283}},
+    "ledger_toffoli": {
+      "clean_components": {"front": 173, "DIVs": 566, "HO": "none c0-free; ~270-350 V155-style (forces Q36)", "MAIN": "466-486", "END": 230, "kfold": 27, "total": "1730-1800", "score_q35": "69k-71k"},
+      "record_level_scaled": {"front": 173, "DIVs": 566, "HO": 197, "MAIN": "360-375", "END": 133, "total": "1430-1445", "score_q35": "58.1k-58.6k"},
+      "threshold": "Tof + C_rot < 1674.2 for 58,597.44 at Q35"
+    },
+    "verdict": "m=6 Q35 beats 58,597 only with record-level HO/MAIN-head/END built for m=6, and then by 0-500 points; with existing clean components ~69-71k. Not built.",
+    "built": false
+  }
+}

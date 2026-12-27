@@ -1,0 +1,678 @@
+{
+  "score": 145560,
+  "official_score": 145560,
+  "baseline": 151889,
+  "saved": 6329,
+  "puzzles": 1000,
+  "targets": 26902,
+  "improved": 821,
+  "unchanged": 179,
+  "regressions": 0,
+  "donor_minimum": 149582,
+  "saved_after_fusion": 4022,
+  "submission": "submission_theorem_b_rust.csv",
+  "sha256": "a725a497e7d4eb4089053046c9ee1fc98a17b67013077a3a036331aa5122e30c",
+  "threads": 12,
+  "verification": {
+    "exit_code": 0,
+    "coverage": "InitialAndWrites",
+    "cli_output": [
+      "VERIFIED puzzles=1000 score=145560 coverage=InitialAndWrites input_sha256=b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428 submission_sha256=a725a497e7d4eb4089053046c9ee1fc98a17b67013077a3a036331aa5122e30c",
+      "family=unlabelled puzzles=1000 score=145560 lower_bound=26898"
+    ],
+    "verifier_sha256": "1140c8fa89dc041455168d517a69c7fd0650d2c92c284365dde8acfa0ce8ac23",
+    "puzzles_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "baseline_sha256": "09ef2f13114a70ebb01de4a9b401ebb4648e3a139c69a14fb73bed55ea124610",
+    "independent_python_replay": true,
+    "maximums": {
+      "program_bytes": 4597,
+      "ops": 318,
+      "register_index": 47
+    }
+  },
+  "categories_inferred": true,
+  "by_category": {
+    "dag_big": {
+      "puzzles": 255,
+      "improved": 241,
+      "targets": 7664,
+      "baseline": 34668,
+      "fused": 33837,
+      "final": 31148,
+      "saved": 3520,
+      "saved_after_fusion": 2689
+    },
+    "dag_med": {
+      "puzzles": 269,
+      "improved": 198,
+      "targets": 5834,
+      "baseline": 21645,
+      "fused": 21548,
+      "final": 20647,
+      "saved": 998,
+      "saved_after_fusion": 901
+    },
+    "mixed": {
+      "puzzles": 218,
+      "improved": 190,
+      "targets": 6550,
+      "baseline": 42898,
+      "fused": 42166,
+      "final": 41793,
+      "saved": 1105,
+      "saved_after_fusion": 373
+    },
+    "indep": {
+      "puzzles": 242,
+      "improved": 192,
+      "targets": 6809,
+      "baseline": 52621,
+      "fused": 51974,
+      "final": 51915,
+      "saved": 706,
+      "saved_after_fusion": 59
+    },
+    "tiny": {
+      "puzzles": 16,
+      "improved": 0,
+      "targets": 45,
+      "baseline": 57,
+      "fused": 57,
+      "final": 57,
+      "saved": 0,
+      "saved_after_fusion": 0
+    }
+  },
+  "top_20_drops": [
+    {
+      "id": "scored_0416",
+      "category": "dag_big",
+      "targets": 31,
+      "baseline": 185,
+      "fused": 180,
+      "final": 130,
+      "saved": 55,
+      "saved_after_fusion": 50,
+      "winner": "polish"
+    },
+    {
+      "id": "scored_0214",
+      "category": "dag_big",
+      "targets": 31,
+      "baseline": 181,
+      "fused": 167,
+      "final": 129,
+      "saved": 52,
+      "saved_after_fusion": 38,
+      "winner": "reorder"
+    },
+    {
+      "id": "scored_0361",
+      "category": "dag_big",
+      "targets": 32,
+      "baseline": 177,
+      "fused": 164,
+      "final": 132,
+      "saved": 45,
+      "saved_after_fusion": 32,
+      "winner": "recut"
+    },
+    {
+      "id": "scored_0995",
+      "category": "dag_big",
+      "targets": 32,
+      "baseline": 165,
+      "fused": 161,
+      "final": 122,
+      "saved": 43,
+      "saved_after_fusion": 39,
+      "winner": "reorder"
+    },
+    {
+      "id": "scored_0007",
+      "category": "dag_big",
+      "targets": 31,
+      "baseline": 178,
+      "fused": 170,
+      "final": 137,
+      "saved": 41,
+      "saved_after_fusion": 33,
+      "winner": "reorder"
+    },
+    {
+      "id": "scored_0304",
+      "category": "dag_big",
+      "targets": 32,
+      "baseline": 168,
+      "fused": 166,
+      "final": 129,
+      "saved": 39,
+      "saved_after_fusion": 37,
+      "winner": "renewed"
+    },
+    {
+      "id": "scored_0477",
+      "category": "dag_big",
+      "targets": 29,
+      "baseline": 175,
+      "fused": 174,
+      "final": 137,
+      "saved": 38,
+      "saved_after_fusion": 37,
+      "winner": "finish"
+    },
+    {
+      "id": "scored_0274",
+      "category": "dag_big",
+      "targets": 32,
+      "baseline": 181,
+      "fused": 180,
+      "final": 144,
+      "saved": 37,
+      "saved_after_fusion": 36,
+      "winner": "finish"
+    },
+    {
+      "id": "scored_0693",
+      "category": "dag_big",
+      "targets": 28,
+      "baseline": 167,
+      "fused": 152,
+      "final": 130,
+      "saved": 37,
+      "saved_after_fusion": 22,
+      "winner": "renewed"
+    },
+    {
+      "id": "scored_0715",
+      "category": "dag_big",
+      "targets": 29,
+      "baseline": 169,
+      "fused": 168,
+      "final": 132,
+      "saved": 37,
+      "saved_after_fusion": 36,
+      "winner": "hybrid"
+    },
+    {
+      "id": "scored_0246",
+      "category": "dag_big",
+      "targets": 28,
+      "baseline": 148,
+      "fused": 147,
+      "final": 112,
+      "saved": 36,
+      "saved_after_fusion": 35,
+      "winner": "wider"
+    },
+    {
+      "id": "scored_0599",
+      "category": "dag_big",
+      "targets": 32,
+      "baseline": 157,
+      "fused": 152,
+      "final": 121,
+      "saved": 36,
+      "saved_after_fusion": 31,
+      "winner": "recut"
+    },
+    {
+      "id": "scored_0714",
+      "category": "dag_big",
+      "targets": 32,
+      "baseline": 183,
+      "fused": 179,
+      "final": 149,
+      "saved": 34,
+      "saved_after_fusion": 30,
+      "winner": "recross"
+    },
+    {
+      "id": "scored_0869",
+      "category": "dag_med",
+      "targets": 28,
+      "baseline": 139,
+      "fused": 138,
+      "final": 105,
+      "saved": 34,
+      "saved_after_fusion": 33,
+      "winner": "reorder"
+    },
+    {
+      "id": "scored_0987",
+      "category": "dag_big",
+      "targets": 28,
+      "baseline": 152,
+      "fused": 149,
+      "final": 118,
+      "saved": 34,
+      "saved_after_fusion": 31,
+      "winner": "hybrid"
+    },
+    {
+      "id": "scored_0499",
+      "category": "dag_big",
+      "targets": 30,
+      "baseline": 147,
+      "fused": 143,
+      "final": 114,
+      "saved": 33,
+      "saved_after_fusion": 29,
+      "winner": "finish"
+    },
+    {
+      "id": "scored_0886",
+      "category": "dag_big",
+      "targets": 32,
+      "baseline": 158,
+      "fused": 156,
+      "final": 125,
+      "saved": 33,
+      "saved_after_fusion": 31,
+      "winner": "reorder"
+    },
+    {
+      "id": "scored_0185",
+      "category": "dag_big",
+      "targets": 32,
+      "baseline": 171,
+      "fused": 170,
+      "final": 139,
+      "saved": 32,
+      "saved_after_fusion": 31,
+      "winner": "finish"
+    },
+    {
+      "id": "scored_0394",
+      "category": "dag_big",
+      "targets": 32,
+      "baseline": 152,
+      "fused": 150,
+      "final": 120,
+      "saved": 32,
+      "saved_after_fusion": 30,
+      "winner": "recross"
+    },
+    {
+      "id": "scored_0925",
+      "category": "dag_big",
+      "targets": 29,
+      "baseline": 163,
+      "fused": 157,
+      "final": 131,
+      "saved": 32,
+      "saved_after_fusion": 26,
+      "winner": "finish"
+    }
+  ],
+  "donors": [
+    {
+      "path": "submission_championship_v3.csv",
+      "score": 149623,
+      "sha256": "1a581b8ace8c5917298aa6445465508cd995a6a64f0803246045c321d17dbf41"
+    },
+    {
+      "path": "submission_acd_lattice_v3.csv",
+      "score": 152620,
+      "sha256": "902bf0da773eeb3c54f34ec24ae84bbcececf61280f8f1e73d7bbc5a270ebe35"
+    },
+    {
+      "path": "submission_official_1000.csv",
+      "score": 151709,
+      "sha256": "81d5a0f4b6a2cbf008bba3933a7805afe41415b21ec544b0a284886ed9049e40"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "fused",
+      "score": 149582,
+      "saved": 2307,
+      "improved": 555,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 831,
+        "dag_med": 97,
+        "mixed": 732,
+        "indep": 647,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 0,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 0
+      },
+      "sha256": "f882306d26d58fdab01e1de5c368059958e5bef9b959bdec89a6ab88780a23ae"
+    },
+    {
+      "stage": "warm_lns",
+      "score": 149381,
+      "saved": 201,
+      "improved": 130,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 66,
+        "dag_med": 106,
+        "mixed": 21,
+        "indep": 8,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 142061,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 0
+      },
+      "sha256": "71b199251d6c88c20f13f64d6681a26a20a8baeaecc980c39970f942d4f2cc5a"
+    },
+    {
+      "stage": "structured",
+      "score": 147706,
+      "saved": 1675,
+      "improved": 163,
+      "processed": 524,
+      "by_category": {
+        "dag_big": 1371,
+        "dag_med": 304,
+        "mixed": 0,
+        "indep": 0,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 40264,
+        "covered": 8966,
+        "hubs": 2541,
+        "reached_44": 0
+      },
+      "sha256": "af50ebb56aa40be10f23245ac828ff365385f3321511416578ea4ee10935d434"
+    },
+    {
+      "stage": "living",
+      "score": 147578,
+      "saved": 128,
+      "improved": 28,
+      "processed": 460,
+      "by_category": {
+        "dag_big": 0,
+        "dag_med": 0,
+        "mixed": 125,
+        "indep": 3,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 1568437,
+        "hits": 1026983,
+        "cuts": 55900,
+        "covered": 4096,
+        "hubs": 843,
+        "reached_44": 459
+      },
+      "sha256": "e424c2a3626d1384df314e03826b5c97cd6d3f66cd6e9c1e557605abdab90e48"
+    },
+    {
+      "stage": "hybrid",
+      "score": 147046,
+      "saved": 532,
+      "improved": 184,
+      "processed": 742,
+      "by_category": {
+        "dag_big": 409,
+        "dag_med": 88,
+        "mixed": 35,
+        "indep": 0,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 29800,
+        "covered": 13062,
+        "hubs": 3384,
+        "reached_44": 0
+      },
+      "sha256": "f513d7b9c547716368b791b2f630e16c206b0fe1befe993fd1e0e93ac7c43871"
+    },
+    {
+      "stage": "boundary",
+      "score": 146679,
+      "saved": 367,
+      "improved": 215,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 198,
+        "dag_med": 126,
+        "mixed": 31,
+        "indep": 12,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 31658,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 0
+      },
+      "sha256": "e2d844097ab5487f0aa70c184150f5d5cc60acd3a117ca6d9102b67d4184e861"
+    },
+    {
+      "stage": "repair",
+      "score": 146498,
+      "saved": 181,
+      "improved": 82,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 122,
+        "dag_med": 39,
+        "mixed": 14,
+        "indep": 6,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 30077,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 883
+      },
+      "sha256": "cc303bd9fd9bd5f71fe4f8302da83af35e17fa4ce316d9ee11ec27512d5dd492"
+    },
+    {
+      "stage": "polish",
+      "score": 146344,
+      "saved": 154,
+      "improved": 122,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 78,
+        "dag_med": 60,
+        "mixed": 13,
+        "indep": 3,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 92614,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 0
+      },
+      "sha256": "abb774a96014ba962ac0d00cb2b56369ce1f9a910013628e3372fd0df3aa7d15"
+    },
+    {
+      "stage": "recut",
+      "score": 146170,
+      "saved": 174,
+      "improved": 100,
+      "processed": 742,
+      "by_category": {
+        "dag_big": 131,
+        "dag_med": 28,
+        "mixed": 15,
+        "indep": 0,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 61770,
+        "covered": 13062,
+        "hubs": 3384,
+        "reached_44": 0
+      },
+      "sha256": "8bb79d8a28e7d8a312154847f1966c20e8999d94e9e96e1cc15f91648c7c4d56"
+    },
+    {
+      "stage": "reorder",
+      "score": 145966,
+      "saved": 204,
+      "improved": 139,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 118,
+        "dag_med": 68,
+        "mixed": 12,
+        "indep": 6,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 71778,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 0
+      },
+      "sha256": "6a45776e51b2dba2a8e14c7dc01513c4d752857cf2e9d551e0342842daedd312"
+    },
+    {
+      "stage": "recross",
+      "score": 145855,
+      "saved": 111,
+      "improved": 94,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 58,
+        "dag_med": 39,
+        "mixed": 9,
+        "indep": 5,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 318544,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 0
+      },
+      "sha256": "7ea08d94d4e2fb0baa017055d68efe7e3c1e2a06b047c67714ce151d060ed66e"
+    },
+    {
+      "stage": "ancestors",
+      "score": 145793,
+      "saved": 62,
+      "improved": 49,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 27,
+        "dag_med": 9,
+        "mixed": 18,
+        "indep": 8,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 58863,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 0
+      },
+      "sha256": "0575ba254ec50505c68379f404a0c73378b36d9cda38ccb2e1ee54da74c6daa6"
+    },
+    {
+      "stage": "wider",
+      "score": 145728,
+      "saved": 65,
+      "improved": 31,
+      "processed": 742,
+      "by_category": {
+        "dag_big": 29,
+        "dag_med": 2,
+        "mixed": 34,
+        "indep": 0,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 438652,
+        "hits": 355965,
+        "cuts": 74825,
+        "covered": 13062,
+        "hubs": 3384,
+        "reached_44": 218
+      },
+      "sha256": "c8063590d6ab5fed7c76b5a30fd404c2e4f27122371638abf20c5d302a382b57"
+    },
+    {
+      "stage": "renewed",
+      "score": 145659,
+      "saved": 69,
+      "improved": 41,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 31,
+        "dag_med": 6,
+        "mixed": 29,
+        "indep": 3,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 55604,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 881
+      },
+      "sha256": "ffbc671c14ba0392c5cf22fbfa2d8a5fa71524560b94257e26c12816196b90ed"
+    },
+    {
+      "stage": "finish",
+      "score": 145560,
+      "saved": 99,
+      "improved": 77,
+      "processed": 1000,
+      "by_category": {
+        "dag_big": 51,
+        "dag_med": 26,
+        "mixed": 17,
+        "indep": 5,
+        "tiny": 0
+      },
+      "diagnostics": {
+        "shifts": 0,
+        "hits": 0,
+        "cuts": 327972,
+        "covered": 0,
+        "hubs": 0,
+        "reached_44": 0
+      },
+      "sha256": "a725a497e7d4eb4089053046c9ee1fc98a17b67013077a3a036331aa5122e30c"
+    }
+  ],
+  "additional_savings_to_strictly_beat": {
+    "140000": 5561,
+    "130000": 15561,
+    "123790": 21771,
+    "118811": 26750
+  }
+}

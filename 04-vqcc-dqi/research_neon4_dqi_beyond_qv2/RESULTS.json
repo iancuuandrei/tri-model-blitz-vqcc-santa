@@ -1,0 +1,148 @@
+{
+  "mission": "DQI [4095, 4025, 71] Beyond-QV2 Research Mission: Alternative Decoders, Return-Asymmetry Surgery, Non-Norm inv6 <= 15, Non-Bilinear mul12/mul16, and Streaming Chien Coset-Sum Bounds",
+  "workspace": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\research_neon4_dqi_beyond_qv2",
+  "constraints_verified": {
+    "cpu_only": true,
+    "peak_ram_under_500mb": true,
+    "touched_40_or_47": false,
+    "kaggle_uploads": 0,
+    "scratch_kmb_files": 0
+  },
+  "headline_verdict_sub275b_sub250b": {
+    "reference_score_B": 24439.464,
+    "baseline_40_Q889": {"Q": 889, "T_static": 327673, "T_mean": 326782, "score_0_B": 307.658},
+    "public_sota_v23_Q900": {"Q": 900, "score_B": 304.332, "speedup_x": 80.31},
+    "sub275b_req_T_at_Q889": 292094,
+    "sub250b_req_T_at_Q889": 265540,
+    "sub250b_req_T_at_Q864": 281129,
+    "irreducible_streaming_chien_floor_Q889_T": 43953,
+    "honest_assessment": "No alternative RS(4095, 70) decoding framework (arXiv:2510.10967 EEA, Berlekamp-Massey, Half-GCD, Feng-Tzeng/Hankel-Cholesky, Trench-Levinson, Welch-Berlekamp, Gao, Progressive Rutishauser QD, or higher-degree places d >= 3) beats confluent quadratic QV2 (Q=889) under exact R(eps_+)*Q^2*T scoring. Breaking < 275B at Q=889 requires closing the M28 S1+S3 gap (-11.15k T -> 298B) PLUS stacking at least two major algebraic breakthroughs (mul12 <= 38, Wronskian <= 54, mul24 <= 92, inv6 <= 15). Reaching < 250B (98x+) mathematically requires EITHER a non-QV2 zero-carry Q=864 O(n^2) 2^-24-safe decoder at <= 281k T OR cutting total T at Q=889 by -62,133 T (-19.0% of all gates, -21.9% of non-Chien gates) — which is blocked unless both the GF(2)-bilinear/non-bilinear mul12=42 wall AND the +20,342 T return-asymmetry / converter wall are broken simultaneously."
+  },
+  "q1a_alternative_decoders_audit": {
+    "place_degree_d2_uniqueness_theorem": "For ANY place degree d >= 2, a single-ratio Thiele extraction step N' = (D - P*N)/p_a (deg P <= d-1) reduces degree by max(deg D, deg N + d - 1) - d = deg(N) - 1 (always 1, independent of d), consuming 35*d words. Exact bijectivity on 70 syndrome words holds IFF d = 2 (quadratic places, GF(2^24)).",
+    "irred_cubics_GF4096_count": 1365,
+    "progressive_rutishauser_qd_inplace_70w": {
+      "persistent_qubits": 840,
+      "roundtrips_verified": "20/20 bit-exact",
+      "stieltjes_orthogonal_poly_locator_verified": "10/10 shots (350/350 exact error roots)",
+      "forced_k35_zero_pivot_fail_rate_500shots": "143/500 (28.60%)",
+      "dqi_weighted_rank_drop_fail_rate_1000shots": "974/1000 (97.4%)",
+      "fwd_only_ops": {"inv12": 1225, "mul12": 2381, "optimistic_fwd_T": 172277},
+      "verdict": "FAILS catastrophically on both accidental GF(2^12) zero pivots (28.6%) and k<35 rank drops (97.2%), and arithmetic alone is 3.1x slower than QV2 S1 forward."
+    },
+    "hankel_cholesky_feng_tzeng_trench_levinson": {
+      "dqi_1000_minor_zero_rate": "9/1000 (0.90%)",
+      "forced_k35_500_minor_zero_rate": "5/500 (1.00%, theory 35/4096 = 0.85%)",
+      "min_Q_chebyshev_feng_tzeng": 1440,
+      "min_Q_trench_levinson": 1284,
+      "verdict": "Blocked by 1.45x-1.62x Q^2 width penalty AND mandatory 0.85% degree-drop lookahead."
+    },
+    "arxiv_2510_10967_eea_and_prs": {
+      "proos_zalka_ref": {"Q": 1752, "T": 6680000, "score_B": 24425.95},
+      "single_reg_quotient_packed_compact_py": {"Q": 864, "T_est": 2100000, "score_B": 1867.47},
+      "state_conservation_obstruction": "Exact Bezout invariant deg(R_{k-1}) + deg(t_k) = 70 forces EITHER 2n=140 live words (Q>=1284..1752) OR single-place quotient packing -> O(n^3) series inversion (~1.0-2.1M T) OR multi-place pointwise evaluation -> Thiele CF (QV2)."
+    },
+    "welch_berlekamp_and_gao": {
+      "gao_input_obstruction": "Gao requires the 4095-symbol received polynomial (49,140 Q); Benchmark II supplies only 70 syndromes (840 Q). Lifting S_0..S_69 to a coset leader reduces Gao/WB to syndrome Cauchy interpolation mod U (deg 70), hitting 45.4% error-root collisions on degree-1 places and reducing to QV2 on degree-2 places."
+    },
+    "s1_vs_s2_area_asymmetry_law": "S1 shrinks degree 70 -> 0 (triangle area 1,225 K-word-steps; QV2 confluent Wronskian achieves 34.7 T/K-word-step, beating mul12=42 T), while S2 grows degree 0 -> 35 (area 612.5 K-word-steps, exactly half of S1)."
+  },
+  "q1b_return_asymmetry_surgery": {
+    "total_return_asymmetry_40_T": 20342,
+    "breakdown_T": {"S2_synthesis": 8415, "S3_converter": 5385, "S1_extract": 5142, "S1_terminal": 1400},
+    "npclose_all_4_towers_verified_1000_pairs": {
+      "tower_24_12_6_3_current_Q889": {"spare_Q": 24, "T": 339},
+      "tower_24_12_6_3_with_inv6_15": {"spare_Q": 24, "T": 334, "s2_delta_T": -165, "global_delta_T": -1000},
+      "tower_24_12_4_cubic_GF16_2step_Q889": {"spare_Q": 24, "T": 400, "note": "c4(4)+inv4(4)+nib(4)+n(12)=24w exact with no rec c4, but 2x84=168 T for n^16,n^256 makes it +61 T worse!"},
+      "tower_24_12_4_cubic_GF16_mat_nstar": {"spare_Q": 36, "T": 358},
+      "tower_24_8_4_cubic_first": {"spare_Q": 24, "T": 385},
+      "tower_24_12_direct_inv12_rec_n": {"spare_Q": 24, "T": 358, "note": "+19 T worse on 2 halves (npclose), -36 T BETTER on 4 halves (reverse_pair)!"}
+    },
+    "s3_reverse_pair_audit_500_pairs": {
+      "forward_T": 297,
+      "old_reverse_pair_24w_T": 825,
+      "asymmetry_8cells_T": 4224,
+      "new_sequential_3mul24_36w_T": 724,
+      "new_sequential_3mul24_24w_T": 830,
+      "verdict": "Sequential u=U/s, V^=a*u, v=V/s cuts 4x99 -> 3x99 (-99 T/cell = -792 T across 8 cells) ONLY at 36 spare wires (Q=901, +8,900 T Q^2 penalty = net loss); at 24 spare wires (Q=889), recomputing n+inv12 costs +106 T > 99 T. Eliminating +4,224 T at Q=889 requires structurally replacing the Hermite-jet CRT finish (e.g., Neon #5 1-cofactor identity or M28 split-root/fused outer frame)."
+    }
+  },
+  "q1c_inv6_and_q1d_nonbilinear_mul": {
+    "new_verified_kernels_and_identities": {
+      "gf8_2sided_rpol4": {
+        "cross_rank": 4,
+        "sat_time_s": 0.0,
+        "sat_conflicts": 0,
+        "pure_u_ands": 3,
+        "pure_v_ands": 3,
+        "formula_MxN": "4*M*N + 3*M + 3*N",
+        "beats_6MN_for": "M, N >= 4 (e.g. 4x4 = 88 ANDs vs 96)",
+        "verified": "64/64 pairs + 100/100 4x4 trials"
+      },
+      "gf16_inv5_idempotent_fusion_mechanism": {
+        "finding": "Decoded Neon #5's 5-AND GF(16) inverse into exact ANF & univariate GF(16) exponents. Only g0 has deg 2 (zero norm x^5 in span); g1, g2 use Boolean idempotent fusion (A + g0)&(B + g0) = A*B + (A + B + 1)*g0 to create new deg-2 and deg-3 terms in ONE gate; g3, g4 have pure linear+inverse GF(16) exponents [1,2,4,7,8,11,13,14]."
+      },
+      "gf64_power_composition_identities": {
+        "identities": ["x^{-1} = ((x^5)^5)^5", "x^{-1} = ((x^5)^11)^8"],
+        "verified": "64/64 exact",
+        "depth1_MC_x5_SAT": 9,
+        "depth1_MC_x3_SAT": 9,
+        "depth1_MC_x9_norm_SAT": 6
+      },
+      "pure_w_free_lemma_GF64_over_GF8": {
+        "statement": "For w = inv8(N) in GF(8), ALL 3 quadratic monomials (w0*w1, w0*w2, w1*w2) are exact 0-AND linear combinations of (N0, N1, N2, w0, w1, w2), with verified masks {w0*w1: 34, w0*w2: 52, w1*w2: 57}.",
+        "consequence": "Every polarized w*(a,b) gate gets all pure-w corrections for FREE (0 ANDs); code bound gives [6,3,3] + 3 + [7,6,2] = 16 ANDs norm-first."
+      }
+    },
+    "new_formal_impossibility_theorems": [
+      {
+        "theorem": "Exact Bilinear Direct-Sum Rank of 1x2 Shared-Scalar GF(8) Scaling: R_bil(T_{GF(8)} (+) T_{GF(8)}) = 12 (R=11 UNSAT)",
+        "proof_method": "Exact hyperplane enumeration (7 histograms) -> 1 GL(3,2) orbit [(1,1,1,2,2,2,2)] -> 8 GL(2,GF(8)) orbits -> ALL 8/8 proved UNSAT by CaDiCaL 1.9.5 (total 2,324,012 conflicts).",
+        "consequence": "1x2 shared-scalar GF(2^12) scaling via 7xGF(8) cannot beat 84 T."
+      },
+      {
+        "theorem": "1x3 Shared-Scalar GF(8) Scaling requires >= 17 bilinear ANDs (R=16 UNSAT_HYPERPLANE in 0.00s)",
+        "proof_method": "Exhaustive hyperplane-sum composition check (0 feasible histograms out of all compositions)."
+      },
+      {
+        "theorem": "EXACT Depth-1 Non-Bilinear (Mixed x+y) Multiplicative Complexity of GF(16) Multiplication = 9 (R=8 FORMALLY PROVED UNSAT!)",
+        "proof_method": "Alternating polar rank 8 forces unique [8,4,4] extended Hamming code H_8 -> proved |L \\ GL(4,2) / R| = 1 (M = I_4 is 100% WLOG, collapsing all 20,160 symmetries) -> CaDiCaL 1.9.5 proved UNSAT in 57.02s (427,136 conflicts; h8_orbit_proof.py, h8_gf16_r8_proof.json).",
+        "bounds": {"GF(4)": 3, "GF(8)": 6, "GF(16)": 9, "GF(64)_floor": 14, "GF(2^12)_floor": 33},
+        "consequence": "Depth-1 non-bilinear mixed (x+y) gates CANNOT beat bilinear rank for ANY of GF(4) (3), GF(8) (6), or GF(16) (9) — closing all depth-1 non-bilinear small-field lifts for mul12 < 42 and mul24 < 99!"
+      }
+    ],
+    "bounded_search_certificates_still_open": {
+      "inv6_15_16_depth4_lns_on_6raw_3w": "TIMEOUT at 500k conflicts each (70.9s / 69.4s)",
+      "inv6_joint_polarized_16_17": "TIMEOUT at 500k conflicts each (52.4s / 68.4s)",
+      "cpp_inv6_anf_sa_hunter": "GF(16) R=5 reached rem_rank=1/4; GF(64) R=15/16/17 unrestricted SA reached E=853/812/790 (rem_rank=6/6) — confirms unrestricted non-norm inv6 <= 15 has needle-in-haystack basin requiring algebraic/Stoffelen decomposition."
+    }
+  },
+  "q1d_streaming_chien_coset_bounds": {
+    "coset_multiroot_census_100k_dqi_shots": {
+      "V_4": {"p_ge2": 0.29237, "p_ge3": 0.00152, "p_ge4": 0.0},
+      "V_8": {"p_ge2": 0.55832, "p_ge3": 0.01158, "p_ge4": 0.00012},
+      "V_16": {"p_ge2": 0.82914, "p_ge3": 0.05361, "p_ge4": 0.00137, "p_ge5": 4e-05},
+      "V_32": {"p_ge2": 0.97629, "p_ge3": 0.20168, "p_ge4": 0.0116, "p_ge5": 0.00038},
+      "V_64": {"p_ge2": 0.99953, "p_ge3": 0.572, "p_ge4": 0.07818, "p_ge5": 0.00634}
+    },
+    "subspace_vanishing_resultant_wall": "Computing prod_{x in a+V} D(x) = 0 costs 42*(|V|-1)+11 T fwd (x2 uncompute) = 641 T (1,282 T roundtrip) for |V|=16 vs 176 T direct (3.64x-7.28x WORSE!).",
+    "root_finding_plus_qroam_oracle_theorem": {
+      "35_qrom_K1_Q889_T": 143290,
+      "1pass_sorted_pointer_mux_Q889_T": 1764945,
+      "optimal_dirty_ancilla_phase_qroam_K13_Q864_T": 42210,
+      "verdict": "Even given a 0-T root-finding oracle AND borrowing 156 idle syndrome qubits for optimal dirty-ancilla SelectSwap Phase-QROAM (K=13, 0 extra Q), bare MBUC lookup ALONE costs 42,210 T (only 1,821 T below 44,031 T), while Cantor-Zassenhaus/Berlekamp root-finding + uncomputation costs >150,000 T (>80x worse!)."
+    },
+    "direct_sum_phase_lower_bound": {
+      "AND3_xor_AND3": "Proved >= 2 T-gates (1 gate -> rank-1 cubic tensor L*R*S, impossible).",
+      "AND4_xor_AND4_depth1": "Proved >= 4 T-gates: verified 7/7 quadratic forms in 3 gates g1,g2,g3 factor as single product A*B (mod linear), contradicting irreducibility of x0x1x2x3 ^ y0y1y2y3 over F_2[x,y] (Gauss's Lemma on (2,2)-bidegree).",
+      "degree_truncation_11_of_12_bits": "False-positive failure probability = 86.00%/shot (catastrophic)."
+    },
+    "streaming_chien_floor_Q889": {
+      "current_40": 44031,
+      "tower_GF4_GF64_W14": 43953,
+      "order_independent_6row_W14_cap": 43893,
+      "offline_unrestricted_12416_bits": 32891,
+      "verdict": "NO streaming Chien representation at Q <= 889 beats ~43,900 T without breaking the 11-T/pt direct-sum phase wall."
+    }
+  }
+}

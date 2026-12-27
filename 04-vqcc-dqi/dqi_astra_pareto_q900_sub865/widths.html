@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font:13px/1.45 var(--font-sans,system-ui);color:var(--foreground)}
+figure{margin:0}header{font-weight:620;font-size:15px;letter-spacing:-.02em}figcaption,p{font-size:12px;color:var(--muted-foreground);margin:3px 0 0}
+svg{display:block;width:100%;height:253px;overflow:visible}text{fill:currentColor;font:11px var(--font-sans,system-ui)}.grid{stroke:var(--border);stroke-width:1}.accent{fill:var(--chart-1)}.win{fill:var(--chart-2)}.point{cursor:pointer;stroke:var(--background);stroke-width:1.6}.dot{display:inline-block;width:8px;height:8px;border-radius:100%;background:var(--chart-1);margin-right:5px}.metric{font-size:13px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:20px;margin-top:3px}.metric b{font-weight:640} .metric small{font-size:12px;color:var(--muted-foreground)}.closest{font-weight:630;fill:var(--chart-2)}#picker{width:100%;margin:7px 0 1px;accent-color:var(--chart-1);cursor:pointer} .point:hover,.point:focus{stroke:var(--foreground);outline:none}
+</style>
+<figure>
+<header>Projected score by circuit width</header>
+<figcaption>13 circuits on the same 2,048 native shots · Zero-error pricing · Lower is better</figcaption>
+<svg id="plot" role="img" aria-label="Score increases from 309.286 billion at 889 qubits to 331.393 billion at 925 qubits."></svg>
+<div class="metric" id="detail" aria-live="polite"></div>
+<input id="picker" type="range" min="0" max="12" value="0" aria-label="Select circuit by width">
+<p>Move the slider to inspect each circuit. The two 913-qubit schedules have separate entries.</p>
+</figure>
+<script>
+const data=[
+  {
+    "q": 889,
+    "t": 328511.09375,
+    "b": 309.2860206780593,
+    "name": "integrated",
+    "front": 1
+  },
+  {
+    "q": 895,
+    "t": 327511.09375,
+    "b": 312.5207190104759,
+    "name": "c6",
+    "front": 1
+  },
+  {
+    "q": 896,
+    "t": 327444.30810546875,
+    "b": 313.1556081665273,
+    "name": "c6f",
+    "front": 1
+  },
+  {
+    "q": 898,
+    "t": 327414.88720703125,
+    "b": 314.52692175063805,
+    "name": "c6w",
+    "front": 1
+  },
+  {
+    "q": 900,
+    "t": 327513.4716796875,
+    "b": 316.0246189092119,
+    "name": "n11",
+    "front": 0
+  },
+  {
+    "q": 901,
+    "t": 326848.62841796875,
+    "b": 316.08433838996746,
+    "name": "n12",
+    "front": 1
+  },
+  {
+    "q": 907,
+    "t": 326582.591796875,
+    "b": 320.0474227045635,
+    "name": "n18",
+    "front": 1
+  },
+  {
+    "q": 912,
+    "t": 326731.23291015625,
+    "b": 323.7330634882334,
+    "name": "keep23",
+    "front": 0
+  },
+  {
+    "q": 913,
+    "t": 325444.53369140625,
+    "b": 323.16570415267074,
+    "name": "n24",
+    "front": 1
+  },
+  {
+    "q": 913,
+    "t": 325485.22900390625,
+    "b": 323.20611450822537,
+    "name": "keep24",
+    "front": 0
+  },
+  {
+    "q": 916,
+    "t": 325412.55126953125,
+    "b": 325.26098730284224,
+    "name": "n27",
+    "front": 1
+  },
+  {
+    "q": 924,
+    "t": 325248.05322265625,
+    "b": 330.79990563722413,
+    "name": "keep23",
+    "front": 1
+  },
+  {
+    "q": 925,
+    "t": 325127.29736328125,
+    "b": 331.39322710944083,
+    "name": "keep24",
+    "front": 1
+  }
+]
+;
+const plot=document.getElementById('plot'),detail=document.getElementById('detail'),picker=document.getElementById('picker');
+let chosen=0
+function draw(){
+ const w=plot.clientWidth,h=253,l=34,r=w-18,y=v=>209-(v-302)*6.05,x=q=>l+(q-889)*(r-l)/36
+ const line=(a,b,c,d,props='class="grid"')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" '+props+' />'
+ const label=(a,b,t,props='')=>'<text x="'+a+'" y="'+b+'" '+props+'>'+t+'</text>'
+ let t=''
+ for (const n of [305,315,320,325,330]){
+ t+=line(l,y(n),r,y(n))+label(l-6,y(n)+4,n+'B','text-anchor="end"')
+ }
+ for (const n of (w>500?[889,895,901,907,913,919,925]:[889,898,907,916,925])){
+ t+=label(x(n),225,n,'text-anchor="middle"')
+ }
+ t+=label((l+r)/2,246,'Qubits','text-anchor="middle"')
+ for(const [ref,str] of [[310.47896,'310.479B baseline'],[304.332,'304.332B target']]){
+ t+=line(l,y(ref),r,y(ref),'stroke="currentColor" opacity=".55" stroke-dasharray="4 4"')+label(r,y(ref)-5,str,'text-anchor="end"')
+ }
+ const a=data[chosen];t+=line(x(a.q),y(a.b)+6,x(a.q),210,'stroke="var(--chart-1)" opacity=".55"')
+ t+='<polyline fill="none" stroke="var(--chart-1)" opacity="0.6" stroke-width="1.7" points="'+data.map(p=>x(p.q)+','+y(p.b)).join(' ')+'"/>'
+ data.forEach((v,i)=>{t+='<circle class="point '+(i===0?'win':'accent')+'" cx="'+x(v.q)+'" cy="'+y(v.b)+'" r="'+(i===chosen?6:4)+'" data-k="'+i+'" aria-label="'+v.q+' qubits, '+v.b.toFixed(3)+' billion"><title>'+v.q+' qubits · '+v.b.toFixed(3)+'B · '+v.t.toFixed(2)+' Toffolis</title></circle>'})
+ t+=label(x(889)+8,y(data[0].b)+16,'309.286B','class="closest"')+label(r,y(data[12].b)-10,'331.393B','text-anchor="end"')
+ plot.innerHTML=t
+ detail.innerHTML='<b>'+a.q+' qubits</b> <span>·</span> '+a.t.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' Toffolis/shot <span>·</span> <b>'+a.b.toFixed(3)+'B</b>'+(a.q===913?'<small>'+(a.name==='n24'?'Retained norms':'Retained head')+'</small>':'')
+ picker.value=chosen
+}
+picker.oninput=()=>{chosen=+picker.value;draw()}
+plot.addEventListener('click',ev=>{if(ev.target.hasAttribute('data-k')){chosen=+ev.target.getAttribute('data-k');draw()}})
+new ResizeObserver(draw).observe(plot);draw()
+</script></html>

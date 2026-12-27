@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DQI gate counts by stage</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:var(--foreground,#202623);--soft:var(--muted-foreground,#616864);--line:var(--border,#d6dbd8);--plus:var(--warning,#b76c22);--minus:var(--success,#118366)}
+html,body{margin:0;padding:0}
+body{font:13px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink);font-variant-numeric:tabular-nums}
+main{width:100%;margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:15px;font-weight:600;letter-spacing:-.02em;margin:0}
+nav{display:flex;gap:3px;align-items:center}
+button{color:var(--soft);border:1px solid transparent;border-radius:calc(var(--radius,8px)*.9);padding:5px 9px;background:transparent;font:inherit;font-weight:500;cursor:pointer;font-size:12px;line-height:1.35}
+button[aria-pressed=true]{background:var(--secondary,#eff2f0);color:var(--ink);border-color:var(--line)}
+button:focus-visible{outline:2px solid var(--ring,#3c81bc)}
+.grid{display:grid;grid-template-columns: minmax(124px,1.3fr) repeat(2,minmax(64px,.8fr)) minmax(128px,2fr) minmax(66px,.7fr);align-items:center;gap:11px}
+.row{border-top:1px solid var(--line);min-height:44px}
+.labels{font-size:11.5px;color:var(--soft);margin-bottom:6px}
+.value{text-align:right}
+.name{font-weight:500}
+.delta{font-weight:600;text-align:right}
+.bar{position:relative;height:32px}
+.bar:before{content:"";position:absolute;left:var(--zero);top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.line{position:absolute;height:10px;top:11px;min-width:2px;border-radius:2px}
+.more{background:var(--plus)}
+.less{background:var(--minus)}
+.key{display:flex;justify-content:space-between;font-size:11px;gap:2px;color:var(--soft)}
+.key span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;background:var(--plus)}
+.key span:first-child:before{background:var(--minus)}
+footer{color:var(--soft);font-size:12px;border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
+small{font-size:11px;color:var(--soft)}
+@media(max-width:550px){
+.grid{grid-template-columns:minmax(75px,1.23fr) minmax(90px,1.5fr) 59px;gap:8px}
+.grid .value{display:none}
+.row{min-height:51px}
+h1{font-size:14px}button{padding:4px 6px;font-size:11px}
+.row small{display:block;font-size:10px;white-space:nowrap}header{margin-bottom:10px}
+.key{font-size:10px}.key span:before{width:6px;height:6px;margin-right:3px}
+.name{font-size:12px}
+}
+@media(min-width:551px){.row small{display:none}}
+@media(prefers-color-scheme:dark){:root{--ink:var(--foreground,#edeeec);--soft:var(--muted-foreground,#a8b0ad);--line:var(--border,#3b403d);--plus:var(--warning,#ebad68);--minus:var(--success,#63c19f)}button[aria-pressed=true]{background:var(--secondary,#333a36)}}
+</style></head>
+<body><main>
+<header><h1>Toffoli-like gates by stage</h1><nav aria-label="Comparison">
+<button type="button" aria-pressed="true" id="mean">Mean vs M28</button>
+<button type="button" aria-pressed="false" id="fixed">Static vs V2</button></nav></header>
+<div id="summary" aria-live="polite">
+<div class="grid labels"><div>Stage</div><div class="value">Candidate</div><div id="ref" class="value">M28</div><div class="key"><span>Fewer</span><span>More</span></div><div class="value-heading" style="text-align:right">Change</div></div>
+<div id="rows"></div><footer id="note"></footer></div></main>
+<script>
+const data=[
+ ["Extract + terminal",131398.6035221354,122342,131949,132180],
+ ["Synthesis",63885.93920572917,67361,63888,63888],
+ ["Conversion",89623.20228515625,82789,89806,90211],
+ ["Chien",44217.81962239584,44162.39,44286,44286]];
+const get=id=>document.getElementById(id);
+const fmt=x=>Math.round(x).toLocaleString('en-US');
+function plot(fixed){
+ get("mean").setAttribute("aria-pressed",String(!fixed));get("fixed").setAttribute("aria-pressed",String(fixed));
+ get("ref").textContent=fixed?'V2':'M28';
+ let zero=fixed?97:29;
+ let extent=fixed?450:14000;
+ get("rows").style.setProperty("--zero",zero+'%');
+ get("rows").innerHTML=data.map(row=>{
+   const name=row[0],x=row[fixed?3:1],y=row[fixed?4:2],d=x-y;
+   const width=100*Math.abs(d)/extent;
+   const delta=(d<0?'−':d>0?'+':'')+fmt(Math.abs(d));
+   const bar=d?'<i class="line '+(d<0?'less':'more')+'" style="left:'+(d<0?zero-width:zero)+'%;width:'+width+'%"></i>':'';
+   return '<div class="grid row"><div class="name">'+name+'<small>'+fmt(x)+' vs '+fmt(y)+'</small></div><div class="value">'+fmt(x)+'</div><div class="value">'+fmt(y)+'</div><div class="bar" aria-hidden="true">'+bar+'</div><div class="delta">'+delta+'</div></div>';
+ }).join("");
+ get("note").textContent=fixed?'The two 889-qubit builds differ by 636 static gates. Each stage includes its return pass.':'The first three draws averaged 329,125.565 charged gates per shot. M28 values come from the public ledger. Its stage boundaries may differ. Changes use unrounded counts.';
+}
+get('mean').onclick=()=>plot(false);get('fixed').onclick=()=>plot(true);plot(false);
+</script></body></html>

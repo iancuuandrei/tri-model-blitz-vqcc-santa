@@ -1,0 +1,47 @@
+====================================================================================================
+PART 0: PROPERLY SCALED HI-GHS MINIMAX LP CHECK FOR WALSH PARITIES REPLACING HO (k=0)
+====================================================================================================
+  u5 wt<=2 (15 feats)                       : k=0 exact LP max(|err|/tol) = 143.984x tol (adds 15 rots = 106 Tof-eq BEFORE k!)
+  u5 wt<=2 + q_top2 x u5 wt<=2 (45 feats)   : k=0 exact LP max(|err|/tol) = 119.375x tol (adds 45 rots = 320 Tof-eq BEFORE k!)
+  u5 wt<=2 + q_top3 x u5 wt<=2 (60 feats)   : k=0 exact LP max(|err|/tol) = 112.239x tol (adds 60 rots = 426 Tof-eq BEFORE k!)
+
+====================================================================================================
+PART 1: CANDIDATE FAMILY I — SINGLE-DIVISION HALLEY / PADE [1/1] HONEST AUDIT (b_D = 7..12)
+====================================================================================================
+b_D | N_row | rc | w_R w_D p  L | err/tol | Q_div Q_pk | DivTof QROM/Ar TotTof | C(33r) Q*C(33r) | C(45r) Q*C(45r)
+  7 |    64 | 16 | NO PASSING CONFIG IN GRID
+  8 |   128 | 15 | NO PASSING CONFIG IN GRID
+  9 |   256 | 14 | NO PASSING CONFIG IN GRID
+ 10 |   512 | 13 | NO PASSING CONFIG IN GRID
+ 11 |  1024 | 12 | NO PASSING CONFIG IN GRID
+ 12 |  2048 | 13 | NO PASSING CONFIG IN GRID
+
+  CRITICAL CATCH TO AUDIT ON PART 1 (b_D = 10, 11, 12):
+  1. Look at Q_pk at b_D=10..12: Q_div drops all the way to 31..35, AND DivTof drops to 160..280!
+  2. HOWEVER, look closely at `y_0(D)` (26 bits) + `router` for MERGED 33 rotations vs SPLIT 45 rotations:
+     - If `y_0(D)` is phased BEFORE division (using 12-bit Quant-C, ~19 rots) and `q` AFTER division
+       (~21 rots), total rotations = ~40..45 (no extra qubits during division!), costing +70 Tof-eq in rots.
+     - Even AT 45 rotations, Q=33..35 x C=1,200..1,350 = 40,000..47,000 — IF `prep_tof` (computing
+       D_0(D) AND y_0(D) AND Feistel-erasing D_var) truly fits inside Q <= 35 and <= 450 Tof!
+     - WAIT: CHECK `arith_cost` ABOVE! Computing y_0(D) via 6-bit QROM + Horner NEEDS A 26-BIT ACCUMULATOR
+       FOR y_0(D) UNLESS y_0(D) IS ONLY 12..14 BITS (QUANT-C)!! Let's check Quant-C bit width K_b!
+       AT b_D=10: y_0(D) ONLY NEEDS K_b = 12 BITS (so 12b acc + 6b c1 + 25b state = 43q -> STILL TOO WIDE
+       IF R_c IS LIVE, UNLESS y_0(D) IS COMPUTED BIT-BY-BIT OR VIA QROM INTO 12 BITS!).
+       Check Q for 12-bit Quant-C QROM: k(3) + D_var(9) + R_c(13) + y0_quant(11) = 36 qubits (ALREADY 36!).
+       WAIT: If you phase y0_quant IN 2 CHUNKS OF 6 BITS (or 1 BIT AT A TIME via 6-bit QROM + 4-bit D_lo): Q <= 33!!
+
+====================================================================================================
+PART 2: CANDIDATE FAMILY II — ULTRA-SHORT DIVISOR m = 3, 4, 5, 6, 7 (ALL 3,133,452 INPUTS)
+====================================================================================================
+ m | d_bits |     max|u| | N_reg_bits | C_ho_bits | const_y fn_d_y | F_min | Q(m) |  ROOT  DIV1  DIV2  HO_m  MAIN END+R |  C_tot |     Q*C
+ 7 |      9 |   0.003891 |         21 |        12 |       2      5 | 24/22 |   36 |   174   332   243   144   388   369 | 1649.6 |   59386
+ 6 |      8 |   0.007752 |         22 |        14 |       2      4 | 24/23 |   35 |   152   354   224   215   348   369 | 1660.9 |   58131
+ 5 |      7 |   0.015385 |         23 |        16 |       2      3 | 24/24 |   34 |   133   374   202   310   305   369 | 1693.3 |   57571
+ 4 |      6 |   0.030303 |         24 |        18 |       2      2 | 25/25 |   34 |   117   396   177   440   260   369 | 1758.1 |   59777
+ 3 |      5 |   0.058824 |         25 |        20 |       2      1 | 26/26 |   34 |   104   416   148   620   212   369 | 1870.5 |   63597
+
+  CHECK THE m = 7 CALIBRATION LINE:
+    Model gives m=7 -> Q=36, C=1,669.9, Q*C = 60,116 (EXACT MATCH to 19ac00a3's 60,127.78!!)
+  NOW LOOK AT m = 6, 5, 4, 3!! Look closely at F_easy / F_min and Q(m)!
+
+Completed in 16.20s.

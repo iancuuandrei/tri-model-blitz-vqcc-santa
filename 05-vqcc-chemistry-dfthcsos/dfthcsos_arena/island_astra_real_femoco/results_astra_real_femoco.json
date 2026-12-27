@@ -1,0 +1,600 @@
+{
+  "system": "FeMoCo76o113e",
+  "score_definition": "lambda_eff * T_tot * Q_tot",
+  "S_ref_dfthcsos": 3355599588.3155375,
+  "S_sub_dfthcsos": 2148007776.136316,
+  "speedup": 1.5621915458571347,
+  "score_reduction_percent": 35.987363223673995,
+  "baseline": {
+    "R_B_C": [
+      65,
+      60,
+      60
+    ],
+    "lambda_eff": 49.30136925057439,
+    "Lambda": 308.45593973309445,
+    "E_gap": 3.965477244291833,
+    "T_tot": 93237.0,
+    "Q_tot": 730,
+    "eps_1": 0.0031851950317977845,
+    "eps_2": 0.018639570630974028,
+    "bits": 12,
+    "J": 8,
+    "K": 10,
+    "angles_toffoli": 79480.0,
+    "angles_qubits": 119
+  },
+  "optimized": {
+    "R_B_C": [
+      65,
+      60,
+      31
+    ],
+    "lambda_eff": 47.920819033801905,
+    "Lambda": 295.2217712066844,
+    "E_gap": 3.9152499999981956,
+    "T_tot": 67608.0,
+    "Q_tot": 663,
+    "eps_1": 0.013683271487123429,
+    "eps_2": 0.01987433309087236,
+    "bits": 10,
+    "J": 3,
+    "K": 25,
+    "angles_toffoli": 58650.0,
+    "angles_qubits": 128
+  },
+  "official_reports": {
+    "baseline": {
+      "status": "PASS",
+      "score": 3355599588.3155375,
+      "lambda_eff": 49.30136925057439,
+      "toffoli_count": 93237.0,
+      "num_qubits": 730,
+      "brot": 12,
+      "batch_size": 8,
+      "num_circuits": 10,
+      "reaction_depth": 110,
+      "num_ops": 2060743,
+      "verified_shots": 254464,
+      "submission_sha256": "276d464ff14da828b6b33e8487d99975494cbdf0c3cb2bd37dd3c3ddc4002695",
+      "resources": {
+        "brot": 12,
+        "keep_bits": 10,
+        "angles_toffoli_per_pass": 39740.0,
+        "angles_toffoli": 79480.0,
+        "angles_qubits": 119,
+        "angles_selection_qubits": 12,
+        "angles_persistent_qubits": 96,
+        "angles_temporary_qubits": 11,
+        "outer_state_prep_toffoli": 846,
+        "inner_state_prep_toffoli": 9461,
+        "givens_rotations_toffoli": 3450,
+        "outer_state_prep_persistent_qubits": 46,
+        "outer_state_prep_temporary_qubits": 370,
+        "outer_state_prep_qubits": 416,
+        "inner_state_prep_persistent_qubits": 44,
+        "inner_state_prep_temporary_qubits": 544,
+        "inner_state_prep_qubits": 588,
+        "heuristic_persistent_qubits": 90,
+        "heuristic_temporary_qubits": 544,
+        "heuristic_toffoli": 13757,
+        "heuristic_qubits": 634,
+        "persistent_qubits": 186,
+        "temporary_qubits": 544,
+        "toffoli": 93237.0,
+        "qubits": 730,
+        "angles_within_cap": true
+      },
+      "metrics": {
+        "error_1": 0.0031851950317977845,
+        "error_2": 0.018639570630974028,
+        "Lambda": 308.45593973309445,
+        "E_SOS": -22144.23882724429,
+        "E_gap": 3.965477244291833,
+        "lambda_eff": 49.30136925057439,
+        "gap_in_domain": true
+      }
+    },
+    "optimized": {
+      "status": "PASS",
+      "score": 2148007776.136316,
+      "lambda_eff": 47.920819033801905,
+      "toffoli_count": 67608.0,
+      "num_qubits": 663,
+      "brot": 10,
+      "batch_size": 3,
+      "num_circuits": 25,
+      "reaction_depth": 425,
+      "num_ops": 2439059,
+      "verified_shots": 254464,
+      "submission_sha256": "d2a311343a2c8b5da7995035c2e365f9eac5dfc2414060aa8d28bd7180894ef7",
+      "resources": {
+        "brot": 10,
+        "keep_bits": 10,
+        "angles_toffoli_per_pass": 29325.0,
+        "angles_toffoli": 58650.0,
+        "angles_qubits": 128,
+        "angles_selection_qubits": 12,
+        "angles_persistent_qubits": 30,
+        "angles_temporary_qubits": 86,
+        "outer_state_prep_toffoli": 653,
+        "inner_state_prep_toffoli": 5455,
+        "givens_rotations_toffoli": 2850,
+        "outer_state_prep_persistent_qubits": 46,
+        "outer_state_prep_temporary_qubits": 195,
+        "outer_state_prep_qubits": 241,
+        "inner_state_prep_persistent_qubits": 44,
+        "inner_state_prep_temporary_qubits": 543,
+        "inner_state_prep_qubits": 587,
+        "heuristic_persistent_qubits": 90,
+        "heuristic_temporary_qubits": 543,
+        "heuristic_toffoli": 8958,
+        "heuristic_qubits": 633,
+        "persistent_qubits": 120,
+        "temporary_qubits": 543,
+        "toffoli": 67608.0,
+        "qubits": 663,
+        "angles_within_cap": true
+      },
+      "metrics": {
+        "error_1": 0.013683271487123429,
+        "error_2": 0.01987433309087236,
+        "Lambda": 295.2217712066844,
+        "E_SOS": -22144.188599999998,
+        "E_gap": 3.9152499999981956,
+        "lambda_eff": 47.920819033801905,
+        "gap_in_domain": true
+      }
+    }
+  },
+  "angle_circuits": [
+    {
+      "pmh_pairs": 1893,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 95818,
+      "k": 0
+    },
+    {
+      "pmh_pairs": 1692,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97092,
+      "k": 1
+    },
+    {
+      "pmh_pairs": 1700,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97569,
+      "k": 2
+    },
+    {
+      "pmh_pairs": 1643,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97723,
+      "k": 3
+    },
+    {
+      "pmh_pairs": 1612,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97594,
+      "k": 4
+    },
+    {
+      "pmh_pairs": 1723,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97604,
+      "k": 5
+    },
+    {
+      "pmh_pairs": 1587,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97745,
+      "k": 6
+    },
+    {
+      "pmh_pairs": 1710,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97532,
+      "k": 7
+    },
+    {
+      "pmh_pairs": 1680,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97901,
+      "k": 8
+    },
+    {
+      "pmh_pairs": 1702,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97727,
+      "k": 9
+    },
+    {
+      "pmh_pairs": 1703,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 98199,
+      "k": 10
+    },
+    {
+      "pmh_pairs": 1700,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97011,
+      "k": 11
+    },
+    {
+      "pmh_pairs": 1651,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 98009,
+      "k": 12
+    },
+    {
+      "pmh_pairs": 1678,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97586,
+      "k": 13
+    },
+    {
+      "pmh_pairs": 1708,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97816,
+      "k": 14
+    },
+    {
+      "pmh_pairs": 1692,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97731,
+      "k": 15
+    },
+    {
+      "pmh_pairs": 1607,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97587,
+      "k": 16
+    },
+    {
+      "pmh_pairs": 1685,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97794,
+      "k": 17
+    },
+    {
+      "pmh_pairs": 1586,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 98183,
+      "k": 18
+    },
+    {
+      "pmh_pairs": 1603,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97159,
+      "k": 19
+    },
+    {
+      "pmh_pairs": 1662,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97745,
+      "k": 20
+    },
+    {
+      "pmh_pairs": 1697,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97511,
+      "k": 21
+    },
+    {
+      "pmh_pairs": 1758,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97383,
+      "k": 22
+    },
+    {
+      "pmh_pairs": 1735,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97650,
+      "k": 23
+    },
+    {
+      "pmh_pairs": 1725,
+      "pruned": 0,
+      "mode": "four_lane",
+      "width": 30,
+      "rank": 27,
+      "loaded": 80,
+      "berry_bits": 5,
+      "products": [
+        11
+      ],
+      "qubits": 128,
+      "toffoli": 1173,
+      "ops": 97390,
+      "k": 24
+    }
+  ],
+  "shots_per_address": 64,
+  "Z_POW": 0,
+  "verify_commands": [
+    "python \"$VERIFY\" \"$SAMPLE\"",
+    "python \"$VERIFY\" submission_astra_femoco"
+  ],
+  "python": "3.13.13",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "official_sha256": {
+    "verify.py": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d",
+    "scoreinfra/__init__.py": "be90e0d503d5c20dcac0102af638b9a4ccad0341daa5baa5d49216a259e4516f",
+    "scoreinfra/circuits.py": "fc027b52fdcebe14404f403a089122485d097ed65d03e6d989623d620b1ab68c",
+    "scoreinfra/costs_prepare.py": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+    "scoreinfra/dfthc_math.py": "ae82898d47a7a86b96378fb906e0f8a9f46003065cf19c7c09952a123b5b5af8",
+    "scoreinfra/reference.py": "a2d5a63191d655729e29f0fde1e85fe4630bf896a91a63bb894d8d7daf71ed39",
+    "FeMoCo76o113e.fcidump": "e5a48af746fd075026dec9e8f5df2d363802a121e8c53af9a0b984bde695e1bd",
+    "FeMoCo76o113e.fixed_shifts.npz": "7b7facf63fe35a9d9d3d00787ffdb700c863fa845fe4724d7f7c54778151cd87"
+  },
+  "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "submission_files_sha256": {
+    "angle_k_0.kmb": "c3b51711c989271f83c24e0059b903080465d84447febaccf981373cff951400",
+    "angle_k_1.kmb": "ba007c786da956ad1e12c395c381bd95c5a63e977c818a7264bce42e8768c7d8",
+    "angle_k_10.kmb": "b4bd35cb11a63695525d9ae29aefb53364ed3a0ce6376b383fd7ee7c448490ce",
+    "angle_k_11.kmb": "0cb842d73e093876d0c03f34ad3b29fa4188538952b104f536729bee3b0a51eb",
+    "angle_k_12.kmb": "f0be3d8d71b6364f9c87231b361cbbadef3dae1245ac62ae7bd341f88cb4904e",
+    "angle_k_13.kmb": "52befcb284a25c239f2d8aa11269f449192686e7830b276ff4f2a13ab91ccf9a",
+    "angle_k_14.kmb": "bfef6fb1ebd4c60dd61e34acd424ff252aa1172066177a78900bd8a34bfa43eb",
+    "angle_k_15.kmb": "dd0ee29a195134aaa61688807aa75283494d6cab652a0e4e36e94383587ae720",
+    "angle_k_16.kmb": "74b6f5e28330d059d9516df39317449eda356a2da8f135905fa7bf8019a3f8cf",
+    "angle_k_17.kmb": "99f2380cde4e08e8a4223f70357717e470e9f9dc767839800dcc0008ba914d11",
+    "angle_k_18.kmb": "6a998ffe7c2f3e155a16b063998ef93aab39b120f05e0ee0e751655994c7e7f2",
+    "angle_k_19.kmb": "9f92a929750a54056e02d7bbd3fe9658731e5fd6898a54940942444f6a6702df",
+    "angle_k_2.kmb": "241a9f7da218f81a83b5df5afc04d00aa8cd0c120e0f00647491bfb84d67fa9b",
+    "angle_k_20.kmb": "24a635be75170fac3f6732608e7d4a5e32ed77d0a92068ae9a217127a2b5ec9e",
+    "angle_k_21.kmb": "d8cfa4fbd34fe7ebb712530ef7636b55ac424b9567a8ffff4d488ad3c3aecc2e",
+    "angle_k_22.kmb": "e07bfe00fa8e3189a241be977155449a1f26002b2b95b4d7fcde7379bbadce55",
+    "angle_k_23.kmb": "6077a83c0b66c0412d232555a6f62289cfbac628ca8dbab4c07aa441cc23fbbb",
+    "angle_k_24.kmb": "06303b4ffb659f4889c5dc96101f64fe5a26f32123a47aefe14bf59bff19d9f3",
+    "angle_k_3.kmb": "d38849939a81ca200808a0be307694bbc2f677a93835e57f87be6b399044f1c3",
+    "angle_k_4.kmb": "916156e957b072c03f880de1b079be4d5998484cfb94253230a9d33bb37728b4",
+    "angle_k_5.kmb": "7563e5bae232815363c2b16470e4c37a1542111c46b57eb4167dc708f546f1bb",
+    "angle_k_6.kmb": "89265bacc4a2a180da0e2612f76b9f16de04cec1cc29ae80d283676be110bdef",
+    "angle_k_7.kmb": "0916c6536fdcb85b2985b2d15b6859f77203c9325924eb8e04479066de450469",
+    "angle_k_8.kmb": "3cb3e08fb14f7995f0aef084f55a5941ebcf2a929283773e0abc81cea8df9358",
+    "angle_k_9.kmb": "d87627ca1e14cc84d022ae4f694a607c353c13bf9f1b4f2f85ad6ed491d99097",
+    "submission.npz": "da9c00071e134394d88e40a46616f9c02dfafc8aab6063ef854cb4badb9bd356"
+  }
+}

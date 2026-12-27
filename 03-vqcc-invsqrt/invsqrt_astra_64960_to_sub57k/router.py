@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Four residues of k, streamed in pairs with the original parity lines retained."""
+from core import *
+from lanes import pair,step
+from contextlib import contextmanager
+
+def observable(y,k):
+    w=y<<k
+    for j in range(10):
+        w|=(((y>>((j&~3)+((j-k)&3)))&1)&(k>j)).astype(np.int64)<<j
+    for r in (0,1):
+        p=(k+3-r)>>2
+        for g in (1,2):
+            j=4*g+r
+            alt=((y>>((r-k)&3))&1) if g==1 else 0
+            w=np.where(p==3,(w&~(1<<j))|(alt<<j),w)
+    return w
+
+def route(c,F,word,coeff,profile=None):
+    assert len(c.free)==2 and len(word)==25
+    phase_slots=set(c.free+word[:2])
+    a,b,l,h=F
+    def mark(n):
+        if profile is not None:profile.append((n,c.toffolis_exp()))
+    def phase(t,j):
+        if j==35:c.z(t);return
+        if j==34:c.zp(t,1<<62);return
+        if j==33:
+            if coeff['add_t']:c.x(t)
+            c.zp(t,-(1<<61) if coeff['add_t'] else 1<<61)
+            if coeff['add_t']:c.x(t)
+            return
+        ang=coeff['angles'][j]
+        if ang==0:return
+        # Two first-group data lines and two temporaries carry all of the
+        # fine phases. A singleton on another line needs only a CNOT pair.
+        if t not in phase_slots:
+            w=c.alloc()[0];assert w in phase_slots
+            c.cx(t,w);phase(w,j);c.cx(t,w);c.free_([w])
+            return
+        inv=coeff['mask'][j]
+        if inv:c.x(t)
+        c.zp(t,-ang if inv else ang)
+        if inv:c.x(t)
+    if coeff['add_t']:
+        t=c.alloc()[0];c.x(t);c.zp(t,1<<62);c.x(t);c.free_([t])
+    def first(hi):
+        if hi:c.x(b)
+        for i in range(0,24,4):
+            u,v,x,y=word[i:i+4]
+            c.cx(u,x);c.cx(v,y)
+            c.ccx(b,x,u)
+            c.cx(a,b);c.ccx(b,y,v);c.cx(a,b)
+            c.cswap(a,u,v)
+        if hi:c.x(b)
+    def switch():
+        # Both selected lines need a*(x XOR y), so use just one product.
+        for i in range(0,24,4):
+            u,v,x,y=word[i:i+4]
+            c.cx(u,v);c.cx(x,y)
+            c.ccx(a,y,u)
+            c.cx(x,y);c.cx(u,v)
+            c.cx(x,u);c.cx(y,v)
+    # P = floor((k+3-r)/4). For r=3,2 it has only three values.
+    @contextmanager
+    def terminal(r):
+        # The last group's entries are y24,1,0,0.  Their selected value
+        # J is eq(r-1) XOR (eq(r) AND y24), modulo four.
+        z=c.alloc()[0];q=word[24]
+        def linear(bit=None):
+            ss=[b]+([a] if r%2==0 else [])
+            inv=int(r in (0,1))
+            if bit is None:
+                for w in ss:c.cx(w,z)
+                if inv:c.x(z)
+            else:
+                for w in ss:c.z(w,bit)
+                if inv:c.neg(bit)
+        with pair(c,[a,b],r) as ab:
+            t=c.and_compute(*ab)
+            c.x(q);c.ccx(t,q,z);c.x(q)
+            c.and_erase(*ab,t)
+        linear()
+        yield z
+        m=c.hmr(z)
+        linear(m)
+        c.free_([z])
+        # Advance the high selector at the boundary. The same product
+        # repairs the phase of the outgoing terminal digit.
+        with pair(c,[a,b],r) as ab:
+            t=c.and_compute(*ab)
+            c.z(t,m);c.cz(t,q,m)
+            c.ccx(t,l,h);c.cx(t,l)
+            c.and_erase(*ab,t)
+        if r==3 and hasattr(c,'sat_phase'):c.z(h,c.sat_phase)
+    def parts(g,D,cond):
+        def xor(L):
+            v=set()
+            for u in L:
+                if u is not None:v.symmetric_difference_update([u])
+            return sorted(v)
+        ans=[]
+        for ctrl,v in [(None,xor([D[0]])),(l,xor([D[0],D[1]])),(h,xor([D[0],D[2]])),(cond,xor(D))]:
+            if v:ans.append((ctrl,v))
+        if cond is None:ans=[(j,v) for j,v in ans if j is not None] + ([(None,[D[0]])] if D[0] is not None else [])
+        return ans
+    def apply(t,ops,m=None):
+        for ctl,v in ops:
+            if ctl is None:
+                for u in v:
+                    if m is None:c.cx(u,t)
+                    else:c.z(u,m)
+            else:
+                for u in v[1:]:c.cx(u,v[0])
+                if m is None:c.ccx(ctl,v[0],t)
+                else:c.cz(ctl,v[0],m)
+                for u in v[1:]:c.cx(u,v[0])
+    def mux(j,ops):
+        if len(ops)==1 and ops[0][0] is None and len(ops[0][1])==1:
+            phase(ops[0][1][0],j);return
+        if j==35:
+            for ctl,vs in ops:
+                for v in vs:
+                    if ctl is None:c.z(v)
+                    else:c.cz(ctl,v)
+            return
+        if j==34 and len(ops)==1 and not coeff.get('one_direct_t',False):
+            ctl,(v,)=ops[0]
+            c.zp(ctl,1<<61);c.zp(v,1<<61)
+            c.cx(ctl,v);c.zp(v,-(1<<61));c.cx(ctl,v)
+            return
+        t=c.alloc()[0];apply(t,ops)
+        phase(t,j);m=c.hmr(t);apply(t,ops,m)
+        c.free_([t])
+    start=len(c.ops);first(False)
+    undo=c.mirror(c.ops[start:])
+    del c.ops[start:]
+    first(True)
+    mark('initial')
+    for r in (3,2,1,0):
+        if r==1:switch()
+
+        def select(g,p,J=None):
+            idx=g-p
+            if idx<0:idx=g
+            if idx<6:return word[4*idx+(r&1)]
+            if idx==6:return J
+            return None
+        if r>=2:
+            for g in range(2):
+                D=[select(g,p) for p in range(4)]
+                mux(4*g+r,parts(g,D,None))
+            # With p <= 2 the correction is a length-two convolution
+            # of adjacent differences. For two neighbouring terms use
+            # S = l e_g, A = S + h(e_g+e_{g-1}),
+            # B = S + (l+h)(e_g+e_{g+1}).
+            # Here e_g = d_g + d_{g-1} and addition means XOR.
+            for g in (2,4):
+                a0,b0,c0,d0=[select(k,0) for k in range(g-2,g+2)]
+                c.cx(b0,c0)
+                share=c.and_compute(l,c0)
+                c.cx(b0,c0)
+                mux(4*g+r,[(None,[c0,share]),(h,[a0,c0])])
+                c.cx(h,l)
+                mux(4*(g+1)+r,[(None,[d0,share]),(l,[b0,d0])])
+                c.cx(h,l)
+                c.cx(b0,c0)
+                c.and_erase(l,c0,share)
+                c.cx(b0,c0)
+            mark('lane'+str(r))
+            with terminal(r) as J:
+                for g in range(6,9):
+                    D=[select(g,p,J) for p in range(4)]
+                    mux(4*g+r,parts(g,D,None))
+        else:
+            lane=[select(g,0) for g in range(6)]
+            phase(lane[0],r)
+            with terminal(r) as J:
+                d=lane+[J]
+                for i in range(6,0,-1):c.cswap(l,d[i],d[i-1])
+                phase(d[1],4+r)
+                for g in range(2,7):
+                    mux(4*g+r,[(None,[d[g]]),(h,[d[g],d[g-2]])])
+                # l and h can coincide only in the two classes where J=0.
+                mux(28+r,[(l,[d[0]]),(h,[d[5]])])
+                mux(32+r,[(h,[d[6]])])
+                for i in range(1,7):c.cswap(l,d[i],d[i-1])
+        mark('terminal'+str(r))
+
+    c.x(l);c.cx(l,h)
+    c.ops.extend(undo)
+    mark('restore')
+
+if __name__=='__main__':
+    n=8192;rng=np.random.default_rng(42)
+    k=rng.integers(0,11,n)
+    y=rng.integers(1<<25,1<<26,n)
+    c=Tape(36);c.tag('END');c.alloc(12)
+    F=list(range(25,29))
+    coef=dict(add_t=True,mask=[True]*33,angles=[1<<(28+j) for j in range(33)])
+    pr=[]
+    route(c,F,list(range(25)),coef,pr)
+    print(pr,flush=True)
+    s=K.Sim(n,36)
+    s.set_word(range(25),y);s.set_word(F,k);q=s.q.copy()
+    s.run(c.ops)
+    v=(s.ang+(s.sign.astype(np.uint64)<<63)).view(np.int64)
+    delta=v-((observable(y,k)+1)<<28)
+    bad=np.flatnonzero(delta)
+    print(c.toffolis_exp(),len(bad),[(int(k[i]),int(y[i]),int(delta[i]>>28)) for i in bad[:15]])
+    assert not len(bad) and np.array_equal(q,s.q)

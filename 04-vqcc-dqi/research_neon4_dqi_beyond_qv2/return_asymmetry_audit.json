@@ -1,0 +1,67 @@
+{
+  "npclose_towers": [
+    {
+      "name": "Tower 1a: 24->12->6->3 (Current #40 npclose, Q=889)",
+      "spare_Q": 24,
+      "T_per_slot": 339,
+      "note": "99(v*conj s) + 42(n) + 84(2x conj n) + 15(c) + 20(inv6) + 60(4x q) + 15(rec c) + 4(tr) = 339 T"
+    },
+    {
+      "name": "Tower 1b: 24->12->6->3 w/ 15-AND inv6 (if <=6 helpers, Q=889)",
+      "spare_Q": 24,
+      "T_per_slot": 334,
+      "note": "Saves -5 T x 33 = -165 T in S2 (and -1,000 T globally) -> 334 T"
+    },
+    {
+      "name": "Tower 1c: 24->12->6->3 Wide-Retain (keep n,c,inv6, Q=900/916)",
+      "spare_Q": 35,
+      "T_per_slot": 315,
+      "note": "Q>=900 retains c (no +15 rec c, no +4 tr) -> ~309-315 T, BUT Q^2 tax > savings!"
+    },
+    {
+      "name": "Tower 2a: 24->12->4 (2-step v*n^16, v*n^256, Q=889, 24 wires!)",
+      "spare_Q": 24,
+      "T_per_slot": 400,
+      "note": "c4(4)+inv4(4)+nib(4)+n(12)=24 wires EXACT! No rec c4! BUT 2x84=168 for n* -> 400 T (WORSE!)"
+    },
+    {
+      "name": "Tower 2b: 24->12->4 (materialize n* = n^16*n^256, needs 36 wires!)",
+      "spare_Q": 36,
+      "T_per_slot": 358,
+      "note": "Needs n(12)+n*(12)+v_out(12)=36 wires -> 358 T (> 339 T AND +12 Q!)"
+    },
+    {
+      "name": "Tower 3a: 24->8->4 (s* = s^256*s^65536, 2-step v*s^256 then *s^65536)",
+      "spare_Q": 24,
+      "T_per_slot": 385,
+      "note": "2x99=198 for s*, 33(m8=s*s* in GF(256)), 3x27(GF(256) scales)=81, 9(m4)+5(inv4)+54(6x9)+5 = 385 T (WORSE!)"
+    },
+    {
+      "name": "Tower 3b: 24->8->4 (materialize s* in 24 wires -> needs 48 wires!)",
+      "spare_Q": 48,
+      "T_per_slot": 385,
+      "note": "Needs s*(24)+v_out(24)=48 wires AND still 385 T (WORSE!)"
+    },
+    {
+      "name": "Tower 4: Direct inv12(n) + recompute n (reverse_pair style, Q=889)",
+      "spare_Q": 24,
+      "T_per_slot": 358,
+      "note": "99 + 42 + 64 + 84 + 42(rec n) + 27(phase) = 358 T (19 T worse on 2 halves, 36 T BETTER on 4 halves!)"
+    }
+  ],
+  "reverse_pair": {
+    "old_24w_T": 825,
+    "new_seq_36w_T": 724,
+    "new_seq_24w_T": 830,
+    "forward_T": 297,
+    "asymmetry_8cells_T": 4224,
+    "verdict": "Sequential 3-mul24 saves -792 T ONLY at 36 spare wires (Q=901, net negative Q^2 ROI); eliminating +4,224 T at Q=889 requires replacing Hermite-jet finish structurally."
+  },
+  "total_return_asymmetry_40_T": 20342,
+  "breakdown": {
+    "S2_synthesis": 8415,
+    "S3_converter": 5385,
+    "S1_extract": 5142,
+    "S1_terminal": 1400
+  }
+}

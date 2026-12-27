@@ -1,0 +1,40 @@
+Wave 2 Clean-from-Source Q=889 DQI Circuit Generator (Arena DQI #6 / #14)
+Copyright 2026 Contributors. Licensed under the Apache License, Version 2.0.
+
+Lineage and Attribution (required Apache-2.0 NOTICE):
+
+1. Original DQI v12 / v7 Builder and Backbone:
+   Copyright 2026 Syed Asad Ali. Licensed under Apache-2.0.
+   Credits: Syed Asad Ali, working with a team of AI agents (GPT-6 Astra Pro, Gemini 4 Argon,
+   Fable 5.2, Mythos 5.2 and Opus 5.5), with Claude Science supporting the research.
+
+2. QV2 m4 Clean-Source Overlay, pro_q2_897, and Post-Passes (Apache-2.0):
+   Matt Liston (acceleratorer-vqcc / QV2 m4 clean-source DQI kit and pro_q2_897 inverse6_init19),
+   areebbb (retain pass), Team ThemBones (hoisted prefix), Balram Srinivasan's team
+   (norm-preserving GF(2^24) closing concept, Apache-2.0), Jeff Emerson (shared-control Toffoli
+   merge concept, Apache-2.0), and James Barlow (kickmix-engine / manwithacat-voodoo tooling).
+
+3. Cross-Pollinated Arena Clean-Source Kernels (Apache-2.0):
+   - Arena DQI #4 (gf2-rank-forge): 11-T GF(4) 2x2 outer-product leaf -> 154-T GF(2^12) 2x2
+     outer-product accumulator (outer2x2_gf12_154) and 154-T GF(2^24) conjugation-pair kernel
+     (fused_conj_and_chart_154).
+   - Arena DQI #5 (dqi_neon_clean_q890): Zero-HMR M-basis GF(2^12) reciprocals (61-T 18-helper
+     and 59-T 24-helper), 14-place GF(4) pair70_multi_scalar, coupled GF(4) norm-phase lift
+     (init_norm_with_phase_lift + quotient_phase_lifted_70), retained-child norm repayment on
+     32 next=[] sites, endnode F10 Karatsuba (126 T), exact 4,096-label Batcher mode selector
+     (adaptive_gauge_exact.py), and Karatsuba Hermite forward (final_cell_karatsuba_fwd_297).
+   - Arena DQI #10 (dqi_astra_q900_17k_gap): Hermite+Jet Karatsuba fusion (297 T), 5-place
+     GF(4) 79-T quotient phase concept, and multi_qphase reverse scalar_div repayment concept.
+
+4. Original Wave 2 Contributions in this Generator (Arena DQI #6 / #14, Apache-2.0):
+   - phase_quotients12_lifted_79: 5-place GF(4) coupled norm-phase lift + retained 3-bit child
+     calling lowspace_field.inverse_three directly to preserve norm_zero_payment.at_inverse(fused=True)
+     invariants (-80 T across 16 inverse_closed calls a=1..16; exhaustively verified 4,096/4,096 x 3).
+   - scalar_div super-optimization combining compact_inverse_twelve_59 (#1/#2/#3) with
+     multi_qphase.emit(inverse_mask=saved) (#4/#5) for 62.00 mean T (-83 mean T vs qv2_m4, -31.3 vs DQI #5).
+   - Wide a=0 zone upgraded to inverse_twelve_deferred_59 (171 T fwd / 233 mean T rev, peak Q=888).
+   - final_cells_rev_sq2 (Char-2 s*(s*v+a*u)+a*(s*u) = s^2*v single-norm reverse, 741 T vs 750 T).
+   - endnode & norm_division clean-source integration: ci22_61 (-16 T), norm_division inv6_19 (-3 T),
+     and clean-source R0/R1 CCX identity cleanup (-4 T: keep hw across diagonal CZ + classical-ctrl CZ).
+   - Exact mean-Toffoli physics & 57/2^24 unguarded GF(2^24) failure-rate audit (THEORY_AND_AUDIT.md,
+     WAVE2_REPORT.md).

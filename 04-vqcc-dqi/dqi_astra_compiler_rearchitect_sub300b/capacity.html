@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#262936);font:14px/1.43 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{width:100%;padding:0 0 3px}h3{font-size:15px;font-weight:650;margin:0 0 4px}p{color:var(--muted-foreground,#666d77);font-size:12px;margin:0 0 14px}section{border-bottom:1px solid var(--border,#bbb);padding-bottom:12px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr) 68px;gap:12px;align-items:center;font-size:13px;height:29px}
+.row>span:last-child{text-align:right;font-family:var(--font-mono,monospace);font-size:12px}.bar{height:9px;border-radius:2px;background:var(--muted,#eef0f3)}.ink{width:var(--frac);height:100%;border-radius:2px;background:var(--chart-2,#0e9282)}
+code{font:12px var(--font-mono,monospace)}.foot{font-size:12px;color:var(--muted-foreground,#68727b);margin:7px 0 0}
+#cap{height:32px;display:flex;align-items:stretch;overflow:hidden;border-radius:4px}#cap div{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--chart-2,#0e9282) 24%,transparent);flex:14}
+#cap div+div{flex:10;border-left:2px solid var(--background,white);background:color-mix(in srgb,var(--chart-1,#3776df) 22%,transparent)}
+#t{margin-top:13px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}button{background:none;color:inherit;text-align:center;padding:7px 0;border-radius:5px;border:1px solid var(--border,#bbb);cursor:pointer;font:inherit;font-size:12px}
+button[aria-pressed=true]{border-color:var(--chart-2,#0e9282);background:color-mix(in srgb,var(--chart-2,#0e9282) 10%,transparent)}
+#summary{margin-top:10px;font-size:13px;min-height:36px}b{font-weight:620}
+</style></head>
+<body><main><section><h3>Return cost above the forward pass</h3><p>Mean charged Toffolis per shot across the three archived official draws</p>
+<div class="row"><span>Synthesis</span><div class="bar"><div class="ink" style="--frac:100%"></div></div><span>8,379.94</span></div>
+<div class="row"><span>Converter</span><div class="bar"><div class="ink" style="--frac:61.88%"></div></div><span>5,185.22</span></div>
+<div class="row"><span>Extract</span><div class="bar"><div class="ink" style="--frac:57.84%"></div></div><span>4,847.22</span></div>
+<div class="row"><span>Terminal</span><div class="bar"><div class="ink" style="--frac:12.05%"></div></div><span>1,010.02</span></div>
+<div class="foot">The four returns add 19,422.41 charged gates per shot.</div></section>
+<h3>Clean storage at Chien entry</h3><p>865 live qubits leave 24 available. Select a hypothetical budget to test the fixed point order.</p>
+<div id="cap"><div id="a">14 parity wires</div><div>10 ladder wires</div></div>
+<div id="t" role="group" aria-label="Clean qubit budget">
+<button aria-pressed="true" data-i="0">24 actual</button><button aria-pressed="false" data-i="1">27</button><button aria-pressed="false" data-i="2">156</button><button aria-pressed="false" data-i="3">200</button></div>
+<div id="summary" aria-live="polite"></div></main>
+<script>
+const opt=[[24,255],[27,300],[156,1610],[200,1918]];const q=s=>document.querySelector(s)
+function pick(i){let [n,k]=opt[i];document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));q('#summary').innerHTML='<b>'+ (44286-k).toLocaleString('en-US')+' static scan T</b> with '+(n-10)+' parity wires and '+k.toLocaleString('en-US')+' predicted products. '+(i===0?'Matches the released scan at Q = 889.':'Holding the other registers fixed would require Q = '+(865+n).toLocaleString('en-US')+'.')}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(0)
+</script></body></html>

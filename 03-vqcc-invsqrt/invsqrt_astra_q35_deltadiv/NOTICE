@@ -1,0 +1,26 @@
+VQCC Benchmark I delta/d inverse-square-root generator, n_p = 10
+2026. New source in this directory is distributed under Apache License 2.0.
+
+The vendor/ directory contains the gate kit, arithmetic, narrow adder and cached
+pebbling schedules from the Apache-2.0 ThemBones (Danish Ali and team) source
+as released by Quantum 2026 in dziyanavalenta/q2026-v155-isr-generator.
+Original archive SHA-256
+5d34399e677402091cd18505637c88711dcce9a64ad66e594f1dd1e8651ef405
+The arithmetic uses the Syed Asad Ali invsqrt lineage. The full upstream notices,
+licences, and credits are in LICENSES/. vendor/root.py selects st_root and st_centre
+from invsqrt_fc_g8.py and narrows its imports. Other vendor files are unchanged.
+
+The independent circuit construction here uses a centered odd divisor, two
+finite-precision signed divisions, an implicit inverse correction using a forward
+signed-digit sweep, folded prefix synthesis, and a permutation of the divisor at END.
+It uses no upstream KMB or KMX data. The local arena theory experiments motivated
+the two widths. Tail rules follow the public arithmetic description in
+jakedamico/vqcc, docs/invsqrt/model.md (Apache-2.0).
+
+rotation_lp.py is from the local Apache-2.0 invsqrt_astra_q35_clean research
+directory. lpwords.py and certify.py adapt its integer fitting and official
+certification procedures, and audit.py adapts its qhdl analysis wrapper.
+The local external analysis tools are manwithacat/vqcc-tools (James Barlow,
+Apache-2.0) and google/vqcc-compilers (Apache-2.0).
+The separately supplied competition runtime and verifier remain subject to
+their own terms and are not included in the source release.

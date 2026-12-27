@@ -1,0 +1,68 @@
+{
+ "source": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_neon_xhigh_sub52k_breaker\\src_cr\\output\\invsqrt.kmx",
+ "inputs": 3133452,
+ "interpreter_valid": {
+  "x_restored": true,
+  "scratch_clean": true
+ },
+ "static_products": 1560,
+ "expected_products": 1476.25,
+ "by_condition_depth": {
+  "unconditional": 1403,
+  "p=1/2": 136,
+  "p=1/4": 21
+ },
+ "class_counts": {
+  "AND": 1225,
+  "CLEAR": 0,
+  "DEAD": 0,
+  "DATA": 245,
+  "CSWAP": 90
+ },
+ "class_expected": {
+  "AND": 1141.25,
+  "CLEAR": 0.0,
+  "DEAD": 0.0,
+  "DATA": 245.0,
+  "CSWAP": 90.0
+ },
+ "and_release": {
+  "HMR": 1041,
+  "CLEAR": 0,
+  "OTHER": 184
+ },
+ "clearing_or_dead_gates": [],
+ "mbu_upper_bound_from_clearing_gates": 0,
+ "dead_gate_weight": 0,
+ "hmr_total": 1259,
+ "hmr_on_nonzero_wire_first_chunk": 1257,
+ "segments": {
+  "before_first_rotation": {
+   "static": 656,
+   "expected": 656.0,
+   "AND": 526,
+   "DATA": 92,
+   "CSWAP": 38,
+   "conditional": 0
+  },
+  "between": {
+   "static": 62,
+   "expected": 62.0,
+   "AND": 25,
+   "DATA": 31,
+   "CSWAP": 6,
+   "conditional": 0
+  },
+  "after_last_rotation": {
+   "static": 842,
+   "expected": 758.25,
+   "AND": 674,
+   "DATA": 122,
+   "CSWAP": 46,
+   "conditional": 157
+  }
+ },
+ "arbitrary_rotations": 33,
+ "seconds": 13.9,
+ "peak_rss_mb": 89.6
+}

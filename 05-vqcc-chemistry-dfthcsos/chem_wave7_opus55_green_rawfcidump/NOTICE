@@ -1,0 +1,14 @@
+chem_wave7_opus55_green_rawfcidump, 26 December 2026
+
+New code in src/ is released under the Apache License, Version 2.0 (see LICENSE).
+The official VQCC files (FCIDUMP, fixed shifts, verifier) are separate inputs under their own terms;
+they are read only through Google's unmodified loaders after SHA-256 checks.
+
+src/vendor_fs/ is a verbatim copy of the Apache-2.0 positive-cone trainer from
+sota_strike/chem_astra_fadeshrink_sa10_sub225m (raw.py, fit.py, initialize.py, shrink.py, fresh.py,
+dual.py) with its own LICENSE, NOTICE, NOTICE.astra and NOTICE.previous; its credits (Moonshot Research
+Lab #3 / Arena FeMoCo #4 fade_shrink_gpu.py, chem_astra_blitz_gpu_newbasin, and the upstream authors
+listed there) apply.  src/cont.py::cholesky_cone_init adapts the same initialization.
+
+No public factorization, angle table, plan, netlist or compiled circuit is an input of any build
+step in src/.  Files under scratch/ that read the external public table are analysis-only diagnostics.

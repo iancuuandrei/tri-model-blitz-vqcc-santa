@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FeMoCo CPU lab</title><style>
+:root{color-scheme:light dark;--teal:var(--chart-2,#0f9483);--blue:var(--chart-1,#397acc);--f:var(--foreground,currentColor);--m:var(--muted-foreground,#81868d);--b:var(--border,#abc6)}
+body{font-family:var(--font-sans,system-ui);margin:0;color:var(--f);font-size:13px;font-variant-numeric:tabular-nums}
+section{margin:0 0 16px}h2{font-size:15px;line-height:1.35;font-weight:650;margin:0 0 4px}p{color:var(--m);margin:0 0 10px;line-height:1.5}svg{display:block;width:100%;height:220px;overflow:visible}text{fill:currentColor;font:11px var(--font-sans,system-ui)}
+.row{display:grid;grid-template-columns:106px 1fr 44px;gap:8px;align-items:center;margin-top:8px}.track{height:12px;background:color-mix(in srgb,var(--m) 12%,transparent);border-radius:3px;overflow:hidden}.track div{height:100%;background:var(--m);border-radius:3px}.num{text-align:right;font-family:var(--font-mono,monospace)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#tooltip{font-size:12px;line-height:1.5;min-height:20px;color:var(--m)}.line{border-top:1px solid var(--b);padding-top:14px}
+</style><body><section><h2>76 orbitals · Scheduled CCX per pass</h2><p>Frozen #71 M=10 schedule with selector costs. Lower is better.</p>
+<div class="row"><span>B=63 input</span><div class="track"><div style="width:100%;background:var(--m)"></div></div><span class="num">5,520</span></div><div class="row"><span>Rank 426 input</span><div class="track"><div style="width:99.80072463768116%;background:var(--m)"></div></div><span class="num">5,509</span></div><div class="row"><span>29 checks</span><div class="track"><div style="width:95.28985507246377%;background:var(--teal)"></div></div><span class="num">5,260</span></div><div class="row"><span>220M ceiling</span><div class="track"><div style="width:55.56159420289855%;background:var(--blue)"></div></div><span class="num">3,067</span></div></section>
+<section class="line"><h2>24 orbitals · Extra e₂ for each reduction in CCX</h2><p>Focused relock on 240 expanded two-body rows, measured against the zero-check control. The smaller model uses M=8.</p>
+<div class="legend"><span><i class="dot" style="background:var(--teal)"></i>Learned separable labels</span><span><i class="dot" style="background:var(--blue)"></i>Fixed affine labels</span></div>
+<svg role="img" aria-label="At 64 CCX saved, the separable fit adds 0.480 mHa and the affine fit adds 1.095 mHa."></svg><div id="tooltip">At 64 CCX saved, separable labels add 0.480 mHa and affine labels add 1.095 mHa.</div>
+</section>
+<script>
+const data=[[0,0,0,0],[0,2,8,0.014398445782362046],[0,4,16,0.026251778983500174],[0,6,24,0.055837460255716564],[0,8,32,0.11027229719153553],[0,10,41,0.19988406220646482],[0,12,51,0.3420331918754016],[0,14,58,0.3682982102613366],[0,16,64,0.4799554993630011],[1,2,9,0.018369183928875543],[1,4,16,0.053685884361378555],[1,6,24,0.10812627521661256],[1,8,34,0.21773636368187255],[1,10,42,0.35461331616851055],[1,12,50,0.7253860296528885],[1,14,56,1.3371658883945514],[1,16,64,1.0953900893748596]];
+const svg=document.querySelector('svg'),statusline=document.querySelector('#tooltip'),text0=statusline.textContent;
+function render(){const w=svg.clientWidth;if(!w)return;const x=n=>39+(w-52)*n/66,y=n=>183-150*n/1.45;let s='<text x="1" y="16">Δe₂ (mHa)</text>';
+for(let v=0;v<=1.41;v+=.35)s+='<path d="M37 '+y(v)+' H'+(w-7)+'" stroke="var(--b)"/><text x="30" text-anchor="end" y="'+(y(v)+4)+'">'+v.toFixed(2)+'</text>';
+for(const v of [0,16,32,48,64])s+='<text x="'+x(v)+'" text-anchor="middle" y="199">'+v+'</text>';
+s+='<text x="'+(w/2)+'" y="216" text-anchor="middle">CCX saved per pass</text>';
+for(const b of [1,0]){const rows=data.filter(a=>a[0]==b||a[1]==0),col=b?'var(--blue)':'var(--teal)';s+='<polyline stroke="'+col+'" fill="none" stroke-width="2.3" points="'+rows.map(a=>x(a[2])+','+y(a[3])).join(' ')+'"/>';
+for(const a of rows){const t=(b?'Affine':'Separable')+' · '+a[1]+' checks · '+a[2]+' CCX saved · +'+a[3].toFixed(4)+' mHa';s+='<circle tabindex="0" aria-label="'+t+'" cx="'+x(a[2])+'" cy="'+y(a[3])+'" r="4" fill="'+col+'"><title>'+t+'</title></circle>';}}
+svg.innerHTML=s;for(const c of svg.querySelectorAll('circle')){c.onfocus=c.onmouseenter=()=>statusline.textContent=c.getAttribute('aria-label');c.onblur=c.onmouseleave=()=>statusline.textContent=text0;}}
+new ResizeObserver(render).observe(svg);render();
+</script></body></html>

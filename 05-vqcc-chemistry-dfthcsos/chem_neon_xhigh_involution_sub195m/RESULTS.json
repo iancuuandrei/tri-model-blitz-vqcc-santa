@@ -1,0 +1,142 @@
+{
+  "mission": "VQCC Task 3 (dfthcsos, FeMoCo76o113e) Reachable-State Involution Compiler & Information-Theoretic Audit",
+  "workspace": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_neon_xhigh_involution_sub195m",
+  "input_seed": {
+    "path": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_astra_wave10_depth3_fullxor\\replay_B\\guarded.npz",
+    "sha256": "aac2070bd30288ac54a3cf58b810ee65688bd2719b4e0ac326f73382622968c8",
+    "shape_R_B_C": [9, 127, 45],
+    "A": 1219,
+    "E": 75,
+    "brot": 7,
+    "J": 5,
+    "K": 15
+  },
+  "primary_release": {
+    "dir": "release_v2",
+    "status": "3/3 OFFICIAL SALTS PASS + 300/300 MUTATIONS REJECTED + 16/16 BYTE-IDENTICAL CLEAN REBUILD",
+    "official_score": 247260356.93481925,
+    "angles_toffoli_per_pass": 3303,
+    "angles_toffoli_total": 6606,
+    "heuristic_toffoli": 6422,
+    "charged_toffoli_total": 13028,
+    "charged_qubits": 405,
+    "max_loader_qubits": 128,
+    "reaction_depth": 1618,
+    "num_ops": 709227,
+    "total_hmr_per_pass": 1530,
+    "ccx_leaders_38": 1222,
+    "ccx_followers_47": 2081,
+    "per_batch_ccx": [252, 242, 210, 206, 212, 243, 212, 243, 208, 206, 207, 242, 208, 206, 206],
+    "per_batch_widths": [128, 128, 125, 125, 125, 128, 125, 128, 125, 125, 125, 128, 125, 125, 125],
+    "per_batch_hmr": [154, 146, 79, 79, 79, 147, 79, 147, 79, 79, 79, 146, 79, 79, 79],
+    "follower_stored_products_all_10": 79,
+    "follower_selectors_all_10": 5,
+    "dead_cells_edited": 1802,
+    "dead_cells_total": 2315,
+    "live_cells_edited": 0,
+    "max_orbital_diff": 3.085599380871743e-16,
+    "b5_xor_b6_exact": true,
+    "symbolic_transitions_passed": 36570,
+    "symbolic_transitions_total": 36570,
+    "submission_sha256": "96fc2eb3a789b3845738946a0ca3b352fb9c3840d5d1d5e697a2fc6cfa2fd764",
+    "official_verify_py_sha256": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d",
+    "official_salts": [
+      {"tag": "empty", "salt": "", "status": "PASS", "score": 247260356.93481925, "verified_shots": 78016, "peak_rss_kib": 961516},
+      {"tag": "saltA", "salt": "neon-inv-a", "status": "PASS", "score": 247260356.93481925, "verified_shots": 78016, "peak_rss_kib": 961732},
+      {"tag": "saltB", "salt": "neon-inv-b", "status": "PASS", "score": 247260356.93481925, "verified_shots": 78016, "peak_rss_kib": 961784}
+    ],
+    "total_verified_shots": 234048,
+    "metrics": {
+      "error_1": 0.0199999999896007,
+      "error_2": 0.019999993924078977,
+      "Lambda": 282.43169232694913,
+      "E_SOS": -22144.18824804958,
+      "E_gap": 3.9148980495810974,
+      "lambda_eff": 46.862097009445804,
+      "gap_in_domain": true
+    },
+    "negative_mutations": {"rejected": 300, "total": 300},
+    "clean_rebuild": {"matched_files": 16, "total_files": 16, "byte_identical": true, "rebuild_seconds": 531.77}
+  },
+  "archive_v1_release": {
+    "dir": "release",
+    "official_score": 247450148.42770752,
+    "angles_toffoli_per_pass": 3308,
+    "ccx_leaders_38": 1225,
+    "ccx_followers_47": 2083,
+    "per_batch_ccx": [253, 243, 210, 205, 213, 243, 212, 243, 209, 207, 207, 243, 208, 206, 206],
+    "submission_sha256": "3ff7e10bf5155ef5e05eb798039f42a5ec2996174dc6a7b70fa31c267b4089bc",
+    "official_salts_passed": "3/3",
+    "total_verified_shots": 234048,
+    "peak_rss_kib_max": 961524,
+    "negative_mutations": {"rejected": 300, "total": 300}
+  },
+  "comparisons": {
+    "vs_46_wave11_guarded": {
+      "baseline_ccx": 3386,
+      "baseline_score": 250410931.70424822,
+      "delta_ccx_per_pass": -83,
+      "delta_followers_ccx": -100,
+      "delta_leaders_ccx": 17,
+      "delta_official_score": -3150574.76942897
+    },
+    "vs_42_wave10_fullxor": {
+      "baseline_ccx": 3445,
+      "baseline_score": 252650000.0,
+      "delta_ccx_per_pass": -142,
+      "delta_followers_ccx": -151
+    },
+    "vs_public_kirilltym_v27": {
+      "reference_ccx": 3210,
+      "reference_score": 243730212.23,
+      "delta_ccx_per_pass": 93,
+      "delta_followers_ccx_approx": 76,
+      "delta_leaders_ccx_approx": 17,
+      "delta_stored_products_per_follower": -2,
+      "delta_official_score": 3530144.70481925
+    },
+    "cross_model_blend_projection": {
+      "description": "#46 3+8 leaders (1,205) + our release_v2 4+7 followers (2,081)",
+      "projected_ccx_per_pass": 3286,
+      "projected_score": 246615065.75
+    }
+  },
+  "mathematical_audits": {
+    "ker_Delta_T_dims_J5": [0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+    "sum_mixed_ranks_47_J5": 385,
+    "sum_mixed_ranks_47_J6": [456, 460],
+    "sum_mixed_ranks_47_J7": [446, 459],
+    "M_alpha_rank": "75/75",
+    "total_mixed_bits_guarded": 433125,
+    "shannon_lower_bounds_on_fixed_guarded": {
+      "static82_no_stored_fanout_ccx": 3125,
+      "static82_no_stored_fanout_score": 240503779.79,
+      "static82_with_fanout_ccx": 2015,
+      "static82_with_fanout_score": 198370068.37,
+      "streaming_128q_ccx": 1575,
+      "streaming_128q_score": 181668416.99,
+      "unrestricted_128q_ccx": 1146,
+      "unrestricted_128q_score": 165384306.90
+    },
+    "cotraining_targets": {
+      "sub_215M_max_ccx": 2453,
+      "sub_195M_max_ccx": 1926,
+      "sub_180M_max_ccx": 1531,
+      "cotrained_10bit_cliff_1500ccx_est_score": 178821544.60
+    },
+    "allgreen_projections": {
+      "46_J6_b8_A1237": {"fits_static_47_128q": false, "free_scratch": 69, "needed_scratch": 80, "m": 39, "baseline_ccx": 4097},
+      "48_J5_b7_A1727": {"fits_static_47_128q": false, "free_scratch": 82, "needed_scratch": 110, "m": 30, "baseline_ccx": 4859},
+      "cotrained_allgreen_J5_b7_A_le_1219_separable_bit0_est_ccx": 3290,
+      "cotrained_allgreen_J5_b7_A_le_1219_est_score": 246800000.0
+    }
+  },
+  "safety_and_provenance": {
+    "gpu_used": false,
+    "kaggle_uploads": 0,
+    "competitor_kmb_or_matrices_copied": false,
+    "wsl_shutdown_run": false,
+    "peak_wsl_rss_gib": 0.92,
+    "license": "Apache-2.0"
+  }
+}

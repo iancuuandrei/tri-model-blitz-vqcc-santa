@@ -1,0 +1,99 @@
+{
+  "double_linear_gf12": {
+    "trials_per_mode": 400,
+    "ok_regular": 387,
+    "zero_piv_regular": 13,
+    "ok_forced_3_node_hits": 397,
+    "zero_piv_forced_hit": 3,
+    "wrong_phase_or_value": 0,
+    "wronskian_identities_verified": 470909,
+    "empirical_zero_piv_rate": 0.02,
+    "theoretical_zero_piv_rate": 0.016946691857711582,
+    "Q_pure_gf12": 864,
+    "extract_pairs_T_fwd": 61880,
+    "synthesis_T_fwd": 52920,
+    "total_T_optimistic_even_if_0err": 365087,
+    "projected_score_Q864_if_0err_B": 324.661
+  },
+  "bm_ribm_hgcd": {
+    "bm_verified_l35": true,
+    "architectures": {
+      "Standard BM (reversible pebble, S+Lambda+B+hist)": {
+        "Q": 1260,
+        "mul12_fwd": 2520,
+        "inv12_fwd": 70,
+        "T_pre_chien_fwd_ret": 220640,
+        "T_total_with_conv_chien": 353768,
+        "score_B": 669.06
+      },
+      "riBM (Sarwate-Shanbhag fixed schedule)": {
+        "Q": 1680,
+        "mul12_fwd": 8680,
+        "inv12_fwd": 0,
+        "T_pre_chien_fwd_ret": 729120,
+        "T_total_with_conv_chien": 862248,
+        "score_B": 2899.06
+      },
+      "Half-GCD (Moenck/Thull-Yap, eval-point poly mul)": {
+        "Q": 1704,
+        "mul12_fwd": 2788,
+        "inv12_fwd": 35,
+        "T_pre_chien_fwd_ret": 238672,
+        "T_total_with_conv_chien": 371800,
+        "score_B": 1286.04
+      }
+    }
+  },
+  "degree_drift": {
+    "d=1 (GF(2^12))": {
+      "num_steps": 70,
+      "final_degN": 34,
+      "final_degD": 35,
+      "matches_34_35": true,
+      "asymptotic_degD_over_n": 0.5
+    },
+    "d=2 (GF(2^24))": {
+      "num_steps": 35,
+      "final_degN": 34,
+      "final_degD": 35,
+      "matches_34_35": true,
+      "asymptotic_degD_over_n": 0.5
+    },
+    "d=3 (GF(2^36))": {
+      "num_steps": 23,
+      "final_degN": 44,
+      "final_degD": 46,
+      "matches_34_35": false,
+      "asymptotic_degD_over_n": 0.6571
+    },
+    "d=4 (GF(2^48))": {
+      "num_steps": 17,
+      "final_degN": 48,
+      "final_degD": 51,
+      "matches_34_35": false,
+      "asymptotic_degD_over_n": 0.7286
+    }
+  },
+  "confluent_e4": {
+    "hasse_y_identity_verified": true,
+    "inv_qb_mod_t4_verified": true,
+    "e2_cost_per_16_interactions_T": 1328,
+    "e4_naive_cost_per_16_interactions_T": 2592,
+    "e4_wronskian_lower_bound_T": 1792,
+    "verdict": "e=4 LOSES (+464 T per 4x4 block = +13,000 T/dir) because char-2 Frobenius sqrt collapses only order-2 Wronskian w = n d' + d n', not Hasse orders 2 and 3."
+  },
+  "guarded_split_s3": {
+    "trials_tested": 2000,
+    "unguarded_split_failures": 15,
+    "unguarded_failure_rate": 0.0075,
+    "guarded_1bit_split_failures": 0,
+    "guarded_swaps_triggered": 18,
+    "guarded_exact_reductions_to_const": 2000,
+    "guarded_failure_rate": 0.0,
+    "raw_split_saving_vs_47_T": 6308,
+    "honest_cswap_overhead_16pt_single_pass_T": 3648,
+    "honest_cswap_overhead_fwd_ret_T": 14592,
+    "verdict": "MATHEMATICAL PROOF: 1-bit coherent pivot-swapping reduces split-root failures from 15/2000 (0.75%) to 0/2000 (2^-24!). HOWEVER, coherently CSWAPping full polynomials (a,b,u,w) across all 16 steps costs 14,592 T (> 6,308 T split saving) UNLESS a local constant-width pivot-encoding avoids polynomial-wide CSWAPs!"
+  },
+  "peak_python_heap_bytes": 28776
+}

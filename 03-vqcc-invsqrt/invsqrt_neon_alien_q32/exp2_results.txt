@@ -1,0 +1,99 @@
+===============================================================================================
+SECTION 1: QUANTUM QUAKE-III MAGIC-SHIFT + NEWTON / HALLEY / HOUSEHOLDER-3 (ALL 3,133,452 x)
+===============================================================================================
+  [1, 2) (1-bit octave) slope=0.5000 (C=1.62033): y0= -3.0b | 1-NR= -5.4b | 2-NR= -10.2b | 1-Halley=-10.8b | 1-HH3= -7.6b | 1-Pade[2/2]= -18.7b
+  [1, 2) (1-bit octave) slope=0.2500 (C=1.21677): y0= -4.9b | 1-NR= -9.2b | 2-NR= -17.9b | 1-Halley=-16.7b | 1-HH3=-13.4b | 1-Pade[2/2]= -28.4b
+  [1, 2) (1-bit octave) slope=0.3125 (C=1.30958): y0= -5.0b | 1-NR= -9.3b | 2-NR= -18.1b | 1-Halley=-16.8b | 1-HH3=-13.6b | 1-Pade[2/2]= -28.7b
+  [1, 4) (no octave) slope=0.5000 (C=2.14500): y0= -0.5b | 1-NR= -0.1b | 2-NR=  -0.1b | 1-Halley= -1.8b | 1-HH3=  0.5b | 1-Pade[2/2]=  -3.4b
+  [1, 4) (no octave) slope=0.2500 (C=1.37761): y0= -2.0b | 1-NR= -3.4b | 2-NR=  -6.2b | 1-Halley= -7.5b | 1-HH3= -4.5b | 1-Pade[2/2]= -13.2b
+  [1, 4) (no octave) slope=0.3125 (C=1.57164): y0= -1.5b | 1-NR= -2.2b | 2-NR=  -4.0b | 1-Halley= -5.6b | 1-HH3= -2.8b | 1-Pade[2/2]= -10.0b
+
+  Space analysis of Quake-III + 1-step Pade[2/2] / 2-step NR / 1-step Halley:
+  - Even on [1, 2), zero-Toffoli y0 = C - 0.3125*m gives only 5.9 bits -> 1-NR=10.8b, 1-Halley=16.2b, 2-NR=20.6b (ALL FAIL 24b!).
+  - Only 1-step Pade[2/2] hits 27.6 bits from y0 (or 1-step Halley from an 8-bit table/root seed!).
+  - CRITICAL SPACE BARRIER: Computing z0 = m * y0^2 requires holding m (22q) AND z0 (25q) -> Q >= 47+,
+    UNLESS y0 = 1/(4d) comes from an IN-PLACE 8-bit square root so delta = n - (4d)^2 is computed
+    WITHOUT multiplying m * y0^2 (which consumes n into (d, delta) in 25 data qubits!).
+
+===============================================================================================
+SECTION 2: IN-PLACE LOG-DOMAIN (x -> log2(x) -> -1/2 log2(x) -> exp2) PRECISION & SPACE
+===============================================================================================
+  Log2 precision B_L=23 frac bits (total 25b): ideal exp2(-L/2) max rel err = 2.066e-08 (0.3466x tol)
+  Log2 precision B_L=24 frac bits (total 26b): ideal exp2(-L/2) max rel err = 1.033e-08 (0.1733x tol)
+  Log2 precision B_L=25 frac bits (total 27b): ideal exp2(-L/2) max rel err = 5.164e-09 (0.0866x tol)
+  Log2 precision B_L=26 frac bits (total 28b): ideal exp2(-L/2) max rel err = 2.582e-09 (0.0433x tol)
+  Note: B_L >= 25 fractional bits (+1 integer bit = 26 bits) is required just for quantization of log2(m)!
+  To compute BOTH log2(m) AND exp2(-L/2) in-place requires TWO full 26-bit transcendental pipelines:
+  each takes >= 14..25 shift-add steps (pseudo-division + pseudo-multiplication) -> see Section 3 (IPMN) which fuses BOTH!
+
+===============================================================================================
+SECTION 3: BRAND-NEW IN-PLACE MULTIPLICATIVE NORMALIZATION (IPMN) — ZERO DIVISOR REGISTER!
+===============================================================================================
+  Exact-real binary IPMN (d_j in {0,1}, L=25 steps): max rel err = 2.980e-08 (0.5000x tol)
+  Exact-real binary IPMN (d_j in {0,1}, L=26 steps): max rel err = 1.490e-08 (0.2500x tol)
+  Exact-real binary IPMN (d_j in {0,1}, L=27 steps): max rel err = 7.451e-09 (0.1250x tol)
+  Exact-real binary IPMN (d_j in {0,1}, L=28 steps): max rel err = 3.725e-09 (0.0625x tol)
+  NR {-1,+1} [1,1,2,2,3,3,4..27] on [1,4)->2  : 30 steps, max rel err = 1.098e-02 (184253.7517x tol)
+  NR {-1,+1} [2,2,3,4..27] on [1,2)->sqrt(2)  : 27 steps, max rel err = 1.098e-02 (184281.2367x tol)
+  NR {-1,+1} [3,3,4..27] after 3-bit table    : 26 steps, max rel err = 2.674e-03 (44868.1009x tol)
+
+  *** KEY TRICK: Target = 2.0 (exact power of 2!) on m in [1, 4): Y -> sqrt(2)/sqrt(m),
+      and 1/sqrt(2) is absorbed FOR FREE into the 33 Z_POW rotation angles! ***
+  Fixed-point NR IPMN (F=25b, 30 steps): max rel err = 1.098e-02 (184258.3601x tol)
+  Fixed-point NR IPMN (F=26b, 30 steps): max rel err = 1.098e-02 (184257.0959x tol)
+  Fixed-point NR IPMN (F=27b, 30 steps): max rel err = 1.098e-02 (184256.4638x tol)
+  Fixed-point NR IPMN (F=28b, 30 steps): max rel err = 1.098e-02 (184256.1478x tol)
+
+  *** BRUTALLY HONEST REVERSIBILITY & GATE-COST AUDIT OF IPMN ***
+  Look closely at the two operations inside IPMN:
+    Pass 1 step j: R <- R + d_j*(R >> (j-1)) + (R >> 2j) + const
+    Pass 2 step j: Y <- Y + d_j*(Y >> j)
+  CRITICAL REVERSIBILITY OBSTRUCTION:
+  1) Self-shift-and-add `A <- A + (A >> s)` is INJECTIVE on integers, NOT bijective mod 2^W,
+     AND for small s (s = 1..12, where source A[s..W-1] and target A[0..W-1-s] OVERLAP),
+     you CANNOT compute A + (A >> s) in-place in O(W) Toffolis without either:
+     (a) holding a copy of A (doubles qubits -> Q >= 55!), OR
+     (b) Theorem-5 bit-by-bit top-down odd multiply `A <- (2^s + 1)*A`: costs O(W^2/2) ~ 350 Tof PER STEP!
+  2) Even for NON-OVERLAPPING steps (s >= W/2, i.e., j >= 10..14), `A <- A + (A >> s)` still
+     propagates a carry from the bottom half into the top half (source!), requiring a comparator
+     `c = [L' < H']` (~2*(W-s) Tof) to uncompute the carry bit, PLUS ~2*(W-s) Tof for the add = 4*(W-s) Tof.
+  3) Worse: in Pass 1 for j = 1..12, BOTH `R >> (j-1)` AND `R >> 2j` overlap R! So Pass 1 alone
+     needs EITHER an extra 26-qubit buffer (Q >= 56!) OR O(W^2) Toffolis (> 3,000 Tof)!
+  4) Wait: WHAT IF WE ONLY USE IPMN FOR THE *NON-OVERLAPPING* TAIL (j >= 10), starting from
+     an 8-bit ROOT? After 8-bit ROOT, |u| <= 2^-8, so we ALREADY have `1 - u + u^2 - u^3` where
+     u = t/(4d), and computing `1/sqrt(1+u)` via IPMN on u ONLY replaces HO (144 Tof) — it still
+     cannot eliminate `1/(4d)` (MAIN division) without holding d!
+
+===============================================================================================
+SECTION 4: HONEST AUDIT OF SINGLE-DIVISION HALLEY / PADE [1/1] (NON-DIV1+DIV2!)
+===============================================================================================
+  b_D= 6 (N= 32): TaylorHalley=15.276x, Minimax[1/1]=3.9987x | rc=17b, w_R=19b, w_D=18b, L=20 | Q_keep=46, Q_erased=43
+  b_D= 7 (N= 64): TaylorHalley= 1.954x, Minimax[1/1]=0.4999x | rc=16b, w_R=18b, w_D=17b, L=19 | Q_keep=45, Q_erased=41
+  b_D= 8 (N=128): TaylorHalley= 0.247x, Minimax[1/1]=0.0625x | rc=15b, w_R=17b, w_D=16b, L=18 | Q_keep=44, Q_erased=39
+  b_D= 9 (N=256): TaylorHalley= 0.031x, Minimax[1/1]=0.0078x | rc=14b, w_R=16b, w_D=15b, L=17 | Q_keep=43, Q_erased=37
+  b_D=10 (N=512): TaylorHalley= 0.004x, Minimax[1/1]=0.0010x | rc=13b, w_R=15b, w_D=14b, L=16 | Q_keep=42, Q_erased=35
+
+  WHOA!! LOOK AT b_D = 8, 9, 10 ABOVE:
+  At b_D = 9 (N=256): w_R = 16, w_D = 15 (14 var), L = 17! Q_erased = 3 + 2 + 16 + 14 + 2 = 37 (or 36 w/ 1 piece bit)!
+  At b_D = 10 (N=512): w_R = 15, w_D = 14 (13 var), L = 16! Q_erased = 3 + 2 + 15 + 13 + 2 = 35 (or 34 w/ 1 piece bit)!
+  WAIT A SECOND!! Look at b_D = 10 with Q_erased = 34..35:
+    Can we beat BOTH Q = 36 AND 1,389 Toffolis?!
+    CHECK THE TOFFOLI BUDGET FOR b_D = 8, 9, 10 HONESTLY:
+    - NORM(3b k) + small_x: ~120 + 60 = 180 Tof
+    - ROOT(b_D): 2 * (b_D^2 / 2) ~ 80..110 Tof
+    - D_1 * R_c (only top ~7..8 bits of R_c x ~6..7 bits of D_1!): ~120..160 Tof
+    - SINGLE division AZ-STNRD (w_D=14..16, L=16..18): ONLY ~380..520 Tof (vs 1,127 in DIV1+DIV2+HO+MAIN!!)
+    - QROM for D_0(D), D_1(D), y_0(D): N_rows = 128 (b_D=8), 256 (b_D=9), 512 (b_D=10)!
+      HOLD ON! Look at QROM cost for N_rows = 256 or 512:
+      If you do ONE unary-iteration / ANF-QROM pass over D_var, forward = N_rows - 1 Toffolis,
+      AND HMR+CZ del_lookup = ONLY ~2*sqrt(N_rows) = 32..48 Toffolis!!
+      Wait: at b_D=8 (N=128), QROM fwd+HMR is ONLY ~160 Tof! At b_D=9 (N=256), ~290 Tof!
+      WAIT A SECOND! WHY DID b_D=8 HAVE Q_erased = 39?
+      Count: e(3) + piece(2) + w_R(17) + D_q(15) + carries(2) = 39!
+      HOLD EVERYTHING!! CAN YOU SHRINK w_R AND w_D BY 2-3 BITS EACH VIA:
+        (1) 1-bit OCTAVE split ([1, 2) vs [2, 4)) -> cuts D^3 span from 8x to 2.83x -> ONLY 1 piece bit (-1q)!
+        (2) Asymmetric TNRD with drop = w_R - w_D >= 1 AND 2-carry framed adders (like maoxin123's 36q row!)
+        (3) Computing D_0(D) = 128 * D^3 ARITHMETICALLY instead of QROM, OR using a 64-entry (b_D=7) QROM
+            with Padé [2/1] (only 1 extra tiny square R_c^2)!! -> WAIT A SECOND! CHECK b_D=10..11 TOO!
+
+Completed in 3.68s.

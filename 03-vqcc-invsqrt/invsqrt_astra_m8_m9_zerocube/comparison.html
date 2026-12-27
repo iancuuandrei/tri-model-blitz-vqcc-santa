@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measured inverse square root scores</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#212428);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+header,footer,.row,.axis{display:flex;align-items:center;gap:12px}
+header{flex-wrap:wrap;justify-content:space-between;margin:0 0 15px}
+strong{font-size:15px;letter-spacing:-.25px}
+.legend{display:flex;gap:14px;font-size:12px;align-items:center}
+i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--chart-1,#217967);margin:0 5px 0 0}
+i.past{background:var(--muted-foreground,#848b90)}i.gate{border-radius:0;height:12px;width:2px;vertical-align:-2px;background:var(--warning,#b57d28)}
+.row{height:36px}.row .key{width:50px;flex-shrink:0}.row .wires{width:46px;font-size:12px;opacity:.76}.number{width:80px;text-align:right;font-size:13px;font-weight:550}
+.field{flex:1;position:relative;height:100%}.field:before{content:'';position:absolute;top:50%;width:100%;height:1px;background:var(--border,#d4dadc)}
+.field:after{content:'';position:absolute;top:0;bottom:0;left:21.527486%;border-left:1.5px dashed var(--warning,#b57d28)}
+.dot{position:absolute;left:var(--value);top:50%;width:11px;height:11px;background:var(--chart-1,#217967);border-radius:50%;transform:translate(-50%,-50%)}
+.earlier .dot{background:var(--muted-foreground,#848b90)}
+.best .dot{outline:2px solid var(--chart-1,#217967);outline-offset:3px}
+.best .key,.best .number{font-weight:740;color:var(--chart-1,#217967)}
+.axis{margin-left:120px;margin-right:92px;justify-content:space-between;opacity:.75;font-size:11px;height:24px}
+footer{padding-top:10px;border-top:1px solid var(--border,#d4dadc);margin-top:8px;font-size:12px;opacity:.78}
+@media(max-width:500px){.row{gap:7px}.row .key{width:48px;white-space:nowrap}.row .wires{width:33px}.axis{margin-left:95px;margin-right:87px}.number{font-size:12px}.legend{gap:9px}}
+</style></head>
+<body><header><strong>Best measured vqk score by divisor</strong><div class="legend"><span><i class="past"></i>Earlier</span><span><i></i>New</span><span><i class="gate"></i>62,965.17 gate</span></div></header>
+<main id="chart" aria-label="Best measured scores. Lower is better."></main><div class="axis"><span>55k</span><span>92k</span></div>
+<footer>Lower is better. Each point covers 3,133,452 legal inputs with zero failures. The ring marks the best new build.</footer>
+<script>
+const data=[[5,34,89255.745915],[6,35,74334.219782],[7,36,64960.440633],[8,38,66605.275371],[9,38,70201.476443],[10,40,72642.811648]];
+for(const [m,q,score] of data){const r=document.createElement("div");r.className="row "+(m<8?"earlier":m==8?"best":"");r.innerHTML='<span class="key">m = '+m+'</span><span class="wires">Q'+q+'</span><div class="field"><span class="dot" style="--value:'+((score-55000)/370)+'%"></span></div><span class="number">'+score.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+'</span>';document.getElementById("chart").appendChild(r)}
+</script></body></html>

@@ -1,0 +1,295 @@
+=== CELL 0 (markdown) ===
+# Santa 2026 | LB 123,730 | Register Wall Atlas
+
+**What is the 48-register limit really costing us?** Every top notebook optimises the *number of instructions*. This notebook looks at the other half of the rules — the **48 registers** — across the whole public frontier, and shows a concrete case where a **shorter program exists as a set of values but does not fit into 48 registers**.
+
+| | Section | What you get |
+|---|---|---|
+| 🗺️ | [1 · Frontier](#frontier) | the best public programs, replayed by an independent referee → `submission.csv` (123,730) |
+| 👥 | [2 · Who holds what](#who) | which public notebook/author holds the frontier, split by puzzle size |
+| 🧱 | [3 · Register atlas](#atlas) | live-register profile of all 1,000 programs: how many sit **exactly at 48**, and where |
+| 🔬 | [4 · A shorter program that does not fit](#wall) | `scored_0129`: our exact recombination found **255-value** sets while the frontier was 256, but our best schedule needed **49 registers**. On 5 Dec the frontier reached 255 with a *different* set that fits. Which 255 values you pick decides it |
+| 🧮 | [5 · Exact recombination](#cpsat) | the CP-SAT model that found it (runs on a small puzzle here) |
+| 📉 | [6 · What did not work](#neg) | our negative results, so you can save CPU |
+| 🙏 | [Credits](#credits) | whose programs these are |
+
+**Honesty first.** The programs in `submission.csv` are the public frontier written by others (credits at the end). Our contribution is the analysis, the register atlas, the exact-recombination finding and its verification code.
+
+=== CELL 1 (markdown) ===
+<a id="changelog"></a>
+## 🆕 Frontier changelog (what moved since our previous version)
+
+| version | score | who shortened what |
+|---|---|---|
+| v306 | **123,730** (−1 vs 123,731) | **Ertuğrul Özer** −1 on `scored_0161` |
+| v305 | 123,731 (−4 vs 123,735) | **Ertuğrul Özer** −3 on `scored_0161`, `scored_0441`, `scored_0747`; **goodpjw2008 (notebook output)** −1 on `scored_0964` |
+| v304 | 123,735 (−1 vs 123,736) | **Ertuğrul Özer** −1 on `scored_0836` |
+| v303 | 123,736 (−3 vs 123,739) | **wilan** −1 on `scored_0502`; **永雏塔菲** −1 on `scored_0606`; **Ertuğrul Özer** −1 on `scored_0861` |
+| v302 | 123,739 (−9 vs 123,748) | **CYPHERION** −4 on `scored_0375` −4; **Ertuğrul Özer** −3 on `scored_0459`, `scored_0621`, `scored_0964`; **Elias T.-H. Shieh** −2 on `scored_0481` −2 |
+| v301 | 123,748 (−1 vs 123,749) | **goodpjw2008 (notebook output)** −1 on `scored_0417` |
+| v300 | 123,749 (−3 vs 123,752) | **Ertuğrul Özer** −3 on `scored_0242`, `scored_0265`, `scored_0857` |
+| v299 | 123,752 (−5 vs 123,757) | **Ertuğrul Özer** −3 on `scored_0098`, `scored_0105`, `scored_0403`; **Elias T.-H. Shieh** −1 on `scored_0114`; **Muhammad Hafiz** −1 on `scored_0493` |
+| v298 | 123,757 (−5 vs 123,762) | **goodpjw2008 (notebook output)** −5 on `scored_0058`, `scored_0067`, `scored_0146`, `scored_0148`, `scored_0179` |
+| v297 | 123,762 (−1 vs 123,763) | **Elias T.-H. Shieh** −1 on `scored_0481` |
+| v296 | 123,763 (−1 vs 123,764) | **Ertuğrul Özer** −1 on `scored_0756` |
+| v295 | 123,764 (−11 vs 123,775) | **Ertuğrul Özer** −5 on `scored_0179` −2, `scored_0691`, `scored_0847`, `scored_0884`; **Ross Wade** −2 on `scored_0012` −2; **Elias T.-H. Shieh** −2 on `scored_0114` −2; **goodpjw2008** −1 on `scored_0734`; **Byer** −1 on `scored_0951` |
+| v294 | 123,775 (−4 vs 123,779) | **ozertuu (notebook output)** −4 on `scored_0336`, `scored_0346`, `scored_0417`, `scored_0815` |
+| v293 | 123,779 (−1 vs 123,780) | **Ertuğrul Özer** −1 on `scored_0872` |
+| v292 | 123,780 (−6 vs 123,786) | **Ertuğrul Özer** −3 on `scored_0105`, `scored_0291`, `scored_0629`; **omralinovtllama (notebook output)** −2 on `scored_0049`, `scored_0238`; **Elias T.-H. Shieh** −1 on `scored_0634` |
+| v291 | 123,786 (−1 vs 123,787) | **Ertuğrul Özer** −1 on `scored_0131` |
+| v290 | 123,787 (−1 vs 123,788) | **Elias T.-H. Shieh** −1 on `scored_0979` |
+| v289 | 123,788 (−2 vs 123,790) | **Ertuğrul Özer** −1 on `scored_0508`; **gamerdsinghvi (notebook output)** −1 on `scored_0648` |
+| v288 | 123,790 (−2 vs 123,792) | **Ertuğrul Özer** −2 on `scored_0265`, `scored_0625` |
+| v287 | 123,792 (−1 vs 123,793) | **Ertuğrul Özer** −1 on `scored_0093` |
+| v286 | 123,793 (−2 vs 123,795) | **Ertuğrul Özer** −1 on `scored_0224`; **ByteTraveller** −1 on `scored_0787` |
+| v285 | 123,795 (−1 vs 123,796) | **goodpjw2008 (notebook output)** −1 on `scored_0258` |
+| v284 | 123,796 (−1 vs 123,797) | **Ertuğrul Özer** −1 on `scored_0379` |
+| v283 | 123,797 (−1 vs 123,798) | **goodpjw2008 (notebook output)** −1 on `scored_0224` |
+| v282 | 123,798 (−3 vs 123,801) | **gamerdsinghvi (notebook output)** −2 on `scored_0671` −2; **Ertuğrul Özer** −1 on `scored_0411` |
+| v281 | 123,801 (−2 vs 123,803) | **Ertuğrul Özer** −2 on `scored_0608` −2 |
+| v280 | 123,803 (−3 vs 123,806) | **Ertuğrul Özer** −2 on `scored_0242` −2; **sefacicek46 (notebook output)** −1 on `scored_0071` |
+| v279 | 123,806 (−3 vs 123,809) | **Ertuğrul Özer** −2 on `scored_0588` −2; **wilan** −1 on `scored_0083` |
+| v278 | 123,809 (−1 vs 123,810) | **goodpjw2008
+
+=== CELL 2 (markdown) ===
+<a id="frontier"></a>
+## 1 · Frontier: replay every attached bank, keep the shortest valid program
+
+=== CELL 3 (code) ===
+import csv, json, collections, hashlib
+from pathlib import Path
+import numpy as np, matplotlib.pyplot as plt
+csv.field_size_limit(1 << 30)
+INPUT = Path('/kaggle/input')
+puz_path = next(p for p in INPUT.rglob('puzzles.csv') if 'santa-2026' in str(p))
+P = {r['id']: dict(starts=json.loads(r['starting_values']), targets=json.loads(r['targets']),
+                   limit=int(r['value_limit']), R=int(r['registers'])) for r in csv.DictReader(open(puz_path))}
+
+def replay(p, prog):
+    """Length of a valid program; raises ValueError otherwise (competition rules)."""
+    if not isinstance(prog, list) or len(prog) > 4096: raise ValueError('length')
+    R = p['R']; regs = list(p['starts']) + [None] * (R - len(p['starts'])); seen = set(p['starts'])
+    for k, ins in enumerate(prog):
+        if not (isinstance(ins, list) and len(ins) == 4): raise ValueError(f'{k}: malformed')
+        op, i, j, d = ins
+        for r in (i, j, d):
+            if type(r) is not int or not 0 <= r < R: raise ValueError(f'{k}: bad register')
+        a, b = regs[i], regs[j]
+        if a is None or b is None: raise ValueError(f'{k}: empty register')
+        if op == '+': v = a + b
+        elif op == '-': v = a - b
+        elif op == '*': v = a * b
+        elif op == '/':
+            if a % b: raise ValueError(f'{k}: inexact division')
+            v = a // b
+        else: raise ValueError(f'{k}: bad op')
+        if not 1 <= v <= p['limit']: raise ValueError(f'{k}: out of range')
+        regs[d] = v; seen.add(v)
+    if set(p['targets']) - seen: raise ValueError('missing target')
+    return len(prog)
+
+best, holder = {}, {}
+for path in sorted(INPUT.rglob('*.csv')):
+    if path.name in ('puzzles.csv', 'practice_puzzles.csv', 'sample_submission.csv'): continue
+    try:
+        rd = csv.DictReader(open(path))
+        if not rd.fieldnames or not {'id', 'program'} <= set(rd.fieldnames): continue
+        for r in rd:
+            k = r['id']
+            if k not in P: continue
+            try: prog = json.loads(r['program']); n = replay(P[k], prog)
+            except Exception: continue
+            if k not in best or n < len(best[k]): best[k] = prog; holder[k] = path.parent.name
+    except Exception: continue
+assert len(best) == 1000
+PUBLIC_TOTAL = sum(replay(P[k], best[k]) for k in P)
+print(f'public frontier (all attached banks): {PUBLIC_TOTAL:,}')
+OURS = {}   # programs found by our own re-search of freshly changed puzzles
+for k, prog in OURS.items():
+    n = replay(P[k], prog)
+    if n < len(best[k]):
+        print(f'  ours: {k} {len(best[k])} -> {n}'); best[k] = prog; holder[k] = 'ours'
+EXTRA = {}   # public programs newer than the attached datasets, with their source
+for k, e in EXTRA.items():
+    n = replay(P[k], e['prog'])
+    if n < len(best[k]):
+        print(f"  embedded: {k} {len(best[k])} -> {n}  ({e['source']})"); best[k] = e['prog']; holder[k] = e['source']
+TOTAL = sum(replay(P[k], best[k]) for k in P)
+with open('submission.csv', 'w', newline='') as f:
+    w = csv.writer(f); w.writerow(['id', 'program'])
+    for k in P: w.writerow([k, json.dumps(best[k], separators=(',', ':'))])
+chk = {r['id']: json.loads(r['program']) for r in csv.DictReader(open('submission.csv'))}
+assert sum(replay(P[k], chk[k]) for k in P) == TOTAL
+print(f'frontier: {TOTAL:,} instructions — submission.csv written and re-verified')
+
+=== CELL 4 (markdown) ===
+<a id="who"></a>
+## 2 · Who holds the frontier
+Asterios Panoras' `best_programs.csv` records the original author of every program. Below: the authors holding the most puzzles, and how the frontier splits by puzzle size.
+
+=== CELL 5 (code) ===
+src_file = next(p for p in INPUT.rglob('best_programs.csv') if 'elf-programs-and-experiments' in str(p))
+rows = {r['id']: r for r in csv.DictReader(open(src_file))}
+author = {k: (rows[k].get('source') or '?').split(',')[0].strip() for k in P}
+size = {k: len(best[k]) for k in P}
+bucket = lambda n: '<60' if n < 60 else '60-119' if n < 120 else '120-179' if n < 180 else '180-239' if n < 240 else '240+'
+B = ['<60', '60-119', '120-179', '180-239', '240+']
+top = [a for a, _ in collections.Counter(author.values()).most_common(8)]
+fig, ax = plt.subplots(figsize=(12, 4.2)); left = np.zeros(len(B))
+pal = plt.cm.tab10.colors
+for i, a in enumerate(top + ['others']):
+    v = np.array([sum(1 for k in P if bucket(size[k]) == b and ((author[k] == a) if a != 'others' else author[k] not in top)) for b in B], float)
+    ax.barh(B, v, left=left, color=pal[i % 10] if a != 'others' else '#cccccc', label=a); left += v
+ax.set_xlabel('puzzles'); ax.set_title('Frontier program authors by puzzle size (instructions)', loc='left', weight='bold')
+ax.legend(ncol=3, fontsize=8, loc='lower right'); ax.invert_yaxis(); plt.tight_layout(); plt.show()
+for a, n in collections.Counter(author.values()).most_common(10): print(f'{n:4d}  {a}')
+
+=== CELL 6 (markdown) ===
+<a id="atlas"></a>
+## 3 · Register atlas: how full are the 48 registers?
+For every program we follow each produced value from the step that writes it to the last step that reads it. At step *t* the occupancy is the number of values still needed later plus the value being written. A program is valid only if this never exceeds 48. **A program at 48 has no spare register anywhere in its peak.**
+
+=== CELL 7 (code) ===
+def occupancy(p, prog):
+    """per-step register occupancy (values alive across the step + the new one)"""
+    R = p['R']; writer = list(range(-len(p['starts']), 0)) + [None] * (R - len(p['starts']))
+    last = {}; n = len(prog)
+    for t, (op, i, j, d) in enumerate(prog):
+        for r in (i, j): last[writer[r]] = t
+        writer[d] = t
+    delta = np.zeros(n + 2, int)
+    for w, l in last.items():
+        dfn = w if w >= 0 else -1
+        if l > dfn + 1: delta[dfn + 1] += 1; delta[l] -= 1
+    return np.cumsum(delta)[:n] + 1
+
+peak = {k: int(occupancy(P[k], best[k]).max()) for k in P}
+at48 = [k for k in P if peak[k] >= 48]
+print(f'programs whose peak occupancy is exactly 48: {len(at48)} of 1000 '
+      f'({sum(size[k] for k in at48):,} of {TOTAL:,} instructions)')
+fig, ax = plt.subplots(1, 2, figsize=(13, 4.3))
+xs = np.array([size[k] for k in P]); ys = np.array([peak[k] for k in P])
+ax[0].scatter(xs, ys, s=8, c=np.where(ys >= 48, '#c0392b', '#2a6fdb'), alpha=.6)
+ax[0].axhline(48, color='#c0392b', lw=1, ls='--'); ax[0].set_xlabel('program length'); ax[0].set_ylabel('peak live registers')
+ax[0].set_title('Peak register pressure vs length', loc='left', weight='bold')
+share = [np.mean([peak[k] >= 48 for k in P if bucket(size[k]) == b]) * 100 for b in B]
+ax[1].bar(B, share, color='#c0392b'); ax[1].set_ylabel('% of puzzles at 48'); ax[1].set_title('Share of puzzles at the register wall', loc='left', weight='bold')
+for i, v in enumerate(share): ax[1].text(i, v + 1, f'{v:.0f}%', ha='center')
+plt.tight_layout(); plt.show()
+
+=== CELL 8 (markdown) ===
+**Reading.** Small programs never come close to 48. Among the long programs (the ones where most of the remaining instructions are), a large share is **exactly at the wall**: a shorter value set may exist but cannot be scheduled. On these puzzles an optimiser that ignores registers will keep proposing shorter sets that are then rejected, which is consistent with the stall we observed in section 6.
+
+=== CELL 9 (markdown) ===
+<a id="wall"></a>
+## 4 · A shorter program that does not fit: `scored_0129`
+
+When we first published this section, the frontier program for `scored_0129` had **256** instructions. Our exact recombination (section 5) proved that a set of only **255 values** suffices to derive every target from the starting values; we found 172 different such sets. Below we verify one of them **live**: every value is derived from earlier values by one operation, and every target is included.
+
+Then we take the best ordering our register scheduler found for it, a simulated annealing over the execution order and the choice of derivation (a op b) for each value (tens of millions of moves), and plot its occupancy. It needs **49 registers at 1 step(s)**. We could not push it to 48, and a register-aware CP-SAT model found no 48-register schedule within 25 minutes either. **This is not a proof of infeasibility**. Treat it as an open challenge: if you can schedule any of these sets into 48 registers, you get `scored_0129` at 255.
+
+> **Update (v21, 5 Dec): the challenge was answered, though not the way we expected.** Ertuğrul Özer's frontier now solves `scored_0129` in **255** instructions, with a **different** 255-value set that fits into 48 registers. It shares at most 231 of its 255 values with any of our 172 sets (computed live below). So the puzzle does allow 255. Our sets were simply the wrong 255 values for 48 registers. We then pooled his program with 40 of our sets and asked CP-SAT for anything shorter: inside that pool **255 is proven optimal**. Take-away for the register wall: *finding a shorter value set is half the job; picking one whose live ranges fit is the other half.*
+
+=== CELL 11 (markdown) ===
+<a id="cpsat"></a>
+## 5 · Exact recombination with CP-SAT
+Pool: the values of several equal-length programs of one puzzle, plus every value that is a pair result of the pool **and** helps derive a pool value (one-level expansion). Variables: `x_v` (value used), `y_t` (derivation a·b=c used) and `pos_v` (step). Constraints: targets used; a used value has exactly one used derivation; a derivation needs its operands to be used and to come earlier. Objective: minimise Σx. We screened the 208 largest puzzles with it (90 s each, up to 40k sampled expansion values): for 18 it **proved** the frontier length optimal within the expanded pool, for 189 it found nothing shorter but could not close the gap in time, and for one (`scored_0129`) it found the shorter 255-value set of section 4. Below it runs on a small puzzle with its own frontier program as the pool (registers are not modelled here; that is exactly the gap of section 4).
+
+=== CELL 12 (code) ===
+try:
+    from ortools.sat.python import cp_model
+except ImportError:
+    import subprocess, sys
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'ortools'], check=False)
+    try: from ortools.sat.python import cp_model
+    except ImportError: cp_model = None; print('ortools could not be installed (internet off?); skipping the demo')
+
+def recombine(p, progs, expand=True, secs=30):
+    st = p['starts']; L = p['limit']; T = set(p['targets']) - set(st)
+    def vals(prog):
+        regs = list(st) + [None] * 48; out = []
+        for op, i, j, d in prog:
+            a, b = regs[i], regs[j]; v = a + b if op == '+' else a - b if op == '-' else a * b if op == '*' else a // b
+            regs[d] = v; out.append(v)
+        return out
+    pool = set().union(*[set(vals(q)) for q in progs]) - set(st)
+    nodes = list(st) + sorted(pool); idx = {v: i for i, v in enumerate(nodes)}; K = len(st)
+    tri = []
+    def ops(a, b):
+        yield '+', a + b; yield '-', a - b; yield '*', a * b
+        if b and a % b == 0: yield '/', a // b
+    for i, a in enumerate(list(nodes)):
+        for j, b in enumerate(list(nodes)):
+            for op, c in ops(a, b):
+                if 1 <= c <= L:
+                    if c in idx and idx[c] >= K and c not in (a, b): tri.append((i, j, idx[c], op))
+    if expand:   # one-level expansion: w = a.b (pool) that also helps derive a pool value c = w.d
+        base = list(nodes); pr = collections.defaultdict(list)
+        for i, a in enumerate(base):
+            for j, b in enumerate(base):
+                for op, c in ops(a, b):
+                    if 1 <= c <= L and c not in idx: pr[c].append((i, j, op))
+        for ci in range(K, len(base)):
+            c = base[ci]
+            for di, d in enumerate(base):
+                for w, op, left in ((c - d, '+', 1), (c + d, '-', 1), (d - c, '-', 0), (c // d if c % d == 0 else 0, '*', 1)):
+                    if w in pr:
+                        if w not in idx:
+                            idx[w] = len(nodes); nodes.append(w)
+                            for (i, j, o2) in pr[w]: tri.append((i, j, idx[w], o2))
+                        tri.append((idx[w], di, ci, op) if left else (di, idx[w], ci, op))
+    m = cp_model.CpModel(); N = len(nodes)
+    x = [1] * K + [m.NewBoolVar('') for _ in range(K, N)]
+    pos = [0] * K + [m.NewIntVar(1, N, '') for _ in range(K, N)]
+    der = collections.defaultdict(list)
+    for (i, j, c, op) in tri:
+        y = m.NewBoolVar(''); der[c].append(y)
+        for o in {i, j}:
+            if o >= K: m.AddImplication(y, x[o]); m.Add(pos[c] > pos[o]).OnlyEnforceIf(y)
+    for v in range(K, N):
+        if nodes[v] in T: m.Add(x[v] == 1)
+        if der[v]: m.Add(sum(der[v]) >= 1).OnlyEnforceIf(x[v])
+        else: m.Add(x[v] == 0)
+    hv = {v: t + 1 for t, v in enumerate(vals(progs[0]))}   # hint: the first program of the pool
+    for v in range(K, N):
+        m.AddHint(x[v], 1 if nodes[v] in hv else 0)
+        if nodes[v] in hv: m.AddHint(pos[v], hv[nodes[v]])
+    m.Minimize(sum(x[K:])); s = cp_model.CpSolver(); s.parameters.max_time_in_seconds = secs; s.parameters.num_workers = 4
+    r = s.Solve(m)
+    return N - K, len(tri), s.StatusName(r), s.ObjectiveValue(), s.BestObjectiveBound()
+
+if cp_model:
+    k = 'scored_0100'
+    nv, nt, status, obj, bound = recombine(P[k], [best[k]], expand=True, secs=30)
+    print(f'{k}: frontier {len(best[k])} | pool {nv} values, {nt} triples | CP-SAT {status}: {obj:.0f} (lower bound {bound:.0f})')
+    print('-> nothing s
+
+=== CELL 13 (markdown) ===
+<a id="neg"></a>
+## 6 · What did not work (negative results)
+
+About a day of one 16-core laptop CPU went into trying to beat the converged frontier. None of the following produced a shorter **valid** program:
+
+| What we tried | Result |
+|---|---|
+| goodpjw2008's `triwalk` restarted from ~12k equal-length plateau variants, from older public lineages, and from value-set **unions of two programs** (crossover) | 0 in ≈40 core-hours |
+| prvsiyan's value-DAG LNS, one full pass; Atakan Aldemir's `multiplier_frontier` / `interface_closure` on our variants | 0 (~5,000 puzzle-runs) |
+| Exhaustive single-value and pair "cone" rebuilds with ≤3 new values (meet-in-the-middle) | 0, **even on the 20-Nov frontier**: the gains of the last weeks were global rewrites |
+| triwalk with the register limit lifted to 1,000 (4 large puzzles) | 0: on those puzzles the value-set search itself is converged |
+| CP-SAT exact recombination (section 5) on the 208 largest puzzles, 90 s each | 18 proven optimal within the pool, 189 nothing shorter found (not proven), 1 shorter set (`scored_0129`) that does not fit into 48 registers |
+| Removing the only recomputation left in the frontier (`scored_0470`) | ≥ 7 register-steps over the limit: the recomputation is very likely necessary |
+
+**Where we would look next:** register-aware search on the puzzles that sit at 48 (section 3), e.g. a value-set annealer whose acceptance includes a cheap live-register bound, instead of scheduling only after a shorter set is found.
+
+=== CELL 14 (markdown) ===
+<a id="credits"></a>
+## Credits and thanks 🙏
+
+All programs in `submission.csv` are public work of this community. **Thank you:**
+* **Asterios Panoras**: [santa-2026-elf-programs-and-experiments](https://www.kaggle.com/datasets/asteriospanoras/santa-2026-elf-programs-and-experiments) (curated frontier with per-program authors) and the series *How We Reached Here*.
+* **Ertuğrul Özer**: [santa-2026-verified-programs](https://www.kaggle.com/datasets/ozertuu/santa-2026-verified-programs) and *Verified Frontier*, holder of most large puzzles.
+* **goodpjw2008**: [santa-2026-dag-lns-programs](https://www.kaggle.com/datasets/goodpjw2008/santa-2026-dag-lns-programs) and the `triwalk` engine (*Triwalk Live Annealing*).
+* **Ishan Karnick**: [santa-2026-frontier-programs](https://www.kaggle.com/datasets/ishankarnick/santa-2026-frontier-programs).
+* The authors of the latest steps to this score: **Muhammad Hafiz** (`scored_0015`, `scored_0802`), **CYPHERION** (`scored_0444`), **Ertuğrul Özer** (12 puzzles to 125,233), **goodpjw2008** (`scored_0895`, `scored_0924`, `scored_0960`, `scored_0528`, `scored_0159`), **Hillside Collective** (`scored_0281`), **奶龙 / dennis6886** (`scored_0698`), and everyone in the provenance table of section 2: Pardheev Krishna, wilan, Elias T.-H. Shieh, E-Max AI, konbu17, Ross Wade, Hillside Collective, Pratham Jain, ByteTraveller, Victor Barbarich, Sefa Çiçek, Kaliden Aiarys, Wang Jakie, Tony Li, prvsiyan, Atakan Aldemir, alex chilton, and Evgenii Dvorkin (*Inside the Elf's Calculator*).
+
+Our own code here (referee, register atlas, CP-SAT recombination, the `scored_0129` data) is released under Apache 2.0. Our companion notebook with the plain reproduction is [Verified Reproduction](https://www.kaggle.com/code/jinusun/santa-2026-lb-125-259-verified-reproduction).

@@ -1,0 +1,508 @@
+{
+  "result": "LOCAL_PASS_TARGET_MISSED",
+  "winner": "output",
+  "measured_score": 70177.21589130531,
+  "inputs": 3133452,
+  "invsqrt_kmb_sha256": "cd9f73054d9db77a718b31c77c976457ea391addcadf9182a90d8d7535513f23",
+  "invsqrt_kmx_sha256": "69dbc933a63626349b2c3b4f8afae54f53eaa647231bc143e57e20253126ce7c",
+  "source_zip_sha256": "c590a5d5247cdf09c0370dd9a53abd3bf7e1af5e7d8579ff34c430acc663c68f",
+  "source_license": "Apache-2.0",
+  "competitor_circuit_or_table_inputs": false,
+  "regenerated_from_empty_extraction": true,
+  "exact_dossier_pair_models": "numeric only",
+  "emitted_correction": "signed midpoint parity polynomial with successive carry lifts",
+  "comparisons": [
+    {
+      "threshold": 62965.17,
+      "met": false,
+      "gap": 7212.045891305315
+    },
+    {
+      "threshold": 58597.44,
+      "met": false,
+      "gap": 11579.775891305311
+    },
+    {
+      "threshold": 55500,
+      "met": false,
+      "gap": 14677.215891305314
+    }
+  ],
+  "official": {
+    "status": "NOT_TRIGGERED",
+    "reason": "No verified vqk score below 62965.17",
+    "salt_runs": 0,
+    "verified_shots": 0,
+    "verifier_sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a"
+  },
+  "uploaded": false,
+  "tools": [
+    {
+      "name": "verify_submission_invsqrt.py",
+      "sha256": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a"
+    },
+    {
+      "name": "kickmix.so",
+      "sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e"
+    },
+    {
+      "name": "qhdl_alloutcome.py",
+      "sha256": "e74e116f2a1e6ba7ffc041ba1158df1287ce9c337c0a7413f1df9d7b8acc8e6d"
+    },
+    {
+      "name": "qhdl_bitsim.py",
+      "sha256": "405ca6f32a3209778f9ad6a292dd38269f7cc62c42f8005bbde433face6801d5"
+    },
+    {
+      "name": "vqk",
+      "sha256": "15bdb6237c892b69782fcc5895b36ac934071a0350fb035dbe8234a0eaad0a99"
+    }
+  ],
+  "builds": {
+    "output": {
+      "folder": "output",
+      "parameters": {
+        "m": 7,
+        "L": 8,
+        "g": 1,
+        "cb": 6,
+        "off": -3,
+        "neg": 1,
+        "rule": 0,
+        "f1": 5,
+        "f2": 2,
+        "off2": 0,
+        "main": 9,
+        "pre": 0,
+        "code": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "mid": 11,
+        "parity": 1255
+      },
+      "qubits": 36,
+      "kmx_sha256": "69dbc933a63626349b2c3b4f8afae54f53eaa647231bc143e57e20253126ce7c",
+      "kmb_sha256": "cd9f73054d9db77a718b31c77c976457ea391addcadf9182a90d8d7535513f23",
+      "vqk": {
+        "status": "PASS",
+        "score": 70177.21589130531,
+        "shots": 3133452,
+        "failed_shots": 0,
+        "threads": 2,
+        "shots_per_input": 1,
+        "toffoli_mean": 1708.756572304283,
+        "phase_margin": 33402005,
+        "max_error_ratio": 0.9997232346001544
+      },
+      "qhdl_alloutcome": {
+        "verdict": "EQUIVALENT_ON_ACTIVATING_SAMPLES",
+        "rows": 3133452,
+        "uncovered_targets": 0,
+        "skipped": 0,
+        "peak_rss_kib": 803096
+      },
+      "hmr": {
+        "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin",
+        "measurements": 1420,
+        "residual_signs": 0,
+        "rows": 3133452,
+        "assignments": 248,
+        "clean_scratch": true,
+        "input_restored": true
+      },
+      "post_rewrite_toffoli": {
+        "NORM": {
+          "forward": 51.0,
+          "reverse": 43.25,
+          "expected": 94.25
+        },
+        "ROOT": {
+          "forward": 35.0,
+          "reverse": 35.0,
+          "expected": 70.0
+        },
+        "CENTRE": {
+          "forward": 13.0,
+          "reverse": 14.5,
+          "expected": 27.5
+        },
+        "DIV1": {
+          "forward": 123.0,
+          "reverse": 133.5,
+          "expected": 256.5
+        },
+        "DIV2": {
+          "forward": 126.0,
+          "reverse": 145.5,
+          "expected": 271.5
+        },
+        "HO": {
+          "forward": 155.0,
+          "reverse": 222.0,
+          "expected": 377.0
+        },
+        "MAIN": {
+          "forward": 186.0,
+          "reverse": 237.0,
+          "expected": 423.0
+        },
+        "END": {
+          "forward": 167.0,
+          "reverse": 22.0,
+          "expected": 189.0
+        }
+      },
+      "analytic_toffoli": 1708.75,
+      "expected_score": 70176.97928835111,
+      "arbitrary_rotations": 33,
+      "direct_t": 4,
+      "rotation_cost": 239.61053578753098,
+      "rotation_lanes": [
+        18,
+        19,
+        26,
+        27
+      ],
+      "affine_equalities": 18,
+      "quadratic_savings": 0,
+      "isolated_rebuild": "byte_identical"
+    },
+    "direct6": {
+      "folder": "direct6",
+      "parameters": {
+        "m": 6,
+        "L": 6,
+        "g": 1,
+        "cb": 8,
+        "off": 1,
+        "neg": 1,
+        "rule": 0,
+        "f1": 5,
+        "f2": 2,
+        "off2": 0,
+        "main": 9,
+        "pre": 0,
+        "code": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "mid": 10
+      },
+      "qubits": 35,
+      "kmx_sha256": "db3cd8ee2ebc28a8263d5c182ef52a92bc93cf94bc3a29fcfd6098ec20ff0cca",
+      "kmb_sha256": "bedf8b7f5ab01ff2e3efe209e906d5638d6a768787cfd864f754aa59033b077f",
+      "vqk": {
+        "status": "PASS",
+        "score": 81913.5866211298,
+        "shots": 3133452,
+        "failed_shots": 0,
+        "threads": 2,
+        "shots_per_input": 1,
+        "toffoli_mean": 2086.745539105115,
+        "phase_margin": 4727439,
+        "max_error_ratio": 0.9999331141926152
+      },
+      "qhdl_alloutcome": {
+        "verdict": "EQUIVALENT_ON_ACTIVATING_SAMPLES",
+        "rows": 3133452,
+        "uncovered_targets": 0,
+        "skipped": 0,
+        "peak_rss_kib": 979860
+      },
+      "hmr": {
+        "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin",
+        "measurements": 1779,
+        "residual_signs": 0,
+        "rows": 3133452,
+        "assignments": 386,
+        "clean_scratch": true,
+        "input_restored": true
+      },
+      "post_rewrite_toffoli": {
+        "NORM": {
+          "forward": 51.0,
+          "reverse": 43.25,
+          "expected": 94.25
+        },
+        "ROOT": {
+          "forward": 27.0,
+          "reverse": 27.0,
+          "expected": 54.0
+        },
+        "CENTRE": {
+          "forward": 14.0,
+          "reverse": 16.5,
+          "expected": 30.5
+        },
+        "DIV1": {
+          "forward": 117.0,
+          "reverse": 125.5,
+          "expected": 242.5
+        },
+        "DIV2": {
+          "forward": 120.0,
+          "reverse": 138.5,
+          "expected": 258.5
+        },
+        "HO": {
+          "forward": 293.0,
+          "reverse": 550.5,
+          "expected": 843.5
+        },
+        "MAIN": {
+          "forward": 167.0,
+          "reverse": 204.5,
+          "expected": 371.5
+        },
+        "END": {
+          "forward": 171.0,
+          "reverse": 21.0,
+          "expected": 192.0
+        }
+      },
+      "analytic_toffoli": 2086.75,
+      "expected_score": 81913.74275245078,
+      "arbitrary_rotations": 33,
+      "direct_t": 4,
+      "rotation_cost": 252.6426500700223,
+      "rotation_lanes": [
+        18,
+        19,
+        26,
+        28
+      ],
+      "affine_equalities": 20,
+      "quadratic_savings": 0,
+      "isolated_rebuild": "byte_identical"
+    },
+    "dd7": {
+      "folder": "dd7",
+      "parameters": {
+        "m": 7,
+        "L": 7,
+        "g": 2,
+        "cb": 6,
+        "off": -1,
+        "neg": 1,
+        "rule": 0,
+        "f1": 5,
+        "f2": 1,
+        "off2": 0,
+        "main": 9,
+        "pre": 0,
+        "code": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "mid": 10
+      },
+      "qubits": 36,
+      "kmx_sha256": "4f4a465c492dc31130c42f90c71db2f6c48dd3d7246d1a670a4e560a05f79d78",
+      "kmb_sha256": "37b9dad9150a035c15f3c2f39f8bad8d0545006832baba788eaaad2495418188",
+      "vqk": {
+        "status": "PASS",
+        "score": 74555.92976513717,
+        "shots": 3133452,
+        "failed_shots": 0,
+        "threads": 2,
+        "shots_per_input": 1,
+        "toffoli_mean": 1826.505697550178,
+        "phase_margin": 18656972,
+        "max_error_ratio": 0.9997404331150599
+      },
+      "qhdl_alloutcome": {
+        "verdict": "EQUIVALENT_ON_ACTIVATING_SAMPLES",
+        "rows": 3133452,
+        "uncovered_targets": 0,
+        "skipped": 0,
+        "peak_rss_kib": 861760
+      },
+      "hmr": {
+        "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin",
+        "measurements": 1538,
+        "residual_signs": 0,
+        "rows": 3133452,
+        "assignments": 292,
+        "clean_scratch": true,
+        "input_restored": true
+      },
+      "post_rewrite_toffoli": {
+        "NORM": {
+          "forward": 51.0,
+          "reverse": 43.25,
+          "expected": 94.25
+        },
+        "ROOT": {
+          "forward": 35.0,
+          "reverse": 35.0,
+          "expected": 70.0
+        },
+        "CENTRE": {
+          "forward": 13.0,
+          "reverse": 14.5,
+          "expected": 27.5
+        },
+        "DIV1": {
+          "forward": 123.0,
+          "reverse": 133.5,
+          "expected": 256.5
+        },
+        "DIV2": {
+          "forward": 121.0,
+          "reverse": 133.5,
+          "expected": 254.5
+        },
+        "HO": {
+          "forward": 191.0,
+          "reverse": 317.75,
+          "expected": 508.75
+        },
+        "MAIN": {
+          "forward": 186.0,
+          "reverse": 237.0,
+          "expected": 423.0
+        },
+        "END": {
+          "forward": 169.0,
+          "reverse": 23.0,
+          "expected": 192.0
+        }
+      },
+      "analytic_toffoli": 1826.5,
+      "expected_score": 74555.72465333078,
+      "arbitrary_rotations": 33,
+      "direct_t": 4,
+      "rotation_cost": 243.49235148141045,
+      "rotation_lanes": [
+        18,
+        19,
+        26,
+        27
+      ],
+      "affine_equalities": 19,
+      "quadratic_savings": 0,
+      "isolated_rebuild": "byte_identical"
+    },
+    "dd6": {
+      "folder": "dd6",
+      "parameters": {
+        "m": 6,
+        "L": 7,
+        "g": 1,
+        "cb": 8,
+        "off": 6,
+        "neg": 0,
+        "rule": 0,
+        "f1": 5,
+        "f2": 2,
+        "off2": 0,
+        "main": 9,
+        "pre": 0,
+        "code": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "mid": 10,
+        "change": [
+          1,
+          -1
+        ]
+      },
+      "qubits": 35,
+      "kmx_sha256": "cc553ec08a11130cf85fe2aef53690854c6e069494b3920caa732285e93fed8f",
+      "kmb_sha256": "a3f144d990212555bbef5ce6076d6a05899c3ca52b30c89cab19a5044ae98583",
+      "vqk": {
+        "status": "PASS",
+        "score": 78012.01650588802,
+        "shots": 3133452,
+        "failed_shots": 0,
+        "threads": 2,
+        "shots_per_input": 1,
+        "toffoli_mean": 1980.2463471596182,
+        "phase_margin": 9970972,
+        "max_error_ratio": 0.9999061942286415
+      },
+      "qhdl_alloutcome": {
+        "verdict": "EQUIVALENT_ON_ACTIVATING_SAMPLES",
+        "rows": 3133452,
+        "uncovered_targets": 0,
+        "skipped": 0,
+        "peak_rss_kib": 930204
+      },
+      "hmr": {
+        "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin",
+        "measurements": 1678,
+        "residual_signs": 0,
+        "rows": 3133452,
+        "assignments": 378,
+        "clean_scratch": true,
+        "input_restored": true
+      },
+      "post_rewrite_toffoli": {
+        "NORM": {
+          "forward": 51.0,
+          "reverse": 43.25,
+          "expected": 94.25
+        },
+        "ROOT": {
+          "forward": 27.0,
+          "reverse": 27.0,
+          "expected": 54.0
+        },
+        "CENTRE": {
+          "forward": 8.0,
+          "reverse": 8.0,
+          "expected": 16.0
+        },
+        "DIV1": {
+          "forward": 117.0,
+          "reverse": 125.5,
+          "expected": 242.5
+        },
+        "DIV2": {
+          "forward": 120.0,
+          "reverse": 138.5,
+          "expected": 258.5
+        },
+        "HO": {
+          "forward": 272.0,
+          "reverse": 478.5,
+          "expected": 750.5
+        },
+        "MAIN": {
+          "forward": 167.0,
+          "reverse": 204.5,
+          "expected": 371.5
+        },
+        "END": {
+          "forward": 171.0,
+          "reverse": 22.0,
+          "expected": 193.0
+        }
+      },
+      "analytic_toffoli": 1980.25,
+      "expected_score": 78012.1443553014,
+      "arbitrary_rotations": 33,
+      "direct_t": 4,
+      "rotation_cost": 247.66841015146832,
+      "rotation_lanes": [
+        18,
+        19,
+        26,
+        28
+      ],
+      "affine_equalities": 20,
+      "quadratic_savings": 0,
+      "isolated_rebuild": "byte_identical"
+    }
+  }
+}

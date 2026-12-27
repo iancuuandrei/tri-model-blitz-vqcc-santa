@@ -1,0 +1,36 @@
+VQCC 33.795 Open Challenge Bundle — Attribution & License Notice
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Original upstream builder acknowledgement (carried first, per upstream NOTICE):
+- Syed Asad Ali is the original builder of the inverse-square-root generator,
+  the DQI decoder generator, and the chemistry loader compiler lineage
+  (VQCC own circuit portfolio, https://www.kaggle.com/datasets/syed3000/vqcc-own-circuit-portfolio, Apache-2.0).
+
+Component Lineages and Credits:
+1. Inverse Square Root (`invsqrt/cleanroom_r24_slot1_r23_7_ch0x3cc3_q36.kmb`, 36Q, 59,357.14 pts):
+   - Clean-room from-source construction (`invsqrt/builder/`) with 33-rotation HiGHS LP angles
+     and prototype `m = 7` `U19` modules (`invsqrt/frontier_m7_u19_wip/`), verified on unmodified
+     `verify_submission_invsqrt.py` over dual salts (100,270,464 shots each, 0 failures).
+   - Upstream portfolio & community lineage: Syed Asad Ali, Team ThemBones, Elias T.-H. Shieh,
+     Aaron Flouro, and contributors.
+2. DQI (`dqi/dqi_m15.kmb.xz`, 900Q, 304.626168 B; plus research artifact `dqi/M28_Q900.kmb.xz`):
+   - `dqi_m15.kmb.xz` (`v72_p14v20_mc49`, `1.165 GB`, `211.9M` ops, `106,026` cbits,
+     `0/102,400` default + `2x 0/4,096` extra salts, `Z_POW = 0`, `leaked_cbits = 0`,
+     raw SHA-256 `a245d193675198e073675895a0bff2b2877d027625ad53ed8438a9f6113d5cb1`) is verified
+     live with Kaggle's unmodified `verify_submission_dqi.py`.
+   - `M28_Q900.kmb.xz` (`304.542759 B` projected over 1,024 shots; `22.16 GiB` / `3.50B` ops raw)
+     is retained as a research artifact alongside algebraic seed pools (`dqi/seeds/`) and
+     projective `GF(8)` SAT-LNS solver (`dqi/tools/gf8_proj_sat_lns.py`).
+   - Upstream portfolio & community lineage: Syed Asad Ali, Tony Li (tonylica),
+     SomeJoint (Agniv Banerjee), David Pilny, Areeb Ali, dennis6886, Konrad, goodpjw2008,
+     kalidenaiarys, Youich Wada, and contributors.
+3. Chemistry (`dfthcsos/`, 405Q, 3,220 CCX/pass, lambda_eff = 46.862516 Ha, 244,111,998.12):
+   - 15 angle-loader circuits (`angle_k_0..14.kmb`) and BLAS-safe float64 `(W, H2_I)` polish
+     (`|1T - 4T| = 7.29e-17`, `e1 = 19.987 mHa`, `e2 = 19.999 mHa`, `E_gap = 3.9148992`),
+     built on Aaron Flouro's `vqcc-33-62172-bundle` (Apache-2.0, 9 unchanged `lb = 4` loaders
+     and base table), goodpjw2008 (`qcc-past-the-one-norm-kink-lb-33-62347`, Apache-2.0),
+     Team ThemBones, Syed Asad Ali, prvsiyan, ozertuu, jinusun, kozykappa, and maoxin123.
+4. Official Competition Verifiers:
+   - Unmodified Google Quantum AI Verifiable Quantum Circuit Compilation verifiers are attached
+     from the competition dataset at runtime and are not redistributed inside this bundle.

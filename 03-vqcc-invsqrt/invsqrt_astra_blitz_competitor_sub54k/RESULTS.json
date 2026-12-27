@@ -1,0 +1,246 @@
+{
+  "output": {
+    "width": 36,
+    "cold_rebuild": "identical KMX, parent KMX, KMB",
+    "sha256": "667c3ff1291485afb7bcbd90338a26480ee393ecff6ab7ec59c3214b6a83525a",
+    "score_one_shot": 92946.44560945118,
+    "expected_toffoli": 2344.5,
+    "angles": 33.0,
+    "margin": 48661761
+  },
+  "q35": {
+    "width": 35,
+    "cold_rebuild": "identical KMX, parent KMX, KMB",
+    "sha256": "f05c812b57ed266d5e731dd31e03d216db760e064dc2d2e825d6649a0c9b92df",
+    "score_one_shot": 122022.31274959083,
+    "expected_toffoli": 3249.0,
+    "angles": 33.0,
+    "margin": 48661761,
+    "qhdl": "EQUIVALENT_ON_ACTIVATING_SAMPLES",
+    "branch_proof": {
+      "domain": 3133452,
+      "measurements": 1402,
+      "conditional_intervals": 84
+    }
+  },
+  "source": {
+    "sha256": "64082211c1c8b1e39919b41c85ed328bcf6aef66514363a76a6742205ea06644",
+    "entries": 68
+  },
+  "official": {
+    "shots": 601622784,
+    "mean": 92946.70138963786,
+    "minimum": 92946.67521421297,
+    "maximum": 92946.74424471032,
+    "mean_toffoli": 2344.5002652642224,
+    "worst_error_ratio": 0.9986953383908955,
+    "below_58597_44": false,
+    "below_54500": false,
+    "below_54000": false,
+    "draws": [
+      {
+        "salt": "inv-blitz-20261226-atlas",
+        "status": "PASS",
+        "score": 92946.67521421297,
+        "toffoli_equivalent": 2581.8520892836937,
+        "toffoli_count": 2344.4995381690865,
+        "max_toffoli_count": 2474,
+        "t_count": 1.0,
+        "rotation_count": 33.0,
+        "rotation_eps": 2.51133142828961e-13,
+        "num_qubits": 36,
+        "reaction_depth": 1552,
+        "num_ops": 27474,
+        "verified_shots": 200540928,
+        "worst_error_over_tolerance": 0.9986953383908955,
+        "worst_x": 869,
+        "circuit_sha256": "667c3ff1291485afb7bcbd90338a26480ee393ecff6ab7ec59c3214b6a83525a"
+      },
+      {
+        "salt": "inv-blitz-20261226-quartz",
+        "status": "PASS",
+        "score": 92946.6847099903,
+        "toffoli_equivalent": 2581.852353055286,
+        "toffoli_count": 2344.499801940679,
+        "max_toffoli_count": 2474,
+        "t_count": 1.0,
+        "rotation_count": 33.0,
+        "rotation_eps": 2.51133142828961e-13,
+        "num_qubits": 36,
+        "reaction_depth": 1552,
+        "num_ops": 27474,
+        "verified_shots": 200540928,
+        "worst_error_over_tolerance": 0.9986953383908955,
+        "worst_x": 869,
+        "circuit_sha256": "667c3ff1291485afb7bcbd90338a26480ee393ecff6ab7ec59c3214b6a83525a"
+      },
+      {
+        "salt": "inv-blitz-20261226-birch",
+        "status": "PASS",
+        "score": 92946.74424471032,
+        "toffoli_equivalent": 2581.854006797509,
+        "toffoli_count": 2344.501455682902,
+        "max_toffoli_count": 2474,
+        "t_count": 1.0,
+        "rotation_count": 33.0,
+        "rotation_eps": 2.51133142828961e-13,
+        "num_qubits": 36,
+        "reaction_depth": 1552,
+        "num_ops": 27474,
+        "verified_shots": 200540928,
+        "worst_error_over_tolerance": 0.9986953383908955,
+        "worst_x": 869,
+        "circuit_sha256": "667c3ff1291485afb7bcbd90338a26480ee393ecff6ab7ec59c3214b6a83525a"
+      }
+    ]
+  },
+  "qhdl": {
+    "legal_inputs": 3133452,
+    "batches": 16,
+    "verdict": "EQUIVALENT_ON_ACTIVATING_SAMPLES"
+  },
+  "branch_proof": {
+    "domain": 3133452,
+    "measurements": 1740,
+    "conditional_intervals": 166
+  },
+  "isolated_32": {
+    "scope": "isolated W and k to phase, arithmetic input oracle, no complete H1 circuit",
+    "domain": 3133452,
+    "peak": 36,
+    "rotation_count": 32,
+    "direct_T": 1,
+    "expected_router_toffoli": 179.0,
+    "min_margin": 108335955,
+    "worst_ratio": 0.9970358711178202,
+    "worst_x": 905,
+    "anchor": 1818153,
+    "rotation_charge": 224.54590007582667
+  },
+  "local_32_deletion_bound": -57713191.09187357,
+  "v30_input_reference": {
+    "file": "invsqrt.kmb",
+    "sha256": "064a11bfb481ac0cfb3edc58b718b83d3b5194c1b5b1aaff5d2207570f2d6beb",
+    "x_count": 3133452,
+    "hmr_symbols": 1261,
+    "measurement_residuals": 0,
+    "registers_restored": true,
+    "qubits": 36,
+    "toffoli_static": 1543,
+    "mean_toffoli": "44437/32",
+    "mean_rotation": "33",
+    "mean_T": "11/2",
+    "min_margin": 44650118,
+    "tightest_x": 366466,
+    "worst_x": 957,
+    "max_error_ratio": 0.9987437422238269,
+    "estimated_mean_cost": 58597.46123399157
+  },
+  "v30_stages": {
+    "norm": {
+      "begin": 0,
+      "end": 620,
+      "static": 46,
+      "expected": 46.0,
+      "hmr": 11
+    },
+    "root": {
+      "begin": 620,
+      "end": 1480,
+      "static": 35,
+      "expected": 35.0,
+      "hmr": 29
+    },
+    "centre": {
+      "begin": 1480,
+      "end": 1740,
+      "static": 9,
+      "expected": 9.0,
+      "hmr": 8
+    },
+    "div1": {
+      "begin": 1740,
+      "end": 5400,
+      "static": 150,
+      "expected": 150.0,
+      "hmr": 135
+    },
+    "div2": {
+      "begin": 5400,
+      "end": 8210,
+      "static": 121,
+      "expected": 121.0,
+      "hmr": 106
+    },
+    "h1": {
+      "begin": 8210,
+      "end": 9100,
+      "static": 56,
+      "expected": 56.0,
+      "hmr": 57
+    },
+    "bm": {
+      "begin": 9100,
+      "end": 11900,
+      "static": 185,
+      "expected": 185.0,
+      "hmr": 153
+    },
+    "end": {
+      "begin": 11900,
+      "end": 13980,
+      "static": 127,
+      "expected": 126.0,
+      "hmr": 58
+    },
+    "bm_back": {
+      "begin": 13980,
+      "end": 21000,
+      "static": 291,
+      "expected": 212.375,
+      "hmr": 265
+    },
+    "h1_back": {
+      "begin": 21000,
+      "end": 23190,
+      "static": 89,
+      "expected": 64.0,
+      "hmr": 84
+    },
+    "div2_back": {
+      "begin": 23190,
+      "end": 26300,
+      "static": 120,
+      "expected": 120.0,
+      "hmr": 104
+    },
+    "div1_back": {
+      "begin": 26300,
+      "end": 31280,
+      "static": 195,
+      "expected": 182.5,
+      "hmr": 176
+    },
+    "centre_back": {
+      "begin": 31280,
+      "end": 31490,
+      "static": 9,
+      "expected": 9.0,
+      "hmr": 7
+    },
+    "root_back": {
+      "begin": 31490,
+      "end": 32340,
+      "static": 35,
+      "expected": 35.0,
+      "hmr": 30
+    },
+    "norm_back": {
+      "begin": 32340,
+      "end": 33447,
+      "static": 75,
+      "expected": 37.78125,
+      "hmr": 38
+    }
+  }
+}

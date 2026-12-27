@@ -1,0 +1,19 @@
+{
+  "base": "76d205b2ea8cdc758aba1a22c326024bcfcbc11d8521f18a13603ed42540f2af",
+  "args": {
+    "rows": 620,
+    "seconds": 1.06,
+    "workers": 3,
+    "rng": 459874
+  },
+  "shards": [
+    "epoch1_0",
+    "epoch1_1",
+    "epoch1_2"
+  ],
+  "commands": [
+    "source env.sh; exec ./clean_anneal \"$b/data/official/puzzles.csv\" 1.06 1 3.6 .018 .35 249372 1 <epoch1_0.jobs >epoch1_0.raw 2>epoch1_0.log",
+    "source env.sh; exec ./clean_anneal \"$b/data/official/puzzles.csv\" 1.06 1 .85 .015 .665 793763 1 <epoch1_1.jobs >epoch1_1.raw 2>epoch1_1.log",
+    "source env.sh; exec ./bridge \"$b/data/official/puzzles.csv\" 1.06 1 185204 <epoch1_2.jobs >epoch1_2.raw 2>epoch1_2.log"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "paths": {
+    "src/output": {
+      "circuit_sha256": "23b2e280683664bd8ab87fcc827eb3d35580c8741c34660968de3bb05966bf14",
+      "kmx_sha256": "7b781874421d3174cddc675620761c0d11d65975f66c973e81c9847378993ce7",
+      "Q": 36,
+      "phase_charge": 234.99139089535612,
+      "stages": {
+        "NORM": 97.0,
+        "ROOT": 70.0,
+        "CENTRE": 18.0,
+        "DIV1": 327.5,
+        "FOLD_K": 13.0,
+        "DIV2": 243.5,
+        "HO": 134.75,
+        "MAIN": 428.5,
+        "END": 138.5
+      },
+      "analytical": 61406.69007223282,
+      "vqk": 61406.664865527884,
+      "failures": 0,
+      "domain": 3133452,
+      "residual_signs": 0,
+      "branch_intervals": 84,
+      "branch_assignments": 208,
+      "margin": 71998893,
+      "measurements": 1263,
+      "arithmetic": 1470.75,
+      "reductions_to_targets": {
+        "61000": 11.296946450911694,
+        "58583.97": 78.40889089535611,
+        "58500": 80.74139089535613,
+        "57500": 108.51916867313392
+      }
+    },
+    "direct/lean": {
+      "circuit_sha256": "d21800aa002270a3fc78ee903dda2e581b2acf74585242cdffbf21b87cf95e28",
+      "kmx_sha256": "d9667723bdef8cef12b3a955fc7dd747193b6789df756c84ee0a131deffb42b7",
+      "Q": 36,
+      "phase_charge": 234.74139089535612,
+      "stages": {
+        "NORM": 97.0,
+        "ROOT": 70.0,
+        "CENTRE": 18.0,
+        "DIV1": 327.5,
+        "DIV2": 250.0,
+        "HO": 173.75,
+        "MAIN": 544.125,
+        "END": 196.0
+      },
+      "analytical": 68800.19007223281,
+      "vqk": 68800.18409224652,
+      "failures": 0,
+      "domain": 3133452,
+      "residual_signs": 0,
+      "branch_intervals": 71,
+      "branch_assignments": 178,
+      "margin": 71998893,
+      "measurements": 1109,
+      "arithmetic": 1676.375,
+      "reductions_to_targets": {
+        "61000": 216.6719464509115,
+        "58583.97": 283.7838908953559,
+        "58500": 286.11639089535595,
+        "57500": 313.8941686731337
+      }
+    },
+    "dd/balanced": {
+      "circuit_sha256": "1fe961605b993897ab3b67341d7d46b845e374f504769498f78ab4b598ad46a0",
+      "kmx_sha256": "26ccdaf027291714ddc01450602a59b4aa3ba6c465b64de762099a2cd6c9f653",
+      "Q": 35,
+      "phase_charge": 248.66841015146832,
+      "stages": {
+        "NORM": 94.25,
+        "ROOT": 54.0,
+        "CENTRE": 16.0,
+        "DIV1": 242.5,
+        "DIV2": 258.5,
+        "HO": 736.875,
+        "FOLD_K": 23.0,
+        "MAIN": 371.5,
+        "END": 164.0
+      },
+      "analytical": 77325.2693553014,
+      "vqk": 77325.0254908669,
+      "failures": 0,
+      "domain": 3133452,
+      "residual_signs": 0,
+      "branch_intervals": 152,
+      "branch_assignments": 382,
+      "margin": 9970972,
+      "measurements": 1674,
+      "arithmetic": 1960.625,
+      "reductions_to_targets": {
+        "61000": 466.4362672943256,
+        "58583.97": 535.4656958657541,
+        "58500": 537.864838722897,
+        "57500": 566.4362672943256
+      }
+    }
+  },
+  "winner": "src/output",
+  "source": "54a3eb120d5f9dd2e3b44cb6a1b60995dc90d9796b07c9d453d18b4fc06556b9",
+  "rebuilds": [
+    {
+      "matched": {
+        "output/invsqrt.kmb": "23b2e280683664bd8ab87fcc827eb3d35580c8741c34660968de3bb05966bf14",
+        "output/invsqrt.kmx": "7b781874421d3174cddc675620761c0d11d65975f66c973e81c9847378993ce7",
+        "output/parent.kmx": "3c5acfcc05bc3e1662e3c6e8f312cbe1629fc49122fb48d6f3803e626e5b505f",
+        "output/stages.json": "d822f343c70e4a1ea8b12cb728ec1112b7fbba5f0bea17f85e0942cdbdeccd6e"
+      },
+      "numpy": "2.4.4",
+      "platform": "win32",
+      "python": "3.13.7"
+    },
+    {
+      "matched": {
+        "output/invsqrt.kmb": "23b2e280683664bd8ab87fcc827eb3d35580c8741c34660968de3bb05966bf14",
+        "output/invsqrt.kmx": "7b781874421d3174cddc675620761c0d11d65975f66c973e81c9847378993ce7",
+        "output/parent.kmx": "3c5acfcc05bc3e1662e3c6e8f312cbe1629fc49122fb48d6f3803e626e5b505f",
+        "output/stages.json": "d822f343c70e4a1ea8b12cb728ec1112b7fbba5f0bea17f85e0942cdbdeccd6e"
+      },
+      "numpy": "2.5.5",
+      "platform": "linux",
+      "python": "3.13.13"
+    }
+  ],
+  "verifier_trigger": 61000,
+  "official_salts_run": [],
+  "uploads": 0,
+  "note": "All scores are local vqk screens. No score met the requested three-salt gate."
+}

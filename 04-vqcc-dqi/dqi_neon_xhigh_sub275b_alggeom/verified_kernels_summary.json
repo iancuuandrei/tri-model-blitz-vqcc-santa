@@ -1,0 +1,41 @@
+{
+  "gf16_inv5": {
+    "field": "GF(16)",
+    "mod": "0x13",
+    "and_gates": 5,
+    "const_free": true,
+    "layer_profile": [
+      1,
+      2,
+      2
+    ],
+    "verified_inputs": 16
+  },
+  "mul36_153": {
+    "field": "GF(2^36)",
+    "irred_over_GF16": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "and_gates": 153,
+    "basis_pairs_verified": 1296
+  },
+  "norm_zero_detector": {
+    "field": "GF(2^24)",
+    "norm_chain": "GF(2^24) -> GF(2^12) -> GF(64) -> GF(8) [3 bits]",
+    "detection_ccx": 2,
+    "uncompute_ccx": 2,
+    "vs_24bit_zero_xor_ccx": 45,
+    "reduction_factor": "11.25x",
+    "verified_samples": 10005,
+    "gf8_image_size": 8
+  }
+}

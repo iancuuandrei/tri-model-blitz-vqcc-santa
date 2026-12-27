@@ -1,0 +1,91 @@
+{
+  "task": "dfthcsos",
+  "wave": 7,
+  "status": "NO SUBMISSION (7-bit two-body gate not met)",
+  "uploaded": false,
+  "reference_npz_sha256": "2ada505cacc8e93e11ecb3415370d9b59934053db882cfef973e05789d7c41da",
+  "continuous_replay_matches_sibling_expected_json": true,
+  "continuous": {
+    "fresh127_9x127x48_mHa": 18.594838034019794,
+    "polished2_9x127x48_mHa": 14.291715893978026,
+    "c45_9x127x45_mHa": 14.831647757922864,
+    "sha256": {
+      "fresh127.npz": "4f85a9d3c9d6f946b5486ac2aae01846cabd7c5e0e7a5a1d3c11d1fbaeb12502",
+      "polished2.npz": "9447133ef7f309b4d352622f068258cf56b34d2e8d6fcf3973db40fe7aa45709",
+      "c45.npz": "c524900b35099193f8175837fab3ae30ad5ee70ec91ccf2106d0bb7d3215a735"
+    }
+  },
+  "sos": {
+    "min_tight_E_gap_before": 4.087402,
+    "after_joint_refit": {
+      "e2_mHa": 14.9662,
+      "E_gap": 3.915323,
+      "pos": 1.6768,
+      "lambda_eff": 46.92883
+    },
+    "file": "work/sos45.npz",
+    "sha256": "b211a6e40d7bd0210651af27aeeccd7cf0b016563f6e7382bbdb3f877027fac1"
+  },
+  "onebody": {
+    "tree": "binomial log-depth on annealed permutation (work/q45b_tree.npy)",
+    "e1_mHa_best": 18.8055,
+    "E_gap": 3.9152,
+    "pos": 1.5941,
+    "lambda_eff": 46.932,
+    "note": "two-body still continuous; greedy stalls at 28.4, SA+W co-adaptation reaches 18.8"
+  },
+  "twobody_qat_mHa": {
+    "nearest_round_refit_floor": [
+      210.0,
+      224.2
+    ],
+    "gls_from_nearest_15_iters": 76.4,
+    "pgls_cheapest_first": {
+      "0.5": 14.5645,
+      "0.83": 19.7206,
+      "0.90": 26.9531,
+      "0.95": 38.4212,
+      "0.98": 50.7923
+    },
+    "pgls_last2pct_exact_round": 207.89,
+    "gls_after_full_round_12_iters": 67.16,
+    "sa_after": 66.97,
+    "pgls_sensitive_first": {
+      "0.05": 43.7553,
+      "0.10": 48.023
+    },
+    "gptq_one_group_after_refit": 28.8067
+  },
+  "public_table_diagnostics_analysis_only": {
+    "weights_free_floor": 19.5959,
+    "noise_pm0.125step": 53.5356,
+    "noise_pm0.5step": 194.2692,
+    "relax_nearest_34_words_refit": 26.642,
+    "gls_recovers": 19.7964,
+    "perturb_5pct_pm1": {
+      "e2": 249.547,
+      "refit": 143.457,
+      "gls_8_iters": 46.712,
+      "sa_10_iters": 59.954,
+      "fixed_weights_small_batch_95_iters": 36.6018,
+      "words_diff_from_public": [
+        1649,
+        4695
+      ]
+    }
+  },
+  "cost_model": {
+    "(9,127,45)": {
+      "T_heur": 6422,
+      "Q": 405,
+      "score_at_4080": 277200000.0,
+      "score_at_3450": 253200000.0
+    },
+    "(9,127,48)": {
+      "T_heur": 6658,
+      "Q": 405,
+      "score_at_4080": 281600000.0
+    },
+    "unplanted_7bit_ccx_per_pass_gl11_general": 4080
+  }
+}

@@ -1,0 +1,70 @@
+--- a/bm.py
++++ b/bm.py
+@@ -81,13 +81,9 @@
+             plus(c, [a] + sub, [b] + win, s)
+             c.xor(s, a, ref)
+             c.xor(b, s, ref)
+-        elif j == 5:
+-            a, b = src[j - 2], src[j - 1]
+-            c.xor(a, s, ref)
+-            plus(c, [ONE] + sub, [b] + win, a)
+-            c.xor(b, ONE, a)
+-            c.xor(a, s, ref)
+         else:
++            # Astra #69. Tail steps 5 and 6 both take the first
++            # discarded divisor digit. Step 5 loses one full carry.
+             if j == 2:
+                 c.x(s)
+             plus(c, sub, win, s if j <= 2 else src[j + low - 1])
+--- a/numeric.py
++++ b/numeric.py
+@@ -28,6 +28,7 @@
+ 
+ 
+ def main(q, u):
++    # Astra #69. The fifth tail step takes the same rounding rule as the sixth.
+     d = 2 * q + 1
+     # Fold all exact prefix steps into a Euclidean quotient and signed residue.
+     v = (1 << 27) + u
+@@ -47,10 +48,8 @@
+             if i == 2
+             else np.where(s == ref, b, a)
+             if i <= 4
+-            else a | (s ^ ref ^ b)
+-            if i == 5
+             else a
+-            if i == 6
++            if i <= 6
+             else (d >> 7) & 1
+         )
+         p = int(i == 7)
+--- a/angles.py
++++ b/angles.py
+@@ -9,10 +9,10 @@
+ from router import observable
+ 
+ # Rows defining the optimal face of the uncomplemented 33-variable fit.
+-# find_support.py rediscovers them by full-domain linear separation.
++# Astra #69. These supports use the retuned fifth tail step.
+ # These are input coordinates only, not precomputed answers or rotations.
+-WITNESS=(183, 698, 1759, 1910, 3667, 174918, 178143, 501761, 1080692, 1231712, 1282638, 1308860, 1363907, 1399750, 1507974, 1581401, 1582984, 1599713, 1739731, 1741612, 1782938, 1823988, 1935743, 2135770, 2191253, 2208741, 2310973, 2383248, 2412709, 2433025, 2598226, 2693328, 2718403, 2738944)
+-BOUNDARY=[(0, 1), (1, 1), (2, -1), (3, -1), (4, -1), (7, -1)]
++WITNESS=(171, 698, 1910, 4471, 54776, 174918, 178143, 336290, 601942, 734725, 940782, 1064960, 1181183, 1257251, 1363907, 1411425, 1459223, 1520636, 1702252, 1970381, 2191253, 2191254, 2208741, 2407768, 2482982, 2494653, 2534107, 2598226, 2633293, 2693328, 2832031, 2923007, 3016151, 3052604)
++BOUNDARY=[(0, -1), (1, 1), (2, -1), (3, -1), (4, -1)]
+ 
+ def solve(A,b):
+     # Fraction-free Bareiss elimination, then rational back substitution.
+--- a/scale.py
++++ b/scale.py
+@@ -13,8 +13,9 @@
+ PRE_STUMP_H0 = (8978335, 19674862)            # (w2_0, La_0): zero leaf on w2_0==0, rank-1 Q on 57 rows
+ PRE_STUMP_H1 = (56611432, 66233041, 27154634) # (L0_base, w2_1, La_1): affine leaf on w2_1==0, rank-1 Q on 56 rows
+ 
+-POST_Q1 = (709372350, 20726635, 1353204199)
+-POST_Q2_L = (1419088529, 1104600191, 813944158)
++# Astra #69. Same (1,3) rank and endpoint, retargeted to the tail-5 word.
++POST_Q1 = (1203308483, 1499788860, 220579636)
++POST_Q2_L = (1462809590, 1365052160, 362454663)
+ 
+ 
+ def _solve_post_q2(bits, q1_terms, target, L_masks):

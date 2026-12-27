@@ -1,0 +1,167 @@
+=== MARKDOWN ===
+# FeMoCo | Seven Swaps Beat Fifteen on Depth
+
+I tried replacing only the seven angle loaders where kirilltym saved a CCX. That kept all **14 Toffoli savings** and cut reaction depth from 1,213 to **1,189** compared with replacing all fifteen. The tradeoff is 76,993 extra instructions. The two versions have the same verified cost because width, Toffolis and effective normalization agree.
+
+| Loaders with my fixed fit | Instructions | Reaction depth | Toffolis |
+|---|---:|---:|---:|
+| Previous release | 459,656 | 1,195 | 12,856 |
+| All fifteen replacements | 302,740 | 1,213 | 12,842 |
+| Seven replacements | 379,733 | 1,189 | 12,842 |
+
+[Run the comparison](#Compare-the-loaders). I submit the shallower mix and repeat its verification with another salt. Depth alone earns no extra points. The weight fit below is unchanged from my [previous notebook](https://www.kaggle.com/sv/388303378).
+
+## Why keep seven weights?
+
+In the original V18 factorization, the first reconstruction error sits just **4e-13 Ha** below its limit. How often does a tiny change to a single weight push it over?
+
+[Run the 70 perturbations](#Stress-seven-weights). I changed one coefficient at a time, in both directions. The original factorization crossed the limit **21 times**. A seven-weight refit crossed it **zero times**. Both use the same 15 angle loaders.
+
+| Fit | Rows that switch partners | Smallest accuracy margin in Ha | Shift of the eigenvalue nearest zero in Ha |
+|---|---:|---:|---:|
+| Starting point | 0 | 3.99e-13 | 0 |
+| Fit the three accuracy targets | 5 | -2.47e-4 | 1.47e-8 |
+| Also preserve assignments | 0 | 9.88e-10 | 3.70e-9 |
+| Also pin one eigenvalue | 0 | 9.88e-10 | 8.22e-13 |
+
+The assignment constraints fix the failed fit. Pinning the eigenvalue cuts its drift by about **4,500 times** while keeping almost the same accuracy margins. The final chemistry cost rises by 0.2444 on a base of 244 million. This tests local sensitivity to rounding. It cannot predict failures on hidden verifier draws.
+---
+## Read the source archives
+
+Use CPU, internet access and the [competition data](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/data). Kaliden Aiarys V18 supplies the starting weights. Mingkang Yan V1 supplies the reference circuits. I compare them with kirilltym V27 at 33.96564. Both decoder and inverse hashes must match across the two circuit sets.
+---
+## Find the competing assignments
+
+The verifier matches 76 orbital rows to eigenvectors of the reconstructed one-body matrix. It maximizes the sum of absolute overlaps, using each eigenvector once.
+
+Forbid one winning pair at a time and solve the assignment again. Every alternative omits at least one such pair. For a close runner-up, enumerate permutations of the rows that moved. This exposes three alternatives, including two that involve rows 7 and 23.
+---
+## Pick seven weights
+
+Model the change in each error, the energy gap, one eigenvalue and three overlap differences. For a normalized eigenvector `v`, the first-order change of its eigenvalue is `v.T @ dH @ v`. I choose the eigenvalue closest to zero because the energy calculation uses absolute eigenvalues and the slope changes at zero.
+
+Each row of the Jacobian describes one of these seven quantities. Normalize the rows, then use pivoted QR to select seven independent columns from existing weights with magnitude above 0.002. Keep the same coordinates for all three fits.
+---
+## What did each constraint buy?
+
+Both errors should decrease by 1e-9 Ha and the gap should increase by 1e-9 Ha. First solve just these three equations. Next ask the winning assignment to gain 2e-6 over each alternative. Finally hold the chosen eigenvalue fixed to first order.
+
+Round each change to a multiple of 1e-12. Recompute the assignment and all three accuracy checks after each fit. A negative margin means rejection. The first fit misses the switch on rows 7, 14, 23, 51 and 73.
+---
+## Stress seven weights
+
+Try seven coordinates, two signs and five magnitudes for each fit. A test fails here if the first error exceeds 0.020 Ha. Each change updates the one-body matrix with a linear term and a quadratic correction. Recompute the eigenvectors and the optimal assignment every time.
+
+For a cross-check, take the largest error at step size 1e-11 for each fit and compare it with the competition's `evaluate_words` calculation. The test only covers these 70 directions and step sizes.
+---
+## Compare the loaders
+
+First check the untouched V27 result. Then keep the NPZ fixed for all three variants. Each batch in the list saves one CCX per traversal. Keep the eight old loaders where the CCX count stayed flat. The verifier measures depth for the entire set, so this test makes no assumption that depths add.
+---
+## Write and reopen the archive
+
+Against Yan V1 check the seven replacements and the NPZ. Against V27 check the eight retained files and the NPZ. Both comparisons use uncompressed member hashes.
+---
+## Optional full circuit checks
+
+Set `run_full_checks` to `True` to rerun the two unchanged circuits. The inverse uses 64 shots at each of 3,133,452 inputs. The decoder uses 102,400 shots. By default I check the inverse against its previously verified hash and the decoder against the published 8,192-shot report.
+---
+## Credits
+
+- Syed Asad Ali, [Own-Circuit Portfolio](https://www.kaggle.com/datasets/syed3000/vqcc-own-circuit-portfolio), Apache 2.0. Original circuit builder.
+- kirilltym, [Seven fewer products V27](https://www.kaggle.com/sv/388253302), Apache 2.0. Seven selected loaders and reference measurements. See `selector-credits.zip` for the upstream notices.
+- Mingkang Yan, [A 26 XOR Mask Transform V1](https://www.kaggle.com/sv/388173161), Apache 2.0. Decoder and baseline archive. The original notices and verification record are in `phase-credits.zip`.
+- banany338, [Shorter coordinate map V44](https://www.kaggle.com/sv/388202882), Apache 2.0. Independent archive comparison.
+
+- Kaliden Aiarys, [Phase Blocks and DQI Sensitivity V18](https://www.kaggle.com/sv/387769943), Apache 2.0. Starting archive, inverse refinement and verification reports.
+- manwithacat, [The Real 150k Was the Friends We Made V343](https://www.kaggle.com/sv/387665213), Apache 2.0. Combined portfolio and component records used by V18.
+- Ertuğrul Özer, [J5 V21](https://www.kaggle.com/sv/388274904) for comparison and [J5 Portfolio V15](https://www.kaggle.com/sv/387656293), Apache 2.0. Chemistry source identified in the portfolio receipt.
+- Atakan Aldemir, [Phase Checks V5](https://www.kaggle.com/sv/388100952), [One Borrowed Qubit V12](https://www.kaggle.com/sv/387025168) and [Phase Checks V2](https://www.kaggle.com/sv/387348467), Apache 2.0. Short loaders, decoder, inverse and verification reports. Original notices and licenses are in `phase-credits.zip`.
+- Vladislav Lavrentev, [15 Loaders V23](https://www.kaggle.com/sv/387115919), Apache 2.0. Decoder reset and cache design used in Phase Checks.
+- lijiancheng123, [33 Rotations V1](https://www.kaggle.com/sv/386942720), Apache 2.0. Inverse used in Phase Checks.
+- maoxin123, [Open Challenge Bundle V2](https://www.kaggle.com/datasets/maoxin123/vqcc-open-challenge-33794-bundle/versions/2), Apache 2.0. M15 and M28 decoder designs.
+- jinusun, [Slack Step and Kink Audit V23](https://www.kaggle.com/sv/387729286), Apache 2.0. Archive comparison.
+- dosssi4nzk, [Verified Quantum Portfolio V5](https://www.kaggle.com/sv/387902122), Apache 2.0. Archive comparison.
+
+The output includes the original LICENSE and full upstream NOTICE, plus a note describing the changes. The original component records are in `source_credits.csv` and `source_receipt.json`.
+
+=== CODE KEY LINES ===
+work = Path(os.environ.get('GAUGE_WORK', '/kaggle/working'))
+input_dir = Path(os.environ.get('GAUGE_INPUT', '/kaggle/input'))
+verifier = next(p for p in input_dir.rglob('verify.py') if p.parent.name == 'dfthcsos')
+if 'GAUGE_INPUT' not in os.environ:
+    url = f'https://www.kaggle.com/api/v1/kernels/output/download_zip/{version}'
+if 'GAUGE_SOURCES' not in os.environ:
+source_files = {
+    "source_receipt.json": "a6d762f6c9015c1d82a23faaa798b5dffc5c849629a10ce0f74e4d2c2b0b7345",
+    "source_credits.csv": "70b51376be6cdca1d95b35c60f669fee5b4d0401d8ea2607a0746fd3e324a952",
+sources = Path(os.environ.get('GAUGE_SOURCES', folder))
+if 'GAUGE_SOURCES' not in os.environ:
+        for name in source_files:
+            archive.extract(name, sources)
+for name, sha in source_files.items():
+    assert digest(sources / name) == sha, name
+baseline = sources / 'submission.zip'
+expected = json.loads((sources / 'manifest.json').read_text())
+reports = json.loads((sources / 'verification.json').read_text())
+required = {'dfthcsos/submission.npz', 'dqi.kmb', 'invsqrt.kmb'}
+required.update(f'dfthcsos/angle_k_{i}.kmb' for i in range(15))
+        if name.startswith('dfthcsos/'):
+for task, name in [('inverse', 'invsqrt.kmb'), ('decoder', 'dqi.kmb')]:
+chemistry = folder / 'dfthcsos'
+if 'GAUGE_SOURCES' in os.environ:
+            if name in keep or name.startswith(('chemistry_credits/', 'inverse_credits/')):
+        if name.startswith('dfthcsos/'):
+assert decoder['circuit_sha256'] == phase_hashes['dqi.kmb']
+assert phase_hashes['invsqrt.kmb'] == '064a11bfb481ac0cfb3edc58b718b83d3b5194c1b5b1aaff5d2207570f2d6beb'
+if 'GAUGE_SOURCES' in os.environ:
+            if name in keep or name.startswith(('chemistry_credits/', 'inverse_credits/')):
+        if name.startswith('dfthcsos/'):
+for task, name in [('dqi', 'dqi.kmb'), ('inverse', 'invsqrt.kmb')]:
+    print(task, report['verified_shots'], 'verified shots in the source report')
+from dfthcsos.scoreinfra import dfthc_math as math
+from dfthcsos.verify import load_inputs, native_inputs, evaluate_words, passes_accuracy, verify
+inputs = load_inputs(chemistry / 'submission.npz')
+with np.load(chemistry / 'submission.npz') as data:
+    x = np.tril(x) + np.tril(x, k=-1).swapaxes(-1, -2)
+print('Original cost', base['lambda_eff'] * 405 * 12856)
+    second = (2 / base['error_2']) * products @ action.reshape(*x.shape[:2], -1).swapaxes(1, 2)
+    scores = abs(o[rows, cols]) - abs(o[rows, options])
+                gap_room=m['E_gap']-3.914898, min_overlap_lead=float(scores.sum(axis=1).min()),
+                cost=m['lambda_eff'] * 405 * 12856)
+            worst, _, pos, delta = max(cases, key=lambda case: case[0])
+old = folder / 'short' / 'dfthcsos'
+new = folder / 'all' / 'dfthcsos'
+control = verify(str(new), salt='')
+assert abs(control['score'] - audit['reports']['chemistry']['score']) < 1e-3
+swaps = [2, 3, 4, 6, 8, 9, 12]
+for i in swaps:
+for label, directory, salt in [('previous', old, ''), ('all', new, ''), ('seven', mix, ''),
+                               ('repeat', mix, 'gauge-independent')]:
+    result = verify(str(directory), salt=salt)
+print('Fit and loaders | operations | depth | Toffolis | cost | shots')
+    print(label, row['num_ops'], row['reaction_depth'], row['toffoli_count'],
+          row['score'], row['verified_shots'])
+assert before['toffoli_count'] - after['toffoli_count'] == 14
+    assert abs(receipts[label]['score'] - after['score']) < 1e-3
+projection = 33.96564 * (control['score'] / after['score'])**(1 / 3)
+print(f'Estimate from the rounded V27 score: {projection:.5f}')
+            if name.startswith('dfthcsos/'):
+                source = member_path.open('rb')
+                source = archive.open(name)
+            with source, out.open(entry, 'w') as stream:
+                copyfileobj(source, stream, length=4 << 20)
+    fit = 'dfthcsos/submission.npz'
+    assert set(changed) == {fit} | {f'dfthcsos/angle_k_{i}.kmb' for i in swaps}
+    for i in swaps:
+        key = f'dfthcsos/angle_k_{i}.kmb'
+proof = dict(archive_sha256=digest(candidate), members=observed, chemistry=receipts,
+             comparison=comparison, estimated_score=projection, ticks=guarded_step.tolist(),
+for name in ['LICENSE', 'source_receipt.json', 'source_credits.csv']:
+    (work / name).write_bytes((sources / name).read_bytes())
+(work / 'NOTICE').write_bytes(notice.encode() + (sources / 'NOTICE').read_bytes())
+    from dqi import verify_submission_dqi as dqi
+    from invsqrt import verify_submission_invsqrt as inverse
+    tasks = [('invsqrt.kmb', inverse, inverse.ProblemSpecInvSqrt.for_n_p(10)),
+             ('dqi.kmb', dqi, dqi.ProblemSpecDQI.benchmark_instance())]
+            print(name, result['status'], result['verified_shots'], result['score'])

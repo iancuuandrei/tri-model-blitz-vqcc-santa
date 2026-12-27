@@ -1,0 +1,21 @@
+--- a/stack/code/confluent_ext.py
++++ b/stack/code/confluent_ext.py
+@@ -707,7 +707,7 @@
+                 # same control in prev_flag on return, paying its mask there.
+                 assert E is None
+                 if a<16:rec['mE'][s+2]=self.hmr_flag(f)
+-                else:E=f
++                else:rec['mE31']=self.hmr_flag(f)
+             # carry <- d/n, W2 <- e/n with one 1/N(n); W1 = n stays the unit
+             rec['d1'][a], rec['d2'][a] = (flip_payment.forward if a<=15 else divide_two)(self.Original, b, W1, carry, W2); b.swap(W1, carry)
+             nv(b, W1, a)
+@@ -809,7 +809,8 @@
+         heads = [km.array([*syndromes[2 * i], *syndromes[2 * i + 1]]) for i in range(33)]
+         extraction = ext.prefix(builder, heads, None, stage=stage)
+         carry = extraction['_wide_carry']
+-        mE31 = ext.hmr_flag(extraction.pop('E'))
++        mE31 = extraction.pop('mE31')
++        assert extraction.pop('E') is None
+         gauge = Tail.gauge_prefix(builder, carry)
+         N, D, endrec = SE.forward(builder, heads, *syndromes[66:70], carry[:12])
+         end_out = (list(N), list(D))

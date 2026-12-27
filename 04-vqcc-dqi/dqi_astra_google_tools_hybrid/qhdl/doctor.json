@@ -1,0 +1,20 @@
+{"claim": "4 of 6 checks ok; warn: workbench, dataset",
+ "tier": "static",
+ "domain": "this machine: engine package, kickmix venv, workbench, dataset, workspace",
+ "evidence": null,
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_google_tools_hybrid/qhdl /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py doctor",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": null,
+ "claim_id": "1b69fff1e6c2",
+ "provenance": "computed",
+ "basis": "file, import and export checks only; no circuit is run",
+ "rows": [
+  {"check": "engine", "status": "ok", "detail": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_google_tools_hybrid/engine/local/kickmix_engine/_engine.abi3.so (7 names imported by __init__.py): all exported (engine ('0.6.0', 4))", "hint": ""},
+  {"check": "kickmix", "status": "ok", "detail": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python: python 3.13.13, kickmix imports", "hint": ""},
+  {"check": "workbench", "status": "warn", "detail": "/mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/external/kickmix-macos/tools/circuit-viewer/workbench", "hint": "clone the kickmix-macos fork (docs/agent-circuit-tools.md)"},
+  {"check": "dataset", "status": "warn", "detail": "/mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/data/vqcc-apache-public-circuits/manifest.csv", "hint": "SHA prefixes will not resolve; pass .kmb paths"},
+  {"check": "work", "status": "ok", "detail": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_google_tools_hybrid/qhdl", "hint": ""}
+ ],
+ "rows_shown": 5,
+ "rows_total": 6,
+ "table": null}

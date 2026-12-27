@@ -1,0 +1,64 @@
+{
+  "coset_multiroot_census_100k": {
+    "V_4": {
+      "coset_size": 4,
+      "num_cosets": 1024,
+      "mean_ge2_cosets": 0.3403,
+      "p_max_ge2": 0.29237,
+      "p_max_ge3": 0.00152,
+      "p_max_ge4": 0.0,
+      "p_max_ge5": 0.0
+    },
+    "V_8": {
+      "coset_size": 8,
+      "num_cosets": 512,
+      "mean_ge2_cosets": 0.7813,
+      "p_max_ge2": 0.55832,
+      "p_max_ge3": 0.01158,
+      "p_max_ge4": 0.00012,
+      "p_max_ge5": 0.0
+    },
+    "V_16": {
+      "coset_size": 16,
+      "num_cosets": 256,
+      "mean_ge2_cosets": 1.6078,
+      "p_max_ge2": 0.82914,
+      "p_max_ge3": 0.05361,
+      "p_max_ge4": 0.00137,
+      "p_max_ge5": 4e-05
+    },
+    "V_32": {
+      "coset_size": 32,
+      "num_cosets": 128,
+      "mean_ge2_cosets": 3.0752,
+      "p_max_ge2": 0.97629,
+      "p_max_ge3": 0.20168,
+      "p_max_ge4": 0.0116,
+      "p_max_ge5": 0.00038
+    },
+    "V_64": {
+      "coset_size": 64,
+      "num_cosets": 64,
+      "mean_ge2_cosets": 5.3865,
+      "p_max_ge2": 0.99953,
+      "p_max_ge3": 0.572,
+      "p_max_ge4": 0.07818,
+      "p_max_ge5": 0.00634
+    }
+  },
+  "algebraic_chien_bounds": {
+    "qrom_35": 143290,
+    "sorted_scan_mux": 1764945,
+    "best_dirty_qroam_K": 13,
+    "best_dirty_qroam_per_root": 1206,
+    "best_dirty_qroam_35_T": 42210
+  },
+  "streaming_chien_floor_Q889": {
+    "baseline_40_T": 44031,
+    "tower_GF4_GF64_W14_T": 43953,
+    "order_independent_6row_W14_floor_T": 43893,
+    "offline_6row_unrestricted_ANDs": 32891,
+    "offline_live_bits_required": 12416,
+    "verdict": "NO streaming Chien circuit at Q <= 889 can beat ~43,900 T without breaking the 11-T/pt direct-sum wall"
+  }
+}

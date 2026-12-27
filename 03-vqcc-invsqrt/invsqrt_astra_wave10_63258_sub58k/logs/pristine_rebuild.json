@@ -1,0 +1,98 @@
+{
+  "source_sha256": "323a945c6a2e00377b6d727e9a44e60ecd5356d45f4ac98f98dc4ee5908a1099",
+  "files": 77,
+  "isolated": true,
+  "products": {
+    "invsqrt.kmb": {
+      "bytes": 203478,
+      "sha256": "a8a82cc40751c48ba2b9dee41b1c0afec36072d2ba099b48a61758239e1773ba",
+      "rebuild_sha256": "a8a82cc40751c48ba2b9dee41b1c0afec36072d2ba099b48a61758239e1773ba"
+    },
+    "invsqrt.kmx": {
+      "bytes": 256366,
+      "sha256": "a1eb329ecc755813243e21deccf35b2dac5662ee47f0ca751ef5607151844956",
+      "rebuild_sha256": "a1eb329ecc755813243e21deccf35b2dac5662ee47f0ca751ef5607151844956"
+    },
+    "parent.kmx": {
+      "bytes": 296529,
+      "sha256": "e192995d7fb8d66bfdfdbe41b18c7ecd3e8ddd44e0ccba7fd6c8e4cece8c8c2d",
+      "rebuild_sha256": "e192995d7fb8d66bfdfdbe41b18c7ecd3e8ddd44e0ccba7fd6c8e4cece8c8c2d"
+    },
+    "stages.json": {
+      "bytes": 3946,
+      "sha256": "4476608cb85195bcb1c9670fae521acca1eddc5d7b9bec6fc68b2a15fc32a886",
+      "rebuild_sha256": "4476608cb85195bcb1c9670fae521acca1eddc5d7b9bec6fc68b2a15fc32a886"
+    }
+  },
+  "runs": [
+    {
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'.');sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__')",
+        "rebuild.py",
+        "manifest"
+      ],
+      "status": 0,
+      "stdout": "MANIFEST.sha256 OK\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'.');sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__')",
+        "verify_logic.py"
+      ],
+      "status": 0,
+      "stdout": "Prefix bins 22853\nCarry exceptions checked separately against the full domain [253056 253057 253184]\nSigned lift checked 523267 words in each direction\none product after 27 trials\none product after 19 trials\none product after 4 trials\none product after 4 trials\nScale decoding checked all 255 plus both 63-row cofactors\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'.');sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__')",
+        "build.py",
+        "--folder",
+        "output"
+      ],
+      "status": 0,
+      "stdout": "one product after 27 trials\none product after 19 trials\none product after 4 trials\none product after 4 trials\n[('NORM', 22, 34, 51.0, 43.25), ('ROOT', 26, 35, 35.0, 35.0), ('CENTRE', 26, 36, 9.0, 9.0), ('DIV1', 26, 36, 150.0, 166.5), ('DIV1_LOW', 31, 32, 0.0, 21.0), ('DIV2', 29, 36, 122.0, 127.0), ('DIV2_LOW', 31, 31, 0.0, 6.0), ('FOLD_K', 30, 34, 2.0, 16.0), ('FIVE', 29, 36, 46.0, 51.0), ('LIFT', 31, 36, 13.0, 18.25), ('RECOVER', 31, 36, 0.0, 8.5), ('BM_HEAD', 30, 36, 39.0, 44.75), ('BM', 34, 36, 112.0, 152.0), ('BM_TAIL', 34, 36, 37.0, 43.75), ('END', 34, 36, 158.0, 0)] {'digits': 8.0, 'class': 15.0, 'rotations': 118.0, 'unclass': 2.0, 'undigits': 15.0} 1516.0\nsample 0 4 0 rotations 37\nphase mismatches 0 []\nAffine rewrites 6\nQuadratic rewrites {'rank_reductions': [], 'products_saved': 0, 'signs_cancelled': 0}\nbuilt D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_wave10_63258_sub58k\\pristine\\output\\invsqrt.kmx a1eb329ecc755813243e21deccf35b2dac5662ee47f0ca751ef5607151844956 22145\noutput 203478 a8a82cc40751c48ba2b9dee41b1c0afec36072d2ba099b48a61758239e1773ba\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'.');sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__')",
+        "ledger.py",
+        "output"
+      ],
+      "status": 0,
+      "stdout": "one product after 27 trials\none product after 19 trials\none product after 4 trials\none product after 4 trials\n{'kmb_sha256': 'a8a82cc40751c48ba2b9dee41b1c0afec36072d2ba099b48a61758239e1773ba', 'stages': [{'stage': 'NORM', 'peak': 34, 'raw_forward': 51.0, 'raw_reverse': 43.25, 'forward': 51.0, 'reverse': 43.25, 'before': 94.25, 'removed': 0, 'expected': 94.25}, {'stage': 'ROOT', 'peak': 35, 'raw_forward': 35.0, 'raw_reverse': 35.0, 'forward': 35.0, 'reverse': 35.0, 'before': 70.0, 'removed': 0, 'expected': 70.0}, {'stage': 'CENTRE', 'peak': 36, 'raw_forward': 9.0, 'raw_reverse': 9.0, 'forward': 9.0, 'reverse': 9.0, 'before': 18.0, 'removed': 0, 'expected': 18.0}, {'stage': 'DIV1', 'peak': 36, 'raw_forward': 150.0, 'raw_reverse': 166.5, 'forward': 150.0, 'reverse': 161.5, 'before': 316.5, 'removed': 5, 'expected': 311.5}, {'stage': 'DIV1_LOW', 'peak': 32, 'raw_forward': 0.0, 'raw_reverse': 21.0, 'forward': 0.0, 'reverse': 21.0, 'before': 21.0, 'removed': 0, 'expected': 21.0}, {'stage': 'DIV2', 'peak': 36, 'raw_forward': 122.0, 'raw_reverse': 127.0, 'forward': 122.0, 'reverse': 126.0, 'before': 249.0, 'removed': 1, 'expected': 248.0}, {'stage': 'DIV2_LOW', 'peak': 31, 'raw_forward': 0.0, 'raw_reverse': 6.0, 'forward': 0.0, 'reverse': 6.0, 'before': 6.0, 'removed': 0, 'expected': 6.0}, {'stage': 'FOLD_K', 'peak': 34, 'raw_forward': 2.0, 'raw_reverse': 16.0, 'forward': 2.0, 'reverse': 16.0, 'before': 18.0, 'removed': 0, 'expected': 18.0}, {'stage': 'FIVE', 'peak': 36, 'raw_forward': 46.0, 'raw_reverse': 51.0, 'forward': 46.0, 'reverse': 51.0, 'before': 97.0, 'removed': 0, 'expected': 97.0}, {'stage': 'LIFT', 'peak': 36, 'raw_forward': 13.0, 'raw_reverse': 18.25, 'forward': 13.0, 'reverse': 18.25, 'before': 31.25, 'removed': 0, 'expected': 31.25}, {'stage': 'RECOVER', 'peak': 36, 'raw_forward': 0.0, 'raw_reverse': 8.5, 'forward': 0.0, 'reverse': 8.5, 'before': 8.5, 'removed': 0, 'expected': 8.5}, {'stage': 'BM_HEAD', 'peak': 36, 'raw_forward': 39.0, 'raw_reverse': 44.75, 'forward': 39.0, 'reverse': 44.75, 'before': 83.75, 'removed': 0, 'expected': 83.75}, {'stage': 'BM', 'peak': 36, 'raw_forward': 112.0, 'raw_reverse': 152.0, 'forward': 112.0, 'reverse': 152.0, 'before': 264.0, 'removed': 0, 'expected': 264.0}, {'stage': 'BM_TAIL', 'peak': 36, 'raw_forward': 37.0, 'raw_reverse': 43.75, 'forward': 37.0, 'reverse': 43.75, 'before': 80.75, 'removed': 0, 'expected': 80.75}, {'stage': 'END', 'peak': 36, 'raw_forward': 158.0, 'raw_reverse': 0, 'forward': 158.0, 'reverse': 0, 'before': 158.0, 'removed': 0, 'expected': 158.0}], 'endpoint_before_reduction': {'digits': 8.0, 'class': 15.0, 'rotations': 118.0, 'unclass': 2.0, 'undigits': 15.0}, 'expected_toffolis': 1510.0, 'arbitrary_phase_wires': [18, 19, 24, 26], 'rotation_equivalents': 234.49139089535612, 'direct_t': 4, 'expected_score': 62837.69007223282}\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.insert(0,'.');sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__')",
+        "rebuild.py"
+      ],
+      "status": 0,
+      "stdout": "MANIFEST.sha256 OK\nexpected.sha256 OK\n",
+      "stderr": ""
+    }
+  ]
+}

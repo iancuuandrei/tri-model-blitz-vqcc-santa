@@ -1,0 +1,72 @@
+{
+ "task": "invsqrt n_p=10, wave 6: Q34/Q35 width-reduction research and best Q<=35 clean-source circuit",
+ "date": "2026-12-26",
+ "verdict": "Q34/Q35 is not a lever on any known base: the 36th wire is forced by the head of the main division (row 13 needs the full 24-bit remainder), not by carry starvation. Q35 premium >= ~45-60 Tof (break-even with one wire); Q34 loses in every variant.",
+ "head_theorem_all_x": {
+  "implicit_signs_ok": {
+   "rows_16_15_14": "sign(R_17), sign(R_16), sign(R_15) = f(v, top bit of R mod 2^W) for W in 22..24"
+  },
+  "row_13_control_sign_R14": {
+   "W24": "top bit (fits)",
+   "W23": "not a function: 126 colliding keys, 343 inputs, all d=273",
+   "W22": "same 126 collisions"
+  },
+  "row_12_control_sign_R13": {
+   "W23": "top bit (fits)",
+   "W22": "353 colliding keys, 920 inputs, d in {265,273,283,293,303}"
+  }
+ },
+ "mechanisms": {
+  "A_streaming_early_emit": "no peak gain: only the 5 top variable digits (astra y24..y20) are chain functions of (v, next digit) (care 131/135/143/159/191, 1/3/7/15/31 staircase steps); early emission needs the k-router during MAIN where no wire is free",
+  "B_k_fold_d_retire": "k stays 3 wires (second fold [k>=4] precision-free but recovery support 24); d needed in full by every exact row; at END v3|(v2,y19..24), v2|(v1,y18..24) 191 keys, v1|(v0,y17..24) 383 keys, v0 no small support; residual bits r0,r1 are information",
+  "C_direct_1_over_4d_phase_table": "dead: 127 Walsh rotations per k class, 2047 jointly (vs 33 total today); its useful form (top digits = f(d)) is the implicit-digit trick, capped at 3 by the head theorem"
+ },
+ "early_digit_programs": {
+  "y24|y23": 1,
+  "y23|y22": 2,
+  "y21|(v6..v1,y20)": "degree 4, MC in [4,6] (vendor w22 = 6 ANDs, needs 3 clean temporaries)"
+ },
+ "best_q35_circuit": {
+  "file": "circuits/w6_q35_m2.kmx",
+  "kmx_sha256": "18c34b2c52ebf31031f9801d0a230c784854fb1667aecbacbe73e293960d0b73",
+  "vqk_circuit_sha256": "cec6481cb369a9121ec902add0248700e0789be36ba248a6ae7c71169716b136",
+  "num_qubits": 35,
+  "toffoli_count_vqk": [
+   2700.0030152049562,
+   2699.997683385608
+  ],
+  "vqk_score_all_x": [
+   102748.97187798686,
+   102748.78526430967
+  ],
+  "salts": [
+   "",
+   "w6-b"
+  ],
+  "min_margin_units": 62523662,
+  "worst_error_over_tolerance": 0.9984976459283311,
+  "worst_x": 698,
+  "structure": "astra clean-room front + 35-wire HO; 24-wire head with implicit signs; Cuccaro row 13; ~y21 measured after row 13 and rebuilt from (v, ~y20); body rows with two clean carries; astra 36-wire tail; astra 35-wire endpoint",
+  "beats_62965": false,
+  "beats_58597": false,
+  "official_verifier_runs": 0,
+  "reason_no_official": "does not beat 62,965 (certification condition in the brief)"
+ },
+ "references": {
+  "astra_q36": 1797.5,
+  "astra_q35": 2704.0,
+  "v155_q39": 1376.4,
+  "record_dec3_public_q36": 1433.24
+ },
+ "q35_projections": {
+  "this_build_with_end_from_q36_pieces": "not reachable without new small programs: y21 rebuild with 1 clean temporary (alone ~-130), y22 without a temporary at the recode peak, v2 rebuild; with all three ~2270 Tof (~88k)",
+  "fully_engineered_q35_on_astra_base": "~1930 Tof (~75.7k), still above astra's Q36 73.2k",
+  "m6_q35": "roughly Toffoli-neutral vs m7 Q36 (rows -84, HO +60..100): the only width move with a plausible ~1-2% gain"
+ },
+ "kaggle_uploads": 0,
+ "earlier_q35_circuit": {
+  "file": "circuits/w6_q35_m1.kmx",
+  "toffoli": 2714.0,
+  "vqk_score": 103238.5
+ }
+}

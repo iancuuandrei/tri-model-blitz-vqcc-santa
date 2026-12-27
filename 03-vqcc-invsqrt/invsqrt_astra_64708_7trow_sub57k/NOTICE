@@ -1,0 +1,104 @@
+Q36 follow-up from invsqrt_astra_v30killer_q36 (source SHA-256
+b2c8004d8253dbdbe57726b6c977f273d93ab179c7b0260e60e87b192cde6430).
+The signed negative lift and the joint decoder approach were informed by
+invsqrt_astra_64960_to_sub57k (Apache-2.0). Their partial functions
+are regenerated from the arithmetic inputs. No fitted table is imported.
+
+Q36 inverse square root, December 2026. Distributed under Apache-2.0.
+This revision modifies invsqrt_astra_blitz_q36_fusion and its local
+invsqrt_astra_q36_68k_to_sub57k successor. It removes the supplied schedules,
+programs, angle tables and stored cofactor bases. It generates new controls
+from partial truth sets, uses a search for carry schedules, shares phase
+products, and replaces the measurement checker with an independent proof.
+The included source excerpts omit unused upstream tables, special inputs and
+test routines. References to precomputed tables, files, tools and variants
+below belong to upstream notices. No such input data are required here.
+
+Inverse square root continued-root revision for Q = 36
+2026. Apache License, Version 2.0.
+
+This revision modifies the local invsqrt_astra_blitz_q36_fusion generator.
+It changes the triangular correction, divider carry controls, shared inverse
+repairs, classifier interpolation, digit recoding, four-lane phase mapping,
+assembly, binary serialization, proof scripts and source packaging.
+vendor/invsqrt_fc_narrow.py and vendor/invsqrt_fc_kit.py were modified to
+support conditional repayment of shared carry prefixes.
+
+The cofactor basis in analysis/neon_basis.json comes from the local
+invsqrt_neon_m7_u19 high-order SAT work, ho_t12_nets.json, section
+cr_s14_h5_off-2 / c1_undo. The included search and verification code checks
+it anew on this revision and derives its quadratic output forms. The separate
+carry-bound test follows that project's _diag_pass_abc.py. The independent
+binary writer implements the documented Qualtran Kickmix v2 file layout.
+The public model and four-lane notes in the Apache-2.0 jakedamico/vqcc
+research tree informed this implementation. The shreyansh notes supplied
+a comparison only. No competition file is used to generate gates.
+
+The following notice belongs to the inherited generator. Its descriptions
+of variants and earlier experiments apply to the corresponding revisions.
+
+Inverse square root for VQCC Benchmark I, n_p = 10
+2026. Distributed under the Apache License, Version 2.0.
+
+This distribution modifies invsqrt_astra_q36_cleanroom_sub58k from the
+local VQCC research project. Fusion changes include a factored thermometer,
+virtual carry windows, telescoping delta/d, a compiled signed parity expansion,
+packed correction arithmetic, a signed lift, SAT cofactors, a differential
+24-bit divider prefix, mixed carry banks, phase-debt transfer, four-lane
+routing experiments, reversible phase-token shears, angle fitting, branch
+validation and source packaging. The original source notices are retained
+below. The description of the old 35-wire option refers to the parent only.
+
+The local Apache-2.0 invsqrt_opus55_newgen_q35, invsqrt_neon_m7_u19 and
+invsqrt_neon_v155_q35_tools projects supplied design references for the
+butterfly, tapered divisions, differential frames and four-lane router.
+The R31 and R32 scheduler sources in vendor/ are from the same Apache-2.0 v155
+distribution credited below. Precomputed product DAGs are Boolean formulas,
+not per-input answers or fragments read from compiled submission files.
+
+Syed Asad Ali is the original builder of the inverse-square-root generator
+lineage (vqcc-own-circuit-portfolio, Apache-2.0). The complete upstream
+notices and credits supplied with the source distribution are under LICENSES/.
+
+Source components and contributions
+
+* Danish Ali and Team ThemBones, VQCC ThemBones milestone generators, and
+  Quantum 2026, dziyanavalenta/q2026-v155-isr-generator, Apache-2.0.
+  The source archive used by the local research group has SHA256
+  5d34399e677402091cd18505637c88711dcce9a64ad66e594f1dd1e8651ef405.
+  The kit, arithmetic, narrow scheduling, product synthesis, cached carry
+  schedules and Boolean formula JSON under vendor/ are from that lineage.
+  vendor/root.py selects and adapts the root and centring routines.
+  The 26-position reflection schedule and wrap masks use the public
+  generator's arithmetic and the method described in invsqrt_fk_router.py.
+* Jake D'Amico and contributors to jakedamico/vqcc, Apache-2.0. The independent
+  exact arithmetic reference in vendor/imodel.py is their source. Its
+  model.md and row analysis informed the absolute-position continued root,
+  tapered division and measurement accounting. The new implementation clears
+  the reference's exceptional-input table in memory and uses exact normalisation.
+  No scanned high-order table or public netlist enters either generator.
+* The original portfolio, Team ThemBones, maoxin123, Elias T.-H. Shieh,
+  Aaron Flouro, Areeb Ali, Atakan Aldemir, lijiancheng123, goodpjw2008,
+  wellkilo and the other public contributors are acknowledged for the
+  published arithmetic, wire reuse and rotation-fitting research.
+* The Apache-2.0 local invsqrt_neon_q35_deltadiv normaliser was adapted in
+  vendor/norm_root.py. Only its normalisation code is retained. The local
+  invsqrt_astra_q35_deltadiv project supplied the vendor subset and the basis
+  of branches.py and the verification wrapper. The local invsqrt_astra_q35_clean
+  project supplied the fitting code, the complementary-angle idea, and
+  integer inverse and rational dual routines adapted here for the new masks.
+* The new generator implements the encoded scale, absolute root continuation,
+  residual replay, quotient arithmetic, parity-constrained square and cube,
+  carry lift and recovery, top-digit transformations, 35- and 36-wire routing,
+  measured phase repairs, calibration, source-level audit and packaging.
+  No public KMB or KMX data are copied, patched, or read as build inputs.
+
+External test dependencies
+
+* James Barlow, manwithacat/vqcc-tools, Apache-2.0, used through qhdl_bitsim
+  and qhdl_alloutcome. The lifetime and window checks are local implementations.
+* The vqk kit from jakedamico/vqcc uses Google Qualtran and Kickmix.
+* Google's unmodified competition verifier and binary runtime remain separate
+  local dependencies and are not redistributed. Their SHA256 values are
+  pinned in certify.py. NumPy, SciPy, HiGHS and PySAT are separate tools.
+

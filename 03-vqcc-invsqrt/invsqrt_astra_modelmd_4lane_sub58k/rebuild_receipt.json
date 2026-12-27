@@ -1,0 +1,60 @@
+{
+  "result": "PASS",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "interpreter": "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+  "source_zip_sha256": "d2a721c65f7963c5f0661aa7afe73a1e7a5d5b2fd6827bf19f1f48d2dbecc97a",
+  "source_file_count": 73,
+  "extracted_to": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_modelmd_4lane_sub58k\\verified",
+  "identical_files": {
+    "invsqrt.kmb": "7512e3a00f6389b539ffc6880bc86c02e4065d3bd34dd3df1f5d3b8bf7fc3133",
+    "invsqrt.kmx": "30795b9c11c9dedce52fcbd1d4464038d338395553f2308adf87886c59899b36",
+    "parent.kmx": "45549f8611eb5544b9f25ecfb476fa2c283bd672084326cbfc9a192a5ef8cea7",
+    "stages.json": "13b9fd7b63c70c52d66f5da45cce14878bab0e7fa499b0b27c5b24d7eef5c27f"
+  },
+  "commands": [
+    {
+      "args": [
+        "rebuild.py",
+        "manifest"
+      ],
+      "peak_working_set_bytes": 18235392,
+      "elapsed": 0.745857999999771,
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "verify_logic.py"
+      ],
+      "peak_working_set_bytes": 109096960,
+      "elapsed": 1.1675266000002011,
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "build.py",
+        "--folder",
+        "output"
+      ],
+      "peak_working_set_bytes": 57589760,
+      "elapsed": 4.685091600000305,
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "ledger.py",
+        "output"
+      ],
+      "peak_working_set_bytes": 61886464,
+      "elapsed": 1.4127619999999297,
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "rebuild.py"
+      ],
+      "peak_working_set_bytes": 18591744,
+      "elapsed": 0.3196970999997575,
+      "exit_code": 0
+    }
+  ]
+}

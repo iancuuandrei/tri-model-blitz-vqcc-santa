@@ -1,0 +1,157 @@
+{
+  "Clean": {
+    "binary": {
+      "variant": "Clean",
+      "sha256": "d504269242bcf1adac0a273559fffeb4d910abec948908c985bc45b881f30935",
+      "Q": 889,
+      "num_bits": 97541,
+      "highest_index": 97540,
+      "Z_POW": 0,
+      "bytes": 595711190,
+      "ops": 67291403,
+      "S": 70,
+      "E": 4095,
+      "width": 12,
+      "disjoint": true,
+      "raw_T": 326536,
+      "saved": 344,
+      "static_T": 326192
+    },
+    "draws": {
+      "engine": {
+        "shots": 512000,
+        "mean_score": 307150165918.18695,
+        "mean_t": 325943.0872734375,
+        "seconds": [
+          666.8837301820022,
+          243.1491150580041,
+          202.23551836099796,
+          190.16323645100056,
+          310.0025316290048
+        ],
+        "value_errors": 1,
+        "phase_errors": 0,
+        "failed_batches": [
+          {
+            "salt": "council5-55-C",
+            "index": 141,
+            "value": [
+              159
+            ],
+            "phase": []
+          }
+        ],
+        "peak_bytes": 630140928,
+        "cap_bytes": 1610612736
+      },
+      "official": {
+        "shots": 307200,
+        "mean_score": 306868280121.34625,
+        "mean_t": 325943.0675813802,
+        "seconds": [
+          619.7316516420033,
+          586.7962756929992,
+          476.1956092590044
+        ],
+        "value_errors": 0,
+        "phase_errors": 0,
+        "matching_engine_draws": 3,
+        "peak_bytes": 2751832064,
+        "cap_bytes": 3221225472
+      }
+    },
+    "replay": {
+      "shots": 1536,
+      "value_errors": 1,
+      "phase_errors": 0,
+      "historical_wrong_wires": 426
+    }
+  },
+  "Full": {
+    "binary": {
+      "variant": "Full",
+      "sha256": "3f213d07bb4f66ebe2ca5affbf424c6e9f781128fc1c52d3ee083a2d73ff1a6e",
+      "Q": 889,
+      "num_bits": 97541,
+      "highest_index": 97540,
+      "Z_POW": 0,
+      "bytes": 606858425,
+      "ops": 68884618,
+      "S": 70,
+      "E": 4095,
+      "width": 12,
+      "disjoint": true,
+      "raw_T": 326791,
+      "saved": 344,
+      "static_T": 326447
+    },
+    "draws": {
+      "engine": {
+        "shots": 512000,
+        "mean_score": 307690590886.92035,
+        "mean_t": 325918.39667382813,
+        "seconds": [
+          353.93329110599734,
+          214.72848377499758,
+          219.69065440800478,
+          125.38756724300038,
+          137.67442921800102
+        ],
+        "value_errors": 3,
+        "phase_errors": 0,
+        "failed_batches": [
+          {
+            "salt": "",
+            "index": 364,
+            "value": [
+              9
+            ],
+            "phase": []
+          },
+          {
+            "salt": "council5-55-B",
+            "index": 40,
+            "value": [
+              206
+            ],
+            "phase": []
+          },
+          {
+            "salt": "council5-55-D",
+            "index": 101,
+            "value": [
+              154
+            ],
+            "phase": []
+          }
+        ],
+        "peak_bytes": 669626368,
+        "cap_bytes": 1610612736
+      },
+      "official": {
+        "shots": 307200,
+        "mean_score": 307784573311.97675,
+        "mean_t": 325918.43250976567,
+        "seconds": [
+          439.0954463829985,
+          978.8568998480041,
+          408.12270686899865
+        ],
+        "value_errors": 2,
+        "phase_errors": 0,
+        "matching_engine_draws": 3,
+        "peak_bytes": 2751852544,
+        "cap_bytes": 3221225472
+      }
+    },
+    "replay": {
+      "shots": 1536,
+      "value_errors": 1,
+      "phase_errors": 0,
+      "historical_wrong_wires": 426
+    }
+  },
+  "selected": "Clean",
+  "strict_all_green": false,
+  "reason": "Full failed the zero-error promotion gate. Clean still has a native sample error and a separate historical error."
+}

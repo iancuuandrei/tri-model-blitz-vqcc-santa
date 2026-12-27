@@ -1,0 +1,646 @@
+--- a/SOURCES.sha256
++++ b/SOURCES.sha256
+@@ -9,14 +9,14 @@
+ 9cfac34a72e40825ad638ac538ff406081ea00a73a09371dc7adc6cf3536408d  apply_jet.py
+ b9914af8120a5fc5d014ce766130ccbeaeeaaf73f8bd118190719e59499f90e8  audit_calls.py
+ e496cfbe8ad5600f3ef0acce9a64054f6469266b6902ddea7228ecc9d756f310  breakdown.ps1
+-fdb8fe0ab6fde71c9b93481ac08e0e097dff251fe96320630f191e3e21655031  cache11.py
++b9862b3dcac2d16e30801d87d9cff4fc33085cf07ad3d3fb23dfd973f0f31478  cache11.py
+ 1d95e63fe89ee5f10f925ad650c54ae8cee25230b4a1a36657ac2f85e9edd2c0  cache11.rs
+ 8498460c52b4ffa91791fceaf214dbf0fe7ca1d8ebe51b44675e8518438d87c5  charge_trace.py
+ cd5313ae3318f9cfa7bfbf39bac1e9fb55a4e5b4afa3a4012c285a6092c94466  charts.py
+ cd2c21503a524b2b50270a6c50690331deb611230e502031f99eb712a93c13c4  check_polynomials.py
+ 114ccbb70412f2df1fb43b11d07259825d2de6a53973fd3e45d0f347173f63ee  coefficient_replay.py
+ ad0b8dcb1c3f24d3242d816b9d23f8ec626187396172d87d0b2a83f137e17e72  compact19.py
+-5b2f5c4012d4d1e4e176611fa309f8f5c34a9d0d4efee898616086e5ad55d0fc  converter.py
++b9b2699af340955a917c1f30a7ad2f32bbf0b7532667b6de5d64135110f38f88  converter.py
+ 2481a39e364f0bb5ab3f4127df520645efccffc9bca091f1c195099fd0544646  coupled.py
+ 27778828ee6568fd34f9f999a89f1e99a0e72f86a80bd19a2339316b37977be1  dependencies/kickmix-engine/Cargo.lock
+ 387b8a1c5862577470d7a4f7bf03403d19de06c216aae8fecc328569ac670e1c  dependencies/kickmix-engine/Cargo.toml
+@@ -270,16 +270,17 @@
+ 308ade98fb29de02c47bf372c6780253ffef72be6913772aaa8599e0a3d48809  dependencies/kickmix/src/kickmix/util/pop_counter.h
+ c2b38b7aff857d0b25d38014d98a16d562a94120daba67267a0ee997cfc49329  dependencies/kickmix/src/kickmix/util/word_ops.h
+ 4b37acfecfb8d9931c8ee14f0a57a15dd3b84bcdf6d4b2ad9f4364d9f81ce4d2  emit.sh
++2927a8973aacf56ee8ccf9d347f830cf5a9207117ec1c736680cda54a826c68d  emit49.ps1
+ 34273a0cbc1b33e1545d55547a77b413e182d9c6068d7965019a9a6ff930f459  expected.json
+ 325964d249c3707b3514d6c1c2b48b5f70366c9e6967a9ee97453d4fb127d8e5  extract_factor_order.py
+-4f5a76a7f2ddad479f72af58693f48f839876038d2798b8fd76726895cf4c1b3  fused_cell.py
++5bbb76f52bfb988e0a20aaae64d70e1c5a0722d7def780abc56cd87170eb02fd  fused_cell.py
+ 1c716a3a65e57b6ca28b5bb8a229a7f5dedbf65867b7d43de23f3bc9f825fcd5  gap_kernels.py
+ 0adee49170ae597ed5a7df4d4d0df0e495fba49013f6acd9ae6a3f06b9ad4ab4  gf64_layout.json
+ a646b693fae4893c96d689b250f04ded185321f087a158b1d6d1008dec46b7b8  guard_replay.rs
+ a2da7de0a02d19ce67e6ab09dfca2a275adc881f2adef4300ee705fc042adcec  half_search.py
+ ec3187663296bd4f5cb85f5c2a28ef1020bc968b46dd65a39b1b802b3a17b417  head_experiments.py
+ a5a3c92c4564575855b2fd0286dc0a8e73bfe4ea8f438063fa5274cc7d1c01e0  head_probe.py
+-f5695989f8a31c6c66d4c66d6b4b067170849a57ed13959fcdcd96f64697aaac  hoist5.py
++83b2b9b19c660b49de53dc83bdb4664db0d0892da18451b528b4e86333a25ff8  hoist5.py
+ 509a10295b0db8b94d25945edf1c2d38441fe5f94355493a1099aa134e4b16c8  hoist_pa.py
+ a99fba9a6c9112f5205d21f013d0f2024fc5328f7889c2ac449d32cdfb563991  inputs.py
+ 448035db6e47baee735af26889057cbc5752d16a823f69e02feb906d7b07f4fa  instrumentation.py
+@@ -325,6 +326,7 @@
+ 7d192d65de11020aab5ffb26f1fd268f7ac59ca1c1342e16a5fc5bde9903f897  project_guards.py
+ 7028d94050421aae4aeb73acfbb1371d74c1c8aac8a88b0334e5cdad1b46be67  provision.py
+ 0bff3490845bc4911298350550feffaf8e8b148dec31a1c7368f29a94bc4e300  qualify.py
++54477e8ae9540e13a6400b906b34891cec413addd2a294709f27befddf7fe643  r2_early.py
+ b61331561455447eda4284238b714ec771cd2cadf098b752e3a8bd56122e70a2  rebuild.ps1
+ 92c97339997468bbce653bdcee085311072462d88c7a27b5a2b77f1483e75454  reduced17.py
+ 6cfa631b3033614c28b8ffee35d813188f508904e30d036ed995c11d0d50cae5  replay11.py
+@@ -362,7 +364,7 @@
+ 8e792dae5baa829ede18b0282ce09806f849ad7fe2c0baa08f20b848b77f53b7  service_bound.json
+ fdecece3b9621f8995705ae9a8507c807e966fb07ce0b5dbb504d41e3b3db4d7  service_bound.py
+ b6eedf6533bf96806bc56fd0fb782e7d56bcde27b7928f9d1e4a22ed6b032d89  service_certificates.json
+-cd140bafe8491267b0ca9210063bbf29975c8d410582f2ef99961b2d8dfbae49  sites.py
++5eea061d0548cf6bb45e2fe5d746d34018f5b8fdcfd3228f8e8a38e0e711b32c  sites.py
+ 4e22b7567c25d2dc26d7420995f5024dbbafe191ca719afe1d1dfb072c4ef386  smoke.py
+ eed7dc55afa3599f63cce9152a6b7670c11803d847541ecc195ffcd89fdba4a0  source_cache.py
+ e5f4f153f13924c87d862fc6cdf6397678e8b6bde9061cfcf7f433d764df3727  specialize.py
+@@ -371,15 +373,15 @@
+ 20ddce0f363bcf5d6c9c5f4c74238516a2ca8290d3e1412f7f4b383f36a18879  stack/code/andmerge.py
+ d68e8cf0490ada362e2d60530f36d1c945ccf4a2dd4293ade9fffb2c2ecd6c80  stack/code/build_np.py
+ 0749d71eeb7fbb87970d4b3c9212cffb6f7fc7b8bff1606d6bf723cfababc549  stack/code/component.py
+-06cf8b43597caee66ac5eee99ec44387d253ecbdeaa86c26f56aa1b1a09abd52  stack/code/confluent_ext.py
++82f50bf0724bcc11d99ab391bc23c2ba7d38e1a356e4b7a1105397cf4f67bfb6  stack/code/confluent_ext.py
+ 6d39c2917fcea65f633fc52a8361778a82298b0f500b5a12ce5cf7e993dd0c8b  stack/code/converter_hook.py
+ 9f735f1eb6b36d9dd0923fee7ed5c69e09109905dcc03cfd1a2261185d17fa7f  stack/code/endnode.py
+ 6be13e17125b10155976f1a0e98af6eb1bd64a2ef2156b3d66585b3078877926  stack/code/gadget.py
+ f247c9cca967cb74905ab040aba2be0ef4a6d4bfb071d50c1670cd7de5a0ec91  stack/code/gauge_select.py
+-a2f2fa1c427146b19240383ec4f4eba1881eaaa2c0d5bdac3e07fa494717eebb  stack/code/multi_qphase.py
++9970fec7305d631f99fd0cdfa2132a0a3e6c5f4a37a29361b6f0135c6fd35cc9  stack/code/multi_qphase.py
+ 8606e9625734fb0ca0e669ebf4886639ae9e96bb3ea1f5ae0c723f6c5adc2e3d  stack/code/nopark.py
+ bce6ef16c884b64e844a033297edeff47dd290cb91608c4c1fa202aa87c602d2  stack/code/norm_division.py
+-491219638a3f1aee6174ec799995f97b251aca8c783d63fdf56fa327fdf3a467  stack/code/npclose.py
++df41a0555b8cc20361bc08d5d5ca39fbbfbb6f9f806d5271d7db532746bc6419  stack/code/npclose.py
+ 50bd74e927e97d02925b89754628ba08481e8c84f81f09134c2a47768c4efcf2  stack/code/rankmerge.py
+ 5aae96244b350d60c79d0964434c3cfd8a6f9538f30a9a5623775311be3e887b  stack/code/reciprocal_scalar_handoffs.py
+ 8ff3edaf1b8553ee865a0b110e947adfb210d82d7e4ce042e2d7de5f554fb77e  stack/code/retain.py
+--- a/cache11.py
++++ b/cache11.py
+@@ -83,7 +83,12 @@
+             stages[s]+=1
+             break
+     p.dump(report/'certified.json',selected)
+-    if not selected:raise ValueError('no eligible repeated products')
++    if not selected:
++        p.dump(report/'certified.json',[])
++        log['cached']={}
++        p.dump(low,log)
++        print('No verified repeated products. Keeping the unchanged lowered candidate.')
++        return
+     dst=path.with_name('cached.kmb')
+     script='\n'.join(e for s in selected for e in s['edits'])+'\n'
+     ED.edit_file(path,script,dst)
+--- a/converter.py
++++ b/converter.py
+@@ -22,53 +22,9 @@
+ 
+ 
+ def reverse_pair(b,O,s,a,U,V,rec,counts):
+-    """For U=s*u, V=s*v+a*u, first form s*V+a*U=s²*v in characteristic two.
+-    The two divisions by s and s² share the same inverse of norm(s).
+-    HMR masks refer to V, U, s²*v, N*u, N²*v and 1/N respectively.
+-    """
++    from r2_early import sequential
+     A=O.A
+-    assert b.num_allocated_qubits<=865
+-    tensor=A.tensor24(2048)
+-    p=b.alloc_qubits(24)
+-    A.product(b,s,V,p,2048)
+-    A.product(b,a,U,p,2048)
+-    b.swap(V,p)
+-    prior=b.alloc_bits(24)
+-    b.hmr(p,prior)
+-    b.free(p)
+-    old_u=O._adjoint_consume(b,s,U,2048)
+-    sq(b,s)
+-    old_v=O._adjoint_consume(b,s,V,2048)
+-    sq(b,s,True)
+-    inv=O._inverse_norm(b,s,2048)
+-    mu=O._consume_halves(b,inv,U)
+-    sq(b,inv)
+-    mv=O._consume_halves(b,inv,V)
+-    sq(b,inv,True)
+-    im=b.alloc_bits(12)
+-    b.hmr(inv,im)
+-    b.free(inv)
+-    # Repay all measured values in the basis in which they were erased.
+-    phase_product(b,s,V,prior,tensor)
+-    phase_product(b,a,U,prior,tensor)
+-    b.free(prior)
+-    phase_product(b,s,U,old_u,tensor)
+-    b.free(old_u)
+-    sq(b,s)
+-    phase_product(b,s,V,old_v,tensor)
+-    sq(b,s,True)
+-    b.free(old_v)
+-    n=init_norm(b,s[:12],s[12:],2048)
+-    O.Phase12.phase_inverse_twelve_polynomial(b,n,im)
+-    b.free(im)
+-    for word,masks in ((U,mu),(V,mv)):
+-        if word is V:sq(b,n)
+-        for half,m in zip((word[:12],word[12:]),masks):
+-            phase_product(b,n,half,m,kernel(12))
+-            b.free(m)
+-        if word is V:sq(b,n,True)
+-    erase_norm(b,s[:12],s[12:],n,2048)
+-    b.free(n)
++    sequential(b,O,s,a,U,V)
+     A.repay_product_input(b,U,rec[1])
+     A.repay_product_input(b,V,rec[0])
+     counts['shared_terminal']+=1
+--- /dev/null
++++ b/emit49.ps1
+@@ -0,0 +1,55 @@
++# SPDX-License-Identifier: Apache-2.0
++# Derived from #47 rebuild.ps1. Candidate emission only, no verification or submission.
++param(
++ [Parameter(Mandatory)][string]$Data,
++ [Parameter(Mandatory)][string]$WslPython,
++ [string]$Python='python.exe',
++ [string]$CPUs='0,1'
++)
++$ErrorActionPreference='Stop'
++$Data=(Resolve-Path -LiteralPath $Data).Path
++$Python=(Get-Command $Python).Source
++Set-Location -LiteralPath $PSScriptRoot
++New-Item -ItemType Directory -Force -Path tmp,receipts | Out-Null
++if(Test-Path -LiteralPath 'stack\full.kmb'){throw 'Use a fresh extraction.'}
++$env:TMP=$env:TEMP=$env:TMPDIR=Join-Path $PSScriptRoot 'tmp'
++$env:PYTHONDONTWRITEBYTECODE='1'
++$env:PYTHONNOUSERSITE='1'
++$env:PYTHONUTF8='1'
++$env:PYTHONHASHSEED='0'
++$env:OPENBLAS_NUM_THREADS=$env:MKL_NUM_THREADS=$env:OMP_NUM_THREADS='1'
++$env:CUDA_VISIBLE_DEVICES='-1'
++$env:DQI_BASE='0'
++$env:MODE_SCAN='1'
++$env:DQI_TRACE='1'
++$env:WIDTH='889'
++function Invoke-SourceStep([string[]]$Params){
++    & $Python -B limit.py $Python -uB @Params
++    if($LASTEXITCODE){throw "Error at $($Params[0]), exit code $LASTEXITCODE"}
++}
++Invoke-SourceStep @('inputs.py')
++Invoke-SourceStep @('check_polynomials.py')
++Invoke-SourceStep @('provision.py',$Data)
++Invoke-SourceStep @('sat_prove_polarized_gf16_r5.py')
++Invoke-SourceStep @('coefficient_replay.py')
++$env:WSLENV='OFFICIAL/u:PY/u:CPUS/u:WIDTH/u:DQI_TRACE/u:DQI_BASE/u:MODE_SCAN/u:PYTHONHASHSEED/u'
++$env:OFFICIAL='/mnt/'+$Data.Substring(0,1).ToLowerInvariant()+$Data.Substring(2).Replace('\','/')
++$env:PY=$WslPython
++$env:CPUS=$CPUs
++wsl.exe -e bash scope.sh bash -ec 'for check in test_narrow19.py test_fused19.py test_inverse20.py test_reduced17.py test_fused.py test_phase77.py test_retire.py test_lift64.py test_pair67.py test_stream.py test17.py test_hoist5.py; do "$PY" -uB "$check"; done; bash emit.sh'
++if($LASTEXITCODE){throw 'WSL unit checks or emission failed.'}
++Invoke-SourceStep @('local_lower.py','stack')
++& $Python -B limit.py rustc --edition=2021 -O -C codegen-units=1 -o tmp\cache.exe cache11.rs
++if($LASTEXITCODE){throw 'cache compiler'}
++Invoke-SourceStep @('cache11.py')
++Invoke-SourceStep @('audit_calls.py','receipts\accounting')
++Invoke-SourceStep @('sites.py')
++$member=(Get-Content 'stack\lowering.json' -Raw | ConvertFrom-Json).selected
++$resources=[IO.Path]::ChangeExtension($member,'.resources.json')
++$info=Get-Content -LiteralPath $resources -Raw | ConvertFrom-Json
++$raw=Get-Content -LiteralPath 'stack/full.resources.json' -Raw | ConvertFrom-Json
++$actual=(Get-FileHash -LiteralPath $member -Algorithm SHA256).Hash.ToLowerInvariant()
++if ($info.sha256 -ne $actual -or $info.Q -ne 889 -or $raw.static_T -ne 326647) {
++  throw "Candidate accounting mismatch Q=$($info.Q) raw=$($raw.static_T) digest=$actual"
++}
++Write-Host "Candidate only. Output $member static T $($info.static_T) SHA-256 $actual"
+--- a/fused_cell.py
++++ b/fused_cell.py
+@@ -32,54 +32,9 @@
+ 
+ 
+ def reverse_pair_fused0(b, O, s, a, U, V, fused0_masks, counts):
+-    """Identical to converter.reverse_pair except the forward masks are (m_t1=A*Y, m_t2=A*X)
+-    paid via 0-T phase_product(a, V, m_t1) and phase_product(a, U, m_t2) in native_place!
+-    """
+-    from tower_inverse import init_norm, erase_norm
+-    A = O.A
+-    assert b.num_allocated_qubits <= 865
+-    tensor = A.tensor24(2048)
+-    p = b.alloc_qubits(24)
+-    A.product(b, s, V, p, 2048)
+-    A.product(b, a, U, p, 2048)
+-    b.swap(V, p)
+-    prior = b.alloc_bits(24)
+-    b.hmr(p, prior)
+-    b.free(p)
+-    old_u = O._adjoint_consume(b, s, U, 2048)
+-    conv_mod.sq(b, s)
+-    old_v = O._adjoint_consume(b, s, V, 2048)
+-    conv_mod.sq(b, s, True)
+-    inv = O._inverse_norm(b, s, 2048)
+-    mu = O._consume_halves(b, inv, U)
+-    conv_mod.sq(b, inv)
+-    mv = O._consume_halves(b, inv, V)
+-    conv_mod.sq(b, inv, True)
+-    im = b.alloc_bits(12)
+-    b.hmr(inv, im)
+-    b.free(inv)
+-    phase_product(b, s, V, prior, tensor)
+-    phase_product(b, a, U, prior, tensor)
+-    b.free(prior)
+-    phase_product(b, s, U, old_u, tensor)
+-    b.free(old_u)
+-    conv_mod.sq(b, s)
+-    phase_product(b, s, V, old_v, tensor)
+-    conv_mod.sq(b, s, True)
+-    b.free(old_v)
+-    n = init_norm(b, s[:12], s[12:], 2048)
+-    O.Phase12.phase_inverse_twelve_polynomial(b, n, im)
+-    b.free(im)
+-    for word, masks in ((U, mu), (V, mv)):
+-        if word is V:
+-            conv_mod.sq(b, n)
+-        for half, m in zip((word[:12], word[12:]), masks):
+-            phase_product(b, n, half, m, kernel(12))
+-            b.free(m)
+-        if word is V:
+-            conv_mod.sq(b, n, True)
+-    erase_norm(b, s[:12], s[12:], n, 2048)
+-    b.free(n)
++    from r2_early import sequential
++    tensor=O.A.tensor24(2048)
++    sequential(b,O,s,a,U,V)
+     # Pay forward fused0 masks: m_t1 = A*Y (V is now Y), m_t2 = A*X (U is now X), all in native_place!
+     m_t1, m_t2 = fused0_masks
+     phase_product(b, a, V, m_t1, tensor)
+--- a/hoist5.py
++++ b/hoist5.py
+@@ -121,14 +121,18 @@
+         if erase:scale(p1,F.invert(cs));self.sq12(p1)
+     b.x(carry[0]);self.sqrt12(s2)
+     wk=b.alloc_qubits(24)
+-    M=wk[12:];V=[p1,carry[:12],carry[12:],wk[:12]]
++    inf=wk[12:];V=[p1,carry[:12],carry[12:],wk[:12]]
++    make_m(None,inf)
++    M=b1
++    self.sqrt12(M);scale(M,sk1);rootadd(b0,M,1);self.xp(b,s2,b0,M)
++    def toggle(t):add(inf,M,t)
+     for t in (1,2):
+-        T=V[3];make_m(t,M);make_t(t,M,T);share(t,T)
++        T=V[3];toggle(t);make_t(t,M,T);share(t,T)
+         make_v(t,T,M,V[t])
+-        make_t(t,M,T,True);make_m(t,M,True)
+-    make_m(3,M);inplace_t(3,M);share(3,a1);make_v(3,a1,M,V[3])
+-    inplace_t(3,M,True);make_m(3,M,True)
+-    make_m(0,M);inplace_t(0,M);share(0,a1);inplace_v0(a1,M)
++        make_t(t,M,T,True);toggle(t)
++    toggle(3);inplace_t(3,M);share(3,a1);make_v(3,a1,M,V[3])
++    inplace_t(3,M,True);toggle(3)
++    inplace_t(0,M);share(0,a1);inplace_v0(a1,M)
+     c_pa,r,ri=self._pa_coeff
+     lo,hi=self._pa_raw
+     add(a1,hi,c_pa);self.lin(b,lo,r);self.xp(b,p1,lo,hi);self.lin(b,lo,ri)
+@@ -152,7 +156,7 @@
+         add(p1,p0,t);phase_product(b,T,p0,ms[t],K);add(p1,p0,t)
+     pay(a1,3)
+     inplace_t(0,M,True)
+-    inf,T=V[1],V[2];make_m(None,inf)
++    T=V[2]
+     for t in (1,2,3):
+         phase_linear(b,inf,ms[t],[mul(mul(q(0,t),t),1<<j) for j in range(12)])
+     for t in (1,2):
+@@ -160,7 +164,8 @@
+         pay(T,t);pay(T,3)
+         make_t(t,M,T,True);add(inf,M,t)
+     for m in ms.values():b.free(m)
+-    make_m(None,inf,True);make_m(0,M,True)
++    self.xp(b,s2,b0,M);rootadd(b0,M,1);scale(M,F.invert(sk1));self.sq12(M)
++    make_m(None,inf,True)
+     b.free(wk);self.sq12(s2);b.x(carry[0])
+     counts['hoist5']+=1
+ 
+--- /dev/null
++++ b/r2_early.py
+@@ -0,0 +1,134 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Candidate short-pivot macro for #49. Imports are delayed until circuit generation.
++Uses the #47 source's existing quotient and tensor APIs and the regular pivot contract.
++"""
++def short_pivot(ex,heads,carry,a,rec,reverse=False):
++    import confluent_ext as ce
++    import kickmix as km
++    from tower_inverse import phase_product
++    from field_tensor import accumulate_product
++    from polarized_gf16_kernels import jb186_terms_for_pair
++    assert a in (1,2)
++    b=ex.b;A=ex.A;F=ce.F
++    i=2*a-1
++    C,R=heads[i:i+2]
++    p=heads[0]
++    q0=ce._kappa(0)^ce._kappa(a)
++    q1=ce._kappa(1)^ce._kappa(a)
++    nv=ex.RQ.node_view
++    tensor=A.tensor24(2048)
++    def scale(w,x):ex.RQ.public_scale(b,w,x)
++    def invscale(w,x):scale(w,F.invert(x))
++    def const(w,x):
++        for j in range(12):
++            if x>>j&1:b.x(w[j])
++    def mask(w):
++        result=b.alloc_bits(len(w));b.hmr(w,result)
++        return result
++    def product(h,x,z):
++        nv(b,h,a);A.product(b,h,x,z);nv(b,h,a)
++    def pay(h,x,m):
++        nv(b,h,a);phase_product(b,h,x,m,tensor);nv(b,h,a)
++    def joint(j,x,out):
++        h=heads[2*j]
++        entries=jb186_terms_for_pair(ce._kappa(j)^ce._kappa(a),ex.g0(a,j))
++        accumulate_product(b,h,x,km.array([*out,*R]),entries)
++    def shift():
++        ex.sqrt12(C[12:]);b.cx(C[12:],R[:12]);ex.sq12(C[12:])
++    if not reverse:
++        ex.plain_query(p,C,carry,0,a,False)
++        if a==2:
++            ex.plain_query(heads[1],C,carry,1,a,False)
++            ex.plain_query(heads[2],C,carry,1,a,False)
++        rec['d1'][a],rec['d2'][a]=ce.flip_payment.forward(ex.Original,b,C,carry,R)
++        b.swap(C,carry)
++        # C=d/n, R=raw/n, carry=1/n. Its phase is reconstructed below.
++        mG=mask(carry)
++        if a==1:
++            for j in range(12):
++                if q0>>j&1:
++                    b.push_condition(mG[j]);b.neg();b.pop_condition()
++            pay(p,C,mG)
++            ex.b_term(p,C,R,ex.g0(a,0));invscale(R,q0)
++        else:
++            V=carry
++            X=b.alloc_qubits(24)
++            invscale(R,q0);const(V,q1);joint(1,C,V)
++            b.cx(C,X);scale(X,q1);product(heads[1],V,X)
++            ex.a_term(heads[1],V,R);scale(R,q0)
++            ex.b_term(p,X,R,ex.g0(a,0))
++            invscale(R,F.mul(q0,q1))
++            scale(V,q0);b.cz(mG,V);invscale(V,q0);pay(p,X,mG)
++            # Uncompute X and V after their contributions have been used.
++            scale(C,q1);b.cx(C,X);invscale(C,q1)
++            mX=mask(X);pay(heads[1],V,mX);b.free(mX);b.free(X)
++            const(V,q1);mV=mask(V);pay(heads[2],C,mV);b.free(mV)
++        b.free(mG)
++        nv(b,C,a);shift()
++        # The released carry funds the original wide second inverse.
++        b.free(carry)
++        rec['inv2'][a]=ce._w3_pre.gf24_inverse_deferred_169(A,b,R)
++        carry=b.alloc_qubits(24);b.x(carry[0])
++        rec['_wide_carry']=carry
++        ex.lin(b,R,ex.R_ksq);nv(b,R,a)
++        return carry
++    nv(b,R,a);ex.lin(b,R,ex.R_ksqrt)
++    b.x(carry[0]);b.free(carry)
++    ce._w3_pre.gf24_inverse_closed_231(A,b,R)
++    carry=b.alloc_qubits(24)
++    A.repay_source_masks(b,R,rec['inv2'][a])
++    shift();nv(b,C,a)
++    if a==1:
++        scale(R,q0);const(carry,q0);joint(0,C,carry)
++    else:
++        scale(R,q1)
++        V=b.alloc_qubits(24)
++        const(V,q1);joint(1,C,V)
++        scale(C,q1);product(heads[1],V,C)
++        ex.a_term(heads[1],V,R);scale(R,q0)
++        scale(V,q0);b.cx(V,carry);joint(0,C,carry)
++        mV=mask(V);b.cz(mV,carry);pay(p,C,mV);b.free(mV);b.free(V)
++    # carry=G, C=G*Y, R=G*raw. First old-target payment waits for d.
++    tok=rec['d1'][a]
++    oldg=A.inverse_deferred(b,carry)
++    A.repay_source_masks(b,carry,tok.old_source)
++    hy=A.emit_prefix(b,carry,C);hr=A.emit_prefix(b,carry,R)
++    A.repay_product_input(b,R,tok.old_second)
++    A.phase_affine_quotient(b,carry,[(C,hy.old_target_mask),(R,hr.old_target_mask)],A.source_mask(oldg))
++    A.free_source_masks(b,oldg)
++    A.free_product_mask(b,hy);A.free_product_mask(b,hr)
++    if a==1:
++        A.repay_product_input(b,C,tok.old_first)
++        scale(carry,q0);const(carry,1)
++        m=mask(carry);pay(p,C,m);b.free(m)
++    else:
++        scale(carry,q1);m=mask(carry)
++        n1=b.alloc_qubits(24);const(n1,1);product(p,C,n1);invscale(n1,q0)
++        b.cx(C,carry);product(heads[1],n1,carry);invscale(carry,q1)
++        A.repay_product_input(b,carry,tok.old_first)
++        b.cz(m,n1);pay(heads[2],carry,m);b.free(m)
++        scale(carry,q1);b.cx(C,carry)
++        m=mask(carry);pay(heads[1],n1,m);b.free(m)
++        scale(n1,q0);const(n1,1)
++        m=mask(n1);pay(p,C,m);b.free(m);b.free(n1)
++    b.x(carry[0])
++    return carry
++
++def sequential(b,O,s,a,U,V):
++    """The two old forward mask payments remain at the two original call sites."""
++    import npclose
++    from tower_inverse import phase_product
++    assert b.num_allocated_qubits<=865
++    A=O.A
++    mu0=O._adjoint_consume(b,s,U,2048)
++    inv=O._inverse_norm(b,s,2048)
++    old=O._consume_halves(b,inv,U)
++    im=b.alloc_bits(12);b.hmr(inv,im);b.free(inv)
++    phase_product(b,s,U,mu0,A.tensor24(2048));b.free(mu0)
++    A.product(b,a,U,V,2048)
++    # npclose pays the new V mask as s*v. Only the two external payments remain.
++    blank=b.alloc_bits(24);b.bit_store(blank,False)
++    r=A.make_record(b,blank)
++    m=npclose._body(A,b,s,V,r,earlier=(U,old,im))
++    b.free(m);r.closed=True
++
+--- a/sites.py
++++ b/sites.py
+@@ -42,12 +42,12 @@
+ calls=read(st/'calls.json')
+ def counted(token):
+     return sum(x['static_T'] for x in calls if token in x['path'])
+-assert counted('/narrow19 >')==185*19
++assert counted('/narrow19 >')==193*19
+ assert counted('/fresh17 >')==11*17
+ assert counted('/compact19 >')==0
+ assert counted('/reduced17 >')==4*17
+ assert counted('retire_child.py:')==16*2
+-assert stats['transformed_place']==42 and stats['phase77']==14
+-assert read(st/'inverse20.json')=={'6':121,'7':8,'11':2,'12':2}
++assert stats['transformed_place']==44 and stats['phase77']==14
++assert read(st/'inverse20.json')=={'6':127,'7':8,'11':2,'12':2}
+ print('Verified narrow, retained-child and wide reciprocal counts.')
+ 
+--- a/stack/code/confluent_ext.py
++++ b/stack/code/confluent_ext.py
+@@ -688,6 +688,11 @@
+         E = None
+         for a in range(1, 17):
+             s = 2 * a - 1; W1, W2 = words[s], words[s + 1]
++            if a<=2 and CARRY_ERASE:
++                from r2_early import short_pivot
++                carry=short_pivot(self,words,carry,a,rec)
++                stage(f'confluent_prefix_node_{a:02d}')
++                continue
+             if a == 3 and HOIST_NODES: self.hoist_block(words, carry, False)
+             if a in HOIST_NODES and a in ALIGNED:
+                 # lane F_dqi8: PLAIN scale-in at hoisted chart nodes. The driver's fused source cell (source_fusion_native,
+@@ -707,7 +712,7 @@
+                 # same control in prev_flag on return, paying its mask there.
+                 assert E is None
+                 if a<16:rec['mE'][s+2]=self.hmr_flag(f)
+-                else:E=f
++                else:rec['mE31']=self.hmr_flag(f)
+             # carry <- d/n, W2 <- e/n with one 1/N(n); W1 = n stays the unit
+             rec['d1'][a], rec['d2'][a] = (flip_payment.forward if a<=15 else divide_two)(self.Original, b, W1, carry, W2); b.swap(W1, carry)
+             nv(b, W1, a)
+@@ -738,6 +743,12 @@
+             # debts on [head(s+1) = 0] (chain witness z, ripple z): conditional zero phases on the stored head
+             debts = (mz, rec.get('rz', {}).pop(s + 1, None))
+             mz = None
++            if a<=2 and CARRY_ERASE:
++                from r2_early import short_pivot
++                assert debts==(None,None)
++                carry=short_pivot(self,words,carry,a,rec,True)
++                stage(f'confluent_return_node_{a:02d}')
++                continue
+             nv(b, W2, a); self.lin(b, W2, self.R_ksqrt)
+             from norm_zero_payment import at_inverse
+             if a <= 2 and CARRY_ERASE:
+@@ -809,7 +820,8 @@
+         heads = [km.array([*syndromes[2 * i], *syndromes[2 * i + 1]]) for i in range(33)]
+         extraction = ext.prefix(builder, heads, None, stage=stage)
+         carry = extraction['_wide_carry']
+-        mE31 = ext.hmr_flag(extraction.pop('E'))
++        mE31 = extraction.pop('mE31')
++        assert extraction.pop('E') is None
+         gauge = Tail.gauge_prefix(builder, carry)
+         N, D, endrec = SE.forward(builder, heads, *syndromes[66:70], carry[:12])
+         end_out = (list(N), list(D))
+--- a/stack/code/multi_qphase.py
++++ b/stack/code/multi_qphase.py
+@@ -10,35 +10,59 @@
+ from quotient_phase62 import phase_inverse_trace_twelve
+ 
+ def emit(builder,factor,targets,inverse_mask=None):
+- polynomial,_=trace_columns();mus=[]
+- for word,mask in targets:
+-  assert len(word)==len(mask)==len(factor)==12
+-  mu=classical_word(builder);xor_linear(builder,mask,mu,polynomial);mus.append(mu)
+- extra=None
+- if inverse_mask is not None:
+-  extra=classical_word(builder);xor_linear(builder,inverse_mask,extra,polynomial)
+- seen=classical_word(builder,1)
+- for i,((x,_),mu) in enumerate(zip(targets,mus)):
+-  has=classical_word(builder,1);builder.bit_store(has[0],True,control=mu)
+-  pick=classical_word(builder,1)
+-  builder.x(seen);builder.push_condition(has[0]);builder.push_condition(seen[0])
+-  builder.bit_store(pick[0],True)
+-  builder.pop_condition();builder.pop_condition();builder.x(seen);builder.cx(pick,seen)
+-  builder.push_condition(pick[0])
+-  reciprocal,owned=classical_inverse(builder,mu)
+-  classical_scale(builder,x,mu,reciprocal)
+-  for j,((y,_),nu) in enumerate(zip(targets,mus)):
+-   if j!=i:xor_product(builder,y,nu,x)
+-  if extra is not None:builder.cx(extra,x)
+-  phase_inverse_trace_twelve(builder,factor,x)
+-  if extra is not None:builder.cx(extra,x)
+-  for j,((y,_),nu) in reversed(list(enumerate(zip(targets,mus)))):
+-   if j!=i:xor_product(builder,y,nu,x)
+-  classical_scale(builder,x,reciprocal,mu)
+-  for word in owned:builder.free(word)
+-  builder.pop_condition();builder.free(has);builder.free(pick)
+- for mu in mus:builder.free(mu)
+- if extra is not None:
+-  from phase_inverse12 import phase_inverse_twelve_polynomial
+-  builder.x(seen);builder.push_condition(seen[0]);phase_inverse_twelve_polynomial(builder,factor,inverse_mask);builder.pop_condition();builder.free(extra);builder.free(inverse_mask)
+- builder.free(seen)
++    from paired_phase62 import classical_word,classical_inverse,classical_scale,trace_columns
++    from quantum_reciprocal import xor_linear
++    from tower_inverse import xor_product
++    from quotient_phase62 import phase_inverse_trace_twelve
++    assert len(targets)>=1 and len(factor)==12
++    polynomial,_=trace_columns()
++    words=[];mus=[]
++    for word,mask in targets:
++        assert len(word)==len(mask)==12
++        words.append(word)
++        mu=classical_word(builder)
++        xor_linear(builder,mask,mu,polynomial)
++        mus.append(mu)
++    extra=None
++    if inverse_mask is not None:
++        extra=classical_word(builder)
++        xor_linear(builder,inverse_mask,extra,polynomial)
++    seen=classical_word(builder,1)
++    picks=[]
++    for i,mu in enumerate(mus):
++        has=classical_word(builder,1)
++        builder.bit_store(has[0],True,control=mu)
++        pick=classical_word(builder,1)
++        builder.x(seen)
++        builder.push_condition(has[0]);builder.push_condition(seen[0])
++        builder.bit_store(pick[0],True)
++        builder.pop_condition();builder.pop_condition();builder.x(seen)
++        builder.cx(pick,seen)
++        builder.free(has);picks.append(pick)
++    def exchange(j):
++        builder.push_condition(picks[j][0])
++        builder.swap(words[0],words[j])
++        builder.swap(mus[0],mus[j])
++        builder.pop_condition()
++    for j in range(1,len(words)):exchange(j)
++    builder.push_condition(seen[0])
++    x=words[0]
++    reciprocal,owned=classical_inverse(builder,mus[0])
++    classical_scale(builder,x,mus[0],reciprocal)
++    for j in range(1,len(words)):xor_product(builder,words[j],mus[j],x)
++    if extra is not None:builder.cx(extra,x)
++    phase_inverse_trace_twelve(builder,factor,x)
++    if extra is not None:builder.cx(extra,x)
++    for j in reversed(range(1,len(words))):xor_product(builder,words[j],mus[j],x)
++    classical_scale(builder,x,reciprocal,mus[0])
++    for word in owned:builder.free(word)
++    builder.pop_condition()
++    for j in reversed(range(1,len(words))):exchange(j)
++    for word in picks+mus:builder.free(word)
++    if extra is not None:
++        from phase_inverse12 import phase_inverse_twelve_polynomial
++        builder.x(seen);builder.push_condition(seen[0])
++        phase_inverse_twelve_polynomial(builder,factor,inverse_mask)
++        builder.pop_condition();builder.free(extra);builder.free(inverse_mask)
++    builder.free(seen)
++
+--- a/stack/code/npclose.py
++++ b/stack/code/npclose.py
+@@ -18,7 +18,7 @@
+ CENSUS = {}
+ 
+ 
+-def _body(A, builder, source, value, record):
++def _body(A, builder, source, value, record, earlier=None):
+     from tower_inverse import quadratic_basis, apply_inplace_linear, init_norm, erase_norm, xor_product, \
+         phase_product, kernel
+     import nested_norm_inverse as Prior
+@@ -53,6 +53,16 @@
+     child = init_norm(builder, norm[:6], norm[6:], i12['delta'])
+     cm = Prior.inverse_six_deferred(builder, child)
+     Prior.repay_norm_entry(builder, norm[:6], norm[6:], i12['delta'], cm)
++    if earlier is not None:
++        # External mask im is in polynomial coordinates. Map the two GF64
++        # product outputs to those coordinates without changing their controls.
++        from field_tensor import apply_linear
++        u,old,im=earlier
++        builder.cx(norm[6:],norm[:6])
++        for shift,h in ((0,norm[:6]),(6,norm[6:])):
++            products=[(l,r,apply_linear(i12['from_tower'],w<<shift)) for l,r,w in kernel(6)]
++            phase_product(builder,h,child,im,products)
++        builder.cx(norm[6:],norm[:6]);builder.free(im)
+     # 5. quarters (tower basis of each half) <- C^-1 * quarter = v0
+     temp6 = builder.alloc_qubits(6)
+     qm = []
+@@ -82,6 +92,9 @@
+     apply_inplace_linear(builder, norm, i12['from_tower'])
+     for half, m in zip((value[:12], value[12:]), scaled):
+         phase_product(builder, half, norm, m, kernel(12)); builder.free(m)
++    if earlier is not None:
++        for h,m in zip((u[:12],u[12:]),old):
++            phase_product(builder,h,norm,m,kernel(12));builder.free(m)
+     erase_norm(builder, source[:12], source[12:], norm, delta)
+     builder.free(norm)
+     # 8. prefix's old-target mask and the adjoint product's mask

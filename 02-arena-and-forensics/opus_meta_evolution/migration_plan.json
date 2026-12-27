@@ -1,0 +1,1494 @@
+{
+  "archive_sha256": "fd5a2a80d44dcbe0f50c471e3868381b1b8011c606534df3b256bc8e574a2fa4",
+  "arenas": {
+    "autocorrelation_ineq": {
+      "best_by_generation": [],
+      "cells_held": 0,
+      "cells_total": 25,
+      "effective_islands": null,
+      "recipe_overlap": null,
+      "islands": [
+        {
+          "island": "island_astra",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_hybrid",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_neon",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_opus",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        }
+      ],
+      "evicted_from_grid": [],
+      "no_frontier_because": "no verified candidates",
+      "frontiers": {}
+    },
+    "codec_avx512": {
+      "best_by_generation": [
+        {
+          "generation": 0,
+          "best_fitness": 20.5073
+        }
+      ],
+      "cells_held": 16,
+      "cells_total": 25,
+      "effective_islands": 3.0,
+      "recipe_overlap": 0.14285714285714285,
+      "islands": [
+        {
+          "island": "island_astra",
+          "status": "unmeasured",
+          "candidates": 1,
+          "last_generation": 0,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 1
+        },
+        {
+          "island": "island_hybrid",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_neon",
+          "status": "unmeasured",
+          "candidates": 1,
+          "last_generation": 0,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 1
+        },
+        {
+          "island": "island_opus",
+          "status": "unmeasured",
+          "candidates": 1,
+          "last_generation": 0,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 1
+        }
+      ],
+      "evicted_from_grid": [
+        {
+          "candidate_id": "0c82a02a1b23e6ef462a",
+          "name": "misa77_L6_holdout_sealed",
+          "sub_benchmark": "corpus=holdout_sealed",
+          "exclusive_hypervolume": 317.6047129999997,
+          "evicted_by": "misa77_L1_silesia",
+          "evicted_by_sub_benchmark": "corpus=silesia"
+        },
+        {
+          "candidate_id": "cf83c75e94d69b91edb4",
+          "name": "misa77_L13_holdout_sealed",
+          "sub_benchmark": "corpus=holdout_sealed",
+          "exclusive_hypervolume": 1159.2487230000006,
+          "evicted_by": "misa77_L11_silesia",
+          "evicted_by_sub_benchmark": "corpus=silesia"
+        }
+      ],
+      "no_frontier_because": null,
+      "frontiers": {
+        "corpus=holdout_sealed": {
+          "objectives": [
+            {
+              "name": "ratio",
+              "maximize": true,
+              "reference": 1.0,
+              "label": "Compression Ratio"
+            },
+            {
+              "name": "decode_mbps",
+              "maximize": true,
+              "reference": 0.0,
+              "label": "Decode Speed (MB/s)"
+            }
+          ],
+          "reference_rule": "natural floor",
+          "hypervolume": 7686.634563,
+          "baseline_hypervolume": 7686.634563,
+          "evolved_gain": 0.0,
+          "front": [
+            {
+              "candidate_id": "b07045e557d58546a64c",
+              "name": "misa77_L3_holdout_sealed",
+              "island": "island_baseline",
+              "values": [
+                1.7487,
+                5493.46
+              ],
+              "exclusive": 854.6461230000004,
+              "shapley": 1816.007693807612
+            },
+            {
+              "candidate_id": "0c82a02a1b23e6ef462a",
+              "name": "misa77_L6_holdout_sealed",
+              "island": "island_baseline",
+              "values": [
+                2.1914,
+                2805.13
+              ],
+              "exclusive": 317.6047129999997,
+              "shapley": 958.7517267647545
+            },
+            {
+              "candidate_id": "cf83c75e94d69b91edb4",
+              "name": "misa77_L13_holdout_sealed",
+              "island": "island_baseline",
+              "values": [
+                3.4369,
+                1872.22
+              ],
+              "exclusive": 1159.2487230000006,
+              "shapley": 2057.465287114755
+            }
+          ],
+          "gaps": [
+            {
+              "left": "misa77_L3_holdout_sealed",
+              "right": "misa77_L6_holdout_sealed",
+              "ceiling": 1190.1236909999996,
+              "target": [
+                1.9700499999999999,
+                4149.295
+              ],
+              "target_gain": 297.5309227499999
+            },
+            {
+              "left": "misa77_L6_holdout_sealed",
+              "right": "misa77_L13_holdout_sealed",
+              "ceiling": 1161.9394050000003,
+              "target": [
+                2.8141499999999997,
+                2338.675
+              ],
+              "target_gain": 290.4848512500001
+            }
+          ],
+          "open_cells": [
+            {
+              "x": "3.2-3.8x",
+              "y": "2.5-4.5 GB/s",
+              "entry": [
+                3.2,
+                2500.0
+              ],
+              "gain": 633.1789079999999,
+              "steps": 1
+            },
+            {
+              "x": "2.0-2.5x",
+              "y": ">=4.5 GB/s",
+              "entry": [
+                2.0,
+                4500.0
+              ],
+              "gain": 425.92083099999945,
+              "steps": 1
+            },
+            {
+              "x": ">=3.8x",
+              "y": "1.0-2.5 GB/s",
+              "entry": [
+                3.8,
+                1000.0
+              ],
+              "gain": 363.10000000000036,
+              "steps": 1
+            },
+            {
+              "x": "2.5-3.2x",
+              "y": "2.5-4.5 GB/s",
+              "entry": [
+                2.5,
+                2500.0
+              ],
+              "gain": 193.73290799999995,
+              "steps": 1
+            },
+            {
+              "x": "3.2-3.8x",
+              "y": ">=4.5 GB/s",
+              "entry": [
+                3.2,
+                4500.0
+              ],
+              "gain": 3400.697857000001,
+              "steps": 2
+            },
+            {
+              "x": ">=3.8x",
+              "y": "2.5-4.5 GB/s",
+              "entry": [
+                3.8,
+                2500.0
+              ],
+              "gain": 1689.64999,
+              "steps": 2
+            },
+            {
+              "x": "2.5-3.2x",
+              "y": ">=4.5 GB/s",
+              "entry": [
+                2.5,
+                4500.0
+              ],
+              "gain": 1561.251857000001,
+              "steps": 2
+            },
+            {
+              "x": ">=3.8x",
+              "y": "<1 GB/s",
+              "entry": [
+                3.8,
+                1.0
+              ],
+              "gain": 0.36310000000048603,
+              "steps": 2
+            },
+            {
+              "x": ">=3.8x",
+              "y": ">=4.5 GB/s",
+              "entry": [
+                3.8,
+                4500.0
+              ],
+              "gain": 5657.168939000001,
+              "steps": 3
+            }
+          ]
+        },
+        "corpus=silesia": {
+          "objectives": [
+            {
+              "name": "ratio",
+              "maximize": true,
+              "reference": 1.0,
+              "label": "Compression Ratio"
+            },
+            {
+              "name": "decode_mbps",
+              "maximize": true,
+              "reference": 0.0,
+              "label": "Decode Speed (MB/s)"
+            }
+          ],
+          "reference_rule": "natural floor",
+          "hypervolume": 10900.244459,
+          "baseline_hypervolume": 10900.244459,
+          "evolved_gain": 0.0,
+          "front": [
+            {
+              "candidate_id": "4c653c3ef1867280965c",
+              "name": "misa77_L3_silesia",
+              "island": "island_baseline",
+              "values": [
+                2.3476,
+                5257.45
+              ],
+              "exclusive": 2876.463583999999,
+              "shapley": 3795.396217156747
+            },
+            {
+              "candidate_id": "80627ceea521ee6014ae",
+              "name": "misa77_L6_silesia",
+              "island": "island_baseline",
+              "values": [
+                3.0919,
+                3095.29
+              ],
+              "exclusive": 919.4136219999982,
+              "shapley": 2194.615016297222
+            },
+            {
+              "candidate_id": "2fc2fb7805582255d7ec",
+              "name": "misa77_L11_silesia",
+              "island": "island_baseline",
+              "values": [
+                3.6498,
+                1593.53
+              ],
+              "exclusive": 6.527430000000095,
+              "shapley": 909.5068733138888
+            },
+            {
+              "candidate_id": "72982716d8fe5a9219fa",
+              "name": "misa77_L13_silesia",
+              "island": "island_baseline",
+              "values": [
+                4.0433,
+                1581.83
+              ],
+              "exclusive": 415.9668070000007,
+              "shapley": 1415.163285980556
+            }
+          ],
+          "gaps": [
+            {
+              "left": "misa77_L3_silesia",
+              "right": "misa77_L6_silesia",
+              "ceiling": 1609.2956879999997,
+              "target": [
+                2.71975,
+                4176.37
+              ],
+              "target_gain": 402.3239219999999
+            },
+            {
+              "left": "misa77_L6_silesia",
+              "right": "misa77_L11_silesia",
+              "ceiling": 837.8319040000001,
+              "target": [
+                3.37085,
+                2344.41
+              ],
+              "target_gain": 209.45797600000003
+            },
+            {
+              "left": "misa77_L11_silesia",
+              "right": "misa77_L13_silesia",
+              "ceiling": 4.603950000000022,
+              "target": [
+                3.84655,
+                1587.6799999999998
+              ],
+              "target_gain": 1.1509875000000056
+            }
+          ],
+          "open_cells": [
+            {
+              "x": ">=3.8x",
+              "y": "2.5-4.5 GB/s",
+              "entry": [
+                3.8,
+                2500.0
+              ],
+              "gain": 643.6287470000007,
+              "steps": 1
+            },
+            {
+              "x": "2.5-3.2x",
+              "y": ">=4.5 GB/s",
+              "entry": [
+                2.5,
+                4500.0
+              ],
+              "gain": 214.07780400000047,
+              "steps": 1
+            },
+            {
+              "x": "3.2-3.8x",
+              "y": "2.5-4.5 GB/s",
+              "entry": [
+                3.2,
+                2500.0
+              ],
+              "gain": 97.98940699999912,
+              "steps": 1
+            },
+            {
+              "x": ">=3.8x",
+              "y": ">=4.5 GB/s",
+              "entry": [
+                3.8,
+                4500.0
+              ],
+              "gain": 3105.3544,
+              "steps": 2
+            },
+            {
+              "x": "3.2-3.8x",
+              "y": ">=4.5 GB/s",
+              "entry": [
+                3.2,
+                4500.0
+              ],
+              "gain": 1359.7150600000023,
+              "steps": 2
+            }
+          ]
+        }
+      }
+    },
+    "santa_2026": {
+      "best_by_generation": [
+        {
+          "generation": 0,
+          "best_fitness": 13906.0
+        },
+        {
+          "generation": 1,
+          "best_fitness": 13577.0
+        }
+      ],
+      "cells_held": 13,
+      "cells_total": 30,
+      "effective_islands": 1.28,
+      "recipe_overlap": 0.16666666666666666,
+      "islands": [
+        {
+          "island": "island_astra",
+          "status": "stagnant",
+          "candidates": 7,
+          "last_generation": 0,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": 1.0290093109401195,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_hybrid",
+          "status": "leading",
+          "candidates": 7,
+          "last_generation": 1,
+          "leads": [
+            "family=powers",
+            "family=products",
+            "family=random",
+            "family=sequence",
+            "family=shared",
+            "family=tight",
+            "full"
+          ],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 7
+        },
+        {
+          "island": "island_neon",
+          "status": "stagnant",
+          "candidates": 7,
+          "last_generation": 0,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": 1.0904627566839868,
+          "hypervolume_share": null,
+          "cells_held": 1
+        },
+        {
+          "island": "island_opus",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        }
+      ],
+      "evicted_from_grid": [],
+      "no_frontier_because": "1 numeric objective, not 2",
+      "frontiers": {}
+    },
+    "symplectic_integrator": {
+      "best_by_generation": [],
+      "cells_held": 0,
+      "cells_total": 25,
+      "effective_islands": null,
+      "recipe_overlap": null,
+      "islands": [
+        {
+          "island": "island_astra",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_hybrid",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_neon",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_opus",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        }
+      ],
+      "evicted_from_grid": [],
+      "no_frontier_because": "no verified candidates",
+      "frontiers": {}
+    },
+    "vqcc_invsqrt": {
+      "best_by_generation": [
+        {
+          "generation": 0,
+          "best_fitness": 362630.43
+        },
+        {
+          "generation": 1,
+          "best_fitness": 172413.32
+        }
+      ],
+      "cells_held": 13,
+      "cells_total": 25,
+      "effective_islands": 1.6575342465753424,
+      "recipe_overlap": 0.0,
+      "islands": [
+        {
+          "island": "island_astra",
+          "status": "leading",
+          "candidates": 18,
+          "last_generation": 1,
+          "leads": [
+            "n_p=10",
+            "n_p=12",
+            "n_p=16"
+          ],
+          "leads_uncontested": [
+            "n_p=16"
+          ],
+          "behind_best": null,
+          "hypervolume_share": 0.49452895652543283,
+          "cells_held": 8
+        },
+        {
+          "island": "island_hybrid",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_neon",
+          "status": "absent",
+          "candidates": 0,
+          "last_generation": null,
+          "leads": [],
+          "leads_uncontested": [],
+          "behind_best": null,
+          "hypervolume_share": null,
+          "cells_held": 0
+        },
+        {
+          "island": "island_opus",
+          "status": "stagnant",
+          "candidates": 8,
+          "last_generation": 0,
+          "leads": [
+            "n_p=4",
+            "n_p=6"
+          ],
+          "leads_uncontested": [
+            "n_p=4",
+            "n_p=6"
+          ],
+          "behind_best": 2.812386211968456,
+          "hypervolume_share": 0.5053249636538506,
+          "cells_held": 3
+        }
+      ],
+      "evicted_from_grid": [
+        {
+          "candidate_id": "40cb9b447b96925a9890",
+          "name": "opt_quadratic_karatsuba_np4",
+          "sub_benchmark": "n_p=4",
+          "exclusive_hypervolume": 6168.0,
+          "evicted_by": "opt_piecewise_linear_clz_np4",
+          "evicted_by_sub_benchmark": "n_p=4"
+        },
+        {
+          "candidate_id": "6e2c772d2249c08b189d",
+          "name": "opt_piecewise_linear_clz_np6",
+          "sub_benchmark": "n_p=6",
+          "exclusive_hypervolume": 22932.0,
+          "evicted_by": "opt_piecewise_linear_clz_np4",
+          "evicted_by_sub_benchmark": "n_p=4"
+        },
+        {
+          "candidate_id": "abd7301057a62b716be1",
+          "name": "opt_quadratic_karatsuba_np6",
+          "sub_benchmark": "n_p=6",
+          "exclusive_hypervolume": 7932.0,
+          "evicted_by": "opt_piecewise_linear_clz_np4",
+          "evicted_by_sub_benchmark": "n_p=4"
+        },
+        {
+          "candidate_id": "2f18f82fd460674bc865",
+          "name": "invsqrt_np16",
+          "sub_benchmark": "n_p=16",
+          "exclusive_hypervolume": 1000340.0,
+          "evicted_by": "invsqrt_np12",
+          "evicted_by_sub_benchmark": "n_p=12"
+        }
+      ],
+      "no_frontier_because": null,
+      "frontiers": {
+        "n_p=4": {
+          "objectives": [
+            {
+              "name": "qubit_bin",
+              "maximize": false,
+              "reference": 233.0,
+              "label": "Peak Qubits (Q_peak)"
+            },
+            {
+              "name": "toffoli_bin",
+              "maximize": false,
+              "reference": 5241.0,
+              "label": "Toffoli Count (N_Toffoli)"
+            }
+          ],
+          "reference_rule": "worst baseline",
+          "hypervolume": 276764.0,
+          "baseline_hypervolume": 0,
+          "evolved_gain": 276764.0,
+          "front": [
+            {
+              "candidate_id": "67c414207cdff5ceeb1e",
+              "name": "opt_piecewise_linear_clz_np4",
+              "island": "island_opus",
+              "values": [
+                111.0,
+                3023.0
+              ],
+              "exclusive": 19764.0,
+              "shapley": 145180.0
+            },
+            {
+              "candidate_id": "40cb9b447b96925a9890",
+              "name": "opt_quadratic_karatsuba_np4",
+              "island": "island_opus",
+              "values": [
+                108.0,
+                3185.0
+              ],
+              "exclusive": 6168.0,
+              "shapley": 131584.0
+            }
+          ],
+          "gaps": [
+            {
+              "left": "opt_piecewise_linear_clz_np4",
+              "right": "opt_quadratic_karatsuba_np4",
+              "ceiling": 486.0,
+              "target": [
+                109.5,
+                3104.0
+              ],
+              "target_gain": 121.5
+            }
+          ],
+          "open_cells": [
+            {
+              "x": "<=115 Q",
+              "y": "1.6-2.6k",
+              "entry": [
+                115.0,
+                2600.0
+              ],
+              "gain": 49914.0,
+              "steps": 1
+            },
+            {
+              "x": "<=115 Q",
+              "y": "<=1.6k",
+              "entry": [
+                115.0,
+                1600.0
+              ],
+              "gain": 167914.0,
+              "steps": 2
+            },
+            {
+              "x": "116-140 Q",
+              "y": "1.6-2.6k",
+              "entry": [
+                140.0,
+                2600.0
+              ],
+              "gain": 39339.0,
+              "steps": 2
+            },
+            {
+              "x": "116-140 Q",
+              "y": "<=1.6k",
+              "entry": [
+                140.0,
+                1600.0
+              ],
+              "gain": 132339.0,
+              "steps": 3
+            },
+            {
+              "x": "141-180 Q",
+              "y": "1.6-2.6k",
+              "entry": [
+                180.0,
+                2600.0
+              ],
+              "gain": 22419.0,
+              "steps": 3
+            },
+            {
+              "x": "141-180 Q",
+              "y": "<=1.6k",
+              "entry": [
+                180.0,
+                1600.0
+              ],
+              "gain": 75419.0,
+              "steps": 4
+            }
+          ]
+        },
+        "n_p=6": {
+          "objectives": [
+            {
+              "name": "qubit_bin",
+              "maximize": false,
+              "reference": 241.0,
+              "label": "Peak Qubits (Q_peak)"
+            },
+            {
+              "name": "toffoli_bin",
+              "maximize": false,
+              "reference": 6319.0,
+              "label": "Toffoli Count (N_Toffoli)"
+            }
+          ],
+          "reference_rule": "worst baseline",
+          "hypervolume": 364008.0,
+          "baseline_hypervolume": 0,
+          "evolved_gain": 364008.0,
+          "front": [
+            {
+              "candidate_id": "6e2c772d2249c08b189d",
+              "name": "opt_piecewise_linear_clz_np6",
+              "island": "island_opus",
+              "values": [
+                115.0,
+                3493.0
+              ],
+              "exclusive": 22932.0,
+              "shapley": 189504.0
+            },
+            {
+              "candidate_id": "abd7301057a62b716be1",
+              "name": "opt_quadratic_karatsuba_np6",
+              "island": "island_opus",
+              "values": [
+                112.0,
+                3675.0
+              ],
+              "exclusive": 7932.0,
+              "shapley": 174504.0
+            }
+          ],
+          "gaps": [
+            {
+              "left": "opt_piecewise_linear_clz_np6",
+              "right": "opt_quadratic_karatsuba_np6",
+              "ceiling": 546.0,
+              "target": [
+                113.5,
+                3584.0
+              ],
+              "target_gain": 136.5
+            }
+          ],
+          "open_cells": [
+            {
+              "x": "<=115 Q",
+              "y": "1.6-2.6k",
+              "entry": [
+                115.0,
+                2600.0
+              ],
+              "gain": 112518.0,
+              "steps": 1
+            },
+            {
+              "x": "<=115 Q",
+              "y": "<=1.6k",
+              "entry": [
+                115.0,
+                1600.0
+              ],
+              "gain": 238518.0,
+              "steps": 2
+            },
+            {
+              "x": "116-140 Q",
+              "y": "1.6-2.6k",
+              "entry": [
+                140.0,
+                2600.0
+              ],
+              "gain": 90193.0,
+              "steps": 2
+            },
+            {
+              "x": "116-140 Q",
+              "y": "<=1.6k",
+              "entry": [
+                140.0,
+                1600.0
+              ],
+              "gain": 191193.0,
+              "steps": 3
+            },
+            {
+              "x": "141-180 Q",
+              "y": "1.6-2.6k",
+              "entry": [
+                180.0,
+                2600.0
+              ],
+              "gain": 54473.0,
+              "steps": 3
+            },
+            {
+              "x": "141-180 Q",
+              "y": "<=1.6k",
+              "entry": [
+                180.0,
+                1600.0
+              ],
+              "gain": 115473.0,
+              "steps": 4
+            },
+            {
+              "x": "181-240 Q",
+              "y": "1.6-2.6k",
+              "entry": [
+                240.0,
+                2600.0
+              ],
+              "gain": 893.0,
+              "steps": 4
+            },
+            {
+              "x": "181-240 Q",
+              "y": "<=1.6k",
+              "entry": [
+                240.0,
+                1600.0
+              ],
+              "gain": 1893.0,
+              "steps": 5
+            }
+          ]
+        },
+        "n_p=10": {
+          "objectives": [
+            {
+              "name": "qubit_bin",
+              "maximize": false,
+              "reference": 260.0,
+              "label": "Peak Qubits (Q_peak)"
+            },
+            {
+              "name": "toffoli_bin",
+              "maximize": false,
+              "reference": 7735.0,
+              "label": "Toffoli Count (N_Toffoli)"
+            }
+          ],
+          "reference_rule": "worst baseline",
+          "hypervolume": 970976.0,
+          "baseline_hypervolume": 6714.0,
+          "evolved_gain": 964262.0,
+          "front": [
+            {
+              "candidate_id": "eaf4733e7e6e73b5eeac",
+              "name": "invsqrt_feedback_np10",
+              "island": "island_astra",
+              "values": [
+                108.0,
+                1347.0
+              ],
+              "exclusive": 16872.0,
+              "shapley": 264988.8079365079
+            }
+          ],
+          "gaps": [],
+          "open_cells": []
+        },
+        "n_p=12": {
+          "objectives": [
+            {
+              "name": "qubit_bin",
+              "maximize": false,
+              "reference": 265.0,
+              "label": "Peak Qubits (Q_peak)"
+            },
+            {
+              "name": "toffoli_bin",
+              "maximize": false,
+              "reference": 8071.0,
+              "label": "Toffoli Count (N_Toffoli)"
+            }
+          ],
+          "reference_rule": "worst baseline",
+          "hypervolume": 918585.0,
+          "baseline_hypervolume": 0,
+          "evolved_gain": 918585.0,
+          "front": [
+            {
+              "candidate_id": "37ed2563439f45562d5b",
+              "name": "invsqrt_np12",
+              "island": "island_astra",
+              "values": [
+                116.0,
+                1906.0
+              ],
+              "exclusive": 401753.0,
+              "shapley": 579361.8333333334
+            }
+          ],
+          "gaps": [],
+          "open_cells": [
+            {
+              "x": "116-140 Q",
+              "y": "<=1.6k",
+              "entry": [
+                140.0,
+                1600.0
+              ],
+              "gain": 38250.0,
+              "steps": 1
+            },
+            {
+              "x": "<=115 Q",
+              "y": "1.6-2.6k",
+              "entry": [
+                115.0,
+                2600.0
+              ],
+              "gain": 5471.0,
+              "steps": 1
+            },
+            {
+              "x": "<=115 Q",
+              "y": "<=1.6k",
+              "entry": [
+                115.0,
+                1600.0
+              ],
+              "gain": 52065.0,
+              "steps": 2
+            },
+            {
+              "x": "141-180 Q",
+              "y": "<=1.6k",
+              "entry": [
+                180.0,
+                1600.0
+              ],
+              "gain": 26010.0,
+              "steps": 2
+            },
+            {
+              "x": "<=115 Q",
+              "y": "2.6-4.5k",
+              "entry": [
+                115.0,
+                4500.0
+              ],
+              "gain": 3571.0,
+              "steps": 2
+            },
+            {
+              "x": "181-240 Q",
+              "y": "<=1.6k",
+              "entry": [
+                240.0,
+                1600.0
+              ],
+              "gain": 7650.0,
+              "steps": 3
+            },
+            {
+              "x": "<=115 Q",
+              "y": "4.5-7.0k",
+              "entry": [
+                115.0,
+                7000.0
+              ],
+              "gain": 1071.0,
+              "steps": 3
+            }
+          ]
+        },
+        "n_p=16": {
+          "objectives": [
+            {
+              "name": "qubit_bin",
+              "maximize": false,
+              "reference": 732.0,
+              "label": "Peak Qubits (Q_peak)"
+            },
+            {
+              "name": "toffoli_bin",
+              "maximize": false,
+              "reference": 26587.0,
+              "label": "Toffoli Count (N_Toffoli)"
+            }
+          ],
+          "reference_rule": "worst observed",
+          "hypervolume": 14844792.0,
+          "baseline_hypervolume": 0,
+          "evolved_gain": null,
+          "front": [
+            {
+              "candidate_id": "2f18f82fd460674bc865",
+              "name": "invsqrt_np16",
+              "island": "island_astra",
+              "values": [
+                125.0,
+                2131.0
+              ],
+              "exclusive": 1000340.0,
+              "shapley": 3627371.371428571
+            }
+          ],
+          "gaps": [],
+          "open_cells": [
+            {
+              "x": "116-140 Q",
+              "y": "<=1.6k",
+              "entry": [
+                140.0,
+                1600.0
+              ],
+              "gain": 314352.0,
+              "steps": 1
+            },
+            {
+              "x": "<=115 Q",
+              "y": "1.6-2.6k",
+              "entry": [
+                115.0,
+                2600.0
+              ],
+              "gain": 239870.0,
+              "steps": 1
+            },
+            {
+              "x": "<=115 Q",
+              "y": "<=1.6k",
+              "entry": [
+                115.0,
+                1600.0
+              ],
+              "gain": 572187.0,
+              "steps": 2
+            },
+            {
+              "x": "141-180 Q",
+              "y": "<=1.6k",
+              "entry": [
+                180.0,
+                1600.0
+              ],
+              "gain": 293112.0,
+              "steps": 2
+            },
+            {
+              "x": "<=115 Q",
+              "y": "2.6-4.5k",
+              "entry": [
+                115.0,
+                4500.0
+              ],
+              "gain": 220870.0,
+              "steps": 2
+            },
+            {
+              "x": "181-240 Q",
+              "y": "<=1.6k",
+              "entry": [
+                240.0,
+                1600.0
+              ],
+              "gain": 261252.0,
+              "steps": 3
+            },
+            {
+              "x": "<=115 Q",
+              "y": "4.5-7.0k",
+              "entry": [
+                115.0,
+                7000.0
+              ],
+              "gain": 195870.0,
+              "steps": 3
+            }
+          ]
+        }
+      }
+    }
+  },
+  "recommendations": [
+    {
+      "action": "record",
+      "arena_id": "codec_avx512",
+      "what": "Record the referee timings of AS64, together with the timing protocol.",
+      "why": "The gain is 17.1% on silesia and 91.7% on holdout_sealed over the 6 of 11 references timed in the same session, and at least 12.8% on silesia and 27.1% on holdout_sealed over all of them. The archive has no speed for AS64, and next to the direct-call timings there the gain would seem to be zero.",
+      "basis": "measured",
+      "gain": 0.127748241526303,
+      "gain_of": "hypervolume",
+      "sub_benchmark": null,
+      "from_island": "island_astra",
+      "to_island": null,
+      "candidate_ids": [],
+      "target": null,
+      "rank": 1
+    },
+    {
+      "action": "migrate",
+      "arena_id": "santa_2026",
+      "what": "Restart island_neon from santa_hybrid_astra_neon_lns_fused.",
+      "why": "It beats santa_neon_beam_algebraic_dag on 127 of 200 instances and never loses: total_ops 14,872 to 13,577.",
+      "basis": "measured",
+      "gain": 0.08707638515330823,
+      "gain_of": "total_ops",
+      "sub_benchmark": null,
+      "from_island": "island_hybrid",
+      "to_island": "island_neon",
+      "candidate_ids": [
+        "69b1eeaf43e275347cfe",
+        "cbc93e4a789cb04c7e60"
+      ],
+      "target": null,
+      "rank": 2
+    },
+    {
+      "action": "migrate",
+      "arena_id": "santa_2026",
+      "what": "Restart island_astra from santa_hybrid_astra_neon_lns_fused.",
+      "why": "It beats santa_astra_multi_target_lns on 81 of 200 instances and never loses: total_ops 13,906 to 13,577.",
+      "basis": "measured",
+      "gain": 0.023658852293973825,
+      "gain_of": "total_ops",
+      "sub_benchmark": null,
+      "from_island": "island_hybrid",
+      "to_island": "island_astra",
+      "candidate_ids": [
+        "69b1eeaf43e275347cfe",
+        "6153926f15e2552ac729"
+      ],
+      "target": null,
+      "rank": 3
+    },
+    {
+      "action": "split-grid",
+      "arena_id": "codec_avx512",
+      "what": "Keep one MAP-Elites grid per sub-benchmark.",
+      "why": "2 of 7 Pareto-optimal candidates lost their cell to a different sub-benchmark, so they can never migrate. misa77_L13_holdout_sealed (corpus=holdout_sealed) lost to misa77_L11_silesia.",
+      "basis": "measured",
+      "gain": null,
+      "gain_of": "",
+      "sub_benchmark": null,
+      "from_island": null,
+      "to_island": null,
+      "candidate_ids": [
+        "0c82a02a1b23e6ef462a",
+        "cf83c75e94d69b91edb4"
+      ],
+      "target": null,
+      "rank": 4
+    },
+    {
+      "action": "split-grid",
+      "arena_id": "vqcc_invsqrt",
+      "what": "Keep one MAP-Elites grid per sub-benchmark.",
+      "why": "3 of 7 Pareto-optimal candidates lost their cell to a different sub-benchmark, so they can never migrate. invsqrt_np16 (n_p=16) lost to invsqrt_np12.",
+      "basis": "measured",
+      "gain": null,
+      "gain_of": "",
+      "sub_benchmark": null,
+      "from_island": null,
+      "to_island": null,
+      "candidate_ids": [
+        "6e2c772d2249c08b189d",
+        "abd7301057a62b716be1",
+        "2f18f82fd460674bc865"
+      ],
+      "target": null,
+      "rank": 5
+    },
+    {
+      "action": "focus",
+      "arena_id": "santa_2026",
+      "what": "Spend the next search on sequence instances and skip powers.",
+      "why": "santa_hybrid_astra_neon_lns_fused beat both parents on 19 of 34 sequence instances, worth 35 of the 78 it gained beyond copying them. On powers it never did.",
+      "basis": "measured",
+      "gain": null,
+      "gain_of": "",
+      "sub_benchmark": null,
+      "from_island": null,
+      "to_island": null,
+      "candidate_ids": [
+        "69b1eeaf43e275347cfe"
+      ],
+      "target": null,
+      "rank": 6
+    },
+    {
+      "action": "migrate",
+      "arena_id": "vqcc_invsqrt",
+      "what": "Build invsqrt_feedback_np10's recipe for n_p=4.",
+      "why": "On n_p=10 it improved C_fusion 3.24x over opt_piecewise_linear_clz_np10, whose recipe is the best tried on n_p=4.",
+      "basis": "projected",
+      "gain": 1.0989001625192054,
+      "gain_of": "hypervolume",
+      "sub_benchmark": "n_p=4",
+      "from_island": "island_astra",
+      "to_island": "island_opus",
+      "candidate_ids": [
+        "eaf4733e7e6e73b5eeac",
+        "67c414207cdff5ceeb1e"
+      ],
+      "target": {
+        "qubit_bin": 96.6774193548387,
+        "toffoli_bin": 979.7836862367661
+      },
+      "rank": 7
+    },
+    {
+      "action": "migrate",
+      "arena_id": "vqcc_invsqrt",
+      "what": "Build invsqrt_feedback_np10's recipe for n_p=6.",
+      "why": "On n_p=10 it improved C_fusion 3.24x over opt_piecewise_linear_clz_np10, whose recipe is the best tried on n_p=6.",
+      "basis": "projected",
+      "gain": 1.0068629115948964,
+      "gain_of": "hypervolume",
+      "sub_benchmark": "n_p=6",
+      "from_island": "island_astra",
+      "to_island": "island_opus",
+      "candidate_ids": [
+        "eaf4733e7e6e73b5eeac",
+        "6e2c772d2249c08b189d"
+      ],
+      "target": {
+        "qubit_bin": 100.16129032258064,
+        "toffoli_bin": 1132.1152550529355
+      },
+      "rank": 8
+    },
+    {
+      "action": "migrate",
+      "arena_id": "vqcc_invsqrt",
+      "what": "Build invsqrt_feedback_np10's recipe for n_p=12.",
+      "why": "On n_p=10 it improved C_fusion 1.07x over invsqrt_np10, whose recipe is the best tried on n_p=12.",
+      "basis": "projected",
+      "gain": 0.02353722560985785,
+      "gain_of": "hypervolume",
+      "sub_benchmark": "n_p=12",
+      "from_island": "island_astra",
+      "to_island": "island_astra",
+      "candidate_ids": [
+        "eaf4733e7e6e73b5eeac",
+        "37ed2563439f45562d5b"
+      ],
+      "target": {
+        "qubit_bin": 116.0,
+        "toffoli_bin": 1760.8930041152262
+      },
+      "rank": 9
+    },
+    {
+      "action": "migrate",
+      "arena_id": "vqcc_invsqrt",
+      "what": "Build invsqrt_feedback_np10's recipe for n_p=16.",
+      "why": "On n_p=10 it improved C_fusion 1.07x over invsqrt_np10, whose recipe is the best tried on n_p=16.",
+      "basis": "projected",
+      "gain": 0.006633816875793379,
+      "gain_of": "hypervolume",
+      "sub_benchmark": "n_p=16",
+      "from_island": "island_astra",
+      "to_island": "island_astra",
+      "candidate_ids": [
+        "eaf4733e7e6e73b5eeac",
+        "2f18f82fd460674bc865"
+      ],
+      "target": {
+        "qubit_bin": 125.0,
+        "toffoli_bin": 1968.7633744855966
+      },
+      "rank": 10
+    },
+    {
+      "action": "target",
+      "arena_id": "codec_avx512",
+      "what": "On corpus=holdout_sealed, aim between misa77_L3 and misa77_L6: Compression Ratio 1.97, Decode Speed (MB/s) 4,149.",
+      "why": "This is the widest gap on the frontier. Filling all of it is worth 1,190.",
+      "basis": "open",
+      "gain": 0.03870756705179922,
+      "gain_of": "hypervolume",
+      "sub_benchmark": "corpus=holdout_sealed",
+      "from_island": null,
+      "to_island": null,
+      "candidate_ids": [],
+      "target": {
+        "ratio": 1.9700499999999999,
+        "decode_mbps": 4149.295
+      },
+      "rank": 11
+    },
+    {
+      "action": "target",
+      "arena_id": "codec_avx512",
+      "what": "On corpus=silesia, aim between misa77_L3 and misa77_L6: Compression Ratio 2.72, Decode Speed (MB/s) 4,176.",
+      "why": "This is the widest gap on the frontier. Filling all of it is worth 1,609.",
+      "basis": "open",
+      "gain": 0.03690962377158554,
+      "gain_of": "hypervolume",
+      "sub_benchmark": "corpus=silesia",
+      "from_island": null,
+      "to_island": null,
+      "candidate_ids": [],
+      "target": {
+        "ratio": 2.71975,
+        "decode_mbps": 4176.37
+      },
+      "rank": 12
+    },
+    {
+      "action": "measure",
+      "arena_id": "codec_avx512",
+      "what": "Race every codec in one session with all the references, at least 3 rounds.",
+      "why": "AS64 has 1 timed run per level and never raced misa77-11, misa77-13, zstd-11, zstd-19 and zstd-3. AS64 and as64_turbo have 1 timed run per level and raced only misa77-1. zpk1_neon_turbo has 1 timed run per level and raced only misa77-11, misa77-6 and zstd-3. No reference was timed beside neonz5_neon. ZPK1_lean4_verified has no timing at all.",
+      "basis": "open",
+      "gain": null,
+      "gain_of": "",
+      "sub_benchmark": null,
+      "from_island": null,
+      "to_island": null,
+      "candidate_ids": [
+        "476f9160ea9d4014ba0c"
+      ],
+      "target": null,
+      "rank": 13
+    },
+    {
+      "action": "start",
+      "arena_id": "santa_2026",
+      "what": "Give island_opus a solver here and add it to the cross.",
+      "why": "santa_neon_beam_algebraic_dag is 6.9% worse overall than santa_astra_multi_target_lns, yet taking the better of the two per instance still improved the total by 1.8%.",
+      "basis": "open",
+      "gain": null,
+      "gain_of": "",
+      "sub_benchmark": null,
+      "from_island": null,
+      "to_island": "island_opus",
+      "candidate_ids": [
+        "6153926f15e2552ac729",
+        "cbc93e4a789cb04c7e60"
+      ],
+      "target": null,
+      "rank": 14
+    },
+    {
+      "action": "seed",
+      "arena_id": "autocorrelation_ineq",
+      "what": "Seed it with one verified candidate per island.",
+      "why": "The arena is empty. Baseline autoconvolution_bound is 1.505, best known is 1.5028.",
+      "basis": "open",
+      "gain": null,
+      "gain_of": "",
+      "sub_benchmark": null,
+      "from_island": null,
+      "to_island": null,
+      "candidate_ids": [],
+      "target": null,
+      "rank": 15
+    },
+    {
+      "action": "seed",
+      "arena_id": "symplectic_integrator",
+      "what": "Seed it with one verified candidate per island.",
+      "why": "The arena is empty. Baseline energy_drift_per_eval is 1e-06, best known is 1e-09.",
+      "basis": "open",
+      "gain": null,
+      "gain_of": "",
+      "sub_benchmark": null,
+      "from_island": null,
+      "to_island": null,
+      "candidate_ids": [],
+      "target": null,
+      "rank": 16
+    }
+  ]
+}

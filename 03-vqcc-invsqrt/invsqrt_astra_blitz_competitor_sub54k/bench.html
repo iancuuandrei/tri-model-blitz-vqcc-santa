@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:var(--font-sans,system-ui);color:var(--foreground,#242830);font-size:13px;margin:0}
+p{margin:0 0 12px}small{color:var(--muted-foreground,#78808c);font-size:12px}
+#key{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;margin:8px 0 12px}
+i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.g{display:grid;grid-template-columns:clamp(69px,19%,100px) 1fr;gap:10px 12px;align-items:center}
+.item{border-left:1px solid var(--border,#bbb);background-image:linear-gradient(to right,transparent calc(100% - 1px),var(--border,#bbb) 100%);background-size:25% 100%}
+.bar{margin:3px 0;height:12px;position:relative;border-radius:0 2px 2px 0}
+.bar span{font-size:11px;position:absolute;left:calc(100% + 5px);top:-2px;font-feature-settings:"tnum";white-space:nowrap}
+#key i:first-child,.v{background:var(--chart-2,#287996)}.m{background:var(--chart-1,#ce7745)}
+#key span:last-child i{background:var(--chart-1,#ce7745)}
+.axis{display:flex;justify-content:space-between;font-size:11px;opacity:.76}
+footer{padding-top:12px;border-top:1px solid var(--border,#aaa);margin-top:12px;font-size:12px}
+</style></head>
+<body>
+<p><strong>Expected Toffolis per shot</strong><br><small>Q36 · forward and reverse combined · rotation charges excluded</small></p>
+<div id="key"><span><i></i>V30</span><span><i></i>Δ/d build</span></div>
+<div class="g" id="rows"></div>
+<footer>V30 totals 1,388.66. The new build totals 2,344.50. Its largest extra cost is the higher-order correction.</footer>
+<script>
+const data=[['Front',171.78125,185.5],['DIV1',332.5,278.5],['DIV2',241,261],['H1',120,676.5],['BM',397.375,593],['Routing¹',126,350]];
+const n=document.getElementById('rows');
+data.forEach(([name,a,b])=>{
+ const row=document.createElement('div');row.textContent=name;n.append(row);
+ const cell=document.createElement('div');cell.className='item';
+ [a,b].forEach((value,i)=>{const bar=document.createElement('div');bar.className='bar '+(i?'m':'v');bar.style.width=value/10+'%';const text=document.createElement('span');text.textContent=(+value.toFixed(2)).toLocaleString('en-US');bar.append(text);cell.append(bar)});
+ n.append(cell)
+})
+n.insertAdjacentHTML('beforeend','<small></small><div class="axis"><span>0</span><span>250</span><span>500</span><span>750</span><span>1,000</span></div>');
+</script>
+<small>¹ Includes the new build’s 27-Toffoli scale encoding and recovery. V30 boundaries were inferred from operation groups.</small>
+</body></html>

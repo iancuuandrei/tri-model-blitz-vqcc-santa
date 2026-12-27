@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Replay historic batches on the original engine sampler. This is diagnostic only."""
+import hashlib,json,sys,os
+from pathlib import Path
+import numpy as np
+from kickmix_engine.dqi import DQITask,words_to_bools
+from kickmix_engine import seed_words
+def cases():
+    for digest,suffix,i,j in [
+    ('164f700eac81b46da8ef1086d3b179b616059a2e7f166a0b2dc814e94e2c19bf','dqi-B',91,198),
+    ('164f700eac81b46da8ef1086d3b179b616059a2e7f166a0b2dc814e94e2c19bf','dqi-B',172,81),
+    ('c5e3d34797b6ed2f71ceb88cf1942567388492e0f3b3941eb101f912d96117c2','kf-C',187,160),
+    ('c5e3d34797b6ed2f71ceb88cf1942567388492e0f3b3941eb101f912d96117c2','kf-D',306,73),
+    ('5c920ae3b62dc631e2981895960d2acf3ee579e50377dee050ede68a5733ae33','kf-B',4,109),
+    ('5c920ae3b62dc631e2981895960d2acf3ee579e50377dee050ede68a5733ae33','kf-B',249,211)]:
+        yield digest,'wave10-'+suffix,i,j
+def run(path,folder,probe=False):
+    d=DQITask(path).prepare()
+    rec=[]
+    samples=bytearray()
+    for digest,salt,index,j in cases():
+        tasks=d.tasks(seed=d.v._initial_seed(digest,salt))
+        t=tasks[index]
+        z=d.engine_sample([t],threads=1,values=True)
+        s=z['syndromes'][0,j].astype('<u2').tobytes()
+        e=z['mbuc'][0,j].astype('<u2').tobytes()
+        p=int(words_to_bools(z['phase']).reshape(-1)[j])
+        mism=d.self_check(tasks,[index],threads=1)
+        assert not mism
+        samples.extend(bytes([j,p])+seed_words(t[2]).astype('<u4').tobytes()+s+e)
+        result=d.run_stacked([t],z['qin'],z['bin'],threads=1,dump=True)
+        v=words_to_bools(result['val_err']).reshape(-1)
+        badp=words_to_bools(result['phase']).reshape(-1)^words_to_bools(z['phase']).reshape(-1)
+        diff=result['dump_q'][0].copy()
+        diff[np.asarray(d.syn_ids)]^=z['qin'][0]
+        allbad=words_to_bools(diff)
+        wrong=np.flatnonzero(allbad[:,j]).tolist()
+        meta=dict(origin=digest,salt=salt,batch=index,lane=j,syndrome_sha256=hashlib.sha256(s).hexdigest(),
+                  masks_sha256=hashlib.sha256(e).hexdigest(),phase=p,self_check=mism,wrong_bits=wrong,
+                  failed_value_lanes=np.flatnonzero(v).tolist(),failed_phase_lanes=np.flatnonzero(badp&~v).tolist())
+        rec.append(meta)
+        print(d.circuit_hash[:8],digest[:8],salt,index,j,len(wrong),meta['failed_value_lanes'],meta['failed_phase_lanes'],flush=True)
+    name=folder/('replay-'+d.circuit_hash[:16]+'.json')
+    name.write_text(json.dumps(dict(target=d.circuit_hash,shots=256*len(rec),cases=rec),indent=2))
+    if probe:
+        assert len(samples)==len(rec)*(34+8330)
+        Path('tmp/tapes.bin').write_bytes(samples)
+if __name__=='__main__':run(Path(sys.argv[1]),Path(sys.argv[2]),'--probe' in sys.argv)

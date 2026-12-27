@@ -1,0 +1,387 @@
+{
+  "island": "island_neon_pgz_galois",
+  "benchmark": "VQCC Benchmark II (dqi): RS [4095, 4025, 71] over GF(2^12), mod x^12+x^6+x^4+x+1 (0x1053)",
+  "statistical_constants": {
+    "N_shots": 102400,
+    "k_failures": 0,
+    "eps_plus": 0.0008660587301657641,
+    "R_eps_plus": 1.1912604648115797
+  },
+  "baselines": {
+    "google_vqcc_paper": {
+      "Q": 1893,
+      "T": 5725461,
+      "Q2T": 20516897494989,
+      "S_dqi": 24440968846372.13,
+      "gf12_mul_tof": 63,
+      "gf12_inv_tof": 315,
+      "gf12_inv_qubits": 96,
+      "gf12_inv_scaffold_qubits": 84,
+      "pos_phase_tof": 351
+    },
+    "astra_scout2": {
+      "gf12_mul_tof": 42,
+      "gf12_mul_cx": 1276,
+      "gf12_inv_tof": 75,
+      "pos_phase_tof": 98,
+      "pos_phase_ancillas": 42,
+      "pos_phase_total_qubits": 78
+    }
+  },
+  "breakthroughs": {
+    "gf12_multiplier": {
+      "best_toffolis": 42,
+      "qubits": 36,
+      "ancillas": 0,
+      "independent_constructions": {
+        "f8_lagrange_42": {
+          "toffolis": 42,
+          "qubits": 36,
+          "cx_unoptimized": 1260,
+          "cx_optimized": 1146,
+          "cx_clean_init": 1068,
+          "total_ops": 1188,
+          "exhaustive_pairs_verified": 16777216,
+          "verify_seconds": 27.98,
+          "kmb_file": "gf12_mul_42_f8_cnot_opt.kmb",
+          "sha256_kmx": "baa570995e081c08a7d2f2b4a729d6831806406d50ed781aa12898062ddf9d88"
+        },
+        "f4_crt_42": {
+          "toffolis": 42,
+          "qubits": 36,
+          "cx_unoptimized": 1184,
+          "cx_optimized": 1060,
+          "cx_clean_init": 997,
+          "total_ops": 1102,
+          "exhaustive_pairs_verified": 16777216,
+          "verify_seconds": 20.06,
+          "kmb_file": "gf12_mul_42_f4_crt_opt.kmb",
+          "sha256_kmx": "d75910976d7e0b3ea1c2f1343d6d518ccdcf436e3bdf6f31ad0de8d791cf924d"
+        }
+      },
+      "sub42_search_summary": {
+        "gf2_12_flip_graph_flips": 63007598,
+        "gf4_6_projective_flips": 122541704,
+        "gf4_6_sym_manifold_steps": 13623296,
+        "gf4_6_sym_manifold_candidate_checks": 18595799040,
+        "gf2_12_sym_manifold_steps": 6926336,
+        "gf2_12_sym_manifold_candidate_checks": 28363345920,
+        "cyclic_orbit_orders_exhausted": [
+          13,
+          15,
+          21,
+          35,
+          39,
+          40,
+          41,
+          42,
+          45
+        ],
+        "algebraic_curve_bound_over_F2": "C = 46 + 2g - B_1 - B_2 >= 42 (tight across P^1(F_8), P^1(F_4), E/F_4, C_3/F_4)",
+        "exact_optimal_subalgebra_ranks_discovered": {
+          "GF(2^6)": 15,
+          "GF(4^3)": 5,
+          "GF(4^4)": 8,
+          "F2[t]/(t^4)": 8,
+          "F2[t]/(t^5)": 11,
+          "F2[t]/(t^6)": 14,
+          "F4[t]/(t^2)": 9,
+          "F4[t]/(t^3)": 15,
+          "I2_tensor_GF(8)": 12,
+          "I2_tensor_GF(64)": 30
+        }
+      }
+    },
+    "gf12_inverter": {
+      "toffolis": 66,
+      "peak_qubits": 42,
+      "surviving_qubits": 24,
+      "retained_scaffold_qubits": 0,
+      "uncompute_scaffold_toffolis": 0,
+      "vs_google_toffoli_ratio": 4.773,
+      "vs_google_qubit_ratio": 2.286,
+      "vs_astra_toffoli_saved": 9,
+      "vs_itoh_tsujii_chain11_toffolis": 210,
+      "verified_shots": 262144,
+      "kmb_file": "gf12_inv_66.kmb"
+    },
+    "zero_buffer_streaming_chien_forney": {
+      "eval_buffer_qubits": 0,
+      "eval_buffer_qubits_saved": 36,
+      "cyclic_auto_restoration": "(alpha^{-k})^4095 = 1 (0 uncompute Toffolis)",
+      "forney_factor_cancellation": "Omega_i scaled by alpha^{-(i+1)} cancels alpha^{-j} in D_odd at 0 Toffolis",
+      "variants": {
+        "A_min_toffoli": {
+          "toffolis_per_pos": 80,
+          "total_4095_toffolis": 327600,
+          "ancillas": 33,
+          "standalone_qubits": 69,
+          "streaming_t35_qubits": 885,
+          "saved_vs_google_4095": 1109745,
+          "saved_vs_astra_4095": 73710,
+          "kmb_pos": "dqi_pos_phase_a_80tof_33anc.kmb",
+          "kmb_step_t35": "dqi_streaming_chien_step_t35_vara_80tof_33anc.kmb"
+        },
+        "B_min_Q2T": {
+          "toffolis_per_pos": 90,
+          "total_4095_toffolis": 368550,
+          "ancillas": 23,
+          "standalone_qubits": 59,
+          "streaming_t35_qubits": 875,
+          "saved_vs_google_4095": 1068795,
+          "saved_vs_astra_4095": 32760,
+          "kmb_pos": "dqi_pos_phase_b_90tof_23anc.kmb",
+          "kmb_step_t35": "dqi_streaming_chien_step_t35_varb_90tof_23anc.kmb"
+        },
+        "C_ultra_low_Q": {
+          "toffolis_per_pos": 93,
+          "total_4095_toffolis": 380835,
+          "ancillas": 20,
+          "standalone_qubits": 56,
+          "streaming_t35_qubits": 872,
+          "saved_vs_google_4095": 1056510,
+          "saved_vs_astra_4095": 20475,
+          "kmb_pos": "dqi_pos_phase_c_93tof_20anc.kmb",
+          "kmb_step_t35": "dqi_streaming_chien_step_t35_varc_93tof_20anc.kmb"
+        },
+        "D_inv_prod_1_over_AB_for_UV_solvers": {
+          "toffolis_per_pos": 92,
+          "total_4095_toffolis": 376740,
+          "ancillas": 39,
+          "standalone_qubits": 75,
+          "saved_vs_island3_95tof_4095": 12285,
+          "saved_ancillas_vs_unstreamed_U": 5,
+          "verified_cases": 262144,
+          "kmb_pos": "dqi_inv_prod_phase_92tof_39anc.kmb"
+        }
+      }
+    }
+  },
+  "dqi_resource_scenarios": {
+    "google_reference": {
+      "Q": 1893,
+      "T": 5725461,
+      "Q2T": 20516897494989,
+      "S_dqi": 24440968846372.13,
+      "speedup_vs_google": 1.0,
+      "toffoli_reduction_pct": 0.0,
+      "qubit_reduction": 0
+    },
+    "astra_scout2_pos_phase_only_fixed_Q": {
+      "Q": 1893,
+      "T": 4689426,
+      "Q2T": 16804318910274,
+      "S_dqi": 20018320755895.023,
+      "speedup_vs_google": 1.2209300242716272,
+      "toffoli_reduction_pct": 18.0952241225641,
+      "qubit_reduction": 0
+    },
+    "island4_varA_80tof_chien_only_fixed_Q": {
+      "Q": 1893,
+      "T": 4615716,
+      "Q2T": 16540182884484,
+      "S_dqi": 19703665951038.945,
+      "speedup_vs_google": 1.2404274873064112,
+      "toffoli_reduction_pct": 19.3826313723908,
+      "qubit_reduction": 0
+    },
+    "island4_varA_80tof_zero_buffer_Q1851": {
+      "Q": 1851,
+      "T": 4615716,
+      "Q2T": 15814370774916,
+      "S_dqi": 18839034680029.094,
+      "speedup_vs_google": 1.2973578137887043,
+      "toffoli_reduction_pct": 19.3826313723908,
+      "qubit_reduction": 42
+    },
+    "island4_varB_90tof_zero_buffer_Q1841": {
+      "Q": 1841,
+      "T": 4656666,
+      "Q2T": 15782749597146,
+      "S_dqi": 18801365621100.914,
+      "speedup_vs_google": 1.2999571062509334,
+      "toffoli_reduction_pct": 18.66740512248708,
+      "qubit_reduction": 52
+    },
+    "island4_varC_20anc_zero_buffer_Q1838": {
+      "Q": 1838,
+      "T": 4668951,
+      "Q2T": 15772855702044,
+      "S_dqi": 18789579415022.91,
+      "speedup_vs_google": 1.300772534952578,
+      "toffoli_reduction_pct": 18.452837247515962,
+      "qubit_reduction": 55
+    },
+    "astra_full_eea_model_Q1893": {
+      "Q": 1893,
+      "T": 3366044,
+      "Q2T": 12062047005756,
+      "S_dqi": 14369039722656.016,
+      "speedup_vs_google": 1.7009465711083989,
+      "toffoli_reduction_pct": 41.209205686668724,
+      "qubit_reduction": 0
+    },
+    "island4_full_eea_model_varA_fixed_Q1893": {
+      "Q": 1893,
+      "T": 3288338,
+      "Q2T": 11783591517762,
+      "S_dqi": 14037326708598.947,
+      "speedup_vs_google": 1.7411412695410264,
+      "toffoli_reduction_pct": 42.56640644307943,
+      "qubit_reduction": 0
+    },
+    "island4_full_eea_model_varA_Q1851": {
+      "Q": 1851,
+      "T": 3288338,
+      "Q2T": 11266506943938,
+      "S_dqi": 13421344298838.473,
+      "speedup_vs_google": 1.8210522211614324,
+      "toffoli_reduction_pct": 42.56640644307943,
+      "qubit_reduction": 42
+    },
+    "island4_full_eea_model_varB_Q1841": {
+      "Q": 1841,
+      "T": 3329288,
+      "Q2T": 11283892561928,
+      "S_dqi": 13442055098206.275,
+      "speedup_vs_google": 1.8182464413223214,
+      "toffoli_reduction_pct": 41.85118019317571,
+      "qubit_reduction": 52
+    },
+    "island3_astra_max_published": {
+      "Q": 1388,
+      "T": 599177,
+      "Q2T": 1154340854288,
+      "S_dqi": 1375120622630.119,
+      "speedup_vs_google": 17.77369086329693,
+      "toffoli_reduction_pct": 89.53486889527323,
+      "qubit_reduction": 505
+    },
+    "island3_plus_island4_dropin_92tof_chien_42mul": {
+      "Q": 1383,
+      "T": 576384,
+      "Q2T": 1102443336576,
+      "S_dqi": 1313297161557.9546,
+      "speedup_vs_google": 18.610387322681785,
+      "toffoli_reduction_pct": 89.93296784311342,
+      "qubit_reduction": 510
+    },
+    "island3_solver_plus_island4_80tof_forney_varA": {
+      "Q": 1383,
+      "T": 527244,
+      "Q2T": 1008453799116,
+      "S_dqi": 1201331141475.9294,
+      "speedup_vs_google": 20.34490574875507,
+      "toffoli_reduction_pct": 90.79123934299788,
+      "qubit_reduction": 510
+    },
+    "island4_synergy_compact_solver_varA": {
+      "Q": 1283,
+      "T": 2327600,
+      "Q2T": 3831436756400,
+      "S_dqi": 4564239131325.235,
+      "speedup_vs_google": 5.354883507007584,
+      "toffoli_reduction_pct": 59.3465050237876,
+      "qubit_reduction": 610
+    },
+    "island4_synergy_compact_solver_varB": {
+      "Q": 1273,
+      "T": 2368550,
+      "Q2T": 3838303962950,
+      "S_dqi": 4572419762991.945,
+      "speedup_vs_google": 5.345302949696656,
+      "toffoli_reduction_pct": 58.63127877388388,
+      "qubit_reduction": 620
+    }
+  },
+  "exported_kmb_gadgets": {
+    "dqi_inv_prod_phase_92tof_39anc.kmb": {
+      "file": "dqi_inv_prod_phase_92tof_39anc.kmb",
+      "bytes": 47119,
+      "num_qubits": 75,
+      "num_bits": 13,
+      "toffoli_like": 92,
+      "num_instructions": 3381
+    },
+    "dqi_pos_phase_a_80tof_33anc.kmb": {
+      "file": "dqi_pos_phase_a_80tof_33anc.kmb",
+      "bytes": 51612,
+      "num_qubits": 69,
+      "num_bits": 13,
+      "toffoli_like": 80,
+      "num_instructions": 3443
+    },
+    "dqi_pos_phase_b_90tof_23anc.kmb": {
+      "file": "dqi_pos_phase_b_90tof_23anc.kmb",
+      "bytes": 52072,
+      "num_qubits": 59,
+      "num_bits": 13,
+      "toffoli_like": 90,
+      "num_instructions": 3473
+    },
+    "dqi_pos_phase_c_93tof_20anc.kmb": {
+      "file": "dqi_pos_phase_c_93tof_20anc.kmb",
+      "bytes": 51930,
+      "num_qubits": 56,
+      "num_bits": 13,
+      "toffoli_like": 93,
+      "num_instructions": 3462
+    },
+    "dqi_streaming_chien_step_t35_vara_80tof_33anc.kmb": {
+      "file": "dqi_streaming_chien_step_t35_vara_80tof_33anc.kmb",
+      "bytes": 143179,
+      "num_qubits": 885,
+      "num_bits": 13,
+      "toffoli_like": 80,
+      "num_instructions": 10163
+    },
+    "dqi_streaming_chien_step_t35_varb_90tof_23anc.kmb": {
+      "file": "dqi_streaming_chien_step_t35_varb_90tof_23anc.kmb",
+      "bytes": 143657,
+      "num_qubits": 875,
+      "num_bits": 13,
+      "toffoli_like": 90,
+      "num_instructions": 10193
+    },
+    "dqi_streaming_chien_step_t35_varc_93tof_20anc.kmb": {
+      "file": "dqi_streaming_chien_step_t35_varc_93tof_20anc.kmb",
+      "bytes": 143505,
+      "num_qubits": 872,
+      "num_bits": 13,
+      "toffoli_like": 93,
+      "num_instructions": 10182
+    },
+    "gf12_init_mul_42_cnot_opt.kmb": {
+      "file": "gf12_init_mul_42_cnot_opt.kmb",
+      "bytes": 11729,
+      "num_qubits": 36,
+      "num_bits": 0,
+      "toffoli_like": 42,
+      "num_instructions": 1110
+    },
+    "gf12_inv_66.kmb": {
+      "file": "gf12_inv_66.kmb",
+      "bytes": 14910,
+      "num_qubits": 42,
+      "num_bits": 1,
+      "toffoli_like": 66,
+      "num_instructions": 1368
+    },
+    "gf12_mul_42_f4_crt_opt.kmb": {
+      "file": "gf12_mul_42_f4_crt_opt.kmb",
+      "bytes": 11685,
+      "num_qubits": 36,
+      "num_bits": 0,
+      "toffoli_like": 42,
+      "num_instructions": 1102
+    },
+    "gf12_mul_42_f8_cnot_opt.kmb": {
+      "file": "gf12_mul_42_f8_cnot_opt.kmb",
+      "bytes": 12587,
+      "num_qubits": 36,
+      "num_bits": 0,
+      "toffoli_like": 42,
+      "num_instructions": 1188
+    }
+  }
+}

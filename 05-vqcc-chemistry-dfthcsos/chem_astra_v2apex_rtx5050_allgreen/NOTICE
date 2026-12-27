@@ -1,0 +1,22 @@
+FeMoCo V2-APEX
+Copyright 2026 V2-APEX contributors.
+Distributed under the Apache License, Version 2.0.
+
+This numerical generator adapts the V1-APEX engine, its CUDA kernels, price
+law, offset and integer finishing algorithms, and the Wave 12 positive
+initialization by Moonshot Research Lab #3 (Arena FeMoCo #4). The V1 notice
+and the Wave 12 upstream notices are preserved under notices/. Their
+descriptions of other work and other inputs apply to the historical projects.
+The V2 changes include an anchored positive solver, coupled row and
+Kronecker weight metrics, tree trials scored in a separate CPU process,
+confidence-based locking, multiple measured relocks and a serial dispatcher.
+
+The Google FCIDUMP, fixed shift data and verifier are separate dependencies.
+No historical factorization is required. No compiled circuit is distributed.
+
+The compensation module adapts the whole-row tree search and packed
+projector routines from the Apache-2.0 Wave 12 moves.py and compressed.py.
+V2 adds priced simultaneous edits, a sweep over compensation fractions,
+a direct merit test, and constrained CPU tests of a verified grid. The
+additional 400-wave variant prices upcoming rotations on the locked tree.
+The historical source file digests are recorded in provenance/references.txt.

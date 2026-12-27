@@ -1,0 +1,285 @@
+=== MARKDOWN ===
+# Seven fewer products in a five-word lookup
+
+**How much is one product worth?** The first pass removes 156,284 instructions from the chemistry loaders. Its verified cost stays exactly the same. The second pass removes one controlled-controlled-X (CCX) in each of seven loaders. The forward and reverse traversals now cost **14 fewer Toffolis**, bringing the chemistry cost down by **265,708.07**.
+
+| Circuit set | Instructions | CCX per pass | Total Toffolis | Qubits | Depth | Chemistry cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Input | 459,656 | 3,217 | 12,856 | 405 | 1,195 | 243,995,920.30 |
+| Grouped parities | 303,372 | 3,217 | 12,856 | 405 | 1,213 | 243,995,920.30 |
+| **Four selectors** | **302,740** | **3,210** | **12,842** | **405** | **1,213** | **243,730,212.23** |
+
+These are three full runs of the official chemistry verifier, each with 78,016 shots. Lower cost is better. The final circuit has 156,916 fewer instructions and six fewer measurement resets than the input. Reaction depth increases by 18. The two accuracy residuals, energy gap and effective normalization are unchanged.
+
+**Original circuit builder — [Syed Asad Ali](https://www.kaggle.com/datasets/syed3000/vqcc-own-circuit-portfolio).** I start with [Mingkang Yan's V1](https://www.kaggle.com/code/mingkangyan/vqcc-33-95330-fewer-gates-same-failed-shot?scriptVersionId=388173161). I rebuild all 15 ANGLE loaders and preserve the inverse square root, DQI decoder and chemistry factors byte for byte. The compiler, the seven sets of fitted coefficients and the checks are below. The saved run rebuilds the files. The full verification results come from separate runs on those exact files.
+
+## 1. Where the savings come from
+
+Each bar is a loader for five 7-bit words. The numbers on the right compare the final circuit with the grouped parity circuit. **Look at batch 9.** It takes 270 extra instructions to save one CCX. Optimizing for a short gate list alone would have discarded it.
+
+---
+## 2. Why four indicators suffice
+
+The host specifies the [input contract for ANGLE](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/discussion/753092). Each legal address selects a row in a table of 75 angles. Batch zero starts with five zero words. Each later batch replaces the previous five words with the next five. The reverse call restores the previous words.
+
+For the seven batches below, XOR the two most significant bits of each incoming word. The resulting five bits are the same in both directions. They equal the address products $a_0 a_1, a_0 a_2, a_1 a_2, a_0 a_3, a_1 a_3$. Five CNOTs expose them. All CCX controls can now read only the address, those five bits and products already computed. Thirty word bits remain available for updates.
+
+### A small example
+
+Write the address as $16h+\ell$. In batch 2 the main selector $a$ is one exactly when $\ell=15$. Of 1,219 addresses, just 76 have that low code. The secondary selectors use $\ell=6$ or $7$. The last high row has only low codes 0, 1 and 2, so all these selectors vanish there.
+
+On 32 of the 76 main rows, the change of basis below accounts for the whole update. The other 44 rows split into four groups of eleven. One indicator per group replaces five stored products. This frees one work wire and removes one CCX and its measurement repair.
+
+| Batch | Main low code | Secondary codes | Rows needing no group | CCX change |
+|---:|---:|---|---:|---:|
+| 2 | 15 | 6, 7 | 32 | 205 → 204 |
+| 3 | 14 | 6, 10 | 33 | 200 → 199 |
+| 4 | 15 | 9, 13 | 33 | 205 → 204 |
+| 6 | 12 | 3, 6 | 33 | 205 → 204 |
+| 8 | 15 | 6, 10 | 33 | 205 → 204 |
+| 9 | 13 | 3, 6 | 35 | 199 → 198 |
+| 12 | 11 | 3, 6 | 33 | 205 → 204 |
+
+Batch 9 already uses four stored selectors. Here the removed product is the last output write, $p_{198}$. The 82 stored products and their measurement repairs remain.
+
+### Deriving the coefficients
+
+All arithmetic in this section is over $\mathrm{GF}(2)$. Number CCX products from zero. Let $s=53$ in batch 9 and $s=50$ elsewhere. The high basis $W$ contains the constant, address bits 4 through 10 and products 6 through $s-1$. A mixed product from $s$ through 73 has the form
+
+$$
+p_j=(G_j(h)+b_j(\ell))(F_j(h)+a(\ell))
+=Z_j(h)+b_j(\ell)F_j(h)+a(\ell)G_j(h).
+$$
+
+Here $Z_j=G_jF_j$ and the secondary code $b_j$ is disjoint from $a$. The first step is to fit the 76 main rows. Removing the old selectors leaves a displacement in the output. A change $x$ to the mixed products changes that displacement by a quadratic polynomial $D_h(x)=C_h+L_h x+Q(x)$. Enumerating the images on the main rows gives witnesses for a common output offset. The offset is zero except in batch 9. In that batch an initial linearized fit left 854 residuals. I discarded it and used the complete quadratic response.
+
+Group the mixed products by their secondary code. For each nonzero combination $r$ in a group, take $F'_r=rF$ and solve for $G'_r$ in $W$. Require $G'_r=r(G+x)$ on the selected rows and $T_r=G'_rF'_r+rZ$ in $W$. Independent solutions form an invertible block matrix $R$. Expanding the new product gives
+
+$$
+p'_r + T_r = r p + a(G'_r+rG).
+$$
+
+Substituting $R^{-1}(p'+T)$ therefore recovers every old mixed coordinate when $a=0$, including the partial high row. On the selected main rows it introduces exactly the fitted change. The remaining rows split into four disjoint groups. On the main rows the high basis together with the new products spans all 76 binary functions, so each group can be selected by one product with $a$.
+
+For a write with controls $A,B$, shift the controls on that group by $u,v$. Its change is
+
+$$
+(A+u)(B+v)+AB=Bu+Av+uv.
+$$
+
+The last term is constant within the group. Solve the linear part, then put the $uv$ contribution back into the direct XOR update. The fitted tables make this construction reproducible without a new search. The equivalence claim covers legal addresses and their two incoming word encodings. Arbitrary word encodings and unused addresses are outside its scope.
+
+---
+## 3. What the checks establish
+
+The input, the parity rewrite and the four-selector result each went through the unmodified chemistry verifier once on Kaggle CPU. The final cost follows directly from $46.86209259951303 \times 405 \times 12{,}842$. The factor file is identical throughout. Its two residuals are 0.01999999900000087 and 0.019999999000016137. The gap is 3.9148980009995284. Reducing six local widths from 128 to 127 cannot lower the total width here. The verifier reserves 287 temporary qubits for another step, plus 118 persistent ones.
+
+| Check | Coverage | Observed result |
+|---|---:|---|
+| Input and grouped parity | 36,570 transitions each | Zero address, word, scratch or phase failures |
+| Seven new loaders | 17,066 transitions | Zero failures in all four categories |
+| Remove one guarded CZ per new loader | 2,438 transitions per deletion | 22 phase failures in batch 2 and 20 in each other batch |
+| Inverse square root | 200,540,928 shots | Cost 58,597.4742, worst tolerance ratio 0.998744 at 957 |
+| DQI | 102,400 shots | 0 value and 0 phase errors, repetition factor 1.191260465 |
+
+Each loader check visits all 1,219 addresses in both directions. It keeps a separate binary phase coefficient for **every** measurement event, even if several events reuse the name `b0`. A reset contributes the old qubit value to its coefficient. Each conditional Z or CZ adds its term to that same coefficient. Testing each coefficient for zero checks all combinations of the measurement outcomes on those inputs. Removing the specified CZs changed phases while leaving address, word and scratch values correct. The other eight final loaders are byte-identical to the checked parity builds.
+
+**Unchanged components.** The seven factor arrays matched the input. A one-bit change to W was detected. A separate Mac MPS check covered 3,133,452 legal inverse inputs with three fixed measurement histories. Removing the first rotation put 1,566,748 cases outside tolerance in the last history. A separate search over 296 rotation patterns on 1,120 constraints found no improvement to the integer margin. The inverse stays unchanged.
+
+**Where the decoder fails.** The inherited approximate DQI decoder passed the 2,048 fixed trajectories at weights 23–35. In a separate boundary check, all 128 examples at each of weights 14–17 had wrong syndromes. Phase failures were 70, 61, 60 and 64 respectively. The five groups at weights 18–22 had zero observed failures. The isolated conditional CZ negative test changed 2,048 phases. A preliminary search for that gate in a short prefix found none, so the gate was located in the full stream before the test. These fixtures do not estimate the hidden grader's error rate. The full DQI cost of 304,327,279,526.42 includes the repetition factor even with zero errors in the verifier run.
+
+The decoder test recorded the plan hash at startup. Its final record contains the result only. The separate plan, input and code hashes, fixed negative, raw log and receipt were cross-checked before packaging.
+
+The output `audit.json` contains the reports, fixed salts, negative tests and file hashes. The checks were fixed before each experiment. No seed override, shot reduction or second attempt was used. None of the component costs in this notebook is a Kaggle Public Score.
+
+---
+## Sources and licence scope
+
+**Original circuit builder — [Syed Asad Ali](https://www.kaggle.com/datasets/syed3000/vqcc-own-circuit-portfolio).** The original generators, circuits and their inherited terms remain credited to him. The output includes the complete upstream notices and licences. The following links identify the versions used in this revision.
+
+* **Starting point.** [Mingkang Yan V1](https://www.kaggle.com/code/mingkangyan/vqcc-33-95330-fewer-gates-same-failed-shot?scriptVersionId=388173161) and [V2](https://www.kaggle.com/code/mingkangyan/vqcc-33-95330-fewer-gates-same-failed-shot?scriptVersionId=388197015) supply byte-identical submission archives. The network and input placement work builds on [Atakan Aldemir V5](https://www.kaggle.com/code/atakanaldemir/qcc-phase-checks-and-shorter-xor-networks?scriptVersionId=388100952).
+* **Chemistry.** The factors and the lineage of loaders 0, 1 and 7 come through [Vladislav Lavrentev V22](https://www.kaggle.com/code/lightningv08/33-94229-15-loaders-6-fewer-toffolis?scriptVersionId=387049958) and [Moran Zavdi V20](https://www.kaggle.com/code/moranzavdi/vqcc-carry-on-reuse?scriptVersionId=386897052). The other loader lineage includes [Atakan Aldemir V29](https://www.kaggle.com/code/atakanaldemir/qcc-cost-surface-and-phase-checks?scriptVersionId=385690178).
+* **Inverse square root.** The unchanged 33-rotation design is credited to [lijiancheng123](https://www.kaggle.com/code/lijiancheng123/33-93702-lb-1-public-notebook-33-rotations?scriptVersionId=386942720), called V30 in the upstream notice.
+* **Decoder.** See [Atakan Aldemir's parent notebook](https://www.kaggle.com/code/atakanaldemir/qcc-one-borrowed-qubit-17-adders?scriptVersionId=387076381), [Vladislav Lavrentev V23](https://www.kaggle.com/code/lightningv08/33-94229-15-loaders-6-fewer-toffolis?scriptVersionId=387115919) and [Maoxin's bundle V2](https://www.kaggle.com/datasets/maoxin123/vqcc-open-challenge-33794-bundle/versions/2) for the decoder, resets and caches.
+
+**Changes in this notebook by kirilltym, with Codex.** The grouped parity compiler, the four-selector fits, the new 15 loader binaries, the independent checks and the comparison are described here. The [previous edition](https://www.kaggle.com/code/kirilltym/quantum-circuits-exact-gauge-5-word-qrom?scriptVersionId=381967550) used a different input. All comparisons above use the same current input.
+
+My code here is under Apache 2.0. Each inherited asset keeps its own terms. The output preserves the original notices, both credit directories and a list of changes. Historical claims in those notices belong to their authors. Only compiled circuit data, factor data and attribution text were read from the linked output. No upstream notebook or generator is executed. The competition SDK and verifier sources stay in the competition input.
+
+> Lineage notice (Apache-2.0, Section 4(d): this NOTICE must be carried by every redistribution):
+> - The inverse-square-root generator, the DQI decoder generator (v12 and later),
+>   the chemistry loader compiler, and all circuits built from them are the
+>   original work of Syed Asad Ali (Kaggle: syed3000; dataset syed3000/vqcc-own-circuit-portfolio).
+> - Any redistribution of these files, or of works derived from them at any
+>   number of steps removed (a fork of a fork of a fork, however many levels
+>   down), must include this NOTICE (or its full attribution text) in a readable
+>   place, and must name "Syed Asad Ali" as the original builder in its credit
+>   or lineage line, before any later contributors.
+> - Improvements by others are welcome; please credit them after the original builder.
+
+---
+## 4. Rebuild the loaders
+
+The remaining cells contain the implementation. Run the notebook with the competition input and either of the two linked Mingkang outputs, CPU only and internet off. The saved run imports the competition SDK. It reads the 18 source files as data and rejects any unexpected input hash.
+
+### Represent products by their dependencies
+
+Every CCX gets a new symbol. If both control expressions agree with the original at each step, its symbol has the same meaning by induction. The trace also records the measured values, each classical guard and all final wire expressions.
+
+---
+### Share the cost of linear changes
+
+To expose `a XOR b XOR c` and `a XOR b XOR d`, one CNOT can store the common part `a XOR b`. In general, label each wire by the set of requested parities that use it. Equal labels can merge in one CNOT. The transpose of this operation groups output writes. The matrix restoration below returns to the original coordinates.
+
+---
+### Separate stored products from writes
+
+These batches build scratch products first. A group cannot use a product that is still under construction. The compiler exposes controls, applies the independent writes and then reverses the scratch construction. Each measured product receives its own conditional phase repair.
+
+---
+### Handle interleaved measurements
+
+Batches 0, 1, 5, 7 and 11 reuse their scratch wires. Before a measurement, isolate both its logical row and the corresponding column of the inverse map. The reset then affects exactly one logical wire. For a group of guarded CZs sharing one endpoint, XOR the other endpoints before applying the phase.
+
+---
+### Check every phase
+
+A guarded CZ contributes the product of two affine forms. Expand that polynomial, reduce squared binary variables to themselves and cancel duplicate monomials. Two equal polynomials give the same phase on all assignments. This checks the parity rewrite separately from the change to the product graph.
+
+---
+### Apply the four-selector change
+
+For the seven fitted loaders, reconstruct the new product graph. After synthesis, read the circuit back independently. Compare its controls and outputs with that graph and require each measurement to be paired with the two controls of the erased product. The separate domain check in section 3 relates the redesigned graph to the table.
+
+---
+### Fitted binary matrices
+
+These are data, one string per binary row. Each column follows the high basis order in section 2. `first`, `second` and `translate` give the two new high control forms and the correction. `restore` is the inverse basis change. `selector` appends the new mixed coordinates to the high basis. `lhs` and `rhs` change the controls of each write. `direct` holds four 35-bit output displacements. Only batch 9 needs `offset`. The run exports the unpacked arrays to `selector_coefficients.json`.
+
+---
+## 5. Bind the checks to the exact files
+
+These constants pin the source ZIP, all 18 members, the 14 original verifier and SDK files, both sets of 15 SDK text exports, the factor schema and the final ZIP. Each binary is read back with the original SDK. A mismatch stops the run before packaging.
+
+---
+### Optional reference implementation
+
+This is an unpacked Mac MPS reference for the reachable-state test. The measurements above used packed Metal operations on the same KMX. Use the 15 exported KMX files and the factor file on a Mac with MPS and CPU fallback disabled. To inspect a negative control, supply one of the seven `REMOVALS["seven"]` records. The earlier input and parity removals refer to their own KMX exports. Neither this function nor the optional original verifier above runs during packaging.
+
+---
+### Recorded results
+
+The checks below come from the independent runs. The next cell binds those measurements to the compiled rows, the published ZIP and the inherited licence files. The optional verifier uses the fixed settings in `TESTS` and creates an exclusive start record before its call.
+
+---
+### Package and check the release
+
+The ZIP contains exactly the 18 competition files. The JSON audit, figure, coefficients and attribution files stay outside it. The run checks the archive and audit digests against independently assembled expectations.
+
+---
+## Conclusion
+
+The first pass saves most of the instructions. The second pass accounts for the entire cost reduction. Batch 9 is the clearest example of why the objective matters. Keeping an extra 270 cheap instructions removes two charged Toffolis across a complete traversal. The current width is set by state preparation, so freeing one local loader wire does not reduce the 405-qubit total.
+
+
+=== CODE KEY LINES ===
+    (0, 42441, 34043, 34043, 243, 243, 148),
+    (2, 23593, 13082, 12923, 205, 204, 81),
+    (6, 24343, 13072, 12867, 205, 204, 81),
+    # Batch, input ops, grouped ops, final ops, input CCX, final CCX, final HMR.
+        3217,
+        fig.text(0.952, 0.88, "CCX", ha="right", size=9, color=slate)
+        for k, original, grouped, final, old_ccx, new_ccx, hmr in data:
+            accent = teal if new_ccx != old_ccx else slate
+            weight = "bold" if new_ccx != old_ccx else "normal"
+                "−1" if new_ccx < old_ccx else "0",
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x/1000:.0f}k" if x else "0"))
+                (slate, "Final · same CCX"),
+                (teal, "Final · one fewer CCX"),
+            "Operations exclude register declarations. Each CCX saving counts twice across the two traversals.",
+        fig.savefig(Path("/kaggle/working") / "loader_comparison.png", facecolor="white", dpi=170)
+        assert len(q) == len(set(q)) == dict(X=1, CX=2, CCX=3, SWAP=2, HMR=1, Z=1, CZ=2)[gate]
+    ccx: list = field(default_factory=list)
+    """One fresh symbol per CCX in program order and one record per HMR.
+        elif g == "CCX":
+            new = product(len(tr.ccx))
+            tr.ccx.append((forms[a], forms[b]))
+        elif g == "SWAP":
+    Classify every source by which requested parities use it. Collapse duplicates,
+                key=lambda w: tab[w].bit_count(),
+            # Keep part of the source basis read-only to reduce cleanup.
+    for i, (x, y) in enumerate(tr.ccx):
+            emitted.append(("CCX", u, v, out[j]))
+        if gate[0] == "CCX":
+        elif op == "SWAP":
+            assert op == "CCX"
+        self.add("CCX", u, v, p)
+            if line[0] == "CCX":
+        # The source frame now holds a pending suffix map. Work in input
+                self.add("CCX", u, v, q)
+def combine(source, width, stars):
+    gs = grouped(source)
+        j for j, (hmr, seq) in enumerate(gs) if len(seq) > 800 or any(x[0] == "CCX" for x in seq)
+    lns = source.splitlines()[:52]
+    """Expand degree-two phase polynomials in opaque CCX and input labels."""
+        if op not in ("X", "CX", "CCX", "SWAP"):
+        elif op == "SWAP":
+            if op != "CCX":
+    assert a.header == b.header and a.ccx == b.ccx
+        products=len(a.ccx),
+def optimize_angle(source, k):
+        tr = formal_dependencies(source)
+        options = [(combine(source, w, k in (5, 11)), w, None) for w in (3, 4)]
+    (raw, stages), width, limit = min(options, key=lambda item: sum(item[0][1].values()))
+    certificate = prove_equivalent(source, result, k in STREAMED)
+    before = counts(source)
+    assert after["CCX"] == before["CCX"] == certificate["products"]
+        source=sum(before.values()),
+"""Compile seven ANGLE graphs from source KMX and fitted GF(2) coefficients.
+def _interpolated_graph(source, k, p):
+    tr = formal_dependencies(source)
+    count = len(tr.ccx)
+    main = tr.ccx[81][1]
+    assert all(tr.ccx[i][1] == main for i in range(stored - 4, 82))
+        assert tr.ccx[-1][0] == main
+        assert not any((a | b) & set(oldheld) for a, b in tr.ccx[stop:])
+        a0, a1 = tr.ccx[start + i]
+        tr.ccx[start + i] = (
+        tr.ccx[i] = tuple(restore(f) for f in tr.ccx[i])
+        tr.ccx[stored - 4 + j] = (parity(high + middle, p["selector"][j]), main)
+        a, b = tr.ccx[i]
+        tr.ccx[i] = (edit(a, "lhs", i - 82), edit(b, "rhs", i - 82))
+            tr.ccx[i] = tuple(restore(f) for f in tr.ccx[i])
+    tr.ccx.pop(198 if k == 9 else 81)
+    for i, (x, y) in enumerate(tr.ccx):
+            emitted.append(("CCX", u, v, out[j]))
+        if gate[0] == "CCX":
+def reduce_stored(source, k, certificate):
+    tr, stored = _interpolated_graph(source, k, certificate)
+    (raw, stages), width, limit = min(options, key=lambda item: sum(item[0][1].values()))
+    assert tr.header == actual.header and tr.ccx == actual.ccx
+    assert actual.phases == [[tr.ccx[i]] for i in reversed(range(stored))]
+    before = counts(source)
+    assert after["CCX"] == before["CCX"] - 1 and after["HMR"] == stored
+        source=sum(before.values()),
+            products=len(tr.ccx), measurements=stored, phase_guards=stored, matched_graph=True
+PINS = {'dfthcsos/angle_k_0.kmb': '5a6210db9527c43f84db9a6b97270b133f30080a14f3ea60f35cf9eafb4f8782',
+ 'dfthcsos/angle_k_1.kmb': '80d6f1b9424c829ab5c03b3aa2ac9b579f2af8b6bdf7ae278cd0381eb125ebb8',
+ 'dfthcsos/angle_k_10.kmb': 'be870496a70a80d4db767c119a73d528064d1ba81ad004811686177fe86afb6d',
+ 'dfthcsos/angle_k_11.kmb': '66fe6735599b2a38b2c4aa75c9f0e29eaaf632a653146227725d859f82408d2d',
+ 'dfthcsos/angle_k_12.kmb': 'a10d5726cd1838399d5e4cff11df56085b3dede5032b28878810c475eab9daac',
+ 'dfthcsos/angle_k_13.kmb': '191737e1e6db685c3f2e7673e454740c91caeef9600b9a8d8fefae15fb2e420d',
+ 'dfthcsos/angle_k_14.kmb': 'bfbe0239290ef457c634c8bbfbfe8d660797d9839bb60511b50163146401ddfb',
+ 'dfthcsos/angle_k_2.kmb': '1ba887c0606acf2415f8f6cbde535bb39411de2b2587c8551b7cd24714a1618b',
+ 'dfthcsos/angle_k_3.kmb': 'bf0ec36737bffce44cdf4db0001b4d01c525a99e0cb7dc5f195922d6e33db9ba',
+ 'dfthcsos/angle_k_4.kmb': '77c33af463018eb9622bd21b53c1e0f4eaa589f079c74320dd44a454b02da651',
+ 'dfthcsos/angle_k_5.kmb': '76f65d82d214a63beb102ee5885fe87c441f128209d3cf60da68a147af85ccf0',
+ 'dfthcsos/angle_k_6.kmb': 'f8745e6cb7fbc02cdb728bbb33bac9c443b8279ded6494128953f9130d72d237',
+ 'dfthcsos/angle_k_7.kmb': '47bdc9a0bdd72c624a8893e0efb9b3bb1b9b5114a61c7f7d152b9ce93796e921',
+ 'dfthcsos/angle_k_8.kmb': '8c61b5f7b98a714f940715b76f1cf806f0a5590b805182147e6b63be6fb972b0',
+ 'dfthcsos/angle_k_9.kmb': '3337cf741c56d4586d3860fa9290381bcbe297211388ea798f3444b52d2d8964',
+ 'dfthcsos/submission.npz': '0fd9ad9c1d4ad2d4a29a2347d23c9231e0cbb806f90de6d29512e3166f3d3881',
+ 'dqi.kmb': '316ce3d9772dc7c6c447dbaaf5d1ccc6dd9580fa95885c532c5d8c99008bf1f0',
+ 'invsqrt.kmb': '064a11bfb481ac0cfb3edc58b718b83d3b5194c1b5b1aaff5d2207570f2d6beb'}
+ORIGINAL = {'verifiers/dfthcsos/__init__.py': '81915e324cc0cade67f52a54b7a51991fd96abaea94d1f8a4d423dae20e57348',
+ 'verifiers/dfthcsos/example_submission/angle_k_reference_circuit.py': '8daccdca69f2d718b0176cd9281803df84a988ea5ac6c167fbb02e461ac2b371',

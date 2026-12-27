@@ -1,0 +1,26 @@
+[package]
+name = "elf-lattice"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+referee = { path = "../../crates/referee" }
+rayon = "1"
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+num-bigint = "0.4"
+num-traits = "0.2"
+
+[profile.release]
+opt-level = 3
+codegen-units = 4
+
+
+[[bin]]
+name = "windows"
+path = "src/windows.rs"
+
+

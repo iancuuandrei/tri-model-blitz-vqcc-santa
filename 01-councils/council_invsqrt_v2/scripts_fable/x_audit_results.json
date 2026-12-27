@@ -1,0 +1,359 @@
+{
+ "M2": {
+  "ticks": [
+   {
+    "k": 6,
+    "cases": 768,
+    "correct": true,
+    "toffoli_fwd": 11.0,
+    "toffoli_rev_dagger": 11.0,
+    "round_trip_per_output_bit": 22.0
+   },
+   {
+    "k": 7,
+    "cases": 3072,
+    "correct": true,
+    "toffoli_fwd": 13.0,
+    "toffoli_rev_dagger": 13.0,
+    "round_trip_per_output_bit": 26.0
+   },
+   {
+    "k": 8,
+    "cases": 12288,
+    "correct": true,
+    "toffoli_fwd": 15.0,
+    "toffoli_rev_dagger": 15.0,
+    "round_trip_per_output_bit": 30.0
+   },
+   {
+    "k": 9,
+    "cases": 49152,
+    "correct": true,
+    "toffoli_fwd": 17.0,
+    "toffoli_rev_dagger": 17.0,
+    "round_trip_per_output_bit": 34.0
+   },
+   {
+    "k": 10,
+    "cases": 196608,
+    "correct": true,
+    "toffoli_fwd": 19.0,
+    "toffoli_rev_dagger": 19.0,
+    "round_trip_per_output_bit": 38.0
+   },
+   {
+    "k": 11,
+    "cases": 786432,
+    "correct": true,
+    "toffoli_fwd": 21.0,
+    "toffoli_rev_dagger": 21.0,
+    "round_trip_per_output_bit": 42.0
+   }
+  ],
+  "quotient_bit_anf_degree_full_cube": {
+   "k=3": 4,
+   "k=4": 5,
+   "k=5": 6,
+   "k=6": 7
+  },
+  "note": "degree k+1 => at least k ANDs per tick on the unrestricted domain; construction 2k-1",
+  "end_to_end": {
+   "k=7": {
+    "26 ticks": 676,
+    "30 ticks": 780,
+    "36 ticks": 936
+   },
+   "k=8": {
+    "26 ticks": 780,
+    "30 ticks": 900,
+    "36 ticks": 1080
+   },
+   "k=10": {
+    "26 ticks": 988,
+    "30 ticks": 1140,
+    "36 ticks": 1368
+   },
+   "k=11": {
+    "26 ticks": 1092,
+    "30 ticks": 1260,
+    "36 ticks": 1512
+   }
+  }
+ },
+ "M1": {
+  "sweep": {
+   "2 factors": {
+    "binary_best_eps": 0.25,
+    "binary_log2_eps": -2.0,
+    "binary_bound_log2": -2.4,
+    "binary_factors": "((1, 1), (2, 1))",
+    "ternary_best_eps": 0.142857,
+    "ternary_log2_eps": -2.81,
+    "ternary_bound_log2": -3.64,
+    "ternary_shifts": "(2, 3)",
+    "quad_term_tol_units_binary": 393216.0,
+    "quad_term_tol_units_ternary": 128397.1
+   },
+   "3 factors": {
+    "binary_best_eps": 0.125,
+    "binary_log2_eps": -3.0,
+    "binary_bound_log2": -3.47,
+    "binary_factors": "((1, 1), (2, 1), (3, 1))",
+    "ternary_best_eps": 0.066667,
+    "ternary_log2_eps": -3.91,
+    "ternary_bound_log2": -5.27,
+    "ternary_shifts": "(1, 3, 4)",
+    "quad_term_tol_units_binary": 98304.0,
+    "quad_term_tol_units_ternary": 27962.0
+   },
+   "4 factors": {
+    "binary_best_eps": 0.0625,
+    "binary_log2_eps": -4.0,
+    "binary_bound_log2": -4.5,
+    "binary_factors": "((1, 1), (2, 1), (3, 1), (4, 1))",
+    "ternary_best_eps": 0.028226,
+    "ternary_log2_eps": -5.15,
+    "ternary_bound_log2": -6.86,
+    "ternary_shifts": "(2, 3, 4, 5)",
+    "quad_term_tol_units_binary": 24576.0,
+    "quad_term_tol_units_ternary": 5012.4
+   },
+   "5 factors": {
+    "binary_best_eps": 0.03125,
+    "binary_log2_eps": -5.0,
+    "binary_bound_log2": -5.51,
+    "binary_factors": "((1, 1), (2, 1), (3, 1), (4, 1), (5, 1))",
+    "ternary_best_eps": 0.012284,
+    "ternary_log2_eps": -6.35,
+    "ternary_bound_log2": -8.45,
+    "ternary_shifts": "(2, 3, 4, 5, 7)",
+    "quad_term_tol_units_binary": 6144.0,
+    "quad_term_tol_units_ternary": 949.4
+   },
+   "6 factors": {
+    "binary_best_eps": 0.015625,
+    "binary_log2_eps": -6.0,
+    "binary_bound_log2": -6.52,
+    "binary_factors": "((1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1))",
+    "ternary_best_eps": 0.004407,
+    "ternary_log2_eps": -7.83,
+    "ternary_bound_log2": -10.04,
+    "ternary_shifts": "(2, 3, 4, 5, 7, 8)",
+    "quad_term_tol_units_binary": 1536.0,
+    "quad_term_tol_units_ternary": 122.2
+   }
+  },
+  "eps_needed_for_no_HO_log2": -12.29,
+  "factors_needed_for_no_HO": {
+   "binary": 12,
+   "ternary": 8
+  },
+  "price_per_normalisation_bit": {
+   "isqrt_digit_j": "j ANDs (verified, m3b): 2..8 for the first 7 variable digits, 35 in all",
+   "sparse_factor": "(1 +- 2^-s)^2 on a 22+guard-bit word = two controlled shift-adds >= 2*(22-s) ANDs, >= 30..40 per factor, i.e. per bit (binary) or per 1.58 bits (ternary)"
+  }
+ },
+ "M6": {
+  "recomputability": {
+   "m=6": {
+    "distinct_k_P": 2072019,
+    "distinct_k_v_P": 3133452,
+    "v_is_function_of_k_P": false,
+    "inputs_whose_v_is_lost": 1061433,
+    "distinct_n": 2350089,
+    "distinct_Y26": 2350089,
+    "distinct_Y26_v": 2350089,
+    "v_is_function_of_Y26": true,
+    "Y26_injective_in_n": true
+   },
+   "m=7": {
+    "distinct_k_P": 1514262,
+    "distinct_k_v_P": 3133452,
+    "v_is_function_of_k_P": false,
+    "inputs_whose_v_is_lost": 1619190,
+    "distinct_n": 2350089,
+    "distinct_Y26": 2350089,
+    "distinct_Y26_v": 2350089,
+    "v_is_function_of_Y26": true,
+    "Y26_injective_in_n": true
+   }
+  },
+  "break_even": {
+   "champion": {
+    "Q": 36,
+    "toffoli": 1476.25,
+    "rot": 234.99,
+    "score": 61604.6,
+    "one_wire_is_worth_toffoli": 48.9,
+    "toffoli_budget_at": {
+     "52k": {
+      "Q=33": 1340.8,
+      "Q=34": 1294.4,
+      "Q=35": 1250.7,
+      "Q=36": 1209.5
+     },
+     "48k": {
+      "Q=33": 1219.6,
+      "Q=34": 1176.8,
+      "Q=35": 1136.4,
+      "Q=36": 1098.3
+     },
+     "45k": {
+      "Q=33": 1128.6,
+      "Q=34": 1088.5,
+      "Q=35": 1050.7,
+      "Q=36": 1015.0
+     }
+    }
+   },
+   "V30": {
+    "Q": 36,
+    "toffoli": 1388.33,
+    "rot": 239.0,
+    "score": 58584.0,
+    "one_wire_is_worth_toffoli": 46.5,
+    "toffoli_budget_at": {
+     "52k": {
+      "Q=33": 1336.8,
+      "Q=34": 1290.4,
+      "Q=35": 1246.7,
+      "Q=36": 1205.4
+     },
+     "48k": {
+      "Q=33": 1215.5,
+      "Q=34": 1172.8,
+      "Q=35": 1132.4,
+      "Q=36": 1094.3
+     },
+     "45k": {
+      "Q=33": 1124.6,
+      "Q=34": 1084.5,
+      "Q=35": 1046.7,
+      "Q=36": 1011.0
+     }
+    }
+   },
+   "DD6_Q35_Neon_emitted": {
+    "Q": 35,
+    "toffoli": 1578.25,
+    "rot": 235.53,
+    "score": 63482.3,
+    "one_wire_is_worth_toffoli": 53.3,
+    "toffoli_budget_at": {
+     "52k": {
+      "Q=33": 1340.2,
+      "Q=34": 1293.9,
+      "Q=35": 1250.2,
+      "Q=36": 1208.9
+     },
+     "48k": {
+      "Q=33": 1219.0,
+      "Q=34": 1176.2,
+      "Q=35": 1135.9,
+      "Q=36": 1097.8
+     },
+     "45k": {
+      "Q=33": 1128.1,
+      "Q=34": 1088.0,
+      "Q=35": 1050.2,
+      "Q=36": 1014.5
+     }
+    }
+   },
+   "DD6_Q35_Astra_no_HO": {
+    "Q": 35,
+    "toffoli": 1255.25,
+    "rot": 227.45,
+    "score": 51894.5,
+    "one_wire_is_worth_toffoli": 43.6,
+    "toffoli_budget_at": {
+     "52k": {
+      "Q=33": 1348.3,
+      "Q=34": 1302.0,
+      "Q=35": 1258.3,
+      "Q=36": 1217.0
+     },
+     "48k": {
+      "Q=33": 1227.1,
+      "Q=34": 1184.3,
+      "Q=35": 1144.0,
+      "Q=36": 1105.9
+     },
+     "45k": {
+      "Q=33": 1136.2,
+      "Q=34": 1096.1,
+      "Q=35": 1058.3,
+      "Q=36": 1022.5
+     }
+    }
+   }
+  },
+  "measured_prices_of_one_wire": {
+   "V155_MAIN_one_clean_wire": "+197 Toffoli",
+   "DD7_F23_fold_Neon_r3_exp15": "+74.25 Toffoli",
+   "DD7_Q36_to_DD6_Q35_Neon_emitted": "+83.0 Toffoli"
+  }
+ },
+ "M7": {
+  "m=6 Y26": {
+   "max_abs_n_error_by_degree": {
+    "1": 776.0,
+    "2": 16.188,
+    "3": 0.316,
+    "4": 0.249,
+    "5": 0.25,
+    "6": 0.25
+   },
+   "min_degree_exact": 3
+  },
+  "m=6 Y27": {
+   "max_abs_n_error_by_degree": {
+    "1": 776.0,
+    "2": 16.188,
+    "3": 0.316,
+    "4": 0.124,
+    "5": 0.125,
+    "6": 0.125
+   },
+   "min_degree_exact": 3
+  },
+  "m=6 widths": {
+   "t_max_log2": -6.0,
+   "t_fraction_bits_needed": 24,
+   "t_register_bits": 20,
+   "first_product_Y_times_d": "26 x 7 = 182 partial products",
+   "last_product_times_d_squared": "22 x 14 = 308 partial products"
+  },
+  "m=7 Y26": {
+   "max_abs_n_error_by_degree": {
+    "1": 193.0,
+    "2": 2.012,
+    "3": 0.248,
+    "4": 0.25,
+    "5": 0.25,
+    "6": 0.25
+   },
+   "min_degree_exact": 3
+  },
+  "m=7 Y27": {
+   "max_abs_n_error_by_degree": {
+    "1": 193.0,
+    "2": 2.012,
+    "3": 0.124,
+    "4": 0.125,
+    "5": 0.125,
+    "6": 0.125
+   },
+   "min_degree_exact": 3
+  },
+  "m=7 widths": {
+   "t_max_log2": -7.0,
+   "t_fraction_bits_needed": 24,
+   "t_register_bits": 19,
+   "first_product_Y_times_d": "26 x 8 = 208 partial products",
+   "last_product_times_d_squared": "22 x 16 = 352 partial products"
+  }
+ },
+ "seconds": 11.2,
+ "peak_rss_mb": 77.4
+}

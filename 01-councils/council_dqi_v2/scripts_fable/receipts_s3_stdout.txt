@@ -1,0 +1,27 @@
+== family K: 35 irreducible quadratic places, residue field GF(2^24)
+   shots 2500  correct 2500  wrong 0  non-invertible pivots 0  (full root census on 63 shots)
+   lifting products per shot 595 (= 35*34/2), synthesis products 663, pivots 35
+
+== family FxF: 35 split places on 70 gauge-killed code positions, all arithmetic in GF(2^12)
+   shots 6000 (first 600 with 1..3 errors planted on nodes)  correct 5770  wrong 0  non-invertible pivots 230
+   uniformly drawn positions: 5400 shots, 2423 with an error on a node, 176 non-invertible pivots -> failure rate 0.0326
+   no error on a node : 2977 shots, 55 failures (0.0185)
+   error(s) on a node : 3023 shots, 175 failures (0.0579); the 2848 completed ones are all correct (locator keeps the node root, numerator vanishes there)
+   lifting products per shot 589; each is 2 independent GF(2^12) products (84 T) instead of one GF(2^24) product (99 T)
+   model: 70 twelve-bit pivot components, each zero with probability 2^-12 -> 0.0169 per shot without node hits; P(some error on one of 70 nodes) = 0.4545
+   measured 0.0326 failures per shot -> R(eps) >= 4.634, i.e. the score is multiplied by >= 3.89 relative to a zero-failure circuit
+
+== pivot-field law: failures per 102,400-shot draw and price (R(eps+) from s1_objective.py)
+    pivot bits   unguarded pivots   failures/draw      R/R0        verdict
+      12            70             1750.0000     >=  2.1351    catastrophic
+      12           140             3500.0000     >=  4.1697    catastrophic
+      18            70               27.3438     >=  1.1256    expensive
+      24            57                0.3479     >=  1.0016    affordable
+      24           150                0.9155     >=  1.0042    affordable
+      36            57                0.0001     >=  1.0000    affordable
+   failure budget of ~0.5 failures/draw = 4.88e-06 per shot allows 0.020 unguarded 12-bit pivots or 82 unguarded 24-bit pivots.
+   => pivots must be >= 24 bits; the rolling pivot (carry) and the product replacing a pivot-sized word
+      are then atomic 24-bit objects, and a 24-bit reciprocal needs a 12-bit norm plus its 12-bit inverse.
+      840 + 24 (carry) + 12 (norm) + 12..13 (reciprocal) = 888..889.
+[resources] peak RSS 16.7 MiB, wall 318.6 s, single thread
+exit=0

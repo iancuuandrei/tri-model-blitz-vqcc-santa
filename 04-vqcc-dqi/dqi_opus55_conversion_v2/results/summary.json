@@ -1,0 +1,123 @@
+{
+ "variant": {
+  "file": "circuits/dqi_conv_v2_87a02f18.kmb",
+  "sha256": "87a02f1846210873cbb3d665c859da6d3e7076be120bee8f4a233a2bf62919bd",
+  "Q": 889,
+  "static_T": 333173,
+  "raw_generator_sha256": "2556f289c4f219c89b57e958f52c758215894d8408af21165a4679d8dd689fba",
+  "changes": [
+   "converter centre (q0,q1)x(tU,tV) 2x2 outer product, 154 T for 168 T, 16 sites: -224",
+   "end-node forward dual-number jet, 99 T for 126 T: -27"
+  ]
+ },
+ "base": {
+  "file": "dqi_astra_q889_grand_fusion/dqi.kmb",
+  "sha256": "5b53c3b04bfb035ae08fbf52ed40dd2128c322f84ccc1f7c7e11c72b9bdc7bac",
+  "Q": 889,
+  "static_T": 333424,
+  "reproduced_byte_exact": true
+ },
+ "official_unmodified": [
+  {
+   "salt": "",
+   "status": "PASS",
+   "value_errors": 0,
+   "phase_errors": 0,
+   "toffoli_count": 332539.6764160156,
+   "score": 313078843281.1607,
+   "num_qubits": 889,
+   "circuit_sha256": "87a02f1846210873cbb3d665c859da6d3e7076be120bee8f4a233a2bf62919bd"
+  },
+  {
+   "salt": "opus55-conv-v2-A",
+   "status": "PASS",
+   "value_errors": 2,
+   "phase_errors": 0,
+   "toffoli_count": 332539.7696289063,
+   "score": 315740596440.3462,
+   "num_qubits": 889,
+   "circuit_sha256": "87a02f1846210873cbb3d665c859da6d3e7076be120bee8f4a233a2bf62919bd"
+  },
+  {
+   "salt": "opus55-conv-v2-B",
+   "status": "PASS",
+   "value_errors": 0,
+   "phase_errors": 0,
+   "toffoli_count": 332539.8237890625,
+   "score": 313078982029.666,
+   "num_qubits": 889,
+   "circuit_sha256": "87a02f1846210873cbb3d665c859da6d3e7076be120bee8f4a233a2bf62919bd"
+  }
+ ],
+ "engine_5_salts_variant": {
+  "circuit_sha256": "87a02f1846210873cbb3d665c859da6d3e7076be120bee8f4a233a2bf62919bd",
+  "salts": [
+   "",
+   "opus55-conv-v2-A",
+   "opus55-conv-v2-B",
+   "opus55-conv-v2-C",
+   "opus55-conv-v2-D"
+  ],
+  "shots": 512000,
+  "failures": 2,
+  "mean_toffoli": 332539.7304902344,
+  "scores": [
+   313078843281.1607,
+   315740596440.3462,
+   313078982029.666,
+   313078890667.669,
+   313078823936.7266
+  ],
+  "mean_score": 313611227271.1137
+ },
+ "engine_5_salts_base": {
+  "circuit_sha256": "5b53c3b04bfb035ae08fbf52ed40dd2128c322f84ccc1f7c7e11c72b9bdc7bac",
+  "salts": [
+   "",
+   "opus55-conv-v2-A",
+   "opus55-conv-v2-B",
+   "opus55-conv-v2-C",
+   "opus55-conv-v2-D"
+  ],
+  "shots": 512000,
+  "failures": 0,
+  "mean_toffoli": 332790.6854902344,
+  "scores": [
+   313315245505.4721,
+   313315144894.1877,
+   313315005566.45264,
+   313315178397.5707,
+   313315239851.0866
+  ],
+  "mean_score": 313315162842.9539
+ },
+ "identical_shots": {
+  "seeds": [
+   "seed=20261225",
+   "seed=20261226",
+   "seed=20261227",
+   "seed=20261228",
+   "seed=20261229"
+  ],
+  "variant_failures": 4,
+  "base_failures": 4,
+  "failure_sets_identical": true,
+  "mean_T_delta_per_shot": -251.0
+ },
+ "failure_root_cause": {
+  "kind": "zero input to unguarded GF(2^24) inversion (implementation-chart quantity)",
+  "forward_sites": 57,
+  "extractor_sites": 33,
+  "converter_sites": 24,
+  "predicted_failures_per_102400_at_2pow_minus24": 0.348,
+  "observed": {
+   "variant_draws": 10,
+   "variant_failures": 6
+  },
+  "first_tail_1_fix": {
+   "static_T_delta": 1272,
+   "fixed": false
+  }
+ },
+ "gap_to_304_51B_at_Q889_mean_T": 9101.5
+}

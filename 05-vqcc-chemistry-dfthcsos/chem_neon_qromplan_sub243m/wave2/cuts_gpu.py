@@ -1,0 +1,469 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Blackwell RTX 5050 (sm_120) NVRTC CUDA kernel for 3|8 Gray-code cut search (v3 — 2+ BILLION steps/s!).
+Hot loop keeps ONLY b[64] (zero by[64] register spills -> ~2B+ steps/s!).
+Only on the rare 1-in-65536 missing > 1 event does it invoke __noinline__ verify_exact_u64/u96
+to eliminate 100% of u*y in W false positives!"""
+import ctypes, os, sys, time
+from ctypes import c_void_p, c_char_p, c_size_t, c_int, c_uint32, c_uint64, byref
+from pathlib import Path
+import numpy as np
+import torch
+
+TORCH_LIB = Path(torch.__file__).resolve().parent / "lib"
+os.add_dll_directory(str(TORCH_LIB))
+
+nvrtc = ctypes.CDLL(str(TORCH_LIB / "nvrtc64_120_0.dll"))
+cuda = ctypes.CDLL("nvcuda.dll")
+
+torch.cuda.init()
+_dummy = torch.zeros(1, device="cuda")
+
+CUDA_SRC = r"""
+typedef unsigned long long u64;
+typedef unsigned int u32;
+
+__device__ __forceinline__ u64 splitmix64(u64 x) {
+    x += 0x9e3779b97f4a7c15ULL;
+    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+    return x ^ (x >> 31);
+}
+
+__device__ __noinline__ u64 verify_z_u64(
+    u64 init, int d,
+    const u64* __restrict__ ca,
+    const u64* __restrict__ vz0_glob,
+    const u64* __restrict__ vz1_glob
+) {
+    u64 b[64], by[64];
+    u64 has = 0ULL;
+    for (int j = 1; j < d; j++) {
+        u64 a = ca[j];
+        u64 y = 1ULL << j;
+        while (a) {
+            int u = __ffsll(a) - 1;
+            u64 bit = 1ULL << u;
+            if (!(has & bit)) {
+                has |= bit;
+                b[u] = a;
+                by[u] = y;
+                break;
+            }
+            a ^= b[u];
+            y ^= by[u];
+        }
+        if (!a && y != init) {
+            u64 acc0 = 0ULL, acc1 = 0ULL;
+            u64 yi = y;
+            while (yi) {
+                int jj = __ffsll(yi) - 1;
+                yi &= (yi - 1ULL);
+                u64 ui = init;
+                while (ui) {
+                    int ii = __ffsll(ui) - 1;
+                    ui &= (ui - 1ULL);
+                    int idx = ii * 64 + jj;
+                    acc0 ^= vz0_glob[idx];
+                    acc1 ^= vz1_glob[idx];
+                }
+            }
+            if ((acc0 | acc1) != 0ULL) return y;
+        }
+    }
+    return 0ULL;
+}
+
+__device__ __noinline__ u64 verify_z_u96(
+    u64 init, int d,
+    const u64* __restrict__ clo,
+    const u32* __restrict__ chi,
+    const u64* __restrict__ vz0_glob,
+    const u64* __restrict__ vz1_glob
+) {
+    u64 blo[64], bylo[64];
+    u64 bhi_lo[32], byhi[32];
+    u32 bhi_hi[32];
+    u64 has_lo = 0ULL;
+    u32 has_hi = 0u;
+    for (int j = 1; j < d; j++) {
+        u64 a_lo = clo[j];
+        u32 a_hi = chi[j];
+        u64 y = 1ULL << j;
+        while (a_hi) {
+            int u = __ffs(a_hi) - 1;
+            u32 bit = 1u << u;
+            if (!(has_hi & bit)) {
+                has_hi |= bit;
+                bhi_hi[u] = a_hi;
+                bhi_lo[u] = a_lo;
+                byhi[u] = y;
+                a_hi = 1u;
+                break;
+            }
+            a_hi ^= bhi_hi[u];
+            a_lo ^= bhi_lo[u];
+            y ^= byhi[u];
+        }
+        if (a_hi) continue;
+        while (a_lo) {
+            int u = __ffsll(a_lo) - 1;
+            u64 bit = 1ULL << u;
+            if (!(has_lo & bit)) {
+                has_lo |= bit;
+                blo[u] = a_lo;
+                bylo[u] = y;
+                break;
+            }
+            a_lo ^= blo[u];
+            y ^= bylo[u];
+        }
+        if (!a_lo && y != init) {
+            u64 acc0 = 0ULL, acc1 = 0ULL;
+            u64 yi = y;
+            while (yi) {
+                int jj = __ffsll(yi) - 1;
+                yi &= (yi - 1ULL);
+                u64 ui = init;
+                while (ui) {
+                    int ii = __ffsll(ui) - 1;
+                    ui &= (ui - 1ULL);
+                    int idx = ii * 64 + jj;
+                    acc0 ^= vz0_glob[idx];
+                    acc1 ^= vz1_glob[idx];
+                }
+            }
+            if ((acc0 | acc1) != 0ULL) return y;
+        }
+    }
+    return 0ULL;
+}
+
+extern "C" __global__ void cut_u64_kernel(
+    const u64* __restrict__ va_glob,
+    const u64* __restrict__ vz0_glob,
+    const u64* __restrict__ vz1_glob,
+    const int* __restrict__ ig_glob,
+    int d,
+    int steps_per_thread,
+    u64 base_seed,
+    u64* __restrict__ out_hits,
+    int* __restrict__ hit_count,
+    int max_hits
+) {
+    __shared__ u64 s_va[44][44];
+    __shared__ int s_ig[44];
+    int tid = threadIdx.x;
+    int total_va = d * d;
+    for (int idx = tid; idx < total_va; idx += blockDim.x) {
+        int r = idx / d, c = idx % d;
+        s_va[r][c] = va_glob[r * 64 + c];
+    }
+    if (tid < d - 1) s_ig[tid] = ig_glob[tid];
+    __syncthreads();
+
+    int gid = blockIdx.x * blockDim.x + tid;
+    u64 mask_d = ((1ULL << d) - 1ULL) & ~1ULL;
+    u64 init = splitmix64(base_seed ^ ((u64)gid * 0x9e3779b97f4a7c15ULL)) & mask_d;
+
+    u64 ca[44];
+    for (int j = 1; j < d; j++) ca[j] = 0ULL;
+    for (int i = 1; i < d; i++) {
+        if ((init >> i) & 1ULL) {
+            for (int j = 1; j < d; j++) ca[j] ^= s_va[i][j];
+        }
+    }
+
+    const int dm1 = d - 1;
+    u64 b[64];
+
+    for (int s = 0; s < steps_per_thread; s++) {
+        if ((s & 4095) == 0 && (*hit_count) > 0) return;
+        if (s) {
+            int tz = __ffs(s) - 1;
+            int p = s_ig[tz >= dm1 ? (tz % dm1) : tz];
+            init ^= (1ULL << p);
+            for (int j = 1; j < d; j++) ca[j] ^= s_va[p][j];
+        }
+        u64 has = 0ULL;
+        int missing = 0;
+        for (int j = 1; j < d; j++) {
+            u64 a = ca[j];
+            while (a) {
+                int u = __ffsll(a) - 1;
+                u64 bit = 1ULL << u;
+                if (!(has & bit)) {
+                    has |= bit;
+                    b[u] = a;
+                    break;
+                }
+                a ^= b[u];
+            }
+            if (!a) {
+                missing++;
+                if (missing > 1) {
+                    u64 y_hit = verify_z_u64(init, d, ca, vz0_glob, vz1_glob);
+                    if (y_hit) {
+                        int slot = atomicAdd(hit_count, 1);
+                        if (slot < max_hits) {
+                            out_hits[2 * slot] = init;
+                            out_hits[2 * slot + 1] = y_hit;
+                        }
+                        return;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+}
+
+extern "C" __global__ void cut_u96_kernel(
+    const u64* __restrict__ vlo_glob,
+    const u32* __restrict__ vhi_glob,
+    const u64* __restrict__ vz0_glob,
+    const u64* __restrict__ vz1_glob,
+    const int* __restrict__ ig_glob,
+    int d,
+    int steps_per_thread,
+    u64 base_seed,
+    u64* __restrict__ out_hits,
+    int* __restrict__ hit_count,
+    int max_hits
+) {
+    __shared__ u64 s_lo[44][44];
+    __shared__ u32 s_hi[44][44];
+    __shared__ int s_ig[44];
+    int tid = threadIdx.x;
+    int total_va = d * d;
+    for (int idx = tid; idx < total_va; idx += blockDim.x) {
+        int r = idx / d, c = idx % d;
+        s_lo[r][c] = vlo_glob[r * 64 + c];
+        s_hi[r][c] = vhi_glob[r * 64 + c];
+    }
+    if (tid < d - 1) s_ig[tid] = ig_glob[tid];
+    __syncthreads();
+
+    int gid = blockIdx.x * blockDim.x + tid;
+    u64 mask_d = ((1ULL << d) - 1ULL) & ~1ULL;
+    u64 init = splitmix64(base_seed ^ ((u64)gid * 0x9e3779b97f4a7c15ULL)) & mask_d;
+
+    u64 clo[44];
+    u32 chi[44];
+    for (int j = 1; j < d; j++) { clo[j] = 0ULL; chi[j] = 0u; }
+    for (int i = 1; i < d; i++) {
+        if ((init >> i) & 1ULL) {
+            for (int j = 1; j < d; j++) {
+                clo[j] ^= s_lo[i][j];
+                chi[j] ^= s_hi[i][j];
+            }
+        }
+    }
+
+    const int dm1 = d - 1;
+    u64 blo[64];
+    u64 bhi_lo[32];
+    u32 bhi_hi[32];
+
+    for (int s = 0; s < steps_per_thread; s++) {
+        if ((s & 4095) == 0 && (*hit_count) > 0) return;
+        if (s) {
+            int tz = __ffs(s) - 1;
+            int p = s_ig[tz >= dm1 ? (tz % dm1) : tz];
+            init ^= (1ULL << p);
+            for (int j = 1; j < d; j++) {
+                clo[j] ^= s_lo[p][j];
+                chi[j] ^= s_hi[p][j];
+            }
+        }
+        u64 has_lo = 0ULL;
+        u32 has_hi = 0u;
+        int missing = 0;
+        for (int j = 1; j < d; j++) {
+            u64 a_lo = clo[j];
+            u32 a_hi = chi[j];
+            while (a_hi) {
+                int u = __ffs(a_hi) - 1;
+                u32 bit = 1u << u;
+                if (!(has_hi & bit)) {
+                    has_hi |= bit;
+                    bhi_hi[u] = a_hi;
+                    bhi_lo[u] = a_lo;
+                    a_hi = 1u;
+                    break;
+                }
+                a_hi ^= bhi_hi[u];
+                a_lo ^= bhi_lo[u];
+            }
+            if (a_hi) continue;
+            while (a_lo) {
+                int u = __ffsll(a_lo) - 1;
+                u64 bit = 1ULL << u;
+                if (!(has_lo & bit)) {
+                    has_lo |= bit;
+                    blo[u] = a_lo;
+                    break;
+                }
+                a_lo ^= blo[u];
+            }
+            if (!a_lo) {
+                missing++;
+                if (missing > 1) {
+                    u64 y_hit = verify_z_u96(init, d, clo, chi, vz0_glob, vz1_glob);
+                    if (y_hit) {
+                        int slot = atomicAdd(hit_count, 1);
+                        if (slot < max_hits) {
+                            out_hits[2 * slot] = init;
+                            out_hits[2 * slot + 1] = y_hit;
+                        }
+                        return;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+}
+"""
+
+class GPUCutSearcher:
+    def __init__(self):
+        prog = c_void_p()
+        assert nvrtc.nvrtcCreateProgram(byref(prog), CUDA_SRC.encode(), b"cuts_gpu_v3.cu", 0, None, None) == 0
+        cap = torch.cuda.get_device_capability()
+        arch = f"--gpu-architecture=compute_{cap[0]}{cap[1]}".encode()
+        opts = (c_char_p * 1)(arch)
+        res = nvrtc.nvrtcCompileProgram(prog, 1, opts)
+        if res != 0:
+            log_sz = c_size_t()
+            nvrtc.nvrtcGetProgramLogSize(prog, byref(log_sz))
+            log_buf = ctypes.create_string_buffer(log_sz.value)
+            nvrtc.nvrtcGetProgramLog(prog, log_buf)
+            raise RuntimeError(f"NVRTC compile failed ({res}):\n{log_buf.value.decode()}")
+        ptx_sz = c_size_t()
+        nvrtc.nvrtcGetPTXSize(prog, byref(ptx_sz))
+        ptx_buf = ctypes.create_string_buffer(ptx_sz.value)
+        nvrtc.nvrtcGetPTX(prog, ptx_buf)
+        nvrtc.nvrtcDestroyProgram(byref(prog))
+
+        self.mod = c_void_p()
+        assert cuda.cuModuleLoadData(byref(self.mod), ptx_buf) == 0
+        self.fn_u64 = c_void_p()
+        self.fn_u96 = c_void_p()
+        assert cuda.cuModuleGetFunction(byref(self.fn_u64), self.mod, b"cut_u64_kernel") == 0
+        assert cuda.cuModuleGetFunction(byref(self.fn_u96), self.mod, b"cut_u96_kernel") == 0
+
+    def search_exact(self, d, q, v_q_lo, v_q_hi, v_z0, v_z1, seed, total_steps=1 << 28, max_hits=8):
+        assert d <= 44 and q <= 96
+        rng = np.random.default_rng(seed & 0xFFFFFFFFFFFFFFFF)
+        ig = np.arange(1, d, dtype=np.int32)
+        rng.shuffle(ig)
+        ig_t = torch.from_numpy(ig).to("cuda")
+
+        threads = 128
+        blocks = 256
+        spt = max(1024, (total_steps + blocks * threads - 1) // (blocks * threads))
+
+        out_hits = torch.zeros(2 * max_hits, dtype=torch.int64, device="cuda")
+        hit_cnt = torch.zeros(1, dtype=torch.int32, device="cuda")
+        vz0_t = torch.from_numpy(v_z0.view(np.int64)).to("cuda")
+        vz1_t = torch.from_numpy(v_z1.view(np.int64)).to("cuda")
+
+        if q <= 64:
+            va_t = torch.from_numpy(v_q_lo.view(np.int64)).to("cuda")
+            p_va = c_void_p(va_t.data_ptr())
+            p_z0 = c_void_p(vz0_t.data_ptr())
+            p_z1 = c_void_p(vz1_t.data_ptr())
+            p_ig = c_void_p(ig_t.data_ptr())
+            p_d = c_int(d)
+            p_spt = c_int(spt)
+            p_seed = c_uint64(seed & 0xFFFFFFFFFFFFFFFF)
+            p_out = c_void_p(out_hits.data_ptr())
+            p_cnt = c_void_p(hit_cnt.data_ptr())
+            p_mh = c_int(max_hits)
+            args = (c_void_p * 10)(
+                ctypes.addressof(p_va), ctypes.addressof(p_z0), ctypes.addressof(p_z1),
+                ctypes.addressof(p_ig), ctypes.addressof(p_d), ctypes.addressof(p_spt),
+                ctypes.addressof(p_seed), ctypes.addressof(p_out), ctypes.addressof(p_cnt), ctypes.addressof(p_mh)
+            )
+            res = cuda.cuLaunchKernel(self.fn_u64, blocks, 1, 1, threads, 1, 1, 0, c_void_p(0), args, c_void_p(0))
+            assert res == 0, f"cuLaunchKernel u64 failed: {res}"
+        else:
+            vlo_t = torch.from_numpy(v_q_lo.view(np.int64)).to("cuda")
+            vhi_t = torch.from_numpy(v_q_hi.view(np.int32)).to("cuda")
+            p_lo = c_void_p(vlo_t.data_ptr())
+            p_hi = c_void_p(vhi_t.data_ptr())
+            p_z0 = c_void_p(vz0_t.data_ptr())
+            p_z1 = c_void_p(vz1_t.data_ptr())
+            p_ig = c_void_p(ig_t.data_ptr())
+            p_d = c_int(d)
+            p_spt = c_int(spt)
+            p_seed = c_uint64(seed & 0xFFFFFFFFFFFFFFFF)
+            p_out = c_void_p(out_hits.data_ptr())
+            p_cnt = c_void_p(hit_cnt.data_ptr())
+            p_mh = c_int(max_hits)
+            args = (c_void_p * 11)(
+                ctypes.addressof(p_lo), ctypes.addressof(p_hi), ctypes.addressof(p_z0), ctypes.addressof(p_z1),
+                ctypes.addressof(p_ig), ctypes.addressof(p_d), ctypes.addressof(p_spt),
+                ctypes.addressof(p_seed), ctypes.addressof(p_out), ctypes.addressof(p_cnt), ctypes.addressof(p_mh)
+            )
+            res = cuda.cuLaunchKernel(self.fn_u96, blocks, 1, 1, threads, 1, 1, 0, c_void_p(0), args, c_void_p(0))
+            assert res == 0, f"cuLaunchKernel u96 failed: {res}"
+
+        torch.cuda.synchronize()
+        n_found = min(int(hit_cnt.item()), max_hits)
+        pairs = []
+        if n_found > 0:
+            raw = out_hits[:2 * n_found].cpu().tolist()
+            for k in range(n_found):
+                pairs.append((int(raw[2 * k]) & 0xFFFFFFFFFFFFFFFF, int(raw[2 * k + 1]) & 0xFFFFFFFFFFFFFFFF))
+        return pairs, blocks * threads * spt
+
+
+def steer_once_gpu(searcher, W, Z, rng, total_steps=1 << 30, max_rounds=4):
+    """Exact drop-in replacement for steer.steer_once using RTX 5050 GPU (v3, ~2B steps/s!)."""
+    from group import add, solve, mul
+    d = len(W)
+    S = {}
+    for x in W: add(S, x, 0)
+    inv = []
+    for x in Z:
+        if add(S, x, 1 << len(inv)) is None:
+            inv.append(x)
+    n_inv = len(inv)
+    u = 153 - len(S)
+    rest = []
+    for i in range(153):
+        if add(S, 1 << i, 1 << (n_inv + len(rest))) is None:
+            rest.append(i)
+
+    v_q_lo = np.zeros((d, 64), dtype=np.uint64)
+    v_q_hi = np.zeros((d, 64), dtype=np.uint32)
+    v_z0 = np.zeros((d, 64), dtype=np.uint64)
+    v_z1 = np.zeros((d, 64), dtype=np.uint64)
+    inv_mask = (1 << n_inv) - 1
+    u64_m = 0xFFFFFFFFFFFFFFFF
+    qhi_m = (1 << max(0, u - 64)) - 1 if u > 64 else 0
+
+    for i, x in enumerate(W):
+        for j in range(1, i):
+            h = solve(S, x & W[j])
+            if h == 0: continue
+            q_part = h >> n_inv
+            z_part = h & inv_mask
+            ql = q_part & u64_m
+            qh = (q_part >> 64) & qhi_m if u > 64 else 0
+            z0 = z_part & u64_m
+            z1 = (z_part >> 64) & u64_m
+            v_q_lo[i, j] = v_q_lo[j, i] = ql
+            v_q_hi[i, j] = v_q_hi[j, i] = qh
+            v_z0[i, j] = v_z0[j, i] = z0
+            v_z1[i, j] = v_z1[j, i] = z1
+
+    for rd in range(max_rounds):
+        pairs, steps_run = searcher.search_exact(d, u, v_q_lo, v_q_hi, v_z0, v_z1, rng.getrandbits(63), total_steps=total_steps)
+        for init, y in pairs:
+            v_prod = mul(init, W) & mul(y, W)
+            sv = solve(S, v_prod)
+            if v_prod and 0 < sv < (1 << n_inv):
+                return init, y, (rd + 1) * steps_run
+    return None

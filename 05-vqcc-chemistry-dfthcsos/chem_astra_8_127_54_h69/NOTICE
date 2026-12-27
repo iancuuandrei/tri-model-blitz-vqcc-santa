@@ -1,0 +1,25 @@
+FeMoCo76o113e local DFTHC-SOS experiment
+Released under Apache License 2.0 for the source and generated circuits here.
+
+The original classical plan synthesis, GF(2) utilities, matroid parity and
+chemistry fitting tools are by Jake Damico and contributors to jakedamico-vqcc,
+revision 3ad3bc4beeadcc612335f5411025b5f95f2e9e55, Apache-2.0.
+The repository's license is retained in upstream/LICENSE. Prior work credited
+by those sources includes the Team ThemBones milestone generators, the
+rounding order of ahmedberatozer and work by Syed Asad Ali. The plan builder
+is adapted to remove the netlist writer and to bound the number of relation
+spaces considered. It reads no external circuit, encoded circuit or plan.
+The upstream Python adapters in upstream/ are retained verbatim.
+
+The initial weights and angle words of the numerical control are the local
+Apache-2.0 table attributed to Ertuğrul Özer, QCC | J5 Portfolio GM 33.824940,
+version 15, at https://www.kaggle.com/code/ozertuu/qcc-j5-portfolio-gm-33-824940.
+Its local source card and public dataset notices are retained under upstream/.
+The earlier local 8x127x50 experiment supplied the guarded numerical control,
+the independent FCIDUMP cache and Apache-2.0 Python helpers. Adaptations include
+the nonnegative cone fitter, signed integer gauge, priority-tree continuation,
+weight-independent error bounds, explicit scratch fan-out, stricter symbolic
+checks and replay utilities. External precompiled circuits were not used.
+
+The Google verifier and the reference integrals remain in the official data
+tree and are not included in the circuit packages.

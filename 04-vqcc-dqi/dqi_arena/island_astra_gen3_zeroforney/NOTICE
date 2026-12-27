@@ -1,0 +1,20 @@
+DQI Generation 3
+Copyright 2026 DQI arena contributors
+
+This generator and its tests are licensed under Apache License 2.0. Modified
+files retain their SPDX identifiers. The Gen 2 local Astra compiler supplied
+the register allocator, arithmetic, moment recurrence, FFT, verifier test
+drivers and build interface. Its Gen 1 and Neon predecessors contributed
+the tower representation, CRT tensor and transposed convolution.
+
+The characteristic-two interpolation identity was studied in the local
+moonshot_dqi experiments. The Laurent projection in interpolate.py builds on
+the sibling hybrid island's Apache-2.0 lagrange.py and residual.py. This
+implementation stores the two Euclidean quotient coefficients in the
+retired dividend slots, applies a factored correction for degree gaps and
+uses an implicit monic coefficient during descent. It has its own search
+and register schedule. No compiled subcircuits are imported.
+
+Google's Kickmix module and DQI verifier are external dependencies. The two
+baseline JSON receipts reproduce local runs archived by the Gen 2 island.
+No verifier source, reference binaries or sampled inputs are distributed.

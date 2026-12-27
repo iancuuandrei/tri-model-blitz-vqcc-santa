@@ -1,0 +1,44 @@
+DQI Generation 4
+Copyright 2026 DQI arena contributors
+
+This generator, the local tests and its generated circuits are distributed
+under the Apache License, Version 2.0. All synthesis starts from field and
+register parameters. No compiled subcircuits or sampled workloads are inputs.
+
+Generation 4 changes the syndrome coordinates, restores the pole phase, moves
+the interpolation window, merges transposed moment slices, computes tower
+reciprocals directly into live accumulators and changes Euclidean storage and
+cleanup. It includes a separate four-tap degree-three continuant, a randomized
+choice of pole, forced-minor tests and receipt checks. The fixed, randomized
+and cubic circuit candidates are distinguished by their SHA-256 digests.
+
+The local Apache-2.0 Gen 3 source supplied the arithmetic, streaming emitter,
+in-place interpolation, register lifetime management, DFT and test harnesses.
+The local Apache-2.0 Omega prototype supplied the idea of erasing a standalone
+reciprocal with a short norm scaffold. Gen 4 synthesizes that operation in the
+local tower basis. The unmodified Google verifier and Kickmix are external
+dependencies. The reference and Gen 3 JSON receipts are copied local CLI
+records. Their binaries and verifier samples are not distributed.
+
+Retained Gen 3 notice follows.
+
+DQI Generation 3
+Copyright 2026 DQI arena contributors
+
+This generator and its tests are licensed under Apache License 2.0. Modified
+files retain their SPDX identifiers. The Gen 2 local Astra compiler supplied
+the register allocator, arithmetic, moment recurrence, FFT, verifier test
+drivers and build interface. Its Gen 1 and Neon predecessors contributed
+the tower representation, CRT tensor and transposed convolution.
+
+The characteristic-two interpolation identity was studied in the local
+moonshot_dqi experiments. The Laurent projection in interpolate.py builds on
+the sibling hybrid island's Apache-2.0 lagrange.py and residual.py. This
+implementation stores the two Euclidean quotient coefficients in the
+retired dividend slots, applies a factored correction for degree gaps and
+uses an implicit monic coefficient during descent. It has its own search
+and register schedule. No compiled subcircuits are imported.
+
+Google's Kickmix module and DQI verifier are external dependencies. The two
+baseline JSON receipts reproduce local runs archived by the Gen 2 island.
+No verifier source, reference binaries or sampled inputs are distributed.

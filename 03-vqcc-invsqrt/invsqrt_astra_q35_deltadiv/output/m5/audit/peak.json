@@ -1,0 +1,19 @@
+{"claim": "9ea7a6819a9b: peak 34 live wires (22 registers + 12 scratch); 68,346 of 78,154 ops in 156 runs at the peak width 34, by tag path: (untagged) 156. Under reset liveness: peak 34, 156 runs, 68,346 ops (run numbers differ between models). 153 of 156 runs have an idle scratch wire (longest q22, 76 runs R79..R154); 22 register wires idle too. Idle is necessary, not sufficient (value must be recomputable)",
+ "tier": "static",
+ "domain": "op stream of the .kmb (static; allocator interval model)",
+ "evidence": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_q35_deltadiv\\analysis\\qhdl\\9ea7a6819a9b\\peak\\peak_peak.json",
+ "rerun": "QHDL_WORK='D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_q35_deltadiv\\analysis\\qhdl' 'C:\\Users\\Andrei\\AppData\\Local\\Programs\\Python\\Python313\\python.exe' 'D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_q35_deltadiv\\tmp\\tools\\scripts\\qhdl.py' peak -c 9ea7a6819a9b",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": "9ea7a6819a9b027b30dfa116710d7a974573d6dafeb731bf41ed7624d9eeee85",
+ "claim_id": "6c73dcc77aee",
+ "provenance": "computed",
+ "basis": "live intervals as in qhdl_lifetime_allocator (registers always live; scratch ends at an unconditional R/HMR or last touch); INFO_TAG regions",
+ "facts": {"moved": "facts exceed the 2 KB stdout budget; see evidence"},
+ "rows": [
+  {"region": "seg0", "ops": "0..7814", "max_live": 34, "ops_at_level": 4544, "runs": 31},
+  {"region": "seg1", "ops": "7815..15629", "max_live": 34, "ops_at_level": 7815, "runs": 0},
+  {"region": "seg2", "ops": "15630..23445", "max_live": 34, "ops_at_level": 7816, "runs": 0}
+ ],
+ "rows_shown": 3,
+ "rows_total": 10,
+ "table": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_q35_deltadiv\\analysis\\qhdl\\9ea7a6819a9b\\peak\\peak_peak_regions.tsv"}

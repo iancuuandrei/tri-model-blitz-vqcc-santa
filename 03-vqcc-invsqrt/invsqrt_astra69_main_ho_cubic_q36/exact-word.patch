@@ -1,0 +1,261 @@
+--- a/vendor/invsqrt_fc_narrow.py
++++ b/vendor/invsqrt_fc_narrow.py
+@@ -118,7 +118,7 @@
+     return ("and", wc, sw, ops)
+ 
+ 
+-def fwd(c, src, tgt, cin):
++def fwd(c, src, tgt, cin, *, reserved=None):
+     """tgt += src + cin with at most 2 carry wires. Returns the debts {carry index: HMR bit}."""
+     n = len(tgt)
+     src = list(src) + [None] * (n - len(src))
+@@ -174,7 +174,13 @@
+             _xor_lit(c, cur, bw)
+         # retire c_i
+         if cur_fresh:
+-            debts[i] = c.hmr(cur[1])
++            if reserved and i in reserved:
++                # Astra #69. A later row of the folded sum can share
++                # its carry measurement with the earlier reverse row.
++                debts[i] = reserved[i]
++                c.ops.append(("HMR", cur[1], debts[i]))
++            else:
++                debts[i] = c.hmr(cur[1])
+             c.free_([cur[1]])
+         elif deferred is not None:
+             c.x(tgt[deferred])                     # s = not b (the alias case: a, c constants, a != c)
+@@ -354,6 +360,11 @@
+                 b = pending[g]
+                 if "mark" in ops:
+                     ops["mark"](("CBEG", b))
++                # Astra #69. Replace the last place/pay/remove triple by
++                # a cubic phase; do not remove a pending-credit site.
++                if ("pay2" in ops and need and g-1 not in pending and
++                        pmv[need-1:need+2] == (("place",need),("repay",),("remove",need))):
++                    pmv = pmv[:need-1]+(("pay2",),)+pmv[need+2:]
+                 paid = set()
+                 for m_ in pmv:
+                     if m_[0] == "place":
+@@ -368,6 +379,8 @@
+                             paid.add(k)
+                     elif m_[0] == "remove":
+                         ops["remove"](a + m_[1], b)
++                    elif m_[0] == "pay2":
++                        ops["pay2"](g,b)
+                     else:
+                         ops["repay"](g, b)
+                 if "mark" in ops:
+@@ -501,8 +514,9 @@
+         fresh.discard(r)
+         return g
+ 
+-    def repay(r, g):
+-        lo = carry[r - 1]
++    def repay(r, g, lo=None):
++        if lo is None:
++            lo = carry[r - 1]
+         if lo[0] == "k":
+             if lo[1]:
+                 c.neg(g)
+@@ -510,11 +524,27 @@
+             c.z(lo[1], g)
+             if lo[2]:
+                 c.neg(g)
+-        f = _form_s(src[r - 1], tgt[r - 1], carry[r - 1])
++        f = _form_s(src[r - 1], tgt[r - 1], lo)
+         _, xw, yw, ops = f
+         _emit(c, ops)
+         c.cz(xw, yw, g)
+         _emit(c, ops[::-1])
++
++    def pay2(r,g):
++        # If carry i+1 = c XOR xy, the next sum-form carry differs
++        # from c XOR (a XOR c)(a XOR sum) by xy(1 XOR a XOR sum). Form this
++        # parity before changing basis, including for repeated sources.
++        lo=carry[r-2]
++        repay(r,g,lo)
++        a,t=src[r-1],tgt[r-1]
++        _,x,y,ops=_form_s(src[r-2],tgt[r-2],lo)
++        _xor_src(c,a,t)
++        c.x(t)
++        _emit(c,ops)
++        c.ccz(x,y,t,g)
++        _emit(c,ops[::-1])
++        c.x(t)
++        _xor_src(c,a,t)
+ 
+     def top():
+         if top_phase is not None:
+@@ -548,6 +578,8 @@
+           "top": top,
+           "credit": lambda k,l,h: c.ops.append(("CREDIT",carry[F+k][1],l,h)),
+           "mark": lambda m: c.ops.append(m)}
++    if c.tags and c.tags[-1][1] in ('DIV2','FIVE','LIFT','BM_HEAD','BM','BM_TAIL'):
++        cb['pay2']=lambda k,b:pay2(F+k,b)
+     got = run_moves(L, C, list(moves), cb)
+     assert got is not None and abs(got - cost) < 1e-9
+     assert not fresh
+--- a/folded.py
++++ b/folded.py
+@@ -31,7 +31,7 @@
+     c.rows.append([c.tags[-1][1],list(tgt),src,cin,len(c.free),len(c.free)+1,
+                    c.toffolis_exp(ops),c.toffolis_exp(c.rev(ops))])
+ 
+-def last_word(c,T,low):
++def last_word(c,T,low,m5,m6,m7):
+     # The unsigned cubic in units of U is 0,0,0,1,1,3,4,7.
+     # Its two upper bits are A*B, A*D. Signed extension negates
+     # by complementing each bit and supplying the sign as a carry-in.
+@@ -54,11 +54,28 @@
+     # A virtual complemented occurrence of r avoids an extra copy.
+     from stream import splice
+     start=len(c.ops);blk=len(c.blocks)
+-    overflow(c,[a,b,v,-1,-2],low,x)
++    # Astra #69. Only the low five positions are needed before row 4.
++    # Stash the outgoing carry in the future overflow slot. The two
++    # reverse additions still use the ordinary eight-position words.
++    src=[a,b,v,-1,-2,None,None,None]
++    debts=NW.fwd(c,src,low[:5]+[low[-1]],x)
++    debts.update({5:m5,6:m6})
++    def undo():
++        top=low[-1]
++        # The top wire was already measured at the end of row 3.
++        c.free_([top])
++        c.flip(low[:-1])
++        NW.game_add(c,src,low,x,debts,len(c.free),top_phase=m7)
++        c.flip(low[:-1])
++        c.reclaim([top])
++    c.install(start,undo)
+     def orient(q,t):
+         if q==-1:c.x(t)
+     c.ops[start+1:-1]=splice(c,c.ops[start+1:-1],{-1,-2},r,orient)
+     c.blocks[blk]=splice(c,c.blocks[blk],{-1,-2},r,orient)
++    f=c.ops[start:]
++    c.rows.append(['FIVE',low[:5]+[low[-1]],src[:6],x,len(c.free),
++                   len(c.free)+1,c.toffolis_exp(f),c.toffolis_exp(c.rev(f))])
+     c.cx(s,v);c.cx(y,b)
+     c.and_erase(v,s,r)
+     c.x(s)
+@@ -98,7 +115,8 @@
+     T=P[7:]
+     Z=[None]+T[::-1]
+     c0=c.alloc()[0]
+-    last_word(c,T,P[:7]+[c0])
++    m5,m6,m7,m8=(c.bit() for _ in range(4))
++    last_word(c,T,P[:7]+[c0],m5,m6,m7)
+     L=P[:7]
+     carry=[c0]
+ 
+@@ -180,8 +198,58 @@
+             c.cx(Z[i],t)
+             if i!=1:c.x(t)
+         src=terms[:]
+-        if i==4:src.extend([None,ONE])
+-        (overflow if i==2 else plus)(c,src,L+carry,cin_wire)
++        if i==4:
++            # The old constant 32 and incoming h at position 5 sum
++            # to 32*(1-h) + 64*h. Carry 6 in this merged word equals
++            # c6(first) XOR c6(second) XOR h by matching sum bit 6.
++            # Pay h here, then pay the two c6 terms on their own replays.
++            bank=c.free[:]
++            i0=len(c.ops)
++            h=c.alloc()[0]
++            c.swap(h,c0)
++            from stream import splice
++            j=len(c.ops)
++            debts=NW.fwd(c,src+[None,-1,-2],L+carry,cin_wire,reserved={6:m6})
++            c.ops[j:]=splice(c,c.ops[j:],{-1,-2},h,
++                             lambda q,t:c.x(t) if q==-1 else None)
++            c.z(h,m6)
++            c.ops.append(('HMR',h,m5))
++            c.free_([h])
++            def undo():
++                c.free_([c0])
++                c.flip(L)
++                NW.game_add(c,src+[None,ONE],L+carry,cin_wire,debts,
++                            len(c.free),top_phase=m7)
++                c.flip(L)
++                c.reclaim([c0])
++            c.install(i0,undo,bank)
++            f=c.ops[i0:]
++            c.rows.append(['FIVE',L+carry,src+[None,-1,-2,None],cin_wire,len(bank)-1,
++                           len(bank)+1,c.toffolis_exp(f),c.toffolis_exp(c.rev(f))])
++        else:
++            # Astra #69. Once an overflow wire ceases to be an operand
++            # of later rows, its value is only an XOR of top carries
++            # and source digits since its zero initialization. Measure
++            # it once and settle that same outcome on EVERY contributing
++            # row. Each reverse pass gains the line and omits its top CCX.
++            target=L+carry
++            top=target[-1]
++            src=(src+[None]*len(target))[:len(target)]
++            m=m7 if i==3 else m8
++            j=len(c.ops)
++            debts=NW.fwd(c,src,target,cin_wire)
++            def undo():
++                if i in (1,3):c.ops.append(('HMR',top,m))
++                c.free_([top])
++                if src[-1] is not None:c.z(src[-1],m)
++                c.flip(target[:-1])
++                NW.game_add(c,src[:-1],target,cin_wire,debts,len(c.free),top_phase=m)
++                c.flip(target[:-1])
++                c.reclaim([top])
++            c.install(j,undo)
++            f=c.ops[j:]
++            c.rows.append(['FIVE',target,src,cin_wire,len(c.free),len(c.free)+1,
++                           c.toffolis_exp(f),c.toffolis_exp(c.rev(f))])
+         for t in terms:
+             if i!=1:c.x(t)
+             c.cx(Z[i],t)
+@@ -238,7 +306,9 @@
+     # Early release of high[0] right after carry c_3 in the reverse addition:
+     # high[0] is dead after bit 2, and T[8..11] still hold T_new, so measuring
+     # high[0] early frees a 3rd clean wire for the upper 6 carries (L=6, C=3: 8.50 T).
+-    # Ghosting c_3 at the end repairs c_1, c_2, b, d under g3 (2.00 T) -> 14.00 vs 14.75 T (-0.75 T).
++    # Astra #69. The same high word is valid on both sides of the lift.
++    # Defer its phase until the c3 repair. On that branch we already have
++    # high[0], leaving a separate b product only when m_h0 AND NOT g3.
+     def reverse_lift_and_release():
+         from logic import evaluate
+         from formulae import lift_neg as p
+@@ -266,20 +336,7 @@
+         c.cx(carry[0],target[0]);c.and_erase(carry[0],target[0],c1);c.cx(carry[0],target[0])
+         c.cx(carry[0],carry[1])
+ 
+-        xs=carry+fold(c,T,3)
+-        for t in high:c.xor(t,xs[0],xs[1],xs[4])
+-        xs.append(high[1])
+         m_h0=c.hmr(high[0])
+-        b=high[0]
+-        def term(j,fn):
+-            g=p["gates"][j]
+-            evaluate(c,xs,g['left'],g['right'],fn)
+-        term(1,lambda x,y:c.cand_compute(x,y,b,m_h0))
+-        xs.append(b)
+-        term(2,lambda x,y:c.cz(x,y,m_h0))
+-        term(1,lambda x,y:c.cand_erase(x,y,b,m_h0))
+-        c.xor(high[1],xs[0],xs[1],xs[4])
+-        fold(c,T,3)
+         c.free_([high[0]])
+ 
+         sub_debts={k-3:m for k,m in debts.items() if k>3}
+@@ -305,6 +362,7 @@
+         xs2.append(w_b)
+         term2(2,lambda x,y:c.cand_compute(x,y,high[0],g3))
+         c.cx(xs2[0],high[0],g3);c.cx(xs2[1],high[0],g3);c.cx(xs2[4],high[0],g3)
++        c.z(high[0],m_h0)
+         c.z(w_c2,g3)
+         c.cx(high[0],target[2]);c.cx(w_c2,high[0])
+         c.cz(high[0],target[2],g3)
+@@ -312,6 +370,11 @@
+         c.cx(xs2[4],high[0],g3);c.cx(xs2[1],high[0],g3);c.cx(xs2[0],high[0],g3)
+         term2(2,lambda x,y:c.cand_erase(x,y,high[0],g3))
+         term2(1,lambda x,y:c.cand_erase(x,y,w_b,g3))
++        c.bit_store0(m_h0,g3)
++        for i in (0,1,4):c.z(xs2[i],m_h0)
++        term2(1,lambda x,y:c.cand_compute(x,y,w_b,m_h0))
++        term2(2,lambda x,y:c.cz(x,y,m_h0))
++        term2(1,lambda x,y:c.cand_erase(x,y,w_b,m_h0))
+         term2(0,lambda x,y:c.and_erase(x,y,high[1],free=False))
+         fold(c,T,3)
+         c.cx(carry[0],carry[1])

@@ -1,0 +1,21 @@
+==================================================================================================================
+PART 1: EXACT MINIMUM PASSING SINGLE-DIV HALLEY / PADE [1/1] FOR b_D = 7, 8, 9, 10 (ALL 3,133,452 x)
+==================================================================================================================
+b_D | N_row | wR wD p  L |  ex_err | Qy0_1p Qy0_2c Qswp Qdiv Qend | Qpk(opt) DivTof TotTof nRot | Score_honest
+  9 |   256 | 19 17 2 19 |  1.0070 |     39     34   33   44   45 |       45    456   2274   53 |          inf
+ 10 |   512 | 18 16 2 18 |  0.9315 |     40     34   34   42   43 |       43    409   2766   46 |       133366
+
+==================================================================================================================
+PART 2: EXACT --park 0-COLLISION HO_m5 (Q=34) & HO_m6 (Q=35) + DELTA/D DIV1 HONEST LEDGER
+==================================================================================================================
+  m=7 (Q=36) | S=14, c=5, q=0, pairs=42, untouch=9 | col=734 | 33r(raw): 0.6647x (rot=227.4)
+    [Cont-Root DIV1] ROOT=174 DIV1=332 DIV2=243 HO=144 MAIN=388 END=133 ROT=227 => C=1641.2, Q*C=59085 (w/ V30 undo: 57465)
+    [delta/d   DIV1] ROOT=174 DIV1=262 DIV2=243 HO=184 MAIN=388 END=133 ROT=227 => C=1611.1, Q*C=58001 (w/ V30 undo: 56381)
+  m=6 (Q=35) | S=16, c=7, q=0, pairs=56, untouch=8 | col=2528 | 33r(raw): 0.6719x (rot=227.2)
+    [Cont-Root DIV1] ROOT=152 DIV1=354 DIV2=224 HO=212 MAIN=348 END=133 ROT=227 => C=1649.0, Q*C=57715 (w/ V30 undo: 56140)
+    [delta/d   DIV1] ROOT=152 DIV1=244 DIV2=224 HO=267 MAIN=348 END=133 ROT=227 => C=1594.1, Q*C=55794 (w/ V30 undo: 54219)
+  m=5 (Q=34) | S=18, c=9, q=4, pairs=72, untouch=7 | col=6599 | 33r(raw): 0.9899x (rot=247.6)
+    [Cont-Root DIV1] ROOT=133 DIV1=374 DIV2=202 HO=328 MAIN=305 END=133 ROT=248 => C=1722.6, Q*C=58569 (w/ V30 undo: 57039)
+    [delta/d   DIV1] ROOT=133 DIV1=221 DIV2=202 HO=403 MAIN=305 END=133 ROT=248 => C=1643.9, Q*C=55894 (w/ V30 undo: 54364)
+
+Completed in 254.74s.

@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Five triangular addends. The first three require a single overflow bit."""
+from core import *
+from h1 import fold,upper
+from hsearch import spec
+from residue import rebuild
+from functools import lru_cache
+
+@lru_cache(None)
+def correction():
+    return spec(8,13,4,-4,0)
+
+def last_word(c,T,low):
+    # The unsigned cubic in units of U is 0,0,0,1,1,3,4,7.
+    # Its two upper bits are A*B, A*D. Signed extension negates
+    # by complementing each bit and supplying the sign as a carry-in.
+    s=T[-1]
+    D,B,A=fold(c,T,3)
+    a,b=T[-7],T[-6]
+    for q in (a,b):
+        c.cx(T[-5],q);c.x(q)
+    x=c.and_compute(A,D); c.cx(s,x)
+    y=c.and_compute(A,B); c.cx(s,y)
+    v=c.and_compute(b,y)
+    c.x(s)
+    r=c.and_compute(v,s)
+    c.cx(y,b)
+    c.cx(s,v)
+    # 2*(b_old+y)+4*~s+8 = 2*b + 4*v + 8*~r + 16*r.
+    # The bias and parity terms are assigned separately.
+    # Free the now unused cubic term during the carry chain.
+    c.x(y);c.cx(s,y);c.and_erase(A,B,y)
+    # A virtual complemented occurrence of r avoids an extra copy.
+    from stream import splice
+    start=len(c.ops);blk=len(c.blocks)
+    plus(c,[a,b,v,-1,-2],low,x)
+    def orient(q,t):
+        if q==-1:c.x(t)
+    c.ops[start+1:-1]=splice(c,c.ops[start+1:-1],{-1,-2},r,orient)
+    c.blocks[blk]=splice(c,c.blocks[blk],{-1,-2},r,orient)
+    c.reclaim([y]);c.and_compute(A,B,y);c.cx(s,y);c.x(y)
+    c.cx(s,v);c.cx(y,b)
+    c.and_erase(v,s,r)
+    c.x(s)
+    c.and_erase(b,y,v)
+    c.cx(s,y);c.and_erase(A,B,y)
+    c.cx(s,x);c.and_erase(A,D,x)
+    for q in (a,b):
+        c.x(q);c.cx(T[-5],q)
+    fold(c,T,3)
+
+def cube_low(c,T,slot):
+    D,B,A=fold(c,T,3)
+    c.xor(A,D,ONE)
+    c.cx(A,B)
+    c.ccx(A,B,slot)
+    c.cx(A,B)
+    c.xor(A,D,ONE)
+    c.xor(slot,ONE,D,B,T[-1])
+    fold(c,T,3)
+
+def low_words(c,P):
+    T=P[7:]
+    Z=[None]+T[::-1]
+    c0=c.alloc()[0]
+    last_word(c,T,P[:7]+[c0])
+    slot=c.alloc()[0]
+    cube_low(c,T,slot)
+    L=[slot]+P[:7]
+    carry=[c0]
+    for i in [4,3,2,1]:
+        if i==2:carry+=c.alloc()
+        early=i in (4,3)
+        if early:
+            a,b=(5,8) if i==4 else (6,7)
+            k=c.alloc()[0]
+            c.xor(k,ONE,Z[a],Z[b])
+        else:k=Z[1] if i==1 else None
+        terms=[Z[j] for j in range(13-i,i,-1)][:len(L)+len(carry)]
+        for t in terms:
+            c.cx(Z[i],t)
+            if i!=1:c.x(t)
+        src=terms[:]
+        if i==4:src.extend([None,ONE])
+        plus(c,src,L+carry,k)
+        for t in terms:
+            if i!=1:c.x(t)
+            c.cx(Z[i],t)
+        if early:
+            c.xor(k,ONE,Z[a],Z[b]);c.free_([k])
+    # Add 256 and remove the temporary low parity. The total fixed
+    # contribution modulo 1024 is 256 + 64 + 16 + 8 = 344 = -680.
+    c.cx(carry[0],carry[1]);c.x(carry[0])
+    cube_low(c,T,slot)
+    for j in range(1,7):c.xor(slot,Z[j],Z[13-j])
+    # Five complemented pair parities and one sign.
+    c.xor(slot,ONE,Z[1])
+    c.free_([slot])
+    return T,L,carry
+
+from precision14 import low_words as packed14, correction as fit14
+
+def h1(c,P):
+    c.tag('FIVE')
+    T,L,carry=(packed14 if getattr(c,'s14',False) else low_words)(c,P)
+    slot=L[0]
+    c.tag('LIFT')
+    high=c.alloc(2)
+    def populate():
+        # Encode -C instead of C. For -1 <= C <= 8 this fits four
+        # signed bits without a separate overflow-direction control.
+        from program import CP
+        from formulae import lift_neg
+        CP.emit_acc(c,lift_neg,carry+fold(c,T,3),high,len(c.free))
+        fold(c,T,3)
+    populate()
+    # The exact reachable correction preserves the sign. The full-domain
+    # word and mask validator checks that invariant before accepting a build.
+    target=T[:-1]
+    c.cx(carry[0],carry[1])
+    c.flip(target)
+    plus(c,carry+high+[high[1]]*(len(target)-4),target)
+    c.flip(target)
+    c.cx(carry[0],carry[1])
+    start=len(c.ops)
+    p,q=c.hmr(high[0]),c.hmr(high[1])
+    def undo():
+        populate();c.z(high[0],p);c.z(high[1],q)
+    c.install(start,undo)
+    c.free_(high)
+    # The same zero wire can be allocated to high[0] and the parity.
+    c.reclaim([slot])
+    c.xor(slot,T[0],carry[0])
+    c.xor(carry[0],slot,T[0]);c.free_([carry[0]])
+    c.tag('RECOVER')
+    def repair():
+        z=fold(c,T,5)
+        c.cx(slot,T[0])
+        rebuild(c,z+[L[7],T[0]],carry[1])
+        c.cx(slot,T[0])
+        fold(c,T,5)
+    c.erase_later(carry[1],repair)
+    return L+T
+
+if __name__=='__main__':
+    c=Tape(36);c.alloc(7)
+    U=h1(c,list(range(19)))
+    print(c.summary(),c.rows,flush=True)
+    def init(s,x):s.set_word(range(19),x%522216-261092)
+    def ref(x):
+        p=x%522216-261092
+        return [p*2+correction()[(p>>7)+2048]]
+    test(c,[U],ref,init)

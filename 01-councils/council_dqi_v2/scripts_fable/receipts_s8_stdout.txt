@@ -1,0 +1,44 @@
+== A. the Round-1 depth-2 witness h = (L186 + L72*L117) * (L83 + L163*L214) on 8 variables
+   algebraic degree of h: 3; cubic monomials 30, quartic 0
+   symplectic rank of its degree-2 part alone: 8 (reproduces the rank-8 figure)
+   h is not a quadratic function, so it cannot be an output coordinate of a field multiplication; its cubic
+   part must be cancelled by other gates before the rank of anything is counted.
+   rank law: 40,000 random depth-2 circuits (3 ANDs, 6 variables); 11960 quadratic outputs used the
+   depth-2 gate with a live feeder; in every case rank <= 2 x (gates in the ancestor-closed support); the largest value of rank - 2M was 0.
+   Proof for all depths: with M ANDs there is an affine subspace of codimension <= M on which every gate is
+   affine (kill the gates in order); a quadratic form that is affine on codimension M has rank <= 2M.
+
+== B. restriction-game lower bounds (every depth), exhaustive over all affine flats
+   GF(4) multiplication         inputs 4: proven floor  3 over   307 flats; best known 3 (bilinear rank)
+   GF(8) multiplication         inputs 6: proven floor  5 over 26387 flats; best known 6 (rank; all-depth proof in #51)
+   GF(8) paired (xy, x^2 y)     inputs 6: proven floor  7 over 26387 flats; best known 7 (#51)
+   GF(4) shared (ax, ay)        inputs 6: proven floor  5 over 26387 flats; best known 6 (#51)
+   GF(8) reciprocal             inputs 3: proven floor  3 over    51 flats; best known 3 (the three gates #47 uses)
+   GF(16) reciprocal            inputs 4: proven floor  5 over   307 flats; best known 5 (known optimum)
+   GF(64) reciprocal            inputs 6: proven floor  8 over 26387 flats; best known 19 in 12 wires, 17 wide (#47)
+   The game is exact for GF(4) multiplication, the paired GF(8) map and the GF(8) and GF(16) reciprocals;
+   for plain bilinear multiplication it returns the classical 2n-1.
+   General floors: GF(16) multiplication >= 7 (known 9), GF(4096) multiplication >= 23 (known 42).
+
+== C. GF(4) multiplication with 2 AND gates at any depth: 211,680 circuits tested, 0 work.
+   MC = 3 = bilinear rank, independently of #51.
+
+== D. the GF(64) reciprocal
+   norm template of #47: 6 norm products + 3 GF(8) inversion gates give a 16-dimensional signal space;
+   the 6 output bits add 6 dimensions, so at least 6 further ANDs are needed: floor 15.
+   exhaustive first step: 294,729 factor pairs (u, v) from the signal space have u*v inside
+   span(signals, outputs); 0 of them leave the signal space (0 distinct residues).
+   No product of two signals lands in span(signals, outputs): the norm template cannot finish in 6 ANDs.
+   Its true minimum is at least 16; #47's 17 (8 products) is one above that.
+   Restriction-game floor for the reciprocal at any depth and any template: see section B.
+
+== E. what an 8-AND GF(16) multiplier would have to do
+   lifts by evaluation: GF(4096) = 5 x GF(16) products -> 40 (now 42); GF(2^24) = 11 x GF(16) -> 88 (now 99).
+   #51: all 84 six-gate freezes of the 9-gate optimum and 7 of 10 five-gate freezes are UNSAT at depth >= 2;
+   every exhaustive all-depth result so far equals the bilinear rank (GF(4): 3, GF(8): 6, shared GF(4): 6,
+   paired GF(8): 7).  A non-bilinear circuit also holds p internal AND outputs on clean wires (#51 Theorem 1).
+   Astra's Round-1 ledger: 79,296 decode T run with all 889 wires occupied (synthesis: every product).
+   There a kernel with p pebbles needs p more qubits at 734 T each; a 2-T saving on a 42-T product at 660
+   synthesis sites pays for 1.8 qubits.
+[resources] peak RSS 22.4 MiB, wall 104.6 s, single thread
+exit=0

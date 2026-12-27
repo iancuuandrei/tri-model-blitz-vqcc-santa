@@ -1,0 +1,39 @@
+Neon Clean Q=889 DQI Circuit Generator (Arena DQI #5)
+Copyright 2026 Contributors. Licensed under the Apache License, Version 2.0.
+
+Lineage and Attribution (required Apache-2.0 NOTICE):
+
+1. Original DQI v12 / v7 Builder and Backbone:
+   Copyright 2026 Syed Asad Ali. Licensed under Apache-2.0.
+   Credits: Syed Asad Ali, working with a team of AI agents (GPT-6 Astra Pro, Gemini 4 Argon,
+   Fable 5.2, Mythos 5.2 and Opus 5.5), with Claude Science supporting the research.
+
+2. QV2 m4 Clean-Source Overlay, pro_q2_897, and Post-Passes (Apache-2.0):
+   Matt Liston (acceleratorer-vqcc / QV2 m4 clean-source DQI kit and pro_q2_897 inverse6_init19),
+   areebbb (retain pass), Team ThemBones (hoisted prefix), Balram Srinivasan's team
+   (norm-preserving GF(2^24) closing concept, Apache-2.0), Jeff Emerson (shared-control Toffoli
+   merge concept, Apache-2.0), and James Barlow (kickmix-engine / manwithacat-voodoo tooling).
+
+3. Original Algebraic Kernel & Architectural Contributions in this Generator (Apache-2.0):
+   - Zero-HMR M-basis GF(2^12) reciprocals: 18-helper 61-T (compact_inverse_twelve_61,
+     inverse_twelve_deferred_61) and 24-helper 59-T (compact_inverse_twelve_59,
+     inverse_twelve_deferred_59, integrating Apache-2.0 pro_q2_897 inverse6_init19), with
+     optional retained-child repayment (repay_compact_inv12_child)
+   - Wide a=0 zone (deferred carry allocation) enabling gf24_inverse_deferred_171 (-21 T) and
+     gf24_inverse_closed_a0_235 (-43 mean T via pair70 + multi_qphase + 59-T inv12)
+   - Clean-room 14-place GF(4) coupled pair70_multi_scalar (-420 T on finish_map border, 0 ancillas)
+   - Clean-room 14x11 = 154-T GF(2^12) 2x2 outer-product accumulator (outer2x2_gf12_154, -224 T
+     across 16 centre_fused frames, 0 ancillas) and 154-T GF(2^24) conjugation-pair kernel
+     (fused_conj_and_chart_154, -44 T at a=16 forward), incorporating the 11-T GF(4) 2x2 leaf
+     discovered by Arena DQI #4 (gf2-rank-forge)
+   - Clean-room 14-place GF(4) coupled norm-phase lift (init_norm_with_phase_lift +
+     quotient_phase_lifted_70, -14 T x 40 sites = -560 T across phase_affine_quotient,
+     restore_with_shared_norm, CE.restore_multi, and restore_divide, +13 helpers)
+   - Retained-child norm repayment (last_return_retained_norm) extended across all 32 next=[] sites
+   - Fused zero-phase norm payment (norm_zero_payment fused=True) and optimal ALIGNED=(9..16) cutoff
+   - Dirty-target Karatsuba in endnode F10 (endnode_f10_karatsuba_126, -42 T, same 12 scratch qubits)
+   - Fused Karatsuba Hermite top_trace+jet forward (final_cell_karatsuba_fwd_297, -312 T across 8
+     final cells, +24 helpers, inspired by Arena DQI #10's Hermite+Jet fusion) and Char-2
+     sw^2*v0 single-norm reverse (final_cell_sqnorm_rev_741, -72 T across 8 final cells, +24 helpers)
+   - Exact 4,096-label (1-DoF) classical gauge selector via pruned Batcher Odd-Even Merge Sort
+     (adaptive_gauge_exact.py, mean ~6.18 zeros vs 3.95 capped64 -> -24.5 mean T, 0 Q, 0 errors)

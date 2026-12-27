@@ -1,0 +1,26 @@
+=== MARKDOWN ===
+# J5 · Circuit reproducibility audit
+**Syed Asad Ali** built the original circuits. This version independently checks the public archive from [kalidenaiarys/vqcc-phase-blocks-5-word-qrom-and-carry-reuse](https://www.kaggle.com/code/kalidenaiarys/vqcc-phase-blocks-5-word-qrom-and-carry-reuse), version **23**. The source's recorded public score is **33.96825**. A fresh evaluation may differ.
+
+The notebook checks all 18 members against the locally verified manifest, repeats the chemistry evaluation, and quantifies how much a change in one cost affects the geometric mean. Circuit bytes remain unchanged. The output includes the upstream notices and license files.
+---
+### Sensitivity to sampling
+The two larger simulations were run locally with the competition verifiers. The manifest ties these measured costs to the circuit files. The table varies only decoder cost, holding the other measured costs fixed. These scenarios are illustrative.
+
+=== CODE KEY LINES ===
+root = Path('/kaggle/input')
+out = Path('/kaggle/working')
+source = {'ref': 'kalidenaiarys/vqcc-phase-blocks-5-word-qrom-and-carry-reuse', 'score': '33.96825', 'version': 23, 'apache': True}
+expected = {'dfthcsos/angle_k_0.kmb': 'd15f5d0be52f128f940ec1477cebc3e9f70774e0adff0392b29d6abcaa96c6f1', 'dfthcsos/angle_k_1.kmb': 'cc96d6dc60e965dab11b482dab8
+cost = {'invsqrt': 58583.97265012504, 'dfthcsos': 243730212.2309933, 'dqi': 304329472997.2246}
+v19 = {'dfthcsos/angle_k_0.kmb': '5a6210db9527c43f84db9a6b97270b133f30080a14f3ea60f35cf9eafb4f8782', 'dfthcsos/angle_k_1.kmb': '80d6f1b9424c829ab5c03b3aa2ac9b57
+        if name.startswith('dfthcsos/'):
+    verifier = next(p for p in root.rglob('dfthcsos/verify.py') if archive.parent not in p.parents)
+    from dfthcsos.verify import verify
+    chem = verify(str(Path(work)/'dfthcsos'))
+    assert chem['status']=='PASS' and math.isclose(chem['score'],cost['dfthcsos'],rel_tol=1e-8)
+    print('Chemistry passed', chem['verified_shots'], 'shots')
+scale = 2076774.233715282 * 24439463583672.93 * 3355599588.3155375
+gm = (scale / math.prod(cost.values())) ** (1/3)
+print('DQI cost shift     Estimated GM        Change')
+report = dict(source=source, archive=archive_sha, files=expected, changed_from_v19=changed, local_gm=gm, cost=cost)

@@ -1,0 +1,141 @@
+{
+  "clash2_depth2_reconciliation": {
+    "f6_witness": {
+      "l1": 186,
+      "m1": 72,
+      "m2": 117,
+      "l2": 83,
+      "m3": 163,
+      "m4": 214,
+      "deg2_symplectic_rank": 8
+    },
+    "deg2_symplectic_rank": 8,
+    "full_anf_monomials_by_degree": {
+      "0": 0,
+      "1": 3,
+      "2": 13,
+      "3": 30,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    },
+    "deg3_plus_deg4_garbage_monomials": 30,
+    "random_2000_gates": {
+      "max_deg2_rank_with_zero_hi_deg": 2,
+      "min_hi_deg_for_rk4": 3,
+      "min_hi_deg_for_rk6": 11,
+      "min_hi_deg_for_rk8": 27
+    },
+    "inv16_target_anf_degrees": [
+      {
+        "0": 0,
+        "1": 4,
+        "2": 2,
+        "3": 2,
+        "4": 0
+      },
+      {
+        "0": 0,
+        "1": 1,
+        "2": 4,
+        "3": 1,
+        "4": 0
+      },
+      {
+        "0": 0,
+        "1": 2,
+        "2": 3,
+        "3": 1,
+        "4": 0
+      },
+      {
+        "0": 0,
+        "1": 3,
+        "2": 3,
+        "3": 1,
+        "4": 0
+      }
+    ],
+    "verdict": "FORMALLY WITHDRAW f6 mul16<=8 / mul12<42 projections; depth-2+ rank-8 creates high-deg ANF residue that cancels only at >= depth-1 cost for quadratic targets (mul), while genuinely succeeding on high-degree targets (inv4=5)."
+  },
+  "clash3_split_ring_and_dirty_verdict": {
+    "exact_dqi_mean_weight": 31.046737331746638,
+    "R0_verified": 1.1912604648115797,
+    "failure_rates_and_penalties": [
+      {
+        "scenario": "8-level split-root final_cells (16 roots, true w_k^2)",
+        "p_fail": 0.11481462098846132,
+        "expected_failures_per_102400": 11757.02,
+        "accepted_by_verifier_eps_lt_1_16": false,
+        "eps_plus": 0.11481462098846132,
+        "R_factor": "FAIL (>=1/16)",
+        "score_B_at_#47_QT": "FAIL",
+        "T_equiv_penalty_at_#47": "FAIL"
+      },
+      {
+        "scenario": "1-level split-root final_cells (2 roots, true w_k^2)",
+        "p_fail": 0.015107317840780139,
+        "expected_failures_per_102400": 1546.99,
+        "accepted_by_verifier_eps_lt_1_16": true,
+        "eps_plus": 0.020641285840197036,
+        "R_factor": 2.899067066821826,
+        "score_B_at_#47_QT": 748.254,
+        "T_equiv_penalty_at_#47": 468186.8
+      },
+      {
+        "scenario": "8-level split-root fwalk pivots (32 pivots)",
+        "p_fail": 0.007783008146109882,
+        "expected_failures_per_102400": 796.98,
+        "accepted_by_verifier_eps_lt_1_16": true,
+        "eps_plus": 0.011940478658949594,
+        "R_factor": 2.097097302381885,
+        "score_B_at_#47_QT": 541.264,
+        "T_equiv_penalty_at_#47": 248330.7
+      },
+      {
+        "scenario": "1-level split-root fwalk pivots (4 pivots)",
+        "p_fail": 0.0009762049303354559,
+        "expected_failures_per_102400": 99.96,
+        "accepted_by_verifier_eps_lt_1_16": true,
+        "eps_plus": 0.0028647595124037806,
+        "R_factor": 1.3886572129165402,
+        "score_B_at_#47_QT": 358.415,
+        "T_equiv_penalty_at_#47": 54115.3
+      },
+      {
+        "scenario": "Single unguarded GF(2^12) pivot d_0==0 (Neon f5)",
+        "p_fail": 0.000244140625,
+        "expected_failures_per_102400": 25.0,
+        "accepted_by_verifier_eps_lt_1_16": true,
+        "eps_plus": 0.001535659356716901,
+        "R_factor": 1.265946251443429,
+        "score_B_at_#47_QT": 326.743,
+        "T_equiv_penalty_at_#47": 20474.7
+      }
+    ],
+    "coherent_cut_and_law_A": {
+      "n_bits_GF24": 24,
+      "at_first_right_control_retirement": {
+        "output_span_dim": 24,
+        "remaining_right_controls_dim": 23,
+        "retiring_control_dim": 1,
+        "total_required_dim_without_dirty": 48,
+        "with_d_dirty_wires": {
+          "capacity": "48 + d (or available + d)",
+          "required_state": "48 + d",
+          "net_gain": 0
+        }
+      },
+      "fable_law_A_width": "840 (syndrome) + 24 (carry) + 12 (norm12) + 13 (lifted inv helpers) = 889 Q",
+      "neon_f5_refutations": {
+        "d0_zero_rate": 0.000244140625,
+        "cswap_muxing_overhead_T": "+14,600 to +27,300 T",
+        "artin_schreier_aligned_coupling_T": "168 T > 166 T (+720 T loss across 360 calls)",
+        "verdict": "FORMALLY CONCEDED & RETIRED (Split-Ring Q=877 and Dirty-Ancilla Q<889 closed)"
+      }
+    }
+  },
+  "peak_heap_mib": 0.088
+}

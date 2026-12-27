@@ -1,0 +1,21 @@
+{
+  "providerInstanceId": "codex",
+  "model": "gpt-6.3-astra",
+  "executedModel": "gpt-6.3-astra",
+  "options": [
+    {
+      "id": "reasoningEffort",
+      "value": "ultra"
+    },
+    {
+      "id": "serviceTier",
+      "value": "default"
+    },
+    {
+      "id": "cyberAccessProgram",
+      "value": "standard"
+    }
+  ],
+  "status": "completed",
+  "summary": "**Astra review verdict.** The one-helper exclusion is mathematically sound for the recorded frontier, subject to one rematerialization exception. The archive’s claims about randomness, register pressure and required sharing exceed the evidence.\n\n### Verification\n\nAll nine [input hashes](D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_astra_ultra_research_118k/inputs.json) matched. I read the verifier help and independently replayed every instruction in both submissions. Both covered all 1,000 puzzles with zero errors, scoring **123,778 and 134,048**.\n\n### Proof review\n\n- [count.py:5–28](D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_astra_ultra_research_118k/src/count.py:5) correctly counts irredundant abstract DAGs by inclusion-exclusion over sinks. Its rooted recurrence already allows internal target marks while requiring every sink to be marked. Independent direct enumeration matched every count through five operations with one input, including 154,884 unrooted graphs and 63,624 one-target graphs at depth five.\n- [closure.h:30–119](D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_astra_ultra_research_118k/src/closure.h:30) correctly handles inverse relations, doubling, squaring and unity. An independent exhaustive toy test on values 1–9 found no missed locked-deletion case across 4,023 reachable bases, 44,649 singleton and 67,714 paired deletion checks.\n- [orbit_test.cpp:9–46](D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_astra_ultra_research_118k/src/orbit_test.cpp:9) uses valid monotonicity. The recorded census has all 96,879 helpers locked, 29,334 feasible single exchanges, 145 candidate pairs and zero reachable double deletions. Consequently **999 rows require at least two fresh values for any improvement**. [scored_0051](D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_astra_ultra_research_118k/results/orbit_full.csv:52) uses 259 writes for 258 distinct computed values. Its 99 neutral exchanges could still enable a one-operation saving through rescheduling. The bounded scheduler cannot exclude that. The resulting restricted portfolio lower bound is **123,777**.\n\n### Implementable stronger recurrence\n\nReplace the kernel’s pool size for \\(k=n-j\\) old nodes with\n\n\\[\nD+2[(s+k)^2-s^2]-2k,\n\\]\n\nwhere \\(D\\) counts distinct legal non-input results from input pairs. Canonicalize those initial expressions. Besides the \\(k\\) occupied definitions, exclude one redundant inverse per existing node. For \\(z=a\\pm b\\), exclude the absolute difference with its larger parent. For multiplication or exact division, exclude the corresponding quotient. Each recovers an existing parent. For unity exclude multiplication by the first input. These forbidden slots are distinct because each uses its defining child and an earlier parent.\n\nI evaluated this refinement in memory on all 242 priority rows. The aggregate syntax threshold increased **31,911 → 31,960**, and the \\(2^{-20}\\) threshold increased **31,435 → 31,486**. These remain distributional bounds.\n\n### Global feasibility\n\n[Archive lines 19–21](D:/tri-model-blitz/00-alphaevolve-arena/MASTER_ARCHIVE/04_SANTA2026_BIBLE.md:19) overstate the case. I confirmed 220 primes among 6,809 targets, but that statistic cannot establish uniformity. On the 215 large rows, B achieved higher sharing on **133 rows and was longer on every one of them**. Sharing alone is an unreliable objective.\n\nClosing 5,567 operations exclusively on those rows requires **25.89 operations per row, 13.12% savings and pooled ρ ≈ 1.377**. The proposed 1.45 yields only about 3,624 operations there. The strongest next test is a paired, equal-CPU comparison of globally regenerated shared layers against existing local repair, measuring total verified length, private-cone cost and register feasibility separately.\n\nNo files modified, builds, search jobs, uploads or network calls.\n\n"
+}

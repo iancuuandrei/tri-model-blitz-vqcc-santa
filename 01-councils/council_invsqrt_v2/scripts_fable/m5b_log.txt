@@ -1,0 +1,45 @@
+  Mb  w   c1           model   Q  rot  C_rot      Tof    score
+  64  5  REG      optimistic  74   77  544.6   4275.2   356673
+  64  8  REG      optimistic  77   75  530.1   4123.2   358308
+ 128  5  REG      optimistic  74   77  533.7   4375.2   363266
+  96  5  REG      optimistic  74   77  536.4   4383.2   364053
+ 128  8  REG      optimistic  77   75  519.5   4223.2   365191
+  96  8  REG      optimistic  77   75  522.1   4231.2   366005
+  64  6  REG      optimistic  75   85  602.9   4347.2   371264
+ 128  6  REG      optimistic  75   85  590.9   4439.2   377261
+  96  6  REG      optimistic  75   85  593.8   4455.2   378680
+  64  4  REG      optimistic  73   96  683.3   4587.2   384752
+ 128  4  REG      optimistic  73   96  669.7   4663.2   389307
+  96  4  REG      optimistic  73   96  673.0   4695.2   391884
+ 128  8  BIT      optimistic  55   75  519.5   6824.2   403905
+  64  8  BIT      optimistic  55   75  530.1   6892.2   408229
+  64  5  REG  two-clean-wire  74   77  544.6   5942.1   480019
+  64  8  REG  two-clean-wire  77   75  530.1   5737.5   482604
+  64  8  BIT  two-clean-wire  55   75  530.1   8506.5   497012
+  64  6  REG  two-clean-wire  75   85  602.9   6039.0   498146
+  96  5  REG  two-clean-wire  74   77  536.4   6266.1   503384
+  96  8  REG  two-clean-wire  77   75  522.1   6061.5   506932
+  96  8  BIT  two-clean-wire  55   75  522.1   8794.5   512410
+ 128  8  BIT  two-clean-wire  55   75  519.5   8830.3   514240
+pareto: [(64, 5, 'REG', 'optimistic', 74, 4275.2, 544.6, 356673), (64, 8, 'REG', 'optimistic', 77, 4123.2, 530.1, 358308), (64, 4, 'REG', 'optimistic', 73, 4587.2, 683.3, 384752), (128, 8, 'BIT', 'optimistic', 55, 6824.2, 519.5, 403905), (128, 6, 'BIT', 'optimistic', 53, 7872.2, 590.9, 448547), (128, 5, 'BIT', 'optimistic', 52, 8160.2, 533.7, 452088), (128, 4, 'BIT', 'optimistic', 51, 9440.2, 669.7, 515609)]
+idealised floor (free 2^k, free c1 bits, free carries):
+   {'Mb': 64, 'w': 5, 'Q': 42, 'n_rot': 67, 'c_rot': 472.0, 'toffoli_floor': 1050.2, 'partial_products': 268, 'score_floor': 63936}
+   {'Mb': 64, 'w': 6, 'Q': 43, 'n_rot': 63, 'c_rot': 443.1, 'toffoli_floor': 1050.2, 'partial_products': 268, 'score_floor': 64213}
+   {'Mb': 64, 'w': 4, 'Q': 41, 'n_rot': 78, 'c_rot': 551.9, 'toffoli_floor': 1050.2, 'partial_products': 268, 'score_floor': 65689}
+   {'Mb': 96, 'w': 5, 'Q': 42, 'n_rot': 67, 'c_rot': 464.8, 'toffoli_floor': 1122.2, 'partial_products': 268, 'score_floor': 66658}
+   {'Mb': 64, 'w': 8, 'Q': 45, 'n_rot': 62, 'c_rot': 435.8, 'toffoli_floor': 1050.2, 'partial_products': 268, 'score_floor': 66874}
+   {'Mb': 96, 'w': 6, 'Q': 43, 'n_rot': 63, 'c_rot': 436.3, 'toffoli_floor': 1122.2, 'partial_products': 268, 'score_floor': 67018}
+   {'Mb': 128, 'w': 5, 'Q': 42, 'n_rot': 67, 'c_rot': 462.5, 'toffoli_floor': 1160.2, 'partial_products': 251, 'score_floor': 68157}
+   {'Mb': 96, 'w': 4, 'Q': 41, 'n_rot': 78, 'c_rot': 543.6, 'toffoli_floor': 1122.2, 'partial_products': 268, 'score_floor': 68298}
+   {'Mb': 128, 'w': 6, 'Q': 43, 'n_rot': 63, 'c_rot': 434.1, 'toffoli_floor': 1160.2, 'partial_products': 251, 'score_floor': 68559}
+   {'Mb': 128, 'w': 4, 'Q': 41, 'n_rot': 78, 'c_rot': 540.9, 'toffoli_floor': 1160.2, 'partial_products': 251, 'score_floor': 69746}
+   {'Mb': 96, 'w': 8, 'Q': 45, 'n_rot': 62, 'c_rot': 429.2, 'toffoli_floor': 1122.2, 'partial_products': 268, 'score_floor': 69814}
+   {'Mb': 128, 'w': 8, 'Q': 45, 'n_rot': 62, 'c_rot': 427.1, 'toffoli_floor': 1160.2, 'partial_products': 251, 'score_floor': 71429}
+breakdown of the best buildable rows:
+   {'Mb': 64, 'w': 5, 'c1_supply': 'REG', 'model': 'optimistic', 'Q': 74, 'n_rot': 77, 'c_rot': 544.6, 'toffoli': 4275.2, 'linear_fwd': 1686, 'slice_adds': 127, 'windows': 8, 'acc_bits': 10, 'bijection': 270, 'shift': 236, 'supply': 79, 'score': 356673}
+   {'Mb': 64, 'w': 8, 'c1_supply': 'REG', 'model': 'optimistic', 'Q': 77, 'n_rot': 75, 'c_rot': 530.1, 'toffoli': 4123.2, 'linear_fwd': 1604, 'slice_adds': 89, 'windows': 6, 'acc_bits': 13, 'bijection': 270, 'shift': 236, 'supply': 79, 'score': 358308}
+   {'Mb': 64, 'w': 5, 'c1_supply': 'REG', 'model': 'two-clean-wire', 'Q': 74, 'n_rot': 77, 'c_rot': 544.6, 'toffoli': 5942.1, 'linear_fwd': 1686, 'slice_adds': 127, 'windows': 8, 'acc_bits': 10, 'bijection': 744, 'shift': 236, 'supply': 79, 'score': 480019}
+   {'Mb': 64, 'w': 8, 'c1_supply': 'REG', 'model': 'two-clean-wire', 'Q': 77, 'n_rot': 75, 'c_rot': 530.1, 'toffoli': 5737.5, 'linear_fwd': 1604, 'slice_adds': 89, 'windows': 6, 'acc_bits': 13, 'bijection': 744, 'shift': 236, 'supply': 79, 'score': 482604}
+   {'Mb': 128, 'w': 8, 'c1_supply': 'BIT', 'model': 'optimistic', 'Q': 55, 'n_rot': 75, 'c_rot': 519.5, 'toffoli': 6824.2, 'linear_fwd': 1545, 'slice_adds': 86, 'windows': 6, 'acc_bits': 13, 'bijection': 414, 'shift': 236, 'supply': 2752, 'score': 403905}
+   {'Mb': 64, 'w': 8, 'c1_supply': 'BIT', 'model': 'optimistic', 'Q': 55, 'n_rot': 75, 'c_rot': 530.1, 'toffoli': 6892.2, 'linear_fwd': 1604, 'slice_adds': 89, 'windows': 6, 'acc_bits': 13, 'bijection': 270, 'shift': 236, 'supply': 2848, 'score': 408229}
+[m5b_results.json] peak RSS 30.0 MB

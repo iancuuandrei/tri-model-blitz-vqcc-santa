@@ -1,0 +1,340 @@
+{
+  "task": 68,
+  "decision": "No qualified replacement. Retain #55-Clean.",
+  "source_sha256": "78150f52e86e1bb5cb3a18d8fab667d700d7fc1b48694cce0aff39761c69f387",
+  "baseline": {
+    "variant": "Clean",
+    "sha256": "d504269242bcf1adac0a273559fffeb4d910abec948908c985bc45b881f30935",
+    "Q": 889,
+    "num_bits": 97541,
+    "highest_index": 97540,
+    "Z_POW": 0,
+    "bytes": 595711190,
+    "ops": 67291403,
+    "S": 70,
+    "E": 4095,
+    "width": 12,
+    "disjoint": true,
+    "raw_T": 326536,
+    "saved": 344,
+    "static_T": 326192,
+    "official_mean_T": 325943.067581,
+    "official_mean_B": 306.868280121,
+    "official_shots": 307200,
+    "official_value_errors": 0,
+    "native_shots": 512000,
+    "native_value_errors": 1,
+    "authority": "archived #55 results"
+  },
+  "active_change": false,
+  "patch_sha256": "24986f692bc038476c1b8985d164b284136877230f652440b3b1beecffd876d9",
+  "module_sha256": "7d75cea8389d62dc673c943db1ae050550399bf74a25ac6e57918afe5210f88d",
+  "net_verified_savings_mean_T": 0,
+  "threshold": 800,
+  "new_score": null,
+  "emitted": false,
+  "official_verifier_run": false,
+  "uploads": 0,
+  "aligned": {
+    "reference": {
+      "maps": 180,
+      "basis_per_map": 576,
+      "random_per_map": 102400,
+      "total": 18535680,
+      "mismatches": 0
+    },
+    "local_save8_exclusions": 645120,
+    "rare_resolved_occurrences": 16,
+    "diagonal_pair_save1_exclusions": 23040,
+    "unrestricted_target_158": "open",
+    "scope": "One listed diagonal group from each 62-term copy, plus one or two of seven cross groups. All other terms fixed outside."
+  },
+  "gf16": {
+    "model": "Affine XOR and arbitrary-depth AND circuits, unbounded width",
+    "minimum": 9,
+    "proof": "truth-table enumeration",
+    "catalogs": [
+      {
+        "size": 19,
+        "sha256": "f13856eec656cff2ad98bde87de96aef7e1482a591088750b6ec16a481654af8",
+        "kind": 0
+      },
+      {
+        "size": 560,
+        "sha256": "6d236e2ae29dd40fb85519b00e2c4b9f71a381c03c06180e1ae1240407fc1115",
+        "kind": 1
+      },
+      {
+        "size": 4720,
+        "sha256": "c6c309261500689734b67a8314e56f7d3c3f7ba8734b01efd28cd965ebec508d",
+        "kind": 2
+      }
+    ],
+    "orbits": 11,
+    "suffix_trials": 5869857,
+    "terminal_spaces": 2894,
+    "solutions": 0,
+    "second_closure_pairs": 2635176756,
+    "full_hyperplanes": 255
+  },
+  "gf64": {
+    "minimum_with_at_most_two_internal_ANDs": 15,
+    "unrestricted_target_14": "open"
+  },
+  "search": {
+    "cegar_runs": 20,
+    "outcomes": {
+      "conflict_budget": 19,
+      "clause_budget": 1
+    },
+    "peak_RSS": 278183936,
+    "conclusions": "GF64, mul12, paired, ext99 and larger aligned windows remain open",
+    "receipt": "dag_search.json"
+  },
+  "allocation_audit": {
+    "calls": 4499,
+    "source_T": 326536,
+    "custom_T": 74920,
+    "raw_stages": {
+      "extract": 55498,
+      "terminal": 6389,
+      "synthesis": 27720,
+      "converter": 42194,
+      "chien": 44031,
+      "converter_return": 47038,
+      "synthesis_return": 36102,
+      "terminal_return": 7453,
+      "extract_return": 60111
+    },
+    "by_kernel": {
+      "ext99": 509,
+      "mul12": 2929,
+      "triple62": 24,
+      "endpoint": 39,
+      "aligned": 360,
+      "mul64": 621,
+      "jet153": 7,
+      "dual64": 7,
+      "mul16": 3
+    },
+    "aligned": [
+      [
+        "extract",
+        25,
+        "A",
+        85
+      ],
+      [
+        "extract",
+        25,
+        "B",
+        95
+      ],
+      [
+        "extract_return",
+        24,
+        "A",
+        70
+      ],
+      [
+        "extract_return",
+        24,
+        "B",
+        77
+      ],
+      [
+        "extract_return",
+        25,
+        "A",
+        15
+      ],
+      [
+        "extract_return",
+        25,
+        "B",
+        18
+      ]
+    ],
+    "leaves": {
+      "extract": {
+        "GF16": 1540,
+        "GF8": 2387
+      },
+      "terminal": {
+        "GF8": 1008
+      },
+      "synthesis": {
+        "GF8": 4620
+      },
+      "converter": {
+        "GF8": 3766,
+        "GF16": 1120,
+        "GF4": 360
+      },
+      "converter_return": {
+        "GF16": 1189,
+        "GF8": 3570,
+        "GF4": 1005
+      },
+      "synthesis_return": {
+        "GF16": 363,
+        "GF8": 4851,
+        "GF4": 990
+      },
+      "terminal_return": {
+        "GF4": 55,
+        "GF8": 1029,
+        "GF16": 2
+      },
+      "extract_return": {
+        "GF8": 2387,
+        "GF4": 695,
+        "GF16": 1507
+      }
+    },
+    "graph": {
+      "word": {
+        "leaves": 4499,
+        "distinct_subspaces": 6445,
+        "unique_edges": 4407,
+        "reused_vertices": 1525,
+        "stars": 5417,
+        "max_neighbors": 24,
+        "rectangles": 188
+      },
+      "GF16": {
+        "leaves": 5721,
+        "distinct_subspaces": 8487,
+        "unique_edges": 5721,
+        "reused_vertices": 1670,
+        "stars": 4626,
+        "max_neighbors": 4,
+        "rectangles": 55
+      },
+      "GF8": {
+        "leaves": 23618,
+        "distinct_subspaces": 38798,
+        "unique_edges": 23506,
+        "reused_vertices": 6194,
+        "stars": 16197,
+        "max_neighbors": 24,
+        "rectangles": 1079
+      },
+      "GF4": {
+        "leaves": 3105,
+        "distinct_subspaces": 3240,
+        "unique_edges": 2735,
+        "reused_vertices": 1640,
+        "stars": 3035,
+        "max_neighbors": 4,
+        "rectangles": 0
+      }
+    },
+    "groups_by_barrier": {
+      "GF16_temp_reused": 55,
+      "GF8_terminal_lowered": 7,
+      "GF8_across_scan": 1071,
+      "GF8_terminal_return_serial": 1
+    },
+    "aligned_clean_helpers": {
+      "25": 213,
+      "24": 147
+    }
+  },
+  "component_checks": {
+    "kickmix": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+    "source": "7d75cea8389d62dc673c943db1ae050550399bf74a25ac6e57918afe5210f88d",
+    "results": [
+      {
+        "d": 3,
+        "m": 2,
+        "T": 23,
+        "Q": 889,
+        "B": 0,
+        "inputs": 4096,
+        "dirty": true,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "scratch_wires": 0,
+        "source_errors": 0,
+        "seconds": 0.178,
+        "peak_rss": 59662336
+      },
+      {
+        "d": 4,
+        "m": 2,
+        "T": 33,
+        "Q": 889,
+        "B": 0,
+        "inputs": 65536,
+        "dirty": true,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "scratch_wires": 0,
+        "source_errors": 0,
+        "seconds": 0.226,
+        "peak_rss": 139747328
+      },
+      {
+        "d": 4,
+        "m": 3,
+        "T": 50,
+        "Q": 889,
+        "B": 0,
+        "inputs": 1048576,
+        "dirty": true,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "scratch_wires": 0,
+        "source_errors": 0,
+        "seconds": 0.817,
+        "peak_rss": 172929024
+      },
+      {
+        "d": 6,
+        "m": 2,
+        "T": 55,
+        "Q": 889,
+        "B": 0,
+        "inputs": 16777216,
+        "dirty": true,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "scratch_wires": 0,
+        "source_errors": 0,
+        "seconds": 8.743,
+        "peak_rss": 172965888
+      }
+    ],
+    "hmr": {
+      "T": 6,
+      "Q": 889,
+      "B": 1,
+      "inputs": 64,
+      "dirty_assignments": 16,
+      "seeds": 16,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "scratch_errors": 0
+    }
+  },
+  "hmr_exhaustive": {
+    "source_assignments": 64,
+    "dirty_assignments": 16,
+    "outcomes": 8,
+    "cases": 8192,
+    "phase_errors": 0,
+    "value_errors": 0,
+    "scratch_errors": 0,
+    "negative_phase_errors": 2304,
+    "CCX": 6,
+    "helpers": 3,
+    "classical_bits": 1
+  },
+  "limitations": [
+    "Source arithmetic replay, prior postpass records and symbolic subspace matching. No binary readback.",
+    "Classical source meter reports 97514. Released binary count 97541 used for headroom.",
+    "Fusion screening is limited to recognizable operand subspaces in the current schedule.",
+    "No active deployment. No claim of universal decoder correctness."
+  ]
+}

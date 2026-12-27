@@ -1,0 +1,199 @@
+{
+  "mission": "Pure-Math & Quantum-Circuit Paradigm Breakthrough Investigation for VQCC Task 2 (DQI) & Task 3 (dfthcsos Chemistry)",
+  "workspace": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_chem_neon_xhigh_paradigm",
+  "date": "2026-12-26",
+  "baselines": {
+    "dqi_ref_cost_B": 24439.46358367293,
+    "dqi_our_sota_18": {"Q": 889, "T_mean": 329129.06, "score_B": 309.867822, "speedup_x": 78.8706},
+    "dqi_public_m28_v23": {"Q": 900, "T_mean": 315398.49, "score_B": 304.334619, "speedup_x": 80.3046},
+    "chem_ref_cost_M": 3355.0,
+    "chem_our_guarded_fullxor_sota": {"shape": [9, 127, 45], "brot": 7, "J": 5, "Q": 405, "T_heur": 6422, "CCX_pass": 3398, "score_M": 250.87, "speedup_x": 13.373},
+    "chem_our_selfcontained_28": {"shape": [9, 127, 45], "brot": 7, "J": 5, "Q": 405, "T_heur": 6422, "CCX_pass": 3448, "score_M": 252.764310, "speedup_x": 13.273},
+    "chem_our_allgreen_rawfcidump": {"shape": [9, 133, 48], "brot": 8, "J": 5, "Q": 428, "T_heur": 7427, "CCX_pass": 5093, "score_M": 354.453927, "speedup_x": 9.465},
+    "chem_public_nonfullxor_v345": {"shape": [9, 127, 45], "brot": 7, "J": 5, "Q": 405, "T_heur": 6422, "CCX_pass": 3217, "lambda_eff": 46.862097009445804, "score_M": 243.99592004753435, "speedup_x": 13.750},
+    "kaggle_rank1_gm_target_x": 37.86
+  },
+  "part1_chemistry": {
+    "spinfree_audit": {
+      "ang_temp_zero_cost_theorem": "Q_total = heur_pers + J*brot + max(heur_temp, ang_temp). Since QUBIT_CAP=128 forces ang_temp <= 115 while heur_temp >= 236 (287 on (9,127,45)), ang_temp adds 0 extra Q_total for every feasible shape. Shrinking Q_loader < 128 yields 0 score gain.",
+      "cliffs": [
+        {"name": "brot=8 B=128->129 k2_opt cliff", "from": {"B": 128, "b2": 18, "k2": 5, "Q": 699}, "to": {"B": 129, "b2": 19, "k2": 4, "Q": 428}, "delta_Q": -271},
+        {"name": "brot=7 B=32->33 k2_opt cliff", "from": {"B": 32, "b2": 16, "k2": 5, "Q": 625}, "to": {"B": 33, "b2": 17, "k2": 4, "Q": 386}, "delta_Q": -239},
+        {"name": "10-address-bit cliff (A = 76 + R*B <= 1024)", "threshold_RB": 948, "example_shapes": [[9, 105, 45], [9, 95, 45], [8, 118, 50], [7, 135, 58], [6, 158, 68]], "cache_drop": "4+7 (79 CCX, 76 banks) -> 4+6 (67 CCX, 64 banks)"},
+        {"name": "J=6 K=13 C-4 resonance (brot=7)", "J5": {"K": 15, "Q": 405, "W_cap": 82}, "J6": {"K": 13, "Q": 412, "W_cap": 75, "c4_ws_needed": 75}, "cache_ccx_saved_per_pass": 158, "score_gain_M": "-5.5M to -9.3M when paired with water-filling or uniform 7-bit"}
+      ],
+      "j_sweep_pub_9_127_45_brot7_c_cache79": [
+        {"J": 1, "K": 75, "Q": 377, "W_cap": 110, "model_CCX": 8145, "model_score_M": 401.25},
+        {"J": 3, "K": 25, "Q": 391, "W_cap": 96, "model_CCX": 4195, "model_score_M": 271.40},
+        {"J": 5, "K": 15, "Q": 405, "W_cap": 82, "model_CCX": 3405, "model_score_M": 251.13},
+        {"J": 6, "K": 13, "Q": 412, "W_cap": 75, "model_CCX": 3247, "model_score_M": 249.37},
+        {"J": 7, "K": 11, "Q": 419, "W_cap": 68, "model_CCX": 3089, "model_score_M": 247.40},
+        {"J": 8, "K": 10, "Q": 426, "W_cap": 61, "model_CCX": 3010, "model_score_M": 248.38}
+      ]
+    },
+    "guarded_npz_anatomy_and_edge_order_theorem": {
+      "global_mixed_rank": 385,
+      "sum_batch_mixed_ranks": 385,
+      "batch_ranks": [30, 30, 24, 23, 24, 30, 24, 30, 24, 23, 23, 30, 24, 23, 23],
+      "exact_relations_total": 140,
+      "relations_breakdown": {"bit5_eq_bit6": 75, "stride5_bit0_chains": 50, "bit1_linear_parities": 15},
+      "impossibility_theorem_fixed_table": "Since span(B_0, B_1^B_0, ..., B_14^B_13) = span(B_0, ..., B_14), sum_k rank(B_k^B_{k-1}) >= GLOBAL_RANK(angle_words) = 385. Because guarded.npz already achieves equality (385), NO commuting topological edge reordering, slot permutation, or J change on guarded.npz's fixed angle_words can lower sum_r below 385.",
+      "chain_reset_waste": "guarded.npz broke its bit-0 chain at low-amplitude Batches 5, 7, and 11 (col 56 in Batch 11 is #4 least-sensitive edge in the entire tree, Delta e2 = +3.08 mHa vs col 0 +355.3 mHa!)."
+    },
+    "shreyansh_243_996M_and_fullxor_ceiling": {
+      "exact_formula_match": "46.862097009445804 * 405 * (6422 + 2 * 3217) = 243,995,920.04753435 (16-digit exact match to guarded.npz lambda_eff!)",
+      "mechanism": "Non-full-XOR word-controlled involution exploiting the 5 invariant LSBs + 1-2 invariant bit-1 parities already live in word_0..word_4 across the 10 follower loaders.",
+      "strict_fullxor_bilinear_counting_bound_on_guarded": {"CCX_pass": 3310, "score_M": 247.5},
+      "strict_fullxor_shannon_bound_on_guarded": {"CCX_pass": 2380, "score_M": 212.2},
+      "algebraic_geometry_c4_group_bound": "Expected rank-1 tensors y (x) v in GF(2)^L x GF(2)^d intersecting H-dim subspace is 2^{L + H - 1 - (L-1)d} => d_max = 1 + floor(H/(L-1)). For 4+7 (L=15, H=75), d_max = 6 exactly."
+    },
+    "sparsity_localization_and_pure_thc_impossibility": {
+      "M_pack_frob_Ha": 12.184185,
+      "min_orbital_pairs_for_sub20mHa": {"K": 2700, "of": 2926, "pct": 92.3, "avg_degree": 69.1, "exact_floor_mHa": 19.575},
+      "neighborhood_s64_floor_mHa": 29.570,
+      "neighborhood_s48_floor_mHa": 94.518,
+      "two_disjoint_clusters_floor_mHa": 726.73,
+      "k_sparse_boost_s48_optimalW_floor_mHa": 80.852,
+      "pure_thc_R1_B750_greedy_floor_mHa": 90.643,
+      "bank_shared_block2_bottom10_floor_mHa": 481.59,
+      "conclusion": "FeMoCo76o113e is a compact 8-metal cluster requiring >=92.3% of all orbital pairs; orbital sparsity, disjoint subtrees, pure R=1 THC, and bank-shared leaf angles are mathematically blocked from <20 mHa."
+    },
+    "rate_distortion_waterfilling_and_cliffs": {
+      "amplitude_gradient": {"root_col0_rms": 1.0, "leaf_col20_rms": 0.1484, "rms_ratio": 6.74, "variance_ratio": 45.4, "single_col_bit0_delta_e2_ratio": 280.0},
+      "waterfilling_pareto_on_boost_9_127_48": [
+        {"schedule": "Uniform 7-bit", "sum_r": 450, "e2_floor_preQAT_mHa": 111.79, "J5_C4_M": 259.96, "J6_C4_M": 252.77, "J6_bd_M": 249.94},
+        {"schedule": "WF-b7 b0=8.2 (8x5/52x6/15x7)", "sum_r": 382, "e2_floor_preQAT_mHa": 142.32, "J5_C4_M": 253.04, "J6_C4_M": 243.71, "J6_bd_M": 242.01},
+        {"schedule": "WF-b7 b0=8.0 (29x5/35x6/11x7)", "sum_r": 357, "e2_floor_preQAT_mHa": 154.35, "J5_C4_M": 248.03, "J6_C4_M": 240.69, "J6_bd_M": 237.85},
+        {"schedule": "WF-b7 b0=7.5 (52x5/17x6/6x7)", "sum_r": 329, "e2_floor_preQAT_mHa": 193.01, "J5_C4_M": 242.35, "J6_C4_M": 237.48, "J6_bd_M": 233.15},
+        {"schedule": "Uniform 6-bit (b=6)", "sum_r": 375, "e2_floor_preQAT_mHa": 240.10, "J5_C4_M": 244.83, "J6_C4_M": 233.71, "J6_bd_M": 232.86}
+      ],
+      "best_allgreen_shapes": [
+        {"config": "(7,135,58) brot=8 J=6 [10-bit + b8 cliff + WF359]", "A": 1021, "Q": 435, "T_h": 7177, "CCX_pass": 2719, "score_M": 257.14, "delta_vs_354M": -97.31},
+        {"config": "(9,127,45) brot=7 J=6 [WF-b7 329..357]", "A": 1219, "Q": 412, "T_h": 6422, "CCX_pass": 2820, "score_M": 232.88, "delta_vs_250M": -17.99},
+        {"config": "(9,105,45) brot=7 J=6 [10-bit cliff + WF357]", "A": 1021, "Q": 412, "T_h": 5973, "CCX_pass": 2585, "score_M": 215.14, "delta_vs_250M": -35.73},
+        {"config": "(9, 95,45) brot=7 J=6 [10-bit cliff + WF357]", "A": 931, "Q": 412, "T_h": 5548, "CCX_pass": 2442, "score_M": 201.41, "delta_vs_250M": -49.46}
+      ]
+    }
+  },
+  "part2_dqi": {
+    "chien_streaming_exact_audit": {
+      "single_trace_TrD3_rank": 631,
+      "single_trace_total_relations": 3464,
+      "exact_msgm_packing_W14_Q889": {
+        "cyclic_alpha_i": {"min_span": 631, "W14_saved_T": 84, "W40_saved_T": 240},
+        "best_coset_L315": {"min_span": 284, "W14_saved_T": 182, "W40_saved_T": 457},
+        "int_70_4095_parent10_order": {"min_span": 127, "W14_saved_T": 241, "parent10_heuristic": 227, "W40_saved_T": 593},
+        "std_affine_1_4095": {"min_span": 127, "W14_saved_T": 253, "W40_saved_T": 611},
+        "NEW_tower_GF4_GF64_affine": {"min_span": 127, "W14_saved_T": 265, "W25_saved_T": 434, "W40_saved_T": 650, "W40_GF8_GF64": 652}
+      },
+      "plotkin_symplectic_rank_theorem": "Every nonzero gamma in GF(2^12)* gives Tr(gamma*v^3) of symplectic rank 10 (1365 cubes) or 12 (2730 non-cubes), needing >=5 ANDs. By Plotkin bound on [m, 2, d>=5], spanning >=2 independent cubic traces requires m >= 8 first-layer ANDs (>6), ruling out multi-trace Tr(D^3) inside the 6-AND zero test.",
+      "six_row_F4_norm_streaming_obstruction": {
+        "total_bits": 24570,
+        "global_rank": 12416,
+        "global_relations": 12154,
+        "coset_local_relations_L_le_195": 0,
+        "coset_local_relations_L273": "3/coset (45 total)",
+        "coset_local_relations_L315": "31/coset (403 total)",
+        "affine_dim7_M128_local_relations": 1,
+        "affine_dim8_M256_local_relations": 13,
+        "joint_mask111101_plus_mask001011_gain": 0,
+        "wider_W_roi_Q900_to_Q915": "STRICTLY NEGATIVE: Q=915 (W=40) saves +385 T over Q=889 (W=14), but +26 Q costs +19,240 T in Q^2*T penalty (+17.74B worse: 309.62B -> 327.61B)."
+      }
+    },
+    "return_asymmetry_and_m28_gap": {
+      "synthesis_return_premium_T": 8445.936,
+      "synthesis_structural_fact": "Requires full 24-bit quantum register |P> = |Y/D mod q> (not phase-only), so npclose.py (340 T) cannot be replaced by a phase-only oracle without changing the extraction/synthesis bijection.",
+      "gf64_inv_15_vs_21_total_impact_T": 600,
+      "polarized_25MN_17M_17N_exact_3row_orbit_audit": {
+        "gf4_place_orbits_over_GF16": [9, 9, 9, 9, 9],
+        "setup_per_unit": 93,
+        "net_savings_both_directions_T": 36,
+        "note": "Exact alternating-rank proof refutes naive orbit=4 estimate; 25MN+17M+17N saves 90 T on border + 36 T on 3-row."
+      },
+      "m28_18525T_gap_at_Q889": {
+        "S1_extract_endnode_gap_T": 10006,
+        "S3_converter_gap_T": 8519,
+        "S2_synthesis_our_advantage_T": -3475,
+        "projected_Q889_with_M28_S1_S3_and_Chien265": {"Q": 889, "T": 310340, "score_B": 292.18, "speedup_x": 83.65},
+        "projected_Q889_plus_nonbilinear_Kmul38": {"Q": 889, "T": 296340, "score_B": 279.00, "speedup_x": 87.60}
+      }
+    },
+    "carry_free_and_width_reduction": {
+      "qv2_exact_carry_theorem": "carry_a = (det(M_a) * carry_{a-1}) / (m10_a + m00_a * PA_a(alpha_a)), verified 320/320 node steps & 20/20 chains.",
+      "qv2_per_node_carry_erase_cost": {"extra_T_both_ways": 50490, "saved_scale_ins_T": 10000, "net_T": 40490, "breakeven_T_Q864": 19323, "verdict": "NET NEGATIVE (+21k T above break-even)"},
+      "qv2_ldu_12temp_Q877_cost": {"extra_T_estimate": 106000, "breakeven_T_Q877": 9100, "verdict": "NET NEGATIVE"},
+      "pure_k_monic_euclid_verification": {"shots": 500, "errors": 0, "deg_jump_rate_pct": 0.80, "theory_jump_pct": 0.85},
+      "pure_k_space_time_wall": {
+        "standard_BM_Q": 1680,
+        "standard_HGCD_Q": 1260,
+        "inplace_schur_compact_Q864_T": 2100000,
+        "target_sub280B_at_Q864_max_T": 314800,
+        "verdict": "No known pure-K Q<=865 decoder beats O(n^3) (~2.1M T) without an O(n^2) in-place point-evaluation algebra that avoids GF(2^12) error roots (which hit linear places 45.4% of shots)."
+      }
+    }
+  },
+  "ranked_execution_blueprints": [
+    {
+      "rank": 1,
+      "task": "Chemistry",
+      "title": "10-Bit Address Cliff (7,135,58) brot=8 J=6 + Water-Filling QAT (ALL-GREEN Raw-FCIDUMP Leap)",
+      "score_impact": "354.45M -> ~257.1M ALL-GREEN (-97.3M, 9.47x -> 13.05x, +37.8% task / +11.3% GM factor!)",
+      "readiness": "HIGH (uses existing brot=8 QAT pipeline + exact k2=4 Q=435 cliff + 10-bit 4+6 loader)",
+      "key_components": ["B=135 > 128 triggers brot=8 k2=4 cliff (Q=435 vs 697)", "A=1021 <= 1024 triggers 10-bit 4+6 loader (cache 67 vs 79)", "J=6 (K=13, W_cap=70 >= 63)", "Amplitude-graded WF-b8 (sum_r=359)"]
+    },
+    {
+      "rank": 2,
+      "task": "DQI",
+      "title": "M28-Class S1+S3 Algorithmic Parity + In-Place J=6 Hoist + Affine-GF(64) Chien at Q=889",
+      "score_impact": "309.87B -> ~292.2B (-17.7B, 78.87x -> 83.65x, +6.1% task / +2.0% GM factor)",
+      "readiness": "HIGH (immediate execution; zero width risk at Q=889)",
+      "key_components": ["Drop-in tower_GF4_GF64 Chien (-265 T, 0 Q)", "15-AND GF(64) inverse (~-600 T)", "J=6 in-place hoist in Q<=888 (-2.5k to -3.5k T)", "40.3k/42.3k Half-Euclid/Short-Hankel Converter (-7.5k to -8.5k T)", "Wronskian (xy,xy^2) 62->50-54 search (-5k to -9.5k T)"]
+    },
+    {
+      "rank": 3,
+      "task": "Chemistry",
+      "title": "Amplitude-Graded Rate-Distortion Water-Filling QAT (sum_r=329..357) + J=6 K=13 Resonance on (9,127,45) brot=7",
+      "score_impact": "250.87M -> 232.9M-241.7M 100% ALL-GREEN Strict Full-XOR (+7.7% task / +2.5% GM vs guarded; +15.0% GM vs ALL-GREEN 354.45M; beats non-Full-XOR 243.996M!)",
+      "readiness": "HIGH (direct drop-in to existing brot=7 GPU QAT + streaming-low C-4 compiler at W_cap=75)",
+      "key_components": ["Priority-topological amp-sorted tree", "Single unbroken bit-0 chain (kills Batch 5/7/11 rank-30 waste)", "5-bit leaf precision on bottom 29-52 cols", "J=6 K=13 streaming-low C-4 (68+6+1=75=W_cap)"]
+    },
+    {
+      "rank": 4,
+      "task": "DQI",
+      "title": "Non-Bilinear GF(4096) Multiplier (<42 ANDs) + Sub-54 Wronskian SAT/Flip-Graph Breakthrough at Q=889",
+      "score_impact": "292.2B -> ~272B-279B (87.6x-89.8x, +1.6-2.4% GM; every -1 AND below 42 saves ~3,500 T = -3.3B!)",
+      "readiness": "MEDIUM-HIGH (pure offline SAT/AVX-512 kernel search; zero architectural rewrite, drops directly into Q=889)",
+      "key_components": ["Depth-2/3 non-bilinear 12-bit multiplier search in 34..41 ANDs", "Non-split Wronskian (xy, xy^2) search in 35..54 ANDs", "15-AND Boyar-Peralta GF(64) inverse"]
+    },
+    {
+      "rank": 5,
+      "task": "Chemistry",
+      "title": "10-Bit Address Cliff (9,105,45) or (9,95,45) brot=7 J=6 + Water-Filling Signed-W QAT",
+      "score_impact": "250.87M -> 201.4M-215.1M ALL-GREEN (15.6x-16.7x, +5.2-7.6% GM vs guarded; +18.1-20.7% GM vs ALL-GREEN 354.45M)",
+      "readiness": "MEDIUM (requires closing continuous B=105/95 e2 from 23.8 mHa down to <=14 mHa via multi-start signed-W GPU training)",
+      "key_components": ["A <= 1024 10-bit address domain", "T_heur drops 6422 -> 5548-5973", "WF-b7 + J=6 4+6 loader -> 2442-2585 CCX/pass"]
+    },
+    {
+      "rank": 6,
+      "task": "Chemistry",
+      "title": "Joint Non-Grouped Bilinear & Depth-3 Mixed-Control Full-XOR Compiler (beyond C-4 d=6)",
+      "score_impact": "On guarded.npz: 3,448 -> ~3,310 (bilinear bound, 247.5M) -> ~2,950-3,100 (depth-3, 234M-240M); multiplies with Blueprints #1/#3/#5!",
+      "readiness": "MEDIUM (replaces 6-output C-4 blocking with global tensor rank + mixed product feedback)"
+    }
+  ],
+  "scripts_produced": [
+    "chem_audit_spinfree.py",
+    "chem_inspect_guarded.py",
+    "chem_deep_structure_and_fcidump.py",
+    "chem_sparse_tree_and_edgeorder.py",
+    "chem_sparsity_floor_test.py",
+    "chem_waterfill_rd_proof.py",
+    "chem_waterfill_fine.py",
+    "chem_10bit_cliffs_and_k_summary.py",
+    "dqi_cyclic_chien_audit.py",
+    "dqi_chien_joint_packing.py",
+    "dqi_carryfree_pure_k_decoder.py",
+    "dqi_carry_erase_exact_test.py",
+    "dqi_converter_polarized_pricing.py"
+  ]
+}

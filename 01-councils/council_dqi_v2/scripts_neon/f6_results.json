@@ -1,0 +1,108 @@
+{
+  "polarized_converter": {
+    "bezout_symmetry_verified_trials": 20,
+    "dense_bezout_LU_qubits_required": 2676,
+    "xform3_polarized_savings_per_call_by_m": {
+      "15": 225,
+      "13": 163,
+      "11": 101,
+      "9": 39,
+      "7": -23,
+      "5": -85
+    },
+    "xform3_total_saving_m9_to_m15_T": 1056,
+    "xform3_m7_extra_saving_fwd_ret_T": 0,
+    "cross_interp_1x2_gf24_bil_vs_pol": {
+      "bil": 198,
+      "pol": 242,
+      "verdict": "1x2 polarized loses (+44 T)"
+    }
+  },
+  "non_bilinear_floors": {
+    "field_bounds": [
+      {
+        "field": "GF(4)",
+        "n_bits": 2,
+        "known_bilinear_rank": 3,
+        "griesmer_symplectic_floor_k_n_n": 3,
+        "gap_bil_minus_griesmer": 0
+      },
+      {
+        "field": "GF(8)",
+        "n_bits": 3,
+        "known_bilinear_rank": 6,
+        "griesmer_symplectic_floor_k_n_n": 6,
+        "gap_bil_minus_griesmer": 0
+      },
+      {
+        "field": "GF(16)",
+        "n_bits": 4,
+        "known_bilinear_rank": 9,
+        "griesmer_symplectic_floor_k_n_n": 8,
+        "gap_bil_minus_griesmer": 1
+      },
+      {
+        "field": "GF(64)",
+        "n_bits": 6,
+        "known_bilinear_rank": 15,
+        "griesmer_symplectic_floor_k_n_n": 14,
+        "gap_bil_minus_griesmer": 1
+      },
+      {
+        "field": "GF(2^12)",
+        "n_bits": 12,
+        "known_bilinear_rank": 42,
+        "griesmer_symplectic_floor_k_n_n": 31,
+        "gap_bil_minus_griesmer": 11
+      },
+      {
+        "field": "GF(2^24)",
+        "n_bits": 24,
+        "known_bilinear_rank": 99,
+        "griesmer_symplectic_floor_k_n_n": 66,
+        "gap_bil_minus_griesmer": 33
+      }
+    ],
+    "depth2_leverage_scenarios": [
+      {
+        "scenario": "Depth-2+ mul16: 9 -> 8 (lifts mul12 42->40, mul24 99->88)",
+        "delta_T": -16796,
+        "new_T": 309782.2,
+        "new_score_B": 291.653
+      },
+      {
+        "scenario": "Depth-2+ mul12: 42 -> 38 (mul24 99->90, aligned 166->152)",
+        "delta_T": -23284,
+        "new_T": 303294.2,
+        "new_score_B": 285.545
+      },
+      {
+        "scenario": "Depth-2+ mul12: 42 -> 36 + Split-S3(-6308)",
+        "delta_T": -40616,
+        "new_T": 285962.2,
+        "new_score_B": 269.227
+      },
+      {
+        "scenario": "Theoretical Griesmer-adjacent mul12: 42 -> 34 + aligned 166->140",
+        "delta_T": -51640,
+        "new_T": 274938.2,
+        "new_score_B": 258.848
+      }
+    ]
+  },
+  "depth2_rank_escape": {
+    "max_deg2_symplectic_rank_depth1_AND": 2,
+    "max_deg2_symplectic_rank_depth2_AND": 8,
+    "explicit_rank8_witness": {
+      "l1": 186,
+      "m1": 72,
+      "m2": 117,
+      "l2": 83,
+      "m3": 163,
+      "m4": 214,
+      "deg2_symplectic_rank": 8
+    },
+    "implication": "Depth-1 symplectic/Krawtchouk/polarized code bounds assume each AND gate contributes symplectic rank <= 2. At depth 2 over F_2 (x_i^2 = x_i), a single AND gate contributes degree-2 symplectic rank up to 8 (4x higher), proving that depth-2+ non-bilinear circuits escape ALL depth-1 bilinear and polarized lower bounds!"
+  },
+  "peak_python_heap_bytes": 39084
+}

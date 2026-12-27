@@ -1,0 +1,139 @@
+{
+  "adaptive_gauge": {
+    "baseline_no_gauge": {
+      "zeros": 0.999755859375,
+      "T_stat": 45045,
+      "T_dyn": 45034.002685546875
+    },
+    "fixed_70pt_gauge": {
+      "zeros": 70.94,
+      "T_stat": 44275,
+      "T_dyn": 44264.659999999996
+    },
+    "1dof_top16_cand": {
+      "zeros": 73.04,
+      "T_stat": 44286,
+      "T_dyn": 44241.56
+    },
+    "1dof_top64_cand": {
+      "zeros": 73.82333333333334,
+      "T_stat": 44286,
+      "T_dyn": 44232.943333333336
+    },
+    "1dof_top256_cand": {
+      "zeros": 74.60666666666667,
+      "T_stat": 44286,
+      "T_dyn": 44224.32666666667
+    },
+    "1dof_exact_opt": {
+      "zeros": 75.18333333333334,
+      "T_stat": 44286,
+      "T_dyn": 44217.98333333333
+    },
+    "2dof_32x_opt": {
+      "zeros": 75.85666666666667,
+      "T_stat": 44297,
+      "T_dyn": 44210.57666666667
+    },
+    "gv_70dof_info_ceiling": {
+      "zeros": 144,
+      "T_dyn_floor": 43461
+    }
+  },
+  "verified_kmb": {
+    "kmb_file": "chien_cantor_fft32_gauge70_44275T.kmb",
+    "Q": 863,
+    "T_stat": 44275,
+    "T_dyn_measured_64shots": 44265.375,
+    "num_ops": 4245742,
+    "bytes": 37082476,
+    "sha256": "29e39cddeb33be60cfe873db630acd1f5f72c8d0315a5ab89b0eb8df2ae7df24",
+    "verified_shots": 64,
+    "errors": 0
+  },
+  "architectures": {
+    "architectures": [
+      {
+        "name": "Naive Zero-Forney Streaming",
+        "T_chien": 45045,
+        "Q_peak": 851,
+        "Q_full_dqi": 900,
+        "feasible_q900": true,
+        "note": "11 T/pt x 4095 pts; 10 ladder + 1 parity ancilla",
+        "Q2T_rel_vs_M28": 1.0
+      },
+      {
+        "name": "Cantor Additive-FFT32 + 70-pt Gauge + ZeroMask (Verified)",
+        "T_chien": 44264,
+        "Q_peak": 863,
+        "Q_full_dqi": 900,
+        "feasible_q900": true,
+        "note": "11 T/pt x 4025 active pts, 0-T FFT eval, 70 fixed zeros via Z on S0..S69",
+        "Q2T_rel_vs_M28": 0.9975
+      },
+      {
+        "name": "Adaptive 1-DoF Birthday-Paradox Gauge (69+1)",
+        "T_chien": 44213,
+        "Q_peak": 863,
+        "Q_full_dqi": 900,
+        "feasible_q900": true,
+        "note": "69 fixed + 6.6 collision zeros via 0-T classical gauge",
+        "Q2T_rel_vs_M28": 0.9974
+      },
+      {
+        "name": "Adaptive 2-DoF Gauge (68+2)",
+        "T_chien": 44160,
+        "Q_peak": 863,
+        "Q_full_dqi": 900,
+        "feasible_q900": true,
+        "note": "Matches/beats M28_Q900 dynamic Chien (44,162 T)",
+        "Q2T_rel_vs_M28": 0.9972
+      },
+      {
+        "name": "Syndrome-Gauge GV Info Ceiling (70 DoF)",
+        "T_chien": 43450,
+        "Q_peak": 863,
+        "Q_full_dqi": 900,
+        "feasible_q900": true,
+        "note": "Information-theoretic floor over all 4096^70 RS(4095,70) codewords (145 zeros)",
+        "Q2T_rel_vs_M28": 0.9949
+      },
+      {
+        "name": "Subfield-Norm N_{12/6} (65x63 cosets, streamed)",
+        "T_chien": 81900,
+        "Q_peak": 1218,
+        "Q_full_dqi": 1218,
+        "feasible_q900": false,
+        "note": "63 mul6 (945 T) + 63*5 T zero-test = 1,260 T/coset (>693 T because deg(A*B)=70 > 63; beats 11T/pt only for t<=12)",
+        "Q2T_rel_vs_M28": 2.0455
+      },
+      {
+        "name": "Subfield-Norm N_{12/6} (global bivariate)",
+        "T_chien": 46935,
+        "Q_peak": 7776,
+        "Q_full_dqi": 7776,
+        "feasible_q900": false,
+        "note": "630 mul12 (26,460 T) + 4095*5 T (20,475 T) = 46,935 T; needs 1,296 6-bit words = 7,776 Q",
+        "Q2T_rel_vs_M28": 75.0969
+      },
+      {
+        "name": "2-to-1 Subspace-Collapsed Chien (u=x^2+x, 2048 pts)",
+        "T_chien": 25510,
+        "Q_peak": 1271,
+        "Q_full_dqi": 1271,
+        "feasible_q900": false,
+        "note": "2048*11 (22,528 T) + ~3k T setup; needs (Lam~, H0, H1) = 105 words = 1,260 Q -> Q^2*T is 1.86x WORSE!",
+        "Q2T_rel_vs_M28": 1.8708
+      },
+      {
+        "name": "Berlekamp Trace Root-Find + Select-Swap QROM (lambda=4)",
+        "T_chien": 145000,
+        "Q_peak": 900,
+        "Q_full_dqi": 900,
+        "feasible_q900": true,
+        "note": ">100k T Frobenius gcd splits + 35*(4095/4)=35,840 T QROM",
+        "Q2T_rel_vs_M28": 1.3169
+      }
+    ]
+  }
+}

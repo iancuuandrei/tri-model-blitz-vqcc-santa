@@ -1,0 +1,315 @@
+﻿
+
+================ TOPIC 753451 ================
+{
+  "topic": {
+    "id": 753451,
+    "title": "invsqrt verifier: skipping x that can't arise in the algorithm?",
+    "authorName": "manwithacat",
+    "commentCount": 0,
+    "votes": 4,
+    "postDate": "2026-10-28T05:46:00.478000"
+  },
+  "comments": []
+}
+
+================ TOPIC 753185 ================
+{
+  "topic": {
+    "id": 753185,
+    "title": "What didn't work: 30-odd measured nulls across invsqrt, dqi and the chemistry",
+    "authorName": "alex chilton",
+    "commentCount": 11,
+    "votes": 6,
+    "postDate": "2026-10-27T12:39:59.276000"
+  },
+  "comments": [
+    {
+      "id": 3547015,
+      "authorName": "yoyobar",
+      "votes": 2,
+      "postDate": "2026-10-30T04:03:47.697000",
+      "content": "<p>yoo~~ gpt-6 Astra has just developed a Inverse square root circuit that only needs 62 qubits, with cost = 101,002.54.</p>\n<p><a href=\"https://www.kaggle.com/code/yoyobar/lb-22-99-invsqrt-101-62-qubits\" target=\"_blank\">https://www.kaggle.com/code/yoyobar/lb-22-99-invsqrt-101-62-qubits</a></p>\n<p>Amazing! </p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8293010%2Fffe12eaab1da914fb5c13528a6620f0d%2F692be7ae-6e81-47a5-9a04-1dd4b6563b7b.png?generation=1793333004714390&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3547027,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-10-30T05:33:58.497000",
+      "content": ""
+    },
+    {
+      "id": 3547097,
+      "authorName": "alex chilton",
+      "votes": 1,
+      "postDate": "2026-10-30T07:06:53.883000",
+      "content": "<p>yay girl! :-) excellent :-)</p>"
+    },
+    {
+      "id": 3549362,
+      "authorName": "",
+      "votes": -1,
+      "postDate": "2026-11-03T12:43:20.520000",
+      "content": ""
+    },
+    {
+      "id": 3549756,
+      "authorName": "rikirinjani",
+      "votes": 1,
+      "postDate": "2026-11-04T05:56:53.100000",
+      "content": "<p>Thanks for the list. A few measurements of ours to add, all from the official verifiers or our own exact scripts on the box, done with AI assistance. Some are not nulls, just numbers that may save someone a run.</p>\n<p>Chemistry (dfthcsos)</p>\n<p>Dropping the least harmful copy of marculera's published (9,143,40) Adam table and refitting: L-BFGS 20,000 iterations gives error_2 14.464 mHa at (9,143,39), then 200,000 Adam steps (lr 1e-4 to 1e-5, kappa 5e-5) give 14.246 mHa, continuous, before 8-bit rounding. We stopped before the rounding finished, so we cannot say whether it passes the gate.\nCost of that run: on a Kaggle T4 the float64 Adam stage runs at about 11 steps/s (200k steps = 5.25 h), against roughly 400 steps/s reported on an A100. A T4's float64 rate is the limit; the second GPU of a T4x2 session is not used by this code.\nDQI</p>\n<p>The score's repetition factor has a floor: with 0 errors in the default 102,400 shots, the Clopper-Pearson bound at 2^-128 gives eps about 8.66e-4 and R = 1.1913. Any R below that needs more shots than the verifier draws, so only errors can move it, upward.</p>\n<p>Salt check on one public 891-qubit decoder (the one in several 24.50 portfolios): default, s1 and s2 give 0 errors (cost 3.7538e11); salt s3 gives 1 value error, R 1.1913 to 1.1967, cost +0.46%. The version with one CCZ fewer (24.53 class) was clean on all four salts. Worth a few extra --salt runs before trusting a dqi file.</p>\n<p>Static phase profile of that 891-qubit decoder (397,194 Toffoli-like gates): unextract 97.5k (24.5%), unconvert 55.8k, convert 54.3k, extract 53.4k, scan 44.3k (only 23 ancillas), unsynthesis 38.5k, synthesis 31.5k. All 51 ancillas are active over 94 to 95% of the circuit. That fits the peak-shaving null above.</p>\n<p>Pointers to two closed DQI levers that dcvxzyk published as notebooks (credit to them): a sound static ancilla remap finds all 52 ancillas co-live from extract through unextract (best static Q' = 892), and caching the reverse inversions costs more than it saves for 12 to 240 cache qubits.</p>\n<p>Data</p>\n<p>The FeMoCo FCIDUMP in the zhendongli2008/Active-space-model-for-FeMoco repository (FCIDUMP.zip) is byte-identical to the competition's FeMoCo76o113e.fcidump (SHA-256 e5a48af7\u2026e1bd, 128,128,348 bytes).\nCredit to everyone whose public work these runs built on.</p>"
+    },
+    {
+      "id": 3549760,
+      "authorName": "hengck23",
+      "votes": 0,
+      "postDate": "2026-11-04T06:09:14.950000",
+      "content": "<p>Go to the data repo and find the paper. Maybe the chemical structure can help in factorisation and compression </p>"
+    },
+    {
+      "id": 3549797,
+      "authorName": "rikirinjani",
+      "votes": 0,
+      "postDate": "2026-11-04T07:52:15.260000",
+      "content": "<p>Thanks hengck23, we followed this up. The repo's FCIDUMP is the competition file (byte-identical), and its README says the 76 orbitals are split-localized MOs ordered by the genetic algorithm in BLOCK, so the file order is already a structure-aware (DMRG) order.</p>\n<p>We tested whether re-ordering the orbitals could do better, on the two-body integrals (fraction of sum of squares with both pairs (p,q) and (r,s) within |index difference| &lt;= 8): random permutations 0.299 +- 0.016 (300 draws), file order 0.612, weighted Fiedler order of |K_pq| 0.612 to 0.613, reverse Cuthill-McKee on the top 10% of |K_pq| edges 0.620 (lower than the file order at band 16). So spectral orderings only tie the file order; nothing near a 3% gain. The file also has ORBSYM = 1 for every orbital, so there is no exact point-group symmetry to use.</p>\n<p>Not tested: block seeding of the factors from the two-cubane locality, or the atom-class labels in the paper (the per-orbital class assignment is not in the files we could read). If anyone has the MO coefficients with atom labels, that would be the next thing to try.</p>"
+    },
+    {
+      "id": 3549948,
+      "authorName": "Mahmoud saad Elgharib",
+      "votes": 0,
+      "postDate": "2026-11-04T14:51:26.117000",
+      "content": "<p>Getting the cost down to around 100k with 62 qubits is a really smart approach to the circuit compile. \n\ud83d\ude0e \ud83c\udd92\ufe0f </p>"
+    },
+    {
+      "id": 3545767,
+      "authorName": "manwithacat",
+      "votes": 0,
+      "postDate": "2026-10-27T19:56:26.470000",
+      "content": "<p>Great list, thank you. A few more from our side, in no particular order. Numbers are from the local official verifiers or exact local analysis unless stated, and the work was done with AI assistance.</p>\n<p><strong>Chemistry</strong> (details and the tools to check them in our <a href=\"https://www.kaggle.com/code/manwithacat/chemistry-negative-results-what-fails-and-why\" target=\"_blank\">chemistry negative results notebook</a>)</p>\n<ul>\n<li>Rounding a fixed 12-bit factorization uniformly to 11-bit angles: verifier FAIL at 76.9 / 29.7 mHa. Precision has to be co-fitted with the weights.</li>\n<li>Gauge and offset descent on public factors: H2_I gradient steps worsen cost in both directions (cusps at zero eigenvalues and zero weights); active-set projection 1.2e-5; pruning the weakest copy +0.29%; a fixed-word \u03bb_eff refit \u22120.08%, decaying to about \u22120.13%. Consistent with mrmeows' ~0.5% bound.</li>\n<li>A smaller dictionary at R = 1 with 10\u201311-bit words, (1,460,384) and (1,496,300): 20.5\u201322.4 mHa continuous against the ~17 needed, with Gauss\u2013Newton gaining ~1e-4 mHa per iteration after 3,764 iterations. Capacity, not the optimiser.</li>\n<li>Eckart\u2013Young floors from the pair-space spectrum: R\u00b7C \u2265 290 for 20 mHa (307 for 15, 330 for 10). No shape below that passes however it's trained.</li>\n<li>A shared eigenbasis for the factors: pairwise commutators barely better than random (0.148 vs 0.161), joint diagonalisation moves off-diagonal mass only 17.6% \u2192 16.4%, and a greedy eigen-dictionary sits at 1,279 mHa at B = 496.</li>\n<li>Dictionary-only search with an exact inner solve for the weights: public weights are within 0.5 mHa of optimal for their dictionary (19.466 vs 19.990), and dictionary-only L-BFGS loses to joint Gauss\u2013Newton at equal wall clock (17.585 vs 17.072 mHa).</li>\n</ul>\n<p><strong>DQI</strong></p>\n<ul>\n<li>Dropping the gap flag from the Berlekamp\u2013Massey state: even restricted to syndromes of correctable errors, 24 post-step states collide between the two flag branches, so the flag carries information.</li>\n<li>Reusing the half-degree \"Dialog\" division in the reciprocal step: it divides modulo the wrong polynomial (E, where the map needs O\u00b2 modulo \u03c3 = E\u00b2 + zO\u00b2), so it can't be dropped in.</li>\n<li>A phase-only sweep with Newton/Hensel inversion: doesn't converge (classical test). The Fermat/Itoh\u2013Tsujii replacement costs about 1.16 M Toffolis one way (formula, not built).</li>\n<li>Hunting cheap GF multiplications in a public 870-qubit BM decoder: 72.3% of its Toffolis are 16,998 GF multiplies (14,750 full 12-bit at 42 each), and there are no squares or constant/classical-factor products left: the designers already route those through CNOT-only operations.</li>\n</ul>\n<p><strong>Inverse square root</strong></p>\n<ul>\n<li>Trading rotation precision where the error has slack: mapping error/tolerance over the whole input domain (with the verifier's own chunking and seeding) found no region with enough slack. The circuit is precision-saturated everywhere, so the rotation price can't move.</li>\n</ul>\n<p><strong>Tooling, for anyone building local loops</strong></p>\n<ul>\n<li>Sampled \"screening\" doesn't beat the official verifiers on broken circuits. They already abort at the first failing chunk (a broken invsqrt candidate is refused in ~1.3 s), and DQI's ~1 s of load and hash is a floor.</li>\n<li>Simulating linear (X/CX/SWAP) blocks as GF(2) matrix products on tensor cores: only ~5% of DQI's ops, and none of invsqrt's or chemistry's, sit in blocks long enough to pay off.</li>\n<li>A straightforward bit-sliced GPU kernel (Metal, exact against kickmix): about the throughput of all 10 CPU cores of an M2 Pro (~5e11 op\u00b7shots/s), so no win on a laptop.</li>\n<li>Running verifier batches on threads with the GIL released: 2.7\u00d7 for DQI but only ~1.2\u00d7 for invsqrt, where per-shot Python work dominates. Separate processes are better.</li>\n</ul>"
+    },
+    {
+      "id": 3546071,
+      "authorName": "manwithacat",
+      "votes": 0,
+      "postDate": "2026-10-28T08:51:10.520000",
+      "content": "<p><strong>Chemistry follow-up: block-aligned shapes at lower C.</strong> We tried to make a (10,129,46) shape from a public portfolio cheaper by moving to the block-aligned (9,143,42) and (8,159,42), which the cost model prices about 5\u20136% lower. We trained both from random initialisation on a free Kaggle T4: float32 Adam for up to 295,000 steps, then an hour of float64 L-BFGS on the official error\u2082 residual. Best error\u2082 was 25.8 mHa for (9,143,42) and 29.0 mHa for (8,159,42), before the 8-bit word penalty (roughly another 4 mHa by our calibration), against the 20 mHa limit. Short warm starts from the public factor had already reached about 22.7 and 29.4 mHa, so the long cold start didn't help. At these shapes, capacity runs out below C = 46 before the cost saving pays. One seed and one optimiser recipe per shape, so this is a negative result for this recipe rather than a proof. Local analysis only; nothing went through the hosted verifier.</p>"
+    },
+    {
+      "id": 3546119,
+      "authorName": "alex chilton",
+      "votes": 0,
+      "postDate": "2026-10-28T11:37:26.747000",
+      "content": "<p>thanks, that's a really useful set. one more from us: the givens tree. we re-encoded the same continuous C46 vectors exactly on 18 other trees and rounded to 8 bits - the starter tree rounds best of all of them (219 mHa vs 236 for a binary heap, relabelled orbitals +17-29%, chain or star +80%). the starter's own orbital numbering is worth<br>\n about 20%. a staged round-and-refit on the best rivals is running now, will post if it changes anything.                                                                      </p>\n<p>the eckart-young floor is the interesting one for us - R\u00b7C &gt;= 290 against 460-496 in the public shapes means there is room on paper, the question is just whether anything can train down there.    </p>"
+    }
+  ]
+}
+
+================ TOPIC 756131 ================
+{
+  "topic": {
+    "id": 756131,
+    "title": "Licence status of jday96314's DQI decoder (QuantumAI repo) for prize-eligible submissions",
+    "authorName": "i4nLe3",
+    "commentCount": 14,
+    "votes": 2,
+    "postDate": "2026-11-05T14:18:31.993000"
+  },
+  "comments": [
+    {
+      "id": 3557120,
+      "authorName": "Tanuj Khattar",
+      "votes": 2,
+      "postDate": "2026-11-19T20:23:12.373000",
+      "content": "<p>As mentioned before, to be eligible for prizes, the submission must contain the logic that generates the entire kmb / kmx submission file. Submissions which take a public kmx / kmb file as input and perform further optimizations on top of it would not be eligible. </p>"
+    },
+    {
+      "id": 3557247,
+      "authorName": "Rishi Koushik164",
+      "votes": 2,
+      "postDate": "2026-11-20T04:02:39.700000",
+      "content": "<p>Could you clarify what counts as \u201cthe logic that generates the entire KMB/KMX submission file\u201d for prize eligibility?</p>\n<p>Suppose we run the official reference generator to produce the initial circuit, then apply our own optimization passes f1 through fn in a fixed order. Would an entry-point script that runs the reference generator and applies those passes, together with their source code and any required configuration or seeds, satisfy the rule? Can the passes live in separate modules, or does the complete pipeline need to be in one file or notebook?</p>\n<p>It would also help to confirm whether calling the official reference generator is allowed, and whether the pipeline may write intermediate KMB/KMX files that it generates itself.</p>\n<p>If possible, could you share a short example or checklist of what a prize-eligible submission should include so reviewers can reproduce the final circuit?</p>"
+    },
+    {
+      "id": 3567369,
+      "authorName": "Shivam Rajdev",
+      "votes": 0,
+      "postDate": "2026-12-11T04:40:45.520000",
+      "content": "<p>Hi Tanuj, thanks for the ruling above. Many prize candidates now build on generators that other participants published under Apache-2.0, so a yes or no on three cases would help a lot:</p>\n<ol>\n<li>Running another participant's public Apache-2.0 generator unchanged, with its credits kept, so that it emits every kmb/kmx itself. Is that eligible, and consistent with the \"own original work\" warranty in C14(a)?</li>\n<li>The same generator with our own changes. Is there a minimum share of the logic that must be our own?</li>\n<li>A generator that reads a public Apache-2.0 fitted table (for dfthcsos, the words and weights in submission.npz) as data, while every kmb/kmx is emitted by code. Is that eligible, or must the table also come from our own code?</li>\n</ol>\n<p>Thanks!</p>"
+    },
+    {
+      "id": 3550783,
+      "authorName": "James Day",
+      "votes": 8,
+      "postDate": "2026-11-05T23:19:03.663000",
+      "content": "<p>I believe the public reimplmentations are fine to use/relicense as Apache 2.0. I will make the original repository public under Apache 2.0 if the hosts are concerned.</p>\n<p>I only made the repo private to prevent people from copying me as I commit additional optimizations. I don't intend to get anyone disqualified for my mistake (unintentionally configuring it to be public at first).</p>"
+    },
+    {
+      "id": 3550891,
+      "authorName": "D Chakraborty",
+      "votes": 2,
+      "postDate": "2026-11-06T04:56:38.797000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F5819143%2F82900c373311ec3c9219b8e03a358155%2FApache-2.0%20Under%20Pressure.png?generation=1793940992448900&amp;alt=media\" alt=\"\"></p>"
+    },
+    {
+      "id": 3554345,
+      "authorName": "Syed Asad Ali",
+      "votes": 1,
+      "postDate": "2026-11-12T21:32:27.080000",
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F30764058%2F9a202ec2db8a9b1dc9e3e1473f745cb5%2Fexec-ebb3f712-279a-42bb-b2b4-aaf37e42e83e.png?generation=1794519142012711&amp;alt=media\" alt=\"\">\nNo guns needed on our side \ud83d\ude04 Our three generators (fusion, DQI and chemistry) are Apache-2.0 from day one, and the complete source is public. Fork it, rebuild it, improve it.\n<a href=\"https://www.kaggle.com/code/syed3000/vqcc-own-circuit-portfolio-notebook\" target=\"_blank\">https://www.kaggle.com/code/syed3000/vqcc-own-circuit-portfolio-notebook</a></p>"
+    },
+    {
+      "id": 3552385,
+      "authorName": "Varnavas Tryfonos",
+      "votes": 0,
+      "postDate": "2026-11-09T17:31:45.547000",
+      "content": "<p>Hi James, thanks for clarifying that the public reimplementations of your decoder are fine to use and relicense as Apache 2.0. For prize-eligibility paperwork, would you be willing to publish a snapshot of the original repository as it was when it was public (just that commit, none of your later work) under Apache 2.0, as you offered? Or else state the licence of that version in a LICENSE file somewhere public? That would let everyone building on the public line cite a clear licence. Thanks for sharing the decoder in the first place.</p>"
+    },
+    {
+      "id": 3552625,
+      "authorName": "James Day",
+      "votes": 0,
+      "postDate": "2026-11-10T01:14:56.567000",
+      "content": "<p>Done: <a href=\"https://github.com/jday96314/QuantumAI-archive\" target=\"_blank\">https://github.com/jday96314/QuantumAI-archive</a></p>"
+    },
+    {
+      "id": 3565879,
+      "authorName": "Charanno",
+      "votes": 0,
+      "postDate": "2026-12-08T07:29:03.090000",
+      "content": "<p><a href=\"/Tanuj\" target=\"_blank\">@Tanuj</a> Khattar, thank you for the generator-rule clarification. To check we read it correctly, could you confirm with a short yes/no for each:</p>\n<ol>\n<li>A team studies public notebooks, then writes its own generator from scratch that implements a publicly described technique (no copied code, no public kmb/kmx, no public tables). Every file is emitted by the team's own code. Is that eligible and consistent with the \"own original work\" warranty (C14a)?</li>\n<li>A generator that includes modified Apache-2.0 public source code, credited and with its licence retained, emitting every kmb/kmx itself. Eligible?</li>\n<li>For dfthcsos: may a prize generator use the official starter factorization/tables distributed with the competition?</li>\n<li>Is reproducing the same verified score from the delivered code sufficient, or must the circuits be bit-identical?</li>\n</ol>\n<p>Thanks!</p>"
+    },
+    {
+      "id": 3565150,
+      "authorName": "S\u00e9bastien henry",
+      "votes": 0,
+      "postDate": "2026-12-06T19:41:54.183000",
+      "content": "<p>Thanks <a href=\"/Tanuj\" target=\"_blank\">@Tanuj</a> Khattar for the ruling that a prize Submission must contain the logic that generates the entire kmb/kmx file. Three follow-ups would help many of us draw the line the same way:</p>\n<p>Fitted data as input. Echoing Amanie El-Hajj's question: may a prize generator read a public Apache-2.0 fitted table, for dfthcsos the numeric words and weights in submission.npz, as data, provided every kmb/kmx is emitted by the Submission's own code? Or must the table itself also be produced by the Submission's code?</p>\n<p>Stored search results versus stored circuit fragments. Many generators carry the selected outputs of randomized searches as data (fitted parameters, chosen rewrite sites, gate plans) and emit every instruction from code. Others ship compiled kmx fragments and concatenate them into the final file. Is the first acceptable and the second not, or where does the line fall?</p>\n<p>Using another team's public generator. If a prize Submission runs a public Apache-2.0 generator written by someone else, credited as its licence requires and possibly with our own changes or passes, does that satisfy the generator rule and the \"own original work\" warranty (C14a)? Or must a prize Submission's generator be substantially the entrant's own work?</p>\n<p>Thank you!</p>"
+    },
+    {
+      "id": 3562678,
+      "authorName": "Stencil",
+      "votes": 0,
+      "postDate": "2026-12-01T21:41:26.920000",
+      "content": "<p>Could the authors point us to a dated producer or placement certificate for the two stage-9 cache chains on the pre-cache GRID, the 96 retained stage-14 donor edits and spare lanes, and the 34 stage-6/8 port spans and dynamic lanes in Rithvik\u2019s v5 DQI generator? For the hosts, if the generator ships those pinned placement records with source-generated cell bodies and phase cleanup, does that satisfy the whole-file generator requirement for prize eligibility?</p>"
+    },
+    {
+      "id": 3558225,
+      "authorName": "Amanie El-Hajj",
+      "votes": 0,
+      "postDate": "2026-11-22T17:56:13.173000",
+      "content": "<p>If a submission\u2019s own code generates every kmx/kmb file, may that generator read a public Apache-2.0 fitted table (the numeric words and weights) as a data input? Or must the table also be produced by the submission\u2019s own code?</p>"
+    },
+    {
+      "id": 3552646,
+      "authorName": "John K",
+      "votes": 0,
+      "postDate": "2026-11-10T02:58:44.457000",
+      "content": "<p>Thanks for raising this before the Nov 20 milestone. James's note that the public reimplementations can be treated as Apache 2.0, and that he will open the original under Apache 2.0 if needed, is useful. I would still like a one-line host confirmation that a prize submission which credits that lineage stays eligible under B5/B7 and C14a, so prize candidates are not left guessing.</p>"
+    },
+    {
+      "id": 3551723,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-11-08T05:11:14.813000",
+      "content": ""
+    }
+  ]
+}
+
+================ TOPIC 761758 ================
+{
+  "topic": {
+    "id": 761758,
+    "title": "How do you direct AI agents toward algorithm-level changes? (e.g. invsqrt dropping from 46 to 37 qubits)",
+    "authorName": "FrogRain",
+    "commentCount": 3,
+    "votes": 4,
+    "postDate": "2026-11-25T09:56:42.939000"
+  },
+  "comments": [
+    {
+      "id": 3561517,
+      "authorName": "milk frog elf",
+      "votes": 1,
+      "postDate": "2026-11-30T08:05:14.060000",
+      "content": "<p>My approach is rather blunt: I require my agent to implement architectural changes to the sub-agent design\u2014specifically regarding the \"clean context\" mechanism\u2014whenever the improvement rate stays within 2% for two consecutive rounds. Naturally, I provide ample information to facilitate this.</p>"
+    },
+    {
+      "id": 3560184,
+      "authorName": "Michael Timbs",
+      "votes": 0,
+      "postDate": "2026-11-27T10:41:24.330000",
+      "content": "<p>This is the meta task of the challenge. All of these things you mentioned are documented failure cases of AI research harnesses and this particular challenge is as much about solving those issues as anything else. It\u2019s an open area of research </p>"
+    },
+    {
+      "id": 3561513,
+      "authorName": "",
+      "votes": 0,
+      "postDate": "2026-11-30T08:02:57.793000",
+      "content": ""
+    }
+  ]
+}
+
+================ TOPIC 771910 ================
+{
+  "topic": {
+    "id": 771910,
+    "title": "3 QCC Verifier Traps: 3.13M InvSqrt False Passes, C=44/B'=95 Cliffs & DQI R(0)=1.1913 (+ CPU Kit)",
+    "authorName": "Hendrichs Cullen",
+    "commentCount": 1,
+    "votes": 3,
+    "postDate": "2026-12-23T18:06:38.343000"
+  },
+  "comments": [
+    {
+      "id": 3576422,
+      "authorName": "Mina Gayid",
+      "votes": 0,
+      "postDate": "2026-12-26T05:50:16.693000",
+      "content": "<p>The InvSqrt result is the one that worries me most, because 2,048 random shots passing cleanly is exactly the evidence I would have accepted. A failure rate of 228 in 3,133,452 is about 1 in 13,700, so a 2,048-shot sample misses it with probability around 86% \u2014 the test was never capable of seeing the bug, it just felt thorough. Your deterministic corner vectors are the right fix, and including the 256 addresses just above max_x is a nice touch: that window is precisely where a circuit can be wrong in a way the official domain never exercises but a private variant might.</p>\n<p>On the DFTHC cliff, I read the C=44 row as a warning about optimising the wrong summary statistic. Retaining 99.76% of the trace sounds safe, yet error_2 lands at 0.02078 against a 0.02 gate, while the C=45 sample row keeps essentially all the trace and passes with error_2 at 0.01864. The retained-trace mean is averaging over exactly the components the gate is sensitive to.</p>\n<p>One thing I would add to the kit: report the worst-case margin across gates rather than each gate separately, normalised by the gate threshold. When I am choosing between two candidate files, a single number like 'closest gate is at 94% of its limit' is what actually decides whether I trust the file under a different draw.</p>"
+    }
+  ]
+}
+
+================ TOPIC 761799 ================
+{
+  "topic": {
+    "id": 761799,
+    "title": "Pricing the DQI cutoff, and why a clean local check didn't predict the board draw",
+    "authorName": "Oleg Sher",
+    "commentCount": 1,
+    "votes": 2,
+    "postDate": "2026-11-25T14:08:18.418000"
+  },
+  "comments": [
+    {
+      "id": 3559430,
+      "authorName": "Yorix.um",
+      "votes": 0,
+      "postDate": "2026-11-25T14:28:15.707000",
+      "content": "<p>You should need artificial intelligence to do the work like using Gemini neon can elevate your score to 33.5 + if you don't believe in me then you can also try it.</p>"
+    }
+  ]
+}
+
+================ TOPIC 771480 ================
+{
+  "topic": {
+    "id": 771480,
+    "title": "Where do the remaining Toffolis hide? Questions on dqi, chemistry loaders and invsqrt",
+    "authorName": "Svanik Kolli",
+    "commentCount": 1,
+    "votes": 1,
+    "postDate": "2026-12-22T17:38:25.092000"
+  },
+  "comments": [
+    {
+      "id": 3574473,
+      "authorName": "Edwin Hauwert M.Sc.",
+      "votes": 1,
+      "postDate": "2026-12-22T17:55:00.260000",
+      "content": "<p>Thanks for asking about the structure and not only for code. Below is what we measured on public Apache-2.0 builds with the unmodified official verifiers. Credit for the circuits goes to their authors (Syed Asad Ali, maoxin123, Tony Li, Atakan Aldemir, Kaliden Aiarys, Moran Zavdi, manwithacat and others). Our own work here is the measurements and the negative results.</p>\n<p>First, read the score formula. It changes which lever matters.</p>\n<p>DQI = R(eps+) \u00b7 Q\u00b2 \u00b7 T. Width counts quadratically.\ninvsqrt = Q \u00b7 (Toffoli + T/4).\nChemistry = \u03bb_eff \u00b7 T \u00b7 Q.</p>\n<p>Using the geometric mean, cutting 1 % of qubits is worth about 2\u00d7 more in DQI than cutting 1 % of Toffolis.</p>\n<p>1) DQI: the key-equation solve</p>\n<p>What we measured. M15 (a245d193): Q = 900, mean T = 315,701 per shot, max T = 316,817. R = 1.1913, with zero failures in 102,400 shots. The default salt and an independent salt agree to within 0.001 %.</p>\n<p>The mean error weight is 31.05 out of l = 35, so the weight distribution sits close to the decoding radius. 70 \u00d7 12 = 840 qubits are fixed syndrome registers, which leaves only about 60 qubits of scratch.</p>\n<p>Why \"skip the solve on most shots\" does not work.</p>\n<p>The decoder acts coherently on a superposition of error patterns.\nGates may only be conditioned on legitimate classical bits: the MBUC outcomes M_j, which are uniform and independent of the data.\nEarly-exit flags like \"discrepancy is zero\" or \"weight is \u2264 k\" are data-dependent. Measuring them collapses the DQI state, even if a per-shot simulator would accept the result. We consider this out of bounds in spirit.\nLow-weight shots are rare anyway at a mean weight of 31.</p>\n<p>Accepting rare failures does not pay either. At zero failures, eps+ is already 8.66e-4, which is the Clopper\u2013Pearson floor for N = 102,400 and \u03b4 = 2\u207b\u00b9\u00b2\u2078. Each failure that does happen raises R noticeably. In our model this costs about 0.05 leaderboard points per failing shot on the private salt.</p>\n<p>Directions we think are still open:</p>\n<p>Width, not T. Every scratch qubit freed is worth about 0.22 % on the DQI score. About 9 qubits (900 \u2192 ~891) at the same T would be worth more than any T-only trick we have seen. Pebbling and recomputation that trade a few % of T for scratch are worth pricing under Q\u00b2\u00b7T, not under T.\nMultiplier rank. About 42 Toffolis per GF(2\u00b9\u00b2) product is close to the bilinear-rank range. Look at composite and tower fields (GF((2\u2076)\u00b2), GF((2\u2074)\u00b3), GF((2\u00b3)\u2074)) and Karatsuba-like formulae with shared operands. Multiplications by known constants are free, since they need only CX gates.\nSolve formulation. Inversionless and reformulated BM (riBM/RiBM) have regular datapaths that map well to shared-operand blocks. A Euclid/Sugiyama solve or Gao-style decoding is worth checking for smaller registers rather than fewer products.</p>\n<p>Reading list:</p>\n<p>Jordan et al., arXiv:2408.08292 (DQI) and arXiv:2510.10967 (the benchmark's decoder setting).\nSarwate &amp; Shanbhag, \"High-speed architectures for Reed\u2013Solomon decoders\", IEEE TVLSI 2001 (riBM/RiBM).\nSugiyama et al., Information and Control 1975 (Euclid key equation).\nS. Gao, \"A new algorithm for decoding Reed\u2013Solomon codes\", 2003.\nC. Paar, PhD thesis 1994 (composite-field arithmetic).\nP. Montgomery, \"Five, six, and seven-term Karatsuba-like formulae\", IEEE TC 2005.\nI. van Hoof, arXiv:1910.02849 (sub-quadratic Toffoli GF(2\u207f) multiplication).\n2) Chemistry loaders</p>\n<p>Loaders already run well below 1 Toffoli per row. Frontier shape: (9, 127, 45), brot = 7, J = 5. That gives 15 loader circuits, each over 1219 addresses (76 + 9\u00b7127) and 75 tree angles.</p>\n<p>The angle loaders cost 3,220 Toffolis per pass, or 6,440 counting both passes. That is about 50 % of T = 12,862. It works out to about 215 Toffolis per 1,219-address batch, or roughly 0.18 per row. Two ingredients get it there:</p>\n<p>QROAM / select-swap within the 128-qubit angle cap: 11 selection + 35 word + 82 temporary qubits.\nMeasurement-based uncomputation, using HMR plus classically controlled phase fixes.</p>\n<p>Fewer leaves: falsified at the current cap.</p>\n<p>Smaller shapes at brot = 7 fail error_2 (28\u201349 mHa against a 20 mHa limit).\nSmaller shapes at higher brot (12\u201316) blow Q up to 753\u20131,328 qubits, which costs 4\u201310\u00d7 more.\nOrthogonal mixing of the 45 factors per block (gauge freedom) gave a local descent of at most 1.1e-7. It is closed.\nAt the frontier, error_1 and error_2 both sit at exactly 0.020000 and E_gap sits at its floor. The accuracy slack is already spent on \u03bb_eff.</p>\n<p>Where the structure is. It sits in the bit-planes of the 7-bit words, not in the fit itself:</p>\n<p>View each output bit as a Boolean function of the address. Loader cost tracks how well those bit-planes compress into shared terms: large rectangles in Boolean matrix factorization, ESOP terms, and boundary/tail regions.\nRounding each angle up or down is a free choice wherever the error budget allows. Co-fitting the rounding together with the loader's compressibility is the lever we would try.\nmanwithacat's public generator (\"Quantum Voodoo 2\", with rectangle/boundary/resident/tail lookup plans) is the clearest public example of this idea.\nWarning: in older bundles, the optional angle_words stored in the NPZ differ from the words the circuits actually load (about 1.4 % of entries). Always recover the words from the circuits.</p>\n<p>Reading list:</p>\n<p>Babbush et al., arXiv:1805.03662 (unary iteration and QROM).\nLow, Kliuchnikov &amp; Schaeffer, arXiv:1812.00954 (QROAM / dirty-qubit select-swap).\nBerry et al., arXiv:1902.02134 (DF/sparse loaders).\nvon Burg et al., arXiv:2007.14460 (DF for FeMoCo).\nLee et al., arXiv:2011.03494 (THC).\nGidney, arXiv:1709.06648 (measurement-based uncomputation).\nMishchenko &amp; Perkowski 2001, EXORCISM (ESOP minimisation).\n3) invsqrt: carry layout and borrowed qubits</p>\n<p>What we measured on R24-1 (maoxin123 bundle, original builder Syed Asad Ali):</p>\n<p>Q = 36, mean Toffoli count 1,410.13, plus 1 T and 33 rotations at eps = 2.06e-13. That gives C = 1,648.81 and a score of 59,357.19.\nThe worst point is x = 27, at 0.99981 of tolerance.\nThe rotations cost about 239 Toffoli-equivalents, about 14.5 % of C.</p>\n<p>Borrowing is nearly exhausted on the lean builds.</p>\n<p>On R24-1 the longest constant idle window is about 2,000 ticks, and affine windows are at most about 800 ticks. The older circuit used by the borrowed-qubit trick had about 19,000.\nOR-liveness peaks at exactly 36 qubits, in 346 separate episodes.\nA free-gate compaction removed 4,610 X/CX/CZ operations but 0 Toffolis. Exact CCX pair cancellation finds nothing.\nSo \"a few Toffolis\" really is the ceiling for carry-borrowing here.</p>\n<p>Levers that are larger:</p>\n<p>Width. One qubit is 1/36, or 2.8 %, of the score, worth about 46 Toffolis. A 35-qubit build would come out ahead as long as C stays below about 1,695. That means restructuring all 346 peak episodes, not just borrowing one idle wire.\nRotation budget. Each rotation costs about 7.2 Toffoli-equivalents at this eps, and each doubling of the global minimum phase margin saves about 4.6. A minimax LP over the angles across all 3,133,452 inputs gains only marginally (we got +274 units of 2\u207b\u2076\u2074 turns). An LP dual certificate shows that dropping any one of the five smallest rotations is infeasible in this topology. Removing a rotation needs a different decomposition, not retuning.\nPhase-gradient addition removes the rotations but costs about 24+ extra qubits. Under Q\u00b7C that is the wrong direction at this size.\nRedundant / signed-digit arithmetic (see zikuanqi's signed-digit rebuild) and per-stage fixed-point widths sized to the 2\u207b\u00b2\u2074 relative tolerance.</p>\n<p>Reading list:</p>\n<p>Gidney, arXiv:1709.06648 (temporary-AND adders).\nGidney, arXiv:1905.07682 (windowed arithmetic).\nGidney &amp; Eker\u00e5, arXiv:1905.09749 (carry runways and oblivious carries).\nH\u00e4ner, Roetteler &amp; Svore, arXiv:1805.12445 (piecewise-polynomial function evaluation).\nThe benchmark source, arXiv:2308.12352.</p>"
+    }
+  ]
+}

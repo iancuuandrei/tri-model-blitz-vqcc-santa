@@ -1,0 +1,282 @@
+
+========================================================================
+FILE: stack/fixed_input/runs/20261118T032100Z-dqi-outer-splice/held_pencil.py (3925 chars)
+========================================================================
+# SPDX-License-Identifier: Apache-2.0
+"""Compress all terms contributing to a single quadratic interpolation result."""
+from functools import lru_cache
+import json
+import os
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent/'20261118T033800Z-dqi-block-source'))
+from compact_finish import M, at_l, kmul, places, point_l
+from source_maps import dot, inverse, mv, transpose
+
+
+def mm(a, b):
+    return [mv(transpose(b), row) for row in a]
+
+
+def public_forms(i, size):
+    n = 2*(size-i-1)
+    a, b = ([[0]*n for _ in range(n)] for _ in range(2))
+    for j in range(i+1, size):
+        point = places[j]
+        lin = point_l(i, size, j)
+        start = 2*(j-i-1)
+        for l, x in enumerate(((1,0),(0,1))):
+            for r, y in enumerate(((1,0),(0,1))):
+                a[start+l][start+r], b[start+l][start+r] = at_l(lin, kmul(point, x, y))
+    return a,b
+
+
+@lru_cache(None)
+def pencil(i, size):
+    """For a regular cyclic pencil factor A,B by n+1 common rank-one terms."""
+    a,b = public_forms(i,size)
+    n = len(a)
+    t = mm(inverse(a),b)
+    u = [int(j%2 == 0) for j in range(n)]
+    poles = tuple(range(n))
+    columns = []
+    for pole in poles:
+        shifted = [[x^(pole if j == k else 0) for j,x in enumerate(row)] for k,row in enumerate(t)]
+        columns.append(mv(inverse(shifted), u))
+    change = transpose(columns)
+    right = inverse(change)
+    left = transpose(mm(a,change))
+    extra = mv(right,u)
+    for j in range(n):
+        for k in range(n):
+            products = [M.mul(left[h][j],right[h][k]) for h in range(n)]
+            correction = M.mul(dot(extra,[x[j] for x in left]), dot([1]*n,[x[k] for x in right]))
+            assert dot([1]*n,products) == a[j][k]
+            assert dot(poles,products)^correction == b[j][k]
+    return tuple(map(tuple,left)), tuple(map(tuple,right)), tuple(extra), poles
+
+
+@lru_cache(None)
+def left_chart(i,size,length):
+    n = 2*(size-i-1)
+    assert length == n+2
+    left,_,_,_ = pencil(i,size)
+    images = [[bit for j in range(i+1,size) for bit in places[j].reduce([0]*v+[1])] for v in range(length)]
+    combined = mm(left,transpose(images))
+    return tuple(map(tuple,combined+[[int(v==idx) for v in range(length)] for idx in (n,n+1)]))
+
+
+def masked_form(f,b,words,coeffs):
+    idx = next(j for j,w in enumerate(coeffs) if w)
+    def operated():
+        v=words[idx]
+        for j,w in enumerate(coeffs):
+            if j!=idx: f['axpy'](b,words[j],v,M.div(w,coeffs[idx]))
+        return v
+    v=operated()
+    return v,coeffs[idx],operated
+
+
+def apply_row(f,b,c,y,i,size,acc):
+    left,right,extra,poles = pencil(i,size)
+    n=len(left)
+    target0,target1 = acc
+    others=y[2:2+n]
+    cmat=left_chart(i,size,len(c))
+    f['transform'](b,c,cmat)
+    f['transform'](b,others,right)
+    for j,weight in enumerate(poles):
+        f['axpy'](b,target0,target1,weight)
+        f['xor_product'](b,c[j],others[j],target0)
+        f['axpy'](b,target0,target1,weight)
+    lhs,scale,recover_l = masked_form(f,b,c[:n],extra)
+    rhs,_,recover_r = masked_form(f,b,others,[1]*n)
+    f['scaleview'](b,lhs,scale)
+    f['xor_product'](b,lhs,rhs,target1)
+    f['scaleview'](b,lhs,M.inv(scale))
+    recover_r();recover_l()
+    f['transform'](b,others,right,True)
+    f['transform'](b,c,cmat,True)
+
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument('seed',type=int)
+    args=p.parse_args()
+    result=[]
+    for i in range(7):
+        l,r,e,w=pencil(i,8)
+        k=len(l)//2
+        result.append(dict(stage=i,residues=k,products=len(l)+1,ordinary=99*k,pencil=42*(2*k+1),verified_field_basis_pairs=len(l)**2))
+    out=dict(rows=result,net_selective_T=4*sum(max(0,r['ordinary']-r['pencil']) for r in result),pid=os.getpid(),cpu=sorted(os.sched_getaffinity(0)))
+    (HERE/f'held_pencil_{args.seed}.json').write_text(json.dumps(out,indent=2)+'\n')
+    print(out)
+
+
+========================================================================
+FILE: stack/fixed_input/runs/20261118T032100Z-dqi-outer-splice/held_split_pivots.py (3347 chars)
+========================================================================
+# SPDX-License-Identifier: Apache-2.0
+"""Price alternate pairs of omitted real nodes for the degree-17 physical Forney solver."""
+import argparse
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import random
+import sys
+import time
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/'20261118T033800Z-dqi-block-source'))
+from quadratic import M, Place, add, divexact, mul, scale
+
+
+class RealPair(Place):
+    def __init__(self,x):
+        self.x=x
+        self.d=M.mul(x,x)^x
+        self.poly=[self.d,1,1]
+
+
+def frame(a,b,m):
+    rb=[M.peval(b,x) for x in (m.x,m.x^1)]
+    if not all(rb):
+        return None,'b'+str(rb[0]==0)+str(rb[1]==0)
+    ra=[M.peval(a,x) for x in (m.x,m.x^1)]
+    rr=[M.div(t,z) for t,z in zip(ra,rb)]
+    r=[rr[0]^M.mul(m.x,rr[0]^rr[1]),rr[0]^rr[1]]
+    c=divexact(add(a,mul(r,b)),m.poly)
+    rc=[M.peval(c,x) for x in (m.x,m.x^1)]
+    if not all(rc):
+        return None,'c'+str(rc[0]==0)+str(rc[1]==0)
+    qq=[M.div(t,z) for t,z in zip(rb,rc)]
+    q=[qq[0]^M.mul(m.x,qq[0]^qq[1]),qq[0]^qq[1]]
+    e=divexact(add(b,mul(q,c)),m.poly)
+    assert M.trim(b)==add(mul(m.poly,e),mul(q,c))
+    return (c,e),''
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('law',choices=('weighted','forced','upper'))
+    p.add_argument('shots',type=int)
+    p.add_argument('seed',type=int)
+    a=p.parse_args()
+    rng=random.Random(a.seed)
+    raw=HERE.parent/'20261117T214100Z-dqi-direct-bezout/physical_locators.dat'
+    rows={int(v[0]):(float(v[1]),list(map(int,v[2:]))) for v in (line.split() for line in raw.read_text().splitlines())}
+    events=Counter();st=time.monotonic()
+    for case in range(a.shots):
+        w=rng.choices(list(rows),weights=[v[0] for v in rows.values()])[0] if a.law=='weighted' else 19+case%17
+        roots=rng.sample(range(70,4096),w) if a.law=='upper' else rng.sample(range(1,4096),w)
+        if a.law=='forced' and not any(x<32 for x in roots):
+            roots[0]=rng.randrange(1,32)
+        d=list(rows[w][1])
+        for x in roots:
+            d=mul(d,[x,1])
+        d=scale(d,rng.randrange(1,4096))
+        aa=[M.sqrt(x) for x in d[1::2]];ae=[M.sqrt(x) for x in d[::2]]
+        b=add(ae,scale(aa,M.div(ae[-1],aa[-1])))
+        chosen=set();gaps=0
+        for i in range(8):
+            for branch in range(3):
+                m=RealPair(2*i+16*branch)
+                assert m.x not in chosen
+                step,why=frame(aa,b,m)
+                if why:
+                    events[f'failure_depth{i}_{why}_branch{branch}']+=1
+                    if branch==0:gaps+=1
+                    continue
+                aa,b=step;chosen.update((m.x,m.x+1));events[f'use_{branch}']+=1
+                break
+            else:
+                events['three_failed']+=1;break
+        events[f'first_choice_gaps_{gaps}']+=1
+        if b and b[0] and len(chosen)==16:events['adapted_all_eight']+=1
+    result=dict(args=vars(a),counts=dict(events),nodes='All first, backup and third scalar roots are within the omitted mask 0..47; physical input locator from original grade-specific padding.',seconds=time.monotonic()-st,pid=os.getpid(),cpus=sorted(os.sched_getaffinity(0)))
+    (HERE/f'held_split_pivots_{a.seed}.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result),flush=True)
+
+
+if __name__=='__main__':
+    main()
+
+
+========================================================================
+FILE: stack/fixed_input/runs/20261118T033800Z-dqi-block-source/fusion_hook.py (4024 chars)
+========================================================================
+# SPDX-License-Identifier: Apache-2.0
+"""Install a single odd-degree source-to-scan map in the existing complete DQI decoder."""
+from functools import lru_cache
+import inspect
+import json
+from pathlib import Path
+from chain_hook import load_bodies
+
+
+def arithmetic_scope(V):
+    """Load the native field, polynomial and shared-reciprocal operations."""
+    import kickmix as km
+    import confluent_ext as CE
+    from tower_inverse import apply_inplace_linear,erase_norm,init_norm,invert_inplace,kernel,phase_product,rows_from_columns,xor_product
+    from quantum_reciprocal import xor_linear
+    from quadratic import M,Place,deflate,places,pad
+    from source_maps import inverse,mv,transpose
+    from compact_finish import factors,kmul,basis,point_l
+    from finish_fusion import square
+    scope=dict(locals());scope.update(lru_cache=lru_cache);load_bodies(scope)
+    for file,lo,hi in [('emit_fusion.py','def qi_component','\ndef fused_truth'),('emit_finish_member.py','@lru_cache(None)\ndef hroot','\ndef real_reference')]:
+        path=Path(__file__).resolve().with_name(file);data=path.read_text();a=data.index(lo);b=data.index(hi,a);exec(compile(data[a:b],str(path),'exec'),scope)
+    return scope
+
+
+def make_finish_map(V):
+    """Return (in-place D,p -> D,K circuit, public P^2 coefficients)."""
+    scope=arithmetic_scope(V)
+    return scope['finish_map'],scope['square'](scope['factors'](0,8))
+
+
+def configure_scan(V,Mpub,source_multiplier=None):
+    """Install the scan whose public divisor at x is x*source_multiplier(x)*P²(x)."""
+    adaptive=V.Adaptive
+    if not hasattr(adaptive,'direct_finish_original_scan'):
+        adaptive.direct_finish_original_scan=adaptive.emit_scan
+    raw=inspect.getsource(adaptive.direct_finish_original_scan)
+    old="OriginalScan.Finish.geometry()['M']";assert raw.count(old)==1
+    V.Adaptive.quadratic_finish_public=Mpub
+    raw=raw.replace(old,'quadratic_finish_public')
+    if source_multiplier is not None:
+        old="OriginalScan.geometry()['U']";assert raw.count(old)==1
+        adaptive.direct_finish_source_multiplier=list(source_multiplier)
+        raw=raw.replace(old,'direct_finish_source_multiplier')
+    from trace_plan import FULL
+    adaptive.tower_points=FULL
+    assert raw.count('coset ^ offset')==4
+    raw=raw.replace('coset ^ offset','coset ^ tower_points[offset]')
+    exec(compile(raw,'<direct numerator public mask multiplier>','exec'),adaptive.__dict__)
+    return adaptive.emit_scan
+
+
+def install(V,CE,out):
+    run,Mpub=make_finish_map(V)
+    configure_scan(V,Mpub)
+    def complete(builder,syndromes,masks,*,j_min=15,scan_positions=4095,stage=lambda _:None):
+        V.assert_bindings();assert j_min==15 and scan_positions==4095 and len(syndromes)==70 and len(masks)==4095
+        gauge=V.Adaptive.open_gauge(builder,list(syndromes),masks,stage=stage);assert not gauge.closed and gauge.scans==0
+        key=V.emit_key_prefix(builder,syndromes,j_min=j_min,stage=stage);D,N=key['D'],key['N'];entry=builder.num_allocated_qubits
+        # Hybrid revision: expose stage boundaries to the resource counter.
+        builder.stage('converter')
+        data=run(builder,D,N);assert builder.num_allocated_qubits==entry
+        scan=V.Adaptive.emit_scan(builder,D,N,masks,gauge,positions=scan_positions,stage=stage);assert scan['point_tests']==4026 and scan['full_cycle'] and gauge.scans==1
+        builder.stage('converter_return')
+        run(builder,D,N,True,data);assert builder.num_allocated_qubits==entry
+        V.emit_key_closing(builder,key,stage=stage);closure=V.Adaptive.close_gauge(builder,masks,gauge,stage=stage)
+        assert gauge.closed and gauge.scans==1 and closure['all_owned_classical_bits_retired_zero'] and builder.num_allocated_qubits==840
+        (out/'scan_fusion_calls.json').write_text(json.dumps(dict(physical_words=[len(D),len(N)],live_qubits=entry,scan_tests=scan['point_tests'],source_scan_restored=True,M=Mpub),indent=2)+'\n')
+        return dict(source_to_scan='packed_quadratic_residues',scan=scan)
+    V.emit=complete
+

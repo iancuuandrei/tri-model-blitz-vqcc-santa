@@ -1,0 +1,621 @@
+{
+ "blueprints": [
+  {
+   "name": "P0  V30 public record (m=7 CR)",
+   "kind": "MEASURED",
+   "Q": 36,
+   "toffoli": 1388.66,
+   "c_rot": 237.676,
+   "t_direct": 5.5,
+   "C": 1627.707,
+   "score": 58597.5,
+   "ratio": 35.44,
+   "note": "stage cuts from FORENSICS.md; margin from the public notebook",
+   "stages": {
+    "NORM": 83.78125,
+    "ROOT": 70,
+    "CENTRE": 18,
+    "DIV1": 332.5,
+    "DIV2": 241,
+    "HO": 120,
+    "MAIN": 397.375,
+    "END": 126
+   }
+  },
+  {
+   "name": "P1  our wave-11 certified chassis (m=7 CR)",
+   "kind": "MEASURED",
+   "Q": 36,
+   "toffoli": 1501.5,
+   "c_rot": 234.491,
+   "t_direct": 2.0,
+   "C": 1736.491,
+   "score": 62513.7,
+   "ratio": 33.22,
+   "note": "3-salt official mean 62,513.67",
+   "stages": null
+  },
+  {
+   "name": "A   m=6 DD, Q=35 (prior dossier X2, V30-grade)",
+   "kind": "PROJECTED",
+   "Q": 35,
+   "toffoli": 1316.8,
+   "c_rot": 226.028,
+   "t_direct": 1.0,
+   "C": 1543.078,
+   "score": 54007.7,
+   "ratio": 38.45,
+   "note": "32 rot, LP margin 86,133,985 (e=3)",
+   "stages": {
+    "NORM": 83.8,
+    "ROOT_CENTRE": 70.0,
+    "DIV1": 246.0,
+    "DIV2": 236.0,
+    "HO": 195.0,
+    "MAIN": 360.0,
+    "END": 126.0
+   }
+  },
+  {
+   "name": "A'  m=6 DD, Q=35 (conservative stages)",
+   "kind": "PROJECTED",
+   "Q": 35,
+   "toffoli": 1355.8,
+   "c_rot": 226.028,
+   "t_direct": 1.0,
+   "C": 1582.078,
+   "score": 55372.7,
+   "ratio": 37.51,
+   "note": "32 rot, LP margin 86,133,985 (e=3)",
+   "stages": {
+    "NORM": 83.8,
+    "ROOT_CENTRE": 70.0,
+    "DIV1": 252.5,
+    "DIV2": 240.5,
+    "HO": 215.0,
+    "MAIN": 368.0,
+    "END": 126.0
+   }
+  },
+  {
+   "name": "B   A + RPS-2  ->  Q=33",
+   "kind": "PROJECTED",
+   "Q": 33,
+   "toffoli": 1327.8,
+   "c_rot": 232.475,
+   "t_direct": 1.0,
+   "C": 1560.525,
+   "score": 51497.3,
+   "ratio": 40.33,
+   "note": "33 rot, LP margin 97,440,496 (e=3)",
+   "stages": null
+  },
+  {
+   "name": "B'  A' + RPS-2 ->  Q=33 (conservative)",
+   "kind": "PROJECTED",
+   "Q": 33,
+   "toffoli": 1392.8,
+   "c_rot": 232.475,
+   "t_direct": 1.0,
+   "C": 1625.525,
+   "score": 53642.3,
+   "ratio": 38.72,
+   "note": "33 rot, LP margin 97,440,496 (e=3)",
+   "stages": null
+  },
+  {
+   "name": "C   B + CH23   ->  Q=32 (needs END to fit)",
+   "kind": "PROJECTED",
+   "Q": 32,
+   "toffoli": 1362.8,
+   "c_rot": 232.475,
+   "t_direct": 1.0,
+   "C": 1595.525,
+   "score": 51056.8,
+   "ratio": 40.68,
+   "note": "33 rot, LP margin 97,440,496 (e=3)",
+   "stages": null
+  },
+  {
+   "name": "C'  B' + CH23  ->  Q=32 (conservative)",
+   "kind": "PROJECTED",
+   "Q": 32,
+   "toffoli": 1467.8,
+   "c_rot": 232.475,
+   "t_direct": 1.0,
+   "C": 1700.525,
+   "score": 54416.8,
+   "ratio": 38.16,
+   "note": "33 rot, LP margin 97,440,496 (e=3)",
+   "stages": null
+  },
+  {
+   "name": "D   V30 stage costs + RPS-2 -> Q=34",
+   "kind": "PROJECTED",
+   "Q": 34,
+   "toffoli": 1425.66,
+   "c_rot": 232.955,
+   "t_direct": 5.5,
+   "C": 1659.986,
+   "score": 56439.5,
+   "ratio": 36.8,
+   "note": "33 rot, LP margin 90,668,843 (e=3); needs a higher-order block of the +-3 class; with the chassis's present block RPS-2 has no margin",
+   "stages": null
+  },
+  {
+   "name": "E   V30 stage costs + RPS-2 + CH22 -> Q=32",
+   "kind": "PROJECTED",
+   "Q": 32,
+   "toffoli": 1500.66,
+   "c_rot": 232.955,
+   "t_direct": 5.5,
+   "C": 1734.986,
+   "score": 55519.5,
+   "ratio": 37.41,
+   "note": "33 rot, LP margin 90,668,843 (e=3); needs a higher-order block of the +-3 class; with the chassis's present block RPS-2 has no margin",
+   "stages": null
+  },
+  {
+   "name": "F1  our chassis as is + RPS-1 -> Q=35",
+   "kind": "PROJECTED",
+   "Q": 35,
+   "toffoli": 1507.5,
+   "c_rot": 238.751,
+   "t_direct": 2.0,
+   "C": 1746.751,
+   "score": 61136.3,
+   "ratio": 33.97,
+   "note": "33 rot, chassis margin 71,998,893 - 34M; no arithmetic change except the correction's lowest bit",
+   "stages": null
+  },
+  {
+   "name": "F2  our chassis + RPS-2 -> Q=34",
+   "kind": "PROJECTED",
+   "Q": 34,
+   "toffoli": 1512.5,
+   "c_rot": 232.955,
+   "t_direct": 2.0,
+   "C": 1745.955,
+   "score": 59362.5,
+   "ratio": 34.98,
+   "note": "33 rot, LP margin 90,668,843 (e=3); needs a higher-order block of the +-3 class; with the chassis's present block RPS-2 has no margin",
+   "stages": null
+  },
+  {
+   "name": "F2' our chassis + RPS-2 -> Q=34 (conservative)",
+   "kind": "PROJECTED",
+   "Q": 34,
+   "toffoli": 1538.5,
+   "c_rot": 232.955,
+   "t_direct": 2.0,
+   "C": 1771.955,
+   "score": 60246.5,
+   "ratio": 34.47,
+   "note": "33 rot, LP margin 90,668,843 (e=3); needs a higher-order block of the +-3 class; with the chassis's present block RPS-2 has no margin",
+   "stages": null
+  },
+  {
+   "name": "F3  our chassis + RPS-2 + CH22 -> Q=32",
+   "kind": "PROJECTED",
+   "Q": 32,
+   "toffoli": 1547.5,
+   "c_rot": 232.955,
+   "t_direct": 2.0,
+   "C": 1780.955,
+   "score": 56990.5,
+   "ratio": 36.44,
+   "note": "33 rot, LP margin 90,668,843 (e=3); needs a higher-order block of the +-3 class; with the chassis's present block RPS-2 has no margin",
+   "stages": null
+  },
+  {
+   "name": "F3' our chassis + RPS-2 + CH22 -> Q=32 (conservative)",
+   "kind": "PROJECTED",
+   "Q": 32,
+   "toffoli": 1613.5,
+   "c_rot": 232.955,
+   "t_direct": 2.0,
+   "C": 1846.955,
+   "score": 59102.5,
+   "ratio": 35.14,
+   "note": "33 rot, LP margin 90,668,843 (e=3); needs a higher-order block of the +-3 class; with the chassis's present block RPS-2 has no margin",
+   "stages": null
+  },
+  {
+   "name": "G   m=5 DD + exact product-form HO + RPS-2 -> Q=32",
+   "kind": "PROJECTED",
+   "Q": 32,
+   "toffoli": 1425.8,
+   "c_rot": 232.475,
+   "t_direct": 1.0,
+   "C": 1658.525,
+   "score": 53072.8,
+   "ratio": 39.13,
+   "note": "HO(m=5) = 173 fwd + ~200 rev by the multiplicative recurrence (section 3.6); no CH needed",
+   "stages": null
+  },
+  {
+   "name": "H   B + rescaled-root HO at 60% (sibling '2CR' claim, unverified here)",
+   "kind": "PROJECTED",
+   "Q": 33,
+   "toffoli": 1249.8,
+   "c_rot": 232.475,
+   "t_direct": 1.0,
+   "C": 1482.525,
+   "score": 48923.3,
+   "ratio": 42.45,
+   "note": "stretch",
+   "stages": null
+  },
+  {
+   "name": "I   C + H  (every stretch item at once)",
+   "kind": "PROJECTED",
+   "Q": 32,
+   "toffoli": 1284.8,
+   "c_rot": 232.475,
+   "t_direct": 1.0,
+   "C": 1517.525,
+   "score": 48560.8,
+   "ratio": 42.77,
+   "note": "stretch",
+   "stages": null
+  }
+ ],
+ "toffoli_budget_at_crot_230": {
+  "52000": {
+   "36": 1214.4,
+   "35": 1255.7,
+   "34": 1299.4,
+   "33": 1345.8,
+   "32": 1395.0,
+   "31": 1447.4,
+   "30": 1503.3
+  },
+  "50000": {
+   "36": 1158.9,
+   "35": 1198.6,
+   "34": 1240.6,
+   "33": 1285.2,
+   "32": 1332.5,
+   "31": 1382.9,
+   "30": 1436.7
+  },
+  "48000": {
+   "36": 1103.3,
+   "35": 1141.4,
+   "34": 1181.8,
+   "33": 1224.5,
+   "32": 1270.0,
+   "31": 1318.4,
+   "30": 1370.0
+  },
+  "46000": {
+   "36": 1047.8,
+   "35": 1084.3,
+   "34": 1122.9,
+   "33": 1163.9,
+   "32": 1207.5,
+   "31": 1253.9,
+   "30": 1303.3
+  }
+ },
+ "lp": {
+  "m6|e=3 base (20-bit N)|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 209421783,
+   "x_min": 3057715,
+   "lp_bound": 209421785.3316438,
+   "worst_ratio": 0.9971051369674514,
+   "c_rot": 227.3749051410201
+  },
+  "m6|e=3 base (20-bit N)|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 86133985,
+   "x_min": 436687,
+   "lp_bound": 86133986.13901494,
+   "worst_ratio": 0.9988093593418781,
+   "c_rot": 226.02814232910535
+  },
+  "m6|e=3 RPS-2 [b0=l1,b1=h] off=2|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 97440496,
+   "x_min": 215,
+   "lp_bound": 97440497.11538196,
+   "worst_ratio": 0.9987005520468168,
+   "c_rot": 232.47454490090712
+  },
+  "m6|e=3 RPS-2 [b0=l1,b1=h] off=2|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": -20753579,
+   "x_min": 3033040,
+   "lp_bound": -20753576.74121108,
+   "worst_ratio": 1.0332880290523756,
+   "c_rot": Infinity
+  },
+  "m7|e=0 base (20-bit N)|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 418871591,
+   "x_min": 2758407,
+   "lp_bound": 418871591.99113387,
+   "worst_ratio": 0.9942982904528632,
+   "c_rot": 222.7544591811726
+  },
+  "m7|e=0 base (20-bit N)|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 299250579,
+   "x_min": 250,
+   "lp_bound": 299250580.92127144,
+   "worst_ratio": 0.9956966647879778,
+   "c_rot": 217.97892832651507
+  },
+  "m7|e=0 RPS-1 [h]|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 381865953,
+   "x_min": 249,
+   "lp_bound": 381865954.56351143,
+   "worst_ratio": 0.9945196185761208,
+   "c_rot": 223.37096004037727
+  },
+  "m7|e=0 RPS-1 [h]|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 260510558,
+   "x_min": 951,
+   "lp_bound": 260510559.93168983,
+   "worst_ratio": 0.9977274187567462,
+   "c_rot": 218.87498296081864
+  },
+  "m7|e=0 RPS-1 [l1]|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 381865952,
+   "x_min": 64,
+   "lp_bound": 381865954.5425413,
+   "worst_ratio": 0.9972215595189482,
+   "c_rot": 223.3709600578317
+  },
+  "m7|e=0 RPS-1 [l1]|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 260510558,
+   "x_min": 215,
+   "lp_bound": 260510559.93190745,
+   "worst_ratio": 0.9965258806628436,
+   "c_rot": 218.87498296081864
+  },
+  "m7|e=0 RPS-1 [l0]|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 381865954,
+   "x_min": 215,
+   "lp_bound": 381865954.54264784,
+   "worst_ratio": 0.994907508144092,
+   "c_rot": 223.37096002292287
+  },
+  "m7|e=0 RPS-1 [l0]|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 260510559,
+   "x_min": 880,
+   "lp_bound": 260510559.93168363,
+   "worst_ratio": 0.996261260731594,
+   "c_rot": 218.87498293600862
+  },
+  "m7|e=0 RPS-2 [b0=l1,b1=h] off=2|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 303867007,
+   "x_min": 949,
+   "lp_bound": 303867008.8110905,
+   "worst_ratio": 0.9958178321005241,
+   "c_rot": 224.89383334276644
+  },
+  "m7|e=0 RPS-2 [b0=l1,b1=h] off=2|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 181219114,
+   "x_min": 2817996,
+   "lp_bound": 181219115.06551528,
+   "worst_ratio": 0.9986210351344065,
+   "c_rot": 221.22074103239262
+  },
+  "m7|e=0 RPS-2 [b0=l1,b1=h] off=1|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 305490156,
+   "x_min": 247099,
+   "lp_bound": 305490157.69414896,
+   "worst_ratio": 0.9959165779261819,
+   "c_rot": 224.85832470552
+  },
+  "m7|e=0 RPS-2 [b0=l1,b1=h] off=1|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 182646558,
+   "x_min": 11532,
+   "lp_bound": 182646560.05491164,
+   "worst_ratio": 0.9973577620189444,
+   "c_rot": 221.17002996277847
+  },
+  "m7|e=0 RPS-2 [b0=l0,b1=l1] off=2|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 303867007,
+   "x_min": 15694,
+   "lp_bound": 303867008.8110709,
+   "worst_ratio": 0.9958178321005241,
+   "c_rot": 224.89383334276644
+  },
+  "m7|e=0 RPS-2 [b0=l0,b1=l1] off=2|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 181219114,
+   "x_min": 15694,
+   "lp_bound": 181219115.06554773,
+   "worst_ratio": 0.9974680205153986,
+   "c_rot": 221.22074103239262
+  },
+  "m7|e=0 RPS-2 [b0=h,b1=l1] off=2|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 303867007,
+   "x_min": 949,
+   "lp_bound": 303867008.8110541,
+   "worst_ratio": 0.995817832086761,
+   "c_rot": 224.89383334276644
+  },
+  "m7|e=0 RPS-2 [b0=h,b1=l1] off=2|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 181219114,
+   "x_min": 1858381,
+   "lp_bound": 181219115.06546855,
+   "worst_ratio": 0.9979348385725714,
+   "c_rot": 221.22074103239262
+  },
+  "m7|e=2 base (20-bit N)|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 276973374,
+   "x_min": 3061376,
+   "lp_bound": 276973377.10162294,
+   "worst_ratio": 0.996049011627249,
+   "c_rot": 225.5114938288651
+  },
+  "m7|e=2 base (20-bit N)|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 155246560,
+   "x_min": 2750666,
+   "lp_bound": 155246560.93743414,
+   "worst_ratio": 0.9977854284542477,
+   "c_rot": 222.22055979014297
+  },
+  "m7|e=2 RPS-1 [h]|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 244002933,
+   "x_min": 214,
+   "lp_bound": 244002935.6658954,
+   "worst_ratio": 0.9967535994231372,
+   "c_rot": 226.35625530434118
+  },
+  "m7|e=2 RPS-1 [h]|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 121494239,
+   "x_min": 3310,
+   "lp_bound": 121494240.7395597,
+   "worst_ratio": 0.998383548225349,
+   "c_rot": 223.80501660075268
+  },
+  "m7|e=2 RPS-2 [b0=l1,b1=h] off=2|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 168962899,
+   "x_min": 2877103,
+   "lp_bound": 168962900.43644506,
+   "worst_ratio": 0.99766440508576,
+   "c_rot": 228.8057423275409
+  },
+  "m7|e=2 RPS-2 [b0=l1,b1=h] off=2|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 44644211,
+   "x_min": 2979893,
+   "lp_bound": 44644213.02817017,
+   "worst_ratio": 0.9994567598621874,
+   "c_rot": 230.27567273497428
+  },
+  "m7|e=3 base (20-bit N)|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 200214288,
+   "x_min": 825,
+   "lp_bound": 200214290.29688585,
+   "worst_ratio": 0.9972324133145265,
+   "c_rot": 227.67458873267952
+  },
+  "m7|e=3 base (20-bit N)|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 76693458,
+   "x_min": 231,
+   "lp_bound": 76693459.34479566,
+   "worst_ratio": 0.998939856918885,
+   "c_rot": 226.7784485138629
+  },
+  "m7|e=3 RPS-1 [h]|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 166127625,
+   "x_min": 246,
+   "lp_bound": 166127627.249535,
+   "worst_ratio": 0.9976302115234075,
+   "c_rot": 228.91853730537784
+  },
+  "m7|e=3 RPS-1 [h]|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": 43818016,
+   "x_min": 1853620,
+   "lp_bound": 43818018.60711373,
+   "worst_ratio": 0.9994156512318796,
+   "c_rot": 230.3964040331527
+  },
+  "m7|e=3 RPS-2 [b0=l1,b1=h] off=2|33": {
+   "n_rot": 33,
+   "bias": false,
+   "margin": 90668843,
+   "x_min": 249,
+   "lp_bound": 90668844.23651515,
+   "worst_ratio": 0.9986987584543788,
+   "c_rot": 232.95463036114086
+  },
+  "m7|e=3 RPS-2 [b0=l1,b1=h] off=2|32": {
+   "n_rot": 32,
+   "bias": false,
+   "margin": -30191846,
+   "x_min": 249,
+   "lp_bound": -30191844.43398948,
+   "worst_ratio": 1.0480235519710044,
+   "c_rot": Infinity
+  }
+ },
+ "deltas": {
+  "RPS2": {
+   "decode_encode": [
+    18,
+    22
+   ],
+   "div2_row": [
+    -13,
+    -10
+   ],
+   "ho_narrower": [
+    -4,
+    0
+   ],
+   "scratch_pressure": [
+    10,
+    25
+   ]
+  },
+  "CH": {
+   "head_delta": [
+    25,
+    45
+   ],
+   "end_head_bits": [
+    10,
+    30
+   ]
+  }
+ }
+}

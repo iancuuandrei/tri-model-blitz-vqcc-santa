@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Small reversible XOR/AND circuits. A borrowed line is returned unchanged."""
+
+from core import *
+from logic import evaluate
+import json
+import invsqrt_fw_chiprog as CP
+from functools import lru_cache
+
+
+@lru_cache(None)
+def program(nm):
+    import formulae
+    assert nm in ('w22','w23','w24','w24b','q18','q19','q20'),nm
+    return getattr(formulae,nm)
+
+
+def via(c, inputs, target, prog, borrow=(), initial_zero=True):
+    """Expand a product DAG, borrowing a data line for a product if its influence is affine."""
+    n = len(inputs)
+    sched = (
+        CP.schedule_acc(prog, n, len(c.free)) if initial_zero else CP.schedule(prog, n, len(c.free))
+    )
+    if sched:
+        fun = CP.emit_acc if initial_zero else CP.emit
+        fun(c, prog, inputs, [target], len(c.free), sched=sched)
+        return
+    gates = prog["gates"]
+    k = 0
+    for g in gates:
+        k = max(k, *g["left"], *g["right"])
+    outputs = prog["outputs"][0]
+
+    # Materialize only the internal gates. An output-only AND can go straight into target.
+    def emit(g, seq, t, kind):
+        evaluate(c, seq, g["left"], g["right"], lambda a, b: kind(a, b, t))
+
+    internal = {i for g in gates for i in g["left"] + g["right"] if i >= n}
+
+    def recurse(i, seq, dirty, callback=None):
+        if i == len(gates):
+            if callback is not None:
+                callback(seq)
+                return
+            for j in outputs:
+                if j < 0:
+                    c.x(target)
+                elif j < n or j in internal:
+                    c.cx(seq[j], target)
+                else:
+                    emit(gates[j - n], seq, target, c.ccx)
+            return
+        g = gates[i]
+        if n + i not in internal:
+            return recurse(i + 1, seq + [None], dirty, callback)
+        if c.free:
+            w = c.alloc()[0]
+            emit(g, seq, w, c.and_compute)
+            recurse(i + 1, seq + [w], dirty, callback)
+            emit(g, seq, w, c.and_erase)
+            return
+        # The last internal AND can be carried on an arbitrary dirty qubit.
+        # The Boolean derivative wrt that gate is affine when no other internal AND follows.
+        if max(internal) > n + i:
+            # m7 w23. Its last two hidden products can both borrow a dirty line.
+            assert prog == program("w23") and i == 1 and len(dirty) >= 2
+            d, e = dirty[:2]
+            emit(g, seq, d, c.ccx)
+            recurse(i + 1, seq + [d], dirty[1:], callback)
+            emit(g, seq, d, c.ccx)
+            c.cx(d, target)
+
+            # Difference under toggling g1 is 1 + (0+1+3+4+5+g0)(1+2+3+5).
+            def diff(a, b):
+                for _ in range(2):
+                    c.ccx(a, b, e)
+                    c.ccx(e, d, target)
+
+            evaluate(c, seq, [0, 1, 3, 4, 5, 6], [1, 2, 3, 5], diff)
+            return
+        assert dirty and max(internal) == n + i, (n, len(c.free), i, internal)
+        w = dirty[0]
+        l = set()
+        if n + i in outputs:
+            l.add(-1)
+        for j in outputs:
+            if j < n or j in internal:
+                continue
+            u, v = gates[j - n]["left"], gates[j - n]["right"]
+            if n + i in u:
+                l.symmetric_difference_update(v)
+            if n + i in v:
+                l.symmetric_difference_update(u)
+            if n + i in u and n + i in v:
+                l.symmetric_difference_update([-1])
+        l.discard(n + i)
+        # Standard dirty toggle, plus the offset g=0. Combine the two affine products.
+        emit(g, seq, w, c.ccx)
+        recurse(i + 1, seq + [w], dirty[1:], callback)
+        emit(g, seq, w, c.ccx)
+        if -1 in l:
+            c.cx(w, target)
+        l.discard(-1)
+        if l:
+            f = min(l)
+            others = sorted(l - {f})
+            for a in others:
+                c.cx(seq[a], seq[f])
+            c.ccx(w, seq[f], target)
+            for a in others:
+                c.cx(seq[a], seq[f])
+        return
+
+    recurse(0, inputs, borrow)

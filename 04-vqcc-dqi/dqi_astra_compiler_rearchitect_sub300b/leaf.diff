@@ -1,0 +1,264 @@
+diff --git a/polarized_gf16_kernels.py b/polarized_gf16_kernels.py
+--- a/polarized_gf16_kernels.py
++++ b/polarized_gf16_kernels.py
+@@ -1162,7 +1162,7 @@
+     def fwalk_unified(b, A, B, Y, n0, reverse, prior, frames=()):
+         n = len(A) - 1
+         if n == 1:
+-            return {'leaf': f['centre_fused'](b, B, Y, frames, reverse, prior['leaf'] if reverse else None)}
++            return {'leaf': centre_outer154(b, B, Y, frames, reverse, prior['leaf'] if reverse else None, A)}
+         i = (n0 - n) // 2
+         size = (n0 - 1) // 2
+         fused0 = (i == 0) and (reverse or ctx['q_top'] is not None)
+@@ -1209,7 +1209,7 @@
+ 
+         if reverse:
+             f['direct_cross'](b, c, q, Y, i, size, True)
+-            f['xform'](b, e, q, c, d, False)
++            if n != 3: f['xform'](b, e, q, c, d, False)
+             f['transform'](b, e, f['ev'](n - 2), True)
+         else:
+             if n - 2 >= 9:
+@@ -1220,7 +1220,7 @@
+                 for tail, head in zip(low, h):
+                     f['xform'](b, tail, head, c, d, False)
+                     f['transform'](b, tail, f['ev'](n - 2), True)
+-                f['xform'](b, e, q, c, d, False)
++                if n != 3: f['xform'](b, e, q, c, d, False)
+                 f['transform'](b, e, f['ev'](n - 2), True)
+ 
+         f['transform'](b, c, cc, True)
+@@ -1234,13 +1234,13 @@
+                 xform3_polarized(b, [*low, e], [*h, q], c, d, True, f)
+             else:
+                 f['transform'](b, e, f['ev'](n - 2))
+-                f['xform'](b, e, q, c, d, True)
++                if n != 3: f['xform'](b, e, q, c, d, True)
+                 for tail, head in zip(low, h):
+                     f['transform'](b, tail, f['ev'](n - 2))
+                     f['xform'](b, tail, head, c, d, True)
+         else:
+             f['transform'](b, e, f['ev'](n - 2))
+-            f['xform'](b, e, q, c, d, True)
++            if n != 3: f['xform'](b, e, q, c, d, True)
+             f['direct_cross'](b, c, q, Y, i, size, False)
+ 
+         f['native_place'](b, [c[:2], q, *h], d)
+@@ -1375,59 +1375,41 @@
+     f['final_cells'] = final_cells_fused0
+ 
+     # Strike 2: Replace centre_fused with Wave-2 154-T outer2x2_gf12_154!
+-    def centre_outer154(b, B, Y, frames, reverse, prior):
++    def centre_outer154(b, B, Y, frames, reverse, prior, leaf_c):
++        from leaf_schedule import leaf_div
++        assert len(frames)==8 and len(B)==1 and pts[0]==1
++        leaf_q, leaf_d = frames[-1][1], frames[-1][3]
++        assert tuple(map(tuple,f['chart'](2,leaf_d)))==((1,0),(0,1))
++        assert tuple(map(tuple,f['ev'](1)))==((1,),)
+         ds = [row[0] for row in Y]
+-        depth = 8
+-
+-        def sigma(j, q, p, s, phase=False):
+-            if len(frames) - j <= depth:
+-                (b.cz if phase else b.cx)(p[1], s)
+-            else:
+-                f['qi_component'](b, q, p, s, phase)
+-
+-        def tau_pair(j, q, hs):
+-            if len(frames) - j <= depth and len(hs) == 2 and len(ds) == 2:
+-                outer2x2_gf12_154(b, q[0], q[1], ds[0], ds[1], hs[0][0], hs[1][0], hs[0][1], hs[1][1])
+-                counts['outer2x2_centre'] += 1
+-            else:
+-                for p, t in zip(hs, ds):
+-                    if len(frames) - j <= depth:
+-                        for k in range(2):
+-                            f['xor_product'](b, q[k], t, p[k])
+-                    else:
+-                        b.cx(t, p[0])
+-
++        assert len(ds)==2 and all(len(hs)==2 for _,_,hs,_ in frames)
++        # Borrow the second halves as an invertible, triangular suffix basis.
++        # Each frame gets its original chart back before any exterior use.
++        def step(j):
++            if j<7:
++                for u in range(2):
++                    b.cx(frames[j+1][2][u][1],frames[j][2][u][1])
++        def tau(j):
++            r,q,hs,_ = frames[j]
++            outer2x2_gf12_154(b,q[0],q[1],ds[0],ds[1],hs[0][0],hs[1][0],hs[0][1],hs[1][1])
++            counts['outer2x2_centre'] += 1
++        def add_products(j):
++            r,q,hs,_ = frames[j]
++            for u in range(2):
++                f['xor_product'](b,r[1],hs[u][1],ds[u])
+         if reverse:
+-            sig = [b.alloc_qubits(12) for _ in ds]
+-            for j, (r, q, hs, d) in enumerate(frames):
+-                for p, s in zip(hs, sig):
+-                    sigma(j, q, p, s)
+-            for j, (r, q, hs, d) in enumerate(frames):
+-                for p, s, t in zip(hs, sig, ds):
+-                    f['xor_product'](b, r[1], s, t)
+-                    sigma(j, q, p, s)
+-                tau_pair(j, q, hs)
+-            for s in sig:
+-                b.free(s)
+-            f['scalar_div'](b, B[0], ds, True, prior)
+-            return None
+-        debt = f['scalar_div'](b, B[0], ds)
+-        sig = [b.alloc_qubits(12) for _ in ds]
+-        for j in reversed(range(len(frames))):
+-            r, q, hs, d = frames[j]
+-            tau_pair(j, q, hs)
+-            for p, s, t in zip(hs, sig, ds):
+-                sigma(j, q, p, s)
+-                f['xor_product'](b, r[1], s, t)
+-        masks = [b.alloc_bits(12) for _ in ds]
+-        for s, m in zip(sig, masks):
+-            b.hmr(s, m)
+-            b.free(s)
+-        for j, (r, q, hs, d) in enumerate(frames):
+-            for p, m in zip(hs, masks):
+-                sigma(j, q, p, m, True)
+-        for m in masks:
+-            b.free(m)
++            for j in reversed(range(8)):step(j)
++            for j in range(8):
++                add_products(j)
++                step(j)
++                tau(j)
++            return leaf_div(b,f,leaf_c,B[0],leaf_q,leaf_d,ds,True,prior)
++        debt=leaf_div(b,f,leaf_c,B[0],leaf_q,leaf_d,ds,False,None)
++        for j in reversed(range(8)):
++            tau(j)
++            step(j)
++            add_products(j)
++        for j in range(8):step(j)
+         return debt
+ 
+     f['centre_fused'] = centre_outer154
+diff --git a/phase6.py b/phase6.py
+--- a/phase6.py
++++ b/phase6.py
+@@ -26,8 +26,10 @@
+     v=F.pow(apply_linear(basis,w^(w>>6)),power)
+     return [tuple(bits(F.mul(1<<j,v))) for j in range(12)]
+ 
+-def pay(b,p,targets,w):
++def pay(b,p,targets,w,inverse_mask=None):
+     if not w:return
++    if inverse_mask is not None:
++        for j in columns(w,1)[0]:b.cz(inverse_mask[j],p)
+     control=b.alloc_bits(1)
+     b.bit_store(control,False)
+     for x,mask,power in targets:
+@@ -37,7 +39,7 @@
+             b.bit_store(control,False)
+     b.free(control)
+ 
+-def phase(b,source,targets,base,negative=False):
++def phase(b,source,targets,base,negative=False,inverse_mask=None):
+     global calls,compact_calls
+     assert len(source)==12 and targets and all(len(w)==len(m)==12 for w,m,_ in targets)
+     assert len(set([*source,*(q for w,m,_ in targets for q in w)]))==12*(1+len(targets))
+@@ -54,7 +56,7 @@
+         c=parity_pivot(b,source,r)
+         b.init_and(a,c,temp[0])
+         for j in bits(w&63):b.cx(temp[0],norm[j])
+-        if not (negative and i==0):pay(b,temp[0],targets,d['raw_to_target'][i//3])
++        if not (negative and i==0):pay(b,temp[0],targets,d['raw_to_target'][i//3],inverse_mask)
+         b.del_and(a,c,temp[0])
+         parity_pivot(b,source,r)
+         parity_pivot(b,source,l)
+@@ -67,12 +69,12 @@
+     # At most ten extra wires here. A 12-wire peak occurs during
+     # the GF(64) inverse. No extra storage for the five correction bits.
+     x=km.array([*source,*norm])
+-    for q,w in zip(source,d['lin_a_cols']+d['lin_b_cols'],strict=True):pay(b,q,targets,w)
++    for q,w in zip(source,d['lin_a_cols']+d['lin_b_cols'],strict=True):pay(b,q,targets,w,inverse_mask)
+     temp=b.alloc_qubits(1)
+     for l,r,w in d['pair_terms']:
+         p,q,steps=pivots(b,x,l,r)
+         b.init_and(p,q,temp[0])
+-        pay(b,temp[0],targets,w)
++        pay(b,temp[0],targets,w,inverse_mask)
+         b.del_and(p,q,temp[0])
+         for i,j in reversed(steps):b.cx(x[i],x[j])
+     b.free(temp)
+diff --git a/leaf_schedule.py b/leaf_schedule.py
+new file mode 100644
+--- /dev/null
++++ b/leaf_schedule.py
+@@ -0,0 +1,56 @@
++# SPDX-License-Identifier: Apache-2.0
++"""A new leaf lowering. Invoke with B before xform, A in the two-word chart."""
++def leaf_div(b,f,c,e,q,d,ds,reverse,prior):
++    import kickmix as km
++    import stack_core as sc
++    import nested_norm_inverse as nn
++    import phase6
++    from quantum_reciprocal import xor_linear
++    from tower_inverse import phase_product,kernel,quadratic_basis
++    assert len(c)==len(q)==len(ds)==2 and len(e)==12 and d==2055
++    assert b.num_allocated_qubits==865
++    M=f['M'];den_inv=M.inv(d)
++    s=b.alloc_qubits(12)
++    def enter():
++        b.cx(q[1],q[0]);b.cx(c[1],c[0])
++    def leave():
++        b.cx(c[1],c[0]);b.cx(q[1],q[0])
++    # s = (e + (q0+q1)(c0+c1)) / d. Do not write e.
++    enter()
++    b.cx(e,s)
++    f['xor_product'](b,q[0],c[0],s)
++    f['scaleview'](b,s,den_inv)
++    leave()
++    def settle(m):
++        # Mask of s in the standard basis. Compute d^{-T} m classically.
++        p=b.alloc_bits(12);b.bit_store(p,False)
++        for i in range(12):
++            col=M.mul(1<<i,den_inv)
++            for j in range(12):
++                if col>>j&1:b.cx(m[j],p[i])
++        b.cz(p,e)
++        enter()
++        phase_product(b,q[0],c[0],p,kernel(12))
++        leave()
++        b.free(p);b.free(m)
++    if not reverse:
++        assert prior is None
++        ma,mb=nn.inverse_twelve_deferred(b,s)
++        p=b.alloc_bits(12);b.bit_store(p,False)
++        xor_linear(b,km.array([*ma,*mb]),p,quadratic_basis(12)['to_tower'])
++        b.free(ma);b.free(mb);settle(p)
++        masks=[f['mul_keep'](b,s,w) for w in ds]
++        pending=sc.mask_word(b,s)
++        sc.counts['scalar_prefix']+=1
++        assert b.num_allocated_qubits==865
++        return masks,pending
++    masks,pending=prior
++    current=[f['mul_keep'](b,s,w) for w in ds]
++    for w,m in zip(ds,masks,strict=True):b.cz(w,m);b.free(m)
++    # The pending inverse contributes a classical unit numerator.
++    phase6.phase(b,s,[(w,m,1) for w,m in zip(ds,current,strict=True)],None,inverse_mask=pending)
++    for m in [*current,pending]:b.free(m)
++    settle(sc.mask_word(b,s))
++    sc.counts['scalar_return']+=1
++    assert b.num_allocated_qubits==865
++    return None
+diff --git a/stack/code/component.py b/stack/code/component.py
+--- a/stack/code/component.py
++++ b/stack/code/component.py
+@@ -269,10 +269,10 @@
+ (a.out/'inverse20.json').write_text(json.dumps(dict(inverse20.calls),indent=2))
+ print('Inverse space at entry:',dict(inverse20.calls),flush=True)
+ fusion_core.counts["phase77"]=phase6.compact_calls
+-assert phase6.compact_calls==14
++assert phase6.compact_calls==15
+ fusion_core.counts.update(wave3.counts)
+ fusion_core.report(a.out)
+-assert phase6.calls==14, phase6.calls
++assert phase6.calls==15, phase6.calls
+ c = b.finish_circuit()
+ fmt = 'kmb' if a.mode in ('full', 'fullw') else 'kmx'
+ c.to_file(str(a.out / f'{a.mode}.{fmt}'), format=fmt)

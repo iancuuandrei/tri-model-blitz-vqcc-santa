@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeMoCo two-body errors in mHa</title><style>
+body{margin:0;color:var(--foreground);font:13px var(--font-sans);font-variant-numeric:tabular-nums}
+.head,.row{display:grid;grid-template-columns:87px minmax(0,1fr) 65px;column-gap:14px;align-items:center}
+.head{font-size:12px;color:var(--muted-foreground);padding-bottom:7px;border-bottom:1px solid var(--border)}
+.row{height:65px;border-bottom:1px solid var(--border)}
+.row:last-of-type{border-bottom:0}
+small{display:block;color:var(--muted-foreground);margin-top:3px}
+.track{height:2px;position:relative;background:var(--border)}
+.track::before{content:"";position:absolute;left:19%;top:-31px;height:63px;border-left:1.5px dashed var(--success)}
+.bar{position:absolute;height:2px;background:var(--chart-1)}
+.v2,.v1{position:absolute;top:-23px;transform:translateX(-50%);font-size:12px;font-weight:650;color:var(--chart-1)}
+.v1{top:8px;color:var(--muted-foreground);font-weight:500}
+.v2::after,.v1::after{content:"";position:absolute;width:9px;height:9px;top:19px;left:calc(50% - 4.5px);border-radius:50%;background:var(--chart-1)}
+.v1::after{width:7px;height:7px;top:-11px;left:calc(50% - 3.5px);background:var(--muted-foreground)}
+.change{text-align:right;font-size:13px}
+p{font-size:12px;color:var(--muted-foreground);margin:7px 0 12px;line-height:1.45}
+em{font-style:normal;color:var(--chart-1);font-weight:650}
+@media(max-width:470px){.head,.row{grid-template-columns:69px minmax(0,1fr) 47px;column-gap:10px;font-size:11px}.change,.v2,.v1{font-size:11px}.v1{transform:translateX(-65%)}.v1::after{left:calc(65% - 3.5px)}}
+</style><body><p>Official two-body error in mHa for the primary runs. <em>V2</em> is above each line and V1 is below. The dashed marker is the 19.90 target.</p>
+<div class="head"><div>Shape</div><div>Lower is better</div><div style="text-align:right">Change</div></div><div class="row"><div><b>11/127/37</b>
+<small>1,473 rows</small></div>
+<div class="track" role="img" aria-label="V2 20.161 versus V1 21.748 mHa">
+<div class="bar" style="left:21.6051%;width:15.8710%"></div>
+<span class="v2" style="left:21.6051%">20.161</span>
+<span class="v1" style="left:37.4762%">21.748</span>
+</div><b class="change">−1.587</b></div><div class="row"><div><b>10/127/41</b>
+<small>1,346 rows</small></div>
+<div class="track" role="img" aria-label="V2 21.909 versus V1 22.571 mHa">
+<div class="bar" style="left:39.0900%;width:6.6187%"></div>
+<span class="v2" style="left:39.0900%">21.909</span>
+<span class="v1" style="left:45.7087%">22.571</span>
+</div><b class="change">−0.662</b></div><div class="row"><div><b>9/127/45</b>
+<small>1,219 rows</small></div>
+<div class="track" role="img" aria-label="V2 25.072 versus V1 27.329 mHa">
+<div class="bar" style="left:70.7249%;width:22.5666%"></div>
+<span class="v2" style="left:70.7249%">25.072</span>
+<span class="v1" style="left:93.2915%">27.329</span>
+</div><b class="change">−2.257</b></div></body></html>

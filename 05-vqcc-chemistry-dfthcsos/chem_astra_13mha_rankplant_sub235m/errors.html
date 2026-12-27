@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Measured two-body error</title><style>
+    *{box-sizing:border-box}body{margin:0;color:var(--foreground,#202630);font:14px var(--font-sans,system-ui)}
+    header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:600;margin-bottom:12px}
+    small{font-size:12px;color:var(--muted-foreground,#73808d);font-weight:400}
+    .row{display:grid;grid-template-columns:145px 1fr 48px;align-items:center;gap:12px;min-height:33px}
+    .track{height:11px;background:var(--secondary,#e5eaef);position:relative;border-radius:3px}
+    .track:after{content:'';position:absolute;left:33.333%;top:-11px;height:33px;border-left:1.5px dashed var(--foreground,#202630)}
+    i{display:block;height:100%;border-radius:3px}.fail{background:var(--chart-3,#cc803b)}.base{background:var(--chart-2,#7888a7)}.pass{background:var(--success,#287862)}
+    b{text-align:right;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}footer{margin-top:11px;line-height:1.45}
+    @media(max-width:480px){body{font-size:12px}.row{grid-template-columns:116px 1fr 37px;gap:6px}b{font-size:12px}}
+    </style><body><header>Two-body error in mHa <small>Limit 20.00</small></header><div class="row"><span>Continuous boost</span><div class="track"><i class="base" style="width:21.765%"></i></div><b>13.06</b></div><div class="row"><span>Seven-bit grid</span><div class="track"><i class="fail" style="width:57.740%"></i></div><b>34.64</b></div><div class="row"><span>Rank 330, joint fit</span><div class="track"><i class="fail" style="width:94.551%"></i></div><b>56.73</b></div><div class="row"><span>After ±1/±2 moves</span><div class="track"><i class="fail" style="width:89.628%"></i></div><b>53.78</b></div><div class="row"><span>Nine-bit raw control</span><div class="track"><i class="pass" style="width:31.376%"></i></div><b>18.83</b></div><footer><small>The dashed line marks the acceptance limit. The three seven-bit measurements use the boost seed. The nine-bit control was trained independently from the official inputs.</small></footer></body></html>

@@ -1,0 +1,77 @@
+{
+  "experiments": [
+    {
+      "name": "scalar_phase_only",
+      "bits": 12,
+      "trials": 16384,
+      "phase_errors": 0,
+      "value_scratch_errors": 0,
+      "static_T": 86,
+      "helpers": 24
+    },
+    {
+      "name": "phase_only",
+      "bits": 24,
+      "trials": 24576,
+      "phase_errors_all_lanes": 0,
+      "value_errors": 24570,
+      "scratch_errors": 0,
+      "static_T": 220,
+      "helpers": 24,
+      "decoder_peak": 889
+    },
+    {
+      "name": "norm_preserved",
+      "bits": 24,
+      "trials": 24576,
+      "phase_errors_all_lanes": 0,
+      "value_errors": 0,
+      "scratch_errors": 0,
+      "static_T": 340,
+      "helpers": 24,
+      "decoder_peak": 889
+    },
+    {
+      "name": "standard",
+      "bits": 24,
+      "trials": 24576,
+      "phase_errors_all_lanes": 0,
+      "value_errors": 0,
+      "scratch_errors": 0,
+      "static_T": 360,
+      "helpers": 24,
+      "decoder_peak": 889
+    },
+    {
+      "name": "retained",
+      "bits": 24,
+      "trials": 24576,
+      "phase_errors_all_lanes": 0,
+      "value_errors": 0,
+      "scratch_errors": 0,
+      "static_T": 339,
+      "helpers": 27,
+      "decoder_peak": 892
+    }
+  ],
+  "examples": {
+    "extension_generator": 4096,
+    "source": 4097,
+    "head": 4096,
+    "residue": 2048,
+    "adjacent_denominators": [
+      4097,
+      1
+    ],
+    "nonzero_base_field_scales": 4095,
+    "successful_scales": 0,
+    "equal_phase": {
+      "mask": 1,
+      "source": 3,
+      "head": 1,
+      "residue": 3
+    },
+    "separate_12bit_inverse_static": 118,
+    "batch_12bit_lowering_static": 185
+  }
+}

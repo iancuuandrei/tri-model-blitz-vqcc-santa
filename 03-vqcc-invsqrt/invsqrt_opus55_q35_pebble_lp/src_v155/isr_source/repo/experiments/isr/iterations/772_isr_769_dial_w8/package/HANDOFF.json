@@ -1,0 +1,34 @@
+{
+ "task": "isr",
+ "candidate_id": "isr/772_isr_769_dial_w8/official_a",
+ "official_evidence": "experiments/isr/iterations/772_isr_769_dial_w8/trials/001_officials/result.json",
+ "credits": [
+  "Syed Asad Ali, original v12/v13 ISR builder (Apache-2.0)",
+  "Danish Ali / team ThemBones, the ISR generator (VQCC ThemBones milestone generators, Apache-2.0), run end to end",
+  "Quantum 2026 ISR 758 lanes (Codex): F our own m9 phase form, A affine DIV2 carry, I dial rewrite (w8 on an existing parity); ISR 769/772 build and packaging"
+ ],
+ "run": {
+  "cwd": "build",
+  "argv": [
+   "build_only.py",
+   "{name}"
+  ],
+  "env": {
+   "Q2026_ROOT": "{repo}"
+  },
+  "outputs": {
+   "invsqrt.kmb": "build/out/{name}/invsqrt.kmb"
+  },
+  "generated": [
+   "build/out",
+   "build/work",
+   "build/__pycache__"
+  ],
+  "depends_on": [
+   "experiments/isr/iterations/769_isr_764_m9form/package/build/ (copied into work and run)"
+  ]
+ },
+ "payload_sha256": {
+  "invsqrt.kmb": "b4ba2126a1ac435af2ab4e8e8394eb79bdf9dfae1ccb2aad06e5fad177e47608"
+ }
+}

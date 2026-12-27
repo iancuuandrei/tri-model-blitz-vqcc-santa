@@ -1,0 +1,216 @@
+{
+  "agent": "[Neon DQI Chien-Order & Non-Norm inv6<=15 #62]",
+  "date": "2026-12-27",
+  "target_Q": 889,
+  "baseline": {
+    "name": "#55-Clean",
+    "source_zip": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_council5_build55_q889/source.zip",
+    "source_zip_sha256": "78150f52e86e1bb5cb3a18d8fab667d700d7fc1b48694cce0aff39761c69f387",
+    "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+    "official_mean_score_B": 306.868280121,
+    "official_mean_T_per_shot": 325943.067581,
+    "lowered_static_T": 326192,
+    "chien_static_T": 44031,
+    "chien_closures": 255,
+    "chien_clean_qubits": 24,
+    "chien_ladder_qubits": 10,
+    "chien_parity_lanes": 14,
+    "inv6_narrow19_calls": 195,
+    "inv6_narrow19_breakdown": {
+      "inverse20_spare6_12w": 128,
+      "inverse20_spare7_13w": 8,
+      "lift64_12w": 44,
+      "phase6_keep_12w": 15
+    },
+    "inv6_fresh17_calls": 10,
+    "inv6_reduced17_calls": 4
+  },
+  "phase3_build_gate": {
+    "required_net_T_savings": 250,
+    "achieved_verified_net_T_savings": 4,
+    "theoretical_doorA_upper_bound_savings_T": 70,
+    "triggered_phase3_build": false,
+    "kmb_builds_wasted": 0,
+    "decision": "NO-BUILD: Door A proven capped at <= +70 T across all 4,026! permutations and arbitrary CNOT lane compression (best FFT-compatible V_6-coset SA achieved +4 T = 259 closures, bit-exact verified on 15 deg-35 polys = 3,885/3,885); Door B found 0 circuits with <= 18 T in 12 wires across exhaustive norm-tower complements (2,655 spaces, 7.42B planes), depth-2 sequential half-by-half sweeps, GF(4)^3 cubic tower proofs (exact 8+3+9=20), cyclotomic power chains (>=21), inverse17 min-width theorem (>=16w required), and C_6/C_3/C_2/unconstrained SAT."
+  },
+  "doorA_chien_ordering": {
+    "baseline_tr_d3": {
+      "points": 4026,
+      "rank": 631,
+      "nullity": 3395,
+      "min_span": 127,
+      "median_span": 427,
+      "span_le_128": 61,
+      "span_le_202": 91,
+      "W14_closures": 255,
+      "W16_closures": 285,
+      "W18_closures": 315,
+      "W20_closures": 345,
+      "W24_closures": 405,
+      "static_T": 44031
+    },
+    "structured_orderings_W14": {
+      "hash55_GF4_GF64_GF4096": 255,
+      "hash55_V7_aligned": 255,
+      "hash55_Gray_V4_to_V8": 255,
+      "F8_GF64_GF4096": 255,
+      "F64_GF4096": 255,
+      "hash55_best_cyclic_rotation": 255,
+      "Spectral_Fiedler_V6_coset": 255,
+      "RCM_V6_coset": 255,
+      "RCM_point_level": 250,
+      "Greedy_min_span_lookahead128": 242,
+      "Std_poly_basis_own_fixed": 241,
+      "F4_F16_F4096_own_fixed": 241,
+      "F16_F4096_own_fixed": 241,
+      "F8_F4096_own_fixed": 241,
+      "F4_F4096_own_fixed": 241,
+      "200_random_GL12_2_best_own_fixed": 241,
+      "200_random_GL12_2_best_hash55_fixed": 234,
+      "hash55_reversed": 218,
+      "all_21_mult_subgroups_best_H315": 175,
+      "SA_V6_coset_2000it_FFT_compatible": 259,
+      "SA_unrestricted_point_500it": 257
+    },
+    "best_found_v6_coset_sa": {
+      "W14_closures": 259,
+      "delta_vs_55_T": -4,
+      "static_T": 44027,
+      "fft_compatible": true,
+      "bit_exact_verification": "3885/3885 exact (259 closures x 15 real degree-35 polynomials, 0 errors)",
+      "perm_file": "best_v6_perm.json"
+    },
+    "full_18936_row_6row_matrix_cosets_cpp": {
+      "rank": 12416,
+      "nullity": 11740,
+      "hash55_W14": 255,
+      "SA_V6_W14": 257,
+      "F4_F16_F4096_W14": 241,
+      "mult_H315_W14": 168,
+      "mult_H91_W14": 112,
+      "mult_H63_W14": 98,
+      "mult_H65_W14": 90,
+      "mult_H13_W14": 86,
+      "mult_H15_H45_W14": 84,
+      "exact_equivalence_to_1row_TrD3": true
+    },
+    "relative_trace_and_higher_degree": {
+      "symp_rank_spectrum_Tr_c_v3_all_4095": {"rank_10": 1365, "rank_12": 2730},
+      "symp_rank_exhaustive_c1v3_plus_c2v5": {
+        "min_Tr_c1_v3": 10,
+        "min_Tr_c2_v5": 8,
+        "min_Tr_c1_v3_plus_c2_v5": 8,
+        "two_v3_in_6_pairs_impossible": "5+5+5=15 > 12",
+        "v3_plus_v5_in_6_pairs_impossible": "5+4+4=13 > 12",
+        "two_v5_in_6_pairs_feasible": "4+4+4=12 <= 12"
+      },
+      "single_row_D5_deg175": {"rank": 1015, "nullity": 3011, "min_span": 255, "W14": 158},
+      "two_row_D5_c_1_omega": {"rank": 1562, "nullity": 6490, "min_span": 191, "W14": 210},
+      "subfield_norm_degrees": {"F4_u3": 105, "F8_u7": 245, "F16_u15": 525, "F64_u63": 2205},
+      "adjacent_coset_6_F4_component_sharing_on_V7_128pt": {
+        "1row_TrD3_rank": 127,
+        "1row_TrD3_nullity": 1,
+        "6row_F4_basis_rank": 768,
+        "6row_F4_basis_nullity": 0,
+        "6row_hash55_chart_rank": 767,
+        "6row_hash55_chart_nullity": 1,
+        "64pt_F64_coset_nullity": 0
+      }
+    },
+    "hybrid_k_lane_tradeoff_24_clean_qubits": [
+      {"lanes": 14, "ladder": 10, "extra_mean_T": 0.0, "extra_static_T": 0, "gain_hash55": 0, "gain_UB": 0, "net_mean_T": 0.0, "net_UB_mean_T": 0.0},
+      {"lanes": 15, "ladder": 9, "extra_mean_T": 2013.0, "extra_static_T": 4026, "gain_hash55": -15, "gain_UB": -19, "net_mean_T": 1998.0, "net_UB_mean_T": 1994.0},
+      {"lanes": 16, "ladder": 8, "extra_mean_T": 4026.0, "extra_static_T": 8052, "gain_hash55": -30, "gain_UB": -38, "net_mean_T": 3996.0, "net_UB_mean_T": 3988.0},
+      {"lanes": 17, "ladder": 7, "extra_mean_T": 6039.0, "extra_static_T": 12078, "gain_hash55": -45, "gain_UB": -57, "net_mean_T": 5994.0, "net_UB_mean_T": 5982.0},
+      {"lanes": 18, "ladder": 6, "extra_mean_T": 8052.0, "extra_static_T": 16104, "gain_hash55": -60, "gain_UB": -76, "net_mean_T": 7992.0, "net_UB_mean_T": 7976.0}
+    ],
+    "proven_arbitrary_order_and_arbitrary_CNOT_compression_upper_bound": {
+      "fixed_trace_TrD3_W14_cap": 325,
+      "max_gain_vs_55_T": 70,
+      "formula": "19*W + 59 (19 blocks of 202 pts with Griesmer(202,108)<=3 + 1 block of 188 pts with Griesmer(188,108)<=2)",
+      "point_varying_beta_r_W14_cap": 327,
+      "free_12_cubic_trace_oracle_W14_cap": 531
+    }
+  },
+  "doorB_non_norm_inv6": {
+    "exact_depth1_MC_quadratic_maps_exhaustive_651_planes": {
+      "N3_x9": {"dim": 3, "min_symp_rk": 6, "exact_MC_d1": 6},
+      "x3": {"dim": 6, "min_symp_rk": 4, "exact_MC_d1": 8},
+      "x5": {"dim": 6, "min_symp_rk": 4, "exact_MC_d1": 8}
+    },
+    "inverse17_min_width_theorem": {
+      "all_8_final_gates_depend_on_w": true,
+      "dim_all_controls": 15,
+      "dim_x_raw17_needed_after_inv3": 12,
+      "dim_need_after_first_gate_all_8_choices": 16,
+      "min_peak_wires_even_with_deferred_debts": 16,
+      "impossible_at_12w_13w_14w_15w": true
+    },
+    "norm_tower_12wire_depth1_exhaustive": {
+      "all_512_PROJ_narrow19_RAW": {"tested": 512, "max_g": 3, "cnt_ge3": 1, "hits_le18": 0, "hits_le17": 0},
+      "all_512_PROJ_inverse17_raw": {"tested": 512, "max_g": 3, "cnt_ge3": 1, "hits_le18": 0, "hits_le17": 0},
+      "all_512_PROJ_inverse20_NORM": {"tested": 512, "max_g": 1, "cnt_ge3": 0, "hits_le18": 0, "hits_le17": 0},
+      "arbitrary_3dim_quad_subspaces": {"tested": 500, "max_g": 1, "hits_le18": 0, "hits_le17": 0},
+      "nonstandard_9dim_complements_raw17_coord": {"tested": 120, "max_g": 3, "hits_le18": 0, "hits_le17": 0},
+      "nonstandard_9dim_complements_raw17_random": {"tested": 200, "max_g": 2, "hits_le18": 0, "hits_le17": 0},
+      "nonstandard_9dim_complements_raw19_coord": {"tested": 99, "max_g": 2, "hits_le18": 0, "hits_le17": 0},
+      "nonstandard_9dim_complements_raw19_random": {"tested": 200, "max_g": 2, "hits_le18": 0, "hits_le17": 0},
+      "total_12w_spaces_checked": 2655,
+      "total_AND_planes_checked": 7420000000
+    },
+    "norm_tower_depth2_sequential_half_12w": {
+      "sanity_narrow19_aw_from_init_12w": {"z_rk": 0, "max_g": 3, "g2": 6, "g3": 1, "best_ANDs": 4},
+      "targeted_29_spaces_aw_bw_abw_prod19_pool6": {"best_ANDs": 6, "hits_le5": 0, "hits_le4": 0, "max_z": 0, "max_g": 0},
+      "raw19_all_512_PROJ_plus_aw_b_w_12w": {"tested": 512, "best_ANDs": 6, "hits_le5": 0, "hits_le4": 0, "max_z": 0, "max_g": 1, "elapsed_s": 54.5},
+      "raw17_all_512_PROJ_plus_aw_b_w_12w": {"tested": 512, "best_ANDs": 6, "hits_le5": 0, "hits_le4": 0, "max_z": 0, "max_g": 1, "elapsed_s": 59.2},
+      "all_20_3subsets_raw17_plus_aw_b_w_12w": {"tested": 20, "best_ANDs": 6, "hits_le5": 0, "hits_le4": 0, "max_z": 0, "max_g": 0},
+      "symmetric_bw_a_w_PROJ19_and_abw_b_w_PROJ19": {"best_ANDs": 6, "max_z": 0, "max_g": 0},
+      "total_depth2_spaces_checked": 1075,
+      "total_depth2_AND_planes_checked": 3000000000,
+      "total_elapsed_s": 135.03
+    },
+    "gf4_3_cubic_tower_exact_obstruction": {
+      "x5_exact_d1_MC": 8,
+      "N2_x21_linear_divisibility_mod_deg2": "0/189 (proves >= 3 cubic ANDs over ANY quadratic basis)",
+      "N2_x21_achieved_from_x_x5_ext2": 3,
+      "final_inv6_from_x5_N2_ext2_or_c0_12w": 9,
+      "exact_total_ANDs": 20
+    },
+    "cyclotomic_12wire_power_chains": {
+      "x9_6_plus_x11_8_plus_inv6_7": {"total_ANDs": 21, "zero_T_hmr_retire": "0/3 X9, 0/6 X11 (FAILS)"},
+      "x5_8_plus_x13_8_plus_inv6_6": {"total_ANDs": 22},
+      "x3_8_plus_x11_8_plus_inv6_6": {"total_ANDs": 22},
+      "x5_cube_chain": {"total_ANDs": 24},
+      "x3_x7_order9_0T_inv": {"inv6_groups_from_x3_x7": 0}
+    },
+    "zero_T_HMR_retirement_obstruction": {
+      "raw_in_quad_aw_bw_w_plus_lin_x": "0/6",
+      "proj_in_quad_aw_bw_w_plus_lin_x": "0/3",
+      "w_in_quad_aw_bw": "3/3"
+    },
+    "non_norm_SAT_and_equivariant_audits": {
+      "inv6_ANF_ranks_deg1_to_5": [6, 6, 6, 6, 6],
+      "Aut_inv6_order": 378,
+      "Aut_inv6_depth1_gate_orbits": [21, 63, 189, 378],
+      "C6_proved_UNSAT": ["[6,3,3,3] M=15 (11.04s)", "x^9/x^3/x^5 C_6 M<=8", "x^21 C_6 M<=9", "x^11 C_6 [2,6] M=8"],
+      "C6_fixed_L1_all_31_R0_eq_x0": {
+        "M15_6_3_6": {"SAT": 0, "UNSAT": 2, "BUDGET": 29, "elapsed_s": 172.5},
+        "M14_6_2_6": {"SAT": 0, "UNSAT": 10, "BUDGET": 21, "elapsed_s": 94.5},
+        "M18_6_6_6_8_key_L0": {"SAT": 0, "UNSAT": 0, "BUDGET": 8}
+      },
+      "C3_fixed_norm_tower_depth23_12w_15w_9w": {
+        "12w_M15_M16_M17_M18": "0 SAT (all 4 BUDGET)",
+        "15w_M15_M16_M17_M18": "0 SAT (all 4 BUDGET)",
+        "9w_M15_M18": "0 SAT (both BUDGET)"
+      },
+      "C3_C2_unconstrained_LNS_SAT": "0 SAT across C_6/C_3/C_2 M=12..18, 4-orbit unconstrained M=15..16, and inverse17 LNS-SAT",
+      "GF32_calibration_discovery": {
+        "inv5_C5_5_5_M10": "SAT in 1.57s, verified 32/32",
+        "L0": "11010",
+        "R0": "00001",
+        "x3_x5_C5_M5": "UNSAT (0.13s / 0.11s)",
+        "any_power_map_in_span_x_layer1": false
+      }
+    }
+  }
+}

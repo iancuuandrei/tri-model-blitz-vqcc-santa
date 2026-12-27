@@ -1,0 +1,60 @@
+{
+  "schema": "vqcc-structure-card/1",
+  "tier": "static (derived fields); manifest tier for costs",
+  "identity": {
+    "task": "invsqrt",
+    "sha256": "064a11bfb481ac0cfb3edc58b718b83d3b5194c1b5b1aaff5d2207570f2d6beb",
+    "sha12": "064a11bfb481",
+    "author": "lijiancheng123",
+    "notebook": "https://www.kaggle.com/code/lijiancheng123/33-93702-lb-1-public-notebook-33-rotations",
+    "version": "1",
+    "release": "2026-12-23 11:52",
+    "first_seen": "2026-12-23",
+    "disclosure": "live",
+    "qubits": "36",
+    "static_toffoli": 1543,
+    "cost": "58597.438634510036",
+    "cost_tier": "local official verifier, default salt",
+    "licence": "Apache-2.0"
+  },
+  "provenance": {
+    "build_class": "unclassified",
+    "core_author": "the public 36-qubit invsqrt line (maoxin123's design; borrowed-qubit rework; later phase-block edits)",
+    "change_summary": "lijiancheng123, '33.93702 LB | #1 Public Notebook \u00b7 33 Rotations' v1; cost 58,597.44 (-0.17% against f242c80292c0)",
+    "note": "build_class is curated separately (C49); 'unclassified' until then"
+  },
+  "composition": {
+    "method": "no stage labels",
+    "stage_toffoli": null,
+    "label_source": "no-reference",
+    "label_reference": null
+  },
+  "lineage": {
+    "method": "max containment of the child's Toffoli-anchored K-grams (K=16) in each earlier circuit of the task; tie -> most recent",
+    "parent": "f242c80292c0",
+    "parent_author": "lijiancheng123",
+    "parent_release": "2026-12-23 08:25",
+    "containment": 0.846403,
+    "runner_up": {
+      "sha12": "469dd662a7d2",
+      "containment": 0.791316
+    },
+    "order_uncertain": false,
+    "parent_confidence": "unique",
+    "near_equal_alternatives": [],
+    "confidence_rule": "unique: no other earlier circuit within 0.005 containment; ambiguous: siblings within 0.005; weak: best < 0.5"
+  },
+  "move": {
+    "rule": "rework",
+    "containment": 0.846403,
+    "thresholds": {
+      "edit": 0.9,
+      "rework": 0.5
+    },
+    "delta_qubits": 0.0,
+    "delta_static_toffoli": 30.0,
+    "cost_ratio": 0.998309,
+    "changed_stages": null,
+    "stage_comparison": "unavailable: parent or child has no stage labels"
+  }
+}

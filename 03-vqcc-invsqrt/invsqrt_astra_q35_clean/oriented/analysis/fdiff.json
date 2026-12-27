@@ -1,0 +1,18 @@
+{"claim": "50b6a80e62aa vs e30c78d316ee (whole circuits, all 3,133,452 legal x): EQUIVALENT in both branches: identical phase per x, x restored, scratch clean; executed Toffolis per x 1,324.00 vs 1,324.00 (zero branch), 1,376.37 vs 1,376.37 (random branch, one draw: not the verifier mean)",
+ "tier": "exact-all-x",
+ "domain": "all 3,133,452 legal x; zero branch and one random branch (seed 7) per circuit, draws not matched",
+ "evidence": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_q35_clean/oriented/analysis/qhdl/50b6a80e62aa/window/fdiff_whole_vs_e30c78d316ee_s7.json",
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_q35_clean/oriented/analysis/qhdl /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py fdiff -c 50b6a80e62aa -c2 e30c78d316ee --whole",
+ "tool_sha": "3c718f03f584",
+ "circuit_sha": "50b6a80e62aa5979e5b4174fe901b5cd17f370b249e411fd703c63bc6f90fc8e",
+ "claim_id": "f11368fcaf45",
+ "provenance": "computed",
+ "scope": {"domain": "all-x", "extent": "whole", "branches": "zero+random(7)"},
+ "basis": "bitset simulations of both whole circuits on all 3,133,452 legal x in two outcome branches (all HMR = 0; random, seed 7); per-x phase (sign + Z_POW units), x restoration and scratch cleanliness",
+ "facts": {"moved": "facts exceed the 2 KB stdout budget; see evidence"},
+ "rows": [
+  {"branch": "zero", "equivalent": true, "phase_differs_x": 0, "max_abs_phase_delta": 0, "first_x": null, "x_not_restored": [0, 0], "scratch_dirty": [0, 0], "mean_toffoli": [1324.0, 1324.0], "tier": "exact-all-x"},
+  {"branch": "random(seed 7)", "equivalent": true, "phase_differs_x": 0, "max_abs_phase_delta": 0, "first_x": null, "x_not_restored": [0, 0], "scratch_dirty": [0, 0], "mean_toffoli": [1376.3749, 1376.3749], "tier": "exact-all-x"}
+ ],
+ "rows_shown": 2,
+ "rows_total": 2}

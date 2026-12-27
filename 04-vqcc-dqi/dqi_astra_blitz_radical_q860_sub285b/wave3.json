@@ -1,0 +1,847 @@
+{
+  "filename": "dqi_wave3_v1_q889.kmb",
+  "sha256": "2ce1b507b6514e9b48a4c727b4fc7963f193e63e089a3f1e10592933016699ba",
+  "op_count": 66961995,
+  "Q": 889,
+  "mask": "bit i of mask_q840_lsb is q(840+i). Intervals are zero-based, half open.",
+  "stages": [
+    {
+      "stage": "registers",
+      "entry": 0,
+      "peak": 848,
+      "exit": 840,
+      "start": 0,
+      "stop": 1219455,
+      "static_T": 0,
+      "unconditional_T": 0,
+      "conditional_T": 0,
+      "ops": 1219455,
+      "hmr": 8,
+      "guarded_T": 0,
+      "interval_peak": 841,
+      "above": {
+        "865": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "875": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "880": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "888": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0
+        }
+      }
+    },
+    {
+      "stage": "mask_projection",
+      "entry": 840,
+      "peak": 840,
+      "exit": 840,
+      "start": 1219455,
+      "stop": 20189379,
+      "static_T": 0,
+      "unconditional_T": 0,
+      "conditional_T": 0,
+      "ops": 18969924,
+      "hmr": 0,
+      "guarded_T": 0,
+      "interval_peak": 840,
+      "above": {
+        "865": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "875": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "880": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "888": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0
+        }
+      }
+    },
+    {
+      "stage": "geometry",
+      "entry": 840,
+      "peak": 864,
+      "exit": 864,
+      "start": 20189379,
+      "stop": 20519854,
+      "static_T": 0,
+      "unconditional_T": 0,
+      "conditional_T": 0,
+      "ops": 330475,
+      "hmr": 0,
+      "guarded_T": 0,
+      "interval_peak": 841,
+      "above": {
+        "865": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "875": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "880": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "888": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0
+        }
+      }
+    },
+    {
+      "stage": "extract",
+      "entry": 864,
+      "peak": 889,
+      "exit": 865,
+      "start": 20519854,
+      "stop": 24538173,
+      "static_T": 56407,
+      "unconditional_T": 56407,
+      "conditional_T": 0,
+      "ops": 4018319,
+      "hmr": 3869,
+      "CCX": 56203,
+      "CSWAP": 204,
+      "guarded_T": 0,
+      "interval_peak": 889,
+      "above": {
+        "865": {
+          "ops": 709264,
+          "static_T": 14363,
+          "guarded_T": 0,
+          "operands": {
+            "Z_guarded": 2204,
+            "X": 628,
+            "R": 178,
+            "CZ_guarded": 4469,
+            "CX": 241990,
+            "SWAP": 3441,
+            "CCX": 12680,
+            "CSWAP": 204,
+            "HMR": 3650
+          }
+        },
+        "875": {
+          "ops": 699035,
+          "static_T": 13840,
+          "guarded_T": 0,
+          "operands": {
+            "Z_guarded": 1494,
+            "X": 250,
+            "R": 107,
+            "CZ_guarded": 3641,
+            "CX": 183396,
+            "SWAP": 2021,
+            "CCX": 9413,
+            "CSWAP": 96,
+            "HMR": 1946
+          }
+        },
+        "880": {
+          "ops": 603663,
+          "static_T": 12470,
+          "guarded_T": 0,
+          "operands": {
+            "Z_guarded": 969,
+            "X": 160,
+            "R": 71,
+            "CZ_guarded": 3335,
+            "CX": 138084,
+            "SWAP": 1386,
+            "CCX": 6710,
+            "HMR": 1250
+          }
+        },
+        "888": {
+          "ops": 195125,
+          "static_T": 4080,
+          "guarded_T": 0
+        }
+      }
+    },
+    {
+      "stage": "terminal",
+      "entry": 865,
+      "peak": 889,
+      "exit": 865,
+      "start": 24538173,
+      "stop": 24731842,
+      "static_T": 6546,
+      "unconditional_T": 6546,
+      "conditional_T": 0,
+      "ops": 193669,
+      "hmr": 268,
+      "CCX": 6450,
+      "CSWAP": 96,
+      "guarded_T": 0,
+      "interval_peak": 889,
+      "above": {
+        "865": {
+          "ops": 105695,
+          "static_T": 3774,
+          "guarded_T": 0,
+          "operands": {
+            "Z_guarded": 77,
+            "X": 40,
+            "R": 63,
+            "CZ_guarded": 159,
+            "CX": 6900,
+            "SWAP": 221,
+            "CCX": 726,
+            "CSWAP": 84,
+            "HMR": 255
+          }
+        },
+        "875": {
+          "ops": 18937,
+          "static_T": 657,
+          "guarded_T": 0,
+          "operands": {
+            "Z_guarded": 48,
+            "X": 32,
+            "R": 41,
+            "CZ_guarded": 133,
+            "CX": 6083,
+            "SWAP": 167,
+            "CCX": 526,
+            "CSWAP": 72,
+            "HMR": 171
+          }
+        },
+        "880": {
+          "ops": 8065,
+          "static_T": 284,
+          "guarded_T": 0,
+          "operands": {
+            "Z_guarded": 26,
+            "X": 10,
+            "R": 25,
+            "CZ_guarded": 65,
+            "CX": 4376,
+            "SWAP": 106,
+            "CCX": 348,
+            "CSWAP": 72,
+            "HMR": 104
+          }
+        },
+        "888": {
+          "ops": 4,
+          "static_T": 2,
+          "guarded_T": 0
+        }
+      }
+    },
+    {
+      "stage": "synthesis",
+      "entry": 865,
+      "peak": 889,
+      "exit": 865,
+      "start": 24731842,
+      "stop": 29537538,
+      "static_T": 27720,
+      "unconditional_T": 27720,
+      "conditional_T": 0,
+      "ops": 4805696,
+      "hmr": 792,
+      "CCX": 27720,
+      "guarded_T": 0,
+      "interval_peak": 889,
+      "above": {
+        "865": {
+          "ops": 4805695,
+          "static_T": 27720,
+          "guarded_T": 0,
+          "operands": {
+            "CX": 413136,
+            "SWAP": 1589,
+            "CCX": 2756,
+            "HMR": 759
+          }
+        },
+        "875": {
+          "ops": 4804299,
+          "static_T": 27720,
+          "guarded_T": 0,
+          "operands": {
+            "CX": 263903,
+            "SWAP": 1160,
+            "CCX": 1584,
+            "HMR": 462
+          }
+        },
+        "880": {
+          "ops": 4800985,
+          "static_T": 27720,
+          "guarded_T": 0,
+          "operands": {
+            "CX": 174764,
+            "SWAP": 814,
+            "CCX": 1160,
+            "HMR": 297
+          }
+        },
+        "888": {
+          "ops": 4788228,
+          "static_T": 27720,
+          "guarded_T": 0
+        }
+      }
+    },
+    {
+      "stage": "converter",
+      "entry": 865,
+      "peak": 889,
+      "exit": 865,
+      "start": 29537538,
+      "stop": 35005546,
+      "static_T": 42456,
+      "unconditional_T": 42456,
+      "conditional_T": 0,
+      "ops": 5468008,
+      "hmr": 4490,
+      "CCX": 42456,
+      "guarded_T": 0,
+      "interval_peak": 889,
+      "above": {
+        "865": {
+          "ops": 1350600,
+          "static_T": 24014,
+          "guarded_T": 0,
+          "operands": {
+            "Z_guarded": 1779,
+            "X": 520,
+            "CZ_guarded": 2278,
+            "CX": 393256,
+            "SWAP": 4070,
+            "CCX": 22549,
+            "HMR": 4320
+          }
+        },
+        "875": {
+          "ops": 1339671,
+          "static_T": 23700,
+          "guarded_T": 0,
+          "operands": {
+            "Z_guarded": 1004,
+            "X": 350,
+            "CZ_guarded": 1950,
+            "CX": 341290,
+            "SWAP": 2696,
+            "CCX": 16743,
+            "HMR": 2608
+          }
+        },
+        "880": {
+          "ops": 1217490,
+          "static_T": 22360,
+          "guarded_T": 0,
+          "operands": {
+            "Z_guarded": 712,
+            "X": 208,
+            "CZ_guarded": 1013,
+            "CX": 218695,
+            "SWAP": 1833,
+            "CCX": 7475,
+            "HMR": 1685
+          }
+        },
+        "888": {
+          "ops": 1086312,
+          "static_T": 19212,
+          "guarded_T": 0
+        }
+      }
+    },
+    {
+      "stage": "chien",
+      "entry": 865,
+      "peak": 875,
+      "exit": 865,
+      "start": 35005546,
+      "stop": 40469504,
+      "static_T": 44286,
+      "unconditional_T": 0,
+      "conditional_T": 44286,
+      "ops": 5463958,
+      "hmr": 40260,
+      "CCX": 40260,
+      "CCZ": 4026,
+      "guarded_T": 44286,
+      "interval_peak": 875,
+      "above": {
+        "865": {
+          "ops": 5358928,
+          "static_T": 44286,
+          "guarded_T": 44286,
+          "operands": {
+            "R_guarded": 40260,
+            "CZ_guarded": 36234,
+            "CCZ_guarded": 4026,
+            "CCX_guarded": 40260,
+            "HMR_guarded": 40260
+          }
+        },
+        "875": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {
+            "R_guarded": 24156,
+            "CZ_guarded": 20130,
+            "CCZ_guarded": 4026,
+            "CCX_guarded": 36234,
+            "HMR_guarded": 24156
+          }
+        },
+        "880": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {
+            "R_guarded": 16104,
+            "CZ_guarded": 12078,
+            "CCZ_guarded": 4026,
+            "CCX_guarded": 24156,
+            "HMR_guarded": 16104
+          }
+        },
+        "888": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0
+        }
+      }
+    },
+    {
+      "stage": "converter_return",
+      "entry": 865,
+      "peak": 889,
+      "exit": 865,
+      "start": 40469504,
+      "stop": 48743131,
+      "static_T": 47755,
+      "unconditional_T": 46933,
+      "conditional_T": 822,
+      "ops": 8273627,
+      "hmr": 8211,
+      "CCX": 47709,
+      "CCZ": 46,
+      "guarded_T": 822,
+      "interval_peak": 889,
+      "above": {
+        "865": {
+          "ops": 5947910,
+          "static_T": 41245,
+          "guarded_T": 822,
+          "operands": {
+            "Z_guarded": 3469,
+            "X": 810,
+            "X_guarded": 24,
+            "R": 2688,
+            "R_guarded": 135,
+            "CZ_guarded": 142538,
+            "CX": 467571,
+            "CX_guarded": 64224,
+            "SWAP": 4904,
+            "SWAP_guarded": 5438,
+            "CCZ_guarded": 46,
+            "CCX": 26381,
+            "CCX_guarded": 756,
+            "HMR": 7626,
+            "HMR_guarded": 350
+          }
+        },
+        "875": {
+          "ops": 5831019,
+          "static_T": 40881,
+          "guarded_T": 822,
+          "operands": {
+            "Z_guarded": 2142,
+            "X": 538,
+            "X_guarded": 16,
+            "R": 1456,
+            "R_guarded": 93,
+            "CZ_guarded": 93417,
+            "CX": 390005,
+            "CX_guarded": 53219,
+            "SWAP": 3446,
+            "SWAP_guarded": 4482,
+            "CCZ_guarded": 43,
+            "CCX": 18356,
+            "CCX_guarded": 636,
+            "HMR": 4500,
+            "HMR_guarded": 206
+          }
+        },
+        "880": {
+          "ops": 2559589,
+          "static_T": 25773,
+          "guarded_T": 806,
+          "operands": {
+            "Z_guarded": 1378,
+            "X": 374,
+            "X_guarded": 16,
+            "R": 1176,
+            "R_guarded": 55,
+            "CZ_guarded": 71338,
+            "CX": 285678,
+            "CX_guarded": 39156,
+            "SWAP": 2486,
+            "SWAP_guarded": 3317,
+            "CCZ_guarded": 37,
+            "CCX": 12333,
+            "CCX_guarded": 494,
+            "HMR": 3164,
+            "HMR_guarded": 130
+          }
+        },
+        "888": {
+          "ops": 1345631,
+          "static_T": 20472,
+          "guarded_T": 582
+        }
+      }
+    },
+    {
+      "stage": "synthesis_return",
+      "entry": 865,
+      "peak": 889,
+      "exit": 865,
+      "start": 48743131,
+      "stop": 53871730,
+      "static_T": 36168,
+      "unconditional_T": 36036,
+      "conditional_T": 132,
+      "ops": 5128599,
+      "hmr": 3597,
+      "CCX": 36168,
+      "guarded_T": 132,
+      "interval_peak": 889,
+      "above": {
+        "865": {
+          "ops": 5128137,
+          "static_T": 36168,
+          "guarded_T": 132,
+          "operands": {
+            "Z_guarded": 2328,
+            "X": 644,
+            "R_guarded": 124,
+            "CZ_guarded": 25284,
+            "CX": 216271,
+            "CX_guarded": 21087,
+            "SWAP": 3495,
+            "SWAP_guarded": 3531,
+            "CCX": 11032,
+            "CCX_guarded": 132,
+            "HMR": 3288,
+            "HMR_guarded": 124
+          }
+        },
+        "875": {
+          "ops": 636410,
+          "static_T": 11022,
+          "guarded_T": 132,
+          "operands": {
+            "Z_guarded": 1458,
+            "X": 420,
+            "R_guarded": 75,
+            "CZ_guarded": 15508,
+            "CX": 181194,
+            "CX_guarded": 17749,
+            "SWAP": 2458,
+            "SWAP_guarded": 2966,
+            "CCX": 8291,
+            "CCX_guarded": 132,
+            "HMR": 2018,
+            "HMR_guarded": 75
+          }
+        },
+        "880": {
+          "ops": 590537,
+          "static_T": 9736,
+          "guarded_T": 132,
+          "operands": {
+            "Z_guarded": 776,
+            "X": 340,
+            "R_guarded": 67,
+            "CZ_guarded": 12419,
+            "CX": 131911,
+            "CX_guarded": 12988,
+            "SWAP": 1792,
+            "SWAP_guarded": 2009,
+            "CCX": 5978,
+            "CCX_guarded": 100,
+            "HMR": 1386,
+            "HMR_guarded": 67
+          }
+        },
+        "888": {
+          "ops": 386758,
+          "static_T": 6619,
+          "guarded_T": 132
+        }
+      }
+    },
+    {
+      "stage": "terminal_return",
+      "entry": 865,
+      "peak": 889,
+      "exit": 865,
+      "start": 53871730,
+      "stop": 54328399,
+      "static_T": 8020,
+      "unconditional_T": 7452,
+      "conditional_T": 568,
+      "ops": 456669,
+      "hmr": 1009,
+      "CCX": 7598,
+      "CSWAP": 348,
+      "CCZ": 74,
+      "guarded_T": 568,
+      "interval_peak": 889,
+      "above": {
+        "865": {
+          "ops": 456669,
+          "static_T": 8020,
+          "guarded_T": 568,
+          "operands": {
+            "Z_guarded": 208,
+            "X": 42,
+            "X_guarded": 64,
+            "R": 417,
+            "R_guarded": 88,
+            "CZ_guarded": 1056,
+            "CX": 9333,
+            "CX_guarded": 26391,
+            "SWAP": 658,
+            "SWAP_guarded": 2218,
+            "CCZ_guarded": 74,
+            "CCX": 1382,
+            "CCX_guarded": 491,
+            "CSWAP": 348,
+            "HMR": 762,
+            "HMR_guarded": 208
+          }
+        },
+        "875": {
+          "ops": 235398,
+          "static_T": 1711,
+          "guarded_T": 564,
+          "operands": {
+            "Z_guarded": 123,
+            "X": 38,
+            "X_guarded": 16,
+            "R": 257,
+            "R_guarded": 58,
+            "CZ_guarded": 590,
+            "CX": 7418,
+            "CX_guarded": 20480,
+            "SWAP": 516,
+            "SWAP_guarded": 1761,
+            "CCZ_guarded": 63,
+            "CCX": 982,
+            "CCX_guarded": 328,
+            "CSWAP": 108,
+            "HMR": 454,
+            "HMR_guarded": 125
+          }
+        },
+        "880": {
+          "ops": 197317,
+          "static_T": 1043,
+          "guarded_T": 418,
+          "operands": {
+            "Z_guarded": 76,
+            "X": 18,
+            "R": 154,
+            "R_guarded": 43,
+            "CZ_guarded": 385,
+            "CX": 4885,
+            "CX_guarded": 12372,
+            "SWAP": 345,
+            "SWAP_guarded": 1192,
+            "CCZ_guarded": 49,
+            "CCX": 675,
+            "CCX_guarded": 187,
+            "CSWAP": 84,
+            "HMR": 270,
+            "HMR_guarded": 79
+          }
+        },
+        "888": {
+          "ops": 4268,
+          "static_T": 175,
+          "guarded_T": 0
+        }
+      }
+    },
+    {
+      "stage": "extract_return",
+      "entry": 865,
+      "peak": 889,
+      "exit": 840,
+      "start": 54328399,
+      "stop": 61367394,
+      "static_T": 61578,
+      "unconditional_T": 59755,
+      "conditional_T": 1823,
+      "ops": 7038995,
+      "hmr": 7723,
+      "CCX": 61386,
+      "CSWAP": 192,
+      "guarded_T": 1823,
+      "interval_peak": 889,
+      "above": {
+        "865": {
+          "ops": 6720748,
+          "static_T": 61050,
+          "guarded_T": 1744,
+          "operands": {
+            "Z_guarded": 4253,
+            "X": 946,
+            "X_guarded": 568,
+            "R": 1948,
+            "R_guarded": 912,
+            "CZ_guarded": 199989,
+            "CX": 306143,
+            "CX_guarded": 44252,
+            "SWAP": 4253,
+            "SWAP_guarded": 2426,
+            "CCX": 16123,
+            "CCX_guarded": 1823,
+            "CSWAP": 192,
+            "HMR": 6154,
+            "HMR_guarded": 1351
+          }
+        },
+        "875": {
+          "ops": 6656904,
+          "static_T": 60669,
+          "guarded_T": 1681,
+          "operands": {
+            "Z_guarded": 2710,
+            "X": 616,
+            "X_guarded": 420,
+            "R": 992,
+            "R_guarded": 438,
+            "CZ_guarded": 103391,
+            "CX": 247483,
+            "CX_guarded": 36956,
+            "SWAP": 2998,
+            "SWAP_guarded": 2018,
+            "CCX": 11648,
+            "CCX_guarded": 1668,
+            "CSWAP": 96,
+            "HMR": 3491,
+            "HMR_guarded": 693
+          }
+        },
+        "880": {
+          "ops": 5041082,
+          "static_T": 49574,
+          "guarded_T": 1585,
+          "operands": {
+            "Z_guarded": 1832,
+            "X": 394,
+            "X_guarded": 312,
+            "R": 344,
+            "R_guarded": 93,
+            "CZ_guarded": 34497,
+            "CX": 190955,
+            "CX_guarded": 28786,
+            "SWAP": 2143,
+            "SWAP_guarded": 1531,
+            "CCX": 8142,
+            "CCX_guarded": 1222,
+            "CSWAP": 48,
+            "HMR": 1942,
+            "HMR_guarded": 251
+          }
+        },
+        "888": {
+          "ops": 292359,
+          "static_T": 5428,
+          "guarded_T": 472
+        }
+      }
+    },
+    {
+      "stage": "mask_restore",
+      "entry": 840,
+      "peak": 840,
+      "exit": 840,
+      "start": 61367394,
+      "stop": 66961995,
+      "static_T": 0,
+      "unconditional_T": 0,
+      "conditional_T": 0,
+      "ops": 5594601,
+      "hmr": 0,
+      "guarded_T": 0,
+      "interval_peak": 840,
+      "above": {
+        "865": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "875": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "880": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0,
+          "operands": {}
+        },
+        "888": {
+          "ops": 0,
+          "static_T": 0,
+          "guarded_T": 0
+        }
+      }
+    }
+  ],
+  "T": 330936
+}

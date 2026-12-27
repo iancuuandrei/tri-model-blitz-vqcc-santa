@@ -1,0 +1,414 @@
+{
+  "task": "DQI #66, S1 only",
+  "status": "verified isolated source changes, no full candidate binary or verifier score",
+  "parent_source_sha256": "78150f52e86e1bb5cb3a18d8fab667d700d7fc1b48694cce0aff39761c69f387",
+  "baseline_report": {
+    "Q": 889,
+    "static_T": 326192,
+    "raw_T": 326536,
+    "mean_T": 325943.067581,
+    "score_B": 306.868280121,
+    "official_pass_draws": 3,
+    "native_errors": 1,
+    "native_shots": 512000,
+    "provenance": "archived #55-Clean RESULTS.md, no rerun"
+  },
+  "traces": {
+    "parent": {
+      "raw": [
+        55498,
+        60111
+      ],
+      "peak_Q": 889,
+      "gates": 115609,
+      "calls": 2359,
+      "free_qubits_histogram": {
+        "0": 7440,
+        "1": 20002,
+        "2": 630,
+        "3": 344,
+        "4": 118,
+        "5": 154,
+        "6": 1223,
+        "7": 390,
+        "8": 36,
+        "11": 360,
+        "12": 990,
+        "13": 2268,
+        "14": 101,
+        "16": 51,
+        "22": 7,
+        "23": 168,
+        "24": 28578,
+        "25": 52749
+      },
+      "buckets": {
+        "f": {
+          "wide_inv": 507,
+          "plain": 5940,
+          "pivot_or_second_inv": 5481,
+          "consume": 5544,
+          "early_other": 567,
+          "hoist": 2100,
+          "jb186": 1860,
+          "joint_A": 1098,
+          "endpoint": 1596,
+          "aligned": 29880,
+          "flag": 184,
+          "cswap": 192,
+          "last_div": 526,
+          "gauge": 23
+        },
+        "r": {
+          "closed": 3718,
+          "consume": 5742,
+          "stream": 3488,
+          "flag": 344,
+          "cswap": 192,
+          "endpoint": 1680,
+          "aligned": 29880,
+          "plain": 5544,
+          "pivot_or_second_inv": 2842,
+          "jb186": 1860,
+          "joint_A": 1098,
+          "hoist": 2100,
+          "wide_closed": 684,
+          "early_other": 939
+        }
+      }
+    },
+    "candidate": {
+      "raw": [
+        55213,
+        59987
+      ],
+      "peak_Q": 889,
+      "gates": 115200,
+      "calls": 2339,
+      "free_qubits_histogram": {
+        "0": 6602,
+        "1": 19854,
+        "2": 636,
+        "3": 338,
+        "4": 118,
+        "5": 714,
+        "6": 2185,
+        "7": 558,
+        "8": 36,
+        "11": 336,
+        "12": 984,
+        "13": 2781,
+        "14": 101,
+        "16": 51,
+        "22": 7,
+        "23": 168,
+        "24": 27990,
+        "25": 51741
+      },
+      "buckets": {
+        "f": {
+          "wide_inv": 507,
+          "plain": 5940,
+          "pivot_or_second_inv": 3780,
+          "consume": 3762,
+          "early_other": 567,
+          "hoist": 2058,
+          "jb186": 1860,
+          "joint_A": 1098,
+          "endpoint": 840,
+          "aligned": 29880,
+          "dual_norm": 891,
+          "dual_forward": 3105,
+          "flag": 184,
+          "cswap": 192,
+          "last_div": 526,
+          "gauge": 23
+        },
+        "r": {
+          "closed": 3718,
+          "consume": 5742,
+          "dual_retire": 1948,
+          "dual_norm": 990,
+          "flag": 344,
+          "cswap": 192,
+          "aligned": 29880,
+          "endpoint": 840,
+          "plain": 5544,
+          "pivot_or_second_inv": 2842,
+          "stream": 1308,
+          "jb186": 1860,
+          "joint_A": 1098,
+          "hoist": 2058,
+          "wide_closed": 684,
+          "early_other": 939
+        }
+      }
+    },
+    "scope": "S1 source, including forward gauge. Return gauge belongs to terminal.",
+    "free_wire_indexing": "Relative to 840, isolated LIFO allocator. Scratch inside live registers is excluded."
+  },
+  "savings": {
+    "forward_raw": 285,
+    "return_raw": 124,
+    "total_raw": 409,
+    "hoist": 84,
+    "forward_chart": 243,
+    "return_chart": 82,
+    "matched_isolated_charged_T": 408.94128787878435,
+    "guard_note": "Actual matched S1 simulation. Different gate schedules consume different mask sequences."
+  },
+  "roundtrip": {
+    "parent": {
+      "prefix_sha256": "4572d58cce657efce2e06a51e0dada90d5c11d558a5d8a59e42395a1dbee242d",
+      "restored_sha256": "2fd45e2a4de09e7c372c6d6006af2054d339f41ecfdd64b34cf4c886e6ab7e29",
+      "prefix_charged_T": 55498.0,
+      "return_charged_T": 60018.275318979264,
+      "phase_errors_correct_values": 0,
+      "phase_lanes": [
+        17,
+        25,
+        57,
+        73,
+        89,
+        97,
+        113,
+        137,
+        145
+      ],
+      "tag": "parent",
+      "n": 50160,
+      "seed": 668895,
+      "mask_seed": 668952,
+      "edge": 160,
+      "peak": 889,
+      "forward": 55498,
+      "reverse": 60111,
+      "regular": {
+        "count": 50120,
+        "value": 0,
+        "scratch": 0,
+        "phase": 0
+      },
+      "singular": {
+        "count": 40,
+        "value": 20,
+        "scratch": 0,
+        "phase": 9
+      },
+      "failure_lanes": [
+        1,
+        9,
+        17,
+        25,
+        33,
+        41,
+        49,
+        57,
+        65,
+        73,
+        81,
+        89,
+        97,
+        105,
+        113,
+        121,
+        129,
+        137,
+        145,
+        153
+      ],
+      "peak_rss_decimal_MB": 100.262,
+      "wall_seconds": 65.74
+    },
+    "candidate": {
+      "prefix_sha256": "4572d58cce657efce2e06a51e0dada90d5c11d558a5d8a59e42395a1dbee242d",
+      "restored_sha256": "2fd45e2a4de09e7c372c6d6006af2054d339f41ecfdd64b34cf4c886e6ab7e29",
+      "prefix_charged_T": 55213.0,
+      "return_charged_T": 59894.33403110048,
+      "phase_errors_correct_values": 0,
+      "phase_lanes": [
+        17,
+        25,
+        57,
+        73,
+        89,
+        97,
+        113,
+        137,
+        145
+      ],
+      "tag": "final",
+      "n": 50160,
+      "seed": 668895,
+      "mask_seed": 668952,
+      "edge": 160,
+      "peak": 889,
+      "forward": 55213,
+      "reverse": 59987,
+      "regular": {
+        "count": 50120,
+        "value": 0,
+        "scratch": 0,
+        "phase": 0
+      },
+      "singular": {
+        "count": 40,
+        "value": 20,
+        "scratch": 0,
+        "phase": 9
+      },
+      "failure_lanes": [
+        1,
+        9,
+        17,
+        25,
+        33,
+        41,
+        49,
+        57,
+        65,
+        73,
+        81,
+        89,
+        97,
+        105,
+        113,
+        121,
+        129,
+        137,
+        145,
+        153
+      ],
+      "peak_rss_decimal_MB": 100.782,
+      "wall_seconds": 63.38
+    },
+    "seam": "Terminal E copied from recorded prefix value. Independent phase debts injected for zero witnesses. No S2 or S3."
+  },
+  "isolated": {
+    "hoist": {
+      "seed": 668895,
+      "n": 50160,
+      "forced": 160,
+      "weights": {
+        "31": 10032,
+        "32": 10032,
+        "33": 10032,
+        "34": 10032,
+        "35": 10032
+      },
+      "singular_pivots": 40,
+      "cases": [
+        {
+          "seed": 77345,
+          "n": 50160,
+          "return_direction": false,
+          "peak": 888,
+          "T": 2100,
+          "value_errors": 0,
+          "scratch_errors": 0,
+          "phase_errors": 0
+        },
+        {
+          "seed": 77346,
+          "n": 50160,
+          "return_direction": false,
+          "peak": 888,
+          "T": 2058,
+          "value_errors": 0,
+          "scratch_errors": 0,
+          "phase_errors": 0
+        },
+        {
+          "seed": 77347,
+          "n": 50160,
+          "return_direction": true,
+          "peak": 888,
+          "T": 2058,
+          "value_errors": 0,
+          "scratch_errors": 0,
+          "phase_errors": 0
+        },
+        {
+          "seed": 77435,
+          "n": 50064,
+          "return_direction": false,
+          "peak": 888,
+          "T": 2058,
+          "value_errors": 0,
+          "scratch_errors": 0,
+          "phase_errors": 0
+        }
+      ]
+    },
+    "chart_calls": 19,
+    "shots_per_chart_call": 50512,
+    "negative_control_phase_errors": [
+      515,
+      470
+    ],
+    "errors": 0,
+    "interpreter": "Independent bit-sliced CPU source interpreter. Every charged gate, HMR phase, scratch release and AND cleanup checked."
+  },
+  "symbolic_full": {
+    "raw_stage_T": {
+      "extract": 55213,
+      "terminal": 6389,
+      "synthesis": 27720,
+      "converter": 42194,
+      "chien": 44031,
+      "converter_return": 47038,
+      "synthesis_return": 36102,
+      "terminal_return": 7453,
+      "extract_return": 59987
+    },
+    "raw_T": 326127,
+    "Q": 889,
+    "candidate_classical_bits": null,
+    "condition": "Other #55 stages unchanged. Assume same 340 non-S1 lowerings, guard means and zero-error repetition factor. Old hoist cache sites overlap edited source.",
+    "no_new_cache_credit": {
+      "static_T": 325787,
+      "credited_cache_T": 0,
+      "assumed_mean_T": 325538.067581,
+      "projected_score_B": 306.4869814654551,
+      "further_mean_T_to_tie_304_332B": 2288.9340962633723
+    },
+    "if_four_credits_reappear": {
+      "static_T": 325783,
+      "credited_cache_T": 4,
+      "assumed_mean_T": 325534.067581,
+      "projected_score_B": 306.48321555280785,
+      "further_mean_T_to_tie_304_332B": 2284.9340962633723
+    },
+    "official_candidate_score_B": null
+  },
+  "emission": {
+    "threshold": 800,
+    "emitted": false,
+    "official_run": false,
+    "native_run": false,
+    "submitted": false
+  },
+  "package": {
+    "sha256": {
+      "s1_patch.diff": "94b693ec856941ef4f0004126b8f6b6e76205de7cf5458a9c9150ccb2124b7b3",
+      "s1_generator.zip": "a03e964bfa1b62e442b3b839bfc46529693aebec517d5f871179d647c1b48b9c"
+    },
+    "digest_manifest_entries": 539
+  },
+  "receipt_sha256": {
+    "dual_checks.json": "7b50eb5de7c9749f6857ea6001a97ea3abecb52b6be60fd374226c8850d8f474",
+    "hoist_checks.json": "d1cf32d937ecbf3336cf687cf1b9f22c5a56e75f83b844396d550431be0a8877",
+    "block_screen.json": "62000217365d682ab666a09066b7f162e4c5e5962a33095acaebbf6efc085d84",
+    "structural.json": "f945ab3664aad8532e132f2eb629236f07fe1eb4c4b907689d57dd6ea7b2d5cc",
+    "six_check.json": "38832b99c1fe941140a0989bdd563127c83b691a192ca1a7805bd8f768677d0d",
+    "placement.json": "57575d8f43063f060f876bbc378b44a9f406801b74db97912357354242e9fe84",
+    "roundtrip_parent_50160.json": "0125bf107365ffe8743b46d66240499a9b5b89ee4ea648cd71141d6775eed933",
+    "s1_parent.json": "ed455bf6766aaa3edd4b6ef09aa7addf14248fa2c1be788c7dfbf20fac2231bc",
+    "windows_parent.csv": "c08a786470b0ea809ea3dd64393bd054f7be440bf3ab1db2e020a1b4e973c29d",
+    "gates_parent.csv.gz": "90e9e86ad0b531d11d66b9bb738abe4d699faebab59b501bcb470dbe3aa608b9",
+    "roundtrip_final_50160.json": "f95f7b60fe790cd1fea94093c38cba0b62845499d73f688c74445b27285602dd",
+    "s1_final.json": "d412d2f9ea40c402e3497cb8d7ecf213dc09e0a9aae9ba5c9b908db4027d16de",
+    "windows_final.csv": "19b87dc4a710158dd76e5cef42163612145f6c724273af27cbce398dbf708bcd",
+    "gates_final.csv.gz": "b6064388b7188312cde7f5e1f517962534db11c174fea28c428cfe7fb2ac6629"
+  }
+}

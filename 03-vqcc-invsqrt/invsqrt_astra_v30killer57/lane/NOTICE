@@ -1,0 +1,224 @@
+Lane 1 (END + MAIN Deep Surgery) inverse square root on 36 qubits, December 2026.
+Distributed under the Apache License, Version 2.0.
+
+This work modifies the Apache-2.0 Wave 12 / Sub-52k Breaker ([Neon #4])
+generator (source.zip SHA-256
+5342c267c092b74823fc1d9da159ef1d5f94ed2ac2c995f1051ec424cd5f0416) through four
+verified architectural cuts in END and FOLD_K (preserving the exact
+3 F + 7 v + 20 U interface to MAIN for downstream fusion), reducing expected
+Toffolis from 1,476.25 to 1,471.75 (-4.50 T, -162.00 analytical points vs
+[Neon #4]; -29.75 T, -1,071.00 analytical points vs Wave 11 #44 -> 61,442.69
+analytical / 61,442.59 exhaustive vqk):
+  1. Residue r=0 5 l-CSWAP barrel (down from 6) + fused (g=6, g=8) terminal
+     pair in router.py with exact tl-repaid Clifford measurement repairs
+     (-1.00 T net, increasing k=9 min slack from 22.5B to 57.7B with identical
+     234.491391 T-eq rotation charge).
+  2. Factored two-stage POST classifier [k>=8] = POST_Q1(rank=1) & POST_Q2(rank=3)
+     in scale.py (131 surviving rows on 30-bit post), writing e1 & Q2 directly
+     into F[2] with conditional cand_compute/cz/cand_erase repayment of m_e1
+     (-1.50 T net in END.class: 13.0 -> 11.5 T).
+  3. Fused (g=6, g=7) terminal pair for residue r=1 in router.py using
+     s = l&(J^d5), J' = J^s, exact g=7 on s, 1-T mux g=6 on J', and zero-extra-T
+     tl repayment in term_exit(1) (-1.00 T net in END.rotations: 105.0 -> 104.0 T).
+  4. Asymmetric PRE_FI (153/102 split on 25-bit pre) paired with a 6-T dual
+     rank-1 decision stump (Half 0: zero leaf + rank-1 Q on 57 rows = 3.0 T;
+     Half 1: affine leaf L0_base + rank-1 Q on 56 rows = 3.0 T) in scale.py
+     (-1.00 T net in FOLD_K: 14.0 -> 13.0 T, dropping FOLD_K peak Q from 36 to 35).
+All circuit logic is 100% clean-from-source Apache-2.0 Python; no competitor
+KMB/KMX bytes, lookup tables, or serialized angle tables are imported.
+Wave 12 / Sub-52k Breaker and all earlier credit and license notices follow verbatim.
+
+Wave 12 / Sub-52k Breaker inverse square root on 36 qubits, December 2026.
+Distributed under the Apache License, Version 2.0.
+
+This work modifies the Apache-2.0 Wave 11 generator (SHA-256
+d656ff1d0787963554fa9ffd0c3fc75019b8b5d2d4c821ec21343531bbb8a090) through nine
+verified architectural cuts reducing expected Toffolis from 1,501.50 to 1,476.25
+(-25.25 T, -909.00 analytical points -> 61,604.69 analytical / 61,604.70 vqk):
+  1. Carry-product reuse across DIV1_LOW/DIV1 j=15..17 and DIV2_LOW/DIV2 j=13..17
+     in front.py (-9.00 T net).
+  2. Pre-DIV2 scale saturation with CODE=(0,1,2) and single-input x=4
+     transvection in exception.py and scale.py, plus deferred fold_e_phase on
+     NORM p7.
+  3. Direct x=1,2,3 -> k=8 recoding in vendor/norm_root.py (SMALL_N), eliminating
+     Pair 11 and P[10] from F, merging the 1/8-turn T gate, and dropping POST_D
+     to rank-8 in scale.py.
+  4. Bit-exact carry-compressed No-Slot FIVE in folded.py compressing nine bit-0
+     inputs into four row carry-ins (-1.50 T net).
+  5. Split-Tree FOLD_K routed on balanced 1-product witness aux_i with zero-leaf
+     Half 0 in scale.py (-2.00 T net).
+  6. Reordered residue terminals in router.py passing carry=eq(r+1) across all
+     three boundaries r=3->2->1->0 (-2.00 T net).
+  7. Fused (g=6, g=7) terminal pairs on (J, s) for r=3 and r=2 in router.py with
+     shared l*(J^d5) and exact tl-repaid Clifford measurement repairs (-2.00 T net).
+  8. NORM undo x<<18 k=9 un-shift enabling zero-Toffoli erasure of
+     p10 = ~X[20] & ~X[21] in vendor/norm_root.py (-0.50 T net).
+All circuit logic is 100% clean-from-source Apache-2.0 Python; no competitor
+KMB/KMX bytes, lookup tables, or serialized angle tables are imported.
+Wave 11 and all earlier credit and license notices follow verbatim.
+
+Wave 11 inverse square root on 36 qubits, December 2026.
+Distributed under the Apache License, Version 2.0.
+
+This work modifies the Apache-2.0 Wave 10 generator, SHA-256
+ce8ca8c830dba66cedb3217114d085f72266deff7d766a062d4cbda84bcfe87f.
+Changes include the exceptional-input arithmetic and projections, an
+asymmetric three-residue phase network, leading phase predicates,
+conditional signed lift, numerical and reversible checks, screening,
+certification and archival support. The idea of using a reduced exponent
+on small inputs was studied in the public mathematical notes by the
+jakedamico-vqcc project (docs/invsqrt/model.md, sections 1 and 3).
+Our recoding solves for a new divisor and numerator after the second
+division. No competitor instruction stream or higher-order table is used.
+The supplied local FORENSICS.md is the basis for the V30 stage comparison.
+Wave 10 and earlier credit and license notices follow.
+
+Wave 10 inverse square root on 36 qubits, December 2026.
+Distributed under the Apache License, Version 2.0.
+
+Parent source archive from invsqrt_astra_modelmd_4lane_sub58k
+SHA-256 d2a721c65f7963c5f0661aa7afe73a1e7a5d5b2fd6827bf19f1f48d2dbecc97a.
+Changes include the DIV2 sign-only final row, asymmetric live ranges and
+overflow measurements in the triangular higher-order adder, carry cofactors,
+reordered retirement of the highest MAIN sign, END digit programs and
+virtual source operands, low phase orientation, numerical fitting, proof
+checks, licensing headers, release packaging and certification automation.
+ROOT, CENTRE and DIV1 arithmetic are unchanged.
+
+Adaptations from invsqrt_wave6_opus55_q36_fusion/release_f4
+SHA-256 f78d0a9eebdf5af82c4be472f2ef16e42b364df89391ec9ebba1719d8b6bc9f0
+include w24b, early retirement of q18 and the first cofactor res_f0.
+A new product difference was synthesized using the Apache-2.0
+minand_struct solver from that release on the bias -3 care set.
+The reversible shear, last-row OR identity and second-bit orientation
+follow the Apache-2.0 sibling invsqrt_astra_64330_main95_end126.
+That release has SHA-256
+e9e06e501f195e31a1ca30764fc74c46bf776c49939a0537cfb1aaae2b364e8e.
+The shear is specialized to the q18 expression in this source.
+The 34 active rows are recomputed by full-domain LP separation.
+These changes use no competitor binary, extracted gate stream, stored
+angles or external Boolean table. The prior notices are retained below.
+
+Four-lane inverse square root, December 2026. Apache License 2.0.
+
+Modified from invsqrt_astra_64960_to_sub57k, source archive SHA-256
+1f32317a1ddb290b4473a84c05b06224c06a79308d04c249ca75ff76574d851a.
+Changes cover the normalization repair basis, divider sign aliasing,
+measurement of the first framed divider bit, the recentered correction
+and carry decoder, the two-row initialization, leading digit formulas,
+scale projection, terminal reuse, calibration, all-outcome proof,
+accounting, reproducibility and certification scripts. The model.md
+arithmetic description by Jake D'Amico and contributors to jakedamico/vqcc
+was consulted as a design reference. The supplied V30 FORENSICS report
+was used for comparison. No scanned gate stream or external lookup table
+was used as input. Historical notices follow. Their descriptions of other
+variants and files apply to the corresponding earlier revisions.
+
+Inverse square root at 36 qubits, December 2026
+Distributed under the Apache License, Version 2.0.
+
+This revision modifies invsqrt_astra_q36_68k_to_sub57k, source archive
+SHA-256 1799ae66986f20c9f6cf266da7e15848b71d64b9e359e3c4615f9b4be1f0cf34.
+Changes include subtraction of a signed three-product lift, a factored
+scale decoder, paired difference interpolation for the phase word, four
+physical phase lines, a reduced thermometer, affine and quadratic rewrites,
+an exact rational calibration basis and streamed activation verification.
+
+The local invsqrt_neon_m7_u19 correction notes and the supplied precision
+study informed the separate 14/5 experiment. The phase basis and gate
+emitter are generated from arithmetic. No catalog circuit or scanned
+correction table is used. The supplied V30 report supplies comparison
+counts only. Boolean witnesses from the inherited generator are expressed
+as executable polynomial identities and checked against independent care
+sets. The retained portions of vendor/imodel.py, vendor/norm_root.py,
+vendor/invsqrt_fc_narrow.py and vendor/invsqrt_fw_chiprog.py were edited
+to remove unused paths and tables or change emission. All earlier notices
+follow and describe the revisions to which they apply.
+
+Inverse square root continued-root revision for Q = 36
+2026. Apache License, Version 2.0.
+
+This revision modifies the local invsqrt_astra_blitz_q36_fusion generator.
+It changes the triangular correction, divider carry controls, shared inverse
+repairs, classifier interpolation, digit recoding, four-lane phase mapping,
+assembly, binary serialization, proof scripts and source packaging.
+vendor/invsqrt_fc_narrow.py and vendor/invsqrt_fc_kit.py were modified to
+support conditional repayment of shared carry prefixes.
+
+The cofactor basis in analysis/neon_basis.json comes from the local
+invsqrt_neon_m7_u19 high-order SAT work, ho_t12_nets.json, section
+cr_s14_h5_off-2 / c1_undo. The included search and verification code checks
+it anew on this revision and derives its quadratic output forms. The separate
+carry-bound test follows that project's _diag_pass_abc.py. The independent
+binary writer implements the documented Qualtran Kickmix v2 file layout.
+The public model and four-lane notes in the Apache-2.0 jakedamico/vqcc
+research tree informed this implementation. The shreyansh notes supplied
+a comparison only. No competition file is used to generate gates.
+
+The following notice belongs to the inherited generator. Its descriptions
+of variants and earlier experiments apply to the corresponding revisions.
+
+Inverse square root for VQCC Benchmark I, n_p = 10
+2026. Distributed under the Apache License, Version 2.0.
+
+This distribution modifies invsqrt_astra_q36_cleanroom_sub58k from the
+local VQCC research project. Fusion changes include a factored thermometer,
+virtual carry windows, telescoping delta/d, a compiled signed parity expansion,
+packed correction arithmetic, a signed lift, SAT cofactors, a differential
+24-bit divider prefix, mixed carry banks, phase-debt transfer, four-lane
+routing experiments, reversible phase-token shears, angle fitting, branch
+validation and source packaging. The original source notices are retained
+below. The description of the old 35-wire option refers to the parent only.
+
+The local Apache-2.0 invsqrt_opus55_newgen_q35, invsqrt_neon_m7_u19 and
+invsqrt_neon_v155_q35_tools projects supplied design references for the
+butterfly, tapered divisions, differential frames and four-lane router.
+The R31 and R32 scheduler sources in vendor/ are from the same Apache-2.0 v155
+distribution credited below. Precomputed product DAGs are Boolean formulas,
+not per-input answers or fragments read from compiled submission files.
+
+Syed Asad Ali is the original builder of the inverse-square-root generator
+lineage (vqcc-own-circuit-portfolio, Apache-2.0). The complete upstream
+notices and credits supplied with the source distribution are under LICENSES/.
+
+Source components and contributions
+
+* Danish Ali and Team ThemBones, VQCC ThemBones milestone generators, and
+  Quantum 2026, dziyanavalenta/q2026-v155-isr-generator, Apache-2.0.
+  The source archive used by the local research group has SHA256
+  5d34399e677402091cd18505637c88711dcce9a64ad66e594f1dd1e8651ef405.
+  The kit, arithmetic, narrow scheduling, product synthesis, cached carry
+  schedules and Boolean formula JSON under vendor/ are from that lineage.
+  vendor/root.py selects and adapts the root and centring routines.
+  The 26-position reflection schedule and wrap masks use the public
+  generator's arithmetic and the method described in invsqrt_fk_router.py.
+* Jake D'Amico and contributors to jakedamico/vqcc, Apache-2.0. The independent
+  exact arithmetic reference in vendor/imodel.py is their source. Its
+  model.md and row analysis informed the absolute-position continued root,
+  tapered division and measurement accounting. The new implementation clears
+  the reference's exceptional-input table in memory and uses exact normalisation.
+  No scanned high-order table or public netlist enters either generator.
+* The original portfolio, Team ThemBones, maoxin123, Elias T.-H. Shieh,
+  Aaron Flouro, Areeb Ali, Atakan Aldemir, lijiancheng123, goodpjw2008,
+  wellkilo and the other public contributors are acknowledged for the
+  published arithmetic, wire reuse and rotation-fitting research.
+* The Apache-2.0 local invsqrt_neon_q35_deltadiv normaliser was adapted in
+  vendor/norm_root.py. Only its normalisation code is retained. The local
+  invsqrt_astra_q35_deltadiv project supplied the vendor subset and the basis
+  of branches.py and the verification wrapper. The local invsqrt_astra_q35_clean
+  project supplied the fitting code, the complementary-angle idea, and
+  integer inverse and rational dual routines adapted here for the new masks.
+* The new generator implements the encoded scale, absolute root continuation,
+  residual replay, quotient arithmetic, parity-constrained square and cube,
+  carry lift and recovery, top-digit transformations, 35- and 36-wire routing,
+  measured phase repairs, calibration, source-level audit and packaging.
+  No public KMB or KMX data are copied, patched, or read as build inputs.
+
+External test dependencies
+
+* James Barlow, manwithacat/vqcc-tools, Apache-2.0, used through qhdl_bitsim
+  and qhdl_alloutcome. The lifetime and window checks are local implementations.
+* The vqk kit from jakedamico/vqcc uses Google Qualtran and Kickmix.
+* Google's unmodified competition verifier and binary runtime remain separate
+  local dependencies and are not redistributed. Their SHA256 values are
+  pinned in certify.py. NumPy, SciPy, HiGHS and PySAT are separate tools.

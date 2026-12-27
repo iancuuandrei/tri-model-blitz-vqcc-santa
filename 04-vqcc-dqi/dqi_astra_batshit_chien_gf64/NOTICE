@@ -1,0 +1,78 @@
+Syed Asad Ali is the original builder of the DQI v12 decoder used here.
+Copyright 2026 Syed Asad Ali. Licensed under Apache-2.0.
+Credits: Syed Asad Ali, working with a team of AI agents (GPT-6 Astra Pro, Gemini 4 Argon, Fable 5.2, Mythos 5.2 and Opus 5.5), with Claude Science supporting the research.
+
+DQI hybrid compiler adaptations, 2026-12-25. Apache License 2.0.
+The archive is distributed by James Barlow in VQCC Quantum Voodoo. The m4
+compiler by Matt Liston and contributors is used via acceleratorer-vqcc.
+The two extracted J_A and J_B kernels are excluded from the hybrid builds.
+See notices/m4.CREDITS.md, section C, and notices/m4.NOTICE for upstream
+credits. The original m4 rank-62 witness credits the GF(8) table of
+D. Bartoli, G. Zini and F. Zullo, arXiv:2201.08242v1, Table 1, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). The m4 authors transformed
+this seed by a subsequent search. Their witness is used unchanged.
+
+Changes in this directory include a coupled two-scalar border kernel over
+GF(4), source-only early half steps, a Google compiler Toom-4 substitution,
+a choice of chart boundaries, compiler instrumentation and a qhdl adapter
+for the existing m4 rewrites. The idea of sharing the correction for two
+scaled additions follows Tony Li's D16 and Jake Damico's pair70 analysis.
+No pair70 row table or decoded assembly is used. Ertugrul Ozer, Areeb Ali,
+Balram Srinivasan's team, Jeff Emerson and team ThemBones are credited
+in the original m4 notices. The compiler tools are copyright Google LLC.
+The qhdl and kickmix-engine projects are copyright James Barlow.
+All included upstream notices are retained under notices/. The official
+Kickmix library and competition verifier are external dependencies.
+
+Grand Fusion compiler modifications, 2026-12-25, licensed under Apache 2.0.
+These include the squared-divisor Hermite return, lifetime-keyed phase
+payments, width-dependent inverse dispatch, gate-stream lowering of locally
+generated inverse kernels, and independent tests. Arena DQI #5 supplied the
+Apache-2.0 GF(4) raw-bit lift and paired-border emitter. The paired emitter
+uses a correction shared across all 17 coefficients. The Arena DQI #2
+relative-trace and absolute-trace projections are used as algebraic
+identities in the domain checks. The GF(64) Boolean certificate
+gf64_layout.json comes from Agniv Banerjee (SomeJoint), pro-q2-897,
+exp/inverse19_joint/layout.json, via acceleratorer-vqcc. This project
+implements its own field adapter and verifies all 64 inputs. See
+notices/p2.NOTICE for upstream attribution and design history. The
+QHDL measurement passes credit Kirill Tymchishin and Md. Hamid Hosen.
+The Apache-2.0 charge/retention pipeline builds on the local Arena
+dqi_astra_google_tools_hybrid source. This code supersedes the earlier
+scalar handoff system and adds shot-level comparisons and width probes.
+No representation of the official verifier or native Kickmix extension
+is distributed in the generator source package.
+
+DQI width and arithmetic study, December 25 2026. Apache License 2.0.
+The combined build includes the 24-bit GF(4) phase method, mask rotation
+and source hooks from the local Arena dqi_astra_313b_to_sub295b study.
+The new 79-gate phase, exact one-parameter mask selector, three-product
+Hermite and terminal maps, diagnostic guard projection and independent
+cache scheduler are changes to the earlier source release.
+The binary-column cache concept credits Shreyansh and Atakan Aldemir.
+The joint trace calculation uses the native public CRT coordinate maps.
+No compiled circuit or precomputed rewrite positions from those public
+submissions are inputs to this build. The optional analysis of the 55-
+and 56-term tensors and the 216-term jet uses numerical text witnesses
+from the local Arena GF(2) rank forge. These witnesses are test data
+external to the source build.
+
+The optional portable count audit uses the Apache-2.0 random stream
+implementation from James Barlow's kickmix-engine 0.6.0. Its license and
+notice are in notices/manwithacat-kickmix-engine.LICENSE and .NOTICE.
+
+Neon and trace-scan update, December 26 2026. Apache License 2.0.
+The supplied dqi_neon_elliptic_sub300b implementation contributes its
+polarized GF(16) seed, converter, hoist and fused arithmetic. The first
+wide GF(2^24) reciprocal and delayed carry scheduling follow the supplied
+dqi_neon_infotheory_adaptive Wave 2 implementation. A local adapter
+connects those paths. The original builders and upstream notices above
+retain their respective credits. The local spectral circuit, streaming
+trace-cube checks, rank proofs, SAT experiments and C++ verifiers are
+new work. Compiler sources in vendor/ are from the Grand Fusion source
+archive, checked against the tree used for the build. Python, NumPy,
+PySAT, CaDiCaL, the official verifier and Kickmix are external dependencies.
+The comparator compaction, result audit and optional compressed extent
+provider were developed locally. The provider uses the documented Linux
+userfaultfd interface for self-allocated memory, jemalloc 5.3 public
+extent callbacks and Zstandard. System libraries are not distributed.

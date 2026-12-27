@@ -1,0 +1,837 @@
+{
+  "chosen": "hybrid",
+  "selection": "Minimum default-salt official score among zero-failure members, with zero failures preferred over a pass with failures.",
+  "official": {
+    "salt": "",
+    "status": "PASS",
+    "num_qubits": 889,
+    "verified_shots": 102400,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "toffoli_count": 333281.8451464844,
+    "max_toffoli_count": 333728,
+    "effective_error_rate": 0.0008660587301657926,
+    "repetition_factor": 1.1912604648115832,
+    "score": 313777578933.2756,
+    "circuit_sha256": "5cfa785fdfe86aefbd1ea0d0b4310b8e3ea6dfedd7120559998bc906c7e68ff8"
+  },
+  "Q2T": 263399641138.01468,
+  "thresholds": {
+    "317.51": {
+      "passed": true,
+      "zero_error_T_exclusive": 337246.27174512943
+    },
+    "304.51": {
+      "passed": false,
+      "zero_error_T_exclusive": 323438.19788072613
+    },
+    "250": {
+      "passed": false,
+      "zero_error_T_exclusive": 265539.8820077552
+    },
+    "216.41": {
+      "passed": false,
+      "zero_error_T_exclusive": 229861.9434611932
+    }
+  },
+  "factor_vs_archived_sample": 77.8878582298895,
+  "controls": [
+    {
+      "Q": 900,
+      "T": 315398,
+      "score": 304334146145.3215,
+      "ratio_vs_archived_sample": 80.30470419840083
+    },
+    {
+      "Q": 930,
+      "T": 210045,
+      "score": 216413811416.18375,
+      "ratio_vs_archived_sample": 112.92931548011778
+    }
+  ],
+  "variants": [
+    {
+      "name": "hybrid",
+      "file": "hybrid/post_0_8/merged.kmb",
+      "sha": "5cfa785fdfe86aefbd1ea0d0b4310b8e3ea6dfedd7120559998bc906c7e68ff8",
+      "static": 333728,
+      "Q": 889,
+      "ops": 57986724,
+      "stages": [
+        {
+          "stage": "registers",
+          "entry": 0,
+          "peak": 840,
+          "exit": 840,
+          "start": 0,
+          "stop": 1,
+          "static_T": 0,
+          "unconditional_T": 0,
+          "conditional_T": 0,
+          "ops": 1,
+          "hmr": 0,
+          "qhdl_peak": 840,
+          "executed_T": 0.0,
+          "charged_sum": 0
+        },
+        {
+          "stage": "mask_projection",
+          "entry": 840,
+          "peak": 840,
+          "exit": 840,
+          "start": 1,
+          "stop": 10800438,
+          "static_T": 0,
+          "unconditional_T": 0,
+          "conditional_T": 0,
+          "ops": 10800437,
+          "hmr": 0,
+          "qhdl_peak": 840,
+          "executed_T": 0.0,
+          "charged_sum": 0
+        },
+        {
+          "stage": "geometry",
+          "entry": 840,
+          "peak": 864,
+          "exit": 864,
+          "start": 10800438,
+          "stop": 11130913,
+          "static_T": 0,
+          "unconditional_T": 0,
+          "conditional_T": 0,
+          "ops": 330475,
+          "hmr": 0,
+          "qhdl_peak": 841,
+          "executed_T": 0.0,
+          "charged_sum": 0
+        },
+        {
+          "stage": "extract",
+          "entry": 864,
+          "peak": 889,
+          "exit": 865,
+          "start": 11130913,
+          "stop": 15124456,
+          "static_T": 56563,
+          "unconditional_T": 56563,
+          "conditional_T": 0,
+          "ops": 3993543,
+          "hmr": 3893,
+          "CCX": 56359,
+          "CSWAP": 204,
+          "qhdl_peak": 889,
+          "executed_T": 56563.0,
+          "charged_sum": 5792051200
+        },
+        {
+          "stage": "terminal",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 15124456,
+          "stop": 15318771,
+          "static_T": 6596,
+          "unconditional_T": 6596,
+          "conditional_T": 0,
+          "ops": 194315,
+          "hmr": 282,
+          "CCX": 6500,
+          "CSWAP": 96,
+          "qhdl_peak": 889,
+          "executed_T": 6596.0,
+          "charged_sum": 675430400
+        },
+        {
+          "stage": "synthesis",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 15318771,
+          "stop": 20124467,
+          "static_T": 27720,
+          "unconditional_T": 27720,
+          "conditional_T": 0,
+          "ops": 4805696,
+          "hmr": 792,
+          "CCX": 27720,
+          "qhdl_peak": 889,
+          "executed_T": 27720.0,
+          "charged_sum": 2838528000
+        },
+        {
+          "stage": "converter",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 20124467,
+          "stop": 25313780,
+          "static_T": 43422,
+          "unconditional_T": 43422,
+          "conditional_T": 0,
+          "ops": 5189313,
+          "hmr": 4506,
+          "CCX": 43422,
+          "qhdl_peak": 889,
+          "executed_T": 43422.0,
+          "charged_sum": 4446412800
+        },
+        {
+          "stage": "chien",
+          "entry": 865,
+          "peak": 875,
+          "exit": 865,
+          "start": 25313780,
+          "stop": 30777738,
+          "static_T": 44286,
+          "unconditional_T": 0,
+          "conditional_T": 44286,
+          "ops": 5463958,
+          "hmr": 40260,
+          "CCX": 40260,
+          "CCZ": 4026,
+          "qhdl_peak": 875,
+          "executed_T": 44242.5280859375,
+          "charged_sum": 4530434876
+        },
+        {
+          "stage": "converter_return",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 30777738,
+          "stop": 39588658,
+          "static_T": 48822,
+          "unconditional_T": 46104,
+          "conditional_T": 2718,
+          "ops": 8810920,
+          "hmr": 5673,
+          "CCX": 46780,
+          "CCZ": 2042,
+          "qhdl_peak": 889,
+          "executed_T": 48821.8238671875,
+          "charged_sum": 4999354764
+        },
+        {
+          "stage": "synthesis_return",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 39588658,
+          "stop": 44717257,
+          "static_T": 36168,
+          "unconditional_T": 36036,
+          "conditional_T": 132,
+          "ops": 5128599,
+          "hmr": 3597,
+          "CCX": 36168,
+          "qhdl_peak": 889,
+          "executed_T": 36165.9440234375,
+          "charged_sum": 3703392668
+        },
+        {
+          "stage": "terminal_return",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 44717257,
+          "stop": 45135350,
+          "static_T": 8014,
+          "unconditional_T": 7566,
+          "conditional_T": 448,
+          "ops": 418093,
+          "hmr": 1036,
+          "CCX": 7610,
+          "CSWAP": 348,
+          "CCZ": 56,
+          "qhdl_peak": 889,
+          "executed_T": 7706.81126953125,
+          "charged_sum": 789177474
+        },
+        {
+          "stage": "extract_return",
+          "entry": 865,
+          "peak": 889,
+          "exit": 840,
+          "start": 45135350,
+          "stop": 53636034,
+          "static_T": 62137,
+          "unconditional_T": 58747,
+          "conditional_T": 3390,
+          "ops": 8500684,
+          "hmr": 5298,
+          "CCX": 60065,
+          "CCZ": 1880,
+          "CSWAP": 192,
+          "qhdl_peak": 889,
+          "executed_T": 62043.737900390624,
+          "charged_sum": 6353278761
+        },
+        {
+          "stage": "mask_restore",
+          "entry": 840,
+          "peak": 840,
+          "exit": 840,
+          "start": 53636034,
+          "stop": 57986724,
+          "static_T": 0,
+          "unconditional_T": 0,
+          "conditional_T": 0,
+          "ops": 4350690,
+          "hmr": 0,
+          "qhdl_peak": 840,
+          "executed_T": 0.0,
+          "charged_sum": 0
+        }
+      ],
+      "stage_shots": 102400,
+      "official": [
+        {
+          "salt": "",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "toffoli_count": 333281.8451464844,
+          "max_toffoli_count": 333728,
+          "effective_error_rate": 0.0008660587301657926,
+          "repetition_factor": 1.1912604648115832,
+          "score": 313777578933.2756,
+          "circuit_sha256": "5cfa785fdfe86aefbd1ea0d0b4310b8e3ea6dfedd7120559998bc906c7e68ff8"
+        },
+        {
+          "salt": "hybrid-proof-A",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "toffoli_count": 333281.95373046875,
+          "max_toffoli_count": 333728,
+          "effective_error_rate": 0.0008660587301657926,
+          "repetition_factor": 1.1912604648115832,
+          "score": 313777681162.7256,
+          "circuit_sha256": "5cfa785fdfe86aefbd1ea0d0b4310b8e3ea6dfedd7120559998bc906c7e68ff8"
+        },
+        {
+          "salt": "hybrid-proof-B",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "toffoli_count": 333281.9624316406,
+          "max_toffoli_count": 333728,
+          "effective_error_rate": 0.0008660587301657926,
+          "repetition_factor": 1.1912604648115832,
+          "score": 313777689354.68884,
+          "circuit_sha256": "5cfa785fdfe86aefbd1ea0d0b4310b8e3ea6dfedd7120559998bc906c7e68ff8"
+        }
+      ],
+      "engine": [
+        {
+          "salt": "",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "toffoli_count": 333281.8451464844,
+          "max_toffoli_count": 333728,
+          "effective_error_rate": 0.0008660587301657926,
+          "repetition_factor": 1.1912604648115832,
+          "score": 313777578933.2756,
+          "circuit_sha256": "5cfa785fdfe86aefbd1ea0d0b4310b8e3ea6dfedd7120559998bc906c7e68ff8"
+        },
+        {
+          "salt": "hybrid-proof-A",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "toffoli_count": 333281.95373046875,
+          "max_toffoli_count": 333728,
+          "effective_error_rate": 0.0008660587301657926,
+          "repetition_factor": 1.1912604648115832,
+          "score": 313777681162.7256,
+          "circuit_sha256": "5cfa785fdfe86aefbd1ea0d0b4310b8e3ea6dfedd7120559998bc906c7e68ff8"
+        },
+        {
+          "salt": "hybrid-proof-B",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "toffoli_count": 333281.9624316406,
+          "max_toffoli_count": 333728,
+          "effective_error_rate": 0.0008660587301657926,
+          "repetition_factor": 1.1912604648115832,
+          "score": 313777689354.68884,
+          "circuit_sha256": "5cfa785fdfe86aefbd1ea0d0b4310b8e3ea6dfedd7120559998bc906c7e68ff8"
+        }
+      ],
+      "official_summary": {
+        "shots": 307200,
+        "errors": 0,
+        "mean_score": 313777649816.89667,
+        "pooled_upper95": 9.751685113318176e-06
+      },
+      "qhdl": {
+        "recolour_Q": 889,
+        "model_peak": 889,
+        "intervals": 25479,
+        "register_gaps": true
+      },
+      "google_stage_envelope": {
+        "peak": 889,
+        "offsets": {
+          "base": 0,
+          "extract": 840,
+          "terminal": 840,
+          "synthesis": 840,
+          "converter": 840,
+          "converter_return": 840,
+          "synthesis_return": 840,
+          "terminal_return": 840,
+          "extract_return": 840,
+          "chien": 840,
+          "geometry": 840
+        },
+        "naive": 1291
+      },
+      "sweep": {
+        "scope": "Pre-merge retention plans, static T, spare budget charged. Conditional execution and failed shots are excluded.",
+        "best": {
+          "Q": 889,
+          "status": "native retention plan",
+          "saved": 52,
+          "T": 333732,
+          "Q2T": 263755407972,
+          "zero_error_static_price": 314201389897.29346
+        }
+      },
+      "forecast": {
+        "tier": "dqi_fast_rank model",
+        "member": "hybrid",
+        "measured_Q": 889,
+        "observed_mean": 313777649816.89667,
+        "best": {
+          "Q": "889",
+          "status": "native retention plan",
+          "saved": "52",
+          "T": "333732",
+          "Q2T": "263755407972",
+          "zero_error_static_price": "314201389897.29346",
+          "predicted_mean_score_B": 313.77764981689666,
+          "predicted_T": 333281.9204361979
+        },
+        "width_proof": {
+          "model": "Q^2 (U - retained(Q) - 4 + C) at fixed failure count and common conditional mean C >= 0",
+          "U": 282810,
+          "constant_merge_count": 4,
+          "minimum_at": 889,
+          "min_delta_Q2T_if_C_zero": 430146166,
+          "max_marginal_saving": 92
+        },
+        "conditions": "Each extra retained product removes one unconditional Toffoli. Hold the remaining merge count, failure counts and conditional mean charges fixed. Other widths were not simulated."
+      }
+    },
+    {
+      "name": "early",
+      "file": "early/post_0_8/merged.kmb",
+      "sha": "4db1326aa5fa405006501cb271f97c58f5c6c5f5436e150df41170d74b9493a2",
+      "static": 333672,
+      "Q": 889,
+      "ops": 58045564,
+      "stages": [
+        {
+          "stage": "registers",
+          "entry": 0,
+          "peak": 840,
+          "exit": 840,
+          "start": 0,
+          "stop": 1,
+          "static_T": 0,
+          "unconditional_T": 0,
+          "conditional_T": 0,
+          "ops": 1,
+          "hmr": 0,
+          "qhdl_peak": 840
+        },
+        {
+          "stage": "mask_projection",
+          "entry": 840,
+          "peak": 840,
+          "exit": 840,
+          "start": 1,
+          "stop": 10800438,
+          "static_T": 0,
+          "unconditional_T": 0,
+          "conditional_T": 0,
+          "ops": 10800437,
+          "hmr": 0,
+          "qhdl_peak": 840
+        },
+        {
+          "stage": "geometry",
+          "entry": 840,
+          "peak": 864,
+          "exit": 864,
+          "start": 10800438,
+          "stop": 11130913,
+          "static_T": 0,
+          "unconditional_T": 0,
+          "conditional_T": 0,
+          "ops": 330475,
+          "hmr": 0,
+          "qhdl_peak": 841
+        },
+        {
+          "stage": "extract",
+          "entry": 864,
+          "peak": 889,
+          "exit": 865,
+          "start": 11130913,
+          "stop": 15153876,
+          "static_T": 56535,
+          "unconditional_T": 56535,
+          "conditional_T": 0,
+          "ops": 4022963,
+          "hmr": 3893,
+          "CCX": 56331,
+          "CSWAP": 204,
+          "qhdl_peak": 889
+        },
+        {
+          "stage": "terminal",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 15153876,
+          "stop": 15348191,
+          "static_T": 6596,
+          "unconditional_T": 6596,
+          "conditional_T": 0,
+          "ops": 194315,
+          "hmr": 282,
+          "CCX": 6500,
+          "CSWAP": 96,
+          "qhdl_peak": 889
+        },
+        {
+          "stage": "synthesis",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 15348191,
+          "stop": 20153887,
+          "static_T": 27720,
+          "unconditional_T": 27720,
+          "conditional_T": 0,
+          "ops": 4805696,
+          "hmr": 792,
+          "CCX": 27720,
+          "qhdl_peak": 889
+        },
+        {
+          "stage": "converter",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 20153887,
+          "stop": 25343200,
+          "static_T": 43422,
+          "unconditional_T": 43422,
+          "conditional_T": 0,
+          "ops": 5189313,
+          "hmr": 4506,
+          "CCX": 43422,
+          "qhdl_peak": 889
+        },
+        {
+          "stage": "chien",
+          "entry": 865,
+          "peak": 875,
+          "exit": 865,
+          "start": 25343200,
+          "stop": 30807158,
+          "static_T": 44286,
+          "unconditional_T": 0,
+          "conditional_T": 44286,
+          "ops": 5463958,
+          "hmr": 40260,
+          "CCX": 40260,
+          "CCZ": 4026,
+          "qhdl_peak": 875
+        },
+        {
+          "stage": "converter_return",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 30807158,
+          "stop": 39618078,
+          "static_T": 48822,
+          "unconditional_T": 46104,
+          "conditional_T": 2718,
+          "ops": 8810920,
+          "hmr": 5673,
+          "CCX": 46780,
+          "CCZ": 2042,
+          "qhdl_peak": 889
+        },
+        {
+          "stage": "synthesis_return",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 39618078,
+          "stop": 44746677,
+          "static_T": 36168,
+          "unconditional_T": 36036,
+          "conditional_T": 132,
+          "ops": 5128599,
+          "hmr": 3597,
+          "CCX": 36168,
+          "qhdl_peak": 889
+        },
+        {
+          "stage": "terminal_return",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865,
+          "start": 44746677,
+          "stop": 45164770,
+          "static_T": 8014,
+          "unconditional_T": 7566,
+          "conditional_T": 448,
+          "ops": 418093,
+          "hmr": 1036,
+          "CCX": 7610,
+          "CSWAP": 348,
+          "CCZ": 56,
+          "qhdl_peak": 889
+        },
+        {
+          "stage": "extract_return",
+          "entry": 865,
+          "peak": 889,
+          "exit": 840,
+          "start": 45164770,
+          "stop": 53694874,
+          "static_T": 62109,
+          "unconditional_T": 58719,
+          "conditional_T": 3390,
+          "ops": 8530104,
+          "hmr": 5298,
+          "CCX": 60037,
+          "CCZ": 1880,
+          "CSWAP": 192,
+          "qhdl_peak": 889
+        },
+        {
+          "stage": "mask_restore",
+          "entry": 840,
+          "peak": 840,
+          "exit": 840,
+          "start": 53694874,
+          "stop": 58045564,
+          "static_T": 0,
+          "unconditional_T": 0,
+          "conditional_T": 0,
+          "ops": 4350690,
+          "hmr": 0,
+          "qhdl_peak": 840
+        }
+      ],
+      "stage_shots": null,
+      "official": [
+        {
+          "salt": "",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 1,
+          "phase_errors": 0,
+          "toffoli_count": 333226.0965722656,
+          "max_toffoli_count": 333672,
+          "effective_error_rate": 0.0009104197583220583,
+          "repetition_factor": 1.1967314991687559,
+          "score": 315165920304.6555,
+          "circuit_sha256": "4db1326aa5fa405006501cb271f97c58f5c6c5f5436e150df41170d74b9493a2"
+        }
+      ],
+      "engine": [
+        {
+          "salt": "",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 1,
+          "phase_errors": 0,
+          "toffoli_count": 333226.0965722656,
+          "max_toffoli_count": 333672,
+          "effective_error_rate": 0.0009104197583220583,
+          "repetition_factor": 1.1967314991687559,
+          "score": 315165920304.6555,
+          "circuit_sha256": "4db1326aa5fa405006501cb271f97c58f5c6c5f5436e150df41170d74b9493a2"
+        },
+        {
+          "salt": "hybrid-proof-A",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "toffoli_count": 333226.0715332031,
+          "max_toffoli_count": 333672,
+          "effective_error_rate": 0.0008660587301657926,
+          "repetition_factor": 1.1912604648115832,
+          "score": 313725069294.366,
+          "circuit_sha256": "4db1326aa5fa405006501cb271f97c58f5c6c5f5436e150df41170d74b9493a2"
+        },
+        {
+          "salt": "hybrid-proof-B",
+          "status": "PASS",
+          "num_qubits": 889,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "toffoli_count": 333225.984765625,
+          "max_toffoli_count": 333672,
+          "effective_error_rate": 0.0008660587301657926,
+          "repetition_factor": 1.1912604648115832,
+          "score": 313724987604.58606,
+          "circuit_sha256": "4db1326aa5fa405006501cb271f97c58f5c6c5f5436e150df41170d74b9493a2"
+        }
+      ],
+      "official_summary": {
+        "shots": 102400,
+        "errors": 1,
+        "mean_score": 315165920304.6555
+      },
+      "qhdl": {
+        "recolour_Q": 889,
+        "model_peak": 889,
+        "intervals": 25479,
+        "register_gaps": true
+      },
+      "google_stage_envelope": {
+        "peak": 889,
+        "offsets": {
+          "base": 0,
+          "extract": 840,
+          "terminal": 840,
+          "synthesis": 840,
+          "converter": 840,
+          "converter_return": 840,
+          "synthesis_return": 840,
+          "terminal_return": 840,
+          "extract_return": 840,
+          "chien": 840,
+          "geometry": 840
+        },
+        "naive": 1291
+      },
+      "sweep": {
+        "scope": "Pre-merge retention plans, static T, spare budget charged. Conditional execution and failed shots are excluded.",
+        "best": {
+          "Q": 889,
+          "status": "native retention plan",
+          "saved": 52,
+          "T": 333676,
+          "Q2T": 263711149996,
+          "zero_error_static_price": 314148667120.2321
+        }
+      },
+      "forecast": {
+        "tier": "dqi_fast_rank model",
+        "member": "early",
+        "measured_Q": 889,
+        "observed_mean": 314205325734.5359,
+        "best": {
+          "Q": "889",
+          "status": "native retention plan",
+          "saved": "52",
+          "T": "333676",
+          "Q2T": "263711149996",
+          "zero_error_static_price": "314148667120.2321",
+          "predicted_mean_score_B": 314.2053257345359,
+          "predicted_T": 333226.05095703126
+        },
+        "width_proof": {
+          "model": "Q^2 (U - retained(Q) - 4 + C) at fixed failure count and common conditional mean C >= 0",
+          "U": 282754,
+          "constant_merge_count": 4,
+          "minimum_at": 889,
+          "min_delta_Q2T_if_C_zero": 430046542,
+          "max_marginal_saving": 92
+        },
+        "conditions": "Each extra retained product removes one unconditional Toffoli. Hold the remaining merge count, failure counts and conditional mean charges fixed. Other widths were not simulated."
+      }
+    }
+  ],
+  "static_retention_sweep": {
+    "scope": "Pre-merge retention plans, static T, spare budget charged. Conditional execution and failed shots are excluded.",
+    "best": {
+      "Q": 889,
+      "status": "native retention plan",
+      "saved": 52,
+      "T": 333732,
+      "Q2T": 263755407972,
+      "zero_error_static_price": 314201389897.29346
+    }
+  },
+  "residual_reuse": {
+    "optimistic_additional_T": 3888,
+    "score_if_all_free_at_889": 310117111840.157,
+    "assumption": "All duplicate pairs could be retained without changing width or other charges, including any overlaps with merge savings."
+  },
+  "paired_rank": {
+    "N": 32,
+    "paired_agreement": {
+      "agree_fraction": 1.0,
+      "phase_equal_fraction": 1.0,
+      "interface_equal_fraction": 1.0,
+      "verdict_equal_fraction": 1.0,
+      "disagreements_total": 0
+    },
+    "delta_t": -56.0,
+    "delta_t_se": 0.0,
+    "precondition_verdict": "UNDERPOWERED",
+    "draw_set": "salts sweep-0..sweep-0 anchored on 40fa4ebf25b2"
+  },
+  "cross_draw": {
+    "tier": "Diagnostic Rust replay only. The hybrid seed is overridden, so this is not an official score or a new random draw for early.",
+    "anchor": "early default salt",
+    "hashes": {
+      "early": "4db1326aa5fa405006501cb271f97c58f5c6c5f5436e150df41170d74b9493a2",
+      "hybrid": "5cfa785fdfe86aefbd1ea0d0b4310b8e3ea6dfedd7120559998bc906c7e68ff8"
+    },
+    "shots": 102400,
+    "batches": 400,
+    "errors_zero_based": {
+      "early": {
+        "value": [
+          11900
+        ],
+        "phase": []
+      },
+      "hybrid": {
+        "value": [
+          11900
+        ],
+        "phase": []
+      }
+    },
+    "same_failure_locations": true,
+    "early_minus_hybrid_T": {
+      "minimum_batch_mean": -56.0,
+      "maximum_batch_mean": -56.0,
+      "mean": -56.0
+    }
+  }
+}

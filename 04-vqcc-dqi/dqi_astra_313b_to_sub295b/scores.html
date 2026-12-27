@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><style>
+    *{box-sizing:border-box}body{font-family:var(--font-sans);margin:0;color:var(--foreground)}
+    header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14px}header b{font-size:20px;letter-spacing:-.03em}
+    .row,.axis{display:grid;grid-template-columns:112px minmax(0,1fr) 65px;align-items:center;gap:8px;font-size:12px}
+    .row{height:30px}.row b,.axis{text-align:right;font-family:var(--font-mono);font-size:12px;font-weight:500}
+    .rail{height:12px;background:var(--secondary);position:relative;border-radius:3px}
+    .rail:after{content:'';position:absolute;left:63.87894666377747%;border-left:1.5px dashed var(--foreground);height:30px;top:-9px}
+    .rail i{display:block;height:100%;border-radius:3px}.axis section{display:flex;justify-content:space-between}
+    .axis{margin:12px 0 6px}.note,.axis,header span{color:var(--muted-foreground)}.note{font-size:12px;line-height:1.55;margin-top:12px}
+    .key{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+    @media(max-width:480px){.row,.axis{grid-template-columns:92px minmax(0,1fr) 55px;gap:4px;font-size:11px}.row b{font-size:11px}}
+    </style><header><b>Six independent draws</b><span>Cost in billions · lower is better</span></header>
+    <div class="axis"><span></span><section><span>312.5</span><span>313.5</span><span>314.5</span></section></div>
+    <div class="row"><span>Default</span><div class="rail"><i style="width:14.257%;background:var(--chart-1)"></i></div><b>312.785</b></div><div class="row"><span>lift-proof-A</span><div class="rail"><i style="width:14.260%;background:var(--chart-1)"></i></div><b>312.785</b></div><div class="row"><span>lift-proof-B</span><div class="rail"><i style="width:14.255%;background:var(--chart-1)"></i></div><b>312.785</b></div><div class="row"><span>lift-holdout-C</span><div class="rail"><i style="width:14.257%;background:var(--chart-3)"></i></div><b>312.785</b></div><div class="row"><span>lift-holdout-D</span><div class="rail"><i style="width:14.254%;background:var(--chart-3)"></i></div><b>312.785</b></div><div class="row"><span>lift-holdout-E</span><div class="rail"><i style="width:86.087%;background:var(--chart-3)"></i></div><b>314.222</b></div><div class="note"><span class="key" style="background:var(--chart-1)"></span>Google and engine &nbsp;&nbsp;
+    <span class="key" style="background:var(--chart-3)"></span>Engine only &nbsp;&nbsp;┊ Hybrid default 313.778B<br>
+    The sixth draw had one value failure. The six-draw mean is <strong>313.024566B</strong>. Each draw used 102,400 shots. The separate 304.51B target falls below the plotted range.</div></html>

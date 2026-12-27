@@ -1,0 +1,90 @@
+FeMoCo loader and numerical experiments
+All new source is licensed under Apache License 2.0. See LICENSE.
+
+Encoded full-XOR follow-up, 25 December 2026
+The starting source archive is chem_astra_fullxor_sub3200/source.zip,
+SHA-256 6aa4a4333f4fff84645af79ca870c3480340acdad0b41000e87059b88a708bd9.
+The numerical seed and intermediate text plans were read from that archive.
+There was no KMB input. The supplied generator, Apache license and notices
+are preserved in seed/. Additional code for this run is licensed under
+Apache-2.0. Changes include dynamic chronological GF(2) subspace simulation,
+an encoded terminal measurement basis, a common-factor omission experiment,
+joint bank-rank constraints, constrained dead-address choices, new C-4
+handling of loader zero and larger output bases, signed-weight StageLM,
+and new selection, packaging and reproduction scripts.
+
+Credit for encoded-wire measurement and omitted-product ideas goes to
+acceleratorer-vqcc experiments exp-f227 through exp-f229. These experiments
+were read for the method. No external circuit, reconstructed external plan,
+experiment code or numerical factorization from them is included. The
+3|8 plane search uses the Apache-2.0 Jake D'Amico implementation credited
+below. cover38.py adapts its header to export unscheduled classical planes.
+Early-window steering, the Lovasz test, the 68-AND high cache and the
+progressive Gauss-Newton refit draw on the work of any-context, Jake D'Amico,
+Syed Asad Ali, Team ThemBones, goodpjw2008, Aaron Flouro and their teams.
+The priority-based rotation order and sensitivity-aware freezing also
+credit the local Apache-2.0 chem_neon_fullxor_cotrain project. qrom-plan
+and kickmix-engine from James Barlow were used as separate diagnostic
+executables. Neither is distributed here.
+
+Full-XOR sub3200, 25 December 2026
+The new C-4 group solver and scheduling routines are Apache-2.0.
+The numerical input is the local chem_astra_8_127_50 guarded.npz
+(SHA-256 aac2070bd30288ac54a3cf58b810ee65688bd2719b4e0ac326f73382622968c8).
+Changes to that project include a scratch-only fan-out, stricter proof
+checker, expanded qhdl scans and negative tests, deterministic packaging
+and a new source replay. The 68-product bank hyperplane method credits
+Syed Asad Ali and Team ThemBones. The paired-plane geometry, exact
+matroid-parity implementation, cross-group kills and the sliding bank
+cache build on the work credited below. The encoded-wire experiments
+of acceleratorer-vqcc exp-f229 were consulted for comparison. No public
+netlist, plan reconstructed from a public netlist, or borrowed word wire
+is used. The qhdl analyses also include James Barlow's measure_first and
+lifetime_allocator modules. Their original NOTICE and licenses accompany
+the vendored files.
+
+Numerical seed
+The 9 x 127 x 45 array archive public.npz comes from Ertuğrul Özer's
+QCC | J5 Portfolio GM 33.824940, version 15, Apache-2.0,
+https://www.kaggle.com/code/ozertuu/qcc-j5-portfolio-gm-33-824940
+via James Barlow's manwithacat/vqcc-apache-public-picks dataset,
+factorizations/ea0a2ed2273b.npz. The file SHA-256 is
+ac97465f1d42cd5301387d7b5345e9bd3146bc2c69321536fecd3b73b460f8ba.
+The guarded control changes both the weight and offset arrays. It
+keeps the seed's quantized angle words and Givens tree. The optimizer
+also uses the seed as a starting point for the other shapes.
+The numerical and loader lineage includes Aaron Flouro and team,
+maoxin123, goodpjw2008, Team ThemBones and the other contributors
+acknowledged in the public notebooks. No external KMB is an input
+to the loader generator or a member of its output.
+
+Source-derived planner
+jakedamico, https://github.com/jakedamico/verifiable-quantum-circuit-compilation, revision
+3ad3bc4beeadcc612335f5411025b5f95f2e9e55, Apache-2.0. The source-only
+adapter in build.py retains the mathematical C++ planning routines,
+removes the original circuit runtime and archived-plan reader from
+the emission path and rejects the borrowed output-wire convention.
+See the referenced repository's gen/dfthcsos and credits/dfthcsos.
+Its engine38 credits any-context/kaggle-google-quantum-ai, Copyright
+2026 the authors, Apache-2.0. The new emitter and proof code use
+Google's supplied kickmix and the circuit vocabulary of that planner.
+The all-address affine proof also draws on the prior local Apache-2.0
+astra_gen3_grand_hybrid_qat_qroam project.
+James Barlow, https://github.com/manwithacat/vqcc-tools, revision
+c2d4c3fa921de70157108fb6097aef6d26327ed3, Apache-2.0. Its retain and
+measure-out routines are used for static post-synthesis screening.
+Google's verifier, data and kickmix library retain their original
+terms and are not redistributed in the result archive.
+
+Upstream attribution supplied by the numerical dataset
+
+VQCC Apache public circuits (manwithacat/vqcc-apache-public-circuits)
+Unchanged copies of public Apache-2.0 competition circuits; each row of manifest.csv names the notebook or dataset that published the exact file and its lineage, builder first.
+
+Upstream NOTICE files (Apache-2.0, reproduced verbatim; builders are credited first):
+
+--- Syed Asad Ali: own-circuit portfolio builders (46-qubit inverse square root, DQI decoder, chemistry)
+    from https://www.kaggle.com/datasets/syed3000/vqcc-own-circuit-portfolio (version 12, invsqrt_source_zip, dqi_source_zip, dfthcsos_source_zip)
+
+Copyright 2026 Syed Asad Ali. Licensed under Apache-2.0.
+Credits: Syed Asad Ali, working with a team of AI agents (GPT-6 Astra Pro, Gemini 4 Argon, Fable 5.2, Mythos 5.2 and Opus 5.5), with Claude Science supporting the research.

@@ -1,0 +1,148 @@
+{
+  "circuit": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_neon_conversion_bugfix_sub300b/build/local/out.kmb",
+  "sha256": "d5e5c3894a368300d77810c9b3039e6bf7032db2742623a71099103bd20718ba",
+  "engine": "0.6.0",
+  "kernel": {
+    "arch": "x86_64",
+    "os": "linux",
+    "compiled": [
+      "baseline",
+      "avx2",
+      "avx512"
+    ],
+    "available": [
+      "baseline",
+      "avx2",
+      "avx512"
+    ],
+    "features": {
+      "sse4.2": true,
+      "popcnt": true,
+      "avx": true,
+      "avx2": true,
+      "bmi1": true,
+      "bmi2": true,
+      "fma": true,
+      "lzcnt": true,
+      "movbe": true,
+      "avx512f": true,
+      "avx512bw": true,
+      "avx512vl": true,
+      "avx512dq": true
+    },
+    "kernel_features": {
+      "baseline": [],
+      "avx2": [
+        "avx2",
+        "bmi1",
+        "bmi2",
+        "fma",
+        "lzcnt",
+        "movbe"
+      ],
+      "avx512": [
+        "avx2",
+        "bmi1",
+        "bmi2",
+        "fma",
+        "lzcnt",
+        "movbe",
+        "avx512f",
+        "avx512bw",
+        "avx512vl",
+        "avx512dq"
+      ]
+    },
+    "env_var": "KICKMIX_ENGINE_KERNEL",
+    "env_request": null,
+    "kernel": "avx512",
+    "selected_by": "auto",
+    "kernel_requires": [
+      "avx2",
+      "bmi1",
+      "bmi2",
+      "fma",
+      "lzcnt",
+      "movbe",
+      "avx512f",
+      "avx512bw",
+      "avx512vl",
+      "avx512dq"
+    ]
+  },
+  "threads": 2,
+  "total_shots": 512000,
+  "total_value_errors": 0,
+  "total_phase_errors": 0,
+  "mean_T_across_5_salts": 330820.82022851566,
+  "mean_score_B_across_5_salts": 311.46057771733683,
+  "worst_score_B": 311.46075083898916,
+  "best_score_B": 311.4604731948727,
+  "salts": [
+    {
+      "salt": "",
+      "tag": "default",
+      "status": "PASS",
+      "Q": 889,
+      "verified_shots": 102400,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "mean_T": 330820.7571386719,
+      "score": 311460518319.6268,
+      "score_B": 311.4605183196268,
+      "seconds": 124.23
+    },
+    {
+      "salt": "neon-proof-A",
+      "tag": "neon-proof-A",
+      "status": "PASS",
+      "Q": 889,
+      "verified_shots": 102400,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "mean_T": 330820.84165039065,
+      "score": 311460597885.5644,
+      "score_B": 311.46059788556437,
+      "seconds": 98.99
+    },
+    {
+      "salt": "neon-proof-B",
+      "tag": "neon-proof-B",
+      "status": "PASS",
+      "Q": 889,
+      "verified_shots": 102400,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "mean_T": 330820.7092089844,
+      "score": 311460473194.8727,
+      "score_B": 311.4604731948727,
+      "seconds": 105.69
+    },
+    {
+      "salt": "neon-proof-C",
+      "tag": "neon-proof-C",
+      "status": "PASS",
+      "Q": 889,
+      "verified_shots": 102400,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "mean_T": 330821.0041113281,
+      "score": 311460750838.98914,
+      "score_B": 311.46075083898916,
+      "seconds": 105.14
+    },
+    {
+      "salt": "neon-proof-D",
+      "tag": "neon-proof-D",
+      "status": "PASS",
+      "Q": 889,
+      "verified_shots": 102400,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "mean_T": 330820.78903320315,
+      "score": 311460548347.6314,
+      "score_B": 311.4605483476314,
+      "seconds": 88.36
+    }
+  ]
+}

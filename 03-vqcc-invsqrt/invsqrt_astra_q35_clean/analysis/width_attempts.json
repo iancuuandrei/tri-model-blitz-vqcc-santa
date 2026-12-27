@@ -1,0 +1,130 @@
+{
+  "trials": [
+    {
+      "cap": 34,
+      "source_args": [
+        "34"
+      ],
+      "env": {},
+      "log_sha256": "58043d7fb8d06b60bb45d410e88c663b3ff5af448a22156fe8b07c0398dc235b",
+      "last_stage": "tag H1 allocated 31 peak 38 budget 34 op 4935",
+      "last_line": "AssertionError: no schedule within 1 temporaries"
+    },
+    {
+      "cap": 35,
+      "source_args": [
+        "35"
+      ],
+      "env": {},
+      "log_sha256": "826c470ae34cf70fc613b3ce68495da6e54e2ce30294f5b0c70c30e67d6682d5",
+      "last_stage": "tag H1 allocated 31 peak 38 budget 35 op 5027",
+      "last_line": "AssertionError: no schedule within 1 temporaries"
+    },
+    {
+      "cap": 35,
+      "source_args": [
+        "35",
+        "H1=39",
+        "END=39"
+      ],
+      "env": {},
+      "log_sha256": "a2f8960538253d51b9a46823a2f615a46d05b54f2243a5855fc8719fcd35ae21",
+      "last_stage": "tag MAIN2 allocated 32 peak 40 budget 35 op 6391",
+      "last_line": "AssertionError: ('row 24 skipE: undo needs two clean wires', -2)"
+    },
+    {
+      "cap": 36,
+      "source_args": [
+        "36"
+      ],
+      "env": {},
+      "log_sha256": "cc5aa4472cb8e3b364e63edcd4df624a9eb72ba948a8cdab571cca998d1fc4b4",
+      "last_stage": "tag H1 allocated 31 peak 38 budget 36 op 5089",
+      "last_line": "AssertionError: no schedule within 1 temporaries"
+    },
+    {
+      "cap": 37,
+      "source_args": [
+        "37"
+      ],
+      "env": {},
+      "log_sha256": "9dddebc33240e2818890abb15167f974ae5751dd39e7989724560fc08e40e2aa",
+      "last_stage": "tag H1 allocated 31 peak 38 budget 37 op 5122",
+      "last_line": "AssertionError: no schedule within 1 temporaries"
+    },
+    {
+      "cap": 37,
+      "source_args": [
+        "37",
+        "H1=39",
+        "END=39"
+      ],
+      "env": {},
+      "log_sha256": "e1e47a1aa81de5444573bc8eb2d2cec09e7049ba478acb7bdbd7680d7db6b44a",
+      "last_stage": "tag MAIN2 allocated 32 peak 40 budget 37 op 6479",
+      "last_line": "AssertionError: ('row 24 skipE: undo needs two clean wires', 0)"
+    },
+    {
+      "cap": 38,
+      "source_args": [
+        "38"
+      ],
+      "env": {},
+      "log_sha256": "b4d8b6abd289ff0fe4f2758c67586cb7fab9bf7dc171523eaf8d06c6af09c18c",
+      "last_stage": "tag H1 allocated 31 peak 38 budget 38 op 5165",
+      "last_line": "AssertionError: no schedule within 1 temporaries"
+    },
+    {
+      "cap": 38,
+      "source_args": [
+        "38",
+        "H1=39",
+        "END=39"
+      ],
+      "env": {},
+      "log_sha256": "360890ce14be79740d025eb13845a1ecd7a201d27ef46c36f11ddad415510018",
+      "last_stage": "tag MAIN2 allocated 32 peak 40 budget 38 op 6529",
+      "last_line": "AssertionError: ('row 24 skipE: undo needs two clean wires', 1)"
+    },
+    {
+      "cap": 38,
+      "source_args": [
+        "38",
+        "H1=39",
+        "END=39"
+      ],
+      "env": {
+        "FC18_C1": "1"
+      },
+      "log_sha256": "d15089b525b2440e6b1996ddcda5ec7276b44b8ea4bd1abef9da66a377c6e06f",
+      "last_stage": "tag UNDO allocated 40 peak 40 budget 39 op 9638",
+      "last_line": "stages [(0, 'NORM', 22), (586, 'ROOT', 26), (1282, 'CENTRE', 26), (1471, 'DIV1', 26), (3312, 'DIV2', 32), (5165, 'MAIN', 31), (5165, 'H1', 31), (6529, 'MAIN', 32), (8842, 'END', 40), (9638, 'UNDO', 40)] peak {'NORM': 38, 'ROOT': 35, 'CENTRE': 36, 'DIV1': 38, 'DIV2': 38, 'MAIN': 40, 'H1': 39, 'END': 40, 'UNDO': 40} toff 1610.875 width 40",
+      "expected": 1610.875,
+      "raw_labels": 40
+    },
+    {
+      "cap": 39,
+      "source_args": [
+        "39"
+      ],
+      "env": {},
+      "log_sha256": "deb37073be9d042fad2dbf7a4364d011c0380464f8c7b684aa7192a158976a65",
+      "last_stage": "tag UNDO allocated 40 peak 40 budget 39 op 10116",
+      "last_line": "stages [(0, 'NORM', 22), (586, 'ROOT', 26), (1282, 'CENTRE', 26), (1471, 'DIV1', 26), (3365, 'DIV2', 32), (5247, 'MAIN', 31), (5247, 'H1', 31), (6611, 'MAIN', 32), (9320, 'END', 40), (10116, 'UNDO', 40)] peak {'NORM': 38, 'ROOT': 35, 'CENTRE': 36, 'DIV1': 39, 'DIV2': 39, 'MAIN': 40, 'H1': 39, 'END': 40, 'UNDO': 40} toff 1401.875 width 40",
+      "expected": 1401.875,
+      "raw_labels": 40
+    }
+  ],
+  "script": "source_probe.py",
+  "cover": {
+    "sha256": "a421311ea0b0b9d55511f8a098b715926bdb58a0a8de974723a5b3ebefa925eb",
+    "lines": [
+      "declared 39, true peak 39, target 38, relief ops 2742 (4.2s)",
+      "candidate idle stretches covering relief ops: 5496",
+      "of them with an exact rebuild: 207 (affine 88, one CCX 119) (276.3s)",
+      "chosen drops: 106 (with one CCX: 88 = +88 Toffolis); relief ops left uncovered: 2106",
+      "uncovered relief ops (first 20): [5344, 5345, 5346, 5347, 5348, 5349, 5350, 5351, 5352, 5353, 5359, 5369, 5370, 5371, 5372, 5373, 5374, 5377, 5383, 5384]",
+      "NO CHILD: the target width needs drops with nonlinear rebuilds"
+    ]
+  }
+}

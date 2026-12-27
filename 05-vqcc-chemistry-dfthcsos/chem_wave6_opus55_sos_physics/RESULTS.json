@@ -1,0 +1,117 @@
+{
+ "run": "chem_wave6_opus55_sos_physics",
+ "date": "2026-12-26",
+ "problem": "dfthcsos FeMoCo76o113e",
+ "verdict": {
+  "beats_250.866M_or_253.486M": false,
+  "certified_submission_produced": false,
+  "reason": "lambda_eff is provably >= 46.786180 for any submission (fixed S, beta_1 + E_gap floor); the public (9,127,45) brot-7 factorization is 0.162% above it. Every cheaper shape tested is infeasible at 7 bits from the public words; the only remaining lever is ANGLES (loader) CCX."
+ },
+ "universal_bound": {
+  "statement": "lambda_eff^2 = E_gap(2 Lambda - E_gap) >= E_gap * (-const) > E_GAP_FLOOR * (-const)",
+  "const": -559.1324731485038,
+  "const_def": "E_upper - ecore + eta*beta_1 (S, beta_1 fixed by the verifier: load_fixed_shifts)",
+  "beta_1": 4.955104996915907,
+  "ecore": -21021.2140122,
+  "E_gap_floor": 3.914898,
+  "Lambda_lower_bound": 281.5236855742519,
+  "lambda_eff_lower_bound": 46.78617959252637,
+  "valid_for": "every (R,B,C), brot, J, tree, factorization accepted by the verifier"
+ },
+ "public_9_127_45": {
+  "lambda_eff": 46.86209700944919,
+  "excess_over_bound_pct": 0.16226462084316662,
+  "Lambda": 282.43169232694913,
+  "Lambda_1": 13.88914668030495,
+  "Lambda_2": 268.54254564664416,
+  "quarter_W2": 268.54249584000524,
+  "E_gap": 3.914898049581666,
+  "E_gap_minus_floor": 4.958166588409085e-08,
+  "neg_term": 25.962379518074965,
+  "half_W2": 537.0849916800105,
+  "sum_positive_eigs_h1p": 0.9079569212674675,
+  "lambda_eff_if_positive_eigs_removed": 46.7861840564357,
+  "max_score_gain_from_lambda_eff_pct": 0.16200174931887412,
+  "error_1": 0.01999999998960015,
+  "error_2": 0.019999993924078963
+ },
+ "fixed_word_kkt": {
+  "projected_residual_ratio": 0.001967,
+  "multipliers_leff2_per_Ha": {
+   "error_1": 97.744,
+   "error_2": 4329.23,
+   "E_gap": 554.636
+  },
+  "augmented_lagrangian_refit_leff_range": [
+   46.86,
+   46.864
+  ],
+  "gain": "none (KKT point)"
+ },
+ "fixed_word_min_e2_mHa": {
+  "all_words_weights_free": 19.588,
+  "prune": {
+   "B127_C45": 19.587774332573105,
+   "B111_C45": 228.4865081051842,
+   "B127_C40": 29.03400979977146,
+   "B95_C45": 513.9179671880224,
+   "B127_C44": 20.63867601488592,
+   "B127_C43": 22.19948915756715
+  },
+  "C44_discrete_word_polish": {
+   "e2_mHa": 20.322,
+   "changed_words": 5760,
+   "status": "plateau, > 20 mHa"
+  }
+ },
+ "continuous_floors_mHa": {
+  "rank_k_psd_floor": {
+   "405": 3.895,
+   "390": 4.641,
+   "375": 5.564,
+   "360": 6.676,
+   "345": 8.062,
+   "330": 9.974,
+   "300": 16.697,
+   "250": 36.859
+  },
+  "9_127_45_near_public_basin_Lambda_free": 14.305728,
+  "9_127_45_cont_lambda_eff_after_W_opt": {
+   "lambda_eff": 48.5126,
+   "Lambda": 290.396,
+   "E_gap": 4.0809
+  },
+  "9_111_45_near_basin_Lambda_free_exact": 31.023132325919725,
+  "9_95_45_near_basin_Lambda_free_exact": 55.92304024977292,
+  "note": "LM-CG warm starts from the (pruned) public basin, ~25-45 min each on a shared GPU; still descending slowly, so these are upper bounds on the local continuous floor",
+  "public_7bit_quantization_cost_quadrature_mHa": 13.380429379882248
+ },
+ "shape_model": "runs/a4_shapes.json (official SpinFreeData_V1 heuristic + loader scaling alpha 0.5..1)",
+ "targets": {
+  "winner_fullxor": 250866395.29969615,
+  "strict_fullxor": 253485517.90155405,
+  "public": 243996000.0,
+  "goal": 230000000.0
+ },
+ "what_230M_requires_at_9_127_45": {
+  "angles_toffoli_total_max": 5696,
+  "per_pass": 2848,
+  "per_pass_at_lambda_floor": 2858,
+  "certified_per_pass": 3398
+ },
+ "official_code_cross_check": {
+  "script": "code/official_check.py (dfthcsos.scoreinfra.dfthc_math.evaluate_dfthc_angle_words on the raw FCIDUMP)",
+  "error_1": 0.019999999989600694,
+  "error_2": 0.01999999392407896,
+  "Lambda": 282.43169232694913,
+  "E_SOS": -22144.18824804958,
+  "E_gap": 3.9148980495810974,
+  "lambda_eff": 46.862097009445804,
+  "gap_in_domain": true,
+  "const": -559.1324731485038,
+  "lambda_eff_lower_bound": 46.78617959252637,
+  "bound_2Lambda_minus_Egap_plus_const": 1.8160134558133905,
+  "note": "2*Lambda - E_gap + const = 2 * sum of positive eigenvalues of h1' (theorem slack)"
+ },
+ "reference_cache_rebuild": "cache/ref.npz rebuilt from the packaged FCIDUMP: max |diff| = 0.0 on all arrays (runs/ref_rebuild_check.out)"
+}

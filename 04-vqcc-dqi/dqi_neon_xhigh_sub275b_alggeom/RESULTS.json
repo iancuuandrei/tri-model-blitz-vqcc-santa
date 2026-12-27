@@ -1,0 +1,135 @@
+{
+  "mission": "Google Quantum VQCC Task 2 (DQI [4095, 4025, 71]) Algebraic Geometry, Non-Bilinear Complexity & Coding-Theory Design Study",
+  "workspace": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_neon_xhigh_sub275b_alggeom",
+  "baselines": {
+    "wave10_40": {
+      "Q": 889,
+      "T_static": 327673,
+      "T_mean": 326782,
+      "score_zero_error_B": 307.658,
+      "score_5salt_B": 308.223,
+      "return_asymmetry_T": 20342,
+      "stages": {
+        "S1_Extract": {"fwd": 55604, "ret": 60746, "total": 116350, "asym": 5142},
+        "S1_Terminal": {"fwd": 6347, "ret": 7747, "total": 14094, "asym": 1400},
+        "S2_Synthesis": {"fwd": 27720, "ret": 36135, "total": 63855, "asym": 8415},
+        "S3_Converter": {"fwd": 41979, "ret": 47364, "total": 89343, "asym": 5385},
+        "S4_Chien": {"fwd": 44031, "ret": 0, "total": 44031, "asym": 0}
+      }
+    },
+    "public_sota_lavrentev_v23": {
+      "Q": 900,
+      "score_B": 304.332,
+      "speedup_x": 80.31,
+      "equiv_T_at_Q889": 323249
+    },
+    "m28_ledger": {
+      "Q": 900,
+      "T_total": 313517,
+      "S1_plus_S2": 189703,
+      "S3": 82789,
+      "gap_vs_40_T": -11150
+    }
+  },
+  "external_theorems_integrated": {
+    "kaggle_756476_lean4": {
+      "mu_4_6": 14,
+      "mu_4_5": 11,
+      "consequence": "42 = 14*3 ANDs is strictly optimal among all GF(4)-bilinear GF(2^12) multipliers"
+    },
+    "kaggle_751951_bit_limit": {
+      "max_qubit_or_bit_id": 699049,
+      "constraint": "max(num_qubits, num_bits) - 1 < 699050"
+    }
+  },
+  "verified_breakthroughs_and_kernels": {
+    "gf16_inv5_non_norm": {
+      "file": "verified_alggeom_kernels.py",
+      "field": "GF(16) mod 0x13",
+      "and_gates": 5,
+      "const_free": true,
+      "layer_profile": [1, 2, 2],
+      "gates": [[9, 0, 4, 0], [27, 0, 26, 0], [21, 0, 31, 0], [11, 0, 118, 0], [35, 0, 103, 0]],
+      "outputs": [[96, 0], [393, 0], [54, 0], [210, 0]],
+      "verified_inputs": "16/16"
+    },
+    "mul36_153_p1_gf16": {
+      "file": "verified_alggeom_kernels.py",
+      "field": "GF(2^36) = GF(16)[t]/(t^9 + t + 1)",
+      "and_gates": 153,
+      "basis_pairs_verified": "1296/1296",
+      "ratio_vs_mul24": 1.545
+    },
+    "trace_wronskian_identities": {
+      "file": "check_gf64_and_small_wronskian.py",
+      "GF8_terms": 7,
+      "GF16_terms": 15,
+      "GF32_terms": 31,
+      "GF64_terms": 63,
+      "gf8_verified_exhaustive": true
+    },
+    "s3_1cofactor_zero_hermite_jet_identity": {
+      "file": "s3_exact_direct_euclid.py",
+      "formula": "Solve A*Q_k + B_s*R_k = N_k => K0 = t*R1 + Q0 + qt*R0 + h, K1 = R0 + Q1 + qt*R1",
+      "verified_random_deg35_trials": "100/100",
+      "eliminates_terminal_jets_T": 8976
+    },
+    "s1_reverse_mode_adjoint_hoisting": {
+      "file": "s1_hoist7_hoist9_exact.py",
+      "verified_schedules": {
+        "hoist5_base": {"k": 4, "degH": 3, "pts": 4, "net_gain_dir_T": 1567, "min_Q": 888},
+        "hoist6_PB2": {"k": 5, "degH": 5, "pts": 6, "net_gain_dir_T": 1913, "delta_vs_40_2dir_T": -692, "with_PA_bonus_T": -1028, "min_Q": 900},
+        "hoist7_PA3": {"k": 6, "degH": 5, "pts": 6, "net_gain_dir_T": 1770, "delta_vs_40_2dir_T": -406, "with_PA_bonus_T": -1244, "min_Q": 900},
+        "hoist8_PB3": {"k": 7, "degH": 7, "pts": 8, "net_gain_dir_T": 1735, "delta_vs_40_2dir_T": -336, "min_Q": 912},
+        "hoist9_PA4": {"k": 8, "degH": 7, "pts": 8, "net_gain_dir_T": 1370, "delta_vs_40_2dir_T": 394, "min_Q": 912}
+      }
+    },
+    "gf8_norm_2toffoli_zero_detector": {
+      "file": "verified_alggeom_kernels.py",
+      "detection_ccx": 2,
+      "round_trip_ccx": 4,
+      "vs_24bit_zero_xor_ccx": 45,
+      "reduction_factor": 11.25,
+      "verified_samples": 10005,
+      "exhaustive_gf12_norm_check": "4096/4096"
+    }
+  },
+  "formal_impossibility_and_lower_bound_proofs": [
+    {"theorem": "1-sided polarized GF(8) mul (Q_y == 0) at R=5 is UNSAT", "solver": "CaDiCaL 1.9.5", "seconds": 5.96, "file": "sat_nonbilinear_breakthroughs.py"},
+    {"theorem": "Unrestricted any-depth MC of GF(4) Wronskian (xy, xy^2) at R=3 is UNSAT", "solver": "CaDiCaL 1.9.5", "seconds": 4.79, "file": "sat_nonbilinear_breakthroughs.py"},
+    {"theorem": "GF(16) inverse at R=4 (const=0) is UNSAT; order-2 symmetric [2,2] is UNSAT", "solver": "CaDiCaL 1.9.5", "seconds": 20.78, "file": "sat_inv6_subsym_breakthrough.py"},
+    {"theorem": "GF(8) Wronskian (xy, xy^2) polarized cross-rank R_pol=4 is UNSAT (R_pol=6 SAT)", "solver": "CaDiCaL 1.9.5", "seconds": 0.15, "file": "sat_small_probes.py"},
+    {"theorem": "Cubic norm H(x)=x^21 (GF(64)->GF(4)) MC <= 4 (const=1) is UNSAT => MC(x^21) >= 5", "solver": "CaDiCaL 1.9.5", "seconds": 10.59, "file": "lns_sat_inv6_15.py"},
+    {"theorem": "Chudnovsky-Chudnovsky DP floor over F_2 (g=0..5): mul12 >= 42 bil / >= 27 pol; mul24 (g=1..3, 84 zeta types) >= 102 tight", "file": "ag_curve_bounds.py, ag_mul24_breakthrough.py"},
+    {"theorem": "Single-ratio fwalk deflation (A+rB)/q_i gives deg(C) = n - 2 for ALL place degrees d >= 2; 4-place fwalk depends on mod P0^2 (deg 16)", "file": "s3_cubic_fwalk_proof.py, test_halfgcd_converter.py"},
+    {"theorem": "Exact failure probability of #40 is 33 * 2^-24 = 1.967e-6 (17 S1 + 16 S3 sites; 0 at leadA/leaf_B0/final_cells by gcd(D,D')=1 & irred q_i); expected Clopper-Pearson tax is +299 T vs >= 2,453 T guarding lower bound", "file": "cpp_dqi_1M_failure_sim.cpp, pareto_and_asym_audit.py"}
+  ],
+  "empirical_2M_shot_failure_census": {
+    "shots": 2000000,
+    "distribution": "official DQI eigenvector weights (m=4095, l=35, q=4096, r=2016)",
+    "s1_failures": 5,
+    "s3_failures": 2,
+    "combined_failures": 7,
+    "empirical_rate": 3.5e-6,
+    "theoretical_rate_33_sites": 1.966953e-6,
+    "per_site_counts": {
+      "S1_node3_inv2_low": 2,
+      "S1_node8_inv2_low": 3,
+      "S3_lvl0_C_zero": 1,
+      "S3_lvl2_C_zero": 1,
+      "S3_leadA_zero": 0,
+      "S3_leaf_B0_zero": 0,
+      "S3_final_cells_zero": 0
+    }
+  },
+  "cpp_search_negative_certificates": {
+    "aligned_native_166": {"flips": 735895, "pluses": 22966, "best_rank": 166},
+    "mul24_99": {"flips": 2047661, "pluses": 180076, "best_rank": 99},
+    "wronskian_62": {"flips": 546717, "minor_good_circuits": 104, "best_rank": 62},
+    "mul12_non_gf4_seed_42": {"flips": 2177800, "pluses": 142367, "best_rank": 42},
+    "polarized_mul12_25": {"moves": 2500000, "best_rank": 25},
+    "polarized_wronskian_50": {"moves": 950000, "best_rank": 50}
+  },
+  "kmb_integrated": false,
+  "kmb_integration_rationale": "No single verified drop-in at Q=889 clears the -4,424 T gap to 304.332B, and Q=900 (+7,961 T Q^2 penalty) exceeds #40's native Q=900 unlock (-3,854 T) without a full M28-class S3/S1 rewrite; all verified standalone modules, proofs, and exact roadmaps are delivered cleanly."
+}

@@ -1,0 +1,27 @@
+{
+  "task": "invsqrt n_p=10, Q35 pebbling + rotation LP strike on clean-source V155",
+  "date": "2026-12-25",
+  "candidate_below_62994": null,
+  "official_verifier_runs": 0,
+  "clean_base": {
+    "source_archive_sha256": "5d34399e677402091cd18505637c88711dcce9a64ad66e594f1dd1e8651ef405",
+    "rebuilt_kmb_sha256": "b4ba2126a1ac435af2ab4e8e8394eb79bdf9dfae1ccb2aad06e5fad177e47608",
+    "all_hashes_match": true,
+    "official_record_exp085": [62993.51131, 62993.49991],
+    "local_exact": {"Q": 39, "toffoli_random_outcomes": 1376.370, "toffoli_zero_branch": 1324.0, "n_rot": 33, "T": 1,
+                    "min_margin_units": 38906787, "worst_ratio": 0.999666, "worst_x": 89, "projected_score": 62993.35}
+  },
+  "width": {
+    "runs_at_39": 297, "ops_at_39": 3597,
+    "k_flag_wires": {"q23": "k0", "q24": "k1", "q34": "k2", "q35": "k3=[k>=8]"},
+    "free_affine_park_runs_covered": 28,
+    "generator_cap38": {"DIV1": "emits, incorrect (+6.0)", "DIV2": "emits, incorrect (+6.0)", "H1": "no schedule within 1 temporary",
+                        "MAIN2": "+197 Toffolis with FC18_C1 (one-clean-wire rows)", "END": "router needs 3 lanes"},
+    "generator_cap40_toffoli_delta": {"H1": -4.0, "MAIN2": -12.2, "END": -4.0, "DIV1": 0.0, "DIV2": 0.0},
+    "k3_fold_div2_lsb": {"fold_cut": 3378, "wire": "q29 (constant 1 until 4516)", "collisions": [1, 2, 4, 8, 16, 32],
+                         "k3_support_at_END_excluding_collisions": 28}
+  },
+  "rotations": {"lp_margin": 38906788, "file_margin": 38906787, "C_rot_toffoli_eq": 238.59,
+                "drop_2^-36_rotation": {"feasible": false, "lp_margin": -53878718, "worst_ratio": 1.0867, "worst_x": 3129065}},
+  "qhdl": {"exec_mean": 1376.366, "plateaus_static_runs": 279, "repairs_blocks": 0, "windows_constructive_savings": 0}
+}

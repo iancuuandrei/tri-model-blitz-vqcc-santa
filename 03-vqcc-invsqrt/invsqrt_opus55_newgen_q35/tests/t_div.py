@@ -1,0 +1,42 @@
+import sys, time
+sys.path.insert(0, 'gen'); sys.path.insert(0, 'model')
+import numpy as np
+from kit import Circ, Sim
+import norm as NM, root as RT, div as DV
+from chain import norm as mnorm, root as mroot, MAX_X
+from divmodel import nr_rows, signs_to_value
+NQ = int(sys.argv[1]) if len(sys.argv) > 1 else 35
+t0 = time.time()
+c = Circ(NQ)
+X = list(range(22))
+F = NM.norm_forward(c, X); RT.root_forward(c, X); RT.centre_forward(c, X)
+cut0 = len(c.ops)
+dv = DV.Div12(c, X)
+print('free before DIV1', c.nfree())
+dv.div1_forward()
+cut1 = len(c.ops)
+dv.div2_forward()
+cut2 = len(c.ops)
+print('free after DIV2', c.nfree())
+dv.div2_undo()
+cut3 = len(c.ops)
+dv.div1_undo()
+cut4 = len(c.ops)
+RT.centre_undo(c, X); RT.root_undo(c, X); NM.norm_undo(c, X, F)
+s = Sim(c, outcome=13).run(cut0); t_a = s.mean_toffoli()
+x = np.arange(1, MAX_X + 1, dtype=np.int64)
+n, k = mnorm(x); q, d, delta = mroot(n)
+S1 = nr_rows(delta << 5, d, 7, -12, -5); _, q1f = signs_to_value(S1)
+S2 = nr_rows(q1f, d, -1, -20, -13)
+s.run(cut1); t_b = s.mean_toffoli()
+ok1 = all(np.array_equal(s.wire(dv.Rg1[t + 9]), S1[i].astype(np.int64)) for i, t in enumerate(range(7, -13, -1)))
+okf = np.array_equal(s.wire(dv.Rg1[-4]), S1[-1].astype(np.int64)); okl = np.all(s.wire(dv.Rg1[-5]) == 1)
+print('DIV1 digits', ok1, 'final', okf, 'leftover=1', okl, 'tof', t_b - t_a)
+s.run(cut2); t_c = s.mean_toffoli()
+ok2 = all(np.array_equal(s.wire(dv.Rg2[t + 9]), S2[i].astype(np.int64)) for i, t in enumerate(range(-1, -21, -1)))
+okf2 = np.array_equal(s.wire(dv.Rg2[-12]), S2[-1].astype(np.int64)); okz = np.all(s.wire(dv.Rg2[-13]) == 0)
+print('DIV2 digits', ok2, 'final', okf2, 'leftover=0', okz, 'tof', t_c - t_b)
+s.run(cut3); t_d = s.mean_toffoli(); print('DIV2 undo tof', t_d - t_c)
+s.run(cut4); t_e = s.mean_toffoli(); print('DIV1 undo tof', t_e - t_d)
+s.run()
+print('x restored', s.bs.x_restored(), 'clean', s.bs.scratch_clean(), 'sign', s.sign_any(), 'total', s.mean_toffoli(), f'{time.time()-t0:.1f}s')

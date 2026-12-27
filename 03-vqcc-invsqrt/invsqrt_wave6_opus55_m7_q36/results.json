@@ -1,0 +1,144 @@
+{
+  "lane": "invsqrt_wave6_opus55_m7_q36",
+  "license": "Apache-2.0 (own code)",
+  "outcome": "no circuit assembled; nothing beats 62,965 or 58,597.44; nothing certified; no Kaggle upload",
+  "blocker": "delta/d HO: coefficient 3 (binomial 3/8) doubles addend bits vs continued root; 84-bit integer table fails the LP (-50.2M); smallest passing table is 100 bits (fq=1, margin 65.3M) vs ~48 for the record; in-place add needs ~12 workspace wires vs ~6 free at Q36",
+  "verified_stages_all_x": {
+    "NRC_norm_root8_centre": {
+      "fwd": [
+        53,
+        35,
+        9
+      ],
+      "undo": [
+        44,
+        50
+      ],
+      "total": 191.0,
+      "test": "tests/t_root7.py"
+    },
+    "DIV1_F1_4": {
+      "fwd": 116.0,
+      "undo": 139.0,
+      "test": "tests/t_div7.py",
+      "nq": 36
+    },
+    "DIV2_F2_0": {
+      "fwd": 116.0,
+      "undo": 139.0,
+      "test": "tests/t_div7.py",
+      "free_after": 5
+    },
+    "MAIN_24wire_fold": {
+      "fwd": 229.0,
+      "undo": 229.0,
+      "test": "tests/t_main.py",
+      "nq": 64
+    }
+  },
+  "lp_32rot_margins": {
+    "exact_divs_ideal_ho_exact_main": [
+      180329949,
+      221.503
+    ],
+    "exact_divs_ideal_ho_main_round": [
+      134313469,
+      223.407
+    ],
+    "exact_divs_ideal_ho_main_lin_s_nots": [
+      132787948,
+      223.481
+    ],
+    "exact_divs_ideal_ho_main_lin_d_xor_s": [
+      131515210,
+      223.543
+    ],
+    "exact_divs_ideal_ho_main_neon": [
+      174420658,
+      221.718
+    ],
+    "exact_divs_ideal_ho_main_tracked": [
+      181558704,
+      221.459
+    ],
+    "exact_divs_ideal_ho_main_F3_1_round": [
+      171579429,
+      221.824
+    ],
+    "F1_5_neon_F2_1_neon_ideal_ho_main_neon": [
+      141655313,
+      223.063
+    ],
+    "F1_5_neon_F2_1_neon_ideal_ho_main_neon_33rot": [
+      261774876,
+      226.138
+    ],
+    "F1_5_neon_F2_1_neon_ideal_ho_main_tracked": [
+      154026840,
+      222.522
+    ],
+    "F1_6_neon_F2_1_neon_ideal_ho_main_neon": [
+      150340174,
+      222.678
+    ],
+    "F1_5_neon_F2_2_neon_ideal_ho_main_neon": [
+      154508279,
+      222.501
+    ],
+    "F1_4_neon_F2_1_neon_ideal_ho_main_neon": [
+      56897919,
+      228.958
+    ],
+    "F1_5_lin_F2_1_lin_ideal_ho_main_neon": [
+      68921008,
+      227.719
+    ],
+    "F1_5_round_F2_1_round_ideal_ho_main_lin": [
+      -20247666,
+      null
+    ],
+    "F1_5_neon_F2_1_neon_HO84bit_main_neon": [
+      -50221263,
+      null
+    ],
+    "F1_5_neon_F2_1_neon_HO83bit_main_neon": [
+      -64092063,
+      null
+    ],
+    "F1_5_neon_F2_1_neon_HO_fq1_100bit_main_neon": [
+      65251683,
+      228.073
+    ],
+    "F1_5_neon_F2_1_neon_HO_fq2_111bit_main_neon": [
+      79315562,
+      226.811
+    ],
+    "F1_5_neon_F2_1_neon_HO_fq2_120bit_main_neon": [
+      99035735,
+      225.376
+    ]
+  },
+  "ho_addend_bits_all_2e19_patterns": {
+    "delta_d": {
+      "fq0_err_6.67": 76,
+      "fq0_err_4.06": 85,
+      "fq1_err_2.96": 103,
+      "fq2_err_2.41": 115
+    },
+    "continued_root": {
+      "fq0_err_5.06": 40,
+      "fq0_err_3.13": 48,
+      "fq1_err_1.91": 61
+    }
+  },
+  "smallest_passing_ho_table": {
+    "fq": 1,
+    "terms": 60,
+    "addend_bits": 100,
+    "table_err": [
+      -3.55,
+      3.94
+    ],
+    "margin": 65251683
+  }
+}

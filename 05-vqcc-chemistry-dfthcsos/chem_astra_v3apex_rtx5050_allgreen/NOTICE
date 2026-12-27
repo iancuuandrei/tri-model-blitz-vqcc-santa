@@ -1,0 +1,17 @@
+FeMoCo V3-APEX
+Copyright 2026 V3-APEX contributors.
+Distributed under the Apache License, Version 2.0.
+
+This campaign extends V2-APEX by reusing its Apache-2.0 numerical solver,
+positive warmup, cluster tree, coordinate polish, fixed-gap refit and
+independent CPU reader. See notices/NOTICE.v2 and the earlier notices it
+references. V3 changes support for the requested shapes and gates in
+readback.py. The main V2 solver and initializer are unchanged.
+
+The multi-pass design, cos(theta) >= 0 gauge and generic loader estimate
+draw on the Apache-2.0 work of Opus #3, chem_opus56_femoco_physics_basin.
+V3 uses a fresh free mask in both relocks, an integer sign propagation
+method, and an independent FP64 test for each accepted pruning batch.
+
+The official data, numerical evaluator and resource model remain separate
+dependencies. No compiled circuit is included.

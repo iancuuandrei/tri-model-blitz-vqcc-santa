@@ -1,0 +1,74 @@
+{
+  "causality_and_hmr": {
+    "trials": 10000,
+    "stochastic_hmr_cubic_phase_errors": 0,
+    "mean_ccz_per_cubic_uncompute": 0.4963,
+    "static_ccz_per_cubic_uncompute": 1.0,
+    "hmr_p1_given_w0": 0.4945,
+    "hmr_p1_given_w1": 0.5094,
+    "r_gate_phase_error_if_used_on_k_lt_35": 0.486167
+  },
+  "classical_mask_zeroing": {
+    "shots": 200,
+    "RS_4095_70_covering_radius_max_zeros": 144,
+    "max_possible_extra_zeros_above_70": 74,
+    "covering_radius_chien_T_ceiling": 814,
+    "k0_fixed_70_total_zeros": 70.983,
+    "k1_47_total_zeros": 75.235,
+    "k1_47_extra_T_saved_at_6T_per_cell": 37.41,
+    "k2_16anchor_total_zeros": 76.51,
+    "k2_16anchor_net_gain_over_k1_zeros": 1.275,
+    "verdict": "Hard information-theoretic ceiling from ALL 70 classical syndrome degrees of freedom is <= 144 zeroed masks (<= 814 T in Chien!). k=2 with 16 anchors gets 76.51 total zeros vs #47's 75.23 (almost zero net gain because losing 1 fixed zero costs -1.0 while 16 anchors only boost the extreme-value max-bin log-log slowly from ~6.2 to ~7.5!)."
+  },
+  "hmr_repayment_audit": {
+    "width_scaling": [
+      {
+        "width_bits": 1,
+        "Pr(m == 0)": 0.5,
+        "mean_T_fraction_if_isomorphic": 0.5,
+        "mean_T_fraction_if_bitwise_independent": 0.5
+      },
+      {
+        "width_bits": 2,
+        "Pr(m == 0)": 0.25,
+        "mean_T_fraction_if_isomorphic": 0.75,
+        "mean_T_fraction_if_bitwise_independent": 0.5
+      },
+      {
+        "width_bits": 3,
+        "Pr(m == 0)": 0.125,
+        "mean_T_fraction_if_isomorphic": 0.875,
+        "mean_T_fraction_if_bitwise_independent": 0.5
+      },
+      {
+        "width_bits": 4,
+        "Pr(m == 0)": 0.0625,
+        "mean_T_fraction_if_isomorphic": 0.9375,
+        "mean_T_fraction_if_bitwise_independent": 0.5
+      },
+      {
+        "width_bits": 6,
+        "Pr(m == 0)": 0.015625,
+        "mean_T_fraction_if_isomorphic": 0.984375,
+        "mean_T_fraction_if_bitwise_independent": 0.5
+      },
+      {
+        "width_bits": 12,
+        "Pr(m == 0)": 0.000244140625,
+        "mean_T_fraction_if_isomorphic": 0.999755859375,
+        "mean_T_fraction_if_bitwise_independent": 0.5
+      },
+      {
+        "width_bits": 24,
+        "Pr(m == 0)": 5.960464477539063e-08,
+        "mean_T_fraction_if_isomorphic": 0.9999999403953552,
+        "mean_T_fraction_if_bitwise_independent": 0.5
+      }
+    ],
+    "total_non_quadratic_hmr_repayments_in_47_T": 11700,
+    "total_47_T": 326578,
+    "fraction_of_47_in_non_quadratic_hmr": 0.0358,
+    "field_isomorphism_obstruction": "For any finite field F_{2^b}, Tr(m / u) = Tr(1 / (m^-1 * u)) and Tr(m * a / u) = Tr((m * a) / u), where multiplying by classical m or m^-1 costs 0 T. Therefore ALL 2^b - 1 nonzero HMR masks m have IDENTICAL minimum Toffoli cost!"
+  },
+  "peak_python_heap_bytes": 1485927
+}

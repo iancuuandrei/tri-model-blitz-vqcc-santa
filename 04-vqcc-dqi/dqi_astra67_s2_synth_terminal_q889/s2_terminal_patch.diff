@@ -1,0 +1,643 @@
+diff --git a/stack/code/component.py b/stack/code/component.py
+--- a/stack/code/component.py
++++ b/stack/code/component.py
+@@ -274,7 +274,7 @@
+ print('Inverse space at entry:',dict(inverse20.calls),flush=True)
+ fusion_core.counts["phase77"]=phase6.compact_calls
+ fusion_core.counts.update(phase17=phase17_component.calls, hybrid21=ripple22.calls)
+-assert (phase17_component.calls,ripple22.calls)==(7,9),fusion_core.counts
++assert (phase17_component.calls,ripple22.calls)==(4,1),fusion_core.counts
+ assert phase6.compact_calls==15
+ fusion_core.counts.update(wave3.counts)
+ fusion_core.report(a.out)
+diff --git a/stack/code/confluent_ext.py b/stack/code/confluent_ext.py
+--- a/stack/code/confluent_ext.py
++++ b/stack/code/confluent_ext.py
+@@ -852,8 +852,8 @@
+             Synthesis.emit_closing(builder, old_N, old_D, old_P, rec)
+         N0, D0 = record['end_out']
+ 
+-        def ripple(carrier):
+-            head_ripple(builder, Tail, list(heads) + [carrier], extraction.setdefault('rz', {}))
++        def ripple(carrier, z18):
++            head_ripple(builder, Tail, list(heads) + [carrier], extraction.setdefault('rz', {}), z18=z18)
+             from monic_forney import add_scaled
+             for sl, mask in deferred.items():   # old-P masks are in the alpha view of the head (c0 + t c1, c1)
+                 t_, _ = Syn.node(sl); h = heads[sl]
+@@ -880,16 +880,23 @@
+ RIPPLE_SLOTS = tuple(range(31, 14, -2))
+ 
+ 
+-def head_ripple(b, Tail, heads, masks=None):
++def head_ripple(b, Tail, heads, masks=None, *, z18=None):
+     """After the NATIVE synthesis return and the seed return: for odd t <= 33 the first-slot head t-1 reads 0 and its
+     true value P sits in head 34 (model: src/dqi_guard/native_chain.py); every other head is exact. For s = 32, 30, ..
+     18: z = [head(s+1) = 0] (the node's second-slot head: 1 iff s >= t-1 for odd t, s >= t for even t, untouched here);
+     cswap(z; head(s), head(s+2)) carries P down one node (zeros only, for even t); z is erased exactly from the same
+-    word. 23 + 24 + 22 static T per node."""
++    word. Reuse the escrow test on head 18. Until then use 20 helpers."""
+     for sl in RIPPLE_SLOTS:
+-        z = b.alloc_qubits(1)[0]
+-        from ripple22 import zero24
+-        zero24(b,heads[sl+1],z)
++        if sl == 17 and z18 is not None:
++            z, z18 = z18, None
++        else:
++            z = b.alloc_qubits(1)[0]
++            if z18 is not None:
++                from terminal67 import zero20
++                zero20(b, heads[sl + 1], z)
++            else:
++                from ripple22 import zero24
++                zero24(b, heads[sl + 1], z)
+         import ripple_mask_handoff as _rm;_rm.pay(b,sl+1,z)
+         b.cswap(z, heads[sl], heads[sl + 2])
+         if masks is None:
+diff --git a/stack/code/endnode.py b/stack/code/endnode.py
+--- a/stack/code/endnode.py
++++ b/stack/code/endnode.py
+@@ -1,3 +1,4 @@
++# Modified for #67. SPDX-License-Identifier: Apache-2.0
+ # Copyright 2026 Syed Asad Ali (original builder of the v12 DQI decoder this extends). SPDX-License-Identifier: Apache-2.0.
+ # Lane dqi_v8b (2026-11-16): SEQUENTIAL end node at 889 qubits, after the end node of Syed Asad Ali's compiled
+ # 890-qubit decoder (slot 33 = modulus x^2 at the field point 0, slot 34 = the point at infinity, 12-bit chains over
+@@ -5,6 +6,7 @@
+ # Lineage starting from Syed Asad Ali.
+ """12-bit chain passes at 0 / infinity and the helpers of the end node (installed by confluent_ext)."""
+ import kickmix as km
++import terminal67 as t67
+ from tower_inverse import apply_inplace_linear as lin, rows_from_columns, xor_product, phase_product, kernel
+ from tower_inverse import invert_inplace
+ 
+@@ -201,8 +203,7 @@
+         b.swap(p0, t0); p0, t0 = t0, p0
+         R['mp0'] = hmr_word(b, p0)
+         D0, D1, D2 = t0, t1, Ui
+-        ccx_word(b, h, D2, D1)
+-        lin(b, D2, R_DEL); ccx_word(b, h, D2, D0); lin(b, D2, R_DELI)
++        t67.fanout(b, h, D2, D1, D0)
+         rho = one(b); b.cx(s, rho); b.cx(C, rho)
+         b.cswap(rho, d0, d1); b.cswap(rho, D0, D2)
+         b.cx(C, rho); b.cx(s, rho); b.free(km.array([rho]))
+@@ -224,11 +225,34 @@
+         assert [tuple(x) for x in (d0, d1, D0, D1, D2)] == [tuple(x) for x in (eB, nB, a, bw, dB)]
+         zx, free1 = self.zx, (lambda q: b.free(km.array([q])))
+         # R0: class flags from (N, D): h = [N = 0], C = [N0 = 0 and D0 = 0], s = [N0 = 0] xor C, Cm = C xor h
+-        hw = one(b); zx(b, km.array([*d0, *d1]), hw)
+-        debt=R.pop('escrow_h');b.cz(debt[0],hw);b.free(debt)
+-        import terminal_guard
+-        terminal_guard.apply(b,self.Tail,heads,N,D,hw,True)
+-        s = one(b); zx(b, d0, s)
++        # Compute the common d0 prefix once. Retrieve the escrow predicate
++        # before either class wire is live and keep it through the ripple.
++        if ripple is not None:
++            z18 = one(b)
++            zx(b, heads[18], z18)
++            s = one(b)
++            zx(b, d0, s)
++            hw = one(b)
++            b.x(s)
++            zx(b, km.array([s, *d1]), hw)
++            b.x(s)
++        else:
++            hw = one(b)
++            zx(b, km.array([*d0, *d1]), hw)
++        debt = R.pop('escrow_h')
++        b.cz(debt[0], hw)
++        b.free(debt)
++        if ripple is not None:
++            control = one(b)
++            b.init_and(z18, hw, control)
++            t67.restore_escrow(b, control, D, heads[17], heads[19])
++            b.del_and(z18, hw, control)
++            free1(control)
++        else:
++            import terminal_guard
++            terminal_guard.apply(b, self.Tail, heads, N, D, hw, True)
++            s = one(b)
++            zx(b, d0, s)
+         Cw = one(b); b.x(s); zx(b, km.array([s, *D0]), Cw); b.x(s)
+         b.cx(Cw, s)
+         b.cx(hw, Cw); Cm = Cw
+@@ -238,15 +262,14 @@
+         rho = one(b); b.cx(s, rho); b.cx(C, rho)
+         b.cswap(rho, D0, D2); b.cswap(rho, d0, d1)
+         b.cx(C, rho); b.cx(s, rho); free1(rho)
+-        lin(b, D2, R_DEL); ccx_word(b, h, D2, D0); lin(b, D2, R_DELI)
+-        ccx_word(b, h, D2, D1)
++        t67.fanout(b, h, D2, D1, D0)
+         b.cx(h, C); b.cx(Cm, C); free1(C); b.ccx(s, Cm, h); free1(h)
+         # Keep both class flags across the narrowed ripple ladder.
+         from polarized_gf16_kernels import dependent_opt_w3 as dependent
+         dependent(b, D0, D1, d0, d1)
+         p0, p1 = D0, D1
+         if ripple is not None:   # C class: (p1, p0) = the lost head Q (c0, c1); after the ripple = P33
+-            ripple(km.array([*p1, *p0]))
++            ripple(km.array([*p1, *p0]), z18)
+         b.cz(R['mp0'], p0); b.free(R['mp0']); b.cz(R['mp1'], p1); b.free(R['mp1'])
+         sg = D2
+         xor_product(b, p1, d1, sg)
+@@ -255,13 +278,10 @@
+         ccx_word(b, z, d0, sg); ccx_word(b, z, sg, d0)
+         b.del_and(s,Cm,z); b.x(s); free1(z)
+         from polarized_gf16_kernels import divide_opt_retained as divide
+-        _u_sg = ci22(b, sg)
+-        b.swap(sg, _u_sg)
+-        _mret_sg = hmr_word(b, _u_sg)
+-        _ret_d = [deferred_scale(b, w, sg) for w in (d0, d1)]
+-        import multi_qphase
+-        multi_qphase.emit(b, sg, list(zip((d0, d1), _ret_d)))
+-        for _m in _ret_d: b.free(_m)
++        # F10 and F8 use the same u. Retain the norm through both payments.
++        witness = t67.invert_and_hold(b, sg)
++        pairs = [(w, deferred_scale(b, w, sg)) for w in (d0, d1)]
++        t67.pay_group(b, sg, witness, pairs)
+         for w, mq in ((d0, R['mq0']), (d1, R['mq1'])):
+             b.cz(mq, w); b.free(mq)
+         q0, q1 = d0, d1
+@@ -272,24 +292,13 @@
+         ccx_word(b, s, p1, q1)
+         lin(b, q0, R_SQRT)
+         assert [tuple(x) for x in (p0, p1, q0, q1, sg)] == [tuple(x) for x in (a, bw, eB, nB, dB)]
+-        v2, w2, Ui = q1, q0, sg
+-        # Inverse of F8. The original decision is still live.
+-        if b.num_allocated_qubits + 24 > 889:
+-            u = Ui
+-            mret = _mret_sg; pass  # old inverse mask folded into the joint u quotient phase
+-            ws = (v2, w2)
+-            retained = [deferred_scale(b, w, u) for w in ws]
+-            import multi_qphase
+-            multi_qphase.emit(b, u, list(zip(ws, retained)), mret)
+-            for m in retained: b.free(m)
+-            for w, m in zip(ws, (R['md2'], R['me2'])): b.cz(m, w); b.free(m)
+-        else:
+-            u = ci22(b, Ui)
+-            for w, md in ((v2, R['md2']), (w2, R['me2'])):
+-                m = deferred_scale(b, w, u); repay(b, w, Ui, m)
+-                b.cz(md, w); b.free(md)
+-            b.swap(Ui, u); Ui, u = u, Ui
+-            mu = hmr_word(b, Ui); pinv(b, u, mu); b.free(mu)
++        v2, w2, u = q1, q0, sg
++        pairs = [(w, deferred_scale(b, w, u)) for w in (v2, w2)]
++        t67.pay_group(b, u, witness, pairs)
++        t67.release(b, u, witness)
++        for w, m in zip((v2, w2), (R['md2'], R['me2'])):
++            b.cz(m, w)
++            b.free(m)
+         n2, d2, e2 = u, v2, w2
+         old_u=R.pop('original_F8_unit_mask');b.cz(old_u,u);b.free(old_u)
+         c0 = Cm
+@@ -300,22 +309,12 @@
+         xor_product(b, bw, nB, dB); lin(b, bw, R_SQRT)
+         S68, T, S69 = self.PB.reverse(b, heads, nB, dB, eB)
+         assert [tuple(x) for x in (S68, T, S69)] == [tuple(x) for x in (g['S68'], g['T'], g['S69'])]
+-        # inverse of F4
+-        if b.num_allocated_qubits + 24 > 889:
+-            U = ci22(b, T)
+-            b.swap(T, U); T, U = U, T
+-            mret = hmr_word(b, T); pass  # old inverse mask folded into the joint U quotient phase
+-            ws = (a, bw, S68, S69)
+-            retained = [deferred_scale(b, w, U) for w in ws]
+-            import multi_qphase
+-            multi_qphase.emit(b, U, list(zip(ws, retained)), mret)
+-            for m in retained: b.free(m)
+-        else:
+-            U = ci22(b, T)
+-            for w in (a, bw, S68, S69):
+-                m = deferred_scale(b, w, U); repay(b, w, T, m)
+-            b.swap(T, U); T, U = U, T
+-            mT = hmr_word(b, T); pinv(b, U, mT); b.free(mT)
++        # F4 has four simultaneous targets and one payment.
++        U = T
++        witness = t67.invert_and_hold(b, U)
++        pairs = [(w, deferred_scale(b, w, U)) for w in (a, bw, S68, S69)]
++        t67.pay_group(b, U, witness, pairs)
++        t67.release(b, U, witness)
+         previous=R.pop('original_F4_masks')
+         for j,(w,m) in enumerate(zip((U,a,bw,S68,S69),previous)):
+             if not (False and j==1):b.cz(w,m)
+diff --git a/terminal67.py b/terminal67.py
+new file mode 100644
+--- /dev/null
++++ b/terminal67.py
+@@ -0,0 +1,278 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Terminal return with ten retained coordinates and contracted phase masks.
++
++Uses the existing #55 GF64 lift, reduced17 and field arithmetic.  The 25
++products have a two-wire cut after the twelfth one.  The two released
++coordinates are paid in phase using the recovered word and the retained
++norm.  No external table, samples or oracle are needed.
++"""
++from functools import cache
++from itertools import combinations
++import kickmix as km
++from field_tensor import apply_linear, invert_binary_columns, parity_pivot
++from tower_inverse import (apply_inplace_linear as change, rows_from_columns,
++    kernel, norm_columns, quadratic_basis, init_norm, erase_norm)
++from quantum_reciprocal import xor_linear
++from neon_kernels import emit_mixed_terms, gf64_lift_data
++from reduced17 import reduced17
++from half_search import rowrep, rref, lin
++from scalar_inverse_phase import phase_inverse_six
++
++F = km.GF2Field(12)
++
++
++def extend(basis, candidates):
++    out = list(basis)
++    for x in candidates:
++        if rowrep(x, out) is None:
++            out.append(x)
++    return tuple(out)
++
++
++def coordinates(x, basis):
++    q = rowrep(x, basis)
++    assert q is not None
++    return q[0]
++
++
++def indices(bits):
++    while bits:
++        lo = bits & -bits
++        yield lo.bit_length() - 1
++        bits ^= lo
++
++
++def measure(b, q):
++    mask = b.alloc_bits(len(q))
++    b.hmr(q, mask)
++    return mask
++
++
++def vec(*words):
++    return km.array([x for word in words for x in word])
++
++
++@cache
++def plan():
++    ld = gf64_lift_data()
++    assert ld['raw_rank'] == 5
++    order = (*range(10), 11, 12, 10, 13, 14, *range(15, 25))
++    terms = [ld['pair_terms'][i] for i in order]
++    first, last = terms[:12], terms[12:]
++    # The five initial raw columns and first twelve products occupy ten
++    # directions. Choose coordinates that start with the actual raw wires.
++    raw = [apply_linear(ld['M_rows'], 1 << j) for j in range(5)]
++    out = extend(raw, (w for a, c, w in first))
++    assert len(out) == 10
++    units = tuple(1 << j for j in range(12))
++    out = extend(out, units)
++    to = invert_binary_columns(out)
++    cols = [apply_linear(to, x) for x in ld['lin_a_cols'] + ld['lin_b_cols']]
++    xspace = rref([m & 4095 for l, r, _ in last for m in (l, r)])
++    assert len(xspace) == 10
++    # z = conj(u) * N(z). Select four coordinates L of z and a
++    # right inverse G so that six columns of the two GF64 products
++    # lie in im G. The other columns are projected by I + G L.
++    products = [(a, d, w << sh) for sh in (0, 6) for a, d, w in kernel(6)]
++    for g0, g1 in combinations(range(10), 2):
++        G = extend((), (w for j, (_, _, w) in enumerate(products) if j // 3 in (g0, g1)))
++        if len(G) != 4:
++            continue
++        ev = extend((), (apply_linear(G, x) for x in xspace))
++        if len(ev) == 4:
++            break
++    else:
++        raise ArithmeticError('no projection')
++    dual = [apply_linear(G, x) for x in xspace]
++    L = tuple(lin(xspace, coordinates(1 << k, dual)) for k in range(4))
++    assert [apply_linear(L, x) for x in G] == [1, 2, 4, 8]
++    basis = extend(extend(L, xspace), units)
++    assert len(basis) == 12
++    # Remaining affine pieces in the last two coordinates use only xspace.
++    tail = [coordinates(row, basis[:10]) for row in rows_from_columns(cols)[10:]]
++    part1 = [(l, r, apply_linear(to, w)) for l, r, w in first]
++    assert all(w < 1024 for _, _, w in part1)
++
++    def convert(mask):
++        return coordinates(mask & 4095, basis[:10]) | ((mask >> 12) << 10)
++
++    part2 = [(convert(l), convert(r), apply_linear(to, w)) for l, r, w in last]
++    residues = [(a, d, w ^ lin(G, apply_linear(L, w)), i // 15)
++                for i, (a, d, w) in enumerate(products)]
++    assert sum(bool(w) for a, d, w, h in residues) == 24
++    return basis, G, cols, part1, tail, part2, rows_from_columns(out), residues
++
++
++def repay_coordinates(b, u, n, rows, masks):
++    """Return sign of measured rows of z, using z=conj(u)*n in tower basis."""
++    b.cx(u[6:], u[:6])
++    for sh in (0, 6):
++        for a, d, w in kernel(6):
++            coeff = apply_linear(rows, w << sh)
++            if not coeff:
++                continue
++            word = u[sh:sh+6]
++            l = parity_pivot(b, word, a)
++            r = parity_pivot(b, n, d)
++            for i in indices(coeff):
++                b.ccz(masks[i], l, r)
++            parity_pivot(b, n, d)
++            parity_pivot(b, word, a)
++    b.cx(u[6:], u[:6])
++    b.free(masks)
++
++
++def invert_and_hold(b, z):
++    """Write u=inv0(z) over z and retain N(z), Lz with 22 clean qubits."""
++    from tower_inverse import erase_norm
++    start = b.num_allocated_qubits
++    info = quadratic_basis(12)
++    ld = gf64_lift_data()
++    basis, G, cols, part1, tail, part2, mix, _ = plan()
++    change(b, z, info['to_tower'])
++    bank = b.alloc_qubits(11)
++    n = bank[:6]
++    for part, c in zip((z[:6], z[6:]), norm_columns(6, info['delta'])):
++        xor_linear(b, part, n, c)
++    emit_mixed_terms(b, z, bank, ld['norm_terms_r'])
++    v = reduced17(b, n)
++    acc = vec(bank[6:], b.alloc_qubits(5))
++    assert b.num_allocated_qubits == start + 22
++    xor_linear(b, z, acc, cols)
++    emit_mixed_terms(b, vec(z, v), acc, part1)
++    change(b, z, basis)
++    old2 = measure(b, z[10:])
++    xor_linear(b, z[:10], z[10:], [apply_linear(tail, 1 << j) for j in range(10)])
++    out = vec(acc, z[10:])
++    emit_mixed_terms(b, vec(z[:10], v), out, part2)
++    change(b, out, mix)
++    b.cx(out[6:], out[:6])
++    # At zero the two norm identities still hold.
++    erase_norm(b, out[:6], out[6:], v, info['delta'])
++    b.free(v)
++    repay_coordinates(b, out, n, basis[10:], old2)
++    old6 = measure(b, z[4:10])
++    repay_coordinates(b, out, n, basis[4:10], old6)
++    b.swap(z[:10], acc)
++    b.free(acc[4:])
++    change(b, z, info['from_tower'])
++    assert b.num_allocated_qubits == start + 10
++    return n, acc[:4]
++
++
++@cache
++def phase_columns(w):
++    alpha = apply_linear(quadratic_basis(12)['from_tower'], w)
++    return tuple(tuple(indices(F.mul(1 << j, alpha))) for j in range(12))
++
++
++def charge(b, p, w, pairs):
++    """p times the sign from w * (the measured multipliers)."""
++    mask = b.alloc_bits(1)
++    b.bit_store(mask, False)
++    for word, m in pairs:
++        for i, subset in enumerate(phase_columns(w)):
++            for j in subset:
++                b.cx(m[j], mask[0])
++            b.ccz(mask[0], p, word[i])
++            b.bit_store(mask, False)
++    b.free(mask)
++
++
++def pay_group(b, u, held, pairs):
++    """Apply the two masked z*word signs with 24 ANDs, including at z=0."""
++    n, kept = held
++    _, G, *_, residues = plan()
++    for p, w in zip(kept, G):
++        charge(b, p, w, pairs)
++    info = quadratic_basis(12)
++    change(b, u, info['to_tower'])
++    b.cx(u[6:], u[:6])
++    tmp = b.alloc_qubits(1)
++    for a, d, w, side in residues:
++        if w:
++            x = u[6*side:6*side+6]
++            l, r = parity_pivot(b, x, a), parity_pivot(b, n, d)
++            b.init_and(l, r, tmp[0])
++            charge(b, tmp[0], w, pairs)
++            b.del_and(l, r, tmp[0])
++            parity_pivot(b, n, d)
++            parity_pivot(b, x, a)
++    b.free(tmp)
++    b.cx(u[6:], u[:6])
++    change(b, u, info['from_tower'])
++    for _, m in pairs:
++        b.free(m)
++
++
++def release(b, u, held):
++    """Retire the two witnesses using N(z)=inv0(N(u))."""
++    n, kept = held
++    info = quadratic_basis(12)
++    change(b, u, info['to_tower'])
++    repay_coordinates(b, u, n, plan()[0][:4], measure(b, kept))
++    b.free(kept)
++    change(b, n, quadratic_basis(6)['to_tower'])
++    measured = measure(b, n)
++    b.free(n)
++    v = init_norm(b, u[:6], u[6:], info['delta'])
++    phase_inverse_six(b, v, measured)
++    b.free(measured)
++    erase_norm(b, u[:6], u[6:], v, info['delta'])
++    b.free(v)
++    change(b, u, info['from_tower'])
++
++
++def fanout(b, h, top, mid, low):
++    """Add h * top to mid and its delta multiple to low."""
++    from monic_forney import add_scaled
++    add_scaled(b, mid, low, 2048)
++    b.ccx(h, top, mid)
++    add_scaled(b, mid, low, 2048)
++
++
++def restore_escrow(b, control, d, x, y):
++    """On control, map A, X, Y to X, A+X+Y, A+X using three shears."""
++    from monic_forney import add_scaled
++    a = vec(d[0], d[2])
++    b.cx(d[1], d[0])
++    add_scaled(b, d[1], d[2], 2048)
++    b.ccx(control, y, a)
++    b.ccx(control, a, x)
++    b.cx(a, y)
++    b.ccx(control, x, a)
++    b.cx(a, y)
++    add_scaled(b, d[1], d[2], 2048)
++    b.cx(d[1], d[0])
++
++
++def zero20(b, word, z):
++    """XOR [word == 0] into z using 20 helpers and two measured triples."""
++    assert len(word) == 24
++    b.x(word)
++    triples = b.alloc_qubits(2)
++    for i, t in enumerate(triples):
++        x, y, a = word[3*i:3*i+3]
++        q = b.alloc_qubits(1)
++        b.init_and(x, y, q[0])
++        b.init_and(q[0], a, t)
++        b.del_and(x, y, q[0])
++        b.free(q)
++    tail = vec(triples, word[6:])
++    work = b.alloc_qubits(18)
++    b.init_and(tail[0], tail[1], work[0])
++    for i in range(1, 18):
++        b.init_and(work[i-1], tail[i+1], work[i])
++    b.ccx(work[-1], tail[-1], z)
++    for i in reversed(range(1, 18)):
++        b.del_and(work[i-1], tail[i+1], work[i])
++    b.del_and(tail[0], tail[1], work[0])
++    b.free(work)
++    mask = measure(b, triples)
++    b.free(triples)
++    for i, m in enumerate(mask):
++        b.push_condition(m)
++        b.ccz(*word[3*i:3*i+3])
++        b.pop_condition()
++    b.free(mask)
++    b.x(word)
+diff --git a/test_terminal67.py b/test_terminal67.py
+new file mode 100644
+--- /dev/null
++++ b/test_terminal67.py
+@@ -0,0 +1,137 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Isolated in-memory terminal tests. Uses no binary benchmark input."""
++import sys,os,resource,json
++from pathlib import Path
++import numpy as np
++import kickmix as km
++P=Path(__file__).resolve().parent
++import test_arithmetic as ta
++from quantum_reciprocal import bit_matrix
++import terminal67 as t
++F=km.GF2Field(12)
++def build(negative=False,single=False):
++    b=km.CircuitBuilder()
++    b.set_max_qubits(889)
++    z=b.create_quantum_register(12,'z')
++    ws=[b.create_quantum_register(12,f'w{i}')for i in range(4)]
++    rest=b.alloc_qubits(867-60)
++    data=t.invert_and_hold(b,z)
++    from tower_inverse import xor_product
++    for j in ((0,) if single else (0,2)):
++        pairs=[]
++        for w in (ws if single else ws[j:j+2]):
++            tmp=b.alloc_qubits(12)
++            xor_product(b,z,w,tmp)
++            b.swap(w,tmp)
++            m=t.measure(b,tmp);b.free(tmp)
++            pairs.append((w,m))
++        if negative and j==0:
++            b.x(pairs[0][1][0])
++        t.pay_group(b,z,data,pairs)
++    t.release(b,z,data)
++    assert b.num_allocated_qubits==867
++    c=b.finish_circuit()
++    assert c.num_qubits==889
++    return c,z,ws
++def run(negative=False,single=False):
++    c,z,ws=build(negative,single)
++    shots=65536 if not negative else 4096
++    vals=np.arange(shots)%4096
++    inv=np.array([F.invert(k) if k else 0 for k in range(4096)],dtype=np.int64)[vals]
++    rng=np.random.default_rng(6768)
++    inp=rng.integers(4096,size=(4,shots),dtype=np.int64)
++    inp[:,vals==0]=0
++    for i in range(shots//4096):
++        sl=slice(4096*i,4096*(i+1))
++        if i<12:inp[i%4,sl]=np.where(vals[sl]==0,0,1<<i)
++    sim=km.Simulator(batch_size=shots,seed=670,counting_operations=True)
++    sim.write_across_shots(z,bit_matrix(vals,12))
++    for w,x in zip(ws,inp):sim.write_across_shots(w,bit_matrix(x,12))
++    sim.do(c)
++    ve=(sim.read_across_shots(z)^bit_matrix(inv,12)).any(axis=0)
++    for w,x in zip(ws,inp):
++        want=np.fromiter((F.mul(int(i),int(v))for i,v in zip(inv,x)),dtype=np.int64)
++        ve|=(sim.read_across_shots(w)^bit_matrix(want,12)).any(axis=0)
++    pe=sim.read_phase_flipped_across_shots().reshape(-1)
++    se=np.zeros_like(pe)
++    for lo in range(60,889,32):
++        se|=sim.read_across_shots(km.array([km.q(i) for i in range(lo,min(lo+32,889))])).any(axis=0)
++    report=dict(name='F4_witness' if single else 'F8_witness',negative=negative,shots=shots,q=c.num_qubits,
++                static_T=c.operation_statistics().num_toffoli_like,
++                charged_sum=sim.operation_statistics().num_toffoli_like,
++                syndrome=int(ve.sum()),scratch=int(se.sum()),phase=int(pe.sum()))
++    print(report,flush=True)
++    assert not ve.any() and not se.any() and bool(pe.any())==negative
++    if negative: assert np.array_equal(pe,inp[0]%2==1)
++    return report
++
++def check_zero():
++    b=km.CircuitBuilder()
++    b.set_max_qubits(45)
++    x=b.create_quantum_register(24,'x')
++    z=b.create_quantum_register(1,'z')
++    t.zero20(b,x,z[0])
++    c=b.finish_circuit()
++    assert c.num_qubits==45 and c.operation_statistics().num_toffoli_like==25
++    batch=65536
++    scratch=km.array([km.q(i) for i in range(25,45)])
++    for i in range(256):
++        vals=np.arange(batch,dtype=np.int64)+(i<<16)
++        bits=bit_matrix(vals,24)
++        dirty=bit_matrix((vals>>3)^i,1)
++        sim=km.Simulator(batch_size=batch,seed=67300+i)
++        sim.write_across_shots(x,bits)
++        sim.write_across_shots(z,dirty)
++        sim.do(c)
++        assert np.array_equal(sim.read_across_shots(x),bits)
++        assert np.array_equal(sim.read_across_shots(z),dirty^(vals[None,:]==0))
++        assert not sim.read_across_shots(scratch).any()
++        assert not sim.read_phase_flipped_across_shots().any()
++    return dict(name='zero20',domain=1<<24,helpers=20,static_T=25,mean_T=24,
++                value_errors=0,phase_errors=0,scratch_errors=0)
++
++def check_escrow():
++    from monic_forney import add_scaled
++    b=km.CircuitBuilder()
++    ds=[b.create_quantum_register(12,'d'+str(i)) for i in range(3)]
++    x,y=[b.create_quantum_register(24,k) for k in ('x','y')]
++    flag=b.create_quantum_register(1,'flag')[0]
++    t.restore_escrow(b,flag,ds,x,y)
++    # Undo with the original selected map in reverse order.
++    b.cswap(flag,x,y)
++    b.ccx(flag,x[:12],ds[0])
++    b.ccx(flag,x[12:],ds[2])
++    b.ccx(flag,x,y)
++    b.cx(ds[1],ds[0])
++    add_scaled(b,ds[1],ds[2],2048)
++    b.ccx(flag,ds[0],x[:12])
++    b.ccx(flag,ds[2],x[12:])
++    b.cx(ds[1],ds[0])
++    add_scaled(b,ds[1],ds[2],2048)
++    t.fanout(b,flag,ds[2],ds[1],ds[0])
++    b.ccx(flag,ds[2],ds[1])
++    change=t.change
++    from tower_inverse import rows_from_columns
++    for a in (2048,F.invert(2048)):
++        change(b,ds[2],rows_from_columns([F.mul(a,1<<i) for i in range(12)]))
++        if a==2048:b.ccx(flag,ds[2],ds[0])
++    c=b.finish_circuit()
++    assert c.num_qubits==85 and c.operation_statistics().num_toffoli_like==72+96+12+24
++    q=km.array([km.q(i) for i in range(85)])
++    data=np.zeros((85,256),dtype=bool)
++    data[:84,:84]=data[:84,128:212]=np.eye(84,dtype=bool)
++    data[84,128:]=True
++    sim=km.Simulator(batch_size=256,seed=670)
++    sim.write_across_shots(q,data)
++    sim.do(c)
++    assert np.array_equal(sim.read_across_shots(q),data)
++    assert not sim.read_phase_flipped_across_shots().any()
++    return dict(name='escrow_and_fanout',control_branches=2,basis_inputs=84,
++                value_errors=0,phase_errors=0,static_T=72+12,reference_T=96+24)
++
++if __name__=='__main__':
++    data=[run(),run(single=True),run(True),check_escrow(),check_zero()]
++    print(data)
++    path=P/'receipts'/'terminal67.json'
++    path.parent.mkdir(exist_ok=True)
++    path.write_text(json.dumps(data,indent=2)+'\n')

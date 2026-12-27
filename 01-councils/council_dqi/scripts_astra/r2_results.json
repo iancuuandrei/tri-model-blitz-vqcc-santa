@@ -1,0 +1,658 @@
+{
+  "patchcheck": {
+    "diff_sha256": "2c8fc25f0a5878d9c7503e37b228120b919e85203052bc9d3c4e6188503c3e49",
+    "diff_applied": true,
+    "candidate_manifest_files": 529,
+    "source_byte_matches": 12,
+    "emitter_parsed": true,
+    "emitter_executed": false
+  },
+  "audit": {
+    "source_sha": "7ff5af6fe753b63a8f8d2bf8ace4601648c5c0135c677452fd42eb9558dc365a",
+    "measured_widths": {
+      "registers": [
+        0,
+        852,
+        840
+      ],
+      "mask_projection": [
+        840,
+        840,
+        840
+      ],
+      "geometry": [
+        840,
+        840,
+        840
+      ],
+      "extract": [
+        840,
+        889,
+        865
+      ],
+      "terminal": [
+        865,
+        889,
+        865
+      ],
+      "synthesis": [
+        865,
+        889,
+        865
+      ],
+      "converter": [
+        865,
+        889,
+        865
+      ],
+      "chien": [
+        865,
+        889,
+        865
+      ],
+      "converter_return": [
+        865,
+        889,
+        865
+      ],
+      "synthesis_return": [
+        865,
+        889,
+        865
+      ],
+      "terminal_return": [
+        865,
+        889,
+        865
+      ],
+      "extract_return": [
+        865,
+        889,
+        840
+      ],
+      "mask_restore": [
+        840,
+        840,
+        840
+      ]
+    },
+    "alignment7": {
+      "c": [
+        2407,
+        1119
+      ],
+      "t": [
+        2406,
+        1119
+      ],
+      "fully_split": 132
+    },
+    "standard_cost7": 1662,
+    "aligned_cost7": 1662,
+    "forward_node16_inv12_T": 128,
+    "early_flag_saving": 2,
+    "route": {
+      "cases": 16384,
+      "all_word_phase_errors": 0,
+      "all_zero_fallback_omission_errors": 329,
+      "stage_delta_per_call": {
+        "2": 62,
+        "4": 186
+      },
+      "absolute_charged_difference": 0,
+      "raw_calls": {
+        "converter_return stack_core.py:126/scalar 33": 248,
+        "converter_return stack_core.py:126/scalar 43": 54,
+        "terminal_return endnode.py:263/reverse 33": 124,
+        "terminal_return endnode.py:283/reverse 33": 124,
+        "terminal_return endnode.py:283/reverse 43": 27,
+        "terminal_return endnode.py:311/reverse 33": 248,
+        "terminal_return endnode.py:311/reverse 43": 27,
+        "extract_return polarized_gf16_kernels.py:1723/gf24_inverse_closed_231 33": 372
+      },
+      "emit_calls": 8,
+      "old": 1224,
+      "new": 604,
+      "raw_static_removed": 620
+    },
+    "padding_zero_constant": [
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34
+    ],
+    "padding_zero_tabulated_mass": 0.499997075427359,
+    "scan_widths": {
+      "889": {
+        "lanes": 14,
+        "checks": 255,
+        "static": 44031,
+        "cells": 16104
+      },
+      "888": {
+        "lanes": 13,
+        "checks": 240,
+        "static": 44046,
+        "cells": 16104
+      },
+      "885": {
+        "lanes": 10,
+        "checks": 195,
+        "static": 44091,
+        "cells": 16104
+      },
+      "884": {
+        "lanes": 9,
+        "checks": 180,
+        "static": 44106,
+        "cells": 16104
+      },
+      "883": {
+        "lanes": 8,
+        "checks": 165,
+        "static": 44121,
+        "cells": 16104
+      },
+      "877": {
+        "lanes": 2,
+        "checks": 61,
+        "static": 44225,
+        "cells": 16104
+      },
+      "875": {
+        "lanes": 0,
+        "checks": 0,
+        "static": 44286,
+        "cells": 16104
+      }
+    },
+    "projected_post_savings": 542,
+    "projected_T": 326036.20045572915,
+    "projected_B": 306.9559626886924,
+    "wide901": 311.4255654969737,
+    "pareto": {
+      "889": {
+        "flat": 306.9559626886924,
+        "delta_to_reference": 2788,
+        "delta_to_299": 8451,
+        "scan_adjusted_static_approximation": 306.9559626886924
+      },
+      "888": {
+        "flat": 306.26578648725297,
+        "delta_to_reference": 2059,
+        "delta_to_299": 7735,
+        "scan_adjusted_static_approximation": 306.27987690663247
+      },
+      "885": {
+        "flat": 304.1999186113631,
+        "delta_to_reference": -141,
+        "delta_to_299": 5574,
+        "scan_adjusted_static_approximation": 304.2559001100162
+      },
+      "884": {
+        "flat": 303.5128495622093,
+        "delta_to_reference": -879,
+        "delta_to_299": 4848,
+        "scan_adjusted_static_approximation": 303.5826683850435
+      },
+      "883": {
+        "flat": 302.82655730112685,
+        "delta_to_reference": -1620,
+        "delta_to_299": 4120,
+        "scan_adjusted_static_approximation": 302.91015044237616
+      },
+      "877": {
+        "flat": 298.72511628413173,
+        "delta_to_reference": -6119,
+        "delta_to_299": -300,
+        "scan_adjusted_static_approximation": 298.9028654803195
+      },
+      "895": {
+        "flat": 311.1133324468284,
+        "delta_to_reference": 7107,
+        "delta_to_299": 12695,
+        "scan_adjusted_static_approximation": null
+      },
+      "901": {
+        "flat": 315.2986665755347,
+        "delta_to_reference": 11341,
+        "delta_to_299": 16854,
+        "scan_adjusted_static_approximation": null
+      }
+    },
+    "old_kernels": {
+      "extract": {
+        "jointB": 13,
+        "K12": 125,
+        "L24": 136,
+        "endpoint": 19,
+        "aligned": 180,
+        "K6": 6
+      },
+      "terminal": {
+        "K12": 144
+      },
+      "synthesis": {
+        "K12": 660
+      },
+      "converter": {
+        "K12": 539,
+        "L24": 91,
+        "K6": 69,
+        "oldJet": 7
+      },
+      "converter_return": {
+        "L24": 116,
+        "K12": 510,
+        "K6": 152,
+        "phase subgroup": 258
+      },
+      "synthesis_return": {
+        "L24": 33,
+        "K12": 693,
+        "K6": 198
+      },
+      "terminal_return": {
+        "K6": 11,
+        "K12": 144,
+        "phase subgroup": 354
+      },
+      "extract_return": {
+        "K12": 120,
+        "K6": 139,
+        "L24": 140,
+        "endpoint": 20,
+        "aligned": 180,
+        "jointB": 13,
+        "phase subgroup": 252
+      }
+    },
+    "service_domains": 69632
+  },
+  "replay": {
+    "batch": 2048,
+    "paired_pivots": {
+      "per_macro": [
+        754,
+        1321,
+        1589,
+        1022
+      ],
+      "peak": 889,
+      "coefficients": 1130496
+    },
+    "hoist": {
+      "peak": 888,
+      "forward": 2100,
+      "reverse": 2100,
+      "coefficients": 393216
+    },
+    "hermite": {
+      "peak": 889,
+      "return_pre_trace": 726,
+      "coefficients": 331776
+    },
+    "tested_scope": "Patched Python functions on bit-sliced wires and an independent HMR coefficient per measured wire. Field, integer charge, and internal reciprocal contracts are modeled. No native build.",
+    "errors": 0
+  },
+  "tensors": {
+    "verified": [
+      256,
+      4096,
+      576,
+      576,
+      2304
+    ],
+    "sizes": [
+      12,
+      25,
+      172,
+      99,
+      225
+    ],
+    "files": {
+      "verify_all_breakthroughs.py": "59a6a4bbf6baaf986e260053011529f1c7d4450f50d4d0529f23b03e4ab411db",
+      "gf64_wron_best.txt": "ab18038e69300b6c634da11e867a1b146af5a972d91e4915bccfaa07ea6e1888",
+      "gf24_wron_best2.txt": "15c2a623e13534c24d986ba85393fff2905e5804606968b1b50d5cfa32be7cde"
+    },
+    "jb_coordinates": [
+      [
+        1,
+        0,
+        6,
+        24,
+        4224,
+        82376,
+        13990427,
+        22
+      ],
+      [
+        2,
+        0,
+        20,
+        24,
+        4230,
+        11972381,
+        612390,
+        22
+      ],
+      [
+        2,
+        1,
+        18,
+        24,
+        4138,
+        2536352,
+        12247430,
+        22
+      ],
+      [
+        3,
+        2,
+        350,
+        24,
+        4232,
+        9584616,
+        3332972,
+        22
+      ],
+      [
+        4,
+        2,
+        330,
+        24,
+        4140,
+        7620089,
+        1524003,
+        22
+      ],
+      [
+        4,
+        3,
+        20,
+        24,
+        4230,
+        11972381,
+        612390,
+        22
+      ],
+      [
+        5,
+        2,
+        278,
+        24,
+        4190,
+        496172,
+        13730014,
+        22
+      ],
+      [
+        5,
+        3,
+        72,
+        24,
+        4218,
+        1908477,
+        9554923,
+        22
+      ],
+      [
+        5,
+        4,
+        92,
+        24,
+        4178,
+        5982898,
+        2035880,
+        22
+      ],
+      [
+        6,
+        2,
+        344,
+        24,
+        4204,
+        10616397,
+        9699650,
+        22
+      ],
+      [
+        6,
+        3,
+        6,
+        24,
+        4224,
+        82376,
+        13990427,
+        22
+      ],
+      [
+        6,
+        4,
+        18,
+        24,
+        4138,
+        2536352,
+        12247430,
+        22
+      ],
+      [
+        6,
+        5,
+        78,
+        24,
+        4152,
+        5930711,
+        9244646,
+        22
+      ]
+    ],
+    "all_five_lifts": {
+      "8": 6188
+    },
+    "wr_lifts": {
+      "5x12": {
+        "rank": 60,
+        "missing": 8
+      },
+      "3x25": {
+        "rank": 75,
+        "missing": 6
+      }
+    },
+    "projected_wronskian_cost": {
+      "12": 90,
+      "24": 210
+    },
+    "dual12_missing_extension": 12,
+    "dual12_missing_high": 12,
+    "dual24_missing_av": 24,
+    "dual12_cut": {
+      "input": {
+        "max_per_rank": [
+          0,
+          1,
+          3,
+          5,
+          9
+        ],
+        "min_half_rank": 18
+      },
+      "output": {
+        "max_per_rank": [
+          0,
+          1,
+          3,
+          5,
+          9
+        ],
+        "min_half_rank": 18
+      },
+      "leaf_splits": 512,
+      "groups": 11,
+      "checked_subsets": 462,
+      "min_midpoint": 42,
+      "scratch_lower": 18
+    },
+    "dual24_cut": {
+      "input": {
+        "max_per_rank": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          9,
+          15
+        ],
+        "min_half_rank": 38
+      },
+      "output": {
+        "max_per_rank": [
+          0,
+          1,
+          3,
+          4,
+          6,
+          9,
+          15
+        ],
+        "min_half_rank": 38
+      },
+      "leaf_splits": 32768,
+      "groups": 15,
+      "checked_subsets": 6435,
+      "min_midpoint": 86,
+      "scratch_lower": 38
+    }
+  },
+  "jets": {
+    "jet153_basis": 2304,
+    "omitted_linear_mismatches": 576,
+    "dual_and_conjugate": 2048,
+    "regular_mask_sets": 2047,
+    "zero_source_value_probes": 1,
+    "omitted_tau_times_u_errors": 2046,
+    "phase_projection": 2048,
+    "forward_jet": {
+      "raw_ordinary": 336,
+      "lowered": 297,
+      "dual_with_separate_trace": 309
+    },
+    "before_trace": {
+      "baseline": 739,
+      "sequential": 726,
+      "conjugate": 763,
+      "optimistic_joint_norm_tau": 736,
+      "reentry_joint_norm_tau": 842
+    },
+    "node7": {
+      "cases": 2048,
+      "half_steps": 18432,
+      "omitted_exit_mismatches": 2048,
+      "errors": 0
+    },
+    "flag": {
+      "branches": 48,
+      "reverse_without_flag_errors": 12
+    },
+    "errors": 0
+  },
+  "polarized": {
+    "binary_21_12_6": false,
+    "ever_possible_dual_tuples": 90,
+    "integral_cases": [
+      {
+        "dual_5_6_10": [
+          0,
+          0,
+          0
+        ],
+        "quadratic_sum": 208
+      },
+      {
+        "dual_5_6_10": [
+          0,
+          0,
+          20
+        ],
+        "quadratic_sum": 176
+      },
+      {
+        "dual_5_6_10": [
+          0,
+          1,
+          14
+        ],
+        "quadratic_sum": 192
+      },
+      {
+        "dual_5_6_10": [
+          0,
+          2,
+          8
+        ],
+        "quadratic_sum": 208
+      },
+      {
+        "dual_5_6_10": [
+          0,
+          3,
+          2
+        ],
+        "quadratic_sum": 224
+      },
+      {
+        "dual_5_6_10": [
+          1,
+          0,
+          4
+        ],
+        "quadratic_sum": 224
+      }
+    ],
+    "cross_term_lower": 22
+  },
+  "source_script_hashes": {
+    "extract.py": "a7790f43198e68b13442549ef4af4145ec7ba79cc6ab63d10a49803eb95eff2d",
+    "field.py": "9991c9bc2cd4983a13a8e0377276a97f2a7503339c9c3664a710d8a9f47a7bb8",
+    "hermite.py": "bfa3fa613093a4ad8f562492df39963f481d30564bbf7417409178547710cd8a",
+    "ledger.py": "4ac6a76539fae2b4545b51d6a8a63f950a6d01aa0df2d88ceee2501bab48b7be",
+    "pivot.py": "11f10dead624c1c4a3f51693b50b9c36114641755802db1ff2f91db299512bf6",
+    "r2_audit.py": "7db631941558ab1eff01d2956214b8bf0eb9a10e69276a03a1d5b65fcbc35cc4",
+    "r2_early.py": "36e428ac91322604bd61805241d45024fa676bef50a70914d23caaec5fb4dd04",
+    "r2_floor.py": "27ffbf4ba06592cc9c7e8622aafdef45ea0212877ab7b1d70873da71045e63dd",
+    "r2_jets.py": "cd86973df3e102d5e584b2e7c3198249a2431abf7f10c300fd6e05fc0b4e4e45",
+    "r2_kernels.py": "bdd44044c5e8aae5955985800b6f9417eafaf7125a030f4909649cc168e9e7e2",
+    "r2_patch.py": "181197bd90914b868c3ca1a35a19fb724550f54c393a4a839cbd4eed797d7d00",
+    "r2_replay.py": "607a097f54fe62a0890de18469999bf3cc86406452e1523658d25a297196faf8",
+    "r2_route.py": "762f9bc4541c234cf0ee7ec9d94665a0f356bea297f3371abd74c798e5c73ca6",
+    "r2_verify.py": "ee02a75b4093c05b5106f178003954701bc5f7c166998289cbf5d54a2f467911",
+    "stream.py": "819d6cf37dfbdc9d981e2070219e494f00748ab257f4cf42967a6dc3f355c7a2",
+    "synthesis.py": "d82e1ad5ff44c7ba0161a3fbde6889a3c53d9561749f9ff2d936ed80b4613b1c",
+    "tensor_check.py": "4297cb6e24e4a81a883f30489f23f60acf65fd42a378abfad9cbe41fc3aca736",
+    "verify.py": "6a95868d1e142f6db292a057ffd947ebf77bd8e85a4b1364ec550cde326d84cf"
+  },
+  "peak_working_set_bytes": 66293760,
+  "process_limit_bytes": 180000000,
+  "raw_model": {
+    "extract": 55498,
+    "terminal": 6389,
+    "synthesis": 27720,
+    "converter": 42229,
+    "chien": 44031,
+    "converter_return": 47096,
+    "synthesis_return": 36102,
+    "terminal_return": 7462,
+    "extract_return": 60120
+  },
+  "model_totals": {
+    "raw": 326647,
+    "after_jets": 326332,
+    "if_terminal_repeats": 326307
+  }
+}

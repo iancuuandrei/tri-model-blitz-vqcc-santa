@@ -1,0 +1,38 @@
+Midpoint-reflection inverse-square-root circuit for VQCC Benchmark I
+SPDX-License-Identifier: Apache-2.0
+Copyright 2026 Midpoint reflection contributors
+
+The circuit, generators and analysis in this directory are distributed under
+the accompanying Apache License 2.0. The submission binary is standalone.
+
+This experiment uses the problem definition, gate semantics and scoring
+rules of Google's Verifiable Quantum Circuit Compilation competition.
+The original Kickmix Python extension and official verifier remain external.
+The reference verifier file read locally has SHA-256
+ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a.
+
+Conceptual background includes the non-restoring square-root and reciprocal
+circuits of the public VQCC entrants, notably Team ThemBones and the V30
+notebook by lijiancheng123. The integer recurrence notes in the public
+jakedamico-vqcc project helped distinguish the continued root from division.
+No gate sequence, angle table or compiled binary from those designs was
+included in this release. The vqk and manwithacat qhdl_alloutcome programs
+are external evaluation tools and are not redistributed here.
+
+Prefix compression modifications, 2026. Apache-2.0.
+The local invsqrt_astra_blitz_radical_sub45k archive supplied the earlier
+midpoint implementation. The files build.py, rev.py, kernel.cpp, exact.py,
+pack.py and proof.cpp are retained from it. The new implementation adds
+signed correction bounds, dynamic carry storage, compressed prefix
+coordinates, measured reconstruction, an explicit narrow permutation,
+native all-domain testing, an independently replayed gate trace and
+reproducible salt verification.
+
+The pruned base-four butterfly and the reflection centers and control
+parities follow the arithmetic in the local Apache-2.0
+invsqrt_astra_blitz_q36_fusion project. The streaming binary writer in
+nativepack.py adapts the independent encoder from the local Apache-2.0
+invsqrt_astra_blitz_q33_pebble project. Their notices are included as
+NOTICE-fusion.txt and NOTICE-encoder.txt. Descriptions of those upstream
+source trees apply to those projects. No external circuit binary or
+previously fitted angle vector was used in the synthesis here.

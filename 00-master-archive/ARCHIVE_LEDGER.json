@@ -1,0 +1,154 @@
+{
+  "updated_at": "2026-12-27T11:00:00+02:00",
+  "policy": {
+    "all_green_cash_eligible_only": true,
+    "guarded_npz_banned_for_cash": true,
+    "wsp_banned": true,
+    "kaggle_uploads_performed": 0,
+    "require_explicit_user_approval_before_upload": true
+  },
+  "vqcc_official_baselines": {
+    "invsqrt": 2076753.97,
+    "dqi": 24439494352200.0,
+    "dfthcsos": 3355599588.3155365
+  },
+  "certified_champions": {
+    "invsqrt": {
+      "agent": "Neon invsqrt Grand-Fusion #56",
+      "score_official_mean": 61334.6771,
+      "score_analytical": 61334.6901,
+      "qubits": 36,
+      "expected_toffoli": 1469.0,
+      "direct_t_eq": 0.25,
+      "rotations": 33,
+      "rotation_t_eq": 234.4914,
+      "official_salts_passed": 3,
+      "total_official_shots": 601622784,
+      "errors": 0,
+      "workspace": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_grandfusion56_q36",
+      "kmb_sha256": "6ddd2d5c2a4ff1de8b7fb9ba22262b86afc1540dd710cdf775a8225fa8d37010",
+      "source_zip_sha256": "92d4417e6de58bfeb8810750d24ce587e2279d70c5c1e1d3d2881cec36a0a75d"
+    },
+    "dqi": {
+      "agent": "Astra DQI Council5 Build #55-Clean",
+      "score_official_mean_B": 306.868280121,
+      "qubits": 889,
+      "static_toffoli": 326192,
+      "mean_toffoli_per_shot": 325943.067581,
+      "classical_bits": 97541,
+      "official_salts_passed": 3,
+      "official_shots": 307200,
+      "official_errors": 0,
+      "extra_native_caveat": "1/512000 value error on council5-55-C (inherited singular family, 5 shots captured for #63)",
+      "workspace": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_council5_build55_q889",
+      "kmb_sha256": "d504269242bcf1adac0a273559fffeb4d910abec948908c985bc45b881f30935",
+      "source_zip_sha256": "78150f52e86e1bb5cb3a18d8fab667d700d7fc1b48694cce0aff39761c69f387"
+    },
+    "dfthcsos": {
+      "agent": "Neon Chem 753092 Involution Compiler #61",
+      "score_official": 277677784.5,
+      "shape": [11, 127, 37],
+      "addresses": 1473,
+      "qubits": 405,
+      "ccx_per_pass": 4086,
+      "t_walk": 14611,
+      "t_nonloader": 6439,
+      "lambda_eff": 46.925204247,
+      "error_1_mHa": 19.0413,
+      "error_2_mHa": 19.8888,
+      "official_salts_passed": 3,
+      "official_shots_per_salt": 94272,
+      "mutations_rejected": "315/315",
+      "byte_identical_rebuild": "17/17",
+      "workspace": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_neon61_allgreen_753092_sub255m",
+      "best_zip_sha256": "e8388c65775d643bd3c914d21adec4389f6ef48cc75bda0a204f47141a4195b3",
+      "source_zip_sha256": "858eb78e2571cdcf6b2818d8ca54df26a0b4a031486fe13fc3820fcfccf142ad"
+    },
+    "santa_2026": {
+      "frontier_score": 123778,
+      "cleanroom_score": 134048,
+      "puzzles_verified": 1000,
+      "errors": 0,
+      "workspace": "D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_astra73_shared_dag_sub122k",
+      "frontier_sha256": "9f8bc3a5e904cd11d9376c00a76a5cc019f5e679a4e47f3763b4d2660558c2f0"
+    }
+  },
+  "pending_modular_patches": [
+    {
+      "id": "invsqrt_astra69",
+      "benchmark": "invsqrt",
+      "base": "invsqrt_neon_grandfusion56_q36",
+      "verified_native_score": 61050.7176,
+      "delta_pts": -283.96,
+      "exhaustive_pass": "3133452/3133452",
+      "official_salts_run": 0,
+      "patches": [
+        "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra69_main_ho_cubic_q36/exact-word.patch",
+        "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra69_main_ho_cubic_q36/tail5.patch"
+      ]
+    },
+    {
+      "id": "dqi_astra66",
+      "benchmark": "dqi",
+      "base": "dqi_astra_council5_build55_q889",
+      "delta_mean_T": -408.94,
+      "projected_score_B": 306.487,
+      "patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra66_s1_extract_hoist_q889/s1_patch.diff"
+    },
+    {
+      "id": "dqi_astra67",
+      "benchmark": "dqi",
+      "base": "dqi_astra_council5_build55_q889",
+      "delta_mean_T": -121.125,
+      "projected_score_B": 306.754,
+      "patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra67_s2_synth_terminal_q889/s2_terminal_patch.diff"
+    },
+    {
+      "id": "dqi_neon62_v6perm",
+      "benchmark": "dqi",
+      "base": "dqi_astra_council5_build55_q889",
+      "delta_static_T": -4,
+      "file": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_neon62_chien_order_and_inv6_q889/best_v6_perm.json"
+    }
+  ],
+  "active_subagents": [
+    {
+      "name": "Astra GPU #74 (V5-APEX Chemistry)",
+      "model": "gpt-6.3-astra/max",
+      "resource": "RTX 5050 GPU (exclusive)",
+      "workspace": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_v5apex_rtx5050_allgreen",
+      "threadId": "thread:delegated-task:command%3Amcp%3A7d11c1a8-3462-40f8-b259-37e9ad920206%3Adelegate-task%3Aastra-gpu74-femoco-v5apex-a1473-xo512-47followers-sub225m"
+    },
+    {
+      "name": "Astra DQI #63 (S3 Converter & Singular Fix)",
+      "model": "gpt-6.3-astra/max",
+      "resource": "CPU-only",
+      "workspace": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra63_s3_and_singular_q889",
+      "threadId": "thread:delegated-task:command%3Amcp%3A7d11c1a8-3462-40f8-b259-37e9ad920206%3Adelegate-task%3Aastra-dqi63-s3-converter-redesign-and-singular-fix-sub304b"
+    },
+    {
+      "name": "Neon invsqrt #64 (DD7 & F=23 Q=36)",
+      "model": "gemini-4-neon/xhigh",
+      "resource": "CPU-only",
+      "workspace": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon64_dd7_f23_q36",
+      "threadId": "thread:delegated-task:command%3Amcp%3A7d11c1a8-3462-40f8-b259-37e9ad920206%3Adelegate-task%3Aneon-invsqrt64-dd7-and-f23-q36-sub58500-architect"
+    },
+    {
+      "name": "Fable invsqrt #65 (NORM+FOLD+END Q=36)",
+      "model": "claude-fable-5-2/xhigh",
+      "resource": "CPU-only",
+      "workspace": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_fable65_norm_fold_end_q36",
+      "threadId": "thread:delegated-task:command%3Amcp%3A7d11c1a8-3462-40f8-b259-37e9ad920206%3Adelegate-task%3Afable-invsqrt65-norm-fold-end-q36-sub59k"
+    }
+  ],
+  "master_archive_files": [
+    "00_INDEX_AND_SCOREBOARD.md",
+    "01_CHEMISTRY_DFTHCSOS_BIBLE.md",
+    "02_DQI_BIBLE.md",
+    "03_INVSQRT_BIBLE.md",
+    "04_SANTA2026_BIBLE.md",
+    "05_BIBLIORAFT_ESECURI_SI_TEORII.md",
+    "06_SUBAGENT_PLAYBOOK_AND_RESUME.md",
+    "ARCHIVE_LEDGER.json"
+  ]
+}

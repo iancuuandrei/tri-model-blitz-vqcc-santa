@@ -1,0 +1,254 @@
+===============================================================================================
+SECTION 1: EXACT GOOGLE VQCC ROTATION-SYNTHESIS PRICING & POSITIONAL FLOORS (ALL 3,133,452 x)
+===============================================================================================
+max_x = 3,133,452, 1/sqrt(max_x) = 5.649219855084e-04, tol(max_x) = 3.367197427204e-11 turns (2^-34.790)
+
+1A. Ideal-margin rotation Tof-eq floor as a function of n_rot (margin = f * tol(max_x)):
+ n_rot | Tof-eq (f=1.0) | Tof-eq (f=0.5) | Tof-eq (f=0.1) | Tof-eq/rot (f=0.5) | Min Q*C_rot (Q=30)
+    19 |         124.87 |         127.53 |         133.71 |              6.699 |               3826
+    25 |         165.61 |         169.11 |         177.24 |              6.754 |               5073
+    31 |         206.65 |         210.99 |         221.06 |              6.798 |               6330
+    32 |         213.51 |         217.99 |         228.39 |              6.804 |               6540
+    33 |         220.38 |         225.00 |         235.73 |              6.811 |               6750
+    40 |         268.63 |         274.23 |         287.23 |              6.849 |               8227
+    50 |         337.97 |         344.97 |         361.23 |              6.894 |              10349
+    64 |         435.73 |         444.69 |         465.49 |              6.944 |              13341
+    80 |         548.20 |         559.40 |         585.41 |              6.989 |              16782
+   100 |         689.70 |         703.70 |         736.21 |              7.034 |              21111
+   150 |        1046.71 |        1067.71 |        1116.47 |              7.116 |              32031
+   200 |        1407.15 |        1435.15 |        1500.16 |              7.174 |              43054
+   300 |        2135.16 |        2177.16 |        2274.68 |              7.256 |              65315
+   500 |        3610.03 |        3680.03 |        3842.56 |              7.360 |             110401
+
+1B. Exhaustive Positional Binary Grid Floor across ALL 3,133,452 inputs:
+B_bits | n_rot | max(err/tol) | min_margin (turns) |          eps | Rot Tof-eq
+    33 |    30 |     1.728085 |      -2.451756e-11 |   0.0000e+00 |        inf
+    34 |    31 |     0.863743 |       4.589906e-12 |   4.6515e-13 |     219.12
+    35 |    32 |     0.432050 |       1.912596e-11 |   1.8777e-12 |     217.16
+    36 |    33 |     0.215981 |       2.640364e-11 |   2.5136e-12 |     222.00
+    37 |    34 |     0.107998 |       3.003820e-11 |   2.7755e-12 |     228.04
+    38 |    35 |     0.053971 |       3.186069e-11 |   2.8598e-12 |     234.53
+
+1C. Break-even Budget C = Tof + C_rot vs Q (for SOTA=58,597.44 and Target=50,000):
+   Q | C_max (<58,597) |  Tof_max (33r) | C_max (<50,000) | Tof_max (<50k,33r)
+  26 |         2253.75 |        2023.75 |         1923.08 |            1693.08
+  28 |         2092.77 |        1862.77 |         1785.71 |            1555.71
+  30 |         1953.25 |        1723.25 |         1666.67 |            1436.67
+  31 |         1890.24 |        1660.24 |         1612.90 |            1382.90
+  32 |         1831.17 |        1601.17 |         1562.50 |            1332.50
+  33 |         1775.68 |        1545.68 |         1515.15 |            1285.15
+  34 |         1723.45 |        1493.45 |         1470.59 |            1240.59
+  35 |         1674.21 |        1444.21 |         1428.57 |            1198.57
+  36 |         1627.71 |        1397.71 |         1388.89 |            1158.89
+
+===============================================================================================
+SECTION 2: EXACT WALSH-HADAMARD SPECTRUM OF 1/sqrt(m) & HO TERM (u^2 - u^3)
+===============================================================================================
+
+2A. Walsh spectrum of 1/sqrt(m) on [1, 2), B=8 bits (N=256):
+  Weight <= 1:     8 non-const terms | max rel err = 3.089e-02 (2^ -5.02) | 518285.02x tol
+  Weight <= 2:    36 non-const terms | max rel err = 3.947e-03 (2^ -7.99) | 66220.90x tol
+  Weight <= 3:    92 non-const terms | max rel err = 3.232e-04 (2^-11.60) |  5422.84x tol
+  Weight <= 4:   162 non-const terms | max rel err = 1.596e-05 (2^-15.94) |   267.78x tol
+  Weight <= 5:   218 non-const terms | max rel err = 4.450e-07 (2^-21.10) |     7.47x tol
+  Top-K sparse Walsh terms (excluding constant):
+    K=  10 (max_wt=2): rel_err=1.117e-02 (2^ -6.48, 187321.76x tol) | rot_cost_alone=   65.9 Tof-eq
+    K=  20 (max_wt=3): rel_err=3.423e-03 (2^ -8.19, 57430.05x tol) | rot_cost_alone=  134.4 Tof-eq
+    K=  32 (max_wt=3): rel_err=1.228e-03 (2^ -9.67, 20604.51x tol) | rot_cost_alone=  218.0 Tof-eq
+    K=  50 (max_wt=4): rel_err=3.694e-04 (2^-11.40,  6198.09x tol) | rot_cost_alone=  345.0 Tof-eq
+    K=  80 (max_wt=4): rel_err=7.334e-05 (2^-13.74,  1230.37x tol) | rot_cost_alone=  559.4 Tof-eq
+    K= 120 (max_wt=5): rel_err=1.062e-05 (2^-16.52,   178.22x tol) | rot_cost_alone=  848.8 Tof-eq
+    K= 200 (max_wt=6): rel_err=1.463e-07 (2^-22.70,     2.45x tol) | rot_cost_alone= 1435.1 Tof-eq
+
+2A. Walsh spectrum of 1/sqrt(m) on [1, 2), B=10 bits (N=1024):
+  Weight <= 1:    10 non-const terms | max rel err = 3.108e-02 (2^ -5.01) | 521398.40x tol
+  Weight <= 2:    55 non-const terms | max rel err = 4.013e-03 (2^ -7.96) | 67329.06x tol
+  Weight <= 3:   175 non-const terms | max rel err = 3.362e-04 (2^-11.54) |  5640.86x tol
+  Weight <= 4:   385 non-const terms | max rel err = 1.742e-05 (2^-15.81) |   292.19x tol
+  Weight <= 5:   637 non-const terms | max rel err = 5.372e-07 (2^-20.83) |     9.01x tol
+  Top-K sparse Walsh terms (excluding constant):
+    K=  10 (max_wt=2): rel_err=1.186e-02 (2^ -6.40, 199055.12x tol) | rot_cost_alone=   65.9 Tof-eq
+    K=  20 (max_wt=3): rel_err=4.143e-03 (2^ -7.92, 69505.54x tol) | rot_cost_alone=  134.4 Tof-eq
+    K=  32 (max_wt=3): rel_err=1.729e-03 (2^ -9.18, 29001.40x tol) | rot_cost_alone=  218.0 Tof-eq
+    K=  50 (max_wt=4): rel_err=6.575e-04 (2^-10.57, 11030.56x tol) | rot_cost_alone=  345.0 Tof-eq
+    K=  80 (max_wt=4): rel_err=1.983e-04 (2^-12.30,  3326.95x tol) | rot_cost_alone=  559.4 Tof-eq
+    K= 120 (max_wt=5): rel_err=5.963e-05 (2^-14.03,  1000.36x tol) | rot_cost_alone=  848.8 Tof-eq
+    K= 200 (max_wt=5): rel_err=9.672e-06 (2^-16.66,   162.28x tol) | rot_cost_alone= 1435.1 Tof-eq
+    K= 400 (max_wt=6): rel_err=3.086e-07 (2^-21.63,     5.18x tol) | rot_cost_alone= 2926.0 Tof-eq
+    K= 800 (max_wt=8): rel_err=3.626e-10 (2^-31.36,     0.01x tol) | rot_cost_alone= 5963.8 Tof-eq
+
+2A. Walsh spectrum of 1/sqrt(m) on [1, 2), B=12 bits (N=4096):
+  Weight <= 1:    12 non-const terms | max rel err = 3.112e-02 (2^ -5.01) | 522176.19x tol
+  Weight <= 2:    78 non-const terms | max rel err = 4.030e-03 (2^ -7.96) | 67607.02x tol
+  Weight <= 3:   298 non-const terms | max rel err = 3.395e-04 (2^-11.52) |  5696.04x tol
+  Weight <= 4:   793 non-const terms | max rel err = 1.779e-05 (2^-15.78) |   298.49x tol
+  Weight <= 5:  1585 non-const terms | max rel err = 5.619e-07 (2^-20.76) |     9.43x tol
+  Top-K sparse Walsh terms (excluding constant):
+    K=  10 (max_wt=2): rel_err=1.204e-02 (2^ -6.38, 201985.90x tol) | rot_cost_alone=   65.9 Tof-eq
+    K=  20 (max_wt=3): rel_err=4.323e-03 (2^ -7.85, 72521.71x tol) | rot_cost_alone=  134.4 Tof-eq
+    K=  32 (max_wt=3): rel_err=1.910e-03 (2^ -9.03, 32046.31x tol) | rot_cost_alone=  218.0 Tof-eq
+    K=  50 (max_wt=4): rel_err=8.039e-04 (2^-10.28, 13486.66x tol) | rot_cost_alone=  345.0 Tof-eq
+    K=  80 (max_wt=4): rel_err=2.791e-04 (2^-11.81,  4681.90x tol) | rot_cost_alone=  559.4 Tof-eq
+    K= 120 (max_wt=5): rel_err=1.008e-04 (2^-13.28,  1690.45x tol) | rot_cost_alone=  848.8 Tof-eq
+    K= 200 (max_wt=5): rel_err=2.300e-05 (2^-15.41,   385.92x tol) | rot_cost_alone= 1435.1 Tof-eq
+    K= 400 (max_wt=6): rel_err=2.102e-06 (2^-18.86,    35.27x tol) | rot_cost_alone= 2926.0 Tof-eq
+    K= 800 (max_wt=7): rel_err=9.424e-08 (2^-23.34,     1.58x tol) | rot_cost_alone= 5963.8 Tof-eq
+
+2A. Walsh spectrum of 1/sqrt(m) on [1, 2), B=14 bits (N=16384):
+  Weight <= 1:    14 non-const terms | max rel err = 3.114e-02 (2^ -5.01) | 522370.61x tol
+  Weight <= 2:   105 non-const terms | max rel err = 4.034e-03 (2^ -7.95) | 67676.57x tol
+  Weight <= 3:   469 non-const terms | max rel err = 3.403e-04 (2^-11.52) |  5709.88x tol
+  Weight <= 4:  1470 non-const terms | max rel err = 1.789e-05 (2^-15.77) |   300.08x tol
+  Weight <= 5:  3472 non-const terms | max rel err = 5.682e-07 (2^-20.75) |     9.53x tol
+  Top-K sparse Walsh terms (excluding constant):
+    K=  10 (max_wt=2): rel_err=1.208e-02 (2^ -6.37, 202718.43x tol) | rot_cost_alone=   65.9 Tof-eq
+    K=  20 (max_wt=3): rel_err=4.368e-03 (2^ -7.84, 73275.58x tol) | rot_cost_alone=  134.4 Tof-eq
+    K=  32 (max_wt=3): rel_err=1.955e-03 (2^ -9.00, 32807.37x tol) | rot_cost_alone=  218.0 Tof-eq
+    K=  50 (max_wt=4): rel_err=8.495e-04 (2^-10.20, 14251.49x tol) | rot_cost_alone=  345.0 Tof-eq
+    K=  80 (max_wt=4): rel_err=3.159e-04 (2^-11.63,  5299.32x tol) | rot_cost_alone=  559.4 Tof-eq
+    K= 120 (max_wt=5): rel_err=1.222e-04 (2^-13.00,  2050.37x tol) | rot_cost_alone=  848.8 Tof-eq
+    K= 200 (max_wt=5): rel_err=3.175e-05 (2^-14.94,   532.66x tol) | rot_cost_alone= 1435.1 Tof-eq
+    K= 400 (max_wt=6): rel_err=4.001e-06 (2^-17.93,    67.12x tol) | rot_cost_alone= 2926.0 Tof-eq
+    K= 800 (max_wt=7): rel_err=3.328e-07 (2^-21.52,     5.58x tol) | rot_cost_alone= 5963.8 Tof-eq
+
+2A. Walsh spectrum of 1/sqrt(m) on [1, 4), B=8 bits (N=256):
+  Weight <= 1:     8 non-const terms | max rel err = 1.251e-01 (2^ -3.00) | 2098903.17x tol
+  Weight <= 2:    36 non-const terms | max rel err = 3.358e-02 (2^ -4.90) | 563410.24x tol
+  Weight <= 3:    92 non-const terms | max rel err = 5.848e-03 (2^ -7.42) | 98118.19x tol
+  Weight <= 4:   162 non-const terms | max rel err = 6.269e-04 (2^-10.64) | 10518.35x tol
+  Weight <= 5:   218 non-const terms | max rel err = 3.895e-05 (2^-14.65) |   653.43x tol
+  Top-K sparse Walsh terms (excluding constant):
+    K=  10 (max_wt=3): rel_err=4.631e-02 (2^ -4.43, 776923.33x tol) | rot_cost_alone=   65.9 Tof-eq
+    K=  20 (max_wt=3): rel_err=1.939e-02 (2^ -5.69, 325371.78x tol) | rot_cost_alone=  134.4 Tof-eq
+    K=  32 (max_wt=4): rel_err=8.968e-03 (2^ -6.80, 150451.98x tol) | rot_cost_alone=  218.0 Tof-eq
+    K=  50 (max_wt=4): rel_err=3.607e-03 (2^ -8.11, 60522.35x tol) | rot_cost_alone=  345.0 Tof-eq
+    K=  80 (max_wt=5): rel_err=1.013e-03 (2^ -9.95, 17001.26x tol) | rot_cost_alone=  559.4 Tof-eq
+    K= 120 (max_wt=5): rel_err=2.289e-04 (2^-12.09,  3840.60x tol) | rot_cost_alone=  848.8 Tof-eq
+    K= 200 (max_wt=6): rel_err=7.642e-06 (2^-17.00,   128.21x tol) | rot_cost_alone= 1435.1 Tof-eq
+
+2A. Walsh spectrum of 1/sqrt(m) on [1, 4), B=10 bits (N=1024):
+  Weight <= 1:    10 non-const terms | max rel err = 1.255e-01 (2^ -2.99) | 2105515.66x tol
+  Weight <= 2:    55 non-const terms | max rel err = 3.401e-02 (2^ -4.88) | 570670.25x tol
+  Weight <= 3:   175 non-const terms | max rel err = 6.057e-03 (2^ -7.37) | 101626.78x tol
+  Weight <= 4:   385 non-const terms | max rel err = 6.811e-04 (2^-10.52) | 11427.73x tol
+  Weight <= 5:   637 non-const terms | max rel err = 4.683e-05 (2^-14.38) |   785.61x tol
+  Top-K sparse Walsh terms (excluding constant):
+    K=  10 (max_wt=3): rel_err=4.817e-02 (2^ -4.38, 808164.56x tol) | rot_cost_alone=   65.9 Tof-eq
+    K=  20 (max_wt=3): rel_err=2.142e-02 (2^ -5.54, 359382.43x tol) | rot_cost_alone=  134.4 Tof-eq
+    K=  32 (max_wt=4): rel_err=1.107e-02 (2^ -6.50, 185751.53x tol) | rot_cost_alone=  218.0 Tof-eq
+    K=  50 (max_wt=4): rel_err=5.290e-03 (2^ -7.56, 88758.67x tol) | rot_cost_alone=  345.0 Tof-eq
+    K=  80 (max_wt=5): rel_err=2.100e-03 (2^ -8.90, 35226.11x tol) | rot_cost_alone=  559.4 Tof-eq
+    K= 120 (max_wt=5): rel_err=8.152e-04 (2^-10.26, 13676.93x tol) | rot_cost_alone=  848.8 Tof-eq
+    K= 200 (max_wt=6): rel_err=1.909e-04 (2^-12.35,  3202.86x tol) | rot_cost_alone= 1435.1 Tof-eq
+    K= 400 (max_wt=7): rel_err=1.210e-05 (2^-16.33,   202.99x tol) | rot_cost_alone= 2926.0 Tof-eq
+    K= 800 (max_wt=8): rel_err=4.832e-08 (2^-24.30,     0.81x tol) | rot_cost_alone= 5963.8 Tof-eq
+
+2A. Walsh spectrum of 1/sqrt(m) on [1, 4), B=12 bits (N=4096):
+  Weight <= 1:    12 non-const terms | max rel err = 1.256e-01 (2^ -2.99) | 2107157.49x tol
+  Weight <= 2:    78 non-const terms | max rel err = 3.412e-02 (2^ -4.87) | 572481.14x tol
+  Weight <= 3:   298 non-const terms | max rel err = 6.110e-03 (2^ -7.35) | 102510.13x tol
+  Weight <= 4:   793 non-const terms | max rel err = 6.951e-04 (2^-10.49) | 11661.21x tol
+  Weight <= 5:  1585 non-const terms | max rel err = 4.893e-05 (2^-14.32) |   820.94x tol
+  Top-K sparse Walsh terms (excluding constant):
+    K=  10 (max_wt=3): rel_err=4.863e-02 (2^ -4.36, 815956.02x tol) | rot_cost_alone=   65.9 Tof-eq
+    K=  20 (max_wt=3): rel_err=2.193e-02 (2^ -5.51, 367863.46x tol) | rot_cost_alone=  134.4 Tof-eq
+    K=  32 (max_wt=4): rel_err=1.160e-02 (2^ -6.43, 194553.31x tol) | rot_cost_alone=  218.0 Tof-eq
+    K=  50 (max_wt=4): rel_err=5.826e-03 (2^ -7.42, 97747.82x tol) | rot_cost_alone=  345.0 Tof-eq
+    K=  80 (max_wt=5): rel_err=2.576e-03 (2^ -8.60, 43219.08x tol) | rot_cost_alone=  559.4 Tof-eq
+    K= 120 (max_wt=5): rel_err=1.148e-03 (2^ -9.77, 19253.79x tol) | rot_cost_alone=  848.8 Tof-eq
+    K= 200 (max_wt=6): rel_err=3.540e-04 (2^-11.46,  5939.27x tol) | rot_cost_alone= 1435.1 Tof-eq
+    K= 400 (max_wt=6): rel_err=5.088e-05 (2^-14.26,   853.68x tol) | rot_cost_alone= 2926.0 Tof-eq
+    K= 800 (max_wt=7): rel_err=4.058e-06 (2^-17.91,    68.08x tol) | rot_cost_alone= 5963.8 Tof-eq
+
+2A. Walsh spectrum of 1/sqrt(m) on [1, 4), B=14 bits (N=16384):
+  Weight <= 1:    14 non-const terms | max rel err = 1.256e-01 (2^ -2.99) | 2107567.25x tol
+  Weight <= 2:   105 non-const terms | max rel err = 3.415e-02 (2^ -4.87) | 572933.59x tol
+  Weight <= 3:   469 non-const terms | max rel err = 6.123e-03 (2^ -7.35) | 102731.35x tol
+  Weight <= 4:  1470 non-const terms | max rel err = 6.986e-04 (2^-10.48) | 11719.96x tol
+  Weight <= 5:  3472 non-const terms | max rel err = 4.947e-05 (2^-14.30) |   829.92x tol
+  Top-K sparse Walsh terms (excluding constant):
+    K=  10 (max_wt=3): rel_err=4.875e-02 (2^ -4.36, 817902.70x tol) | rot_cost_alone=   65.9 Tof-eq
+    K=  20 (max_wt=3): rel_err=2.205e-02 (2^ -5.50, 369982.37x tol) | rot_cost_alone=  134.4 Tof-eq
+    K=  32 (max_wt=4): rel_err=1.173e-02 (2^ -6.41, 196752.31x tol) | rot_cost_alone=  218.0 Tof-eq
+    K=  50 (max_wt=4): rel_err=5.960e-03 (2^ -7.39, 99993.60x tol) | rot_cost_alone=  345.0 Tof-eq
+    K=  80 (max_wt=5): rel_err=2.712e-03 (2^ -8.53, 45494.81x tol) | rot_cost_alone=  559.4 Tof-eq
+    K= 120 (max_wt=5): rel_err=1.273e-03 (2^ -9.62, 21363.80x tol) | rot_cost_alone=  848.8 Tof-eq
+    K= 200 (max_wt=6): rel_err=4.379e-04 (2^-11.16,  7346.04x tol) | rot_cost_alone= 1435.1 Tof-eq
+    K= 400 (max_wt=6): rel_err=7.979e-05 (2^-13.61,  1338.71x tol) | rot_cost_alone= 2926.0 Tof-eq
+    K= 800 (max_wt=7): rel_err=1.030e-05 (2^-16.57,   172.88x tol) | rot_cost_alone= 5963.8 Tof-eq
+
+2B. Joint Walsh spectrum of 2^k / sqrt(m) on (k: 3 bits [0..7], m: 10 bits on [1, 4)) -> 13 bits (N=8192):
+  Joint (k=3b, m=10b) Top-  32 Walsh terms: max(|err|/tol) = 17688913.64x tol | rot_cost =    221.4 Tof-eq
+  Joint (k=3b, m=10b) Top-  64 Walsh terms: max(|err|/tol) = 11327904.53x tol | rot_cost =    451.4 Tof-eq
+  Joint (k=3b, m=10b) Top- 128 Walsh terms: max(|err|/tol) = 6460435.70x tol | rot_cost =    920.5 Tof-eq
+  Joint (k=3b, m=10b) Top- 256 Walsh terms: max(|err|/tol) = 1598504.59x tol | rot_cost =   1876.6 Tof-eq
+  Joint (k=3b, m=10b) Top- 512 Walsh terms: max(|err|/tol) =  509561.33x tol | rot_cost =   3824.7 Tof-eq
+  Joint (k=3b, m=10b) Top-1024 Walsh terms: max(|err|/tol) =   90103.34x tol | rot_cost =   7792.4 Tof-eq
+  Joint (k=3b, m=10b) Top-2048 Walsh terms: max(|err|/tol) =    8988.57x tol | rot_cost =  15871.3 Tof-eq
+
+2C. Walsh spectrum of HO phase term (2^k / (4d)) * (u^2 - u^3), where |u| <= 2^-8:
+  Unscaled (u^2 - u^3) on 8-bit signed u in [-2^-8, 2^-8) (tol = 2^-24 = 5.96e-8):
+    K= 4 (max_wt=2): max_err=2.602e-06 (43.654x tol)
+    K= 8 (max_wt=2): max_err=1.171e-06 (19.653x tol)
+    K=12 (max_wt=2): max_err=5.753e-07 ( 9.653x tol)
+    K=16 (max_wt=2): max_err=3.220e-07 ( 5.403x tol)
+    K=20 (max_wt=2): max_err=1.600e-07 ( 2.684x tol)
+    K=28 (max_wt=2): max_err=3.729e-08 ( 0.626x tol)
+    K=36 (max_wt=3): max_err=9.816e-09 ( 0.165x tol)
+    K=48 (max_wt=3): max_err=1.725e-09 ( 0.029x tol)
+  Joint HO phase (2^k / (4d))*(u^2 - u^3) on (k:3b, Q:7b, u_top:6b) -> 16 bits (N=65536):
+    Joint HO Top-  16 Walsh terms: max(|err|/tol) = 811.009x tol | rot_cost =   108.6 Tof-eq
+    Joint HO Top-  32 Walsh terms: max(|err|/tol) = 1070.612x tol | rot_cost =   221.4 Tof-eq
+    Joint HO Top-  64 Walsh terms: max(|err|/tol) = 584.121x tol | rot_cost =   451.4 Tof-eq
+    Joint HO Top- 128 Walsh terms: max(|err|/tol) = 380.591x tol | rot_cost =   920.5 Tof-eq
+    Joint HO Top- 256 Walsh terms: max(|err|/tol) = 235.639x tol | rot_cost =  1876.6 Tof-eq
+    Joint HO Top- 512 Walsh terms: max(|err|/tol) = 146.153x tol | rot_cost =  3824.7 Tof-eq
+    Joint HO Top-1024 Walsh terms: max(|err|/tol) =  40.007x tol | rot_cost =  7792.4 Tof-eq
+  Unshifted (1/(4d))*(u^2 - u^3) on (Q:7b, u_top:6b) -> 13 bits (even BEFORE k-scaling!):
+    Unshifted HO Top-  8 Walsh terms: max(|err|/tol) =  79.694x tol
+    Unshifted HO Top- 16 Walsh terms: max(|err|/tol) =  52.718x tol
+    Unshifted HO Top- 32 Walsh terms: max(|err|/tol) =  30.395x tol
+    Unshifted HO Top- 64 Walsh terms: max(|err|/tol) =  15.491x tol
+    Unshifted HO Top-128 Walsh terms: max(|err|/tol) =   6.534x tol
+    Unshifted HO Top-256 Walsh terms: max(|err|/tol) =   2.221x tol
+
+===============================================================================================
+SECTION 3: DIRECT PHASE-POLYNOMIAL & CARRY-SAVE KICKBACK PARETO (Q = 26..34)
+===============================================================================================
+
+3A. Exact Minimax Piecewise Polynomials on [1, 4) (3 * 2^(b-2) uniform segments):
+deg |  b | N_seg | r_bits | max_rel_err |  err/tol | w_c0 w_c1 w_c2 w_c3 | Direct_Prod_Rots | Rot_Tof_Eq
+  1 | 10 |   768 |     12 |   7.129e-07 |  11.9611 |   26   17    0    0 |               57 |      394.7
+  2 |  7 |    96 |     15 |   2.862e-07 |   4.8012 |   26   20   14    0 |               81 |      566.6
+  2 |  8 |   192 |     14 |   3.650e-08 |   0.6124 |   26   19   12    0 |               78 |      545.0
+  2 |  9 |   384 |     13 |   4.609e-09 |   0.0773 |   26   18   10    0 |               75 |      523.5
+  2 | 10 |   768 |     12 |   5.791e-10 |   0.0097 |   26   17    8    0 |               72 |      502.0
+  3 |  5 |    24 |     17 |   4.204e-07 |   7.0537 |   26   22   18   14 |              108 |      761.7
+  3 |  6 |    48 |     16 |   2.920e-08 |   0.4899 |   26   21   16   11 |              102 |      718.2
+  3 |  7 |    96 |     15 |   1.927e-09 |   0.0323 |   26   20   14    8 |               96 |      674.8
+
+3B. Exact Qubit & Toffoli Accounting for Carry-Save / Bit-Serial Phase Kickback:
+  Suppose we keep n (22q) + k (3q) = 25q intact and use a = Q - 25 clean ancillas:
+  - To stay at ~33 rotations (230 Tof-eq), bit Y_m of sum c0 + c1*d + c2*d^2 must be
+    routed by k in [0..7] BEFORE applying Z_POW(2^-w). Routing requires either:
+      (i) Holding an 8-bit sliding window of Y_{m..m+7} + 4-bit carry = 12 ancillas -> Q = 37, OR
+     (ii) Computing bit Y_{w+k} on demand for each w=4..36 (33 slots): requires carry C_{w+k}
+          from LSB to w+k! Without storing carries, recomputing C_{w+k} from LSB for each w
+          multiplies work by O(L) = 13x (or O(sqrt(L)) with spooky pebbling checkpoints).
+  - Even MORE decisively, look at the forward+undo partial-product count for deg=2 (b=8, N=192):
+    c1(s)*delta has w1=19, r=14 -> 19*14/2 = 133 partial products (each needs c1_p(s) live!).
+    Without holding c1(s) (19 qubits -> Q >= 25+19 = 44!), you must re-evaluate QROM(s) per
+    bit/chunk of c1(s): 4 chunks x 192 QROM = 768 Tof JUST for c1 QROM, plus 4x192=768 for c0,
+    plus ~400 for partial products & carries, plus undo -> > 2,500 Toffolis!
+  - CONCLUSION FOR PARADIGM 1 (keeping n=22 intact): Holding n intact leaves ONLY (Q - 25) ancillas.
+    At Q <= 34 (<= 9 ancillas), you cannot hold c0, c1, or Y; chunked QROM + separate phase streams
+    explodes BOTH rotations (+250..+450 Tof-eq) AND QROM/pebbling Toffolis (> 1,800 Tof) -> Score > 68,000.
+
+===============================================================================================
+SECTION 4: HYBRID WALSH PARITY FEATURES + HI-GHS MINIMAX LP CHECK
+===============================================================================================
+4A. Linear 1/(4d)*(1 - u) WITHOUT HO on k=0 ([2^20, MAX_X]): max(|err|/tol) = 254.01x tol!
+  LP [u_5b weight<=2 parities (15 features)]: k=0 max(|err|/tol) = 254.012x tol (rot cost = 15 x 7.1 = 106 Tof-eq, BEFORE k-scaling!)
+  LP [u_5b wt<=2 + cross(q_top3, u_5b wt<=2) (60 features)]: k=0 max(|err|/tol) = 254.012x tol (rot cost = 60 x 7.1 = 426 Tof-eq, BEFORE k-scaling!)
+
+Completed in 2.53s.

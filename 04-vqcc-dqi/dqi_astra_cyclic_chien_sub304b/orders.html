@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#202938);font-family:var(--font-sans,system-ui,sans-serif);font-size:13px;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h3{font-size:15px;line-height:1.35;margin:0;font-weight:650;letter-spacing:-.02em}
+.controls{display:flex;align-items:center;gap:3px;white-space:nowrap;color:var(--muted-foreground,#788497);font-size:12px}
+button{color:var(--foreground,#202938);font:inherit;line-height:1.25;border:1px solid var(--border,#bfc9d3);padding:4px 8px;background:transparent;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--foreground,#202938);color:var(--background,#fff);border-color:transparent}
+button:focus-visible{outline:2px solid var(--ring,#018db0);outline-offset:1px}
+.chart{margin:12px 0 0}
+.row{height:30px;display:grid;align-items:center;gap:12px;grid-template-columns:125px 1fr 30px}
+.track{height:13px;background:var(--muted,#dfe5ec);border-radius:3px;overflow:hidden}
+.bar{height:13px;background:var(--chart-2,#557caa);border-radius:3px;opacity:.62;transition:width .22s}
+.row:first-child .bar{background:var(--chart-1,#008a73);opacity:1}
+.row:first-child{font-weight:650}
+.val{text-align:right;font-size:13px}
+p{margin:9px 0 0;color:var(--muted-foreground,#68798c);font-size:12px;line-height:1.45}
+@media(max-width:500px){.row{grid-template-columns:108px 1fr 27px;gap:8px;font-size:12px}.val{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style></head>
+<body><main><header><h3>Trace checks by scan order</h3><div class="controls" role="group" aria-label="Parity wires">Parity wires &nbsp;<button aria-pressed="true" data-i="0">14</button><button aria-pressed="false" data-i="1">20</button><button aria-pressed="false" data-i="2">25</button></div></header>
+<div id="chart" class="chart" aria-live="polite"></div>
+<p>The scale runs from 0 to 406 checks across 4,026 points, before zero-mask adjustments. Only the 14-wire schedule was emitted and scored.</p>
+</main><script>
+const data=[['Additive FFT',241,331,406],['315-point cosets',182,260,319],['455-point cosets',126,180,225],['117-point cosets',114,160,195],['273-point cosets',101,143,178],['195-point cosets',97,133,163],['Cyclic powers',84,120,150]];
+const el=document.querySelector('#chart'), buttons=document.querySelectorAll('button');
+data.forEach((v,i)=>{const a=document.createElement('div');a.className='row';a.innerHTML='<span>'+v[0]+'</span><div class="track"><div class="bar"></div></div><b class="val"></b>';el.appendChild(a)});
+function set(j){
+Array.from(el.children).forEach((a,i)=>{a.querySelector('.bar').style.width=(data[i][1+j]*100/data[0][3])+'%';a.querySelector('.val').textContent=data[i][j+1]});
+buttons.forEach(b=>b.setAttribute('aria-pressed', Number(b.dataset.i)===j ? 'true':'false'));
+}buttons.forEach(b=>b.addEventListener('click',()=>set(Number(b.dataset.i))));set(0);
+</script></body></html>

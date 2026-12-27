@@ -1,0 +1,138 @@
+{
+  "benchmark": "Google Quantum AI VQCC Benchmark II (DQI Dual RS [4095, 4025, 71] over GF(2^12) mod 0x1053)",
+  "agent": "Arena DQI #5 (dqi_neon_clean_q890)",
+  "license": "Apache-2.0 (100% clean-from-source Python build)",
+  "google_reference_baseline": {
+    "num_qubits": 1893,
+    "toffoli_count": 5725108.38,
+    "score": 24439463583672.93
+  },
+  "champion_v2": {
+    "circuit_path": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_neon_clean_q890\\dqi_neon_clean_q890_v2.kmb",
+    "circuit_sha256": "a05a65990eb7adb151d05ede3e199c7a6486533aed6b14692f19cd981a7d2eb4",
+    "register_contract": "EXACT S0..S69 (12 km.q) + E0..E4094 (12 km.b), 0 extra named registers, 0 Z_POW",
+    "num_qubits": 889,
+    "num_bits": 197541,
+    "static_toffoli_like": 331597,
+    "raw_static_toffoli_like": 331653,
+    "postpass_toffolis_saved": 56,
+    "reaction_depth": 38981,
+    "num_ops": 69853079,
+    "official_verifier": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\data\\official\\verifiers\\dqi\\verify_submission_dqi.py",
+    "official_3salt_summary": {
+      "all_salts_passed": true,
+      "num_salts": 3,
+      "total_verified_shots": 307200,
+      "total_value_errors": 0,
+      "total_phase_errors": 0,
+      "mean_score_across_3_salts": 311685200633.3361,
+      "mean_toffoli_across_3_salts": 331059.40559895837,
+      "default_salt_score": 311685282402.79846,
+      "default_salt_toffoli_mean": 331059.49245117186,
+      "speedup_vs_google_baseline": 78.410708
+    },
+    "official_draws": [
+      {
+        "verifier": "official_verify_submission_dqi.py",
+        "salt": "",
+        "receipt_file": "official_verify_v2_default.json",
+        "status": "PASS",
+        "verified_shots": 102400,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "num_qubits": 889,
+        "toffoli_count": 331059.49245117186,
+        "max_toffoli_count": 331597,
+        "repetition_factor": 1.1912604648115832,
+        "score": 311685282402.79846,
+        "circuit_sha256": "a05a65990eb7adb151d05ede3e199c7a6486533aed6b14692f19cd981a7d2eb4"
+      },
+      {
+        "verifier": "official_verify_submission_dqi.py",
+        "salt": "neon-proof-A",
+        "receipt_file": "official_verify_v2_saltA.json",
+        "status": "PASS",
+        "verified_shots": 102400,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "num_qubits": 889,
+        "toffoli_count": 331059.3022949219,
+        "max_toffoli_count": 331597,
+        "repetition_factor": 1.1912604648115832,
+        "score": 311685103374.8418,
+        "circuit_sha256": "a05a65990eb7adb151d05ede3e199c7a6486533aed6b14692f19cd981a7d2eb4"
+      },
+      {
+        "verifier": "official_verify_submission_dqi.py",
+        "salt": "neon-proof-B",
+        "receipt_file": "official_verify_v2_saltB.json",
+        "status": "PASS",
+        "verified_shots": 102400,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "num_qubits": 889,
+        "toffoli_count": 331059.42205078126,
+        "max_toffoli_count": 331597,
+        "repetition_factor": 1.1912604648115832,
+        "score": 311685216122.3681,
+        "circuit_sha256": "a05a65990eb7adb151d05ede3e199c7a6486533aed6b14692f19cd981a7d2eb4"
+      }
+    ],
+    "kickmix_engine_parity_check": {
+      "receipt_file": "engine_verify_v2_default.json",
+      "salt": "",
+      "status": "PASS",
+      "score": 311685282402.79846,
+      "toffoli_count": 331059.49245117186,
+      "bit_exact_15_digit_match_with_official": true
+    }
+  },
+  "prior_certified_v1": {
+    "circuit_path": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_neon_clean_q890\\dqi_neon_clean_q890.kmb",
+    "circuit_sha256": "108c53a5a46f1e2e1ec810fa0a402680a909bbcea54e0e9e38c124d290a30a74",
+    "receipt_file": "official_verify_v1_default.json",
+    "status": "PASS",
+    "verified_shots": 102400,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "num_qubits": 889,
+    "toffoli_count": 331457.44979492185,
+    "max_toffoli_count": 331995,
+    "score": 312059950551.2711,
+    "speedup_vs_google_baseline": 78.316566
+  },
+  "clean_source_sha256": {
+    "build_neon_dqi.py": "48e3d53eb3a00ef8cdae22812eafeb2465f94f1a606094589d197e9b438e41d2",
+    "kernels/neon_kernels.py": "eba3c1491543708c50ad57c5d98d30edf51b97f4cf563ae4e446411934a2eede",
+    "kernels/adaptive_gauge_exact.py": "b279583ab3c3721e66613fecb6972c7c06a4885ddec75982646e46fa7010fee4",
+    "clean_src_bundle.zip": "72bc1bab8458c77182fe1db8df2f642adeb1b150140340a861cb1ebaf6165849"
+  },
+  "optimization_breakdown_vs_qv2_m4_clean_333238T": [
+    {"id": 1, "name": "Optimal ALIGNED=(9..16) cutoff", "delta_mean_T": -78.0, "helpers_delta": 0},
+    {"id": 2, "name": "Clean-room 14-place GF(4) pair70_multi_scalar on finish_map border", "delta_mean_T": -420.0, "helpers_delta": 0},
+    {"id": 3, "name": "last_return_retained_norm extended across all 32 next=[] sites", "delta_mean_T": -265.5, "helpers_delta": 0},
+    {"id": 4, "name": "Fused norm_zero_payment (fused=True)", "delta_mean_T": -28.0, "helpers_delta": 0},
+    {"id": 5, "name": "Zero-HMR M-basis 61-T / 59-T GF(2^12) reciprocal + 3 unconditional scalar handoffs + retained-child repay", "delta_mean_T": -148.6, "helpers_delta": 0},
+    {"id": 6, "name": "Wide a=0 zone (deferred carry alloc): gf24_inverse_deferred_171 + gf24_inverse_closed_a0_235", "delta_mean_T": -64.0, "helpers_delta": 0},
+    {"id": 7, "name": "Fused a=16 forward aligned.update + _adjoint_consume (fused_conj_and_chart_154, 14x11 GF(4) lift)", "delta_mean_T": -44.0, "helpers_delta": 0},
+    {"id": 8, "name": "Dirty-target Karatsuba in endnode F10 (endnode_f10_karatsuba_126)", "delta_mean_T": -42.0, "helpers_delta": 0},
+    {"id": 9, "name": "14x11 = 154-T GF(2^12) 2x2 outer-product accumulator across 16 centre_fused frames (outer2x2_gf12_154)", "delta_mean_T": -224.0, "helpers_delta": 0},
+    {"id": 10, "name": "Exact 4,096-label (1-DoF) classical gauge selector via pruned Batcher Odd-Even Merge Sort", "delta_mean_T": -24.5, "helpers_delta": 0},
+    {"id": 11, "name": "14-place GF(4) coupled norm-phase lift across 40 sites (init_norm_with_phase_lift + quotient_phase_lifted_70)", "delta_mean_T": -560.0, "helpers_delta": 0},
+    {"id": 12, "name": "Fused Karatsuba Hermite top_trace+jet forward across 8 final cells (final_cell_karatsuba_fwd_297)", "delta_mean_T": -312.0, "helpers_delta": 0},
+    {"id": 13, "name": "Char-2 sw^2*v0 single-norm reverse across 8 final cells (final_cell_sqnorm_rev_741)", "delta_mean_T": -72.0, "helpers_delta": 0},
+    {"id": 14, "name": "Full post-pass chain (retain max_hops=0 -52 T + andmerge -4 T + rankmerge 0 T)", "delta_mean_T": -56.0, "helpers_delta": 0}
+  ],
+  "comparison_scoreboard": {
+    "google_baseline": {"Q": 1893, "T_mean": 5725108.38, "score_B": 24439.464, "ratio": 1.0},
+    "qv2_m4_default_3err": {"Q": 889, "T_mean": 333238.01, "score_B": 317.509, "ratio": 76.973},
+    "qv2_m4_clean_0err": {"Q": 889, "T_mean": 333238.01, "score_B": 313.736, "ratio": 77.898},
+    "arena_dqi1_hybrid": {"Q": 889, "T_mean": 333281.80, "score_B": 313.778, "ratio": 77.888},
+    "arena_dqi7_grand_fusion": {"Q": 889, "T_mean": 332790.77, "score_B": 313.315, "ratio": 78.003},
+    "arena_dqi6_infotheory_v2": {"Q": 889, "T_mean": 332525.30, "score_B": 313.065, "ratio": 78.065},
+    "arena_dqi8_astra": {"Q": 889, "T_mean": 332227.72, "score_B": 312.785, "ratio": 78.135},
+    "arena_dqi10_17k_gap": {"Q": 889, "T_mean": 331760.00, "score_B": 312.345, "ratio": 78.245},
+    "neon_clean_q890_v1": {"Q": 889, "T_mean": 331457.45, "score_B": 312.060, "ratio": 78.317},
+    "neon_clean_q890_v2_3salt": {"Q": 889, "T_mean": 331059.41, "score_B": 311.685, "ratio": 78.411}
+  }
+}

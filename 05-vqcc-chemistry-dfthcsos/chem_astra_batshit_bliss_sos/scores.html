@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground);font:14px/1.45 var(--font-sans);font-variant-numeric:tabular-nums}
+.head,.row,.foot,.switches{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.head{font-weight:600}.head span+span,.muted,.foot{font-size:12px;color:var(--muted-foreground);font-weight:400}
+.chart{margin-top:16px;position:relative;height:146px}
+.row{font-size:13px;margin:12px 0 6px}
+.bar{border-radius:3px;height:13px;background:var(--secondary);position:relative;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--chart-1)}
+.bar.two i{background:var(--chart-2)}
+.bar b{position:absolute;height:100%;width:2px;left:17.91667%;background:var(--foreground);top:0}
+.foot{margin-top:8px;font-size:12px}
+section{padding:14px 0 4px;border-top:1px solid var(--border)}
+.switches{flex-wrap:wrap;font-size:13px}
+select{font:inherit;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:6px;padding:4px 7px}
+label{display:flex;gap:5px;align-items:center}
+input{accent-color:var(--chart-1)}
+#cost{font-size:21px;font-weight:600}
+input[type=range]{width:100%;margin:12px 0 6px}
+#detail{font-size:13px;margin:8px 0 0}
+@media(max-width:440px){.head,.foot{flex-wrap:wrap;gap:2px}.chart{height:166px}.row{font-size:12px}}
+</style></head><body>
+<div class="head"><span>Official chemistry cost</span><span>Lower is better · three salts each</span></div>
+<div class="chart">
+<div class="row"><span>Inherited control · 7 bits</span><strong>253.486M</strong></div>
+<div class="bar"><i style="width:21.123793%"></i><b></b></div>
+<div class="row"><span>Raw FCIDUMP fit · 10 bits</span><strong>1,152.610M</strong></div>
+<div class="bar two"><i style="width:96.05087%"></i><b></b></div>
+<div class="foot"><span>0</span><span>Vertical marks show the 215M target</span><span>1,200M</span></div>
+</div>
+<section>
+<div class="switches"><select id="shape" aria-label="Factorization"><option value="0">Control resources</option><option value="1">Raw fit resources</option></select>
+<label><input id="floor" type="checkbox"> Use theoretical λ lower bound</label></div>
+<div class="row"><span id="ccx"></span><span id="cost"></span></div>
+<input type="range" min="0" max="4500" step="1" value="3467" id="count" aria-label="CCX per pass">
+<div class="muted" id="formula"></div>
+<p id="detail"></p>
+</section>
+<script>
+const $=id=>document.getElementById(id)
+const data=[[46.862097009445804,6422,405,3467],[51.64204578159155,9759,775,9520]]
+function update(){
+const [observed,heur,q,actual]=data[+$('shape').value]
+const l=$('floor').checked?46.78617959252637:observed
+const c=+$('count').value
+$('ccx').textContent=c.toLocaleString('en-US')+' CCX per pass'
+$('cost').textContent=(l*(heur+2*c)*q/1e6).toFixed(3)+'M'
+$('formula').textContent=(l===observed&&c===actual?'Measured':'Illustrative')+' · '+l.toFixed(5)+' × ('+heur+' + 2 × '+c+') × '+q
+const threshold=Math.ceil((215e6/l/q-heur)/2)-1
+$('detail').textContent=threshold<0?'Even zero loader CCX would cost '+(l*heur*q/1e6).toFixed(1)+'M.':'Below 215M requires at most '+threshold.toLocaleString('en-US')+' CCX per pass at these settings.'
+}
+$('shape').onchange=()=>{$('count').max=$('shape').value==='0'?4500:11000;$('count').value=data[+$('shape').value][3];update()}
+$('count').oninput=update
+$('floor').onchange=update
+update()
+</script></body></html>

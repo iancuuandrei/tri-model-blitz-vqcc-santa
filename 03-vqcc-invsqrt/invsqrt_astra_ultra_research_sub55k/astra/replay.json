@@ -1,0 +1,44 @@
+{
+  "margin_units": 127139503,
+  "margin_x": 985989,
+  "max_ratio": 0.8851802180105829,
+  "worst_x": 985989,
+  "count": 3133452,
+  "fails": 0,
+  "kmx_sha256": "41528d2b30e2cedcf382921215f2068b5b983867f67b8bd724f712bb43f55d3b",
+  "operation_counts": {
+    "X": 334710,
+    "CCX": 1605068,
+    "CSWAP": 366,
+    "CX": 446746,
+    "Z_POW": 45
+  },
+  "phase_sha256_le_u64": "b29509c5868dcb9ca8117795be0d6dedf285aa8831f338cbf8cbbbf288fae7ba",
+  "wraps": 0,
+  "different_from_word": 0,
+  "dirty": 0,
+  "x_errors": 0,
+  "method": "full independent packed KMX replay, all rows",
+  "compile": [
+    "g++",
+    "-std=c++17",
+    "-O3",
+    "-march=native",
+    "-shared",
+    "-fPIC",
+    "replay.cpp",
+    "-o"
+  ],
+  "verifier_reference": "r=isqrt(2^130//x), target=((r+1)>>1) mod 2^64, tol=r>>25",
+  "rss_bytes": 61964288,
+  "seconds": 45.033,
+  "sources": {
+    "common.py": "9948602483aa23bf5ad7633a7f7f08fd0640554b726914aa6e4e0be8c4073380",
+    "digits.py": "9d6dfcda3f818324cfb5eefe3f33e19da0cd893e1dbf6bece0ff2606853183fe",
+    "bound.py": "47e2cca74fdf57a4d2ece4e815d3cd5d9c29cc3ba543559b66e158c9d8bbafd3",
+    "gates.py": "ae28b1253e520a4d9dda4276b577bf2a0cc229eeff8f20932b5ec75b52fca6e3",
+    "native.json": "d5fe6c386a4dfd77e603d2b8a5948b03b03269f9ffb00db5523389285ec15a32",
+    "replay.py": "e5934294fa1464e4c172e40e8f490dc95013f863c9ce755072fbaf1a5420ba82",
+    "replay.cpp": "7ad06678cf6ca9e1d54e7180bd6470145f8d112a26e860aab76d45d369dd6d82"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "diamond1_centre": {
+    "cut9_Q36_root": {
+      "fwd": 35.0,
+      "rev": 35.0,
+      "tot": 70.0,
+      "peak": 35
+    },
+    "cut9_Q36_centre": {
+      "fwd": 9.0,
+      "rev": 9.0,
+      "tot": 18.0,
+      "peak": 36
+    },
+    "algebraic_proof": {
+      "n_tested": 16384,
+      "r_nr_equals_n_minus_trial_sq_err": 5578,
+      "q0_equals_sign_of_r_nr_err": 5578,
+      "delta_equals_n_minus_a_cen_sq_err": 0,
+      "delta_sign_equals_sqrt_bit8_err": 0,
+      "max_abs_r_nr_uncentered": 16384,
+      "max_abs_delta_centered": 16367,
+      "ratio_uncentered_over_centered": 1.001
+    },
+    "Q35_centre_comparison": {
+      "orig_Q35": {
+        "fwd": 9.0,
+        "rev": 9.0,
+        "tot": 18.0,
+        "peak": 35
+      },
+      "narrow_Q35": {
+        "fwd": 9.0,
+        "rev": 9.0,
+        "tot": 18.0,
+        "peak": 35,
+        "ksim_err": 0,
+        "ksim_sign_err": 0
+      }
+    },
+    "fable_m3b_indexing_reconciliation": [
+      {
+        "m": 4,
+        "root_fwd": 14,
+        "root_RT": 28,
+        "centre_fwd": 6,
+        "centre_RT": 12,
+        "total_centered_fwd": 20,
+        "total_centered_RT": 40
+      },
+      {
+        "m": 5,
+        "root_fwd": 20,
+        "root_RT": 40,
+        "centre_fwd": 7,
+        "centre_RT": 14,
+        "total_centered_fwd": 27,
+        "total_centered_RT": 54
+      },
+      {
+        "m": 6,
+        "root_fwd": 27,
+        "root_RT": 54,
+        "centre_fwd": 8,
+        "centre_RT": 16,
+        "total_centered_fwd": 35,
+        "total_centered_RT": 70
+      },
+      {
+        "m": 7,
+        "root_fwd": 35,
+        "root_RT": 70,
+        "centre_fwd": 9,
+        "centre_RT": 18,
+        "total_centered_fwd": 44,
+        "total_centered_RT": 88
+      },
+      {
+        "m": 8,
+        "root_fwd": 44,
+        "root_RT": 88,
+        "centre_fwd": 10,
+        "centre_RT": 20,
+        "total_centered_fwd": 54,
+        "total_centered_RT": 108
+      },
+      {
+        "m": 9,
+        "root_fwd": 54,
+        "root_RT": 108,
+        "centre_fwd": 11,
+        "centre_RT": 22,
+        "total_centered_fwd": 65,
+        "total_centered_RT": 130
+      },
+      {
+        "m": 10,
+        "root_fwd": 65,
+        "root_RT": 130,
+        "centre_fwd": 12,
+        "centre_RT": 24,
+        "total_centered_fwd": 77,
+        "total_centered_RT": 154
+      }
+    ]
+  },
+  "m3_plus_m10": {
+    "mode_A_M3_plus_M10_MAC": {
+      "Q_min_out_of_place": 65,
+      "T_bipolar_12x13_RT": 288,
+      "T_saved_vs_std_mul": 312,
+      "T_total_optimistic": 1284,
+      "C_rot": 223.0,
+      "Score_min": 97955,
+      "verdict": "RETIRED \u2014 out-of-place MAC forces Q >= 65 (>98k)"
+    },
+    "mode_B_M3_inplace_div_m10": {
+      "Q": 38,
+      "T": 1661,
+      "C_rot": 228.0,
+      "Score": 71784,
+      "verdict": "RETIRED \u2014 m=10 DD has no MAC target and sits at 71.8k-78.0k"
+    }
+  },
+  "rss_mb": 34.89,
+  "elapsed_s": 0.12
+}

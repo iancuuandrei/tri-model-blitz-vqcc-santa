@@ -1,0 +1,39 @@
+== uniform positions: 4000 shots
+   exact decodes 4000/4000; double-singular pivots 0
+   non-default cases per shot: 0: 3866, 1: 132, 2: 2
+   shots with a zero head component although the pivot is regular (encoding collision): 62 (0.0155)
+== 1..3 errors planted on nodes: 400 shots
+   exact decodes 400/400; double-singular pivots 0
+   non-default cases per shot: 0: 365, 1: 35
+   shots with a zero head component although the pivot is regular (encoding collision): 6 (0.0150)
+
+== what a coherent circuit has to carry
+   P(a shot needs a non-default case) = 0.0335; mean cases per shot = 0.0340;
+   P(encoding collision) = 0.0155.  The case of a node is quantum data: it must be held from the
+   forward chain to the return chain, or recomputed from data that the step itself overwrites.
+   Encoding the case as 'head component = 0' misreads every collision shot: 1,587 failures per draw.
+   explicit case register sized for k non-default nodes (6-bit index + 2-bit case each); more than k fails:
+     k = 0:  0 qubits =       0 T-eq; failures/draw   3423.078  -> unaffordable
+     k = 1:  8 qubits =    5874 T-eq; failures/draw     57.863  -> unaffordable
+     k = 2: 16 qubits =   11749 T-eq; failures/draw      0.654  -> +   981 T-eq
+     k = 3: 24 qubits =   17623 T-eq; failures/draw      0.006  -> +     8 T-eq
+     k = 4: 32 qubits =   23498 T-eq; failures/draw      0.000  -> +     0 T-eq
+   (Poisson tail with the measured mean; node hits make the true tail heavier.)
+
+== price of the guard: split ring against GF(2^24)
+   split ring: 1190 (node, level) interactions; case 0 writes the update into the other word than
+   cases 1 and 2, so each needs at least one controlled 12-bit exchange: >= 28,560 T for the chain alone
+   (Neon's own estimate for chain + synthesis: 27,312 T), plus the case register above.
+   GF(2^24): conjugate product + norm on each of 191 reciprocal services = 26,931 T and 12 wires (8,812 T-eq).
+   split ring at Q = 877 (no case register; not a valid circuit): T = 337,328 -> 309.07 B   (#47: 307.47 B)
+   split ring at Q = 893 (k = 2 register): T = 337,328 -> 320.45 B   (#47: 307.47 B)
+   split ring at Q = 901 (k = 3 register): T = 337,328 -> 326.22 B   (#47: 307.47 B)
+
+== dirty-ancilla stream phases (f4)
+   The identity is correct (also s6 of Round 1): a bilinear phase can be routed through a borrowed word at
+   twice the product cost, +42 T at each of 32 stream sites = +1,344 T.
+   It frees 12 wires only inside the stream call.  #53 measured every one of the 185 reciprocal sites at
+   888 or 889 live wires and Astra's cut argument fixes 24 clean wires at each of 185 consuming products,
+   so the program width stays 889: the +1,344 T buys 0 qubits.
+[resources] peak RSS 16.6 MiB, wall 66.7 s, single thread
+exit=0

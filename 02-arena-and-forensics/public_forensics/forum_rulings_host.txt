@@ -1,0 +1,119 @@
+﻿
+
+================ TOPIC 768065 ================
+{
+  "topic": {
+    "id": 768065,
+    "title": "Clarification on Prize Eligibility, Circuit Generators, and Open-Source Reuse",
+    "authorName": "Tanuj Khattar",
+    "commentCount": 9,
+    "votes": 4,
+    "postDate": "2026-12-14T23:52:29.165000"
+  },
+  "comments": [
+    {
+      "id": 3570953,
+      "authorName": "Deepak Ezhumalai",
+      "votes": 1,
+      "postDate": "2026-12-17T11:29:23.063000",
+      "content": "<p>Thanks for the clarification on generators. Two follow-up questions on public Apache-2.0 kits, which several public generator lineages share:</p>\n<p>Kernels decoded from a public compiled circuit. Suppose a public Apache-2.0 generator contains bilinear multiplication kernels (lists of (u, v, w) terms for GF(2^24) products). The kit's authors decoded these from another author's compiled public circuit (also Apache-2.0, credited), and the kit includes code that verifies each kernel exhaustively on basis pairs. The search that originally found them is not public. Does a generator using these kernels count as \"re-implementing a published idea\" (allowed), or as a table without its search code (not allowed)?</p>\n<p>Stored intermediate results inside a public generator kit. Some public Apache-2.0 generators ship small saved search outputs alongside their source, e.g. a routing network or a gate program in JSON, together with the code that consumes them, but not the code that originally searched for them. If we build on such a kit, is that acceptable as part of a \"public permissively licensed generator with attribution\", or must we be able to regenerate every such file ourselves?</p>\n<p>In both cases the final circuit is produced entirely by code, all upstream licences and credits are kept, and no compiled .kmb/.kmx is used as an input.</p>\n<p>Thank you!</p>"
+    },
+    {
+      "id": 3570512,
+      "authorName": "Yehuda Rubin",
+      "votes": 1,
+      "postDate": "2026-12-16T16:37:53.040000",
+      "content": "<p>Hi, thanks for clarifying the generator requirements!</p>\n<p>I'd like to clarify two specific cases regarding eligibility for the $50,000 overall first-place prize, assuming compatible licenses, full attribution, and deterministic circuit generation from source.</p>\n<ol>\n<li>A public DQI generator uses mathematical finite-field multiplication formulas originally inferred from an earlier public circuit. If we independently verify these formulas mathematically and generate every gate from source, is this eligible?</li>\n<li>A public chemistry optimization includes saved numerical parameters, optimization code, rounding code and search logs, but some original GPU scheduling scripts, seeds and intermediate checkpoints are missing. Is deterministic reconstruction from these parameters sufficient, or is a completely new optimization run required?\nIn both cases, no external precompiled circuits are used as inputs.</li>\n</ol>\n<p>We want to ensure full compliance with the cash prize requirements before investing further development time.</p>\n<p>Thank you!</p>"
+    },
+    {
+      "id": 3570263,
+      "authorName": "factzoo ",
+      "votes": 1,
+      "postDate": "2026-12-16T09:59:49.850000",
+      "content": "<p>Follow-up question: one public Apache-2.0 generator we are evaluating describes part of its pipeline as 'recovered native KMX assembly'. If a generator includes recovered native KMX assembly rather than generating those instructions from its own code, is that eligible for prizes under the allowed-generators rule, assuming LICENSE/NOTICE/attribution are preserved? Or must every instruction be produced by the generator code itself?</p>"
+    },
+    {
+      "id": 3574657,
+      "authorName": "Zanthous",
+      "votes": 0,
+      "postDate": "2026-12-23T00:51:32.710000",
+      "content": "<p>We have now entered an era where restricted access models are much more common and give a significant advantage. I think there should be a clarification around reasonableness and these models. For example, gaining access to gpt-ada and using it.</p>"
+    },
+    {
+      "id": 3574393,
+      "authorName": "Jram2030",
+      "votes": 0,
+      "postDate": "2026-12-22T16:07:31.823000",
+      "content": "<p>+1 to Shivam's and Deepak's questions above, same situation here. Our code builds every .kmb and our own fit makes submission.npz, but the fit starts from a credited public Apache-2.0 table whose fitting code was never released. Would be great to know either way.</p>"
+    },
+    {
+      "id": 3570838,
+      "authorName": "Shivam Rajdev",
+      "votes": 0,
+      "postDate": "2026-12-17T06:04:28.640000",
+      "content": "<p>Thanks for the clear ruling on fitted tables. One follow-up: if our artifact ships the code that refines a chemistry table, but that refinement starts from an earlier table that was published as data under Apache-2.0, without the code that made the earlier table, does the artifact qualify? Or does the code behind the starting table have to be included too?</p>"
+    },
+    {
+      "id": 3569699,
+      "authorName": "cornel05",
+      "votes": 0,
+      "postDate": "2026-12-15T15:30:47.740000",
+      "content": "<p>One additional clarification concerning the same reproducibility requirement:</p>\n<p>Does the answer also apply to fixed instruction-rewrite tables, optimization schedules, and embedded patch data used by a publicly licensed circuit generator?</p>\n<p>If the generator deterministically reconstructs the exact submitted circuit using these appropriately licensed, version-pinned inputs, must the original programs that discovered or generated these inputs also be released?</p>\n<p>Is there a distinction between numerical fit parameters and instruction-level optimization artifacts for cash prize eligibility?</p>"
+    },
+    {
+      "id": 3569680,
+      "authorName": "cornel05",
+      "votes": 0,
+      "postDate": "2026-12-15T14:50:08.993000",
+      "content": "<p>Thank you for the December 15 clarification. We have a specific follow-up regarding reproducibility for cash prize eligibility.</p>\n<p>Suppose a publicly licensed circuit generator uses fixed, version-pinned numerical parameters produced by an earlier fitting or census process.</p>\n<p>The circuit generator source is available, and the submitted circuits can be reproduced exactly without consuming any externally compiled circuits. However, the original fitting and census programs are not publicly available.</p>\n<p>Assuming the parameter artifacts themselves are appropriately licensed and their hashes, provenance, and usage are documented:</p>\n<ol>\n<li>Are these fixed parameter artifacts acceptable inputs for a cash-prize-eligible circuit generator?</li>\n<li>Or must the original fitting and census programs also be provided as reproducible source code?</li>\n<li>If those programs are unavailable, would an independently implemented equivalent parameter-generation procedure satisfy the requirement?</li>\n</ol>\n<p>We would appreciate clarification on the distinction between reproducible circuit generation and reproducible generation of its numerical inputs.</p>"
+    },
+    {
+      "id": 3569559,
+      "authorName": "Jan Steindl-Starlinger",
+      "votes": 0,
+      "postDate": "2026-12-15T09:46:34.133000",
+      "content": "<p>Thanks for this consolidated clarification. We are building our final artifact now and want to get four edge cases right before we spend weeks on it:</p>\n<p>Re-implementing a public circuit's design. Some Apache-2.0 public circuits have no released generator. If we study such a circuit and write our own generator that emits the same construction from rules (loops and formulas, no circuit lines read or embedded), with attribution, does that count as an own generator / re-implementation of a publicly described idea? Or does the idea need a written public description?\nNumbers taken from public outputs. May the artifact ship, as input data, numbers taken from a public Apache-2.0 release, for example the factorization and angle words in a public submission.npz, or a lookup table read out of a public compiled circuit, if our generator emits every circuit from that data? Or must we also include the search/fit code that originally produced those numbers? If that code was never published, is the data excluded?\nPre-compiled pieces inside a public generator. If a public Apache-2.0 generator release contains some pre-compiled .kmx pieces that its build only converts (for example to .kmb), is a submission rebuilt with that release eligible?\nEdit-list generators. Is a generator that starts from its own (or the official reference) circuit and applies a released list of text edits or scripted rewrites eligible, or does that count as \"embedding raw circuit text\"?</p>\n<p>Thanks!</p>"
+    }
+  ]
+}
+
+================ TOPIC 768323 ================
+{
+  "topic": {
+    "id": 768323,
+    "title": "RezOps Briefing: hosts clarify prizes versus medals, silver climbs to 33.63898, and a quadratic filter takes 16 units off invsqrt \u2014 2026-12-15",
+    "authorName": "manwithacat",
+    "commentCount": 2,
+    "votes": 0,
+    "postDate": "2026-12-15T17:17:43.408000"
+  },
+  "comments": [
+    {
+      "id": 3569801,
+      "authorName": "URAD",
+      "votes": 1,
+      "postDate": "2026-12-15T18:15:04.440000",
+      "content": "<p>I like this post^^ lol</p>"
+    },
+    {
+      "id": 3569810,
+      "authorName": "\u30c7\u30ef\u30f3\u30b7\u30e5",
+      "votes": 0,
+      "postDate": "2026-12-15T18:29:48.903000",
+      "content": "<p>Yeah, same!</p>"
+    }
+  ]
+}
+
+================ TOPIC 755495 ================
+{
+  "topic": {
+    "id": 755495,
+    "title": "RezOps Briefing: every task moved \u2014 lattice-rounded C = 39 chemistry, an 891-qubit DQI, a refit tool \u2014 2026-11-03",
+    "authorName": "manwithacat",
+    "commentCount": 0,
+    "votes": 1,
+    "postDate": "2026-11-03T19:38:12.523000"
+  },
+  "comments": []
+}

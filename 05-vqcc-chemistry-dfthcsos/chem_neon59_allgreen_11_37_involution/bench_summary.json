@@ -1,0 +1,56 @@
+{
+  "model": {
+    "R": 11,
+    "B": 127,
+    "C": 37,
+    "N": 76,
+    "chi": 10,
+    "beta": 7,
+    "A": 1473,
+    "active_bits_total": 450,
+    "T_nonloader": 6439,
+    "pers_h": 83,
+    "temp_h": 287,
+    "base_Q": 370
+  },
+  "tables": {
+    "primary": {
+      "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_v3apex_rtx5050_allgreen/submission.npz",
+      "sha256": "69ab3a558ade8efbfd1881d5fa4bbf5a52a28a9a10418ea8e4100eaa6c819b5f",
+      "e1_mHa": 19.041268131,
+      "e2_mHa": 19.888845241,
+      "E_gap_Ha": 3.914911999997,
+      "lambda_eff": 46.925204247,
+      "global_450_rank": 450
+    },
+    "pruned": {
+      "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_v3apex_rtx5050_allgreen/submission_11_127_37_pruned.npz",
+      "sha256": "ded4d82cf07c0543ff690a39871745c12da7adb779a741b2f6659c86f413b0fe",
+      "e1_mHa": 19.893505055,
+      "e2_mHa": 19.919525917,
+      "E_gap_Ha": 3.914911999997,
+      "lambda_eff": 46.946431252,
+      "global_450_rank": 450
+    }
+  },
+  "shannon_128q_bounds_primary": [
+    {"J": 5,  "K": 15, "Q": 405, "free128": 82, "d_max": 93, "lb_no_evict_ccx_pass": 3510, "lb_no_evict_score_M": 255.78, "lb_with_evict_ccx_pass": 2625, "lb_with_evict_score_M": 222.15},
+    {"J": 6,  "K": 13, "Q": 412, "free128": 75, "d_max": 86, "lb_no_evict_ccx_pass": 3640, "lb_no_evict_score_M": 265.23, "lb_with_evict_ccx_pass": 2704, "lb_with_evict_score_M": 229.04},
+    {"J": 7,  "K": 11, "Q": 419, "free128": 68, "d_max": 79, "lb_no_evict_ccx_pass": 3630, "lb_no_evict_score_M": 269.35, "lb_with_evict_ccx_pass": 2695, "lb_with_evict_score_M": 232.58},
+    {"J": 8,  "K": 10, "Q": 426, "free128": 61, "d_max": 72, "lb_no_evict_ccx_pass": 3850, "lb_no_evict_score_M": 282.64, "lb_with_evict_ccx_pass": 2870, "lb_with_evict_score_M": 243.46},
+    {"J": 9,  "K": 9,  "Q": 433, "free128": 54, "d_max": 65, "lb_no_evict_ccx_pass": 4005, "lb_no_evict_score_M": 293.58, "lb_with_evict_ccx_pass": 3015, "lb_with_evict_score_M": 253.35},
+    {"J": 10, "K": 8,  "Q": 440, "free128": 47, "d_max": 58, "lb_no_evict_ccx_pass": 4088, "lb_no_evict_score_M": 301.76, "lb_with_evict_ccx_pass": 3112, "lb_with_evict_score_M": 261.45}
+  ],
+  "empirical_k1_benchmarks": [
+    {"table": "primary", "J": 5,  "M": 8,  "K": 15, "Q": 405, "cap_emit": 86, "W": 96,  "hi": 185, "lo": 4,  "ccx_k": 285, "proj_ccx_pass": 4275, "proj_score_M": 284.86, "verified_kmb": true,  "status": "PASS_WINNER"},
+    {"table": "pruned",  "J": 5,  "M": 8,  "K": 15, "Q": 405, "cap_emit": 86, "W": 96,  "hi": 188, "lo": 4,  "ccx_k": 288, "proj_ccx_pass": 4320, "proj_score_M": 286.69, "verified_kmb": true,  "status": "PASS"},
+    {"table": "primary", "J": 6,  "M": 8,  "K": 13, "Q": 412, "cap_emit": 79, "W": 116, "hi": 236, "lo": 24, "ccx_k": 376, "proj_ccx_pass": 4888, "proj_score_M": 313.49, "verified_kmb": true,  "status": "PASS"},
+    {"table": "pruned",  "J": 6,  "M": 8,  "K": 13, "Q": 412, "cap_emit": 79, "W": 116, "hi": 237, "lo": 24, "ccx_k": 377, "proj_ccx_pass": 4901, "proj_score_M": 314.13, "verified_kmb": true,  "status": "PASS"},
+    {"table": "primary", "J": 7,  "M": 10, "K": 11, "Q": 419, "cap_emit": 70, "W": 173, "hi": null,"lo": 12, "ccx_k": null,"proj_ccx_pass": null, "proj_score_M": null,   "verified_kmb": false, "status": "STEER_FAILED (2d-H=-20, 2W=346>>230)"},
+    {"table": "pruned",  "J": 7,  "M": 10, "K": 11, "Q": 419, "cap_emit": 70, "W": 173, "hi": null,"lo": 12, "ccx_k": null,"proj_ccx_pass": null, "proj_score_M": null,   "verified_kmb": false, "status": "STEER_FAILED (2d-H=-20, 2W=346>>230)"},
+    {"table": "primary", "J": 9,  "M": 12, "K": 9,  "Q": 433, "cap_emit": 54, "W": 271, "hi": null,"lo": 13, "ccx_k": null,"proj_ccx_pass": null, "proj_score_M": null,   "verified_kmb": false, "status": "STEER_FAILED (2d-H=-20, 2W=542>>182)"},
+    {"table": "pruned",  "J": 9,  "M": 12, "K": 9,  "Q": 433, "cap_emit": 54, "W": 271, "hi": null,"lo": 13, "ccx_k": null,"proj_ccx_pass": null, "proj_score_M": null,   "verified_kmb": false, "status": "STEER_FAILED (2d-H=-20, 2W=542>>182)"},
+    {"table": "primary", "J": 10, "M": 16, "K": 8,  "Q": 440, "cap_emit": 43, "W": 398, "hi": 511, "lo": 11, "ccx_k": 920, "proj_ccx_pass": 7360, "proj_score_M": 436.87, "verified_kmb": false, "status": "STREAM_OVERFLOW"},
+    {"table": "pruned",  "J": 10, "M": 16, "K": 8,  "Q": 440, "cap_emit": 43, "W": 398, "hi": 511, "lo": 11, "ccx_k": 920, "proj_ccx_pass": 7360, "proj_score_M": 437.07, "verified_kmb": false, "status": "STREAM_OVERFLOW"}
+  ]
+}

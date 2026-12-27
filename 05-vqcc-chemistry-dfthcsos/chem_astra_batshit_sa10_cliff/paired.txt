@@ -1,0 +1,29 @@
+def grouped(rows,n,fans,stats):
+    b=len(fans)
+    phi=perp(rows,n*b)[:min(12,n-1)]
+    # For rank 63 a one-equation extension can fit the same 32 paired
+    # products while supplying many more interchangeable low planes.
+    if len(phi)>1 and (n*b-len(phi))%2:
+        phi=drop_equation(phi,n,b);stats['walsh_drops']+=1
+    while True:
+        S={};cols=[];pairs=[];spaces=[]
+        for fan in range(1,1<<b):
+            shift=[n*t for t in bits(fan)]
+            mask=sum(1<<t for t in shift)
+            K=perp(project(shift,n,phi),n)
+            spaces.append((fan,mask,K))
+        for single in (False,True):
+            for fan,mask,K in spaces:
+                while True:
+                    T=S.copy();use=[]
+                    for low in K:
+                        if add(T,mask*low,1<<len(T)) is None:use.append(low)
+                        if len(use)==2:break
+                    if not use or (len(use)==1 and not single):break
+                    S=T;cols.extend(mask*v for v in use)
+                    pairs.append((mul(fan,fans),use[0],use[1] if len(use)>1 else 0))
+                if len(S)==n*b-len(phi):break
+        sol=[solve(S,y) for y in rows]
+        if None not in sol:break
+        if not phi:raise ValueError('failed empty annihilator')
+        phi=drop_equation(phi,n,b);stats['walsh_drops']+=1

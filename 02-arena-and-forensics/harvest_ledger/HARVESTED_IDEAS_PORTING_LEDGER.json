@@ -1,0 +1,625 @@
+{
+  "metadata": {
+    "audit_date": "2026-12-26",
+    "scope_scanned": [
+      "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/*",
+      "D:/tri-model-blitz/04-google-quantum-vqcc/competitors/*",
+      "D:/tri-model-blitz/04-google-quantum-vqcc/dqi_arena/*",
+      "D:/tri-model-blitz/04-google-quantum-vqcc/dfthcsos_arena/*",
+      "D:/tri-model-blitz/04-google-quantum-vqcc/moonshot_*",
+      "D:/tri-model-blitz/00-alphaevolve-arena/vqcc_audit_v6/ELIGIBILITY_AUDIT.md"
+    ],
+    "read_only_audit": true,
+    "status_taxonomy": [
+      "UNPORTED_HIGH_ROI",
+      "PARTIALLY_PORTED",
+      "ALREADY_IN_CHAMPION",
+      "BLOCKED_OR_INCOMPATIBLE"
+    ]
+  },
+  "prompt_myth_corrections": [
+    {
+      "benchmark": "invsqrt",
+      "claim": "#9 29-qubit 69-T in-place norm beats #26's 94.5-T NORM",
+      "verified_truth": "69 T is one-way only. Round-trip costs 69+69=138 T (29q), 62+63=125 T (30q), or 53+53=106 T (32q) — all worse than #26/trial2's 94.5 T (51+43.5) — and packed marker breaks downstream root/divider.",
+      "source": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_batshit_bijection/METHOD.md"
+    },
+    {
+      "benchmark": "invsqrt",
+      "claim": "Wave 7 #6 / Opus #7 7-T/row division rows port to Q36 m=7",
+      "verified_truth": "7-T/row applies only to m=6 (d=129+2v). Three independent proofs establish a rank-8 lower bound (>=8 products/row) on fixed m=7 (d=257+2v) sliding cuts.",
+      "source": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_q36_cleanroom_sub58k/METHOD.md"
+    },
+    {
+      "benchmark": "dqi",
+      "claim": "80-CCX trace-0 dot, 30-CCX reltrace mul, 84-CCX MAC, 42-CCX mul+sq drop into DQI",
+      "verified_truth": "80-CCX dot12_trace0 and 30-CCX Tr_{12/6}(ab) are subspace-restricted and fail on unrestricted DQI words ((2048,1,0,0) and (1,1)); 84-CCX MAC = 2*42 (0 saving); squaring is linear CX over GF(2) (0 saving).",
+      "source": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_bilinear_rank/README.md"
+    },
+    {
+      "benchmark": "dfthcsos",
+      "claim": "Better physics factorizations (BLISS, rank-planting, alternate shapes) can beat guarded.npz lambda_eff",
+      "verified_truth": "verify.py fixes (S, beta_1), making const=-559.13247315 Ha immutable and proving lambda_eff > sqrt(3.914898 * 559.13247315) = 46.786180 universally. guarded.npz is already at 46.862097 (+0.162% above floor).",
+      "source": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_wave6_opus55_sos_physics/PHYSICS_ANALYSIS.md"
+    }
+  ],
+  "benchmarks": {
+    "invsqrt": {
+      "champions": {
+        "certified_q39": {
+          "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_q35_clean",
+          "qubits": 39,
+          "score": 62965.17147,
+          "mean_toffoli": 1376.37,
+          "rot_eq": 237.866,
+          "direct_t_eq": 0.25,
+          "eligibility": "YELLOW",
+          "verification": "3-salt official PASS"
+        },
+        "prompt_cleanroom_q36": {
+          "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_64960_to_sub57k",
+          "qubits": 36,
+          "score_vqk": 64330.42602,
+          "score_expected": 64330.36424,
+          "expected_toffoli": 1549.5,
+          "rot_eq": 236.45456230345178,
+          "direct_t_eq": 1.0,
+          "eligibility": "ALL-GREEN",
+          "verification": "3,133,452-input vqk PASS"
+        },
+        "in_tree_cleanroom_q36_leader": {
+          "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_modelmd_4lane_sub58k/src/trial2",
+          "qubits": 36,
+          "score_vqk": 63691.49076,
+          "score_expected": 63691.36424,
+          "expected_toffoli": 1531.75,
+          "rot_eq": 236.45456230345178,
+          "direct_t_eq": 1.0,
+          "eligibility": "ALL-GREEN",
+          "verification": "3,133,452-input vqk PASS + domain.json PASS + affine_proof.json PASS"
+        }
+      },
+      "additive_estimates": {
+        "starting_prompt_baseline_score": 64330.36,
+        "starting_in_tree_leader_score": 63691.36,
+        "tier_a_expected_toffoli": 1525.75,
+        "tier_a_total_tof_eq": 1763.204562,
+        "tier_a_score": 63475.36,
+        "tier_a_delta_vs_prompt_baseline": -855.0,
+        "tier_a_delta_vs_trial2": -216.0,
+        "tier_a_included_ids": ["INV-01", "INV-02", "INV-03", "INV-04", "INV-05", "INV-06"],
+        "tier_ab_total_tof_eq": 1761.930212,
+        "tier_ab_score": 63429.49,
+        "tier_ab_delta_vs_prompt_baseline": -900.88,
+        "tier_ab_additional_ids": ["INV-07"]
+      },
+      "top5_checklist": [
+        "Start from invsqrt_astra_modelmd_4lane_sub58k/src/trial2 (63,691.49, 1,531.75 T, 3.13M PASS) instead of #26 (-17.75 T banked).",
+        "Replace trial2/sparse.py::restore_top (6.50 T) at t=13 in bm.py with Neon's 3.50-Tof emit_y6_erase_fast (invsqrt_neon_m7_u19/stage_bm.py) for -3.00 T (-108 pts).",
+        "Port 64708_joint/scale.py deferred small_debts (END.unclass 4->2, -2.0 T) and early-HMR FOLD_K.forward (3->2, -1.0 T) into trial2 for -3.00 T (-108 pts).",
+        "Test 64330 bias=-3 33-rotation fit (C_rot 236.4546 -> 235.1802, -1.274 Tof-eq = -45.88 pts) paired with invsqrt_wave6_opus55_q36_fusion/gen/tune2.py, verifying FIVE stays 100.5 T.",
+        "Re-run clifford.py + extended affine_erase + symbolic_cse_optimizer.py on the fused 1,525.75-T circuit, then run 3.13M vqk + 3-salt official verification."
+      ],
+      "ideas": [
+        {
+          "id": "INV-01",
+          "name": "Folded 2-Row BM_HEAD (head.py) + 3-AND frame16/15/14 + 5-CCX w23",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_modelmd_4lane_sub58k/src/head.py",
+          "verified_saving": "-13.25 T (-477.0 pts at Q36; BM_HEAD 97.0 -> 83.75)",
+          "delta_t_vs_prompt_champion": -13.25,
+          "delta_t_vs_in_tree_leader": 0.0,
+          "verification_method": "3,133,452-input full-domain vqk.json PASS (63,691.49, 0 fails) & domain.json PASS",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "A"
+        },
+        {
+          "id": "INV-02",
+          "name": "BM Deferred sparse.restore_top + Clean Scratch Reuse",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_modelmd_4lane_sub58k/src/sparse.py",
+          "verified_saving": "-1.50 T (-54.0 pts at Q36; BM 265.5 -> 264.0)",
+          "delta_t_vs_prompt_champion": -1.5,
+          "delta_t_vs_in_tree_leader": 0.0,
+          "verification_method": "3,133,452-input vqk.json PASS in trial2",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "PARTIALLY_PORTED",
+          "tier": "A",
+          "notes": "Costs 6.50 T; superseded by INV-06 (3.50 T) for an extra -3.00 T."
+        },
+        {
+          "id": "INV-03",
+          "name": "Compact END digits (w23/shear 13->10) & undigits (19->18)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_modelmd_4lane_sub58k/src/endpoint.py",
+          "verified_saving": "-4.00 raw T (-3.00 net vs #26 after #26's 1 quad rewrite)",
+          "delta_t_vs_prompt_champion": -3.0,
+          "delta_t_vs_in_tree_leader": 0.0,
+          "verification_method": "3,133,452-input vqk.json PASS in trial2 & 64330/source/trial1 (64,114.36)",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "A"
+        },
+        {
+          "id": "INV-04",
+          "name": "Deferred small_debts in END.unclass (4.0 -> 2.0)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_64708_7trow_sub57k/scale.py",
+          "verified_saving": "-2.00 T (-72.0 pts at Q36; END.unclass 4.0 -> 2.0)",
+          "delta_t_vs_prompt_champion": -2.0,
+          "delta_t_vs_in_tree_leader": -2.0,
+          "verification_method": "3,133,452-input vqk.json PASS in both 64330/source/trial1 (64,114.36) and 64708/joint (64,258.35)",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "UNPORTED_HIGH_ROI",
+          "tier": "A"
+        },
+        {
+          "id": "INV-05",
+          "name": "Early-HMR FOLD_K.forward (3.0 -> 2.0)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_64708_7trow_sub57k/scale.py",
+          "verified_saving": "-1.00 T (-36.0 pts at Q36; FOLD_K.forward 3.0 -> 2.0)",
+          "delta_t_vs_prompt_champion": -1.0,
+          "delta_t_vs_in_tree_leader": -1.0,
+          "verification_method": "3,133,452-input vqk.json PASS in 64708/joint (64,258.35)",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "UNPORTED_HIGH_ROI",
+          "tier": "A"
+        },
+        {
+          "id": "INV-06",
+          "name": "3.50-Tof Component-Split HMR Erasure of y[6] (emit_y6_erase_fast)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_m7_u19/stage_bm.py",
+          "verified_saving": "-3.00 exp T vs trial2 (-108.0 pts) / -4.50 exp T vs #26 (-162.0 pts)",
+          "delta_t_vs_prompt_champion": -4.5,
+          "delta_t_vs_in_tree_leader": -3.0,
+          "verification_method": "Exact truth-table + 0-dirty-wire verification on y6(v1..v6,y7) in invsqrt_neon_m7_u19",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "UNPORTED_HIGH_ROI",
+          "tier": "A",
+          "notes": "Replaces 6.50-T restore_top (or 8.0-T in #26) on the identical 7-input z=reg[23] bit; note delta_t_vs_prompt_champion includes INV-02's -1.50 T (do not double count INV-02 + INV-06)."
+        },
+        {
+          "id": "INV-07",
+          "name": "bias = -3 (vs -4) 33-Rotation Angle Fit",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_64330_main95_end126/tails.log",
+          "verified_saving": "-1.27435 Tof-eq (-45.88 pts at Q36; margin 53,630,208 -> 64,929,728; C_rot 236.4546 -> 235.1802)",
+          "delta_t_vs_prompt_champion": -1.27435,
+          "delta_t_vs_in_tree_leader": -1.27435,
+          "verification_method": "Exact 3.13M integer-oracle LP in tails.log",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "UNPORTED_HIGH_ROI",
+          "tier": "B",
+          "notes": "Requires verifying FIVE stays 100.5 T when constant offset shifts -4 -> -3."
+        },
+        {
+          "id": "INV-08",
+          "name": "clifford.py Quadratic Rewriter + #30 Measurement Erasures + Neon symbolic_cse_optimizer.py",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/competitors/v3_symbolic_cse_compiler_neon/symbolic_cse_optimizer.py",
+          "verified_saving": "1-4 T potential post-fusion (#26 got 1 quad rewrite; #30 got 22-27 affine rewrites on m=8)",
+          "verification_method": "Verified pass in #26 and #30",
+          "status_vs_prompt_champion": "PARTIALLY_PORTED",
+          "status_vs_in_tree_leader": "PARTIALLY_PORTED",
+          "tier": "B"
+        },
+        {
+          "id": "INV-09",
+          "name": "Meet-in-the-Middle Complement-Mask Rotation Orientation Search (tune2.py)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_wave6_opus55_q36_fusion/gen/tune2.py",
+          "verified_saving": "Tooling: recovers full free-fit margin on shifted HO tables",
+          "verification_method": "Verified in invsqrt_wave6_opus55_q36_fusion",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "UNPORTED_HIGH_ROI",
+          "tier": "C"
+        },
+        {
+          "id": "INV-10",
+          "name": "Fifth-Order 32-Rotation Basis (224.55 rot-eq) & Paired-Cyclic S=(16,15) (228.16 rot-eq)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_blitz_competitor_sub54k/PRECISION.md",
+          "verified_saving": "-12.66 Tof-eq (-455.8 pts) isolated basis, blocked on missing cheap HO producer",
+          "verification_method": "Isolated 4-lane router verified on 3.13M inputs; HO uncompiled",
+          "status_vs_prompt_champion": "BLOCKED_OR_INCOMPATIBLE",
+          "status_vs_in_tree_leader": "BLOCKED_OR_INCOMPATIBLE",
+          "tier": "C"
+        },
+        {
+          "id": "INV-11",
+          "name": "Theorem 3 Bit-0/1 HMR+CCZ Skip-Carry Adder (2n-4.5 T, 2 ancillas)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/theorem_lab_invsqrt/THEOREM_LAB_A_REPORT.md",
+          "verified_saving": "1.5 T per adder where 2 clean ancillas exist (e.g., ROOT/DIV_LOW)",
+          "verification_method": "Algebraic theorem proof",
+          "status_vs_prompt_champion": "PARTIALLY_PORTED",
+          "status_vs_in_tree_leader": "PARTIALLY_PORTED",
+          "tier": "C"
+        },
+        {
+          "id": "INV-12",
+          "name": "34-CSWAP Pruned Butterfly + P5 Folded Norm (94.5 T), 3-Product Signed Lift (-10 T), Paired Phase Interp (-4 T), H1 Row Merge (-18.5 T)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_64960_to_sub57k/METHOD.md",
+          "verified_saving": "Already absorbed in #26 and trial2",
+          "verification_method": "3.13M vqk PASS",
+          "status_vs_prompt_champion": "ALREADY_IN_CHAMPION",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "N/A"
+        },
+        {
+          "id": "INV-13",
+          "name": "#9 Packed 29q-32q In-Place Normalization",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_batshit_bijection/METHOD.md",
+          "verified_saving": "NEGATIVE: 138 T (29q) / 125 T (30q) / 106 T (32q) round-trip vs 94.5 T in #26",
+          "verification_method": "Exact count in #9 METHOD.md",
+          "status_vs_prompt_champion": "BLOCKED_OR_INCOMPATIBLE",
+          "status_vs_in_tree_leader": "BLOCKED_OR_INCOMPATIBLE",
+          "tier": "N/A"
+        },
+        {
+          "id": "INV-14",
+          "name": "Wave 7 #6 / Opus #7 7-T/row Division Rows (m=6 only)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_opus55_newgen_q35/README.md",
+          "verified_saving": "Blocked on m=7 by rank-8 lower bound",
+          "verification_method": "Rank-8 proof in q36_cleanroom / d36c18 / blitz_competitor",
+          "status_vs_prompt_champion": "BLOCKED_OR_INCOMPATIBLE",
+          "status_vs_in_tree_leader": "BLOCKED_OR_INCOMPATIBLE",
+          "tier": "N/A"
+        },
+        {
+          "id": "INV-15",
+          "name": "Four-Guard Delta/d DIV1, #20 Midpoint Reflection (Q47/Q67), #30 m=8 (Q38), 14/5 HO (232.23 rot-eq)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra_reflection_inplace_sub48k/METHOD.md",
+          "verified_saving": "All net-negative or qubit-blocked at Q=36",
+          "verification_method": "Full-domain Q36 screens & Q47/Q38 builds",
+          "status_vs_prompt_champion": "BLOCKED_OR_INCOMPATIBLE",
+          "status_vs_in_tree_leader": "BLOCKED_OR_INCOMPATIBLE",
+          "tier": "N/A"
+        }
+      ]
+    },
+    "dqi": {
+      "score_per_mean_toffoli_at_q889_zero_err": 941478.1619,
+      "champions": {
+        "prompt_certified_3salt": {
+          "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_slay_return_asym_sub298b",
+          "qubits": 889,
+          "score": 309867822000.0,
+          "static_toffoli": 329927,
+          "mean_toffoli": 329129.06,
+          "verification": "3-salt official PASS + 5-salt engine (0/512k err)"
+        },
+        "in_tree_grandfusion_stage1": {
+          "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_grandfusion_synthreturn/src",
+          "qubits": 889,
+          "score": 309243573993.54,
+          "static_toffoli": 329264,
+          "mean_toffoli": 328466.0086,
+          "verification": "5-salt engine PASS (0/512k err) + official-0 & official-1 PASS"
+        },
+        "in_tree_grandfusion_stage2": {
+          "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_grandfusion_synthreturn/second",
+          "qubits": 889,
+          "score": 309059129323.14,
+          "static_toffoli": 329037,
+          "mean_toffoli": 328270.0989,
+          "reaction_depth": 22863,
+          "verification": "engine-0.json PASS (0/102,400 err) + kmbsim.json PASS (needs full 3-salt official cert)"
+        }
+      },
+      "additive_estimates": {
+        "starting_prompt_baseline_score_B": 309.8678,
+        "starting_grandfusion_stage2_score_B": 309.0591,
+        "tier_a_static_toffoli": 328978,
+        "tier_a_mean_toffoli": 328211.1,
+        "tier_a_score_B": 309.0036,
+        "tier_a_delta_vs_prompt_baseline_M": -864.24,
+        "tier_a_delta_vs_stage2_M": -55.55,
+        "tier_a_included_ids": ["DQI-01", "DQI-02", "DQI-03", "DQI-04", "DQI-05", "DQI-06"],
+        "tier_ab_static_toffoli": 328945,
+        "tier_ab_mean_toffoli": 328178.1,
+        "tier_ab_score_B": 308.9725,
+        "tier_ab_delta_vs_prompt_baseline_M": -895.31,
+        "tier_ab_additional_ids": ["DQI-07", "DQI-08"]
+      },
+      "top5_checklist": [
+        "Start from dqi_astra_grandfusion_synthreturn/second (309.0591B, 329,037 static T, reaction_depth=22,863) instead of #18 (-890 static / -859 mean T already fused).",
+        "Transplant grand_v2_kernels.py E4 (wide_a1_def171 + wide_a1_cls233 via 3-line carry_erase hoist) from dqi_neon_conversion_bugfix_sub300b for -59 unconditional T (-55.55M pts -> ~309.0036B at Q=889).",
+        "Port F8 pivot hold + R0/R1/F3 terminal cleanup from dqi_astra_m28_polarized_sub295b / Blitz #1 alongside #18's C-keep in endnode.py for -33 static T (~-31.1M pts -> ~308.9725B SUB-309B!).",
+        "Evaluate enabling 0-T, 0-Q cyclic relabeling (symmetry_enabled, 8 HMR bits) from dqi_astra_313b_to_sub295b for private-salt fixed-input resilience.",
+        "Pre-screen with Windows kmbsim.exe, then run full 5-salt Windows engine (512k shots) + 3-salt unmodified Google official verifier (307.2k shots) requiring 0 value errors & 0 phase errors."
+      ],
+      "ideas": [
+        {
+          "id": "DQI-01",
+          "name": "Outermost Hermite Frame Fusion (fwalk_level0_fwd_fused + return_fused)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_grandfusion_synthreturn/src/fused_cell.py",
+          "verified_saving": "-405 unconditional CCX (-381.30M pts)",
+          "delta_static_t_vs_prompt_champion": -405,
+          "delta_static_t_vs_stage2": 0,
+          "verification_method": "3/3 official PASS in Blitz #1 + 5/5 engine & official-0/1 PASS in grandfusion/src",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "A"
+        },
+        {
+          "id": "DQI-02",
+          "name": "Zero-Point Terminal Cubic Hoist (hoist_pa_x0: k=0,1,2 -> hoist_block4)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_grandfusion_synthreturn/src/hoist_pa.py",
+          "verified_saving": "-168 net unconditional CCX (-158.17M pts; -252 terminal + 84 extract)",
+          "delta_static_t_vs_prompt_champion": -168,
+          "delta_static_t_vs_stage2": 0,
+          "verification_method": "5/5 engine & official-0/1 PASS in grandfusion/src",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "A"
+        },
+        {
+          "id": "DQI-03",
+          "name": "Paired Border Multiplier 1,218 -> 1,173 CCX/dir (pair67_border / nonbilinear_mul12_conv)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_grandfusion_synthreturn/src/pair67.py",
+          "verified_saving": "-90 unconditional CCX (-84.73M pts; -45 fwd, -45 ret)",
+          "delta_static_t_vs_prompt_champion": -90,
+          "delta_static_t_vs_stage2": 0,
+          "verification_method": "3/3 official PASS in nonbilinear_mul12_conv & 5/5 engine + official-0/1 PASS in grandfusion/src",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "A",
+          "notes": "pair67_border and nonbilinear_mul12_conv are 1,173-CCX/dir alternatives (do not double count)."
+        },
+        {
+          "id": "DQI-04",
+          "name": "Narrow 14-Accumulator Tr(D^3) Trace-Cube Chien Scan",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_batshit_chien_gf64",
+          "verified_saving": "-227 static / -196.026 mean T (-184.55M pts; reaction_depth 38,959 -> 22,863)",
+          "delta_static_t_vs_prompt_champion": -227,
+          "delta_static_t_vs_stage2": 0,
+          "verification_method": "3/3 official PASS in #10 + engine-0.json PASS (0/102.4k err) in grandfusion/second",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "A"
+        },
+        {
+          "id": "DQI-05",
+          "name": "Exact Classical Comparator Compaction (-3,288,600 classical ops)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_batshit_chien_gf64",
+          "verified_saving": "-3,288,600 classical ops, 0 T (smaller KMB & faster verification)",
+          "delta_static_t_vs_prompt_champion": 0,
+          "delta_static_t_vs_stage2": 0,
+          "verification_method": "Verified in #10 and grandfusion",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "A"
+        },
+        {
+          "id": "DQI-06",
+          "name": "Wide a=1 Reciprocal Zone (wide_a1_def171 + wide_a1_cls233) via 3-Line carry_erase Hoist (E4)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_neon_conversion_bugfix_sub300b/grand_v2_kernels.py",
+          "verified_saving": "-59 unconditional T (-55.55M pts; -21 fwd 192->171, -38 ret 271->233, Q=889)",
+          "delta_static_t_vs_prompt_champion": -59,
+          "delta_static_t_vs_stage2": -59,
+          "verification_method": "Emitted & verified in neon_conv_bugfix/build_v2 (330,160 static T) and independently in cyclic_chien/initial",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "UNPORTED_HIGH_ROI",
+          "tier": "A"
+        },
+        {
+          "id": "DQI-07",
+          "name": "Terminal F8 Pivot Hold + R0/R1/F3 Cleanup",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_m28_polarized_sub295b",
+          "verified_saving": "-33 static T (~-31.1M pts; term 6,420->6,397, termR 7,863->7,853 vs grandfusion)",
+          "delta_static_t_vs_prompt_champion": -33,
+          "delta_static_t_vs_stage2": -33,
+          "verification_method": "Blitz #1 3/3 official PASS (0/307.2k err); m28 0-err on 2/5 salts (4 errs in other stages, not terminal)",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "UNPORTED_HIGH_ROI",
+          "tier": "B",
+          "notes": "Verify 0-error compatibility alongside #18's C-keep in endnode.py across 512k+ shots."
+        },
+        {
+          "id": "DQI-08",
+          "name": "Zero-T Reversible Cyclic Syndrome/Mask Relabeling (symmetry_enabled)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_313b_to_sub295b/symmetry.py",
+          "verified_saving": "0 T, 0 Q (8 HMR bits); randomizes private-salt fixed-input tail risk",
+          "delta_static_t_vs_prompt_champion": 0,
+          "delta_static_t_vs_stage2": 0,
+          "verification_method": "3/3 official + 5/5 engine 0/512k err in dqi_neon_conversion_bugfix_sub300b",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "UNPORTED_HIGH_ROI",
+          "tier": "B"
+        },
+        {
+          "id": "DQI-09",
+          "name": "Native Windows C++20 kmbsim.cpp + kmb_width_profile.cpp + snap_rank.cpp",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_wave6_opus55_width_alg",
+          "verified_saving": "Tooling: 256-shot bit-parallel Windows simulator with 0 WSL RAM",
+          "verification_method": "Used in grandfusion screen.ps1 (4,608 shots PASS)",
+          "status_vs_prompt_champion": "UNPORTED_HIGH_ROI",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "C"
+        },
+        {
+          "id": "DQI-10",
+          "name": "GF(16) R=5 xform3_polarized, GF(4) R=2, outer2x2_gf12_154, extract_factor_order, jb186_clean, wide_a0, stream220, endnode C-keep",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_slay_return_asym_sub298b",
+          "verified_saving": "Already absorbed in #18 and grandfusion",
+          "verification_method": "Confirmed in stack/fusion_counts.json & stack/placement.json",
+          "status_vs_prompt_champion": "ALREADY_IN_CHAMPION",
+          "status_vs_in_tree_leader": "ALREADY_IN_CHAMPION",
+          "tier": "N/A"
+        },
+        {
+          "id": "DQI-11",
+          "name": "80-CCX dot12_trace0, 30-CCX Tr_{12/6}(ab), 84-CCX fused MAC, 42-CCX mul12_and_square",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_bilinear_rank",
+          "verified_saving": "Subspace-restricted (fails unrestricted words) or 0 net saving",
+          "verification_method": "Counterexamples (2048,1,0,0) and (1,1) in bilinear_rank",
+          "status_vs_prompt_champion": "BLOCKED_OR_INCOMPATIBLE",
+          "status_vs_in_tree_leader": "BLOCKED_OR_INCOMPATIBLE",
+          "tier": "N/A"
+        },
+        {
+          "id": "DQI-12",
+          "name": "55-T (xy,xy^64), 216-T Elliptic Jet, 99-T Dual Jet, 32,891-AND Spectral Chien, Q<889, 339-T Q892 Synth Return",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/gf2_rank_forge_neon",
+          "verified_saving": "Incompatible with Wronskian, worse than Karatsuba, or breaches Q=889",
+          "verification_method": "Exhaustive basis/width/pigeonhole proofs across 5 experiments",
+          "status_vs_prompt_champion": "BLOCKED_OR_INCOMPATIBLE",
+          "status_vs_in_tree_leader": "BLOCKED_OR_INCOMPATIBLE",
+          "tier": "N/A"
+        }
+      ]
+    },
+    "dfthcsos": {
+      "universal_lambda_eff_floor": 46.78618,
+      "score_per_ccx_pass_at_q405": 37958.3,
+      "champions": {
+        "track1a_fullxor_winner": {
+          "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_break_251m_fullxor/winner.zip",
+          "score": 250866395.3,
+          "ccx_per_pass": 3398,
+          "bank38_ccx": 1217,
+          "bank47_ccx": 2181,
+          "per_k": [245, 243, 221, 216, 221, 243, 221, 243, 221, 215, 215, 243, 221, 215, 215],
+          "dead_cell_edits": 0,
+          "qubits": 405,
+          "lambda_eff": 46.862097,
+          "eligibility": "RED (spaces.json + guarded.npz)"
+        },
+        "track1b_zeroplan": {
+          "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_dualsubspace_sub3250",
+          "score": 252764310.23,
+          "ccx_per_pass": 3448,
+          "bank38_ccx": 1214,
+          "bank47_ccx": 2234,
+          "per_k": [243, 243, 226, 220, 227, 243, 227, 243, 224, 221, 222, 242, 225, 221, 221],
+          "dead_cell_edits": 1982,
+          "qubits": 405,
+          "lambda_eff": 46.862097,
+          "eligibility": "RED (guarded.npz training provenance only; zero-plan compiler)"
+        },
+        "track2_allgreen_rawfcidump": {
+          "path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_fadeshrink_sa10_sub225m",
+          "score": 354453926.89,
+          "ccx_per_pass": 5093,
+          "shape": [9, 133, 48],
+          "brot": 8,
+          "qubits": 428,
+          "eligibility": "ALL-GREEN (raw FCIDUMP, 3-salt official PASS)"
+        }
+      },
+      "additive_estimates": {
+        "track1a_tier_a1_ccx": 3396,
+        "track1a_tier_a1_score": 250790478.7,
+        "track1a_tier_a1_ids": ["CHM-01"],
+        "track1a_tier_a2_ccx": 3395,
+        "track1a_tier_a2_score": 250752520.4,
+        "track1a_tier_a2_ids": ["CHM-01", "CHM-02 (k=11)"],
+        "track1a_tier_b_ccx_range": [3377, 3392],
+        "track1b_tier_b_ccx_max": 3445,
+        "track1b_tier_b_score_max": 252650435.33,
+        "track2_allgreen_brot7_target_ccx": 3719,
+        "track2_allgreen_brot7_target_score_M": 263.1
+      },
+      "top5_checklist": [
+        "[Track 1A Immediate Free Win] Apply #22 symmetry.py::sign_only() bit-6 sign gauge to winner.zip (k=0: 245->243, proved spaces.json-invariant on k=2..14) -> 3,396 CCX (250.7905M, -75.9k pts).",
+        "[Track 1A & 1B] Port #28 lift38.py (242-CCX rank-193 97-pair 3+8) to winner.zip k=11 (-1 CCX, check k=12 stays 221), then run lift38.py on eligible k=1,5,7 (fixed_lb=130,70,70; skip blocked k=0) with coupled right-neighbor re-solve.",
+        "[Track 1A Biggest Unexploited Lever] Apply #28 sieve.cc + #22 triangular.py + Neon fast_meet.cc dead-cell completion (2,315 dead cells; 0 currently used in winner.zip!) to winner.zip's spaces.json 4+7 loaders.",
+        "[Track 2 ALL-GREEN Prize Breakthrough] Fuse Neon 13.059 mHa boost_c48_gpu (9,127,48) + Opus LM-CG + #13 tangent-space step + #27 7-bit e1=19.34 mHa solver to crack 7-bit e2<=20 mHa from raw FCIDUMP, then compile with signedw/compiler/all38.py (3,719 CCX -> ~263M ALL-GREEN!).",
+        "[Track 2 Fallback Insurance] Port dead-cell completion + pair-sharing into #15's 100% ALL-GREEN brot=8 9x133x48 rom.py (5,093 CCX -> sub-345M ALL-GREEN)."
+      ],
+      "ideas": [
+        {
+          "id": "CHM-01",
+          "name": "Bit-6 Sign Gauge (sign_only) on Loader 0 (245 -> 243)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_gl11_dontcare_fullxor/symmetry.py",
+          "verified_saving": "-2 CCX/pass (-75,916.6 pts); verified spaces.json-invariant on all k=2..14 via exact GF(2) check on winner/submission.npz",
+          "delta_ccx_track1a": -2,
+          "delta_ccx_track1b": 0,
+          "verification_method": "3/3 official PASS in #22 & #28 + exact GF(2) check on winner/submission.npz",
+          "status_track1a": "UNPORTED_HIGH_ROI",
+          "status_track1b": "ALREADY_IN_CHAMPION",
+          "tier": "A"
+        },
+        {
+          "id": "CHM-02",
+          "name": "242-CCX 3+8 Rank-193 97-Pair Loader (lift38.py)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_dualsubspace_sub3250/lift38.py",
+          "verified_saving": "-1 CCX/pass verified on k=11 (243->242); structurally eligible on k=1,5,7 (fixed_lb=130,70,70 -> up to -3 more CCX); k=0 blocked (fixed_lb=143)",
+          "delta_ccx_track1a": -1,
+          "delta_ccx_track1b_potential": -3,
+          "verification_method": "3/3 official PASS on k=11 in #28 + winning_probe/results.json fixed lower bounds",
+          "status_track1a": "UNPORTED_HIGH_ROI",
+          "status_track1b": "PARTIALLY_PORTED",
+          "tier": "A"
+        },
+        {
+          "id": "CHM-03",
+          "name": "Dead-Cell Zero-Amplitude Completion (2,315 dead cells; sieve.cc + triangular.py) on winner.zip 4+7",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_dualsubspace_sub3250/sieve.cc",
+          "verified_saving": "Unexploited in winner.zip (0 dead-cell edits used vs 1,982 in #28); targets 5-15 CCX/pass on 4+7",
+          "verification_method": "Verified on zero-plan 4+7 in #22 & #28 (max vector delta 5.8e-16); unverified on spaces.json 4+7",
+          "status_track1a": "UNPORTED_HIGH_ROI",
+          "status_track1b": "ALREADY_IN_CHAMPION",
+          "tier": "B"
+        },
+        {
+          "id": "CHM-04",
+          "name": "500x Faster Canonical RREF Hash-Table Meet-in-the-Middle (fast_meet.cc) + holes.py",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_neon_qromplan_sub243m/src/fast_meet.cc",
+          "verified_saving": "500x search speedup for 4+7 quotient discovery (verified 3,458 CCX in neon_qromplan); holes.py saved -3 CCX on loaders 3,13,14 in encoded_fullxor",
+          "verification_method": "Verified in chem_neon_qromplan_sub243m & chem_astra_encoded_fullxor_sub243m (3/3 PASS)",
+          "status_track1a": "UNPORTED_HIGH_ROI",
+          "status_track1b": "UNPORTED_HIGH_ROI",
+          "tier": "B"
+        },
+        {
+          "id": "CHM-05",
+          "name": "Raw-FCIDUMP 13.059 mHa Fade-Shrink + Residual-Eigenmode C:45->48 Boost (Q=405)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_neon_fullxor_cotrain/boost_c48_gpu.py",
+          "verified_saving": "13.058997 mHa continuous (9,127,48) raw-FCIDUMP (-1.23 mHa vs #15's 14.292 mHa, 0 extra qubits)",
+          "verification_method": "Exact continuous FP64 residual check in boost_9_127_48_pos.npz",
+          "status_track2": "UNPORTED_HIGH_ROI",
+          "tier": "B"
+        },
+        {
+          "id": "CHM-06",
+          "name": "7-Bit PASSING One-Body Solver (e1=19.342 mHa) + Exact Rank-1 Gap Scaling + Cold 14.44 mHa Continuation",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_allgreen_brot7_tree_qat/onebody.py",
+          "verified_saving": "7-bit e1=19.342 mHa PASS (<=20 mHa); H-invariant rank-1 gap scaling",
+          "verification_method": "Verified in #27 METHOD.md & TRAINING.md",
+          "status_track2": "UNPORTED_HIGH_ROI",
+          "tier": "B"
+        },
+        {
+          "id": "CHM-07",
+          "name": "Generic 3+8 Compiler (3,719 CCX/pass on ANY 7-bit table) + 128q High-Monomial-63 Deferral",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_signedw_allgreen_brot7/compiler/all38.py",
+          "verified_saving": "3,719 CCX/pass (-358 CCX vs 4,077 generic 4+7; ~-91M pts vs #15 if paired with passing 7-bit table)",
+          "verification_method": "Symbolic proof on arbitrary 7-bit (9,127,45) tables at Q_loader<=128",
+          "status_track2": "UNPORTED_HIGH_ROI",
+          "tier": "B"
+        },
+        {
+          "id": "CHM-08",
+          "name": "Chart-Metric Jacobi-Preconditioned LM/GN-CG (4-8x Faster) + Tangent-Space Exact Quadratic Weight Step",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_opus55_new_factor",
+          "verified_saving": "4-8x faster continuous descent + exact batched discrete move scoring + exact dW_r o_r=0 step",
+          "verification_method": "Benchmarked in chem_opus55_new_factor and #13 METHOD.md",
+          "status_track2": "UNPORTED_HIGH_ROI",
+          "tier": "B"
+        },
+        {
+          "id": "CHM-09",
+          "name": "Fade-Shrink Positive-Cone Continuation + B=127->133 k2=5->4 Qubit-Cliff Trick (Q: 697->428)",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_fadeshrink_sa10_sub225m",
+          "verified_saving": "354.454M 100% ALL-GREEN (3/3 official PASS)",
+          "verification_method": "3-salt official PASS",
+          "status_track2": "ALREADY_IN_CHAMPION",
+          "tier": "N/A"
+        },
+        {
+          "id": "CHM-10",
+          "name": "Sub-46.786 lambda_eff, B<=9 Shapes, Rank-Planting (planted15/bridge15), Omission Compression (117-121q), wave7 cont.py Bug",
+          "source_path": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_wave6_opus55_sos_physics/PHYSICS_ANALYSIS.md",
+          "verified_saving": "Mathematically impossible, destroys physics (e1=42..1204 mHa), or raises CCX for 0 Q_total gain",
+          "verification_method": "Exact mathematical proofs & failed numerical screens",
+          "status_all_tracks": "BLOCKED_OR_INCOMPATIBLE",
+          "tier": "N/A"
+        }
+      ]
+    }
+  }
+}

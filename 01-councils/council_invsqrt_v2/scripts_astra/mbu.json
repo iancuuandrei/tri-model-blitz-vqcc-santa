@@ -1,0 +1,195 @@
+{
+  "api": {
+    "a^b": "TypeError unsupported operand type(s) for ^: 'kickmix.b' and 'kickmix.b'",
+    "a&b": "TypeError unsupported operand type(s) for &: 'kickmix.b' and 'kickmix.b'",
+    "a|b": "TypeError unsupported operand type(s) for |: 'kickmix.b' and 'kickmix.b'",
+    "~a": "TypeError bad operand type for unary ~: 'kickmix.b'",
+    "CCX_IF": "ValueError Failed to parse kmx line (unknown operation name): 'CCX_IF q0 q1 q2 b0'",
+    "CCZ_IF": "ValueError Failed to parse kmx line (unknown operation name): 'CCZ_IF q0 q1 q2 b0'",
+    "expr": "CCX q0 q1 q2 if b0",
+    "XOR": "ValueError Failed to parse kmx line (unknown operation name): 'BIT_XOR b0 b1'",
+    "push": "PUSH_CONDITION if b0\nCCX q0 q1 q2 if b1\nPOP_CONDITION",
+    "program": "BIT_STORE0 b2\nBIT_INVERT b2 if b0\nBIT_INVERT b2 if b1\nBIT_STORE0 b3\nPUSH_CONDITION if b0\nBIT_STORE1 b3 if b1\nPOP_CONDITION\nBIT_STORE0 b4\nBIT_STORE1 b4 if b0\nBIT_STORE1 b4 if b1\nCCX q0 q1 q3 if b2\nCCZ q0 q1 q2 if b3\nPUSH_CONDITION if b0\nCCX q0 q1 q4 if b1\nPOP_CONDITION",
+    "assignments": 32,
+    "failures": 0,
+    "version": "0.1",
+    "builder": [
+      "bit_store",
+      "pop_condition",
+      "push_condition"
+    ]
+  },
+  "monomial": {
+    "3": {
+      "sample_shots": 512,
+      "static": 3,
+      "HMR": 2,
+      "Q": 5,
+      "expected_erase": 0.5,
+      "failures": 0
+    },
+    "4": {
+      "sample_shots": 1024,
+      "static": 5,
+      "HMR": 4,
+      "Q": 7,
+      "expected_erase": 1.0,
+      "failures": 0
+    },
+    "5": {
+      "sample_shots": 2048,
+      "static": 7,
+      "HMR": 6,
+      "Q": 9,
+      "expected_erase": 1.5,
+      "failures": 0
+    },
+    "6": {
+      "sample_shots": 4096,
+      "static": 9,
+      "HMR": 8,
+      "Q": 11,
+      "expected_erase": 2.0,
+      "failures": 0
+    }
+  },
+  "square_ANF_masks": {
+    "0": [
+      1
+    ],
+    "1": [],
+    "2": [
+      2,
+      3
+    ],
+    "3": [
+      3,
+      5
+    ],
+    "4": [
+      4,
+      6,
+      7,
+      9
+    ],
+    "5": [
+      6,
+      10,
+      13,
+      17
+    ],
+    "6": [
+      8,
+      12,
+      14,
+      18,
+      23,
+      27,
+      29,
+      33
+    ]
+  },
+  "cut9": {
+    "gates": {
+      "APPEND_TO_REGISTER": 22,
+      "REGISTER": 1,
+      "X": 1725,
+      "CX": 15326,
+      "CCX": 1470,
+      "HMR": 1259,
+      "CZ": 847,
+      "Z_POW": 36,
+      "CSWAP": 90,
+      "Z": 651,
+      "SWAP": 2,
+      "NEG": 5,
+      "PUSH_CONDITION": 157,
+      "POP_CONDITION": 157,
+      "BIT_STORE0": 20
+    },
+    "counts_by_guard_bits": {
+      "0": 1403,
+      "1": 136,
+      "2": 21
+    },
+    "expected": 1476.25,
+    "exact_single_ccz_candidates_1based": [
+      21691,
+      21698,
+      21705,
+      21712,
+      21719,
+      21726,
+      21733,
+      21740
+    ]
+  },
+  "lowtof": {
+    "gates": {
+      "REGISTER": 1,
+      "APPEND_TO_REGISTER": 22,
+      "X": 1522,
+      "CX": 9158,
+      "CCX": 1056,
+      "HMR": 954,
+      "Z": 1940,
+      "CZ": 2224,
+      "CSWAP": 98,
+      "Z_POW": 36,
+      "NEG": 49,
+      "PUSH_CONDITION": 9,
+      "POP_CONDITION": 9
+    },
+    "counts_by_guard_bits": {
+      "0": 1145,
+      "1": 9
+    },
+    "expected": 1149.5,
+    "exact_single_ccz_candidates_1based": []
+  },
+  "skip": {
+    "3": {
+      "assignments": 512,
+      "mean": 0.5,
+      "static": 1,
+      "Q": 7,
+      "sign_failures": 0,
+      "HMR": 1
+    },
+    "4": {
+      "assignments": 4096,
+      "mean": 1.25,
+      "static": 2,
+      "Q": 10,
+      "sign_failures": 0,
+      "HMR": 2
+    },
+    "5": {
+      "assignments": 32768,
+      "mean": 2.125,
+      "static": 3,
+      "Q": 13,
+      "sign_failures": 0,
+      "HMR": 3
+    },
+    "6": {
+      "assignments": 262144,
+      "mean": 3.0625,
+      "static": 4,
+      "Q": 16,
+      "sign_failures": 0,
+      "HMR": 4
+    }
+  },
+  "peak_working_set_bytes": 80130048,
+  "seconds": 1.964,
+  "sha256": {
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\common.py": "4ea807df6ec4fb07dd53ab3fc3101d46f498239acc56fe2bb926869c1017d921",
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\mbu.py": "96497550a7af45c1cca21c74f7f39016cb37757334f11a24faef57ea5958ad4f",
+    "04-google-quantum-vqcc\\data\\official\\verifiers\\invsqrt\\verify_submission_invsqrt.py": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\_km\\kickmix.cp313-win_amd64.pyd": "cf84657d91fb53d7558872ac64969dd5ad88d0bf7fdd8ae5f7e00b8c95fdf4cc",
+    "04-google-quantum-vqcc\\sota_strike\\invsqrt_neon_xhigh_sub52k_breaker\\isolated\\output\\invsqrt.kmx": "9153c8551358ae9ff8f170bd7abc10d508dc1363a962d0b3ec4f529508c1b616",
+    "04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_reflection_inplace_sub48k\\lowtof.kmx": "cb077e5976ba936354087697db7911385c9d0b15ab1de553491de543f32edea7",
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\kickmix-1.0.0-cp313-cp313-win_amd64.whl": "d5ac9b393f1227011c08307063962221f0fa6b4165f9ecf09d0d2d7c39db73b2"
+  }
+}

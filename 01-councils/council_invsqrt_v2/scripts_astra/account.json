@@ -1,0 +1,200 @@
+{
+  "lift_with_ghost": {
+    "kg": {
+      "Q": 35,
+      "CCX_eq": 83025676.5,
+      "HMR": 2077287
+    },
+    "dirty": {
+      "Q": 35,
+      "CCX_eq": 83025702.5,
+      "HMR": 2077285
+    },
+    "kg1": {
+      "Q": 34,
+      "CCX_eq": 83025834,
+      "HMR": 2077298
+    },
+    "dirty1": {
+      "Q": 34,
+      "CCX_eq": 83026002,
+      "HMR": 2077296
+    }
+  },
+  "optional_d_roundtrip": {
+    "kg": {
+      "Q": 35,
+      "CCX_eq": 89140640.5,
+      "HMR": 2247813
+    },
+    "dirty": {
+      "Q": 35,
+      "CCX_eq": 89140666.5,
+      "HMR": 2247811
+    },
+    "kg1": {
+      "Q": 34,
+      "CCX_eq": 89140798,
+      "HMR": 2247824
+    },
+    "dirty1": {
+      "Q": 34,
+      "CCX_eq": 89140966,
+      "HMR": 2247822
+    }
+  },
+  "hybrid_edges": [
+    [
+      "start",
+      "haveP",
+      35,
+      693.75,
+      "front paired"
+    ],
+    [
+      "haveP",
+      "low",
+      34,
+      82865494,
+      "LOW paired"
+    ],
+    [
+      "low",
+      "lifted",
+      35,
+      42.5,
+      "kg paired"
+    ],
+    [
+      "low",
+      "lifted",
+      35,
+      68.5,
+      "dirty paired"
+    ],
+    [
+      "low",
+      "lifted",
+      34,
+      200,
+      "kg1 paired"
+    ],
+    [
+      "low",
+      "lifted",
+      34,
+      368,
+      "dirty1 paired"
+    ],
+    [
+      "lifted",
+      "live",
+      33,
+      0,
+      "keep K"
+    ],
+    [
+      "lifted",
+      "HMR",
+      33,
+      0,
+      "ghost K"
+    ],
+    [
+      "lifted",
+      "paid",
+      34,
+      160140,
+      "erase K by table"
+    ],
+    [
+      "live",
+      "done",
+      37,
+      561.5,
+      "gap with K"
+    ],
+    [
+      "HMR",
+      "release",
+      35,
+      561.5,
+      "gap after measurement"
+    ],
+    [
+      "paid",
+      "release",
+      35,
+      561.5,
+      "gap after explicit erasure"
+    ],
+    [
+      "release",
+      "done",
+      34,
+      160140,
+      "rematerialize K and pay phase if owed"
+    ]
+  ],
+  "hybrid_schedule": {
+    "30": null,
+    "31": null,
+    "32": null,
+    "33": null,
+    "34": null,
+    "35": {
+      "products": 83026931.75,
+      "path": [
+        "front paired",
+        "LOW paired",
+        "kg paired",
+        "ghost K",
+        "gap after measurement",
+        "rematerialize K and pay phase if owed"
+      ],
+      "Q": 35,
+      "score_scenario": 2905950571.960835
+    },
+    "36": {
+      "products": 83026931.75,
+      "path": [
+        "front paired",
+        "LOW paired",
+        "kg paired",
+        "ghost K",
+        "gap after measurement",
+        "rematerialize K and pay phase if owed"
+      ],
+      "Q": 36,
+      "score_scenario": 2988977731.159716
+    },
+    "37": {
+      "products": 82866791.75,
+      "path": [
+        "front paired",
+        "LOW paired",
+        "kg paired",
+        "keep K",
+        "gap with K"
+      ],
+      "Q": 37,
+      "score_scenario": 3066079710.358597
+    }
+  },
+  "maxHO52k_DD6": 3.015404714285779,
+  "maxHO55k_DD6": 88.72969042857133,
+  "repaired_div_charge": 229.59816296525156,
+  "no_scratch_DIV_score_floor": 61323.98995874508,
+  "peak_working_set_bytes": 35000320,
+  "seconds": 0.489,
+  "sha256": {
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\common.py": "4ea807df6ec4fb07dd53ab3fc3101d46f498239acc56fe2bb926869c1017d921",
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\account.py": "70cd4c98dc6bb738d1275bb7681bcab7b9fdb186fc840d86ec2d732e31350572",
+    "04-google-quantum-vqcc\\data\\official\\verifiers\\invsqrt\\verify_submission_invsqrt.py": "ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a",
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\lift.json": "7cbc908be3fc42e7fe60ab170014f58b16780b6889e56e69768bc43948683524",
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\lowtag.json": "857e7169c6951456cc42bb4ba35329c30106e2459843be195b21c057bf3b8453",
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\asymmetric.json": "deca88a002410a53cc301d5ba57876b952ecc8f9f550675f4350847794cc5a5e",
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\pebbles.json": "86f69593a972185fed5971b3ce2a34014e4c89dd40e058dc36f7662cbc4a6d71",
+    "00-alphaevolve-arena\\council_invsqrt_v2\\scripts_astra\\pebbles.py": "9dad007c2483d2f256358f72c684b5beb9686ecd28e462223735f8eb76cfad90"
+  }
+}

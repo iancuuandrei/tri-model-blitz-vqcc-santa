@@ -1,0 +1,173 @@
+{
+  "baseline_#47": {
+    "Q": 889,
+    "static_T": 327469,
+    "mean_T": 326578.20045572915,
+    "R0": 1.1912604648115797,
+    "score_B": 307.4662438523927,
+    "price_per_T_at_889": 941478.1618103525
+  },
+  "target_cutoffs": {
+    "304.332": {
+      "Q889_need_delta_T": -3329.1,
+      "Q900_need_delta_T": -11182.4,
+      "Q901_need_delta_T": -11882.1
+    },
+    "300.0": {
+      "Q889_need_delta_T": -7930.3,
+      "Q900_need_delta_T": -15671.9,
+      "Q901_need_delta_T": -16361.7
+    },
+    "299.0": {
+      "Q889_need_delta_T": -8992.5,
+      "Q900_need_delta_T": -16708.3,
+      "Q901_need_delta_T": -17395.7
+    },
+    "290.0": {
+      "Q889_need_delta_T": -18551.9,
+      "Q900_need_delta_T": -26035.5,
+      "Q901_need_delta_T": -26702.2
+    },
+    "270.0": {
+      "Q889_need_delta_T": -39795.1,
+      "Q900_need_delta_T": -46762.5,
+      "Q901_need_delta_T": -47383.3
+    }
+  },
+  "disjoint_patches_Q889": [
+    {
+      "id": "P1_council49_reconciled",
+      "delta_mean_T": -542.0,
+      "delta_static_T": -1162,
+      "Q": 889,
+      "status": "VERIFIED_COMPONENT",
+      "detail": "nodes 1&2 (-273), hoist5 (-168), 8 Hermite ret (-104), early f31 (-2), +5 extract cache lost = -542 mean T; plus -620 static branch routing"
+    },
+    {
+      "id": "P2_#53_converter_leaf_virtual_denom",
+      "delta_mean_T": -63.0,
+      "delta_static_T": -152,
+      "Q": 889,
+      "status": "VERIFIED_COMPONENT",
+      "detail": "e = d*s + P virtual denominator (-35 fwd, -28 charged ret = -63 charged, -152 static) + in-place suffix basis (L=865 in 8-frame loop); excludes #49 early f31"
+    },
+    {
+      "id": "P3_astra_ripple22_hybrid_r21",
+      "delta_mean_T": -4.5,
+      "delta_static_T": 0,
+      "Q": 889,
+      "status": "VERIFIED_COMPONENT",
+      "detail": "Hybrid 24-control zero test (r=21): 9 calls x 0.5 mean T saved, 0 static T, 22,528 tests passed"
+    },
+    {
+      "id": "P4_astra_chien_shortened_checks",
+      "delta_mean_T": -24.811,
+      "delta_static_T": 255,
+      "Q": 889,
+      "status": "VERIFIED_COMPONENT_WITH_CLASSICAL_CAVEAT",
+      "detail": "Skip inactive columns Z in Chien (24 helpers unchanged, -24.811 +/- 0.044 mean T); requires 177,753-bit GF(2) row-reduction controller (A/B gate on wall-time!)"
+    }
+  ],
+  "head_to_head_stacks": [
+    {
+      "name": "#47 Certified Control",
+      "Q": 889,
+      "delta_T_vs_#47": 0.0,
+      "projected_mean_T": 326578.2,
+      "projected_score_B": 307.466244,
+      "delta_B_vs_#47": 0.0,
+      "gap_to_sota_304_332B": 3.134244,
+      "tag": "CERTIFIED",
+      "note": "Official 3-draw mean"
+    },
+    {
+      "name": "#55-A Clean (Q=889, P1+P2+P3, no Chien controller bloat)",
+      "Q": 889,
+      "delta_T_vs_#47": -609.5,
+      "projected_mean_T": 325968.7,
+      "projected_score_B": 306.892413,
+      "delta_B_vs_#47": -0.573831,
+      "gap_to_sota_304_332B": 2.560413,
+      "tag": "PROJECTED_FROM_VERIFIED_COMPONENTS",
+      "note": "Recommended immediate build candidate; zero classical-op bloat"
+    },
+    {
+      "name": "#55-A+ Full (Q=889, P1+P2+P3+P4)",
+      "Q": 889,
+      "delta_T_vs_#47": -634.311,
+      "projected_mean_T": 325943.889,
+      "projected_score_B": 306.869054,
+      "delta_B_vs_#47": -0.59719,
+      "gap_to_sota_304_332B": 2.537054,
+      "tag": "PROJECTED_FROM_VERIFIED_COMPONENTS",
+      "note": "Includes Astra shortened Chien (-24.81 T) if wall-time passes A/B gate"
+    },
+    {
+      "name": "Stack B1: Q=900 on #47 889-base (honest wide.csv Q<=900 only)",
+      "Q": 900,
+      "delta_T_vs_#47": -2725.311,
+      "projected_mean_T": 323852.889,
+      "projected_score_B": 312.492446,
+      "delta_B_vs_#47": 5.026202,
+      "gap_to_sota_304_332B": 8.160446,
+      "tag": "PROJECTED_FROM_VERIFIED_COMPONENTS",
+      "note": "3,697 T of wide package needs Q=901 -> ONLY -850 T wide fits at Q=900!"
+    },
+    {
+      "name": "Stack B2: Q=901 (all 4,547 T wide kernels fit)",
+      "Q": 901,
+      "delta_T_vs_#47": -6333.311,
+      "projected_mean_T": 320244.889,
+      "projected_score_B": 309.698084,
+      "delta_B_vs_#47": 2.23184,
+      "gap_to_sota_304_332B": 5.366084,
+      "tag": "PROJECTED_FROM_VERIFIED_COMPONENTS",
+      "note": "All wide kernels fit, but +8,642 T Q^2 tax overwhelms -6,333 T total gain"
+    },
+    {
+      "name": "Stack B3: Q=900 + HYPOTHETICAL 1-Q base shave (no new S3)",
+      "Q": 900,
+      "delta_T_vs_#47": -6318.311,
+      "projected_mean_T": 320259.889,
+      "projected_score_B": 309.025485,
+      "delta_B_vs_#47": 1.559241,
+      "gap_to_sota_304_332B": 4.693485,
+      "tag": "HYPOTHETICAL_PROJECTION",
+      "note": "Even with free 1-Q base shave, loses +1.56B to #47 and +2.16B to #55-A+"
+    },
+    {
+      "name": "Counterfactual C1: Q=900 + 1-Q shave + M28 S3(-4,307)",
+      "Q": 900,
+      "delta_T_vs_#47": -10625.311,
+      "projected_mean_T": 315952.889,
+      "projected_score_B": 304.869571,
+      "delta_B_vs_#47": -2.596673,
+      "gap_to_sota_304_332B": 0.537571,
+      "tag": "COUNTERFACTUAL_UNSOLVED_S3",
+      "note": "Still +0.54B behind V23 304.332B unless inv6<=15 (-557 T) also added!"
+    },
+    {
+      "name": "Counterfactual C2: Q=889 #55-A+ + M28 S3(-4,307)",
+      "Q": 889,
+      "delta_T_vs_#47": -4941.311,
+      "projected_mean_T": 321636.889,
+      "projected_score_B": 302.814107,
+      "delta_B_vs_#47": -4.652136,
+      "gap_to_sota_304_332B": -1.517893,
+      "tag": "COUNTERFACTUAL_UNSOLVED_S3",
+      "note": "SMASHES Public SOTA 304.332B by -1.52B (302.814B)!"
+    },
+    {
+      "name": "Public SOTA Reference: Lavrentev V23 (Q=900)",
+      "Q": 900,
+      "delta_T_vs_#47": -11182.4,
+      "projected_mean_T": 315395.8,
+      "projected_score_B": 304.332023,
+      "delta_B_vs_#47": -3.134221,
+      "gap_to_sota_304_332B": 2.3e-05,
+      "tag": "PUBLIC_LEADERBOARD_REFERENCE",
+      "note": "315,395.8 mean T/shot at Q=900 (reconciled by #51)"
+    }
+  ],
+  "peak_heap_mib": 0.41
+}

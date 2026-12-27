@@ -1,0 +1,29 @@
+Inverse-square-root circuit optimization for VQCC Benchmark I
+2026. New generator passes, search tools and reports are licensed under Apache-2.0.
+
+Upstream generator lineage
+Danish Ali and team ThemBones, VQCC ThemBones milestone generators, Apache-2.0.
+Syed Asad Ali, original v12/v13 inverse-square-root builder, Apache-2.0.
+Quantum 2026, source package dziyanavalenta/q2026-v155-isr-generator, Apache-2.0.
+The package includes the team's m9 form, last DIV2 affine carry, w8 phase change and fitted angles.
+The upstream credits also name manwithacat, boristown, jeffemerson, asteriospanoras and hayatohikawa.
+The complete upstream notices and license texts are preserved in build/v155/LICENSES.
+The retained top-level portfolio notice is NOTICE.upstream.
+
+Modifications
+The build wrapper relocates the upstream generator's scratch paths. The new lowering pass
+replaces a ten-term phase correction with four CZ gates and cancels commuting X and CX pairs.
+The phase search extends the R91 split-debt method to multiple future carry cuts.
+The complementary rotation pass, the subsequent integer fit, and the modular
+angle certificates use the V155 observables and the new calibrated phase bias.
+These changes are independent of any downloaded compiled competition circuit.
+
+Local analysis dependencies
+James Barlow, manwithacat/vqcc-tools, Apache-2.0, used through qhdl and BitSim.
+jakedamico/vqcc, Apache-2.0, used for the vqk kit.
+google/vqcc-compilers, Apache-2.0, used for the register allocator and carry-planning comparison.
+Google Qualtran / Kickmix, Apache-2.0, used to build the local test kit.
+
+The official competition verifier, its binary runtime and the host-provided files in
+the original source archive are separate inputs subject to their own terms.
+The release archive does not redistribute those files or any test executables.

@@ -1,0 +1,34 @@
+{
+  "task": "invsqrt n_p=10, from-scratch m=6 delta/d generator, Q=35 lane",
+  "date": "2026-12-25",
+  "complete_circuit": false,
+  "candidate_below_62994": null,
+  "official_verifier_runs": 0,
+  "verified_components_all_x": {
+    "NORM": {"forward_toffoli": 53, "undo_toffoli": 50},
+    "ROOT": {"forward_toffoli": 27, "undo_toffoli": 27},
+    "CENTRE": {"forward_toffoli": 8, "undo_toffoli": 8},
+    "DIV1": {"rows": "7..-12", "wires": 22, "scratch": 3, "forward_toffoli": 119, "undo_toffoli": 164},
+    "DIV2": {"rows": "-1..-20", "wires": 22, "scratch": 3, "forward_toffoli": 119, "undo_toffoli": 164},
+    "front_total_toffoli": 739,
+    "tests": "tests/t_norm.py tests/t_root.py tests/t_div.py tests/t_rows2.py (log: logs/tests_final.log)"
+  },
+  "row_undo_cost_m6_exact_row_by_scratch": {"2": 11, "3": 10, "4": 9, "5": 8, "6": 7},
+  "model_lp_margins_units": {
+    "ideal_word": 487487126,
+    "exact_divs": 387995227,
+    "chosen_divs_exact_HO_exact_MAIN": 237301218,
+    "MAIN_26_rows_tail6": 165187072,
+    "MAIN_25_rows_32_rot": 42876816
+  },
+  "obstructions": [
+    "m=6 HO correction up to 12162 (6x m=7), 3/8 coefficient; in-place N=P+C(P) with decreasing C needs a held carry wire c0",
+    "DIV2 final sign is information (GF(2)-inconsistent over all x); HO must consume it",
+    "MAIN width F23 + c0 + d6 + k4 + 2 = 36; Q35 needs a k fold",
+    "folded rows 16..14 need two frame wires (signs not recomputable from post state) -> Cuccaro rows",
+    "undo premium: 11/row at 2 scratch (theory assumed 0)"
+  ],
+  "realistic_first_build_estimate_toffoli": [1670, 1700],
+  "realistic_score_estimate": "65k-68k at Q=35-37",
+  "recommendation": "reuse kit for m=7 delta/d at Q=36-37 (HO 4x smaller, V155-proven with c0, record 3-sign fold); open problems: c0-free HO (d-controlled), k fold with cheap END recovery, 2-frame-wire folded rows, 4-lane END router"
+}

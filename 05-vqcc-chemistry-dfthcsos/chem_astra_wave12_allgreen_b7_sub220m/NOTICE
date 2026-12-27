@@ -1,0 +1,25 @@
+Wave 12 FeMoCo training and ANGLE synthesis. December 2026.
+Released under the Apache License, version 2.0. See LICENSE.
+
+This work modifies the local Apache-2.0 Wave 11 high-R raw-FCIDUMP release
+(#45, source.zip SHA-256 9e92caac8473110140c410b7d92ec8de83ad9f9141032db34251301f590fbe25).
+Its NOTICE is retained as NOTICE.wave11. Additional Apache-2.0 inputs
+are the Wave 11 sequential compiler (#46, srcC/stream.py) and constrained
+fit (refit.py). See compiler/NOTICE.wave11stream for their credits. The
+older notices describe their own historical inputs and experiments.
+
+New and changed files implement cold shape screening, constrained angular
+paths, linked integer residue updates, dynamic low-bit syndrome selection,
+sensitivity-weighted matching, an independent one-body repair, and precise
+fit evaluation. Circuit changes include a nine-position reversible address
+layout, seven-bit live bank exchange, modified high-product search, dynamic
+Walsh covers, quadratic uncomputation, phase proofs and deterministic build
+and packaging drivers. Joint12 adapts #46's metric and constrained fit.
+
+All numerical parameters in parameters/ come from a fresh local fit on
+the two official chemical files. They are structured model data, with
+no compiled gates. No third-party trained table, solver binary, compiled
+circuit, fitted subspace or prior numerical checkpoint is a build input.
+The source archive contains neither the official data nor the official
+verification code. Those, Kickmix and the development toolchains retain
+their own terms and are required separately for the respective workflows.

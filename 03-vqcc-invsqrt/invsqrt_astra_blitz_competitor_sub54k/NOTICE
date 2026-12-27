@@ -1,0 +1,35 @@
+VQCC invsqrt, n_p = 10. December 2026.
+Released under the Apache License, Version 2.0. See LICENSE and src/LICENSES.
+
+The original generator lineage is credited to Syed Asad Ali, author of
+vqcc-own-circuit-portfolio. Upstream notices for Team ThemBones' generator
+and inherited contributors are retained in src/LICENSES. The arithmetic kit
+in src/vendor comes from the Apache-2.0 Quantum 2026 V155 source, via the
+local invsqrt_astra_q36_cleanroom_sub58k work. The upstream V155 source
+archive identifier recorded by that project is
+5d34399e677402091cd18505637c88711dcce9a64ad66e594f1dd1e8651ef405.
+The root extraction and the adapted normalization originate in that local
+Q36 project and invsqrt_neon_q35_deltadiv. The narrow adder now generates
+its carry schedules locally and does not consult the upstream schedule file.
+
+The local Apache-2.0 Q36 project supplied core.py, prefix.py, logic.py,
+the starting point for scale.py and branches.py, and the commuting-pair
+filter adapted in build.py. Changes include split dirty fills at 35 wires,
+new scale coding after the correction, fresh truth synthesis and batched
+checking. The m7_u19 work motivated the delta/d model and the paired
+square expansion. The four-lane readout, measured lift, coefficient and
+angle searches, sign interpolation, conditional recovery, width variant
+and assembly are source implementations for this experiment.
+
+Jake D'Amico and contributors to jakedamico/vqcc, the public arithmetic
+lineage including Syed Asad Ali, Team ThemBones, maoxin123, Elias T.-H.
+Shieh, Aaron Flouro and others, and public work by lijiancheng123,
+Atakan Aldemir, wellkilo, Kaliden Aiarys, areebbb, James Barlow and
+shreyansh are acknowledged for research context. The V30 audit is
+separate. No public compiled circuit or extracted gate sequence is an
+input to the generator.
+
+The Google competition verifier and Kickmix, Jake D'Amico's vqk, and
+James Barlow's manwithacat-tools QHDL utilities remain separate validation
+dependencies. No competitor binary or competition runtime is distributed.
+Code and experiments were produced with OpenAI Codex assistance.

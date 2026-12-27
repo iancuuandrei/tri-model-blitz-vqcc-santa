@@ -1,0 +1,14 @@
+--- a/r2_early.py
++++ b/r2_early.py
+@@ -91,7 +91,10 @@
+     # carry=G, C=G*Y, R=G*raw. First old-target payment waits for d.
+     tok=rec['d1'][a]
+     oldg=A.inverse_deferred(b,carry)
+-    A.repay_source_masks(b,carry,tok.old_source)
++    assert tuple(C)==tok.old_source.source and set(C).isdisjoint(carry)
++    b.swap(C,carry)
++    A.repay_source_masks(b,C,tok.old_source)
++    b.swap(C,carry)
+     hy=A.emit_prefix(b,carry,C);hr=A.emit_prefix(b,carry,R)
+     A.repay_product_input(b,R,tok.old_second)
+     A.phase_affine_quotient(b,carry,[(C,hy.old_target_mask),(R,hr.old_target_mask)],A.source_mask(oldg))

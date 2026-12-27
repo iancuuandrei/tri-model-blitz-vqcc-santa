@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DQI resource costs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#20222a);font:13px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+.axis{position:relative;margin:0 12px;height:147px}
+p{margin:0}.row,.foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row{font-size:13px;font-weight:550}
+.hint,.foot,.rule{color:var(--muted-foreground,#78808d);font-size:12px;font-weight:400}
+.track{position:absolute;top:69px;height:3px;left:0;right:0;background:var(--border,#bfc6ce)}
+.rule{position:absolute;top:57px;height:29px;border-left:1px dashed var(--muted-foreground,#8c94a0)}
+.rule span{position:absolute;top:38px;white-space:nowrap;transform:translateX(-50%);text-align:center}
+.rule:last-of-type span{transform:translateX(-68%)}.rule strong{display:block;color:var(--foreground,#20222a);font-weight:570}
+.tick,.point{position:absolute;top:70px;transform:translate(-50%,-50%);border-radius:50%}
+.point{background:var(--chart-1,#197965);width:12px;height:12px;box-shadow:0 0 0 2px var(--background,#fff)}
+.point span{position:absolute;bottom:22px;right:-9px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--foreground,#20222a)}
+.range{position:absolute;height:9px;top:66px;background:var(--chart-1,#197965);opacity:.48;min-width:2px;border-radius:4px}
+.foot{border-top:1px solid var(--border,#d4d7da);padding-top:10px;flex-wrap:wrap;gap:5px}
+@media(max-width:440px){.rule span{font-size:11px}.row{font-size:12px}.hint{font-size:11px}.axis{margin:0 15px}}
+</style>
+<body><main><div class="row"><span>DQI cost in billions</span><span class="hint">Lower is better</span></div>
+<div class="axis" role="img" aria-label="313.315B cost compared with the stretch, public and clean-source thresholds.">
+<div class="track"></div><div class="range" style="left:79.742794%;width:0.000374%"></div>
+<div class="point" style="left:79.743168%"><span>Verified · 313.315B</span></div><div class="rule" style="left:9.090909%"><span>Stretch<strong>290B</strong></span></div><div class="rule" style="left:53.060606%"><span>Public<strong>304.51B</strong></span></div><div class="rule" style="left:92.454545%"><span>Clean source<strong>317.51B</strong></span></div></div>
+<div class="foot"><span>Three-draw mean <b>313.315B</b></span><span>Observed range <b>313.315122B – 313.315246B</b></span></div>
+</main></body></html>

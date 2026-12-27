@@ -1,0 +1,201 @@
+{
+  "campaign": "dqi_neon_xhigh_reinvent_sub300b",
+  "baseline": {
+    "id": "#47",
+    "Q": 889,
+    "static_T": 327469,
+    "mean_T_per_shot": 326578.200456,
+    "official_score_B": 307.466243852,
+    "R0": 1.191260464812,
+    "errors_512k": 0
+  },
+  "targets": {
+    "banked_#49_Q889_score_B": 306.955963,
+    "public_sota_v23_score_B": 304.332,
+    "public_sota_v23_Q": 900,
+    "public_sota_v23_T_at_Q900": 315395.8,
+    "public_sota_T_equiv_at_Q889": 323249.1,
+    "gap_to_sota_from_#47_at_Q889": 3329.1,
+    "target_sub299B_T_at_Q889": 317585.7,
+    "gap_to_299B_from_#47_at_Q889": 8992.5
+  },
+  "verdict": {
+    "sub304B_at_Q889_found": false,
+    "sub299B_at_Q889_found": false,
+    "honest_summary": "All three candidate doors (depth-2+ non-bilinear MC via GF(8)/GF(16)/alternating flips/AG curves, guarded/hybrid split-root S3 & S1 redesign at Q=889, and S2 synthesis Montgomery batching / cubic-tower / in-place npclose at Q=889) were closed with 10 formal machine-verified obstructions. Verified exact 0-uncomputation-T Kickmix HMR physics for depth-2+ circuits, discovered two new bilinear outer-product records (OUT2x2_GF8=23, OUT2x2_GF16=33), and isolated the entire M28 gap beyond Q=900 wide-uncomputation to a -4,307 T non-split-root S3 mechanism."
+  },
+  "door1_multiplicative_complexity": {
+    "quantum_depth_d_hmr_theorem": {
+      "verified": true,
+      "uncomputation_toffolis": 0,
+      "witness_tested": "GF16_inv5_depth3",
+      "M": 5,
+      "max_depth": 3,
+      "min_ancillas": 4,
+      "inputs_checked": 16,
+      "measurement_outcomes_checked": 32,
+      "value_errors": 0,
+      "phase_errors": 0
+    },
+    "exhaustive_all_depth_proofs": [
+      {
+        "target": "GF(8)_mul",
+        "tested_M": 5,
+        "exact_MC_all_depth": 6,
+        "orbits": 10,
+        "solutions": 0,
+        "runtime_sec": 26.28,
+        "script": "cpp_prove_gf8_m5_alldepth.cpp"
+      },
+      {
+        "target": "GF(8)_1sided_polarized_arbitrary_Qx",
+        "tested_M": 5,
+        "exact_MC_all_depth": 6,
+        "orbits": 17,
+        "solutions": 0,
+        "runtime_sec": 207.53,
+        "script": "cpp_prove_gf8_1sided_alldepth.cpp + cpp_prove_gf8_1sided_orb0.cpp"
+      },
+      {
+        "target": "GF(8)_paired_xy_x2y",
+        "tested_M": 6,
+        "exact_MC_all_depth": 7,
+        "method": "analytic_quotient_dim_zero",
+        "solutions": 0
+      },
+      {
+        "target": "SH1x2_GF4_ax_ay",
+        "tested_M": 5,
+        "exact_MC_all_depth": 6,
+        "gate0_tested": 1953,
+        "nodes": 10800,
+        "solutions": 0,
+        "runtime_sec": 12.20,
+        "script": "cpp_prove_sh1x2_gf4_m5.cpp"
+      },
+      {
+        "target": "GF(4)_paired_xy_x2y",
+        "tested_M": 3,
+        "exact_MC_all_depth": 4,
+        "method": "CaDiCaL195_UNSAT",
+        "runtime_sec": 1.45
+      },
+      {
+        "target": "GF(4)_1sided_polarized",
+        "tested_M": 2,
+        "exact_MC_all_depth": 3,
+        "method": "CaDiCaL195_UNSAT",
+        "runtime_sec": 0.02
+      }
+    ],
+    "gf16_m8_lns_sat_depth2plus": {
+      "freeze_6_of_9_all_84_subsets": {"unsat": 84, "sat": 0, "budget": 0, "runtime_sec": 24.98},
+      "freeze_5_of_9_10_subsets": {"unsat": 7, "sat": 0, "budget": 3}
+    },
+    "new_bilinear_tensor_records": [
+      {
+        "name": "OUT2x2_GF8_23",
+        "rank": 23,
+        "naive_rank": 24,
+        "pure_bilinear": true,
+        "verified": "4096/4096_exhaustive",
+        "direct_#47_dropin_sites": 0
+      },
+      {
+        "name": "OUT2x2_GF16_33",
+        "rank": 33,
+        "naive_rank": 36,
+        "gf24_outer_lift_rank": 363,
+        "gf24_outer_naive_rank": 396,
+        "pure_bilinear": true,
+        "verified": "64/64_basis+2000_random",
+        "direct_#47_dropin_sites": 0
+      }
+    ],
+    "alternating_nonbilinear_forge": {
+      "mul12_42": {"start": 42, "best": 42, "flips": 1299811, "plus": 208885},
+      "paired62": {"start": 62, "best": 62, "flips": 740423, "plus": 64524},
+      "mul24_99": {"start": 99, "best": 99, "flips": 291887, "plus": 70085},
+      "aligned166_exact": {"start": 166, "best": 166, "flips": 283952, "plus": 18403},
+      "aligned166_basin99": {"start": 183, "best": 183, "flips": 194856, "plus": 56400},
+      "SH1x2_GF12": {"start": 84, "best": 84, "flips": 470320, "plus": 13603},
+      "GF64_mul": {"start": 15, "best": 15},
+      "IP2_GF8": {"start": 12, "best": 12},
+      "IP2_GF16": {"start": 18, "best": 18},
+      "WRON16": {"start": 12, "best": 12}
+    },
+    "randriambololona_oesterle_ag_bound_F2": {
+      "genera_checked": "0..20 + asymptotic Drinfeld-Vladut",
+      "min_possible_rank_mul12": 42,
+      "beats_42": false
+    }
+  },
+  "door2_s3_and_s1": {
+    "split_root_s3_gross_saving_T": -10713,
+    "split_root_s3_breakdown": {
+      "fwalk_divisions": {"irred": 25860, "split": 18784, "delta": -7076},
+      "cross_interpolation": {"irred": 13200, "split": 11760, "delta": -1440},
+      "final_cells": {"irred": 9029, "split": 6832, "delta": -2197}
+    },
+    "split_root_rs4095_70_singularity_sim": {
+      "trials": 4000,
+      "weight": 35,
+      "final_cells_hit_rate": 0.127,
+      "final_cells_multiplicity": {"0": 3492, "1": 473, "2": 32, "3": 3},
+      "fwalk_pivot_fail_rate": 0.00825,
+      "fwalk_b_fails_per_level": [4, 1, 1, 4, 2, 2, 3, 2],
+      "fwalk_c_fails_per_level": [1, 4, 1, 2, 3, 1, 0, 2],
+      "r0_B0_zero_rate": 0.0005,
+      "viable_at_Q889_zero_error": false
+    },
+    "gf8_rpol4_xform3_m7_all84_check": {
+      "valid_T3_matrices": 84,
+      "min_dim_Qg": 2,
+      "min_dim_Qu": 2,
+      "min_dim_pencil_orbit": 11,
+      "min_u_cancel_7places": 77,
+      "breakeven_m7": 65.3,
+      "wins_at_m7": false
+    },
+    "m28_reconciliation": {
+      "S1_plus_S2_#47": 193487,
+      "S1_plus_S2_M28": 189703,
+      "S1_plus_S2_our_Q900_901_stack": 188623,
+      "S3_#47": 89097,
+      "S3_M28": 82789,
+      "S3_our_Q900_901_wide_stack": 87096,
+      "unexplained_non_split_S3_gap_T": 4307
+    }
+  },
+  "door3_s2_synthesis": {
+    "montgomery_batch_inversion_obstruction": {
+      "GF64": {"T_mul": 15, "T_inv": 19, "ratio_I_over_M": 1.267, "k2_delta_T": 26},
+      "GF2_12": {"T_mul": 42, "T_inv": 64, "ratio_I_over_M": 1.524, "k2_delta_T": 62},
+      "GF2_24": {"T_mul": 99, "T_inv": 190, "ratio_I_over_M": 1.919, "k2_delta_T": 107},
+      "threshold_ratio_to_win": 3.0,
+      "wins_for_any_k_ge_2": false
+    },
+    "cubic_tower_gf16_npclose": {
+      "T_cubic_tower": 340,
+      "T_#47_quadratic_tower": 338,
+      "delta_T": 2,
+      "wins": false
+    },
+    "inplace_N_to_Ninv_Q889": {
+      "npclose_T": 358,
+      "npclose_#47_T": 338,
+      "stream220_T": 248,
+      "stream220_#47_T": 218,
+      "wins": false
+    }
+  },
+  "compliance": {
+    "cpu_only": true,
+    "peak_ram_under_350MB": true,
+    "no_edits_to_#47": true,
+    "no_wsl": true,
+    "no_kmb_emitted": true,
+    "no_uploads": true,
+    "all_scripts_finished_exit_0": true
+  }
+}

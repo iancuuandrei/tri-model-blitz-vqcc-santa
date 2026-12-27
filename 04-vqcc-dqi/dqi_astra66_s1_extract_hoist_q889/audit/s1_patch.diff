@@ -1,0 +1,634 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,12 @@
+-# DQI Council 5 build 55
++# DQI S1 candidate 66 at 889 qubits
++
++This Apache-2.0 source package applies the S1 changes to #55-Clean. It contains no circuit or verifier output. The original expected.json is retained as a **parent** record. No candidate binary digest is known. The build compares a fresh digest to its independent local resource ledger and checks the raw stage totals, including 55,213 T for extraction and 59,987 T on return. A full rebuild and Google qualification were outside the emission threshold for this candidate.
++
++For a fusion build, merge the arithmetic changes separately from the candidate-specific resource totals. The seven implementation files are s1_dual.py, hoist5.py, lift64.py, return_pass.py, stack/code/component.py, stack/code/confluent_ext.py and stack/fixed_input/runs/20261119T020200Z-return-payments/carry_flip.py. Retain the #55 node-16 forward substitution before applying prefix_source. The patch also updates the standalone build checks, accounting and manifest. Recompute the manifest and the combined stage checks after merging any other change. No savings from different kernels, lowering runs or node orders are presumed additive.
++
++For the bounded source audit, run the sibling audit kit with Python 3.13 and NumPy. Its CPU-only interpreter evaluates the S1 source calls directly. No external verifier, submission, large circuit or GPU is involved. The following parent instructions describe the much larger emission environment. Its verifier configuration exceeds the 2.5 GiB limit for this task and was not used. Neither the parent score nor its postpass placements certify this candidate.
++
++## Historical parent instructions for Council 5 build 55
+ 
+ The selected circuit is **#55-Clean**, Q = 889. This archive builds both candidates from arithmetic source, including the original Apache-2.0 notices, the complete checked vendor source, and the modified compiler. It contains no binary circuit. See expected.json for the selected variant and per-variant output digests and sizes. The external evidence archive contains the per-draw and historical replay results. Sampled verification does not prove correctness on every input.
+ 
+diff --git a/SOURCES.sha256 b/SOURCES.sha256
+--- a/SOURCES.sha256
++++ b/SOURCES.sha256
+@@ -4,7 +4,7 @@
+ 1fb990c7a15f9cfe5bdc117233b96268dfc9095bf7de3a3c1fdef0d992823e86  METHOD.md
+ 706d04a8acf30e35dfb97fd40be17eaf49fbe6fb99b940701a9e23f3b2e4df27  MODIFIED55.txt
+ 699ae2bc905b5f3df9e2c409e2a02c8927cf235f301a757dd5b2374b7cb9c836  NOTICE
+-329df463389fce8f6366b9e0a2cbf1ffb585ee5aaf020cd78f4c0521442abcc4  README.md
++9313eca1fa8995fc0ab80ba6d12709fd899da8c7c91e29974fd6a0c5fe074ffb  README.md
+ 58f6e7c830af129fe9a23b4b8b41ac71f9c34bb612c495b82625e744fa5bad4a  SERVICE_BOUND.md
+ b2bd9574ff78821557f6ab9ec5fcfcec720a8fa210fa38f6889e239b007620bd  THEOREM_POLARIZED_GF16_R5.md
+ 99273e50d451b38fbe51970caa923c7d7079bf37be3c4e22440f021922ec76e6  account.py
+@@ -282,7 +282,7 @@
+ a2da7de0a02d19ce67e6ab09dfca2a275adc881f2adef4300ee705fc042adcec  half_search.py
+ ec3187663296bd4f5cb85f5c2a28ef1020bc968b46dd65a39b1b802b3a17b417  head_experiments.py
+ a5a3c92c4564575855b2fd0286dc0a8e73bfe4ea8f438063fa5274cc7d1c01e0  head_probe.py
+-562178770f9c001fa4da2459b00244adb90974f89d7df15a30b0d9925d082c2c  hoist5.py
++bc691798565d7ffc589fa3703fa34c34c7a0fc25b8eac9652b1708ad41569390  hoist5.py
+ 509a10295b0db8b94d25945edf1c2d38441fe5f94355493a1099aa134e4b16c8  hoist_pa.py
+ a99fba9a6c9112f5205d21f013d0f2024fc5328f7889c2ac449d32cdfb563991  inputs.py
+ 448035db6e47baee735af26889057cbc5752d16a823f69e02feb906d7b07f4fa  instrumentation.py
+@@ -294,7 +294,7 @@
+ 26630063562b32909b0faf049aa7f6873580bc3c60608d92d7acd80118fec81f  kmbsim.cpp
+ 9fc5b76638f9d244cc183246a2b6fbf902f2bacc93cc25074c9abb23d20c538c  layout_cut.py
+ e735c559695a28cd2a441e4dd58e427f6865e1ccc2a0efd27766f76e263a17b0  leaf_schedule.py
+-b2be8a5ca159c212c6a121a476f63ad3a75bd4880b8d216effcf1d45d522bec7  lift64.py
++7245b8596c4b3597bdcb53bc61f604c58ae034c73afa802495e33fb6415bf3c0  lift64.py
+ 7cce50a0b834af2f7a2d09ca9c7b5a7d48265a483e148cf60c8e459e1fa17f0a  limit.py
+ 4e717bf11fa559692139508d12da807b7e773c7aaf07d591b680c2dec583f801  local_lower.py
+ 09786bc2f9a5c2ab02d19090a47a15e8a086d1c98b13d97f457f37ffd8871d14  mode_scan.py
+@@ -331,7 +331,7 @@
+ 7028d94050421aae4aeb73acfbb1371d74c1c8aac8a88b0334e5cdad1b46be67  provision.py
+ de8568a5986b814d1c55f726f8c068450733786fb77598e013399ae5f78f6f20  qualify.py
+ 75add9cda446f398a3d31cc632b7a266d088c7db38c72ac7bb10cdf667e43436  r2_early.py
+-58ab15427e3b93cf8bbf2471f0774a8b1ee282e64c24fdf5d11935b65c7513ac  rebuild.ps1
++8754342d0de5cb6b6cf1521c343d04a4a3a6e2663ec7ae0885c9248786a7dda1  rebuild.ps1
+ 92c97339997468bbce653bdcee085311072462d88c7a27b5a2b77f1483e75454  reduced17.py
+ 9a9d33fcb98c157f0bea2639ffa2fc5948dcc0e016e173d0f4b5e839f1ce8827  replay11.py
+ 7483f3f95756007653a698820a6497912352d227d8dbaf80cdd0751a1ea32475  research/applications.py
+@@ -357,10 +357,11 @@
+ 1dbf6f1844efc1e3de9ef09852a8a41bd7ca1ee8a50c4538fbe30b488e78d4de  research/wave10/replay.ps1
+ 70596ca711fd56b03e0761d1b1fc0074bc71e733c1f8ac1c5c5f529828a2c7c0  research/wave10/terms.txt
+ eb4d11d196cabf98116b2c2804de4c865a34d54a7edfb3b9bde1cd2f9ccd9523  research/wronskian.py
+-97a00c3ded90861a3b19a8c83071cb99b9c2d42a2d36a79641f5f6afcae9315d  resources55.py
++2edf97a74b596859ab5722992a8eba7c1efc800f1bf7eeb9a93a62da31aa6e0c  resources55.py
+ fc90ed31c4bf4ec8026fca60b62b835f74399a3ccfb60b4fe3a1d22b1b9c8257  retire_child.py
+-915efad6a290d581d00421c14ca2daeee202c6605ea979a05cd7f6b8fd81aa32  return_pass.py
++5bb28c8bc0d3cf5aa43396f8d4ae795609f98240eaa955df6919ba3aaec28fa5  return_pass.py
+ 04b379d7060d6ff00954e6b1302c769a406539991a56faac9cbd47d638e3f041  ripple22.py
++4a00bbed60b4a418f5dd400c7d4f06d70f08fd8c243c6442f2dffeadd6644058  s1_dual.py
+ e36542e40c9431a899be8273004877eaeb59fc2d8eca4bbaad82cb4e61f50897  sat_prove_polarized_gf16_r5.py
+ eae137239a7d0fb9850bd2975c14a80b0aa407b69003d6e3f270256a997a33a1  scalar_events.py
+ 855cec344f881af8b495940e667b5fe2b91699f950c3ebd0e289d4611d5b4457  scalar_gauge.py
+@@ -369,7 +370,7 @@
+ 8e792dae5baa829ede18b0282ce09806f849ad7fe2c0baa08f20b848b77f53b7  service_bound.json
+ fdecece3b9621f8995705ae9a8507c807e966fb07ce0b5dbb504d41e3b3db4d7  service_bound.py
+ b6eedf6533bf96806bc56fd0fb782e7d56bcde27b7928f9d1e4a22ed6b032d89  service_certificates.json
+-87b5ba9c083173674217a7561b3c37c4f3c96c0097a7864428f63645d6eb55ff  sites.py
++0bd2332e82bbe5408be406c5cdd370ee430d8e7c5b64b441dcf52e950f831ed2  sites.py
+ 4e22b7567c25d2dc26d7420995f5024dbbafe191ca719afe1d1dfb072c4ef386  smoke.py
+ eed7dc55afa3599f63cce9152a6b7670c11803d847541ecc195ffcd89fdba4a0  source_cache.py
+ e5f4f153f13924c87d862fc6cdf6397678e8b6bde9061cfcf7f433d764df3727  specialize.py
+@@ -377,8 +378,8 @@
+ 2ac1879cafe03157ba8866b0aac291dfa742cd55c0d537b1307cac6f1c54307a  stack/code/NOTICE
+ 20ddce0f363bcf5d6c9c5f4c74238516a2ca8290d3e1412f7f4b383f36a18879  stack/code/andmerge.py
+ d68e8cf0490ada362e2d60530f36d1c945ccf4a2dd4293ade9fffb2c2ecd6c80  stack/code/build_np.py
+-637a7d99d77225931de57d744908afad349dda0029d7c0f1b74ca52c4fdbfda0  stack/code/component.py
+-f10f07dd59ce3afaa85fa1b8892fabacb8585ad871b39cceb6812762f40c394e  stack/code/confluent_ext.py
++5136771c96e33a71d96c410bd3a2d719189507e12d5b64b36ba4bda309f511dd  stack/code/component.py
++db382d046253f9291d8b6d014cefb746124b0ca377ee91a5095f52105091c432  stack/code/confluent_ext.py
+ 6d39c2917fcea65f633fc52a8361778a82298b0f500b5a12ce5cf7e993dd0c8b  stack/code/converter_hook.py
+ 9f735f1eb6b36d9dd0923fee7ed5c69e09109905dcc03cfd1a2261185d17fa7f  stack/code/endnode.py
+ 6be13e17125b10155976f1a0e98af6eb1bd64a2ef2156b3d66585b3078877926  stack/code/gadget.py
+@@ -448,7 +449,7 @@
+ e7dabe3d9f6e01fc10e06093ede7325eb639c95a0adcd8bfd5d6d0f383ee6d12  stack/fixed_input/runs/20261119T020200Z-return-payments/build_symmetric_debt.py
+ 3db7275b692e7461287fcd15db963db35c8b2e333b73e70c4fc93985a0f6de68  stack/fixed_input/runs/20261119T020200Z-return-payments/build_whole_aligned.py
+ 23cc1b4c38c166a55d7a4db5ed30b71db31e67b511297caf7566653954e88d01  stack/fixed_input/runs/20261119T020200Z-return-payments/build_whole_lowendpoint.py
+-f7220501f173ff3817b0a891262ee6eca2d3c4cc033549b55028efa512702f46  stack/fixed_input/runs/20261119T020200Z-return-payments/carry_flip.py
++b77857a44aadd211cfc09e0f964f29c79cc98d5e5184a05626a248bce3691775  stack/fixed_input/runs/20261119T020200Z-return-payments/carry_flip.py
+ 42dbc5f60b2ba3ce2be7c5541af6b50caff80d5c786affaf42e45a28ddb30768  stack/fixed_input/runs/20261119T020200Z-return-payments/free_potential_rank.py
+ 47c895b12e94bce24884baf6365e8b3795f5088bf1b6e0b35df782f271cd9ddf  stack/fixed_input/runs/20261119T020200Z-return-payments/low_endpoint_charts.json
+ 6bf818993216703fdc81ae4ca371654d7d27c216ccea7e64076574db8bd29455  stack/fixed_input/runs/20261119T020200Z-return-payments/low_endpoint_charts.py
+diff --git a/hoist5.py b/hoist5.py
+--- a/hoist5.py
++++ b/hoist5.py
+@@ -1,3 +1,4 @@
++# Modified 2026-12-27 for S1 #66. Retire T(3) against the three other samples.
+ # Council 5 build 55, modified 2026-12-27. SPDX-License-Identifier: Apache-2.0
+ # SPDX-License-Identifier: Apache-2.0
+ """Four interpolation values for the first four extractor half steps.
+@@ -104,12 +105,6 @@
+         (self.erase_product if erase else self.xp)(b,a0,M,T)
+         add(a1,a0,t)
+         if not erase:tlin(t,T)
+-    def inplace_t(t,M,erase=False):
+-        if not erase:
+-            add(a1,a0,t);self.sqrt12(a1);b.cx(s2,a1);scale(a1,q(1,t))
+-        self.xp(b,a0,M,a1)
+-        if erase:
+-            scale(a1,F.invert(q(1,t)));b.cx(s2,a1);self.sq12(a1);add(a1,a0,t)
+     def linv(t,V):
+         rootadd(p0,V,q(1,t));rootadd(p1,V,mul(q(1,t),sk0^t))
+     def make_v(t,T,M,V):
+@@ -122,21 +117,26 @@
+         if erase:scale(p1,F.invert(cs));self.sq12(p1)
+     b.x(carry[0]);self.sqrt12(s2)
+     wk=b.alloc_qubits(24)
+-    inf=wk[12:];V=[p1,carry[:12],carry[12:],wk[:12]]
++    T,inf=wk[:12],wk[12:]
++    V=[p1,carry[:12],carry[12:],inf]
+     make_m(None,inf)
+     M=b1
+     self.sqrt12(M);scale(M,sk1);rootadd(b0,M,1);self.xp(b,s2,b0,M)
+-    def toggle(t):add(inf,M,t)
+     for t in (1,2):
+-        T=V[3];toggle(t);make_t(t,M,T);share(t,T)
++        add(inf,M,t);make_t(t,M,T);share(t,T)
+         make_v(t,T,M,V[t])
+-        make_t(t,M,T,True);toggle(t)
+-    toggle(3);inplace_t(3,M);share(3,a1);make_v(3,a1,M,V[3])
+-    inplace_t(3,M,True);toggle(3)
+-    inplace_t(0,M);share(0,a1);inplace_v0(a1,M)
++        make_t(t,M,T,True);add(inf,M,t)
++    # The slope's last forward use is M(3). Turn that register into H(3)
++    # itself, measuring T(3) and retaining its mask until T(0..2) reappear.
++    scale(inf,3);b.cx(M,inf)
++    make_t(3,inf,T);share(3,T)
++    scale(inf,q(0,3));linv(3,inf)
++    add(p1,p0,3);self.xp(b,T,p0,inf);add(p1,p0,3)
++    m3=b.alloc_bits(12);b.hmr(T,m3)
++    make_t(0,M,T);share(0,T);inplace_v0(T,M)
+     c_pa,r,ri=self._pa_coeff
+     lo,hi=self._pa_raw
+-    add(a1,hi,c_pa);self.lin(b,lo,r);self.xp(b,p1,lo,hi);self.lin(b,lo,ri)
++    add(T,hi,c_pa);self.lin(b,lo,r);self.xp(b,p1,lo,hi);self.lin(b,lo,ri)
+     for a in ce.HOIST_NODES:
+         weights=cf[a]
+         cols=[ce._kmul(cc,1<<i) for cc in weights[1:3] for i in range(12)]
+@@ -146,27 +146,32 @@
+                 add(source,carry[:12],cc&4095);add(source,carry[12:],cc>>12)
+         mix();self.A.product(b,carry,words[2*a-1],words[2*a]);mix()
+         self.lin(b,carry,invert_binary_columns(cols))
+-    inplace_v0(a1,M,True)
+-    # From here each mask is paid against the linear x0 and M parts,
+-    # then against T(t)P(t). T is quadratic, hence T(3)=T(0)+T(1)+T(2).
++    inplace_v0(T,M,True)
++    # T is quadratic. T(3)=T(0)+T(1)+T(2) pays both the T mask
++    # and the T(3)*P(3) part of the H(3) mask without an extra product.
+     ms={}
+     for t in (1,2,3):
+         linv(t,V[t]);add(M,V[t],q(0,t))
+         ms[t]=b.alloc_bits(12);b.hmr(V[t],ms[t])
+-    def pay(T,t):
++    def pay(t):
+         add(p1,p0,t);phase_product(b,T,p0,ms[t],K);add(p1,p0,t)
+-    pay(a1,3)
+-    inplace_t(0,M,True)
+-    T=V[2]
++    pay(3);b.cz(T,m3)
++    make_t(0,M,T,True)
++    # Copy M(0) into the newly vacant carry, restore B, and evaluate
++    # the slope once. Both M registers now admit quadratic retirement.
++    b.cx(M,carry[:12])
++    self.xp(b,s2,b0,M);rootadd(b0,M,1);scale(M,F.invert(sk1));self.sq12(M)
++    M=carry[:12]
++    make_m(None,inf)
+     for t in (1,2,3):
+         phase_linear(b,inf,ms[t],[mul(mul(q(0,t),t),1<<j) for j in range(12)])
+     for t in (1,2):
+         add(inf,M,t);make_t(t,M,T)
+-        pay(T,t);pay(T,3)
++        pay(t);pay(3);b.cz(T,m3)
+         make_t(t,M,T,True);add(inf,M,t)
+     for m in ms.values():b.free(m)
+-    self.xp(b,s2,b0,M);rootadd(b0,M,1);scale(M,F.invert(sk1));self.sq12(M)
+-    make_m(None,inf,True)
++    b.free(m3)
++    make_m(0,M,True);make_m(None,inf,True)
+     b.free(wk);self.sq12(s2);b.x(carry[0])
+     counts['hoist5']+=1
+ 
+diff --git a/lift64.py b/lift64.py
+--- a/lift64.py
++++ b/lift64.py
+@@ -34,7 +34,7 @@
+     nc=[(v if a>>i&1 else 0)^(64 if b>>i&1 else 0) for i in range(6)]
+     lc=[(t if a>>i&1 else 0)^(u if b>>i&1 else 0) for i in range(6)]
+     return norm,first,second,nc,lc,rows_from_columns(_complete_invertible_basis([t],6)),j
+-def inverse12(b,x):
++def inverse12(b,x,*,keep_child=False):
+     info=quadratic_basis(12);change(b,x,info['to_tower'])
+     A,B=x[:6],x[6:]
+     mem=b.alloc_qubits(7)
+@@ -57,6 +57,9 @@
+     b.swap(B,tmp)
+     mb=b.alloc_bits(6);b.hmr(tmp,mb);b.free(tmp)
+     b.cx(B,A)
+-    erase_norm(b,A,B,w,info['delta']);b.free(w)
++    # S1 #66, 2026-12-27. The 25-helper chart can retain the child
++    # until its measured parent has been repaid against the rebuilt norm.
++    if not keep_child:
++        erase_norm(b,A,B,w,info['delta']);b.free(w)
+     change(b,x,info['from_tower'])
+-    return ma,mb
+\ No newline at end of file
++    return ((ma,mb),w) if keep_child else (ma,mb)
+\ No newline at end of file
+diff --git a/rebuild.ps1 b/rebuild.ps1
+--- a/rebuild.ps1
++++ b/rebuild.ps1
+@@ -20,7 +20,7 @@
+ $env:PYTHONUTF8='1'
+ $env:PYTHONHASHSEED='0'
+ $env:OPENBLAS_NUM_THREADS=$env:MKL_NUM_THREADS=$env:OMP_NUM_THREADS='1'
+-$env:CUDA_VISIBLE_DEVICES='-1'
++$env:CUDA_VISIBLE_DEVICES=''
+ $env:DQI_BASE='0'
+ $env:MODE_SCAN='1'
+ $env:DQI_TRACE='1'
+@@ -28,8 +28,9 @@
+ $variants=Get-Content -LiteralPath 'expected.json' -Raw | ConvertFrom-Json
+ if (-not $Variant) { $Variant=$variants.selected }
+ $env:SCAN55=$Variant
+-$expected=$variants.variants.$Variant
+-Write-Host "Building $Variant" 
++# S1 #66, 2026-12-27. expected.json records the #55 parent only.
++$parent=$variants.variants.$Variant
++Write-Host "Building S1 #66 over $Variant"
+ function Invoke-SourceStep([string[]]$Params){
+     & $Python -B limit.py $Python -uB @Params
+     if($LASTEXITCODE){throw "Error at $($Params[0]), exit code $LASTEXITCODE"}
+@@ -56,7 +57,10 @@
+ Invoke-SourceStep @('resources55.py',$Variant)
+ $resources=[IO.Path]::ChangeExtension($member,'.resources.json')
+ $info=Get-Content -LiteralPath $resources -Raw | ConvertFrom-Json
+-if($actual -ne $expected.sha256 -or $info.sha256 -ne $actual -or $info.Q -ne 889 -or $info.num_bits -ne $expected.num_bits -or $info.Z_POW -ne 0 -or $info.bytes -ne $expected.bytes -or $info.ops -ne $expected.ops -or $info.static_T -ne $expected.static_T){throw "Rebuild mismatch $actual"}
++# This first build must reconcile to its fresh resource audit. Do not label
++# the parent digest as the expected output for a different circuit.
++$audit=Get-Content -LiteralPath 'receipts/resources55.json' -Raw | ConvertFrom-Json
++if($actual -eq $parent.sha256 -or $actual -ne $audit.sha256 -or $info.sha256 -ne $actual -or $info.Q -ne 889 -or $info.num_bits -ne $audit.num_bits -or $info.Z_POW -ne 0 -or $info.bytes -ne $audit.bytes -or $info.ops -ne $audit.ops -or $info.static_T -ne $audit.static_T -or $audit.raw_T -ne ($parent.raw_T-409)){throw "S1 candidate resources mismatch $actual"}
+ Move-Item -LiteralPath $member -Destination 'dqi.kmb'
+ foreach($folder in @('stack','stack\local','jet','receipts')){
+   Get-ChildItem -LiteralPath $folder -Filter '*.kmb' -File | ForEach-Object {Remove-Item -LiteralPath $_.FullName}
+diff --git a/resources55.py b/resources55.py
+--- a/resources55.py
++++ b/resources55.py
+@@ -1,5 +1,6 @@
+ # Council 5 build 55, modified 2026-12-27. SPDX-License-Identifier: Apache-2.0
+ # SPDX-License-Identifier: Apache-2.0
++# S1 #66, 2026-12-27. Only the two extractor stage totals change.
+ """Check binary resources, stage totals, register contents and all postpass deltas."""
+ import json,sys
+ from pathlib import Path
+@@ -36,10 +37,10 @@
+     assert full or variant=='Clean'
+     raw=read('stack/full.resources.json')
+     stages={r['stage']:r['static_T']for r in raw['stages'] if r['static_T']}
+-    expected=dict(extract=55498,terminal=6389,synthesis=27720,converter=42194,
++    expected=dict(extract=55213,terminal=6389,synthesis=27720,converter=42194,
+                   chien=44286 if full else 44031,converter_return=47038,synthesis_return=36102,
+-                  terminal_return=7453,extract_return=60111)
+-    assert stages==expected and raw['static_T']==sum(stages.values())==326536+255*full
++                  terminal_return=7453,extract_return=59987)
++    assert stages==expected and raw['static_T']==sum(stages.values())==326127+255*full
+     cache=ledger.get('cached',{})
+     saved=42+273+ledger['retain']['toffolis_saved']+ledger['merged']+ledger['rankmerge'].get('toffolis_removed',0)+sum(cache.values())
+     assert cnt+saved==raw['static_T']
+diff --git a/return_pass.py b/return_pass.py
+--- a/return_pass.py
++++ b/return_pass.py
+@@ -128,7 +128,7 @@
+         stream(builder,source,list(targets),constant_mask,None,delta)
+         sc.counts['affine']+=1
+         sc.counts['stream220']+=1
+-    def restore(orig,b,u,targets,next_words,next_records):
++    def restore(orig,b,u,targets,next_words,next_records,*,chart=None):
+         if next_words:return oldmulti(orig,b,u,targets,next_words,next_records)
+         assert not next_records and orig is O
+         delta=targets[0][1].delta
+@@ -147,11 +147,17 @@
+                 scalar=r.inverse_norm_mask
+             pairs.append((w,h.old_target_mask))
+             r.closed=True
+-        stream(b,u,pairs,None,scalar,delta)
++        # S1 #66 (2026-12-27). The final pivot has a scalar phase only.
++        if chart is None:
++            stream(b,u,pairs,None,scalar,delta)
++        else:
++            from s1_dual import finish
++            assert chart==16 and delta==2048
++            finish(b,u,pairs,None,scalar,chart)
+         if scalar is not None:b.free(scalar)
+         for h in heads:A.free_product_mask(b,h)
+         sc.counts['no_next_'+str(len(targets))]+=1
+-        sc.counts['stream220']+=1
++        if chart is None:sc.counts['stream220']+=1
+     def single(builder,source,target,record,*,next_word=None,next_input_record=None):
+         if next_word is not None:
+             return oldsingle(builder,source,target,record,next_word=next_word,next_input_record=next_input_record)
+diff --git a/s1_dual.py b/s1_dual.py
+new file mode 100644
+--- /dev/null
++++ b/s1_dual.py
+@@ -0,0 +1,198 @@
++# SPDX-License-Identifier: Apache-2.0
++# S1 #66, 2026-12-27. Extends Syed Asad Ali's v12 solver and the Apache-2.0
++# Council 5 build. Uses its GF(16) Karatsuba and two existing mask contracts.
++"""Fuse an aligned extractor boundary with the existing pivot norm.
++
++For u=a+b theta, d=c+e theta and projection P(v)=p*v.lo+q*v.hi,
++P(u*d)=a*(p*c+q*e)+b*(q*c+(2048*p+q)*e).
++The two outputs are the coefficients of a single dual number product.
++The high coefficient has only a binary linear change to reach the e chart.
++"""
++from functools import cache
++import kickmix as km
++import extension24_tensor as base
++from tower_inverse import (
++    rows_from_columns, apply_inplace_linear as change, norm_columns,
++    erase_norm, phase_product, kernel, quadratic_basis, init_norm)
++from field_tensor import accumulate_product, invert_binary_columns
++from quantum_reciprocal import xor_linear
++
++F = km.GF2Field(12)
++mul = F.mul
++MASK = 4095
++DELTA = 2048
++
++def dual(x,y):
++    a,b=x&MASK,x>>12
++    c,d=y&MASK,y>>12
++    return mul(a,c) | ((mul(a,d)^mul(b,c))<<12)
++
++@cache
++def tensor():
++    # A primitive element of GF(4096) has cubic degree over GF(16).
++    # Its lift t + eps has minimal polynomial minpoly(t)^2.
++    beta=next(z for z in range(2,4096) if F.pow(z,4)^z^1==0)
++    sub=[F.pow(beta,i) for i in range(4)]
++    def embed(x):return base.compose(x,sub)
++    powers=[1]
++    for _ in range(10):powers.append(dual(powers[-1],4096|2))
++    basis=[dual(v,c) for v in powers[:6] for c in sub]
++    polys=base.inverse_columns(basis)
++    mat=base.interpolate_matrix(11)
++    terms=[]
++    for pt in range(11):
++        ev=[0]*4
++        for bit in range(24):
++            p=base.apply(polys,1<<bit)
++            z=0
++            for i in reversed(range(6)):
++                z=base.small_mul(z,pt)^((p>>(4*i))&15)
++            for i in range(4):ev[i]|=((z>>i)&1)<<bit
++        weight=0
++        for i,col in enumerate(powers):weight^=dual(embed(mat[i][pt]),col)
++        for x,y,z in base.small_tensor():
++            terms.append((base.compose(x,ev),base.compose(y,ev),dual(weight,embed(z))))
++    assert len(terms)==99 and all(x and y and z for x,y,z in terms)
++    for i in range(24):
++        for j in range(24):
++            assert base.tensor_value(terms,1<<i,1<<j)==dual(1<<i,1<<j)
++    return tuple(terms)
++
++@cache
++def plan(node):
++    import rank_one_endpoint as end
++    import confluent_ext as ce
++    assert end.data()[node]['fully_split']
++    c0,c1=end.chart(node)['c']
++    c=c0|(c1<<12)
++    def g(word):
++        r=ce._ksqrt(word)
++        return ce._kmul(c,r)^r^(r>>12)
++    axis=g(1) or g(4096)
++    bit=0 if axis&MASK else 12
++    def coefficient(word):
++        z=g(word)
++        v=mul((z>>bit)&MASK,F.invert((axis>>bit)&MASK))
++        assert ce._kmul(axis,v)==z
++        return mul(v,v)
++    p,q=coefficient(1),coefficient(4096)
++    def coord(d):
++        lo,hi=d&MASK,d>>12
++        return ((mul(q,lo)^mul(mul(DELTA,p)^q,hi))
++                |((mul(p,lo)^mul(q,hi))<<12))
++    cols=[coord(1<<i) for i in range(24)]
++    undo=invert_binary_columns(cols)
++    terms=tuple((a,b,(z&MASK)|(ce._kmul(axis,ce._sqrt(z>>12))<<12))
++                for a,b,z in tensor())
++    # Check the emitted chart against the baseline on every mixed monomial.
++    # The low output depends on u alone and is certified by tensor().
++    expected=end.endpoint_terms(node,False)
++    for i in range(24):
++        u=1<<i
++        for j,dxy in enumerate(cols):
++            l=(u&MASK)|((dxy&MASK)<<12)
++            r=(u>>12)|(dxy&~MASK)
++            assert base.tensor_value(terms,l,r)==base.tensor_value(expected,u,1<<j)<<12
++    return rows_from_columns(cols),undo,terms
++
++def chart_norm(b,u,d,e,node):
++    """Add the chart endpoint to e and return a cleanly initialized N(u)."""
++    forward,reverse,terms=plan(node)
++    norm=b.alloc_qubits(12)
++    change(b,d,forward)
++    accumulate_product(b,km.array([*u[:12],*d[:12]]),km.array([*u[12:],*d[12:]]),
++                       km.array([*norm,*e]),terms)
++    change(b,d,reverse)
++    for half,cols in zip((u[:12],u[12:]),norm_columns(12,DELTA)):
++        xor_linear(b,half,norm,cols)
++    return norm
++
++def forward(O,b,u,d,e,node):
++    """The potential is symmetric in the selected pair, so the tail swap may precede it."""
++    from carry_flip import ReciprocalHeads
++    A=O.A
++    norm=chart_norm(b,u,d,e,node)
++    debt=A.Prior.inverse_twelve_deferred(b,norm)
++    A._repay_norm_source_masks(b,u,debt,DELTA)
++    tmp=b.alloc_qubits(12)
++    masks=[]
++    for part in (u[:12],u[12:]):
++        A.xor_product(b,part,norm,tmp)
++        b.swap(part,tmp)
++        m=b.alloc_bits(12)
++        b.hmr(tmp,m)
++        masks.append(m)
++    b.free(tmp)
++    b.cx(u[12:],u[:12])
++    erase_norm(b,u[:12],u[12:],norm,DELTA)
++    b.free(norm)
++    old=A.InverseRecord(id(b),tuple(u),tuple(masks))
++    return ReciprocalHeads(old,A.emit_prefix(b,u,d),A.emit_prefix(b,u,e)),None
++
++def finish(b,u,pairs,constant,scalar,node):
++    """Use e in its original phase first. Add the chart only on the norm rebuild."""
++    import phase_lift as lift
++    import gf24_nested_norm as A
++    import last_return_retained_norm as last
++    from scalar_inverse_phase import phase_inverse_six
++    import stack_core as sc
++    assert b.num_allocated_qubits in (864,865)
++    d,e=pairs[0][0],pairs[1][0]
++    z=lift.norm_paid(b,u,pairs,DELTA)
++    if b.num_allocated_qubits==876:
++        from lift64 import inverse12
++        debts,child=inverse12(b,z,keep_child=True)
++        sc.counts['s1_transformed_keep']+=1
++    else:
++        debts,child=last.inverse_twelve_keep_child(b,z)
++    A._repay_norm_source_masks(b,u,debts,DELTA)
++    if constant is not None:
++        b.cx(u[12:],u[:12])
++        for x,m in ((u[:12],constant[:12]),(u[12:],constant[12:])):
++            phase_product(b,x,z,m,kernel(12))
++        b.cx(u[12:],u[:12])
++    if scalar is not None:b.cz(scalar,z)
++    lift.emit(b,u,z,pairs,DELTA)
++    # No later sign reads the old e. The norm, in contrast, must be
++    # reconstructed to retire z and its retained child.
++    info=quadratic_basis(12)
++    change(b,z,info['to_tower'])
++    m=b.alloc_bits(12)
++    b.hmr(z,m)
++    b.free(z)
++    y=chart_norm(b,u,d,e,node)
++    change(b,y,info['to_tower'])
++    lo,hi=y[:6],y[6:]
++    b.cx(hi,lo)
++    phase_product(b,lo,child,m[:6],kernel(6))
++    b.cx(hi,lo)
++    phase_product(b,hi,child,m[6:],kernel(6))
++    b.free(m)
++    change(b,child,quadratic_basis(6)['to_tower'])
++    cm=b.alloc_bits(6)
++    b.hmr(child,cm)
++    b.free(child)
++    active=b.alloc_bits(1)
++    b.bit_store(active,False)
++    b.bit_store(active[0],True,control=cm)
++    b.push_condition(active[0])
++    c=init_norm(b,lo,hi,info['delta'])
++    phase_inverse_six(b,c,cm)
++    erase_norm(b,lo,hi,c,info['delta'])
++    b.free(c)
++    b.pop_condition()
++    b.free(active)
++    b.free(cm)
++    change(b,y,info['from_tower'])
++    erase_norm(b,u[:12],u[12:],y,DELTA)
++    b.free(y)
++    sc.counts['s1_chart_return']+=1
++    if constant is not None:sc.counts['affine']+=1
++
++def prefix_source(src):
++    """Apply after the parent's node-16 substitution. Keep its nonflip boundary."""
++    line='if a in (7, 8, 9, 10, 11, 12, 13, 14, 15):aligned.update(self,W1,W2,carry,a,False)'
++    call='(flip_payment.forward if a<=15 else _divide_two_fused16)(self.Original, b, W1, carry, W2)'
++    assert src.count(line)==src.count(call)==1
++    return src.replace(line,'import s1_dual').replace(
++        call,'(s1_dual.forward(self.Original,b,W1,carry,W2,a) if 7<=a<=15 else '+call+')')
+diff --git a/sites.py b/sites.py
+--- a/sites.py
++++ b/sites.py
+@@ -1,5 +1,6 @@
+ # Council 5 build 55, modified 2026-12-27. SPDX-License-Identifier: Apache-2.0
+ # SPDX-License-Identifier: Apache-2.0
++# Modified S1 #66 2026-12-27. Ten quotient payments include the chart exit.
+ """Expand the traced 33 identical closing bodies and 32 phase sites into a site inventory."""
+ import json,csv
+ from pathlib import Path
+@@ -10,7 +11,7 @@
+ assert sum(meta['closing_census'].values())==33
+ stats=read(st/'fusion_counts.json')
+ assert (stats['affine'],stats['no_next_1'],stats['no_next_2'],stats['no_next_3'])==(15,8,1,8)
+-assert stats['stream220']==32
++assert stats['stream220']==22 and stats['s1_chart_return']==10 and stats['s1_transformed_keep']==2
+ stage={s['stage']:s['static_T'] for s in read(st/'full.resources.json')['stages']}
+ mapping=read(st/'placement.json')['order']
+ out=here/'receipts/accounting'
+@@ -35,10 +36,17 @@
+     service.append(('converter_return',i,'upper',1,'inverse of norm'))
+ with (out/'quotient_sites.csv').open('w',newline='') as f:
+     w=csv.writer(f)
+-    w.writerow(['stage','index','role','words','additional_mask','parent','streamed','reduction'])
+-    for item in service:w.writerow([*item,239,218,21])
+-assert len(service)==32 and sum(21 for item in service)==672
+-print('Accounted for 33 synthesis closings and 32 streamed quotient phases.')
++    w.writerow(['stage','index','role','words','additional_mask','parent55_with_exit','candidate_with_exit','reduction'])
++    saved=0
++    for item in service:
++        stage_name,i=item[:2]
++        merged=stage_name=='extract_return' and i>=7
++        old=218+84*merged
++        new=(293 if i<=8 else 294) if merged else 218
++        saved+=old-new
++        w.writerow([*item,old,new,old-new])
++assert len(service)==32 and saved==82
++print('Accounted for 33 synthesis closings, 22 streams and 10 chart returns.')
+ 
+ calls=read(st/'calls.json')
+ def counted(token):
+@@ -55,6 +63,6 @@
+ assert counted('/reduced17 >')==4*17
+ assert counted('retire_child.py:')==17*2
+ assert stats['transformed_place']==44 and stats['phase77']==15 and stats['phase17']==7 and stats['hybrid21']==9
+-assert read(st/'inverse20.json')=={'6':128,'7':8,'11':2,'12':2}
++assert read(st/'inverse20.json')=={'6':128,'7':6,'11':2,'12':2}
+ print('Verified narrow, retained-child and wide reciprocal counts.')
+ 
+diff --git a/stack/code/component.py b/stack/code/component.py
+--- a/stack/code/component.py
++++ b/stack/code/component.py
+@@ -48,6 +48,9 @@
+ sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'fixed_input/runs/20261119T020000Z-dqi-peak'))
+ import inspect,textwrap,source_fusion_native as _fused_source
+ _native_prefix=textwrap.dedent(_fused_source.patch(inspect.getsource(CE.Ext.prefix),False))
++# Modified S1 #66, 2026-12-27. The existing last-node fusion runs first.
++import s1_dual
++_native_prefix=s1_dual.prefix_source(_native_prefix)
+ exec(compile(_native_prefix,'<complete original fused raw syndrome>','exec'),CE.__dict__)
+ CE.Ext.prefix=CE.prefix
+ sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'fixed_input/runs/20261119T020000Z-dqi-peak'))
+diff --git a/stack/code/confluent_ext.py b/stack/code/confluent_ext.py
+--- a/stack/code/confluent_ext.py
++++ b/stack/code/confluent_ext.py
+@@ -768,8 +768,12 @@
+                 nxt, nrec = [words[s + 2], words[s + 3]], [rec['in1'][a + 1], rec['in2'][a + 1]]
+             else:
+                 nxt, nrec = [], []
+-            if a<=15:flip_payment.reverse(self.Original, b, W1, [(carry, rec['d1'][a]), (W2, rec['d2'][a])], nxt, nrec,negative=False and a==1)
+-            else:restore_multi(self.Original, b, W1, [(carry, rec['d1'][a]), (W2, rec['d2'][a])], nxt, nrec)
++            # S1 #66 (2026-12-27). Fuse the symmetric endpoint before undoing the flag swap.
++            targets = [(carry, rec['d1'][a]), (W2, rec['d2'][a])]
++            if a<=15:
++                flip_payment.reverse(self.Original,b,W1,targets,nxt,nrec,chart=a if a in ALIGNED else None)
++            else:
++                restore_multi(self.Original,b,W1,targets,nxt,nrec,chart=a)
+             if s >= self.FIRST_TEST:
+                 assert E is not None
+                 Eprev = None
+@@ -777,7 +781,6 @@
+                     Eprev, mz = self.prev_flag(E, words[s - 1], rec['mE'][s], rec.get('rz', {}).pop(s - 1, None))
+                 b.cswap(E, W1, carry); self.Tail.erase_zero_flag(b, W1, E); b.free(km.array([E]))
+                 E = Eprev
+-            if a in (7, 8, 9, 10, 11, 12, 13, 14, 15, 16):aligned.update(self,W1,W2,carry,a,False)
+             for bb in reversed(range(1, a)):
+                 self.old_double(words, bb, a, W1, W2, carry, reverse=True)
+             self.single(words, a, W1, W2, carry, reverse=True)
+diff --git a/stack/fixed_input/runs/20261119T020200Z-return-payments/carry_flip.py b/stack/fixed_input/runs/20261119T020200Z-return-payments/carry_flip.py
+--- a/stack/fixed_input/runs/20261119T020200Z-return-payments/carry_flip.py
++++ b/stack/fixed_input/runs/20261119T020200Z-return-payments/carry_flip.py
+@@ -19,7 +19,7 @@
+ phase_payment=None
+ 
+ 
+-def reverse(O,b,u,targets,next_words,next_records,negative=False):
++def reverse(O,b,u,targets,next_words,next_records,negative=False,*,chart=None):
+     A=O.A
+     first,tok=targets[0];second,_=targets[1]
+     restored=A.inverse_deferred(b,u)
+@@ -32,7 +32,13 @@
+     debt=[(w,r.old_target_mask) for w,r in zip(ws,new)]
+     if negative:debt=debt[:-1]
+     settle=phase_payment or A.phase_affine_quotient
+-    settle(b,u,debt,A.source_mask(restored))
++    # S1 #66 (2026-12-27). All mask lifetimes are unchanged.
++    if chart is None:
++        settle(b,u,debt,A.source_mask(restored))
++    else:
++        from s1_dual import finish
++        assert phase_payment is None and not negative
++        finish(b,u,debt,A.source_mask(restored),None,chart)
+     A.free_source_masks(b,restored)
+     for r in new:A.free_product_mask(b,r)
+ 

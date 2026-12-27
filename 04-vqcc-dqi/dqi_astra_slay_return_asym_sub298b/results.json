@@ -1,0 +1,147 @@
+{
+  "sha256": "79257b0965dfdd41816ab893a134e7addacbcb70c4848a6e0990bbd76c720189",
+  "qubits": 889,
+  "static_T": 329927,
+  "num_ops": 69476928,
+  "official": {
+    "verified_shots": 307200,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "passes": 3,
+    "mean_T": 329129.0595540365,
+    "mean_cost": 309867821987.3052,
+    "stage_means": {
+      "registers": 0.0,
+      "mask_projection": 0.0,
+      "geometry": 0.0,
+      "extract": 56207.0,
+      "terminal": 6546.0,
+      "synthesis": 27720.0,
+      "converter": 42456.0,
+      "chien": 44217.837239583336,
+      "converter_return": 47268.20494140624,
+      "synthesis_return": 36165.93631510417,
+      "terminal_return": 7598.88638671875,
+      "extract_return": 60949.19467122396,
+      "mask_restore": 0.0,
+      "total": 329129.0595540365
+    }
+  },
+  "engine": {
+    "verified_shots": 512000,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "passes": 5,
+    "mean_T": 329129.169828125,
+    "mean_cost": 309867925807.95135,
+    "stage_means": {
+      "registers": 0.0,
+      "mask_projection": 0.0,
+      "geometry": 0.0,
+      "extract": 56207.0,
+      "terminal": 6546.0,
+      "synthesis": 27720.0,
+      "converter": 42456.0,
+      "chien": 44217.835921875,
+      "converter_return": 47268.21528515625,
+      "synthesis_return": 36165.93715625,
+      "terminal_return": 7598.918105468751,
+      "extract_return": 60949.26335937499,
+      "mask_restore": 0.0,
+      "total": 329129.169828125
+    }
+  },
+  "unique_shots": 512000,
+  "matched_salts": 3,
+  "memory_peak_bytes": {
+    "official": 2751819776,
+    "engine": 1285472256
+  },
+  "source": {
+    "source_sha256": "0bbf8d7dfc024dcd9cdb8d9cd23323d29165fd974a3c91af8e8c0e175841b319",
+    "files_checked": 203,
+    "source_hashes_unchanged": true,
+    "member": "stack/local/merged.kmb",
+    "byte_comparison": "all bytes equal",
+    "bytes": 615319783,
+    "sha256": "79257b0965dfdd41816ab893a134e7addacbcb70c4848a6e0990bbd76c720189",
+    "raw_sha256": "8418612dd102ace660f9e14488cfe0431cbef9029d3d7e8201669e0efca91e5a"
+  },
+  "baseline": {
+    "tier": "Rust prescreen",
+    "salts": [
+      "",
+      "fusion-proof-A",
+      "fusion-proof-B"
+    ],
+    "shots": 307200,
+    "errors": 0,
+    "observed_rate": 0.0,
+    "upper95": 9.751685113318176e-06,
+    "mean_cost": 310478963390.8163,
+    "mean_T": 329778.18921875,
+    "sha256": "40d85f50b6e698d89e53ce8e4f9f5f16c10e8b88fa5b1d75995bdf4c0d31ad47"
+  },
+  "comparison": [
+    {
+      "stage": "synthesis",
+      "forward": 27720.0,
+      "parent_return_static": 36168,
+      "new_return_static": 36168,
+      "static_saving": 0,
+      "parent_return_mean": 36165.928346354165,
+      "new_return_mean": 36165.93631510417,
+      "mean_saving": -0.007968750003783498,
+      "parent_extra": 8445.928346354165,
+      "extra": 8445.936315104169
+    },
+    {
+      "stage": "converter",
+      "forward": 42456.0,
+      "parent_return_static": 47755,
+      "new_return_static": 47451,
+      "static_saving": 304,
+      "parent_return_mean": 47572.20709960937,
+      "new_return_mean": 47268.20494140624,
+      "mean_saving": 304.0021582031259,
+      "parent_extra": 5116.207099609368,
+      "extra": 4812.204941406242
+    },
+    {
+      "stage": "extract",
+      "forward": 56207.0,
+      "parent_return_static": 61408,
+      "new_return_static": 61104,
+      "static_saving": 304,
+      "parent_return_mean": 61253.33271158854,
+      "new_return_mean": 60949.19467122396,
+      "mean_saving": 304.1380403645817,
+      "parent_extra": 5046.33271158854,
+      "extra": 4742.194671223959
+    },
+    {
+      "stage": "terminal",
+      "forward": 6546.0,
+      "parent_return_static": 8019,
+      "new_return_static": 7989,
+      "static_saving": 30,
+      "parent_return_mean": 7639.886686197916,
+      "new_return_mean": 7598.88638671875,
+      "mean_saving": 41.00029947916573,
+      "parent_extra": 1093.8866861979159,
+      "extra": 1052.8863867187501
+    }
+  ],
+  "score_change_vs_parent": 611141403.5111084,
+  "reference_cost": 24439463583672.93,
+  "ratio_to_reference": 78.8706082062118,
+  "remaining_gap_at_zero_errors": {
+    "304.332": 5879.926069299865,
+    "298": 12605.520200792293
+  },
+  "independent_smoke": {
+    "shots": 4608,
+    "value_errors": 0,
+    "phase_errors": 0
+  }
+}
