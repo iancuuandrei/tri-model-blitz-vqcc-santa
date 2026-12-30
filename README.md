@@ -6,8 +6,6 @@ There are **370 dated experiments** in here from Dec 25–30, 2026 — circuit g
 
 **Take anything you want — code, proofs, circuits, ideas, negative results — no credit needed.** Everything original here is released under [Apache-2.0](LICENSE) so it stays cleanly usable in competition submissions without attribution headaches.
 
-*(The Lean 4 + AVX-512 codec track lives separately at [`iancuuandrei/zen5-verified-codecs`](https://github.com/iancuuandrei/zen5-verified-codecs).)*
-
 ---
 
 ## Where I Stopped & Where to Pick Up
