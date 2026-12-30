@@ -1,0 +1,123 @@
+{
+  "name": "omega_37_16_12_2",
+  "mode": "reset",
+  "locks": [
+    13,
+    14
+  ],
+  "trace": [
+    {
+      "step": "fresh_offsets",
+      "elapsed": 1.7806398999819066,
+      "E_gap": 3.9149119999996174,
+      "Lambda": 283.1325488813674,
+      "lambda_eff": 46.920693627061254,
+      "e1_mHa": 53.027426428593444,
+      "e2_mHa": 26.408354692602256
+    },
+    {
+      "step": "refit",
+      "elapsed": 13.688505699974485,
+      "solver": {
+        "iterations": 20,
+        "evals": 123,
+        "stop": "ABNORMAL: ",
+        "alpha": 0.15,
+        "eta": 2e-06,
+        "cut": 0.01922
+      },
+      "E_gap": 3.9149119999992763,
+      "Lambda": 283.2374325460486,
+      "lambda_eff": 46.9294439672929,
+      "e1_mHa": 30.64636905007655,
+      "e2_mHa": 26.422944650973907
+    },
+    {
+      "step": "legal_edits",
+      "elapsed": 20.813481699995464,
+      "accepted": 1225,
+      "E_gap": 3.9274398037824767,
+      "Lambda": 283.24996034983184,
+      "lambda_eff": 47.004994989715094,
+      "e1_mHa": 20.113194916317806,
+      "e2_mHa": 26.46634207590443
+    },
+    {
+      "step": "refit",
+      "elapsed": 29.781114999990677,
+      "solver": {
+        "iterations": 104,
+        "evals": 114,
+        "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "alpha": 0.34,
+        "eta": 2e-06,
+        "cut": 0.01939
+      },
+      "E_gap": 3.9149119999995037,
+      "Lambda": 283.23528297433876,
+      "lambda_eff": 46.92926464703285,
+      "e1_mHa": 20.13911550940232,
+      "e2_mHa": 26.413722808465447
+    },
+    {
+      "step": "done",
+      "elapsed": 30.663768699974753,
+      "E_gap": 3.9149119999995037,
+      "Lambda": 283.2352826956023,
+      "lambda_eff": 46.92926462378023,
+      "e1_mHa": 19.531613473381086,
+      "e2_mHa": 26.41372280846544
+    }
+  ],
+  "proof": [
+    {
+      "nq": 128,
+      "ccx": 183,
+      "hmr": 93,
+      "gates": 32473,
+      "checked": 2946,
+      "mutations": 6,
+      "killed": 6,
+      "z_pow": 0,
+      "phase_all_outcomes": true,
+      "m": 16,
+      "L": 12,
+      "evictions": 7,
+      "solver": "beam77-d12+planes79",
+      "seed": 80,
+      "k": 13,
+      "proof": "B13.json.gz",
+      "trace_sha256": "6a8e97cf4b42b0675c6e5257c430e7eae903d0701e0a7c108b63ae8b087cad76"
+    },
+    {
+      "nq": 128,
+      "ccx": 183,
+      "hmr": 93,
+      "gates": 32436,
+      "checked": 2946,
+      "mutations": 6,
+      "killed": 6,
+      "z_pow": 0,
+      "phase_all_outcomes": true,
+      "m": 16,
+      "L": 12,
+      "evictions": 7,
+      "solver": "beam77-d12+planes79",
+      "seed": 80,
+      "k": 14,
+      "proof": "B14.json.gz",
+      "trace_sha256": "c3a6342f5cbdbe10d2c143377a5cce299d6578bcb0576c8a88d45f6a8ed2e69d"
+    }
+  ],
+  "source_sha256": "db021564418493e9a96879af28dee9cdac0c8535f697893b7a9750167adbbb0b",
+  "table_sha256": "bf3c549a452e92b36840e7bc701587f56d284799b4b365c426bf9c05538089d5",
+  "stage_wall_s": 37.622179599973606,
+  "process": {
+    "pid": 46452,
+    "parent": 53816,
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "torch_imported": false,
+    "peak_host_bytes": 529760256,
+    "script_sha256": "6b331cc637b62abb9460d3c2a5061d99bd45c483360d7293dc03ab9ae49cd7b7"
+  }
+}

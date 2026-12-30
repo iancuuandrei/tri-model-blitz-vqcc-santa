@@ -1,0 +1,175 @@
+{
+  "name": "local_42_80_8_2_swap",
+  "mode": "reset",
+  "locks": [
+    13,
+    14
+  ],
+  "trace": [
+    {
+      "step": "fresh_offsets",
+      "elapsed": 1.6896562000038102,
+      "E_gap": 3.914912000000072,
+      "Lambda": 283.123378666233,
+      "lambda_eff": 46.919928487522824,
+      "e1_mHa": 106.02023778698187,
+      "e2_mHa": 26.84636718784797
+    },
+    {
+      "step": "refit",
+      "elapsed": 9.07242110001971,
+      "solver": {
+        "iterations": 22,
+        "evals": 104,
+        "stop": "ABNORMAL: ",
+        "alpha": 0.15,
+        "eta": 2e-06,
+        "cut": 0.01922
+      },
+      "E_gap": 3.9149119999998447,
+      "Lambda": 283.24760343552026,
+      "lambda_eff": 46.93029242774956,
+      "e1_mHa": 49.21358458576421,
+      "e2_mHa": 27.229199418393026
+    },
+    {
+      "step": "legal_edits",
+      "elapsed": 15.648681699996814,
+      "accepted": 1083,
+      "E_gap": 3.9329296696847678,
+      "Lambda": 283.265621105205,
+      "lambda_eff": 47.03891575606311,
+      "e1_mHa": 26.362868026409,
+      "e2_mHa": 27.43085508628118
+    },
+    {
+      "step": "refit",
+      "elapsed": 21.585558499995386,
+      "solver": {
+        "iterations": 7,
+        "evals": 91,
+        "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "alpha": 0.34,
+        "eta": 2e-06,
+        "cut": 0.01939
+      },
+      "E_gap": 3.9149119999998447,
+      "Lambda": 283.2612710517188,
+      "lambda_eff": 46.93143256265913,
+      "e1_mHa": 25.818935548784513,
+      "e2_mHa": 27.415653157706995
+    },
+    {
+      "step": "done",
+      "elapsed": 22.295337100018514,
+      "E_gap": 3.914911999999731,
+      "Lambda": 283.2612668597761,
+      "lambda_eff": 46.931432212976254,
+      "e1_mHa": 24.80582238569762,
+      "e2_mHa": 27.415653157707055
+    }
+  ],
+  "proof": [
+    {
+      "name": "local",
+      "A": 1473,
+      "gates": {
+        "CCX": 132,
+        "X": 172,
+        "CX": 8926,
+        "HMR": 51,
+        "CZ_IF": 51
+      },
+      "q": 99,
+      "z_pow": 0,
+      "mode": "hmr",
+      "directed": 2946,
+      "extra_dirty_directed": 2946,
+      "phase_all_outcomes": true,
+      "mutations": {
+        "deleted_write": "word",
+        "address": "selection",
+        "workspace": "dirty",
+        "phase": "phase",
+        "oversize": "wire",
+        "rotation": "rotation",
+        "last_inverse_target": "word",
+        "omitted_CZ_IF": "phase"
+      },
+      "ccx": 132,
+      "mean_T": 132.0,
+      "basis_ccx": [
+        39,
+        12
+      ],
+      "nonseparated_products": 80,
+      "sha256_json_line": "17db805f03eca40f9bf3d99aff13d19296995711fde8cd5dfdc43d9a71db7bb2",
+      "target_sha256": "d41d2208740df0be953128ec68f4ccf79fd8173c1f8196177569458b5152f523",
+      "L16": 8,
+      "d_budget": 80,
+      "short_bank_rows": 1,
+      "nq": 99,
+      "checked": 2946,
+      "killed": 8,
+      "k": 13,
+      "proof": "B13.json.gz",
+      "trace_sha256": "c3f2cbf2f8670cc3da4d55adad40b69970fc07994c0c248443fc74032f7e0e10"
+    },
+    {
+      "name": "local",
+      "A": 1473,
+      "gates": {
+        "CCX": 132,
+        "X": 170,
+        "CX": 8836,
+        "HMR": 51,
+        "CZ_IF": 51
+      },
+      "q": 99,
+      "z_pow": 0,
+      "mode": "hmr",
+      "directed": 2946,
+      "extra_dirty_directed": 2946,
+      "phase_all_outcomes": true,
+      "mutations": {
+        "deleted_write": "word",
+        "address": "selection",
+        "workspace": "dirty",
+        "phase": "phase",
+        "oversize": "wire",
+        "rotation": "rotation",
+        "last_inverse_target": "word",
+        "omitted_CZ_IF": "phase"
+      },
+      "ccx": 132,
+      "mean_T": 132.0,
+      "basis_ccx": [
+        39,
+        12
+      ],
+      "nonseparated_products": 80,
+      "sha256_json_line": "f5082a63d886f16dc4e45d560f64aaf9223ad719329366b35448dc7bdf3efd80",
+      "target_sha256": "82d735746ad7cdcd58c9f4fda3e4d36ae96dbe410d59cfcd5949653a44b4bcb2",
+      "L16": 8,
+      "d_budget": 80,
+      "short_bank_rows": 1,
+      "nq": 99,
+      "checked": 2946,
+      "killed": 8,
+      "k": 14,
+      "proof": "B14.json.gz",
+      "trace_sha256": "db4150c78797d0ab7254612aa1b51184be1fc332de02cee13b00841f45dc0fd8"
+    }
+  ],
+  "source_sha256": "27b6e16295fc84299ec980113634b33f8794fccd78221f8936987806e2c86d46",
+  "table_sha256": "0f6b33f551c33fc0cf64c4bf5b4d3980b114e896b2ab68c8e8d5197df4822f4a",
+  "stage_wall_s": 22.88004240000737,
+  "process": {
+    "pid": 46452,
+    "parent": 53816,
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "torch_imported": false,
+    "peak_host_bytes": 529760256,
+    "script_sha256": "6b331cc637b62abb9460d3c2a5061d99bd45c483360d7293dc03ab9ae49cd7b7"
+  }
+}

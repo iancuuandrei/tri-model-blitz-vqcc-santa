@@ -1,5 +1,9 @@
 # R40 S3 · Sweeps that also restore their quadratic heads
 
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+The implementation extends the Apache-2.0 #76 converter and uses its original field arithmetic, Syed Asad Ali’s decoder, the held-mask schedule and the Arena Neon polarized GF(16) tables. Preserve the reference distribution’s license and notices when integrating.
+
 **PROJECTED saving of 977 unconditional Toffoli-like gates at Q ≤ 889 against #76.** The converter saves 225 on the way in and 752 on return. The scoped hook is in `sweep76.py` and `joint76.py`. It does not modify reference files.
 
 **VERIFIED isolated.** The affected blocks cost 20,742 before and 19,765 after, counting each at its actual multiplicity. An independent walk through the installed #76 recursion gives the same difference with matched values, old-target masks and signs. This is a source-level result. No complete binary was emitted, no official or native verifier was run, and no score is claimed.
@@ -13,7 +17,7 @@ Let F = GF(4096), with modulus 0x1053, and let p = X² + X + d use the actual #7
 
 The second assignment was a separate 99-T common-basis product and a destructive prefix. The first already evaluates the same degree ≤ m+1 polynomial P = u C at m points. Exactly two further evaluations suffice to recover P mod p. All point choices and linear maps are public.
 
-At an R step the source is B, the unit is r, and m = n−1. At a Q or payload step the source is c, the unit is q, h0 or h1, and m = n−2. Source coordinates are those of the live chart. The first two words are a residue, not the first two polynomial coefficients. The rows for the extra evaluations are taken through the inverse of that chart.
+At an R step the source is B, the unit is r, and m = n−1. At a Q or payload step the source is c, the unit is q, h0 or h1, and m = n−2. Source coordinates are those of the live chart. The first two words hold the remainder modulo p. The rows for the extra evaluations are taken through the inverse of that chart.
 
 ## Single sweep and prefix
 
@@ -57,6 +61,7 @@ The selected #76 static count in `expected.json` is 325,796. **PROJECTED static 
 
 ## Evidence and limits
 
+- `ledger.json` reconciles all 36 bindings with the tested layouts and the reference census. It pins the source and test digests and separates the isolated result from the full-circuit projection.
 - `columns.json` compares the actual old and new CNOT, SWAP, CCX and HMR actions for each of the 21 distinct layouts. It checks 312,894 bit-sliced inputs comprising a zero row per layout, all 865 single-bit inputs per layout and all 294,708 pairs of possible nonlinear controls. The harness asserts that every CCX control is linear in the original head and source bits and cannot depend on a tail, spectator or prior product. Thus no higher-degree or omitted mixed columns are possible for these blocks. The old and new measured words match bit for bit on all 744 HMR outputs across the layouts, so their phase functions agree for arbitrary measurement masks. Each block ends at 865 live qubits with all work clean.
 - `joint.json` covers all 11,322 nonconstant degree-one and degree-two columns of the 17 lifted formulas and 256 seeded arbitrary words per joint layout. Zero-source, zero-unit and dirty-tail cases are included. Omitting the entire old-head sign correction gives 616 sign mismatches across 1,280 samples. All repaid cases match.
 - `sweep.json` checks the ordinary interpolation identity on 408 field coefficient pairs, the actual 42- and 99-term tensors on 144 and 576 binary basis pairs and 20 layouts with 256 lanes apiece. It includes the earlier limited schedule. Old-mask tests use saved test inputs for repayment, including off-domain zero sources. A nonzero source is divided back independently.
@@ -84,6 +89,7 @@ python -I -B guard.py s3/test_joint.py
 python -I -B guard.py s3/test_joined_walk.py
 python -I -B guard.py s3/test_sweep.py
 python -I -B guard.py s3/test_walk.py
+python -I -B guard.py s3/ledger.py
 ~~~
 
-The last two commands reproduce the smaller overlapping experiment. The tests read the #76 arithmetic sources in place and use a local bit-sliced builder. The maximum peak RSS reported for the selected tests was 40,595,456 bytes. No external simulator, emitted circuit or verifier is required.
+The sweep and plain walk tests also reproduce the smaller overlapping experiment. The final script reconciles the receipts. The tests read the #76 arithmetic sources in place and use a local bit-sliced builder. The maximum peak RSS reported for the selected tests was 40,595,456 bytes. No external simulator, emitted circuit or verifier is required.

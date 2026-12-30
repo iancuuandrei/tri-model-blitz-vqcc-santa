@@ -1,0 +1,130 @@
+{
+  "name": "local_24_186_7_1_swap",
+  "mode": "primary",
+  "trace": [
+    {
+      "tag": "initial",
+      "E_gap": 4.210188797384262,
+      "Lambda": 283.3496412463284,
+      "lambda_eff": 48.664003954942544,
+      "e1_mHa": 128.02631523109383,
+      "e2_mHa": 28.2579793886094,
+      "elapsed_s": 0.2718444000056479,
+      "peak_host_bytes": 529764352
+    },
+    {
+      "tag": "refit",
+      "E_gap": 3.914911999999731,
+      "Lambda": 283.2466973969533,
+      "lambda_eff": 46.930216846201645,
+      "e1_mHa": 77.16186633166635,
+      "e2_mHa": 29.006865196066503,
+      "solver": {
+        "iterations": 16,
+        "evals": 146,
+        "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "alpha": 0.15,
+        "eta": 2e-06,
+        "cut": 0.01922
+      },
+      "elapsed_s": 9.16854039998725,
+      "peak_host_bytes": 529764352
+    },
+    {
+      "tag": "coordinate",
+      "E_gap": 3.8880545118837517,
+      "Lambda": 283.2198399088374,
+      "lambda_eff": 46.767845630707846,
+      "e1_mHa": 25.326275539939054,
+      "e2_mHa": 26.757664302040997,
+      "accepted": 1159,
+      "rounds": 9,
+      "elapsed_s": 18.361021899996558,
+      "peak_host_bytes": 529764352
+    },
+    {
+      "tag": "refit",
+      "E_gap": 3.914912000000072,
+      "Lambda": 283.2119042468047,
+      "lambda_eff": 46.92731431682011,
+      "e1_mHa": 22.404442541784242,
+      "e2_mHa": 26.234820515610963,
+      "solver": {
+        "iterations": 104,
+        "evals": 211,
+        "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "alpha": 0.34,
+        "eta": 2e-06,
+        "cut": 0.01948
+      },
+      "elapsed_s": 31.047392699983902,
+      "peak_host_bytes": 529764352
+    },
+    {
+      "tag": "finish",
+      "E_gap": 3.914912000000072,
+      "Lambda": 283.21190417074683,
+      "lambda_eff": 46.927314310474976,
+      "e1_mHa": 22.404442541784135,
+      "e2_mHa": 26.234820515610963,
+      "elapsed_s": 31.376008999999613,
+      "peak_host_bytes": 529764352
+    }
+  ],
+  "proof": [
+    {
+      "name": "local",
+      "A": 1840,
+      "gates": {
+        "CCX": 247,
+        "X": 385,
+        "CX": 23805,
+        "HMR": 61,
+        "CZ_IF": 61
+      },
+      "q": 109,
+      "z_pow": 0,
+      "mode": "hmr",
+      "directed": 3680,
+      "extra_dirty_directed": 3680,
+      "phase_all_outcomes": true,
+      "mutations": {
+        "deleted_write": "word",
+        "address": "selection",
+        "workspace": "dirty",
+        "phase": "phase",
+        "oversize": "wire",
+        "rotation": "rotation",
+        "last_inverse_target": "word",
+        "omitted_CZ_IF": "phase"
+      },
+      "ccx": 247,
+      "mean_T": 247.0,
+      "basis_ccx": [
+        51,
+        10
+      ],
+      "nonseparated_products": 186,
+      "sha256_json_line": "ebbf4eb937b88e2eb10f679d182e8f1947ed2650b398148be69984d0cb1a5959",
+      "target_sha256": "2f2c740f04d0136f87b47e7f23efc02a8fb4db6f52caaa015d6a5b0f2efafce8",
+      "L16": 7,
+      "d_budget": 186,
+      "short_bank_rows": 16,
+      "k": 14,
+      "proof": "B14.json.gz",
+      "trace_sha256": "f3a1f8d5baebdfd630c66adffe56ff4067463afced3849c222d2ec29f831d4ce",
+      "nq": 109
+    }
+  ],
+  "source_sha256": "016f20ea88e6611a80e44ecb483f8703c7a7367d03cd020db0d2e8373f15ff0d",
+  "table_sha256": "43f378d598f2ce21f86ea4091932155436a104668e2bb108d1aadbcc3efaa67e",
+  "stage_wall_s": 31.836583600001177,
+  "process": {
+    "pid": 53936,
+    "parent": 55128,
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "torch_imported": false,
+    "peak_host_bytes": 529764352,
+    "script_sha256": "6b331cc637b62abb9460d3c2a5061d99bd45c483360d7293dc03ab9ae49cd7b7"
+  }
+}
