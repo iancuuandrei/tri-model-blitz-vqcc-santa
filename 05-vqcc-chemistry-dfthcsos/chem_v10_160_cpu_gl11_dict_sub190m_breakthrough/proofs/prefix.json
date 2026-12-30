@@ -1,0 +1,236 @@
+{
+  "official": {
+    "verified": true,
+    "A": 1473,
+    "J": 5,
+    "n_loaders": 5,
+    "words_sha256": "f96e14bbf14a8983307a560a33e96b44465432e21b795a4926c0fa529de0b44f",
+    "submission_or_family_sha256": "162dfa718acbe01ad20d3c78c335df0106481ee6e302669c3654561a3a76ae04",
+    "expected_one_way_pass": 958.0,
+    "observed_mean_one_way_pass": 958.0,
+    "salt_std_one_way_pass": 0.0,
+    "total_ccz_if": 0,
+    "max_qubits": 128,
+    "shots_per_addr_per_dir": 64,
+    "word_errors": 0,
+    "phase_errors": 0,
+    "selection_errors": 0,
+    "scratch_errors": 0,
+    "z_pow": 0,
+    "batches": [
+      {
+        "salt": "160-prefix-0",
+        "seed": "43237143407461995428520146054887866700445788007702098974932121830819678421662",
+        "repeats": 16,
+        "toffoli_both": 1916.0,
+        "toffoli_one_way": 958.0,
+        "total_executed": 45156288,
+        "peak_rss_mb": 127.32
+      },
+      {
+        "salt": "160-prefix-1",
+        "seed": "20752307126325497808806436617470939452328652036539095624854207007448185443475",
+        "repeats": 16,
+        "toffoli_both": 1916.0,
+        "toffoli_one_way": 958.0,
+        "total_executed": 45156288,
+        "peak_rss_mb": 128.75
+      },
+      {
+        "salt": "160-prefix-2",
+        "seed": "97666913019996693539508756975790838004496970050088484164134193535696098142394",
+        "repeats": 16,
+        "toffoli_both": 1916.0,
+        "toffoli_one_way": 958.0,
+        "total_executed": 45156288,
+        "peak_rss_mb": 128.75
+      },
+      {
+        "salt": "160-prefix-3",
+        "seed": "91170525981639721111226619502055159782862095748889342134527640901658827538981",
+        "repeats": 16,
+        "toffoli_both": 1916.0,
+        "toffoli_one_way": 958.0,
+        "total_executed": 45156288,
+        "peak_rss_mb": 129.85
+      }
+    ],
+    "records": [
+      {
+        "k": 0,
+        "sha256": "bbf5e221129b33d8cd9f5f6096ca6a73cb869bb18164601f33d9eb29ba075520",
+        "symbolic_mode": "strict",
+        "ccx": 213,
+        "ccz_if": 0,
+        "expected_one_way": 213.0,
+        "qubits": 128,
+        "instructions": 33041,
+        "hmr": 104
+      },
+      {
+        "k": 1,
+        "sha256": "44ad9ebeac13601d7aa439a8cf3bface15637700dc644235929dc092afa67bb7",
+        "symbolic_mode": "trajectory",
+        "ccx": 185,
+        "ccz_if": 0,
+        "expected_one_way": 185.0,
+        "qubits": 118,
+        "instructions": 30274,
+        "hmr": 76
+      },
+      {
+        "k": 2,
+        "sha256": "4e4a3b7cff12341611c72ff51a32309982b632383d473bf4097c2113ae4de7ae",
+        "symbolic_mode": "strict",
+        "ccx": 213,
+        "ccz_if": 0,
+        "expected_one_way": 213.0,
+        "qubits": 128,
+        "instructions": 32491,
+        "hmr": 104
+      },
+      {
+        "k": 3,
+        "sha256": "fcd894f294495de8cf18969096520083b20e326a19e21ae18a21a3b85b9e82d5",
+        "symbolic_mode": "strict",
+        "ccx": 67,
+        "ccz_if": 0,
+        "expected_one_way": 67.0,
+        "qubits": 113,
+        "instructions": 1345,
+        "hmr": 67
+      },
+      {
+        "k": 4,
+        "sha256": "d64081901bf4cb9d5f9f902a2a9575e80eb00dc1361d30dc3118da97720d51f5",
+        "symbolic_mode": "strict",
+        "ccx": 280,
+        "ccz_if": 0,
+        "expected_one_way": 280.0,
+        "qubits": 128,
+        "instructions": 33843,
+        "hmr": 171
+      }
+    ],
+    "seconds": 14.12,
+    "peak_rss_mb": 129.85
+  },
+  "details": [
+    {
+      "key": "prefix_prep",
+      "ccx": 213,
+      "qubits": 128,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 127)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 142",
+        "remove HMR 12519",
+        "remove CZ 12562",
+        "last word"
+      ],
+      "sha256": "bbf5e221129b33d8cd9f5f6096ca6a73cb869bb18164601f33d9eb29ba075520",
+      "extra": {
+        "exempt_banks": 0
+      }
+    },
+    {
+      "key": "prefix_planted",
+      "ccx": 185,
+      "qubits": 118,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 117)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 255",
+        "remove HMR 16444",
+        "remove CZ 16445",
+        "last word"
+      ],
+      "sha256": "44ad9ebeac13601d7aa439a8cf3bface15637700dc644235929dc092afa67bb7",
+      "extra": {
+        "exempt_banks": 0
+      }
+    },
+    {
+      "key": "prefix_strict",
+      "ccx": 213,
+      "qubits": 128,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 127)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 82",
+        "remove HMR 11844",
+        "remove CZ 11888",
+        "last word"
+      ],
+      "sha256": "4e4a3b7cff12341611c72ff51a32309982b632383d473bf4097c2113ae4de7ae",
+      "extra": {
+        "exempt_banks": 0
+      }
+    },
+    {
+      "key": "prefix_change",
+      "ccx": 67,
+      "qubits": 113,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 112)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 2",
+        "remove HMR 1205",
+        "remove CZ 1206",
+        "last word"
+      ],
+      "sha256": "fcd894f294495de8cf18969096520083b20e326a19e21ae18a21a3b85b9e82d5",
+      "extra": {
+        "exempt_banks": 0
+      }
+    },
+    {
+      "key": "prefix_exempt",
+      "ccx": 280,
+      "qubits": 128,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 127)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 82",
+        "remove HMR 11844",
+        "remove CZ 11888",
+        "last word"
+      ],
+      "sha256": "d64081901bf4cb9d5f9f902a2a9575e80eb00dc1361d30dc3118da97720d51f5",
+      "extra": {
+        "exempt_banks": 4
+      }
+    }
+  ],
+  "peak": 129847296
+}

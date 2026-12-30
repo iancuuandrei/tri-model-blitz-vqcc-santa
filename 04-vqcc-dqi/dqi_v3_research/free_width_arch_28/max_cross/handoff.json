@@ -1,0 +1,40 @@
+{
+  "schema": "free_width_arch_28/max_cross/1",
+  "build": false,
+  "net_saving": null,
+  "weighted_rows": 102400,
+  "peak_Q": 876,
+  "forward_T": 43240,
+  "return_T": 49162,
+  "isolated_T": 92402,
+  "isolated_saving_T": 2446,
+  "cross_T_per_direction": 6600,
+  "cross_saving_T_roundtrip": 660,
+  "without_outer_saving_T_roundtrip": 2012,
+  "stage_deltas_T": {
+    "forward": {
+      "cross": 330,
+      "centre": 148,
+      "deflation": 528,
+      "outer": 250
+    },
+    "backward": {
+      "cross": 330,
+      "centre": 148,
+      "deflation": 528,
+      "outer": 184
+    }
+  },
+  "sign_lane_pairs": 1132953600,
+  "pending_at_probe": 2052,
+  "entry": "check.py:convert_gates(s, regs, rev=False)",
+  "integration": "Same 71-word boundary. Keep GF16 chart, recursion and the outer scale schedule together.",
+  "scope": "Isolated S3 from padded reverse D,P through K, boundary phase probe and inverse.",
+  "output_sha256": "ed42f04d3a6c355d2062fe79274078c0ecad74f8f13c562243b310f6bdfe91c8",
+  "missing": [
+    "Preparation of the input including padding",
+    "Chien and phase integration",
+    "Exceptional pivots outside this set",
+    "Full circuit and official qualification"
+  ]
+}

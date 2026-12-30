@@ -1,0 +1,104 @@
+{
+  "discovery_id": "D-CHEM-0027",
+  "title": "Schimbarea unei triplete Givens cu refit comun al unghiurilor, ponderilor și offseturilor",
+  "source_run": "council_02/c2_assumption_breaker_astra · #78 · oneTriple · coupled",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "pass_scope": "Pragurile locale de chimie pe #78 după schimbarea topologiei. Fără certificare și fără a presupune un anumit cod al loturilor.",
+  "hypothesis": "O altă împărțire a unei triplete de orbitali poate păstra ambele erori sub 20 mHa dacă reoptimizăm și reprezentarea cu un corp.",
+  "mechanism": "În #78 înlocuiesc subarborele (7,14) cu (7,12) în tripleta {7,12,14}. Ordonez separările după masă, optimizez discret U și refac w. Pentru fiecare grup ρ aleg v proporțional cu (XXᵀ+2e-6 I)⁻¹W, normalizat la v·W=1. Variația w_b += t_b v modifică termenul contractat cu un corp cu t_b P_b. După o trecere de ±1 pe unghiurile cu un corp, rezolv simultan pentru t și offset prin Jacobianul valorilor proprii și penalizez variația liniarizată a termenului cu două corpuri. Recalculez integral ambele erori după fiecare pas.",
+  "component": "unified_solver",
+  "requires": [
+    "FCIDUMP și deplasările fixe din cache-ul permis",
+    "Tabelul discret #78, 11/127/37, brot=7",
+    "Arbore comun valid cu 75 de separări, părintele înaintea copilului",
+    "Acces la w și la offsetul nativ W pentru fiecare grup"
+  ],
+  "provides": [
+    "Contraexemplu la extrapolarea eșecului unei recodări cu U fix la orice schimbare a arborelui",
+    "Reparație comună a e₁ și e₂ după schimbarea topologiei",
+    "Verificare locală a ambelor praguri și a domeniului normalizării"
+  ],
+  "incompatible_with": [
+    "Păstrarea strictă a ponderilor, a offseturilor sau a tuturor cuvintelor inițiale",
+    "Presupunerea că schimbarea topologiei păstrează automat codul unui încărcător comprimat"
+  ],
+  "relaxes_assumptions": [
+    "Recodarea vectorilor înghețați decide calitatea finală a arborelui",
+    "Offsetul singur este suficient după optimizarea e₂",
+    "Eroarea e₁ trebuie reparată independent de w"
+  ],
+  "resource_delta": {
+    "relative_to": "Tabel #78 cu arbore inițial",
+    "shape_change": false,
+    "nonloader_T": 0,
+    "Q_if_same_J": 0,
+    "angle_CCX_for_repaired_table": null,
+    "lambda_eff": 1.7665039162864602,
+    "e1_mHa": -1.0356255502705025,
+    "e2_mHa": 0.8677884895862888
+  },
+  "assumptions": [
+    "Erorile sunt recalculate în float64 pe 2926 de perechi ortonormate",
+    "Semnificația lui W este cea din dfthc_math, nu cheia de fișier W",
+    "Validarea este locală. Nu s-au rulat kickmix sau certificarea."
+  ],
+  "evidence": [
+    "receipt.json#/tree/78/oneTriple/frozen",
+    "receipt.json#/tree/78/oneTriple/path",
+    "receipt.json#/tree/78/oneTriple/coupled/1",
+    "receipt.json#/tree/89/oneTriple/coupled",
+    "receipt.json#/polish/90"
+  ],
+  "measured_pass": {
+    "penalty": 1,
+    "one_body_updates": 130,
+    "metrics": {
+      "e1_mHa": 18.61099326882317,
+      "e2_mHa": 19.83559571821212,
+      "lam1": 12.232769178005597,
+      "Lambda": 288.1344361383142,
+      "gap": 4.145648846162658,
+      "eff": 48.70135502302113,
+      "ok": true
+    },
+    "sha256": "a62efc7ef103896cd9491a91d12a7079d081a0db9938197ccd28965810c01d5b"
+  },
+  "counterexamples": [
+    "Pe #89, schimbarea (33,40) în (31,40) dă 19,650632 / 20,714237 mHa la penalizare 1. Niciuna dintre cele trei penalizări nu trece ambele praguri.",
+    "Pe #78, anularea unui bit în ultimele 55 de unghiuri, urmată de un refit scurt al lui U și w, dă e₂ = 124,447 mHa înainte de repararea comună.",
+    "Pe #90, după alternanța cu 2-opt, e₂ rămâne la 20,174288 mHa."
+  ],
+  "implementation_patch": "check.py: soft_comb → order_tree → refine_tree → tune_offset → coupled. În coupled, alternează one_sweep și joint_step cu penalizările 10, 1, 0.1 și oprește la primul succes complet. Pentru reproducerea valorilor folosește secțiunea tree/78/oneTriple/coupled din receipt.json.",
+  "reproduction_command": "python -I -B ..\\guard.py check.py",
+  "unresolved_questions": [
+    "Se poate reduce creșterea de 3,76% a lui lambda_eff prin regularizare?",
+    "Cum evoluează ambele praguri când impunem în același timp cuvinte compresibile?"
+  ],
+  "independent_angle_compiler": {
+    "title": "J=4 cu ultimul cuvânt golit prin reutilizarea produselor M=32 în M=16",
+    "mechanism": "Pentru adresa a, h16=a>>4 este dublul lui h32=a>>5 plus bitul 4. Păstrez cele 40 de monoame neliniare din h32, eliberez baza joasă, apoi formez 45 de monoame impare. Pentru ultima adresă validă partea joasă este zero. Generez baza joasă pe patru biți în adâncime și golesc exact cei șase biți utili ai cuvântului de umplutură. Toate produsele temporare sunt șterse cu HMR și CZ condiționat.",
+    "resource_delta": {
+      "relative_to": "J=5 pe #89 în aceeași implementare",
+      "Q": -7,
+      "clean_ancilla": 7,
+      "budget_at_243730000": 113,
+      "ccx_exact6": -726,
+      "ccx_raw7": 144,
+      "leader_saving_required": 231,
+      "leader_saving_measured": 248,
+      "vs_independent_clear_ccx": -40,
+      "extra_ccx_if_independent": 136,
+      "ccx_M32_L7": 96,
+      "last_loader_Q": 127,
+      "last_loader_CCX": 233,
+      "last_loader_HMR": 122
+    },
+    "scope": "Costuri ale încărcătoarelor pe tabelele originale și pe proiecțiile M=32. Niciuna dintre proiecțiile cu pierderi nu trece pragurile.",
+    "evidence": [
+      "receipt.json#/hardware/89/runs/4_rank32_7",
+      "receipt.json#/hardware/89/runs/5_rank32_7",
+      "receipt.json#/hardware/78"
+    ]
+  }
+}

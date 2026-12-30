@@ -1,0 +1,84 @@
+{
+  "discovery_id": "D-CHEM-0021",
+  "title": "Star-with-tails row anatomy and pair-coverage law: exact-zero sparsity, region/block localization, shared dictionaries and the B<=16 cost corner are closed; exact legal-DOF budget ledger (C1 Pista D)",
+  "source_run": "Council 1 fable_chem (Pista D, negative result + reusable ledger)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "FeMoCo's shifted ERI can be fitted to <=15 mHa with k-sparse or block-localized u_b (exact word=0 on 40-70% of Givens edges), or with a shared row dictionary D << R*B, or with a cheaper (R,B,C,brot,J) corner of SpinFreeData_V1, so that loaders or PREPARE drop enough for <243M / <200M.",
+  "mechanism": "Trained rows are near-atomic stars (median participation ratio 2.79 of 76) whose tiny tails enter X = sum w u u^T linearly as pair-density coefficients; every weak pair density (pq| couples to all 76 diagonal densities via (pq|rr), so >=2,604 of 2,926 orbital pairs must stay representable for e2<=20 mHa. A dense row supplies 75 pair coefficients, a k-sparse row only k-1, and the core needs couplings between nearly all rows of a 127-row group, so zeros, small blocks and tied rows all remove information the tensor needs.",
+  "component": "table_code",
+  "requires": [
+    "cold_fcidump_table_11_127_37_#78",
+    "chair_femoco_ref_cache",
+    "unmodified_dfthc_math_and_costs_prepare"
+  ],
+  "provides": [
+    "pair_coverage_floor_2604_of_2926_pairs_at_20mHa",
+    "tail_sensitivity_curve_zero_words_vs_e2",
+    "star_with_tails_row_model",
+    "exact_loader_budget_ledger_per_shape_brot_J_B",
+    "brot_ge_8_Q_trap_for_B_le_128",
+    "small_B_le_16_cost_corner_map_and_chemistry_verdict",
+    "rank_B_le_4_rigorous_floor",
+    "T_nl_depends_only_on_RC_and_B_identity",
+    "packed_and_blockwise_N4_evaluator_validated_vs_certified_#86",
+    "calibrated_bank_loader_model_3888_vs_3870-3892"
+  ],
+  "incompatible_with": [
+    "exact_zero_support_per_vector_k_le_32",
+    "region_pure_banks_with_k_le_57",
+    "block_localized_groups_k_le_57",
+    "cross_group_twin_tying_D_le_1143",
+    "alias_clique_in_place_of_extra_copies",
+    "brot_8_with_B_le_128",
+    "small_B_shapes_B_le_16_at_about_1400_rows"
+  ],
+  "relaxes_assumptions": [
+    "u_b_rows_are_dense_delocalized_vectors",
+    "small_amplitude_entries_are_negligible",
+    "B_le_32_is_always_a_Q_trap_at_brot_7",
+    "full_official_evaluate_dfthc_vectors_fits_under_850MB_guard_cap"
+  ],
+  "resource_delta": {
+    "score_delta_M": 0.0,
+    "ccx": 0,
+    "budget_ccx_pass_11_127_37_for_243p73M": 3192,
+    "budget_ccx_pass_11_127_37_for_200M": 2041,
+    "zero_loader_score_11_127_37_M": 122.38,
+    "projected_score_region_2of4_if_chemistry_passed_M": 234.19,
+    "projected_score_87_16_5_at_3892_ccx_if_chemistry_passed_M": 190.97,
+    "e2_region_2of4_after_reopt_mHa": 204.39,
+    "e2_88_16_5_after_reopt_mHa": 285.15
+  },
+  "assumptions": [
+    "constructive e2 values are upper bounds after 45-240 single-core L-BFGS evaluations from the #78 basin, not proven floors",
+    "loader projections use cost_k = min_M ceil(A_k/M) + 0.45 (M-1) m_k calibrated on #83 only; no circuit was built",
+    "capacity law e2 ~ 2.17e6/(R*B^2) is extrapolated below B=63 for the B<=16 corner",
+    "lambda_eff = 46.93 for budgets (proven floor 46.786180)"
+  ],
+  "evidence": [
+    "Evaluator vs certified #86 release: e1 19.723909, e2 19.945673 mHa, lambda_eff 46.9290739708963, score recomputed 274,279,553.9219718; e2 literal-N4 deviation 1.4e-17 Ha",
+    "Tail sensitivity on #78 (18.968 mHa), exact weight refit, no row re-optimization: zeroing |u|<0.001 (mass 2e-6/row, 11.2% zero words) -> 22.67 mHa; |u|<0.01 (44.1% zero words) -> 288.2; |u|<0.03 (69.3%) -> 636.4",
+    "Pair-coverage bound (rigorous): >=2,604 / 2,682 / 2,709 of 2,926 pairs must be covered for e2 <= 20 / 15 / 13.3 mHa",
+    "Re-optimized sparse tables on (11,127,37): dense control 14.125; per-vector top-64 15.73; top-32 68.03 (flattening, row floor 49.2); regions 3-of-4 super-clusters 59.07; regions 2-of-4 204.4; 6 block-local groups k=32 96.4",
+    "Block-per-group structural-zero floors (any R,B,C): unions of 2 of 4 exchange clusters (k=38) 612.3 mHa; 3 of 8 (k=28.5) 73.2; 3 of 4 (k=57) 14.6; 11 greedy blocks of 32: certified dual lower bound 1,533 mHa",
+    "Fixed trained rows, exact weights: rank 37 -> 15.367; rank 40 (RC+33) -> 14.769; one alias clique (RC+37) -> 15.213; i.e. copies are 4.3x more effective per unit R*C",
+    "Tying 254 cross-group twins (D=1,143): 189.1 mHa, 37.33 after re-optimization, row floor 18.37; only 1.7% of rows have a cross-group twin with overlap > 0.99",
+    "Cost model: T_nl depends only on (R*C, B) on every factorization of 9 (R*C, B) pairs; brot=8 at B=127 gives Q=697; (87,16,5) has T_nl 3,711 and Q 354",
+    "Small-B constructive test on the same 1,397 rows: (22,64,19) 790 -> 65.7 mHa; (88,16,5) 3,012 -> 285.1 mHa (row floor 92.8); rigorous rank-B floor: B=4 >= 429 mHa, B=2 >= 1,706, B=1 >= 3,665",
+    "Three guard.py runs, 0 failed stages, peak RSS 471.2 MB, CPU only"
+  ],
+  "counterexamples": [
+    "Per-vector top-64 (15.8% zero entries) costs only +1.0 mHa after re-optimization, but gives 8.8% zero words and no dead loader rows",
+    "The universal dual certificate for pure block-local designs was vacuous (negative) and is not used",
+    "The first small-B run started the weight refit from zero and did not converge (control 689 instead of 14.7 mHa); it was replaced by the corrected run",
+    "The #83 file was rewritten by the live run: the analysed snapshot has e2 19.7555 mHa and 3,870 CCX, not 19.9274 / 3,892"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/fable_chem/check.py",
+  "reproduction_command": "python -I -B ../guard.py check.py (in council_01/fable_chem; BRIEF.md environment variables)",
+  "unresolved_questions": [
+    "A cold continuous GPU screen of (87,16,5) would close the B<=16 corner definitively (gate e_c <= 13 mHa; expected about 100 mHa)",
+    "Low-stiffness tail words as LSB-plane compression targets instead of zeros (Pista E1) is untested here",
+    "No proven lower bound exists for per-vector sparse rows; the top-32 result (68 mHa) is a best-found value"
+  ]
+}

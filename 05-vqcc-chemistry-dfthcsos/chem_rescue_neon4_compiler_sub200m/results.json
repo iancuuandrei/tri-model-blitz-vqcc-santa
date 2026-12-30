@@ -1,0 +1,2703 @@
+{
+  "mission": "Neon Rescue #4: Sub-200M Structural & Compiler Rescue (270-CCX Leader Wall + D-CHEM-0026 + #136 Zero-Carrier B0 & Planted Pure-High L=15)",
+  "clean_room": {
+    "license": "Apache-2.0",
+    "cpu_only": true,
+    "wsl_used": false,
+    "kaggle_upload": false,
+    "guarded_npz_touched": false,
+    "max_observed_peak_rss_mb": 218.87,
+    "rss_cap_mb": 450.0,
+    "verified_kmb_count": 34,
+    "shots_per_addr_per_dir": 64,
+    "heuristic_costs_exact_match": true
+  },
+  "executive_verdicts": {
+    "break_270_unchanged_148_b1": "CLOSED (verified best unchanged B1 remains 270.0 CCX; true Q<=128 S=82 XOR floor is 222-226, static K<=82 basis barrier is 272 > 270, unsplit 4+7 theoretical 266 sits -138.6 bits below random-subspace phase transition; word-controlled involutions add +4 CCX -> 274.0 verified)",
+    "zero_carrier_b0_on_148": "NO-GO FOR FULL PASS (30-bit ZC B0 verified 277.0 = -1.0 CCX vs 278.0, but ZC B1 jumps to 277.0 = +7.0 CCX, losing 5 car5 controls across B1..B14 for +70..+84 CCX net penalty; 25-bit ZC B0 hits 263.0 CCX but causes 18,941.8 mHa ||dH2||_F)",
+    "rescue_d_chem_0026": "CLOSED / NO-GO (first-ever 64-shot Kickmix verified 70-291 CCX; exact 2x asymptotic slope deficit < 1.0 bank-bit/CCX vs 1.46-1.78 bank-bits/CCX; dominated by 2.0x DoF at equal CCX by car5+Planted L=15 and L=12; even MSB-first at 242 CCX gives 965.4 mHa B14 ||dH2||_F)",
+    "rescue_136_planted_pure_high_l15": "GO FOR 230M-243.73M CO-TRAINING (NEW car5 + Planted Pure-High breakthrough verified at 64-shot Kickmix on A=1,473: L15 m20=217.0 [-8 CCX], L15 m16=185.0 [-18 CCX, ZERO 4-row coupling], L15 m14=170.0 [beats L12 176.0 with ZERO 4-row coupling!], L12 m16=162.0 [-14 CCX]; nearest-tick rounded B14 ||dH2||_F is 163.3 mHa vs 189.8 mHa for Delta m=20 = 0.861x!)",
+    "sub_200m_via_compiler_or_representation": "CLOSED (brutally honest mathematical proof: under Q<=128, even at the absolute space-bounded S=82 XOR floor, unconstrained tables score 223.3M-245.8M across ALL 8 shapes; <200M requires <=137-160 CCX/loader = compressing >=47-55% of all bits across all 15 batches, 3x beyond the 16.7% chemistry-passing frontier, and even all-14 car5_Planted L=12 m=16 stays >202M on 7/8 shapes and fails chemistry on 8/8)",
+    "sub_243m73_and_230m_path": "GO FOR CO-TRAINING (13/95/33 or 12/111/35 or 10/111/43 with contiguous-suffix car5 + Planted Pure-High L=15/L=12 followers: projected 233.9M on 13/95/33 at #148's exact 83.3% bit-retention ratio, 238.5M on 10/111/43, 246.0M on 12/111/35!)"
+  },
+  "diag0_148_audit": {
+    "A": 1473,
+    "N_ang": 75,
+    "total_ccx": 3596.0,
+    "gauge_all_match": true,
+    "gauge_is_quad": false,
+    "batches": [
+      {
+        "k": 0,
+        "ccx": 278,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 182,
+        "g_same": false,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 0,
+        "m16": 30,
+        "L16": 15,
+        "H16": 91,
+        "m8": 30,
+        "L8": 7,
+        "H8": 183
+      },
+      {
+        "k": 1,
+        "ccx": 270,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 174,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 30,
+        "L16": 15,
+        "H16": 91,
+        "m8": 30,
+        "L8": 7,
+        "H8": 183
+      },
+      {
+        "k": 2,
+        "ccx": 270,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 174,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 30,
+        "L16": 15,
+        "H16": 91,
+        "m8": 30,
+        "L8": 7,
+        "H8": 183
+      },
+      {
+        "k": 3,
+        "ccx": 270,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 174,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 30,
+        "L16": 15,
+        "H16": 91,
+        "m8": 30,
+        "L8": 7,
+        "H8": 183
+      },
+      {
+        "k": 4,
+        "ccx": 225,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 90,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 20,
+        "L16": 15,
+        "H16": 91,
+        "m8": 27,
+        "L8": 7,
+        "H8": 141
+      },
+      {
+        "k": 5,
+        "ccx": 225,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 90,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 20,
+        "L16": 15,
+        "H16": 91,
+        "m8": 27,
+        "L8": 7,
+        "H8": 141
+      },
+      {
+        "k": 6,
+        "ccx": 270,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 174,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 30,
+        "L16": 15,
+        "H16": 91,
+        "m8": 30,
+        "L8": 7,
+        "H8": 183
+      },
+      {
+        "k": 7,
+        "ccx": 225,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 90,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 20,
+        "L16": 15,
+        "H16": 91,
+        "m8": 27,
+        "L8": 7,
+        "H8": 141
+      },
+      {
+        "k": 8,
+        "ccx": 225,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 90,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 20,
+        "L16": 15,
+        "H16": 91,
+        "m8": 27,
+        "L8": 7,
+        "H8": 141
+      },
+      {
+        "k": 9,
+        "ccx": 270,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 174,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 30,
+        "L16": 15,
+        "H16": 91,
+        "m8": 30,
+        "L8": 7,
+        "H8": 183
+      },
+      {
+        "k": 10,
+        "ccx": 176,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 87,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 16,
+        "L16": 12,
+        "H16": 91,
+        "m8": 16,
+        "L8": 7,
+        "H8": 112
+      },
+      {
+        "k": 11,
+        "ccx": 270,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 174,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 30,
+        "L16": 15,
+        "H16": 91,
+        "m8": 30,
+        "L8": 7,
+        "H8": 183
+      },
+      {
+        "k": 12,
+        "ccx": 176,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 87,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 16,
+        "L16": 12,
+        "H16": 91,
+        "m8": 16,
+        "L8": 7,
+        "H8": 112
+      },
+      {
+        "k": 13,
+        "ccx": 270,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 174,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 30,
+        "L16": 15,
+        "H16": 91,
+        "m8": 30,
+        "L8": 7,
+        "H8": 183
+      },
+      {
+        "k": 14,
+        "ccx": 176,
+        "ccz": 0,
+        "nq": 128,
+        "hmr": 87,
+        "g_same": true,
+        "zc_nxt": false,
+        "g_pure16": true,
+        "g_pure8": true,
+        "n_lin_inv": 5,
+        "m16": 16,
+        "L16": 12,
+        "H16": 91,
+        "m8": 16,
+        "L8": 7,
+        "H8": 112
+      }
+    ],
+    "peak_rss_mb": 57.32
+  },
+  "strike_a_counting_and_algebra": {
+    "counting_floors": {
+      "unbounded_xor_n11_dchem0025": [
+        185,
+        44390
+      ],
+      "unbounded_xor_n11_gl2": [
+        186,
+        44333.2
+      ],
+      "unbounded_xor_n16_gauge": [
+        180,
+        44250
+      ],
+      "unbounded_inv_n46_dchem0025": [
+        155,
+        44500
+      ],
+      "S82_xor_n16_gauge_conservative": [
+        222,
+        44192.2
+      ],
+      "S82_xor_n16_gauge_noev_gl2": [
+        226,
+        44195.8
+      ],
+      "S82_xor_n11_B0_conservative": [
+        233,
+        44239.7
+      ],
+      "S82_inv_n46_noU2constraint": [
+        173,
+        44213.3
+      ],
+      "S82_xor_n16_absolute_loose_LB": [
+        218,
+        44275.0
+      ],
+      "S82_xor_n11_B0_absolute_loose_LB": [
+        229,
+        44413.1
+      ],
+      "S82_inv_n46_absolute_loose_LB": [
+        171,
+        44419.4
+      ]
+    },
+    "leader_audit": {
+      "B00": {
+        "rk_deg2_exact": 1015,
+        "null_deg2_exact": 0,
+        "rk_deg2_mod_pure16": 965,
+        "null_deg2_mod_pure16": 50,
+        "rk_deg2_mod_pure8": 960,
+        "null_deg2_mod_pure8": 55,
+        "min_active_bit_hw": 676,
+        "max_active_bit_hw": 881,
+        "mean_active_bit_hw": 747.7,
+        "mean_abs_signed_diff": 16.12,
+        "eq_word_frac": 0.0092,
+        "eq_row_count": 0
+      },
+      "B01": {
+        "rk_deg2_exact": 945,
+        "null_deg2_exact": 70,
+        "rk_deg2_mod_pure16": 945,
+        "null_deg2_mod_pure16": 70,
+        "rk_deg2_mod_pure8": 945,
+        "null_deg2_mod_pure8": 70,
+        "min_active_bit_hw": 660,
+        "max_active_bit_hw": 774,
+        "mean_active_bit_hw": 724.2,
+        "mean_abs_signed_diff": 21.69,
+        "eq_word_frac": 0.0308,
+        "eq_row_count": 0
+      },
+      "B02": {
+        "rk_deg2_exact": 945,
+        "null_deg2_exact": 70,
+        "rk_deg2_mod_pure16": 945,
+        "null_deg2_mod_pure16": 70,
+        "rk_deg2_mod_pure8": 945,
+        "null_deg2_mod_pure8": 70,
+        "min_active_bit_hw": 653,
+        "max_active_bit_hw": 782,
+        "mean_active_bit_hw": 723.7,
+        "mean_abs_signed_diff": 20.51,
+        "eq_word_frac": 0.0363,
+        "eq_row_count": 0
+      },
+      "B03": {
+        "rk_deg2_exact": 945,
+        "null_deg2_exact": 70,
+        "rk_deg2_mod_pure16": 945,
+        "null_deg2_mod_pure16": 70,
+        "rk_deg2_mod_pure8": 945,
+        "null_deg2_mod_pure8": 70,
+        "min_active_bit_hw": 672,
+        "max_active_bit_hw": 758,
+        "mean_active_bit_hw": 728.1,
+        "mean_abs_signed_diff": 21.1,
+        "eq_word_frac": 0.0254,
+        "eq_row_count": 0
+      },
+      "B06": {
+        "rk_deg2_exact": 945,
+        "null_deg2_exact": 70,
+        "rk_deg2_mod_pure16": 945,
+        "null_deg2_mod_pure16": 70,
+        "rk_deg2_mod_pure8": 945,
+        "null_deg2_mod_pure8": 70,
+        "min_active_bit_hw": 688,
+        "max_active_bit_hw": 775,
+        "mean_active_bit_hw": 735.2,
+        "mean_abs_signed_diff": 21.14,
+        "eq_word_frac": 0.0181,
+        "eq_row_count": 0
+      },
+      "B09": {
+        "rk_deg2_exact": 945,
+        "null_deg2_exact": 70,
+        "rk_deg2_mod_pure16": 945,
+        "null_deg2_mod_pure16": 70,
+        "rk_deg2_mod_pure8": 945,
+        "null_deg2_mod_pure8": 70,
+        "min_active_bit_hw": 697,
+        "max_active_bit_hw": 787,
+        "mean_active_bit_hw": 743.9,
+        "mean_abs_signed_diff": 19.37,
+        "eq_word_frac": 0.0149,
+        "eq_row_count": 0
+      },
+      "B11": {
+        "rk_deg2_exact": 945,
+        "null_deg2_exact": 70,
+        "rk_deg2_mod_pure16": 945,
+        "null_deg2_mod_pure16": 70,
+        "rk_deg2_mod_pure8": 945,
+        "null_deg2_mod_pure8": 70,
+        "min_active_bit_hw": 705,
+        "max_active_bit_hw": 774,
+        "mean_active_bit_hw": 739.4,
+        "mean_abs_signed_diff": 20.29,
+        "eq_word_frac": 0.0149,
+        "eq_row_count": 0
+      },
+      "B13": {
+        "rk_deg2_exact": 945,
+        "null_deg2_exact": 70,
+        "rk_deg2_mod_pure16": 945,
+        "null_deg2_mod_pure16": 70,
+        "rk_deg2_mod_pure8": 945,
+        "null_deg2_mod_pure8": 70,
+        "min_active_bit_hw": 693,
+        "max_active_bit_hw": 764,
+        "mean_active_bit_hw": 731.4,
+        "mean_abs_signed_diff": 20.5,
+        "eq_word_frac": 0.0167,
+        "eq_row_count": 0
+      }
+    },
+    "splits_2way": {
+      "1+10": {
+        "M": 2,
+        "H_full": 736,
+        "rem": 1,
+        "rH": 30,
+        "rL": 1,
+        "rM": 30,
+        "high_ccx_Tlift": 720,
+        "low_ccx": 0,
+        "generic_W_thresh": 16,
+        "generic_total": 736
+      },
+      "2+9": {
+        "M": 4,
+        "H_full": 368,
+        "rem": 1,
+        "rH": 90,
+        "rL": 3,
+        "rM": 30,
+        "high_ccx_Tlift": 353,
+        "low_ccx": 1,
+        "generic_W_thresh": 39,
+        "generic_total": 393
+      },
+      "3+8": {
+        "M": 8,
+        "H_full": 184,
+        "rem": 1,
+        "rH": 183,
+        "rL": 7,
+        "rM": 30,
+        "high_ccx_Tlift": 170,
+        "low_ccx": 4,
+        "generic_W_thresh": 96,
+        "generic_total": 270
+      },
+      "4+7": {
+        "M": 16,
+        "H_full": 92,
+        "rem": 1,
+        "rH": 91,
+        "rL": 15,
+        "rM": 30,
+        "high_ccx_Tlift": 79,
+        "low_ccx": 11,
+        "generic_W_thresh": 176,
+        "generic_total": 266
+      },
+      "5+6": {
+        "M": 32,
+        "H_full": 46,
+        "rem": 1,
+        "rH": 45,
+        "rL": 31,
+        "rM": 30,
+        "high_ccx_Tlift": 39,
+        "low_ccx": 26,
+        "generic_W_thresh": 243,
+        "generic_total": 308
+      },
+      "6+5": {
+        "M": 64,
+        "H_full": 23,
+        "rem": 1,
+        "rH": 22,
+        "rL": 63,
+        "rM": 30,
+        "high_ccx_Tlift": 17,
+        "low_ccx": 57,
+        "generic_W_thresh": 218,
+        "generic_total": 292
+      }
+    },
+    "splits_3way": {
+      "2+2+7": {
+        "dims": [
+          4,
+          4,
+          92
+        ],
+        "ranks_3way": [
+          3,
+          3,
+          91
+        ],
+        "per_m0_slice_ranks": [
+          89,
+          90,
+          90
+        ],
+        "sum_slice_ranks": 269
+      },
+      "2+3+6": {
+        "dims": [
+          4,
+          8,
+          46
+        ],
+        "ranks_3way": [
+          3,
+          7,
+          45
+        ],
+        "per_m0_slice_ranks": [
+          45,
+          45,
+          45
+        ],
+        "sum_slice_ranks": 135
+      },
+      "3+3+5": {
+        "dims": [
+          8,
+          8,
+          23
+        ],
+        "ranks_3way": [
+          7,
+          7,
+          22
+        ],
+        "per_m0_slice_ranks": [
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "sum_slice_ranks": 154
+      },
+      "3+4+4": {
+        "dims": [
+          8,
+          16,
+          11
+        ],
+        "ranks_3way": [
+          7,
+          15,
+          10
+        ],
+        "per_m0_slice_ranks": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "sum_slice_ranks": 70
+      },
+      "4+3+4": {
+        "dims": [
+          16,
+          8,
+          11
+        ],
+        "ranks_3way": [
+          15,
+          7,
+          10
+        ],
+        "per_m0_slice_ranks": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "sum_slice_ranks": 150
+      },
+      "1+3+7": {
+        "dims": [
+          2,
+          8,
+          92
+        ],
+        "ranks_3way": [
+          1,
+          7,
+          91
+        ],
+        "per_m0_slice_ranks": [
+          91
+        ],
+        "sum_slice_ranks": 91
+      },
+      "1+4+6": {
+        "dims": [
+          2,
+          16,
+          46
+        ],
+        "ranks_3way": [
+          1,
+          15,
+          45
+        ],
+        "per_m0_slice_ranks": [
+          45
+        ],
+        "sum_slice_ranks": 45
+      }
+    },
+    "seconds": 7.21,
+    "peak_rss_mb": 35.81
+  },
+  "strike_a_depth2_and_47": {
+    "static_basis_barrier": {
+      "best": {
+        "K": 82,
+        "n_live": 98,
+        "bits_per_write": 223.42,
+        "W_min": 190,
+        "total": 272
+      },
+      "curve": [
+        {
+          "K": 20,
+          "n_live": 36,
+          "bits_per_write": 99.42,
+          "W_min": 469,
+          "total": 489
+        },
+        {
+          "K": 40,
+          "n_live": 56,
+          "bits_per_write": 139.42,
+          "W_min": 321,
+          "total": 361
+        },
+        {
+          "K": 60,
+          "n_live": 76,
+          "bits_per_write": 179.42,
+          "W_min": 243,
+          "total": 303
+        },
+        {
+          "K": 70,
+          "n_live": 86,
+          "bits_per_write": 199.42,
+          "W_min": 216,
+          "total": 286
+        },
+        {
+          "K": 78,
+          "n_live": 94,
+          "bits_per_write": 215.42,
+          "W_min": 198,
+          "total": 276
+        },
+        {
+          "K": 80,
+          "n_live": 96,
+          "bits_per_write": 219.42,
+          "W_min": 194,
+          "total": 274
+        },
+        {
+          "K": 82,
+          "n_live": 98,
+          "bits_per_write": 223.42,
+          "W_min": 190,
+          "total": 272
+        }
+      ]
+    },
+    "split_47_theory": [
+      {
+        "name": "4+4+4+3 (D-CHEM-0038)",
+        "W_thr_total": 201,
+        "CCX_thr_total": 291,
+        "W_fwht_est_total": 198,
+        "CCX_fwht_est_total": 288,
+        "blocks": [
+          {
+            "L": 4,
+            "m": 30,
+            "cols": 120,
+            "d_null": 29,
+            "log2_atoms": 35.13,
+            "W_thr": 52,
+            "dt_thr": 16,
+            "dual_random_log2_survivors": 3.13,
+            "W_fwht_est": 51,
+            "dt_fwht_est": 18
+          },
+          {
+            "L": 4,
+            "m": 30,
+            "cols": 120,
+            "d_null": 29,
+            "log2_atoms": 35.13,
+            "W_thr": 52,
+            "dt_thr": 16,
+            "dual_random_log2_survivors": 3.13,
+            "W_fwht_est": 51,
+            "dt_fwht_est": 18
+          },
+          {
+            "L": 4,
+            "m": 30,
+            "cols": 120,
+            "d_null": 29,
+            "log2_atoms": 35.13,
+            "W_thr": 52,
+            "dt_thr": 16,
+            "dual_random_log2_survivors": 3.13,
+            "W_fwht_est": 51,
+            "dt_fwht_est": 18
+          },
+          {
+            "L": 3,
+            "m": 30,
+            "cols": 90,
+            "d_null": 0,
+            "log2_atoms": 32.81,
+            "W_thr": 45,
+            "dt_thr": 0,
+            "dual_random_log2_survivors": 32.81,
+            "W_fwht_est": 45,
+            "dt_fwht_est": 0
+          }
+        ]
+      },
+      {
+        "name": "5+5+5 (low-split)",
+        "W_thr_total": 192,
+        "CCX_thr_total": 282,
+        "W_fwht_est_total": 195,
+        "CCX_fwht_est_total": 285,
+        "blocks": [
+          {
+            "L": 5,
+            "m": 30,
+            "cols": 150,
+            "d_null": 59,
+            "log2_atoms": 37.28,
+            "W_thr": 64,
+            "dt_thr": 22,
+            "dual_random_log2_survivors": -6.72,
+            "W_fwht_est": 65,
+            "dt_fwht_est": 20
+          },
+          {
+            "L": 5,
+            "m": 30,
+            "cols": 150,
+            "d_null": 59,
+            "log2_atoms": 37.28,
+            "W_thr": 64,
+            "dt_thr": 22,
+            "dual_random_log2_survivors": -6.72,
+            "W_fwht_est": 65,
+            "dt_fwht_est": 20
+          },
+          {
+            "L": 5,
+            "m": 30,
+            "cols": 150,
+            "d_null": 59,
+            "log2_atoms": 37.28,
+            "W_thr": 64,
+            "dt_thr": 22,
+            "dual_random_log2_survivors": -6.72,
+            "W_fwht_est": 65,
+            "dt_fwht_est": 20
+          }
+        ]
+      },
+      {
+        "name": "6+6+3 (low-split)",
+        "W_thr_total": 197,
+        "CCX_thr_total": 287,
+        "W_fwht_est_total": 205,
+        "CCX_fwht_est_total": 295,
+        "blocks": [
+          {
+            "L": 6,
+            "m": 30,
+            "cols": 180,
+            "d_null": 89,
+            "log2_atoms": 39.35,
+            "W_thr": 76,
+            "dt_thr": 28,
+            "dual_random_log2_survivors": -16.65,
+            "W_fwht_est": 80,
+            "dt_fwht_est": 20
+          },
+          {
+            "L": 6,
+            "m": 30,
+            "cols": 180,
+            "d_null": 89,
+            "log2_atoms": 39.35,
+            "W_thr": 76,
+            "dt_thr": 28,
+            "dual_random_log2_survivors": -16.65,
+            "W_fwht_est": 80,
+            "dt_fwht_est": 20
+          },
+          {
+            "L": 3,
+            "m": 30,
+            "cols": 90,
+            "d_null": 0,
+            "log2_atoms": 32.81,
+            "W_thr": 45,
+            "dt_thr": 0,
+            "dual_random_log2_survivors": 32.81,
+            "W_fwht_est": 45,
+            "dt_fwht_est": 0
+          }
+        ]
+      },
+      {
+        "name": "8+7 (low-split)",
+        "W_thr_total": 188,
+        "CCX_thr_total": 278,
+        "W_fwht_est_total": 203,
+        "CCX_fwht_est_total": 293,
+        "blocks": [
+          {
+            "L": 8,
+            "m": 30,
+            "cols": 240,
+            "d_null": 149,
+            "log2_atoms": 43.4,
+            "W_thr": 100,
+            "dt_thr": 40,
+            "dual_random_log2_survivors": -36.6,
+            "W_fwht_est": 109,
+            "dt_fwht_est": 22
+          },
+          {
+            "L": 7,
+            "m": 30,
+            "cols": 210,
+            "d_null": 119,
+            "log2_atoms": 41.38,
+            "W_thr": 88,
+            "dt_thr": 34,
+            "dual_random_log2_survivors": -26.62,
+            "W_fwht_est": 94,
+            "dt_fwht_est": 22
+          }
+        ]
+      },
+      {
+        "name": "10+10+10 (output-split, L=15)",
+        "W_thr_total": 192,
+        "CCX_thr_total": 282,
+        "W_fwht_est_total": 195,
+        "CCX_fwht_est_total": 285,
+        "blocks": [
+          {
+            "L": 15,
+            "m": 10,
+            "cols": 150,
+            "d_null": 59,
+            "log2_atoms": 37.41,
+            "W_thr": 64,
+            "dt_thr": 22,
+            "dual_random_log2_survivors": -6.59,
+            "W_fwht_est": 65,
+            "dt_fwht_est": 20
+          },
+          {
+            "L": 15,
+            "m": 10,
+            "cols": 150,
+            "d_null": 59,
+            "log2_atoms": 37.41,
+            "W_thr": 64,
+            "dt_thr": 22,
+            "dual_random_log2_survivors": -6.59,
+            "W_fwht_est": 65,
+            "dt_fwht_est": 20
+          },
+          {
+            "L": 15,
+            "m": 10,
+            "cols": 150,
+            "d_null": 59,
+            "log2_atoms": 37.41,
+            "W_thr": 64,
+            "dt_thr": 22,
+            "dual_random_log2_survivors": -6.59,
+            "W_fwht_est": 65,
+            "dt_fwht_est": 20
+          }
+        ]
+      },
+      {
+        "name": "15+15 (output-split, L=15)",
+        "W_thr_total": 188,
+        "CCX_thr_total": 278,
+        "W_fwht_est_total": 202,
+        "CCX_fwht_est_total": 292,
+        "blocks": [
+          {
+            "L": 15,
+            "m": 15,
+            "cols": 225,
+            "d_null": 134,
+            "log2_atoms": 42.41,
+            "W_thr": 94,
+            "dt_thr": 37,
+            "dual_random_log2_survivors": -31.59,
+            "W_fwht_est": 101,
+            "dt_fwht_est": 22
+          },
+          {
+            "L": 15,
+            "m": 15,
+            "cols": 225,
+            "d_null": 134,
+            "log2_atoms": 42.41,
+            "W_thr": 94,
+            "dt_thr": 37,
+            "dual_random_log2_survivors": -31.59,
+            "W_fwht_est": 101,
+            "dt_fwht_est": 22
+          }
+        ]
+      },
+      {
+        "name": "Unsplit L=15, m=30",
+        "W_thr_total": 176,
+        "CCX_thr_total": 266,
+        "W_fwht_est_total": 210,
+        "CCX_fwht_est_total": 300,
+        "blocks": [
+          {
+            "L": 15,
+            "m": 30,
+            "cols": 450,
+            "d_null": 359,
+            "log2_atoms": 57.41,
+            "W_thr": 176,
+            "dt_thr": 98,
+            "dual_random_log2_survivors": -138.59,
+            "W_fwht_est": 210,
+            "dt_fwht_est": 30
+          }
+        ]
+      }
+    ],
+    "real_148_b1_555": {
+      "blocks": [
+        {
+          "block": 0,
+          "d_phi": 59,
+          "dt_achieved": 16,
+          "writes": 67
+        },
+        {
+          "block": 1,
+          "d_phi": 59,
+          "dt_achieved": 16,
+          "writes": 67
+        },
+        {
+          "block": 2,
+          "d_phi": 59,
+          "dt_achieved": 16,
+          "writes": 67
+        }
+      ],
+      "total_writes": 201,
+      "total_ccx_47_555": 291
+    },
+    "quad_closure_s82": {
+      "n_wires_incl_const": 99,
+      "n_scratch": 82,
+      "quad_closure_rank": 1473,
+      "A": 1473,
+      "is_full_space": true,
+      "pairs_needed_to_span_all_1473": 1412
+    },
+    "seconds": 0.67,
+    "peak_rss_mb": 34.96
+  },
+  "strike_a_word_involution": {
+    "sparse_mask_scan": {
+      "n_masks": 20465,
+      "min_hw": 527,
+      "max_hw": 823,
+      "best_mask": 48
+    },
+    "conjugations": {
+      "baseline_xor": {
+        "H8": 183,
+        "L8": 7,
+        "m8": 30,
+        "H16": 91,
+        "L16": 15,
+        "m16": 30
+      },
+      "mod64_diff": {
+        "H8": 183,
+        "L8": 7,
+        "m8": 30,
+        "H16": 91,
+        "L16": 15,
+        "m16": 30
+      },
+      "mod64_reflect_sum": {
+        "H8": 183,
+        "L8": 7,
+        "m8": 30,
+        "H16": 91,
+        "L16": 15,
+        "m16": 30
+      },
+      "gray6_xor": {
+        "H8": 183,
+        "L8": 7,
+        "m8": 30,
+        "H16": 91,
+        "L16": 15,
+        "m16": 30
+      },
+      "folded6_xor": {
+        "H8": 183,
+        "L8": 7,
+        "m8": 30,
+        "H16": 91,
+        "L16": 15,
+        "m16": 30
+      },
+      "quad_word_32trials_min": {
+        "H8": 183,
+        "H16": 91,
+        "m8": 30,
+        "m16": 30
+      },
+      "addr_word_32trials_min": {
+        "H8": 183,
+        "H16": 91,
+        "m8": 30,
+        "m16": 30
+      }
+    },
+    "two_stage_doubling": {
+      "k_1": {
+        "k_control_bits": 1,
+        "n_target_bits": 29,
+        "same_rows": 794,
+        "effective_rows": 2152,
+        "expansion_ratio": 1.461,
+        "step1_bits": 62408,
+        "step2_bits": 2946,
+        "baseline_xor_bits": 44190
+      },
+      "k_2": {
+        "k_control_bits": 2,
+        "n_target_bits": 28,
+        "same_rows": 416,
+        "effective_rows": 2530,
+        "expansion_ratio": 1.7176,
+        "step1_bits": 70840,
+        "step2_bits": 5892,
+        "baseline_xor_bits": 44190
+      },
+      "k_4": {
+        "k_control_bits": 4,
+        "n_target_bits": 26,
+        "same_rows": 107,
+        "effective_rows": 2839,
+        "expansion_ratio": 1.9274,
+        "step1_bits": 73814,
+        "step2_bits": 11784,
+        "baseline_xor_bits": 44190
+      },
+      "k_8": {
+        "k_control_bits": 8,
+        "n_target_bits": 22,
+        "same_rows": 16,
+        "effective_rows": 2930,
+        "expansion_ratio": 1.9891,
+        "step1_bits": 64460,
+        "step2_bits": 23568,
+        "baseline_xor_bits": 44190
+      },
+      "k_15": {
+        "k_control_bits": 15,
+        "n_target_bits": 15,
+        "same_rows": 0,
+        "effective_rows": 2946,
+        "expansion_ratio": 2.0,
+        "step1_bits": 44190,
+        "step2_bits": 44190,
+        "baseline_xor_bits": 44190
+      }
+    },
+    "verified_word_involution_b1": {
+      "n_word_dependent_addrs": 605,
+      "strict_xor_rejected": true,
+      "core_ccx": 272.0,
+      "total_ccx": 274.0,
+      "delta_vs_148_b1": 4.0,
+      "kmb_file": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\b1_word_involution_148.kmb",
+      "verify_receipt": {
+        "verified": true,
+        "official_recover_checked": false,
+        "A": 1473,
+        "J": 5,
+        "mode": "trajectory",
+        "ccx": 274,
+        "ccz_if": 0,
+        "expected_one_way": 274.0,
+        "observed_mean_one_way": 274.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": 274.0,
+        "qubits": 128,
+        "instructions": 66349,
+        "hmr": 176,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "a99dc2d1e5d4f20b367accef8f1fb24a43cf99d01f13f03ad2f0bd909347e041",
+        "delta_sha256": "ca017d55fff1ce54dea8dbe9e34304e1a68865d74253f4112a633777e2781c13",
+        "batches": [],
+        "seconds": 7.66,
+        "peak_rss_mb": 133.88
+      }
+    },
+    "seconds": 111.26,
+    "peak_rss_mb": 133.88
+  },
+  "strike_a_b0_tests": {
+    "zero_carrier_30bit_0mHa": {
+      "max_u_diff": 8.326672684688674e-16,
+      "B0_ccx": 277.0,
+      "B1_ccx": 277.0,
+      "delta_B0_vs_148": -1.0,
+      "delta_B1_vs_148": 7.0,
+      "full_pass_tradeoff": "B0 saves -1 CCX (278->277), but B1..B14 lose 5 car5 controls (+5..+7 CCX each = +70..+84 CCX/pass worse!)",
+      "B0_verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1473,
+        "J": 5,
+        "mode": "sign",
+        "ccx": 277,
+        "ccz_if": 0,
+        "expected_one_way": 277.0,
+        "observed_mean_one_way": 277.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 66580,
+        "hmr": 181,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "4200751964048ede0ec2c0e9a9b0982092ecca656762c012d4b193ddcc5e6e42",
+        "delta_sha256": "c8967001b0df61a0a9ab30b9d98a7845b2f81ddb3f50659f557c060bb8df2878",
+        "batches": [
+          {
+            "salt": "N4-ZCB0-0",
+            "seed": "55240375929879884728614868299315053179279076036705591775461116165373654123980",
+            "repeats": 16,
+            "both": 554.0,
+            "one_way": 277.0,
+            "executed": 13056672
+          },
+          {
+            "salt": "N4-ZCB0-1",
+            "seed": "75575061933505626432116519685923187865659608970569523806840278978354869342867",
+            "repeats": 16,
+            "both": 554.0,
+            "one_way": 277.0,
+            "executed": 13056672
+          },
+          {
+            "salt": "N4-ZCB0-2",
+            "seed": "70104626865642416147856346645101217451615265864752929052226870941291120595095",
+            "repeats": 16,
+            "both": 554.0,
+            "one_way": 277.0,
+            "executed": 13056672
+          },
+          {
+            "salt": "N4-ZCB0-3",
+            "seed": "35348148547482622198307088859507097971937898850765580870010815801587840954",
+            "repeats": 16,
+            "both": 554.0,
+            "one_way": 277.0,
+            "executed": 13056672
+          }
+        ],
+        "seconds": 6.39,
+        "peak_rss_mb": 159.38
+      },
+      "B1_verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1473,
+        "J": 5,
+        "mode": "sign",
+        "ccx": 277,
+        "ccz_if": 0,
+        "expected_one_way": 277.0,
+        "observed_mean_one_way": 277.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": 277.0,
+        "qubits": 128,
+        "instructions": 66400,
+        "hmr": 181,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "8c4443cf77c5efa842206a05c6852ed0bc541b62b7cf9ae599c57b156e39fab3",
+        "delta_sha256": "a4730173947ed64fb7faff3a4fa94362bdff69d2b95d3942f41fcfb23ce35470",
+        "batches": [
+          {
+            "salt": "N4-ZCB1-0",
+            "seed": "101464818887221386138847107274476649856495711835590918417773622257182506148055",
+            "repeats": 16,
+            "both": 554.0,
+            "one_way": 277.0,
+            "executed": 13056672
+          },
+          {
+            "salt": "N4-ZCB1-1",
+            "seed": "17045929442966752721821306037937105054972889947642195753428859013123182381454",
+            "repeats": 16,
+            "both": 554.0,
+            "one_way": 277.0,
+            "executed": 13056672
+          },
+          {
+            "salt": "N4-ZCB1-2",
+            "seed": "29380728851126879602723496747826484359281155316272827898210940187066378596138",
+            "repeats": 16,
+            "both": 554.0,
+            "one_way": 277.0,
+            "executed": 13056672
+          },
+          {
+            "salt": "N4-ZCB1-3",
+            "seed": "46295956794228410009322391761328006713340067071134747584760240596429346391441",
+            "repeats": 16,
+            "both": 554.0,
+            "one_way": 277.0,
+            "executed": 13056672
+          }
+        ],
+        "seconds": 13.13,
+        "peak_rss_mb": 162.96
+      },
+      "B0_kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\b0_zero_carrier_30bit_148.kmb",
+      "B1_kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\b1_zero_carrier_30bit_148.kmb"
+    },
+    "unchanged_148_b0_roll148_probe": {
+      "baseline_148": 278.0,
+      "lb_38": 275.0,
+      "trials": [
+        {
+          "n_anc": 3,
+          "cut": 19,
+          "seed": 1210,
+          "ccx": 278,
+          "stalls": 3,
+          "tb": 0
+        },
+        {
+          "n_anc": 5,
+          "cut": 19,
+          "seed": 1210,
+          "ccx": 278,
+          "stalls": 3,
+          "tb": 0
+        },
+        {
+          "n_anc": 2,
+          "cut": 19,
+          "seed": 1210,
+          "ccx": 284,
+          "stalls": 3,
+          "tb": 6
+        },
+        {
+          "n_anc": 4,
+          "cut": 17,
+          "seed": 1210,
+          "ccx": 280,
+          "stalls": 5,
+          "tb": 0
+        },
+        {
+          "n_anc": 4,
+          "cut": 21,
+          "seed": 1210,
+          "ccx": 280,
+          "stalls": 5,
+          "tb": 0
+        }
+      ],
+      "verdict": "278.0 tightly optimal on #148 B0 prefix (matched by anc=3,5; no sub-278 found)"
+    },
+    "car5_quad_roll148_b0_0mHa": {
+      "max_u_diff": 8.326672684688674e-16,
+      "B0_ccx": 279.0,
+      "delta_vs_148": 1.0,
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1473,
+        "J": 5,
+        "mode": "strict",
+        "ccx": 279,
+        "ccz_if": 0,
+        "expected_one_way": 279.0,
+        "observed_mean_one_way": 279.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 66035,
+        "hmr": 183,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "7013173bdfbca60cfd8ccf535a45e2e14c58db92da5f005b8dad845984e3f957",
+        "delta_sha256": "b0d695aafe7086307bf64122648d8c4ace52936bfed3f1bee54f8816f871699d",
+        "batches": [
+          {
+            "salt": "N4-CQ-B0-0",
+            "seed": "11407150597672547510341072425186088767958299249944571883382410275843258792164",
+            "repeats": 16,
+            "both": 558.0,
+            "one_way": 279.0,
+            "executed": 13150944
+          },
+          {
+            "salt": "N4-CQ-B0-1",
+            "seed": "16336542281598405477920574613309525040749016043467736701891165931595378382768",
+            "repeats": 16,
+            "both": 558.0,
+            "one_way": 279.0,
+            "executed": 13150944
+          },
+          {
+            "salt": "N4-CQ-B0-2",
+            "seed": "16691870704918620337817968251738618601780242069958726944135925441467659440994",
+            "repeats": 16,
+            "both": 558.0,
+            "one_way": 279.0,
+            "executed": 13150944
+          },
+          {
+            "salt": "N4-CQ-B0-3",
+            "seed": "12935216702044469551002683685709658270713022796176808377725819112464103785990",
+            "repeats": 16,
+            "both": 558.0,
+            "one_way": 279.0,
+            "executed": 13150944
+          }
+        ],
+        "seconds": 7.47,
+        "peak_rss_mb": 163.34
+      },
+      "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\b0_car5_quad_roll148_148.kmb"
+    },
+    "zero_carrier_25bit_clamped": {
+      "words_clamped": 3771,
+      "words_total": 7365,
+      "pct_clamped": 51.2,
+      "delta_H2_frobenius_mHa": 18941.8,
+      "B0_ccx": 263.0,
+      "n_borrow_zero": 10,
+      "components": {
+        "high": 84,
+        "low": 11,
+        "writes": 168
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1473,
+        "J": 5,
+        "mode": "zero_mask",
+        "ccx": 263,
+        "ccz_if": 0,
+        "expected_one_way": 263.0,
+        "observed_mean_one_way": 263.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 125,
+        "instructions": 43184,
+        "hmr": 95,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "cd19548dcd6fa797c79e171727369697cc171994b8bcca30914ec01632ed191b",
+        "delta_sha256": "37677a6d993cd55dc27d1d35cceba528a85ecaa4969e7f69d5e32c05a5716125",
+        "batches": [
+          {
+            "salt": "N4-ZC25-0",
+            "seed": "37586621270364949711876120377168280174465389306589104653566162529237555783905",
+            "repeats": 16,
+            "both": 526.0,
+            "one_way": 263.0,
+            "executed": 12396768
+          },
+          {
+            "salt": "N4-ZC25-1",
+            "seed": "104220944405686199877655852270732450881591615907877653102211750613214195093873",
+            "repeats": 16,
+            "both": 526.0,
+            "one_way": 263.0,
+            "executed": 12396768
+          },
+          {
+            "salt": "N4-ZC25-2",
+            "seed": "12047337596688228888978032079157655472133605616964640743476947892130217894424",
+            "repeats": 16,
+            "both": 526.0,
+            "one_way": 263.0,
+            "executed": 12396768
+          },
+          {
+            "salt": "N4-ZC25-3",
+            "seed": "16198672950611781309419798216838688408497529251960273119642115561735190716936",
+            "repeats": 16,
+            "both": 526.0,
+            "one_way": 263.0,
+            "executed": 12396768
+          }
+        ],
+        "seconds": 3.73,
+        "peak_rss_mb": 218.87
+      },
+      "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\b0_zero_carrier_25bit_148.kmb"
+    },
+    "seconds": 38.94,
+    "peak_rss_mb": 218.87
+  },
+  "strike_b_rescue_audit": {
+    "d_chem_0026_verified": [
+      {
+        "family": "D26_shared_d20_L7_hmr",
+        "variant": "shared",
+        "d": 20,
+        "L": 7,
+        "circuit_mode": "hmr",
+        "alloc": "roundrobin",
+        "ccx": 70.0,
+        "Q": 94,
+        "dof_per_16bank": 35,
+        "frac_of_480": 0.0729,
+        "bank_bits_per_ccx": 0.5,
+        "b14_chem": {
+          "words_changed": 7002,
+          "delta_H2_frob_mHa": 2372.877,
+          "delta_u1b_proj_frob": 4.302
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_shared_d20_L7_hmr_roundrobin_A1473.kmb",
+        "verified": true,
+        "obs_mean": 70.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "D26_local_d20_L7_hmr",
+        "variant": "local",
+        "d": 20,
+        "L": 7,
+        "circuit_mode": "hmr",
+        "alloc": "roundrobin",
+        "ccx": 70.0,
+        "Q": 97,
+        "dof_per_16bank": 35,
+        "frac_of_480": 0.0729,
+        "bank_bits_per_ccx": 0.5,
+        "b14_chem": {
+          "words_changed": 6999,
+          "delta_H2_frob_mHa": 1897.732,
+          "delta_u1b_proj_frob": 4.2415
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_local_d20_L7_hmr_roundrobin_A1473.kmb",
+        "verified": true,
+        "obs_mean": 70.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "D26_local_d30_L8_hmr",
+        "variant": "local",
+        "d": 30,
+        "L": 8,
+        "circuit_mode": "hmr",
+        "alloc": "roundrobin",
+        "ccx": 82.0,
+        "Q": 99,
+        "dof_per_16bank": 45,
+        "frac_of_480": 0.0938,
+        "bank_bits_per_ccx": 0.5488,
+        "b14_chem": {
+          "words_changed": 6937,
+          "delta_H2_frob_mHa": 2389.771,
+          "delta_u1b_proj_frob": 4.0975
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_local_d30_L8_hmr_roundrobin_A1473.kmb",
+        "verified": true,
+        "obs_mean": 82.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "D26_local_d30_L8_unitary",
+        "variant": "local",
+        "d": 30,
+        "L": 8,
+        "circuit_mode": "unitary",
+        "alloc": "roundrobin",
+        "ccx": 133.0,
+        "Q": 99,
+        "dof_per_16bank": 45,
+        "frac_of_480": 0.0938,
+        "bank_bits_per_ccx": 0.3383,
+        "b14_chem": {
+          "words_changed": 6937,
+          "delta_H2_frob_mHa": 2389.771,
+          "delta_u1b_proj_frob": 4.0975
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_local_d30_L8_unitary_roundrobin_A1473.kmb",
+        "verified": true,
+        "obs_mean": 133.0,
+        "mutations_rejected": 8
+      },
+      {
+        "family": "D26_local_d80_L12_hmr",
+        "variant": "local",
+        "d": 80,
+        "L": 12,
+        "circuit_mode": "hmr",
+        "alloc": "roundrobin",
+        "ccx": 140.0,
+        "Q": 107,
+        "dof_per_16bank": 95,
+        "frac_of_480": 0.1979,
+        "bank_bits_per_ccx": 0.6786,
+        "b14_chem": {
+          "words_changed": 6563,
+          "delta_H2_frob_mHa": 2018.148,
+          "delta_u1b_proj_frob": 3.6602
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_local_d80_L12_hmr_roundrobin_A1473.kmb",
+        "verified": true,
+        "obs_mean": 140.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "D26_local_d120_L12_hmr",
+        "variant": "local",
+        "d": 120,
+        "L": 12,
+        "circuit_mode": "hmr",
+        "alloc": "roundrobin",
+        "ccx": 180.0,
+        "Q": 107,
+        "dof_per_16bank": 135,
+        "frac_of_480": 0.2812,
+        "bank_bits_per_ccx": 0.75,
+        "b14_chem": {
+          "words_changed": 6172,
+          "delta_H2_frob_mHa": 2096.91,
+          "delta_u1b_proj_frob": 3.5381
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_local_d120_L12_hmr_roundrobin_A1473.kmb",
+        "verified": true,
+        "obs_mean": 180.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "D26_local_d120_L12_hmr_msb",
+        "variant": "local",
+        "d": 120,
+        "L": 12,
+        "circuit_mode": "hmr",
+        "alloc": "msb_first",
+        "ccx": 180.0,
+        "Q": 107,
+        "dof_per_16bank": 135,
+        "frac_of_480": 0.2812,
+        "bank_bits_per_ccx": 0.75,
+        "b14_chem": {
+          "words_changed": 6681,
+          "delta_H2_frob_mHa": 1307.22,
+          "delta_u1b_proj_frob": 2.5719
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_local_d120_L12_hmr_msb_first_A1473.kmb",
+        "verified": true,
+        "obs_mean": 180.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "D26_local_d176_L15_hmr",
+        "variant": "local",
+        "d": 176,
+        "L": 15,
+        "circuit_mode": "hmr",
+        "alloc": "roundrobin",
+        "ccx": 242.0,
+        "Q": 113,
+        "dof_per_16bank": 191,
+        "frac_of_480": 0.3979,
+        "bank_bits_per_ccx": 0.7893,
+        "b14_chem": {
+          "words_changed": 5526,
+          "delta_H2_frob_mHa": 1890.7,
+          "delta_u1b_proj_frob": 3.1951
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_local_d176_L15_hmr_roundrobin_A1473.kmb",
+        "verified": true,
+        "obs_mean": 242.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "D26_local_d176_L15_hmr_msb",
+        "variant": "local",
+        "d": 176,
+        "L": 15,
+        "circuit_mode": "hmr",
+        "alloc": "msb_first",
+        "ccx": 242.0,
+        "Q": 113,
+        "dof_per_16bank": 191,
+        "frac_of_480": 0.3979,
+        "bank_bits_per_ccx": 0.7893,
+        "b14_chem": {
+          "words_changed": 6400,
+          "delta_H2_frob_mHa": 965.419,
+          "delta_u1b_proj_frob": 1.4995
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_local_d176_L15_hmr_msb_first_A1473.kmb",
+        "verified": true,
+        "obs_mean": 242.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "D26_local_d225_L15_hmr_msb",
+        "variant": "local",
+        "d": 225,
+        "L": 15,
+        "circuit_mode": "hmr",
+        "alloc": "msb_first",
+        "ccx": 291.0,
+        "Q": 113,
+        "dof_per_16bank": 240,
+        "frac_of_480": 0.5,
+        "bank_bits_per_ccx": 0.8247,
+        "b14_chem": {
+          "words_changed": 6021,
+          "delta_H2_frob_mHa": 839.843,
+          "delta_u1b_proj_frob": 0.924
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\d26_local_d225_L15_hmr_msb_first_A1473.kmb",
+        "verified": true,
+        "obs_mean": 291.0,
+        "mutations_rejected": 11
+      }
+    ],
+    "planted_pure_high_a1473_verified": [
+      {
+        "family": "Planted_L15_m20_rhi10",
+        "m": 20,
+        "L": 15,
+        "r_high": 10,
+        "ccx": 222.0,
+        "Q": 122,
+        "n_planted_detected": 10,
+        "hi": 74,
+        "lo": 11,
+        "writes": 137,
+        "dof_per_16bank": 330,
+        "frac_of_480": 0.6875,
+        "bank_bits_per_ccx": 1.4865,
+        "b14_only_lsb_chem": {
+          "words_changed": 4702,
+          "delta_H2_frob_mHa": 208.659,
+          "delta_u1b_proj_frob": 0.3317
+        },
+        "b13_b14_shared_lsb_chem": {
+          "words_changed": 10188,
+          "delta_H2_frob_mHa": 311.921,
+          "delta_u1b_proj_frob": 0.492
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\planted_L15_m20_rhi10_A1473.kmb",
+        "verified": true,
+        "obs_mean": 222.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "Planted_L15_m16_rhi14",
+        "m": 16,
+        "L": 15,
+        "r_high": 14,
+        "ccx": 190.0,
+        "Q": 118,
+        "n_planted_detected": 14,
+        "hi": 70,
+        "lo": 11,
+        "writes": 109,
+        "dof_per_16bank": 270,
+        "frac_of_480": 0.5625,
+        "bank_bits_per_ccx": 1.4211,
+        "b14_only_lsb_chem": {
+          "words_changed": 5519,
+          "delta_H2_frob_mHa": 423.831,
+          "delta_u1b_proj_frob": 0.6067
+        },
+        "b13_b14_shared_lsb_chem": {
+          "words_changed": 11758,
+          "delta_H2_frob_mHa": 655.723,
+          "delta_u1b_proj_frob": 0.9393
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\planted_L15_m16_rhi14_A1473.kmb",
+        "verified": true,
+        "obs_mean": 190.0,
+        "mutations_rejected": 11,
+        "official_2loader_family": {
+          "b0_ccx": 208.0,
+          "b1_ccx": 190.0,
+          "total_2loader_ccx": 398.0,
+          "observed_mean": 398.0,
+          "verified": true,
+          "b0_kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\planted_B0_for_L15_m16_A1473.kmb"
+        }
+      },
+      {
+        "family": "Planted_L15_m14_rhi16",
+        "m": 14,
+        "L": 15,
+        "r_high": 16,
+        "ccx": 175.0,
+        "Q": 116,
+        "n_planted_detected": 16,
+        "hi": 68,
+        "lo": 11,
+        "writes": 96,
+        "dof_per_16bank": 240,
+        "frac_of_480": 0.5,
+        "bank_bits_per_ccx": 1.3714,
+        "b14_only_lsb_chem": {
+          "words_changed": 5878,
+          "delta_H2_frob_mHa": 646.196,
+          "delta_u1b_proj_frob": 0.7671
+        },
+        "b13_b14_shared_lsb_chem": {
+          "words_changed": 12392,
+          "delta_H2_frob_mHa": 860.333,
+          "delta_u1b_proj_frob": 1.1818
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\planted_L15_m14_rhi16_A1473.kmb",
+        "verified": true,
+        "obs_mean": 175.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "Planted_L12_m16_rhi14",
+        "m": 16,
+        "L": 12,
+        "r_high": 14,
+        "ccx": 167.0,
+        "Q": 119,
+        "n_planted_detected": 14,
+        "hi": 70,
+        "lo": 8,
+        "writes": 89,
+        "dof_per_16bank": 222,
+        "frac_of_480": 0.4625,
+        "bank_bits_per_ccx": 1.3293,
+        "b14_only_lsb_chem": {
+          "words_changed": 5519,
+          "delta_H2_frob_mHa": 423.831,
+          "delta_u1b_proj_frob": 0.6067
+        },
+        "b13_b14_shared_lsb_chem": {
+          "words_changed": 11825,
+          "delta_H2_frob_mHa": 967.896,
+          "delta_u1b_proj_frob": 0.9404
+        },
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\planted_L12_m16_rhi14_A1473.kmb",
+        "verified": true,
+        "obs_mean": 167.0,
+        "mutations_rejected": 11
+      }
+    ],
+    "car5_planted_pure_high_a1473_verified": [
+      {
+        "family": "car5_Planted_L15_m20_rhi10",
+        "m": 20,
+        "L": 15,
+        "r_high": 10,
+        "ccx": 217.0,
+        "Q": 122,
+        "n_planted_detected": 15,
+        "hi": 69,
+        "lo": 11,
+        "writes": 137,
+        "dof_per_16bank": 330,
+        "frac_of_480": 0.6875,
+        "bank_bits_per_ccx": 1.5207,
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\car5_planted_L15_m20_rhi10_A1473.kmb",
+        "verified": true,
+        "obs_mean": 217.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "car5_Planted_L15_m16_rhi14",
+        "m": 16,
+        "L": 15,
+        "r_high": 14,
+        "ccx": 185.0,
+        "Q": 118,
+        "n_planted_detected": 19,
+        "hi": 65,
+        "lo": 11,
+        "writes": 109,
+        "dof_per_16bank": 270,
+        "frac_of_480": 0.5625,
+        "bank_bits_per_ccx": 1.4595,
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\car5_planted_L15_m16_rhi14_A1473.kmb",
+        "verified": true,
+        "obs_mean": 185.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "car5_Planted_L15_m14_rhi16",
+        "m": 14,
+        "L": 15,
+        "r_high": 16,
+        "ccx": 170.0,
+        "Q": 116,
+        "n_planted_detected": 21,
+        "hi": 63,
+        "lo": 11,
+        "writes": 96,
+        "dof_per_16bank": 240,
+        "frac_of_480": 0.5,
+        "bank_bits_per_ccx": 1.4118,
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\car5_planted_L15_m14_rhi16_A1473.kmb",
+        "verified": true,
+        "obs_mean": 170.0,
+        "mutations_rejected": 11
+      },
+      {
+        "family": "car5_Planted_L12_m16_rhi14",
+        "m": 16,
+        "L": 12,
+        "r_high": 14,
+        "ccx": 162.0,
+        "Q": 119,
+        "n_planted_detected": 19,
+        "hi": 65,
+        "lo": 8,
+        "writes": 89,
+        "dof_per_16bank": 222,
+        "frac_of_480": 0.4625,
+        "bank_bits_per_ccx": 1.3704,
+        "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\car5_planted_L12_m16_rhi14_A1473.kmb",
+        "verified": true,
+        "obs_mean": 162.0,
+        "mutations_rejected": 11
+      }
+    ],
+    "planted_lsb_multi_batch_chem": {
+      "B14_only_rhi5": {
+        "words_changed": 2935,
+        "delta_H2_frob_mHa": 102.671,
+        "delta_u1b_proj_frob": 0.1425
+      },
+      "B14_only_rhi10": {
+        "words_changed": 4702,
+        "delta_H2_frob_mHa": 208.659,
+        "delta_u1b_proj_frob": 0.3317
+      },
+      "B14_only_rhi14": {
+        "words_changed": 5519,
+        "delta_H2_frob_mHa": 423.831,
+        "delta_u1b_proj_frob": 0.6067
+      },
+      "B10_B12_B14_rhi5": {
+        "words_changed": 8814,
+        "delta_H2_frob_mHa": 176.833,
+        "delta_u1b_proj_frob": 0.2605
+      },
+      "B10_B12_B14_rhi10": {
+        "words_changed": 14052,
+        "delta_H2_frob_mHa": 356.402,
+        "delta_u1b_proj_frob": 0.594
+      },
+      "B10_B12_B14_rhi14": {
+        "words_changed": 16566,
+        "delta_H2_frob_mHa": 717.798,
+        "delta_u1b_proj_frob": 1.0176
+      },
+      "B8_to_B14_7batches_rhi5": {
+        "words_changed": 20528,
+        "delta_H2_frob_mHa": 292.857,
+        "delta_u1b_proj_frob": 0.3993
+      },
+      "B8_to_B14_7batches_rhi10": {
+        "words_changed": 32735,
+        "delta_H2_frob_mHa": 571.125,
+        "delta_u1b_proj_frob": 0.9152
+      },
+      "B8_to_B14_7batches_rhi14": {
+        "words_changed": 38666,
+        "delta_H2_frob_mHa": 1188.957,
+        "delta_u1b_proj_frob": 1.7178
+      }
+    },
+    "seconds": 160.72,
+    "peak_rss_mb": 170.07
+  },
+  "strike_c_feasibility": {
+    "lambda_eff_148": 46.940550616777564,
+    "lambda_eff_universal_floor": 46.78617959252637,
+    "nearest_round_ab_m20": {
+      "b14_delta_m20_nearest_round": {
+        "delta_H2_frob_mHa": 189.745,
+        "tick_rms": 1.0562
+      },
+      "b14_planted_m20_nearest_round": {
+        "delta_H2_frob_mHa": 163.323,
+        "tick_rms": 1.0568
+      },
+      "ratio_planted_over_delta": 0.8607
+    },
+    "short_shapes_64shot_verified": {
+      "10/111/43": {
+        "B0_car5": {
+          "ccx": 251.0,
+          "Q": 128,
+          "mut": 11,
+          "obs": 251.0
+        },
+        "B1_dense_car5": {
+          "ccx": 246.0,
+          "Q": 128,
+          "mut": 11,
+          "obs": 246.0
+        },
+        "car5_Planted_L15_m20": {
+          "ccx": 197.0,
+          "Q": 102,
+          "mut": 11,
+          "obs": 197.0,
+          "planted": 15
+        },
+        "car5_Planted_L15_m16": {
+          "ccx": 167.0,
+          "Q": 100,
+          "mut": 11,
+          "obs": 167.0,
+          "planted": 19
+        },
+        "car5_Planted_L12_m16": {
+          "ccx": 141.0,
+          "Q": 98,
+          "mut": 11,
+          "obs": 141.0,
+          "planted": 19
+        }
+      },
+      "9/127/45": {
+        "B0_car5": {
+          "ccx": 256.0,
+          "Q": 128,
+          "mut": 11,
+          "obs": 256.0
+        },
+        "B1_dense_car5": {
+          "ccx": 246.0,
+          "Q": 128,
+          "mut": 11,
+          "obs": 246.0
+        },
+        "car5_Planted_L15_m20": {
+          "ccx": 200.0,
+          "Q": 105,
+          "mut": 11,
+          "obs": 200.0,
+          "planted": 15
+        },
+        "car5_Planted_L15_m16": {
+          "ccx": 170.0,
+          "Q": 103,
+          "mut": 11,
+          "obs": 170.0,
+          "planted": 19
+        },
+        "car5_Planted_L12_m16": {
+          "ccx": 144.0,
+          "Q": 101,
+          "mut": 11,
+          "obs": 144.0,
+          "planted": 19
+        }
+      }
+    },
+    "feasibility_matrix": [
+      {
+        "shape": "11/127/35",
+        "A": 1473,
+        "Q": 405,
+        "T_nl": 6245,
+        "chem_status": "CERTIFIED (#148: 19.99/19.97 mHa, 255.45M)",
+        "unit_ccx": {
+          "B0": 278.0,
+          "B1": 270.0,
+          "m20_delta": 225.0,
+          "m20_car5_pl": 217.0,
+          "m16_car5_pl": 185.0,
+          "l12_delta": 176.0,
+          "l12_car5_pl": 162.0
+        },
+        "budgets": {
+          "max_P_243M73": 3287.8,
+          "max_P_230M": 2926.7,
+          "max_P_200M": 2137.6,
+          "max_P_200M_at_lam_floor": 2155.0,
+          "avg_loader_for_200M": 142.5
+        },
+        "floors_unconstrained": {
+          "unbounded_xor_pass": 2775,
+          "unbounded_xor_score_M": 224.234,
+          "q128_xor_b0": 233,
+          "q128_xor_b1": 222,
+          "q128_xor_pass": 3341,
+          "q128_xor_score_M": 245.754
+        },
+        "recipes": {
+          "all_dense": {
+            "P": 4058.0,
+            "score_M": 273.016
+          },
+          "mix_148_7f": {
+            "P": 3596.0,
+            "score_M": 255.45
+          },
+          "mix_148_7f_planted": {
+            "P": 3522.0,
+            "score_M": 252.636
+          },
+          "aggressive_pureL15_11f_planted": {
+            "P": 3283.0,
+            "score_M": 243.549
+          },
+          "extreme_all14_L12_planted": {
+            "P": 2546.0,
+            "score_M": 215.527
+          }
+        }
+      },
+      {
+        "shape": "12/111/35",
+        "A": 1408,
+        "Q": 405,
+        "T_nl": 6100,
+        "chem_status": "OPEN (A=1408, #143 verified prices)",
+        "unit_ccx": {
+          "B0": 273.0,
+          "B1": 262.0,
+          "m20_delta": 221.0,
+          "m20_car5_pl": 211.0,
+          "m16_car5_pl": 179.0,
+          "l12_delta": 169.0,
+          "l12_car5_pl": 156.0
+        },
+        "budgets": {
+          "max_P_243M73": 3360.3,
+          "max_P_230M": 2999.2,
+          "max_P_200M": 2210.1,
+          "max_P_200M_at_lam_floor": 2227.5,
+          "avg_loader_for_200M": 147.3
+        },
+        "floors_unconstrained": {
+          "unbounded_xor_pass": 2700,
+          "unbounded_xor_score_M": 218.626,
+          "q128_xor_b0": 224,
+          "q128_xor_b1": 214,
+          "q128_xor_pass": 3220,
+          "q128_xor_score_M": 238.397
+        },
+        "recipes": {
+          "all_dense": {
+            "P": 3941.0,
+            "score_M": 265.811
+          },
+          "mix_148_7f": {
+            "P": 3498.0,
+            "score_M": 248.967
+          },
+          "mix_148_7f_planted": {
+            "P": 3419.0,
+            "score_M": 245.963
+          },
+          "aggressive_pureL15_11f_planted": {
+            "P": 3188.0,
+            "score_M": 237.18
+          },
+          "extreme_all14_L12_planted": {
+            "P": 2457.0,
+            "score_M": 209.386
+          }
+        }
+      },
+      {
+        "shape": "13/95/33",
+        "A": 1311,
+        "Q": 405,
+        "T_nl": 5711,
+        "chem_status": "OPEN (A=1311, #143 verified prices)",
+        "unit_ccx": {
+          "B0": 262.0,
+          "B1": 252.0,
+          "m20_delta": 215.0,
+          "m20_car5_pl": 205.0,
+          "m16_car5_pl": 173.0,
+          "l12_delta": 163.0,
+          "l12_car5_pl": 150.0
+        },
+        "budgets": {
+          "max_P_243M73": 3554.8,
+          "max_P_230M": 3193.7,
+          "max_P_200M": 2404.6,
+          "max_P_200M_at_lam_floor": 2422.0,
+          "avg_loader_for_200M": 160.3
+        },
+        "floors_unconstrained": {
+          "unbounded_xor_pass": 2595,
+          "unbounded_xor_score_M": 207.238,
+          "q128_xor_b0": 211,
+          "q128_xor_b1": 201,
+          "q128_xor_pass": 3025,
+          "q128_xor_score_M": 223.587
+        },
+        "recipes": {
+          "all_dense": {
+            "P": 3790.0,
+            "score_M": 252.674
+          },
+          "mix_148_7f": {
+            "P": 3375.0,
+            "score_M": 236.895
+          },
+          "mix_148_7f_planted": {
+            "P": 3296.0,
+            "score_M": 233.891
+          },
+          "aggressive_pureL15_11f_planted": {
+            "P": 3081.0,
+            "score_M": 225.717
+          },
+          "extreme_all14_L12_planted": {
+            "P": 2362.0,
+            "score_M": 198.379
+          }
+        }
+      },
+      {
+        "shape": "15/95/29",
+        "A": 1501,
+        "Q": 405,
+        "T_nl": 5751,
+        "chem_status": "OPEN (A=1501, #143 verified prices)",
+        "unit_ccx": {
+          "B0": 288.0,
+          "B1": 278.0,
+          "m20_delta": 238.0,
+          "m20_car5_pl": 228.0,
+          "m16_car5_pl": 196.0,
+          "l12_delta": 183.0,
+          "l12_car5_pl": 170.0
+        },
+        "budgets": {
+          "max_P_243M73": 3534.8,
+          "max_P_230M": 3173.7,
+          "max_P_200M": 2384.6,
+          "max_P_200M_at_lam_floor": 2402.0,
+          "avg_loader_for_200M": 159.0
+        },
+        "floors_unconstrained": {
+          "unbounded_xor_pass": 2805,
+          "unbounded_xor_score_M": 215.983,
+          "q128_xor_b0": 237,
+          "q128_xor_b1": 226,
+          "q128_xor_pass": 3401,
+          "q128_xor_score_M": 238.644
+        },
+        "recipes": {
+          "all_dense": {
+            "P": 4180.0,
+            "score_M": 268.263
+          },
+          "mix_148_7f": {
+            "P": 3735.0,
+            "score_M": 251.343
+          },
+          "mix_148_7f_planted": {
+            "P": 3656.0,
+            "score_M": 248.34
+          },
+          "aggressive_pureL15_11f_planted": {
+            "P": 3438.0,
+            "score_M": 240.051
+          },
+          "extreme_all14_L12_planted": {
+            "P": 2668.0,
+            "score_M": 210.774
+          }
+        }
+      },
+      {
+        "shape": "10/111/43",
+        "A": 1186,
+        "Q": 405,
+        "T_nl": 6179,
+        "chem_status": "UNPROVEN / HIGH-TAX (A=1186, 1110 2b rows < 1143)",
+        "unit_ccx": {
+          "B0": 251.0,
+          "B1": 246.0,
+          "m20_delta": 207.0,
+          "m20_car5_pl": 197.0,
+          "m16_car5_pl": 167.0,
+          "l12_delta": 155.0,
+          "l12_car5_pl": 141.0
+        },
+        "budgets": {
+          "max_P_243M73": 3320.8,
+          "max_P_230M": 2959.7,
+          "max_P_200M": 2170.6,
+          "max_P_200M_at_lam_floor": 2188.0,
+          "avg_loader_for_200M": 144.7
+        },
+        "floors_unconstrained": {
+          "unbounded_xor_pass": 2460,
+          "unbounded_xor_score_M": 211.002,
+          "q128_xor_b0": 194,
+          "q128_xor_b1": 185,
+          "q128_xor_pass": 2784,
+          "q128_xor_score_M": 223.321
+        },
+        "recipes": {
+          "all_dense": {
+            "P": 3695.0,
+            "score_M": 257.959
+          },
+          "mix_148_7f": {
+            "P": 3266.0,
+            "score_M": 241.648
+          },
+          "mix_148_7f_planted": {
+            "P": 3184.0,
+            "score_M": 238.53
+          },
+          "aggressive_pureL15_11f_planted": {
+            "P": 2976.0,
+            "score_M": 230.622
+          },
+          "extreme_all14_L12_planted": {
+            "P": 2225.0,
+            "score_M": 202.067
+          }
+        }
+      },
+      {
+        "shape": "9/127/45",
+        "A": 1219,
+        "Q": 405,
+        "T_nl": 6422,
+        "chem_status": "HARD LOCK GAP (A=1219; clean-room e2=21.9 mHa, needs lock breakthrough)",
+        "unit_ccx": {
+          "B0": 256.0,
+          "B1": 246.0,
+          "m20_delta": 210.0,
+          "m20_car5_pl": 200.0,
+          "m16_car5_pl": 170.0,
+          "l12_delta": 158.0,
+          "l12_car5_pl": 144.0
+        },
+        "budgets": {
+          "max_P_243M73": 3199.3,
+          "max_P_230M": 2838.2,
+          "max_P_200M": 2049.1,
+          "max_P_200M_at_lam_floor": 2066.5,
+          "avg_loader_for_200M": 136.6
+        },
+        "floors_unconstrained": {
+          "unbounded_xor_pass": 2490,
+          "unbounded_xor_score_M": 216.763,
+          "q128_xor_b0": 199,
+          "q128_xor_b1": 189,
+          "q128_xor_pass": 2845,
+          "q128_xor_score_M": 230.26
+        },
+        "recipes": {
+          "all_dense": {
+            "P": 3700.0,
+            "score_M": 262.769
+          },
+          "mix_148_7f": {
+            "P": 3292.0,
+            "score_M": 247.256
+          },
+          "mix_148_7f_planted": {
+            "P": 3210.0,
+            "score_M": 244.138
+          },
+          "aggressive_pureL15_11f_planted": {
+            "P": 3014.0,
+            "score_M": 236.686
+          },
+          "extreme_all14_L12_planted": {
+            "P": 2272.0,
+            "score_M": 208.474
+          }
+        }
+      },
+      {
+        "shape": "24/63/24",
+        "A": 1588,
+        "Q": 390,
+        "T_nl": 5462,
+        "chem_status": "HARD CHEM (A=1588; 24/63/26 failed e2 in D-CHEM-0039)",
+        "unit_ccx": {
+          "B0": 298.5,
+          "B1": 297.5,
+          "m20_delta": 258.0,
+          "m20_car5_pl": 232.0,
+          "m16_car5_pl": 197.0,
+          "l12_delta": 198.0,
+          "l12_car5_pl": 184.0
+        },
+        "budgets": {
+          "max_P_243M73": 3925.8,
+          "max_P_230M": 3550.8,
+          "max_P_200M": 2731.4,
+          "max_P_200M_at_lam_floor": 2749.5,
+          "avg_loader_for_200M": 182.1
+        },
+        "floors_unconstrained": {
+          "unbounded_xor_pass": 2895,
+          "unbounded_xor_score_M": 205.988,
+          "q128_xor_b0": 249,
+          "q128_xor_b1": 238,
+          "q128_xor_pass": 3581,
+          "q128_xor_score_M": 231.105
+        },
+        "recipes": {
+          "all_dense": {
+            "P": 4463.5,
+            "score_M": 263.417
+          },
+          "mix_148_7f": {
+            "P": 4007.0,
+            "score_M": 246.703
+          },
+          "mix_148_7f_planted": {
+            "P": 3861.0,
+            "score_M": 241.357
+          },
+          "aggressive_pureL15_11f_planted": {
+            "P": 3533.0,
+            "score_M": 229.348
+          },
+          "extreme_all14_L12_planted": {
+            "P": 2874.5,
+            "score_M": 205.238
+          }
+        }
+      },
+      {
+        "shape": "26/63/20",
+        "A": 1714,
+        "Q": 390,
+        "T_nl": 5209,
+        "chem_status": "HARD CHEM (A=1714; C=20 below 24 copy-rank floor)",
+        "unit_ccx": {
+          "B0": 371.0,
+          "B1": 371.0,
+          "m20_delta": 283.0,
+          "m20_car5_pl": 273.0,
+          "m16_car5_pl": 230.0,
+          "l12_delta": 214.0,
+          "l12_car5_pl": 200.0
+        },
+        "budgets": {
+          "max_P_243M73": 4052.3,
+          "max_P_230M": 3677.3,
+          "max_P_200M": 2857.9,
+          "max_P_200M_at_lam_floor": 2876.0,
+          "avg_loader_for_200M": 190.5
+        },
+        "floors_unconstrained": {
+          "unbounded_xor_pass": 3030,
+          "unbounded_xor_score_M": 206.299,
+          "q128_xor_b0": 266,
+          "q128_xor_b1": 254,
+          "q128_xor_pass": 3822,
+          "q128_xor_score_M": 235.297
+        },
+        "recipes": {
+          "all_dense": {
+            "P": 5565.0,
+            "score_M": 299.115
+          },
+          "mix_148_7f": {
+            "P": 4742.0,
+            "score_M": 268.982
+          },
+          "mix_148_7f_planted": {
+            "P": 4660.0,
+            "score_M": 265.98
+          },
+          "aggressive_pureL15_11f_planted": {
+            "P": 4229.0,
+            "score_M": 250.199
+          },
+          "extreme_all14_L12_planted": {
+            "P": 3171.0,
+            "score_M": 211.462
+          }
+        }
+      }
+    ],
+    "seconds": 162.22,
+    "peak_rss_mb": 165.32
+  },
+  "verified_kmb_files": [
+    {
+      "name": "A1186_B0_car5.kmb",
+      "size_bytes": 508186,
+      "sha256": "8f090f84ba07a20a675de94bd7758eecd72c19e2579a8ff2556348716d9111a6"
+    },
+    {
+      "name": "A1186_B1_dense_car5.kmb",
+      "size_bytes": 513545,
+      "sha256": "939a248c9dc0d7506db3e2618da912c38aa0aa7bf03841ab547551526b97dcae"
+    },
+    {
+      "name": "A1186_car5_Planted_L12_m16.kmb",
+      "size_bytes": 177908,
+      "sha256": "dd6364deeb966b92465bb22e5517f6654ef8d337bdc1e70f3099a25853ac90c0"
+    },
+    {
+      "name": "A1186_car5_Planted_L15_m16.kmb",
+      "size_bytes": 218949,
+      "sha256": "56b5b7c1f1eabb4f198c480f5fbb09fbbf37eeee1b125caedffa5cc7494b6465"
+    },
+    {
+      "name": "A1186_car5_Planted_L15_m20.kmb",
+      "size_bytes": 261585,
+      "sha256": "0d221b02d176366502fbe80f4faf11e1f7382932f7b11886ba71815f64373d08"
+    },
+    {
+      "name": "A1219_B0_car5.kmb",
+      "size_bytes": 527680,
+      "sha256": "1a9809a3b945f26798f3a54ec93a1f3020cb8a5f29f6b26697c81212593e5c45"
+    },
+    {
+      "name": "A1219_B1_dense_car5.kmb",
+      "size_bytes": 521935,
+      "sha256": "bb87235a4637ed1d6956b1748b2344b0de5c466a92a3140a04c573acc9af4cec"
+    },
+    {
+      "name": "A1219_car5_Planted_L12_m16.kmb",
+      "size_bytes": 186959,
+      "sha256": "5de44488bea524c0a33753bdee32e08167328f128daa53b6031e35d893905e9b"
+    },
+    {
+      "name": "A1219_car5_Planted_L15_m16.kmb",
+      "size_bytes": 228349,
+      "sha256": "bbb26c3096eee93c05c81379bbca810c53329176c7269aab3f9619f1a152f464"
+    },
+    {
+      "name": "A1219_car5_Planted_L15_m20.kmb",
+      "size_bytes": 271047,
+      "sha256": "ede03d8080967df327d65d8b8f681dec2f4fbdcfa6b6ac24170aceed4a4c02ef"
+    },
+    {
+      "name": "b0_car5_quad_roll148_148.kmb",
+      "size_bytes": 640930,
+      "sha256": "7013173bdfbca60cfd8ccf535a45e2e14c58db92da5f005b8dad845984e3f957"
+    },
+    {
+      "name": "b0_zero_carrier_25bit_148.kmb",
+      "size_bytes": 397063,
+      "sha256": "cd19548dcd6fa797c79e171727369697cc171994b8bcca30914ec01632ed191b"
+    },
+    {
+      "name": "b0_zero_carrier_30bit_148.kmb",
+      "size_bytes": 644859,
+      "sha256": "4200751964048ede0ec2c0e9a9b0982092ecca656762c012d4b193ddcc5e6e42"
+    },
+    {
+      "name": "b1_word_involution_148.kmb",
+      "size_bytes": 642764,
+      "sha256": "a99dc2d1e5d4f20b367accef8f1fb24a43cf99d01f13f03ad2f0bd909347e041"
+    },
+    {
+      "name": "b1_zero_carrier_30bit_148.kmb",
+      "size_bytes": 643951,
+      "sha256": "8c4443cf77c5efa842206a05c6852ed0bc541b62b7cf9ae599c57b156e39fab3"
+    },
+    {
+      "name": "car5_planted_L12_m16_rhi14_A1473.kmb",
+      "size_bytes": 244395,
+      "sha256": "0b5113fc9c3dcfe2721b9a324c7ab56ff15cc5b672e86639bb4dc1a925e28a72"
+    },
+    {
+      "name": "car5_planted_L15_m14_rhi16_A1473.kmb",
+      "size_bytes": 251157,
+      "sha256": "3fafba7ae286435d32804d9a58b0e2edc2fed93bd0cae994414e794ac6204977"
+    },
+    {
+      "name": "car5_planted_L15_m16_rhi14_A1473.kmb",
+      "size_bytes": 282790,
+      "sha256": "7ed1c0fc28dded0131f192b2973c6fae53e2e04f57c0bc34a354f790dde939ab"
+    },
+    {
+      "name": "car5_planted_L15_m20_rhi10_A1473.kmb",
+      "size_bytes": 345394,
+      "sha256": "3e9d02283a5b47e79e481a9088c8ad6138dc2c21f80d28e29d5f76ad4d3ddf9b"
+    },
+    {
+      "name": "d26_local_d120_L12_hmr_msb_first_A1473.kmb",
+      "size_bytes": 119914,
+      "sha256": "aaba9b98a681b600c53db115d05a36942b7ed8ab5d35077795bc102efb5062d6"
+    },
+    {
+      "name": "d26_local_d120_L12_hmr_roundrobin_A1473.kmb",
+      "size_bytes": 120897,
+      "sha256": "b5c68d40b6836eb6a26200210173a5e903eee11270459523c4270d5f9324a490"
+    },
+    {
+      "name": "d26_local_d176_L15_hmr_msb_first_A1473.kmb",
+      "size_bytes": 171652,
+      "sha256": "fa0ff1986ba1b12b2a3ff99ad170acefd5670ba5625b053c576ff987fe36ad76"
+    },
+    {
+      "name": "d26_local_d176_L15_hmr_roundrobin_A1473.kmb",
+      "size_bytes": 170825,
+      "sha256": "b1b086ad4402c7e19608c1260578e2b9e7fd344a241023040a82e2647ab8033e"
+    },
+    {
+      "name": "d26_local_d20_L7_hmr_roundrobin_A1473.kmb",
+      "size_bytes": 27816,
+      "sha256": "eb0c4248c34459a0a4b398e83168c4a3ae6fb3fd3a0eff6359ec3e99b82e025d"
+    },
+    {
+      "name": "d26_local_d225_L15_hmr_msb_first_A1473.kmb",
+      "size_bytes": 214835,
+      "sha256": "b1c173db4497203a2a4414e3898805b65a88abd8e2ef89ec0a80f2e3fde42c9e"
+    },
+    {
+      "name": "d26_local_d30_L8_hmr_roundrobin_A1473.kmb",
+      "size_bytes": 37765,
+      "sha256": "dc6643e934c9283f79b33e9cabdbbe20838cbee14929e33e8b171dc32568d268"
+    },
+    {
+      "name": "d26_local_d30_L8_unitary_roundrobin_A1473.kmb",
+      "size_bytes": 37306,
+      "sha256": "b0c1238e9507ff2b85bec71a9303b970526b41d25ce85f00cb3fed7ac5f93eb7"
+    },
+    {
+      "name": "d26_local_d80_L12_hmr_roundrobin_A1473.kmb",
+      "size_bytes": 83080,
+      "sha256": "ee009b442ae9bfb3ae468801318ec705ccb7ac3680fedcacdfe5ef315e022989"
+    },
+    {
+      "name": "d26_shared_d20_L7_hmr_roundrobin_A1473.kmb",
+      "size_bytes": 29196,
+      "sha256": "794b30491f8370dbb5d15e31e0de05621656017d90fedee44c45a88ba2fc61b3"
+    },
+    {
+      "name": "planted_B0_for_L15_m16_A1473.kmb",
+      "size_bytes": 299412,
+      "sha256": "a87434a7afb3a2a695a82634ea15e2050675543eed4e69ea368fba0b26a0b89b"
+    },
+    {
+      "name": "planted_L12_m16_rhi14_A1473.kmb",
+      "size_bytes": 246457,
+      "sha256": "aa79afbc09f6d8bdb3964d97f24ba8eb6bfe243e2a6b779c60bb974f47775cf2"
+    },
+    {
+      "name": "planted_L15_m14_rhi16_A1473.kmb",
+      "size_bytes": 255941,
+      "sha256": "0e9d9557459056dde481f2e148c2aa14740347c044535cc73c6d108143d664b7"
+    },
+    {
+      "name": "planted_L15_m16_rhi14_A1473.kmb",
+      "size_bytes": 283607,
+      "sha256": "489fb7c19e0ffc720d5457c2a0a7bf6a6898eb466d91d612b12a6520083816ec"
+    },
+    {
+      "name": "planted_L15_m20_rhi10_A1473.kmb",
+      "size_bytes": 342092,
+      "sha256": "8f42c16310c736dfe921f9a33e3acfe3ef12c274cc78e074f4e557f7675a4f09"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "CERTIFIED": {
+    "scope": "archived #76 only. No official rerun",
+    "Q": 889,
+    "score_B": 306.231705418,
+    "official_errors": 0,
+    "official_shots": 307200
+  },
+  "VERIFIED": {
+    "scope": "F3 and the full arithmetic around the two selector interfaces. H and the XOR selectors r>=5 remain CPU-only. Previous phase already tested on identical packed state.",
+    "previous_archive": {
+      "files": 63,
+      "manifest_sha256": "0d19b51392b08b49e21a7f2991ae2122d4375ba58967f4e8efc3db1d946c096a"
+    },
+    "weighted": 102400,
+    "directed": 40,
+    "cohort_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "matched_boundaries": 17,
+    "partial_peak_Q": 876,
+    "max_replay_RSS_bytes": 263643136,
+    "layouts": {
+      "sp": {
+        "selector": "s,p all r>=5",
+        "known_T": 184614,
+        "level_sums_forward_return": [
+          80045,
+          83632
+        ],
+        "packing_both": 1722,
+        "prior_phase": 19215,
+        "selector_scratch_initial": 12,
+        "price_F35_without_selection_T": [
+          8394,
+          8731
+        ],
+        "weighted_HMR_coefficients_replayed": 1742438400
+      },
+      "ab": {
+        "selector": "a,b for r>=9 and s,p for 7 and 5",
+        "known_T": 182794,
+        "level_sums_forward_return": [
+          78407,
+          83450
+        ],
+        "packing_both": 1722,
+        "prior_phase": 19215,
+        "selector_scratch_initial": 12,
+        "price_F35_without_selection_T": [
+          8307,
+          8853
+        ],
+        "weighted_HMR_coefficients_replayed": 1584332800
+      }
+    },
+    "F3_T": [
+      797,
+      839
+    ],
+    "F3_test_rows": 118821,
+    "zero_value_or_HMR_errors": true,
+    "initial_arithmetic_with_same_split_T": 238812,
+    "SP_like_for_like_component_gain_T": 54198,
+    "SP_intermediate_T": [
+      238812,
+      219684,
+      213540,
+      204510,
+      184614
+    ],
+    "additional_AB_difference_unpriced_selector_change_T": 1820,
+    "phase_HMR_inherited_per_input": 18705
+  },
+  "PROJECTED": {
+    "R0": "1.1912604648115832",
+    "target_score_exclusive": 290000000000,
+    "caps": {
+      "sp": [
+        {
+          "Q": 876,
+          "total_exclusive": 317236.4320781094,
+          "remaining_exclusive": 132622.4320781094,
+          "largest_integer_remaining": 132622
+        },
+        {
+          "Q": 877,
+          "total_exclusive": 316513.38631409203,
+          "remaining_exclusive": 131899.38631409203,
+          "largest_integer_remaining": 131899
+        },
+        {
+          "Q": 889,
+          "total_exclusive": 308026.26312899607,
+          "remaining_exclusive": 123412.26312899604,
+          "largest_integer_remaining": 123412
+        }
+      ],
+      "ab": [
+        {
+          "Q": 876,
+          "total_exclusive": 317236.4320781094,
+          "remaining_exclusive": 134442.4320781094,
+          "largest_integer_remaining": 134442
+        },
+        {
+          "Q": 877,
+          "total_exclusive": 316513.38631409203,
+          "remaining_exclusive": 133719.38631409203,
+          "largest_integer_remaining": 133719
+        },
+        {
+          "Q": 889,
+          "total_exclusive": 308026.26312899607,
+          "remaining_exclusive": 125232.26312899604,
+          "largest_integer_remaining": 125232
+        }
+      ]
+    },
+    "missing": "H, selectors at odd r=35 through 5, plus all inverses",
+    "full_Q": null,
+    "full_T": null,
+    "net_gain_against_76": null,
+    "score": null,
+    "build_allowed": false
+  },
+  "prior_evaluations": {
+    "VERIFIED": {
+      "scope": "F3, quotient, merge, all amplitude components and packing. The R2 phase is imported on exactly the same boundary. H and the XOR selectors for r >=5 and their inverses are classical references without gate costs.",
+      "prior": {
+        "files": 63,
+        "manifest_sha256": "0d19b51392b08b49e21a7f2991ae2122d4375ba58967f4e8efc3db1d946c096a"
+      },
+      "weighted": 102400,
+      "directed": 40,
+      "cohort_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+      "matched_boundary_pairs": 17,
+      "peak_Q_implemented": 876,
+      "peak_RSS_max_replay_bytes": 263643136,
+      "disjoint_charges_T": {
+        "F3_complete": 1750,
+        "F35_through_F5_division": 17136,
+        "F35_through_F5_merge": 15792,
+        "contractions": 25704,
+        "ordered_quadratic_conversions": 9809,
+        "cofactor_evaluation_and_scaling": 73518,
+        "updates": 39864,
+        "packing": 1722,
+        "phase_inherited": 19215
+      },
+      "known_T": 204510,
+      "F3_T": [
+        854,
+        896
+      ],
+      "F3_test_rows": 118821,
+      "rechecked_HMR_weighted": 1922662400,
+      "prior_phase_HMR_per_row": 18705,
+      "value_errors": 0,
+      "unpaid_HMR": 0,
+      "like_for_like": {
+        "initial_arithmetic_plus_identical_split_T": 238812,
+        "transposed_evaluations_gain": 14016,
+        "shorter_updates_gain": 5112,
+        "common_remainder_incremental_gain": 6144,
+        "longer_blocks_cofactor_gain": 5670,
+        "longer_blocks_merge_gain": 3360,
+        "net_component_saving_T": 34302,
+        "full_program_net_saving_T": null
+      },
+      "paired_ordered_F35_apart_from_selector_T": [
+        10200,
+        9907
+      ],
+      "replay_T": {
+        "old_with_F3": 202524,
+        "transposed_with_F3": 183396,
+        "transposed_including_divisions": 219684,
+        "shared_remainder_including_divisions": 213540,
+        "variable_length_including_divisions": 204510
+      },
+      "remaining_first_selector_scratch_bits": 12
+    },
+    "PROJECTED": {
+      "R0": "1.1912604648115832",
+      "target_score_exclusive": 290000000000,
+      "caps": [
+        {
+          "Q": 876,
+          "total_exclusive": 317236.4320781094,
+          "remaining_exclusive": 112726.4320781094,
+          "largest_integer_remaining": 112726,
+          "per_selector_if_H_were_free": 3522.7010024409187
+        },
+        {
+          "Q": 877,
+          "total_exclusive": 316513.38631409203,
+          "remaining_exclusive": 112003.38631409201,
+          "largest_integer_remaining": 112003,
+          "per_selector_if_H_were_free": 3500.1058223153755
+        },
+        {
+          "Q": 889,
+          "total_exclusive": 308026.26312899607,
+          "remaining_exclusive": 103516.26312899604,
+          "largest_integer_remaining": 103516,
+          "per_selector_if_H_were_free": 3234.8832227811263
+        }
+      ],
+      "missing": "H and inverse plus 16 two-word XOR selectors for odd r=35 through 5, forward and reverse.",
+      "full_T": null,
+      "full_Q": null,
+      "score": null,
+      "build_allowed": false
+    }
+  }
+}

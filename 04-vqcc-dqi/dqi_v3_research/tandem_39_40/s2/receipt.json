@@ -1,0 +1,198 @@
+{
+  "VERIFIED": {
+    "scope": "Isolated algebra, binary masks and logical allocations, not full decoder simulation",
+    "proof": {
+      "boundaries": 32,
+      "repeated_roots": 16,
+      "two_step_cubes": 64,
+      "actual_grid_basis_words": 627,
+      "phase_product_pairs": 7139,
+      "nonsingular_trace_pairings": 4095,
+      "exceptional_masks_E1": 4096,
+      "exceptional_nonzero_masks_both": 0,
+      "mask_adaptive_grid_extra_CCZ": 4,
+      "extra_CCZ": {
+        "0": {
+          "min_rank": 24,
+          "arbitrary_affine_CCZ": 7,
+          "head_separated_CCZ": 16
+        },
+        "1": {
+          "min_rank": 22,
+          "arbitrary_affine_CCZ": 7,
+          "head_separated_CCZ": 15
+        },
+        "2": {
+          "min_rank": 20,
+          "arbitrary_affine_CCZ": 6,
+          "head_separated_CCZ": 14
+        },
+        "3": {
+          "min_rank": 18,
+          "arbitrary_affine_CCZ": 6,
+          "head_separated_CCZ": 12
+        },
+        "6": {
+          "min_rank": 12,
+          "arbitrary_affine_CCZ": 4,
+          "head_separated_CCZ": 8
+        }
+      }
+    },
+    "child": {
+      "order_four_columns": 10626,
+      "rank": 6,
+      "nonzero_projections_degree_four": 63
+    },
+    "bit": {
+      "summary": {
+        "closure_rows": 8192,
+        "distinct_n": 4096,
+        "dirty_points_and_inverse": 152064,
+        "sampled_point_signs": 8448,
+        "negative_control_phase_flips": 4190,
+        "value_errors": 0,
+        "phase_errors_after_repair": 0
+      },
+      "inverse": {
+        "inputs": 64,
+        "raw_mask_coefficients": 384,
+        "w_mask_checks": 512,
+        "inverse_mask_coefficients": 384,
+        "peak_inverse_with_input": 19
+      },
+      "binary_basis_checks": {
+        "K": 576,
+        "F": 144,
+        "GF64": 4096
+      },
+      "tensor_source": "3a46b4a115d5b164cf11bf7f7f63b0eced32becfe486a5e005e3159bcd8c0b14",
+      "multipliers": [
+        99,
+        42,
+        15
+      ],
+      "delta6": 42
+    },
+    "weighted": {
+      "steps": 3379200,
+      "zero": 128753,
+      "changed": 42131,
+      "nonzero_unpaid_half_coeffs": 3120154,
+      "nonzero_unpaid_C_coeffs": 3250447,
+      "explicit_dirty_target_checks": 5940,
+      "edges": 3276800,
+      "same_root_edges": 1638400,
+      "rows": 102400,
+      "rows_with_zero": 74291
+    },
+    "historical": {
+      "steps": 462,
+      "zero": 14,
+      "changed": 5,
+      "nonzero_unpaid_half_coeffs": 432,
+      "nonzero_unpaid_C_coeffs": 448,
+      "explicit_dirty_target_checks": 5940,
+      "edges": 448,
+      "same_root_edges": 224,
+      "rows": 14,
+      "rows_with_zero": 9
+    },
+    "schedule_fields": [
+      "operation",
+      "local_peak",
+      "out",
+      "T"
+    ],
+    "incomplete": [
+      [
+        "adjoint K, swap and HMR a",
+        24,
+        0,
+        99
+      ],
+      [
+        "n, kept",
+        12,
+        12,
+        42
+      ],
+      [
+        "conjugate scale both halves, HMR Y",
+        24,
+        12,
+        84
+      ],
+      [
+        "C, then HMR n and pay on d",
+        18,
+        6,
+        15
+      ],
+      [
+        "fresh17, keep inverse and w3",
+        19,
+        15,
+        17
+      ],
+      [
+        "scale four quarters, HMR, pay on C",
+        21,
+        15,
+        60
+      ],
+      [
+        "HMR inverse on C,w3 and retire w3",
+        15,
+        6,
+        2
+      ],
+      [
+        "HMR C, two external debts remain",
+        6,
+        0,
+        0
+      ]
+    ],
+    "fallback": [
+      [
+        "rebuild n, pay C and Y, HMR n on d",
+        12,
+        0,
+        42
+      ]
+    ],
+    "hashes": {
+      "certificate.json": "5f4a8cf5fa93a28b2380d4cab1ce1cf3d421c416f374dda45585fce2e71808df",
+      "historical.json": "65df7a7d99a0f990d36d9212fef87814bb0e2570e7e59e3d763d58d760f89a0e",
+      "weighted.json": "d0350fe6da68bc1c9ae482dea34818aaa765ea17529ded711f49ef39b13176ef",
+      "field.py": "ca007e4c319ad4d1284b5b090a81ed853b88cc01220b151bcd7337c4a37bf7f8",
+      "obstruction.py": "200a20d33f243cb8f77d62683bde287f2f85bf1a5a3ecb23a511fe082cd1764b",
+      "bits.py": "e005f3f7240f29f6c3c24ddafbadb1f97fab876fd21f7ce9e279483708a9e4b0",
+      "replay.py": "3aa0b4414be1a0952338300c4e03864a887c2f7df757cafdd2654c371f9327a9",
+      "your_driver.py": "cb7029f1ab2a1c6bbfacca1c3031ecd9e63279ad6b05d2f354b8b8f70476c05c",
+      "results.py": "3bffc00a70e1334a31fb80b7d6ae735bef1512887039bb412277508bf54acfd1"
+    }
+  },
+  "PROJECTED": {
+    "point_return_T": 24948,
+    "unpaid_closing_body_T": 319,
+    "rebuild_closing_T": 361,
+    "rebuild_stage_return_T": 36861,
+    "rebuild_both_T": 64581,
+    "rebuild_static_extra_T": 759,
+    "peak_Q": 889,
+    "unreleased_n_peak_Q": 898,
+    "adaptive_grid_upper_saving_uniform_masks": 499.00000762939453,
+    "fixed_grid_upper_saving_uniform_masks": {
+      "0": 403.0546875,
+      "1": 403.0546875,
+      "2": 435.046875,
+      "3": 435.046875,
+      "6": 499.03125
+    },
+    "scope": "Optimistic upper bounds only for a local affine-CCZ repair after the stated norm release. Child payment and final edge granted free. No new score.",
+    "build": false,
+    "net_saving": null
+  }
+}

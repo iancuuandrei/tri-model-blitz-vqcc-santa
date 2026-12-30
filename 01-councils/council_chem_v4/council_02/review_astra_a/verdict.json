@@ -1,0 +1,144 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0",
+  "schema": "blind_scientific_review_v1",
+  "benchmark": "dfthcsos FeMoCo76o113e",
+  "scope": "Cold FCIDUMP, ALL-GREEN, blind desk and algebra review",
+  "tag": "PROJECTED",
+  "meaning": "KILL rejects the specified rollout at its quoted target, not the shape for all possible algorithms. REVISE permits only the stated smaller test.",
+  "certified_source_only": {
+    "run": 89,
+    "score": 267477822.73494348,
+    "rerun": false
+  },
+  "stacks": {
+    "STACK-1A": {
+      "verdict": "REVISE",
+      "target_PROJECTED": {
+        "shape": "11/127/37",
+        "A": 1473,
+        "Q": 405,
+        "T_nl": 6439,
+        "CCX_pass": 3520,
+        "lambda_eff": 46.86,
+        "score_M": 255.809
+      },
+      "hidden_flaws": [
+        "h=4 mixes 12 one-body and 4 two-body addresses. The disjoint-bank graph edge is false.",
+        "D11 uncontrolled one-body headroom is not transferable. D19 A accuracy and H cost differ.",
+        "odd_m20 and r=6 or 8 imply different m. 12 x 230 leaves just 760 CCX for 3 leaders."
+      ],
+      "required_fixes_and_gates": [
+        "Constrain h4 edits to vanish at low addresses 12..15, or freeze the bank. Verify all rhos.",
+        "Demonstrate the actual chosen H and m on two adjacent locks then 12. At r8 budget all three leaders together <=760, at r6 <=556."
+      ],
+      "joint_chemistry_verified": false
+    },
+    "STACK-2A": {
+      "verdict": "REVISE",
+      "target_PROJECTED": {
+        "shape": "22/63/26",
+        "A": 1462,
+        "Q": 390,
+        "T_nl": 5444,
+        "CCX_pass": 2600,
+        "lambda_eff": 46.88,
+        "score_M": 194.606
+      },
+      "hidden_flaws": [
+        "572 effective rank cap clears only one exclusion. RB2=87318 predicts high endpoint error under both proxies.",
+        "No supplied eigenmatrices, continuous result or 7-bit pass at this shape."
+      ],
+      "required_fixes_and_gates": [
+        "Allow only a capacity screen first. ec<=12; coefficient ec*RB2<=1047816. Require an uncoded 7-bit pass before any long Split-L training."
+      ],
+      "joint_chemistry_verified": false
+    },
+    "STACK-2B": {
+      "verdict": "KILL",
+      "target_PROJECTED": {
+        "shape": "11/127/37",
+        "A": 1473,
+        "Q": 405,
+        "T_nl": 6439,
+        "CCX_pass": 2240,
+        "lambda_eff": 46.86,
+        "score_M": 207.224
+      },
+      "hidden_flaws": [
+        "Reject the stated 207.224M combination. 12 locks are not 12 MSB modes. The r5_A 12-lock sweep on 11/127/42 does not test r8_H or Split-L on 11/127/37.",
+        "An exact two-bank witness separates the codes. B14 alone does not establish a chain.",
+        "14 x 149 leaves 154 CCX for B0. Neither warm recovery nor an adequate leader is demonstrated."
+      ],
+      "required_fixes_and_gates": [
+        "Reopen only with the actual joint F,H, measured QR and a full adjacent-pair readback. Demonstrate the remaining 154 CCX leader or reprice every loader. No extra r8 controls from H if only residual parities were fitted."
+      ],
+      "joint_chemistry_verified": false
+    },
+    "STACK-2C": {
+      "verdict": "KILL",
+      "target_PROJECTED": {
+        "shape": "28/47/28",
+        "A": 1392,
+        "Q": 390,
+        "T_nl": 5530,
+        "CCX_pass": 2450,
+        "lambda_eff": 46.88,
+        "score_M": 190.694
+      },
+      "hidden_flaws": [
+        "Reject a full pilot at 28/47/28. Rank cap 784 conceals per-slice rank <=47 and a smaller shared core.",
+        "Inverse-RB2 estimates extrapolate below 63. Cost relief alone supplies no capacity evidence."
+      ],
+      "required_fixes_and_gates": [
+        "Reopen on measured cold ec<=12; coefficient ec*RB2<=742224. Require a real uncoded 7-bit pass and then two adjacent coded locks. No transfer from 14/95/31."
+      ],
+      "joint_chemistry_verified": false
+    }
+  },
+  "common_gates": {
+    "policy": "PROJECTED. Selection thresholds for compute, not a proof of impossibility.",
+    "new_shape": "Cold, unconstrained ec <= 12 mHa before investing in locking. At ec=12, allowance e2^2-ec^2 <= 256 mHa^2. First test the full 7-bit grid without a code.",
+    "matched_experiment": "Same cold U,W, tree, tangent fit, seed, eval budget and exact code. Compare continuous-then-project, warm-coupled and a no-code control. Start with one terminal transition then two adjacent locks. Require warm e2 <= sequential e2 and full e1,e2 <=20 before expansion. Never compare a partial grid to a complete grid.",
+    "reject_frozen_dictionary": "If QR floor >20 mHa reject fixed U and reopen angles, not W-only. Recompute projected loss and both physical errors after every final relock.",
+    "full_readback": "All 15 batches and A rows. e1,e2 <=20 mHa on same full cold 7-bit table, correct signs, zero address mismatches both ways, loader Q<=128. Use actual lambda_eff and circuit costs. Check the target score again. If applying D10, require e2 <19.95 before rescaling and recheck both errors after."
+  },
+  "missing_measurements": [
+    "Split_7_6_QR",
+    "f47(V_k)",
+    "f63(V_k)",
+    "22/63/26 and 28/47/28 cold ec",
+    "warm coupled vs sequential equal-budget control"
+  ],
+  "receipt": "receipt.json",
+  "report": "REVIEW_SCIENTIFIC.md",
+  "graph_corrections": [
+    {
+      "edge": [
+        "D-CHEM-0019",
+        "D-CHEM-0011"
+      ],
+      "finding": "Reject tested disjoint-bank claim at h=4."
+    },
+    {
+      "edge": [
+        "D-CHEM-0019",
+        "D-CHEM-0008"
+      ],
+      "finding": "QR=22.653 cannot be attributed to Split-L."
+    },
+    {
+      "edge": [
+        "D-CHEM-0019",
+        "D-CHEM-0015"
+      ],
+      "finding": "One B14 result cannot establish joint accuracy or the 15-loader cost."
+    },
+    {
+      "edge": [
+        "D-CHEM-0019",
+        "D-CHEM-0016"
+      ],
+      "finding": "No measured warm-coupled bridge to 20 mHa."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "VERIFIED": {
+    "check": "neon_geometry/verify_wildcard_bridges.py",
+    "source_sha256": "b3dcfa459a2f5539a40d0f5c5eecacf3661d73e3f2b94384c68496f493872467",
+    "seconds": 4.49,
+    "peak_RSS_bytes": 26025984,
+    "scope": "author script ran to completion under the chair's guard. Claims in stdout retain their own scope.",
+    "stdout_lines": [
+      "=== 1. Tiny GF(16) Gorenstein Residue, MDS Gauge, Tellegen & Repeated-Root Contrast ===",
+      "GF(16) trials passed: 100/100 (all k=0..3, MDS gauge, Tellegen dual)",
+      "Repeated-root gcd(sigma_e, sigma_o) = [10, 1] (nontrivial -> Forney/Bezout fail, Gorenstein Hasse DP exact)",
+      "",
+      "=== 2. GF(4096) Char-2 Half-Degree Forney, Bostan-Mori & Itoh-Tsujii ===",
+      "Half-degree (deg<=17) Forney exact: 96/96 (incl. k=0..35 & 20 forced deg(sigma_o) drops)",
+      "Bostan-Mori double-Frobenius numerator exact: 96/96",
+      "Algebraic Itoh-Tsujii mod sigma(z) exact: 17/17",
+      "Counterexample: Itoh-Tsujii mod sigma_e(w) FAILED on 13 tested cases (non-splitting over GF(4096))",
+      "",
+      "=== 3. GF(4096) Finite-Geometry, Hankel Breakdown & Lucas-Pascal Equivariance ===",
+      "DQI weight law w_k^2: E[k]=31.046775, P(k=35)=0.027909, P(weight-drop)=0.972091",
+      "Projection repeated-root collision rates (5000 shots): s1(2-to-1)=0.1062, s2(4-to-1)=0.2814, s6(64-to-1)=1.0000, norm x^65(65-to-1)=0.9998",
+      "Unpivoted Hankel minor breakdown (1000 shots): 1x1=9/1000 (0.0090), 2x2-block=7/1000 (0.0070)",
+      "Lucas-Pascal translation equivariance verified; root-at-0 rank collapse det(H_3)=0"
+    ]
+  }
+}

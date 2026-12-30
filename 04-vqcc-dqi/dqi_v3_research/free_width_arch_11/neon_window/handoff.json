@@ -1,0 +1,41 @@
+{
+  "track": "neon_window",
+  "source_call": "python -I -B ..\\guard.py check.py",
+  "scope": "Word-level exact verification of direct semilinear routes via G_D(y)=(S^T y)^2 and its exact semilinear adjoint F_D(w)=S sqrt(w) across all 103,078 benchmark rows (14 historical, 664 directed, 102,400 weighted) and synthetic edge cases (all h=0..35, A17=0, B0=0 at s=0, even h=4 Toeplitz rank drop, h=3 V1=0 border corruption, non-splitting D*). No gate circuit build and no score claim.",
+  "verified": {
+    "benchmark_rows": 103078,
+    "synthetic_dense_all_h_rows": 36,
+    "dual35_hashes_match": true,
+    "no_projection_hashes_match": true,
+    "P_laurent_exact_rows": 103078,
+    "UV_laurent_exact_rows": 103078,
+    "F_direct_exact_rows": 103078,
+    "F_direct_Lf_eq_Lp_on_1_to_34_rows": 103078,
+    "F_direct_UV_separated_T2_reverse_raw_fails_weighted": 42125,
+    "two_pass_fixed34_exact_weighted_h_le_2": 28109,
+    "two_pass_fixed34_failed_weighted_h_ge_3": 74291,
+    "deflated_two_pass_exact_rows": 103078,
+    "real_weighted_R_D_subspace_counterexamples": 10,
+    "nilpotency_index_formula": "ceil(log2(h)) for h=1..35 (max 6)",
+    "failed": 0
+  },
+  "projected": {
+    "one_step_G_or_F_optimal_T": 2856,
+    "triangle_35_one_way_T": 7746,
+    "P_laurent_min_extra_Q": 2052,
+    "P_laurent_one_way_compute_T_p4": 193386,
+    "P_laurent_one_way_compute_T_p10": 124842,
+    "F_direct_min_extra_Q": 2052,
+    "F_direct_one_way_compute_T_p4": 188496,
+    "F_direct_one_way_compute_T_p10": 119952,
+    "R10_carry17_core_one_way_T": 66191,
+    "available_spare_Q": 37
+  },
+  "missing": [
+    "in-place 889-Q reversible realization of G_D or F_D (blocked by rank(S)=34-s<34 on 90,078 weighted rows and s=0 circularity)",
+    "out-of-place Bennett pebbling ancilla (requires >= 2,052 Q extra vs 37 Q spare at 889 Q, and >= 2x R10 carry17 T-cost)",
+    "quotient tape preparation from 70 syndromes, long jumps > 2, Chien scan integration, and global certification"
+  ],
+  "build": false,
+  "net_saving": null
+}

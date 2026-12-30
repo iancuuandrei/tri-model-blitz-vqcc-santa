@@ -8,8 +8,8 @@
 
 | Track | Scor curent | Reper Public / `#1` LB | Fișier & Locație |
 |---|---:|---:|---|
-| **Track A (Best Frontier)** | **`123,778`** *(identic `crosscone_22`)* | Public `~123,730` / `#1 = 118,211` (`-5,567` gap) | [`submission_best_frontier.csv`](file:///D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_astra73_shared_dag_sub122k/submission_best_frontier.csv) (SHA `9f8bc3a5...`) |
-| **Track B (100% Clean-Room)** | **`134,048`** (`-9` ops vs `Opus #2b` `134,057`, `-25` vs `134,073`) | — | [`submission_from_scratch.csv`](file:///D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_astra73_shared_dag_sub122k/submission_from_scratch.csv) (`Astra #73`) |
+| **Track A (Best Frontier)** | **`123,777`** (`-1` vs `123,778`, `Astra #75`) | Public **`123,662`** / `#1 = 118,182` (`5.48` op/puzzle gap) | [`submission_best_frontier.csv`](file:///D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_evo_milp_engine/submission_best_frontier.csv) (`SANTA-EVO-MILP`) |
+| **Track B (100% Clean-Room)** | **`134,048`** (`-9` vs `134,057`, **+ 6 match-uri publice eliminate de `#75`!**) | — | [`submission_from_scratch.csv`](file:///D:/tri-model-blitz/03-santa-2026-elf-calc/sota_strike/santa_evo_milp_engine/submission_from_scratch.csv) (`Astra #75`) |
 
 ---
 

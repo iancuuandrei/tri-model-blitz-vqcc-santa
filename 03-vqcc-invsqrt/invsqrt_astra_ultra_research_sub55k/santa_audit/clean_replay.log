@@ -1,0 +1,53 @@
+Running exact_toy
+{'levels': [1, 13, 168, 2646], 'minimum_sets': {41: [[6, 30, 41], [6, 36, 41], [16, 25, 41], [25, 30, 41], [25, 36, 41]], 86: [[9, 81, 86]], 167: [[13, 167, 169]]}, 'minimum_union': 9}
+{'auxiliaries': 0, 'distinct': 1, 'hit_histogram': [1, 0, 0, 0]}
+{'auxiliaries': 1, 'distinct': 13, 'hit_histogram': [13, 0, 0, 0]}
+{'auxiliaries': 2, 'distinct': 168, 'hit_histogram': [161, 6, 1, 0]}
+{'auxiliaries': 3, 'distinct': 2735, 'hit_histogram': [2284, 382, 67, 2]}
+{'minimum': 6, 'levels': [{'auxiliaries': 0, 'distinct': 1, 'hit_histogram': [1, 0, 0, 0]}, {'auxiliaries': 1, 'distinct': 13, 'hit_histogram': [13, 0, 0, 0]}, {'auxiliaries': 2, 'distinct': 168, 'hit_histogram': [161, 6, 1, 0]}, {'auxiliaries': 3, 'distinct': 2735, 'hit_histogram': [2284, 382, 67, 2]}], 'plan': [('-', 11, 2, 9), ('*', 9, 5, 45), ('*', 9, 9, 81), ('+', 81, 5, 86), ('-', 86, 45, 41), ('+', 86, 81, 167)], 'ops': [['-', 2, 0, 3], ['*', 3, 1, 4], ['*', 3, 3, 5], ['+', 5, 1, 6], ['-', 6, 4, 7], ['+', 6, 5, 8]]}
+{'minimum': 7, 'levels': [1, 13, 168, 2639, 52019], 'plan': [('+', 5, 2, 7), ('*', 7, 5, 35), ('*', 11, 11, 121), ('+', 35, 11, 46), ('-', 46, 5, 41), ('-', 121, 35, 86), ('+', 121, 46, 167)], 'ops': [['+', 1, 0, 3], ['*', 3, 1, 4], ['*', 2, 2, 5], ['+', 4, 2, 6], ['-', 6, 1, 7], ['-', 5, 4, 8], ['+', 5, 6, 9]]}
+Running reproduce_lab
+toy 0 PASS. Stand-alone minimum costs: [3, 3, 3]
+verify_B 0 VERIFIED puzzles=1000 score=134048 coverage=InitialAndWrites input_sha256=b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428 submission_sha256=ea09d81eb6da4f7ab7
+raw_B 0 submission_from_scratch.csv ea09d81eb6da4f7ab72121eccd38beef8f3d1601cff6427d507b0b994d39da54 pins False edges False
+pinned_B 0 submission_from_scratch.csv ea09d81eb6da4f7ab72121eccd38beef8f3d1601cff6427d507b0b994d39da54 pins True edges False
+edges_B 0 submission_from_scratch.csv ea09d81eb6da4f7ab72121eccd38beef8f3d1601cff6427d507b0b994d39da54 pins False edges True
+verify_A 0 VERIFIED puzzles=1000 score=123778 coverage=InitialAndWrites input_sha256=b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428 submission_sha256=9f8bc3a5e904cd11d9
+raw_A 0 submission_best_frontier.csv 9f8bc3a5e904cd11d9376c00a76a5cc019f5e679a4e47f3763b4d2660558c2f0 pins False edges False
+pinned_A 0 submission_best_frontier.csv 9f8bc3a5e904cd11d9376c00a76a5cc019f5e679a4e47f3763b4d2660558c2f0 pins True edges False
+edges_A 0 submission_best_frontier.csv 9f8bc3a5e904cd11d9376c00a76a5cc019f5e679a4e47f3763b4d2660558c2f0 pins False edges True
+split 0 Counter({('reserve', 'control'): 307, ('reserve', 'depth3'): 71, ('test', 'depth3'): 48, ('dev', 'depth3'): 24, ('test', 'control'): 24, ('dev', 'control'): 12, ('debug', 'dep
+control 0 {'shared_factor': 217, 'groups': 1606, 'groups_matching_existing_pair': 1, 'novel_pairs_found_in_multiple_groups': 0, 'groups_linked_by_novel_pair': 0, 'excluded_internal_repe
+matched 0 {'ops': 76721, 'mul': 23298, 'count': 1266, 'mass': 9344, 'excess': 3014, 'sink_fork': 7448, 'deep_count': 52, 'deep_mass': 428, 'count_3mul': 393, 'mass_3mul': 3476, 'count_4
+historical 0 all 492 rows with higher private count in B 417
+Running independent
+A_cohort {'L': 76721, 'm': 13024, 'private': 33409, 'upperhalf2': 11733, 'mul': 23298, 'target_consumed': 2929, 'target_consumed_single': 2396, 'multi_production': 0, 'sinks': 10095}
+B_cohort {'L': 85630, 'm': 13024, 'private': 39519, 'upperhalf2': 9335, 'mul': 27889, 'target_consumed': 3105, 'target_consumed_single': 2593, 'multi_production': 0, 'sinks': 9919}
+A_raw {'n': 46635, 'big': 1266, 'mass': 9344, 'excess': 3014, 'm3': 393, 'm5': 30, 'deep': 52, 'd_mass': 428, 'no_adjacent': 18, 'rows': 43, 'private_obligations': 39, 'internal_targets': 30, 'multioutput': 0}
+B_raw {'n': 47557, 'big': 2155, 'mass': 17586, 'excess': 6811, 'm3': 1211, 'm5': 236, 'deep': 547, 'd_mass': 4940, 'no_adjacent': 236, 'rows': 149, 'private_obligations': 310, 'internal_targets': 203, 'multioutput': 29}
+A_pinned {'n': 49031, 'big': 677, 'mass': 4231, 'excess': 846, 'm3': 115, 'm5': 0, 'deep': 35, 'd_mass': 224, 'no_adjacent': 15, 'rows': 28, 'private_obligations': 0, 'internal_targets': 0, 'multioutput': 3}
+B_pinned {'n': 50150, 'big': 1639, 'mass': 10711, 'excess': 2516, 'm3': 832, 'm5': 9, 'deep': 516, 'd_mass': 3485, 'no_adjacent': 245, 'rows': 129, 'private_obligations': 0, 'internal_targets': 0, 'multioutput': 122}
+{'count': 149, 'B_more_private': 146, 'delta_L': 4158, 'delta_private': 3225} {'count': 129, 'B_more_private': 127, 'delta_L': 3712, 'delta_private': 2950} {'count': 547, 'unchanged': 344, 'still_deep': 414, 'lost': 133, 'majority_output': 482, 'root_terminal': 453} {'count': 36, 'mean_abs': 14.13888888888889, 'median_abs': 11.5, 'max_abs': 48, 'same_length': 11, 'abs_over_10': 18} Counter()
+{'id': 'scored_0744', 'ops': 305, 'writes_terminal': 20, 'noninitial_targets': 32, 'targets_consumed': 12, 'target_pcs': [50, 55, 74, 80, 94, 98, 113, 115, 119, 133, 138, 152, 160, 172, 174, 183, 187, 198, 220, 226, 238, 252, 255, 285, 289, 292, 294, 296, 300, 302, 303, 304], 'node_150': 730311335062906856, 'node_150_is_target': False, 'cone': [141, 142, 143, 146, 148, 150], 'internal_targets': [], 'h': 1630206, 'h_writes': [], 'x': 13149407, 'intermediate': 21436242187842, 'value_limit': 967142449899302072, 'arithmetic_in_range': True, 'region': ('shared', 'chain', 6, 6, 4, 1, 4), 'pinned_region': ('shared', 'chain', 6, 6, 4, 1, 4)} 117460992
+Running extras
+{'B3': {'initial': 134056, 'final': 134056, 'gain': 0, 'groups': 78700, 'trees': 16090770, 'wins': {}}, 'B17': {'initial': 134049, 'final': 134048, 'gain': 1, 'groups': 12860, 'trees': 2, 'wins': {'scored_0087': 1}}} {'ids': 242, 'missing': [], 'extra': ['scored_0635']} {'old': 547, 'new': 516, 'stay': 414, 'gained': 102, 'lost': 133} {'A': {'MM': 29, 'SH': 1, 'SM': 1}, 'B': {'SM': 7, 'SH': 13, 'MM': 8}}
+{'C2_per_target_mitm': {'total': 4657, 'secs_in_archive': 2.7058, 'ids': ['scored_0031', 'scored_0051', 'scored_0098', 'scored_0140', 'scored_0183', 'scored_0481', 'scored_0493', 'scored_0579', 'scored_0844', 'scored_0856', 'scored_0964', 'scored_1000'], 'seed': [201], 'replayed': 12}, 'J3_jimps_hybrid': {'total': 4108, 'secs_in_archive': 114.6737, 'ids': ['scored_0031', 'scored_0051', 'scored_0098', 'scored_0140', 'scored_0183', 'scored_0481', 'scored_0493', 'scored_0579', 'scored_0844', 'scored_0856', 'scored_0964', 'scored_1000'], 'seed': [501], 'replayed': 12}, 'A': 2453, 'B': 2733}
+{'A': 1, 'B': 6}
+VERIFIED puzzles=1000 score=134048 coverage=InitialAndWrites input_sha256=b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428 submission_sha256=4dbe15e21fb1a26e5e45c3e7dfa0d5b81029c3ce58d419a13cf1ff222cc45259
+family=unlabelled puzzles=1000 score=134048 lower_bound=26898
+
+Running retrospective
+{'raw_without': Counter({'ops': 50304, 'rows': 343, 'improved': 5, 'savings': 5}), 'pinned_without': Counter({'ops': 54515, 'rows': 363, 'improved': 5, 'savings': 5}), 'raw_with': Counter({'ops': 35333, 'rows': 149, 'improved': 2, 'savings': 2}), 'pinned_with': Counter({'ops': 31122, 'rows': 129, 'improved': 2, 'savings': 2})}
+scored_0087 independent 0 0 0 0
+scored_0182 shared 0 0 0 0
+scored_0466 mixed 0 0 0 0
+scored_0573 mixed 0 0 0 0
+scored_0682 independent 7 7 0 0
+scored_0796 independent 2 2 0 0
+scored_0895 multiplicative 0 0 0 0
+scored_0953 independent 0 0 0 0
+scored_0974 independent 0 0 0 0
+Running negative_controls
+{'bad_type_dict': 'accepted', 'bad_type_str': 'accepted', 'computed_common_helpers': [15], 'common_costs': {15: 8}, 'missing_puzzle_outside_two_families_accepted': True, 'flipped_header_checked_rows': 1000, 'rust_referee': {'exit': 1, 'message': 'Error: expected id,program header'}, 'single_changed_B_private_accepted': True, 'peak_bytes': 60022784}
+Audit complete 18550784
+

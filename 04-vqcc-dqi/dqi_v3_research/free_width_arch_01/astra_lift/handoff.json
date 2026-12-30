@@ -1,0 +1,84 @@
+{
+  "SPDX": "Apache-2.0",
+  "track": "astra_lift",
+  "input": "S[0..69] în GF(4096), momentele deplasate. Celula izolată primește A,B,U,V în ordinea crescătoare a puterilor lui X, cu gradele i,k,j date și 72 de cuvinte fizice.",
+  "output": "Pe cuvinte, (D,N) monic completat cu puteri ale lui X și inversa fără bandă. Celula (A,B,U,V) -> (B,A mod B,floor(A/B)*U+V,U).",
+  "compatible_with": [
+    "chair/lifting.py la tăietura 18 adaptivă, aceeași ieșire în z",
+    "chair/direct.py după schimbarea clasică a umplerii",
+    "Pentru #76 rămân de implementat umplerea, transformarea publică a lui N și scara"
+  ],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "O fuziune la nivel de cuvinte. Numai prima treaptă este măsurată pe porți cu grade fixe. Nicio estimare de economie globală.",
+  "verified": {
+    "words": {
+      "weighted": 102400,
+      "historical": 14,
+      "directed": 631,
+      "empty_no_progress": 154,
+      "errors": 0,
+      "weighted_cut17": 38,
+      "weighted_zero_Q0": 30,
+      "weighted_zero_X_constant": 26,
+      "weighted_jump2_steps": 429
+    },
+    "direct_mirror_DQ": {"normal_parent_degree":18,"inner_cut":9,"cases":2048,"errors":0},
+    "simultaneous_affine_readout": {
+      "fields": [
+        "D1[1..18]",
+        "Q1[0..17]",
+        "S[18..35]",
+        "S[36..69]"
+      ],
+      "rank": 1056,
+      "rows": 2048
+    },
+    "first_cell": {
+      "base_live": 864,
+      "clean_scratch": 42,
+      "peak_Q": 906,
+      "weighted_and_historical": 102414,
+      "synthetic": 896,
+      "masks_individually_checked": 22758768,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "h1": {
+        "forward_T": 1896,
+        "return_T": 1896,
+        "HMR_per_way": 108
+      },
+      "h2": {
+        "forward_T": 2190,
+        "return_T": 2190,
+        "HMR_per_way": 132
+      }
+    }
+  },
+  "projected": {
+    "Q_for_caps": 906,
+    "DN_exclusive_T": 173910.156419,
+    "normal_root_merge_one_way_T": 34002,
+    "after_root_merge_T": 105906.156419,
+    "normal_root_subtotal_2way_T": 178476,
+    "after_root_subtotal_T": -4565.843581,
+    "restricted_DP": {
+      "program": "normal merge cells, two separate D maps, leaves",
+      "cut": 11,
+      "roundtrip_T": 225076,
+      "margin_T": -51165.843581,
+      "global_bound": false
+    }
+  },
+  "missing": [
+    "Rutare coerentă a gradelor și a tăieturilor, inclusiv cazul fără progres",
+    "Eliminarea reversibilă a scării și a tuturor metadatelor",
+    "Involuția Möbius și arborele complet pe porți",
+    "Interfața fizică spre #76, HMR și contorizare integrală"
+  ],
+  "net_saving": null,
+  "build": false
+}

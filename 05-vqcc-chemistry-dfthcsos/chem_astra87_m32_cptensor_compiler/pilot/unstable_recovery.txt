@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Bounded coupled W and offset refit on the cold base's copy frame."""
+import numpy as np
+from scipy.linalg import solve
+I,J=np.tril_indices(76)
+SCALE=np.sqrt(1.+(I!=J))
+def packs(v):
+    return (v[:,:,I]*v[:,:,J])*SCALE
+def old_frame(q,e,w,o,dm,h0):
+    v=dm.reconstruct_u_vectors(q[76:]/64,e).reshape(*w.shape[:2],76)
+    x=w.transpose(0,2,1)@packs(v)
+    prim=h0[I,J]*SCALE-np.sum(o[:,:,None]*x,axis=(0,1))
+    return v,x,prim
+def rebase(v,w,o,h0,frame):
+    """Fit X to the original factors, then solve a constrained damped H1 fit.
+    Use the copy coordinates provided by the base throughout. No rank changes.
+    """
+    a,x0,t=frame
+    eye=np.eye(w.shape[1])
+    C=v@a.transpose(0,2,1)
+    G=(v@v.transpose(0,2,1))**2
+    # Conditional fixed-frame normal equations, ridge towards W0.
+    z=np.linalg.solve(G+.35*eye,(C*C)@w+.35*w)
+    w1=w+.35*(z-w)
+    x=(w1.transpose(0,2,1)@packs(v)).reshape(o.size,-1)
+    rhs=h0[I,J]*SCALE-t
+    initial=o.ravel()
+    mismatch=rhs-initial@x
+    gram=x@x.T
+    gram.flat[::len(gram)+1]+=.0004
+    def spectral(off):
+        p=h0.copy()
+        p[I,J]-=(off@x)/SCALE
+        p[J,I]=p[I,J]
+        d,V=np.linalg.eigh(p)
+        minus=V[:,d<0]
+        penalty=-2*d[d<0].sum()+.5*(off@off)
+        deriv=off+2*(x@((minus@minus.T)[I,J]*SCALE))
+        return penalty,deriv
+    orig=h0.copy()
+    orig[I,J]=t/SCALE
+    orig[J,I]=orig[I,J]
+    d=np.linalg.eigvalsh(orig)
+    tgt=-2*d[d<0].sum()+.5*initial@initial
+    val,grad=spectral(initial)
+    directions=solve(gram,np.stack([x@mismatch,grad],axis=1),assume_a='pos')
+    u,r=directions.T
+    shift=u-r*((grad@u+val-tgt)/(grad@r))
+    fac=min(1.,.04/max(np.linalg.norm(shift),1.e-30))
+    offset=initial+fac*shift
+    for _ in range(6):
+        val,grad=spectral(offset)
+        if abs(val-tgt)<1.e-11:break
+        offset=offset-r*((val-tgt)/(grad@r))
+    val,_=spectral(offset)
+    return w1,offset.reshape(o.shape),dict(frame_W_change=float(np.linalg.norm(w1-w)),offset_change=float(np.linalg.norm(offset-initial)),
+        gap_residual=float(val-tgt),h1_before=float(np.linalg.norm(mismatch)),h1_after=float(np.linalg.norm(rhs-offset@x)))

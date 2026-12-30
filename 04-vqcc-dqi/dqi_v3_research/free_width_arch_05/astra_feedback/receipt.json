@@ -1,0 +1,323 @@
+{
+  "VERIFIED": {
+    "scope": "DQI fixed RS. k=25,n=4. Split homogeneous transform D^-1 at 18, A at 25. Reversible 21-to-25 branch test with c21 supplied. A separate direct 18-word extension computes the real offset. Adjacent 25->26->27 feedback is word-only.",
+    "samples": {
+      "cohorts": {
+        "weighted": {
+          "rows": 102400,
+          "active21": 102293,
+          "active25": 101683,
+          "bypass25": 717,
+          "active26": 100865,
+          "active27": 99025
+        },
+        "historical": {
+          "rows": 14,
+          "active21": 14,
+          "active25": 14,
+          "bypass25": 0,
+          "active26": 14,
+          "active27": 14
+        },
+        "directed": {
+          "rows": 664,
+          "active21": 185,
+          "active25": 102,
+          "bypass25": 562,
+          "active26": 84,
+          "active27": 68
+        }
+      },
+      "rows": 103078,
+      "active": 101799,
+      "inactive": 1279,
+      "occupied_inactive": 1206,
+      "bypass_in_temporary_basis": 1063,
+      "nonzero_post_bias": 101799,
+      "hashes": {
+        "W": "dd471c9feae14f22e5fcd643be1d1b0d6e3af03e669c57aae1ce7c76fb6593e1",
+        "post_bias": "587f0d4c224e6876713684b315ab7ad29975ad8f5077adef3d249f0a9316ec71",
+        "V": "b92cb611b5ba704f86d52ad0804d5514445a16bbd2e6b059c73e7fc4a7238989",
+        "new_pair": "a9e013c6db2a77068d3d249c70889d9af7e0b3ad0e00c16d6150590d439a7f93",
+        "fused_carry": "5f6e42ea4fe00af59ff1352b30303b10da520e511e8adff116abc19ac5c06275",
+        "unaltered_inactive_T": "46906f8de3ed0a0e53aeb22994dc1151bbbdb0ed1910f6a7f330c2e5b9d76b3b",
+        "raw": "a6a97d073485e946165d98335e70b9619c20cf54a80c3c3611e09c7e810a27ce",
+        "pre": "d25440ad51da52ddc4b262b1456a2d3419b430eca4176e1def29bf23cc4b4bef",
+        "hom": "b0e125d177a7f6338d46593fbc54b13103089aff0ad88da507fdc7707e8eea69",
+        "Y": "969fe3d350d88df886b4d1cb96f90fe5415dfd2312bec8984d48be8117561249",
+        "carried": "97a8aaa04bd3592c27df8bc2fee0ef944ade93ebe9eeb341cd022c6881ce305a",
+        "enabled": "e8cd29100cff802189e22435533ebc87e422eb1f567b3c690c4279283e28348c",
+        "earlier": "b281e286c7813117b4fb1515087014007e18e3fd1271265563849e7e1d078f8c"
+      },
+      "word_mismatches": 0
+    },
+    "gates": {
+      "peak_Q": 889,
+      "rows": 103078,
+      "HMR": 20474,
+      "sign_lane_pairs": 2110418972,
+      "full_trace_T": 157420,
+      "control_from_given_c21": {
+        "generate": {
+          "T": 19808,
+          "HMR": 2987,
+          "pairs": 307893986,
+          "ops": {
+            "SWAP": 2018,
+            "X": 873,
+            "CCX": 19808,
+            "HMR": 2987,
+            "CZ_IF": 46523,
+            "CX": 1498242,
+            "Z_IF": 1440
+          }
+        },
+        "clear": {
+          "T": 19808,
+          "HMR": 2987,
+          "pairs": 307893986,
+          "ops": {
+            "SWAP": 2018,
+            "X": 873,
+            "CCX": 19808,
+            "HMR": 2987,
+            "CZ_IF": 46523,
+            "CX": 1498242,
+            "Z_IF": 1440
+          }
+        }
+      },
+      "circuits": {
+        "homogeneous": {
+          "forward": {
+            "D": {
+              "T": 246,
+              "HMR": 36,
+              "pairs": 3710808,
+              "ops": {
+                "CCX": 246,
+                "HMR": 36,
+                "CZ_IF": 36,
+                "CX": 6246
+              }
+            },
+            "rows": {
+              "T": 23091,
+              "HMR": 2709,
+              "pairs": 279238302,
+              "ops": {
+                "SWAP": 864,
+                "X": 150,
+                "CCX": 23091,
+                "HMR": 2709,
+                "CZ_IF": 28932,
+                "CX": 2246568,
+                "Z_IF": 795
+              }
+            },
+            "A": {
+              "T": 390,
+              "HMR": 60,
+              "pairs": 6184680,
+              "ops": {
+                "SWAP": 48,
+                "X": 4,
+                "CCX": 390,
+                "HMR": 60,
+                "CZ_IF": 1036,
+                "CX": 30490
+              }
+            },
+            "endpoint": {
+              "T": 12,
+              "HMR": 10,
+              "pairs": 1030780,
+              "ops": {
+                "SWAP": 1,
+                "X": 28,
+                "CCX": 12,
+                "HMR": 10,
+                "CZ_IF": 10,
+                "CX": 2
+              }
+            }
+          },
+          "reverse": {
+            "endpoint": {
+              "T": 12,
+              "HMR": 10,
+              "pairs": 1030780,
+              "ops": {
+                "SWAP": 1,
+                "X": 28,
+                "CCX": 12,
+                "HMR": 10,
+                "CZ_IF": 10,
+                "CX": 2
+              }
+            },
+            "A": {
+              "T": 390,
+              "HMR": 60,
+              "pairs": 6184680,
+              "ops": {
+                "SWAP": 48,
+                "X": 4,
+                "CCX": 390,
+                "HMR": 60,
+                "CZ_IF": 1036,
+                "CX": 30490
+              }
+            },
+            "rows": {
+              "T": 23121,
+              "HMR": 2721,
+              "pairs": 280475238,
+              "ops": {
+                "SWAP": 864,
+                "X": 150,
+                "CCX": 23121,
+                "HMR": 2721,
+                "CZ_IF": 28932,
+                "CX": 2246610,
+                "Z_IF": 765
+              }
+            },
+            "D": {
+              "T": 246,
+              "HMR": 36,
+              "pairs": 3710808,
+              "ops": {
+                "CCX": 246,
+                "HMR": 36,
+                "CZ_IF": 36,
+                "CX": 6246
+              }
+            }
+          },
+          "forward_T": 23739,
+          "return_T": 23769,
+          "sign_lane_pairs": 581566076
+        },
+        "with_offset": {
+          "forward": {
+            "rows": {
+              "T": 35115,
+              "HMR": 4413,
+              "pairs": 454883214,
+              "ops": {
+                "SWAP": 1488,
+                "X": 164,
+                "CCX": 35115,
+                "HMR": 4413,
+                "CZ_IF": 43568,
+                "CX": 3282204,
+                "Z_IF": 795
+              }
+            },
+            "endpoint": {
+              "T": 12,
+              "HMR": 10,
+              "pairs": 1030780,
+              "ops": {
+                "SWAP": 1,
+                "X": 28,
+                "CCX": 12,
+                "HMR": 10,
+                "CZ_IF": 10,
+                "CX": 2
+              }
+            }
+          },
+          "reverse": {
+            "endpoint": {
+              "T": 12,
+              "HMR": 10,
+              "pairs": 1030780,
+              "ops": {
+                "SWAP": 1,
+                "X": 28,
+                "CCX": 12,
+                "HMR": 10,
+                "CZ_IF": 10,
+                "CX": 2
+              }
+            },
+            "rows": {
+              "T": 35157,
+              "HMR": 4425,
+              "pairs": 456120150,
+              "ops": {
+                "SWAP": 1488,
+                "X": 164,
+                "CCX": 35157,
+                "HMR": 4425,
+                "CZ_IF": 43556,
+                "CX": 3282270,
+                "Z_IF": 765
+              }
+            }
+          },
+          "forward_T": 35127,
+          "return_T": 35169,
+          "sign_lane_pairs": 913064924
+        }
+      },
+      "homogeneous_only": {
+        "T": {
+          "forward": 636,
+          "reverse": 636
+        },
+        "CCX_each": 636,
+        "HMR_both": 192,
+        "sign_lane_pairs": 19790976,
+        "scratch_bits": 24,
+        "packet_bits": 12,
+        "occupied_words": 71,
+        "branch_bits": 1
+      },
+      "prefix_only_T": {
+        "forward": 23091,
+        "reverse": 23121
+      },
+      "direct_extension_increment_T": {
+        "forward": 12024,
+        "reverse": 12036
+      },
+      "measured_path_costs_for_post_translation_T": {
+        "forward": 58896,
+        "reverse": 58908
+      },
+      "value_errors": 0,
+      "phase_errors": 0,
+      "HMR_errors": 0,
+      "dirty_scratch": 0,
+      "inverse_errors": 0
+    },
+    "input_route_sha256": "cec931139f2cd927fe5c52f01f07fcee459b13fd34d6286b7968fcd923083c4c",
+    "script_sha256": "953b61d0509eda0034b2b3836b6a4c8ab584c83514db094b92d46798cac561b7"
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "complete_T": null,
+    "complete_Q": null,
+    "nominal_homogeneous_each_T": 660,
+    "measured_homogeneous_each_T": 636,
+    "local_difference_each_T": 24,
+    "nominal_join_each_T": 1271,
+    "remaining_if_common_control_each_T": 635,
+    "feedback": {
+      "T": null,
+      "Q": null,
+      "HMR": null,
+      "steps": [
+        25,
+        26,
+        27
+      ]
+    },
+    "scope": "No projection credits the expensive control, direct extension or word-only feedback against the compact tree."
+  }
+}

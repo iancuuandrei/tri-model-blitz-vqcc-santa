@@ -1,0 +1,117 @@
+{
+  "track": "astra_direct",
+  "scope": "7→9 pe traseul regulat cu bit furnizat. Din (A,B,T,c/A₀) la (D,Q,c/D₀) și înapoi. Cele 52 de cuvinte rămase și ramura oprită sunt păstrate.",
+  "verified": {
+    "rows": 103078,
+    "active": 102209,
+    "off": 869,
+    "A7_zero": 28,
+    "mismatches": 0,
+    "output_sha256": "cae2d3613b8d896f34e530db5b5552b90c6932a11f3df6663737f00f730a8b4b",
+    "word_totals": {
+      "folded": {
+        "forward": {
+          "M": 146,
+          "I": 9,
+          "S": 19,
+          "add": 504,
+          "const_mul": 271,
+          "mask12": 6
+        },
+        "backward": {
+          "M": 149,
+          "I": 8,
+          "S": 19,
+          "add": 452,
+          "const_mul": 227,
+          "mask12": 6
+        }
+      },
+      "with_E": {
+        "forward": {
+          "M": 157,
+          "I": 9,
+          "S": 20,
+          "add": 512,
+          "const_mul": 271,
+          "mask12": 6
+        },
+        "backward": {
+          "M": 160,
+          "I": 8,
+          "S": 20,
+          "add": 460,
+          "const_mul": 227,
+          "mask12": 6
+        }
+      }
+    },
+    "rank_samples": 3840,
+    "joint_independent_bits": 2028,
+    "gates": null,
+    "gate_T": null,
+    "HMR": null,
+    "phase": null,
+    "scratch": null,
+    "Q": null,
+    "global_Q": null,
+    "complete_T": null,
+    "new_score": null
+  },
+  "projected": {
+    "build": false,
+    "net_saving": null,
+    "target_internal_T_exclusive": 6120,
+    "max_products_at_42T_ignoring_all_else": 145,
+    "schedules": {
+      "folded": {
+        "roundtrip": {
+          "M": 295,
+          "I": 17,
+          "S": 38,
+          "add": 956,
+          "const_mul": 498,
+          "mask12": 12
+        },
+        "only_M_at_42T": 12390,
+        "M_and_masks_at_42T_12T": 12534
+      },
+      "with_E": {
+        "roundtrip": {
+          "M": 317,
+          "I": 17,
+          "S": 40,
+          "add": 972,
+          "const_mul": 498,
+          "mask12": 12
+        },
+        "only_M_at_42T": 13314,
+        "M_and_masks_at_42T_12T": 13458
+      }
+    },
+    "no_go_scope": "Model pe cuvinte cu operații afine binare, inversele din martor acordate gratuit și produse la 42 T. În cele două sensuri, 108 cuvinte independente din familia testată impun cel puțin 146 M, adică 6132 T. Limita nu se aplică porților arbitrare.",
+    "masks_only_at_12T_each": 144,
+    "no_build_reason": "Produsele singure depășesc pragul. Inversările nu au primit un tarif.",
+    "missing": [
+      "Un calcul care evită suficienți coeficienți independenți din martorul de rang.",
+      "Implementarea reversibilă a inversărilor și a registrelor temporare în limita de 889 Q.",
+      "Porțile, semnele HMR, faza, curățarea, controlul, salturile și integrarea globală."
+    ],
+    "gates": null,
+    "gate_T": null,
+    "HMR": null,
+    "phase": null,
+    "scratch": null,
+    "Q": null,
+    "global_Q": null,
+    "complete_T": null,
+    "new_score": null
+  },
+  "missing": [
+    "Un calcul care evită suficienți coeficienți independenți din martorul de rang.",
+    "Implementarea reversibilă a inversărilor și a registrelor temporare în limita de 889 Q.",
+    "Porțile, semnele HMR, faza, curățarea, controlul, salturile și integrarea globală."
+  ],
+  "build": false,
+  "net_saving": null
+}

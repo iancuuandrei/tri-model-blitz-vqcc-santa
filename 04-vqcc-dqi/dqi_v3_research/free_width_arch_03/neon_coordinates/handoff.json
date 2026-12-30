@@ -1,0 +1,134 @@
+{
+  "track": "neon_coordinates",
+  "input": "(D[1:m+1], Q[0:m], E[0:70-2m]) in 70 words (840 qubits) at cut m <= 18; gate prototypes operate on active branch m=18, t=5, s=0 with 1 supplied branch bit (841 live qubits).",
+  "output": "Word-level: final normalized (D_k, Q_k, 0) in 70 words matching canonical sweep SHA-256 and zero-tape reverse to cut and all 70 initial moments S. Gate prototypes: (A) Q[0:8] -> H_tilde[2:10] in place; (B) (D[1:19], Q[0:18]) -> (A[6:24], B[5:23]) in place via 5-factor unimodular SL_2.",
+  "compatible_with": [
+    "sweep",
+    "exchange",
+    "opening",
+    "bridge"
+  ],
+  "forward_T": {
+    "local_schur_encoder_m18_t5": 2730,
+    "sl2_5factor_high_rows_m18_t5": 9894
+  },
+  "return_T": {
+    "local_schur_encoder_m18_t5": 2730,
+    "sl2_5factor_high_rows_m18_t5": 9894
+  },
+  "peak_Q": {
+    "local_schur_encoder_m18_t5": 883,
+    "sl2_5factor_high_rows_m18_t5": 884
+  },
+  "HMR": {
+    "local_schur_encoder_m18_t5": {
+      "both_per_row": 1200,
+      "total_checked": 123693600
+    },
+    "sl2_5factor_high_rows_m18_t5": {
+      "both_per_row": 4364,
+      "total_checked": 449832392
+    }
+  },
+  "scope": "Two exact 70-word reversible dynamical coordinate families verified on all 102,400 weighted + 14 historical + 664 directed cases: (1) Frobenius-coupled Riccati pair (Psi_m, W_m) exact for m >= 17 (zero-tape inverse to cut and moments; m < 17 and multi-step t >= 2 blocking proved non-self-contained); (2) Local-Schur in-place bijection + Reversed-variable unimodular SL_2(F[[w]]) 5-factor high-row transfer exact on all 19 cuts and all jump sizes up to 35 (both forward and zero-tape reverse to cut and all 70 initial moments). Two isolated gate-level prototypes replayed in both senses on all 103,078 cases with exact values, external linear phase, every HMR sign and clean scratch (840 live data + 1 supplied branch bit included).",
+  "verified": {
+    "riccati_m_ge_17_rows": 102414,
+    "riccati_designed_m_lt_17_boundary": 339,
+    "sl2_all_103078_zero_tape_exact": true,
+    "sl2_plans_verified": [
+      "(23,27,30,32,34,35)",
+      "(24,30,35)",
+      "(27,35)"
+    ],
+    "affine_rank_dq_h_uv_t_80w": 948,
+    "affine_rank_dq_M5_t_79w": 948,
+    "affine_rank_da_ht_75w": 900,
+    "gate_local_schur_T": 2730,
+    "gate_sl2_5factor_T": 9894
+  },
+  "projected": {
+    "r2_baseline_best": {
+      "products_per_dir": 1217,
+      "both_dir_T": 102228,
+      "cuts": [
+        23,
+        27,
+        30,
+        33,
+        35
+      ],
+      "whole_B_q889": 310.702673,
+      "margin_300_T": -11367.946,
+      "margin_290_T": -21989.541
+    },
+    "local_schur_sl2_rank_E_best": {
+      "products_per_dir": 919,
+      "both_dir_T": 77196,
+      "cuts": [
+        24,
+        30,
+        35
+      ],
+      "whole_B_q889": 287.135591,
+      "margin_300_T": 13664.054,
+      "margin_290_T": 3042.459
+    },
+    "local_schur_sl2_rank_W_best": {
+      "products_per_dir": 960,
+      "both_dir_T": 80640,
+      "cuts": [
+        24,
+        30,
+        35
+      ],
+      "whole_B_q889": 290.378042,
+      "margin_300_T": 10220.054,
+      "margin_290_T": -401.541
+    },
+    "inplace_E_no_carry_tax_best": {
+      "products_per_dir": 1764,
+      "both_dir_T": 148176,
+      "cuts": [
+        24,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "whole_B_q889": 353.961711,
+      "margin_300_T": -57315.946,
+      "margin_290_T": -67937.541
+    },
+    "inplace_W_no_carry_tax_best": {
+      "products_per_dir": 1781,
+      "both_dir_T": 149604,
+      "cuts": [
+        23,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "whole_B_q889": 355.306142,
+      "margin_300_T": -58743.946,
+      "margin_290_T": -69365.541
+    },
+    "riccati_without_exit_pade_T": 300048
+  },
+  "missing": [
+    "Coherent local (H, H_tilde) Schur circuit producing M_t in place without temporary buffer exceeding 49 ancilla qubits (4 words + 1 bit).",
+    "In-place 70-word storage of 4-entry M_t alongside (D, Q, T) (affine rank witness = 948 > 840 bits for m=18, t=5).",
+    "In-place tail-carry floor(A H / z^(2t))/D decoupling without simultaneous access to overwritten H, D, A (affine rank witness = 900..960 > 840 bits).",
+    "Low-row completion A[1:t+1], B[0:t] and uncomputation of M_t from (A, B) at gate level.",
+    "Coherent jump-size / cut selection, non-ordinary branches (s > 0, short advance, m <= 17), and final Q -> N conversion."
+  ],
+  "net_saving": null,
+  "build": false
+}

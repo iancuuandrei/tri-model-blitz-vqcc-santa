@@ -1,0 +1,39 @@
+{
+  "discovery_id": "D-CHEM-0007",
+  "title": "Joint 127! Within-Rho Row Permutation & Free-Anchor Chain Code (#82/#85)",
+  "source_run": "Astra #82 / Astra #85",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Permuting rows inside each rho (and 76 one-body rows) aligns similar angles into M=16 banks at 0.000 mHa cost.",
+  "mechanism": "Exact row permutation symmetry + free anchor B_t(l)=A(l)^c_t^F(l)V_tP slashes local mismatch H by 83-93% up to 11 locks.",
+  "component": "table_code",
+  "requires": [],
+  "provides": [
+    "within_rho_bank_clustering",
+    "free_anchor_chain"
+  ],
+  "incompatible_with": [
+    "zero_word_CB_equals_0"
+  ],
+  "relaxes_assumptions": [
+    "arbitrary_row_order_inside_rho"
+  ],
+  "resource_delta": {
+    "local_H_mismatch_pct": -90.0,
+    "e2_mHa": 0.0
+  },
+  "assumptions": [
+    "must_carry_W_with_permutation"
+  ],
+  "evidence": [
+    "Verified in #82 (183 CCX 1-lock PASS) and #85 (2-lock 183 CCX PASS, 149 CCX L=6 PASS)"
+  ],
+  "counterexamples": [
+    "Single frozen permutation cannot rescue 4+ frozen locks without prefix/GPU retraining (#85, #88)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra85_omega_coupled_cotrain/omega_cotrain85.zip",
+  "reproduction_command": "See chem_astra85_omega_coupled_cotrain/OMEGA_COTRAIN_REPORT.md",
+  "unresolved_questions": [
+    "Joint evolution of pi during continuous GPU training"
+  ]
+}

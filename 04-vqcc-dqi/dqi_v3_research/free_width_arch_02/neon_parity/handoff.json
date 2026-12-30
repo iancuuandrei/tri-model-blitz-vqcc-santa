@@ -1,0 +1,138 @@
+{
+  "HMR": null,
+  "build": false,
+  "compatible_with": [
+    "free_width_arch_02/shared.py normal z chart (zero high padding)",
+    "free_width_arch_01/chair/lifting.py and align.py 70-word frame"
+  ],
+  "forward_T": null,
+  "input": "(D=D1 with D(0)=1 implicit [m words], Q=Q1 [m words], E [2r words]; total 70 words = 840 qubits; r=35-m)",
+  "missing": [
+    "Coherent cut/jump routing and variable-depth recursion control for K_BM",
+    "Full gate-level right-child solver without storing Omega (blocked by 1020/1020 affine rank for simultaneous (D,Q,W,Omega))",
+    "End-to-end front S<->(D,N), squarefree padding, and S3/K76 integration"
+  ],
+  "net_saving": null,
+  "output": "Word-level full solver K_BM: normalized (u=N2, v=D2) and merged (N, A) with history-free inverse; Gate G1: (D, Q, W=D*e1, Omega); Gate G2: (Cartier(W2), Omega2, R2_hi)",
+  "peak_Q": null,
+  "projected": {
+    "best_stored_BM_Q889_1150": {
+      "Q": 1099,
+      "cap_300B_T": -12393.523641,
+      "excess_over_300B_T": 116941.523641,
+      "mode": "refresh",
+      "right_muls": 975,
+      "sp_after_root_omega": 6,
+      "spare_words": 21,
+      "tail_and_right_T": 104548,
+      "top_k": 13,
+      "whole_B": 468.256116825
+    },
+    "g1_alone_Q1056_excess_over_300B_tail_and_R_T": 16403.175569,
+    "unphysical_word_opt_BM_Q889": {
+      "cap_290B_T": 68898.458979,
+      "cap_300B_T": 79520.054259,
+      "caveat": "Unphysical lower bound: omits 15-word root Omega storage, child Omega2 storage, uncomputation, and jump/control routing; actual Q >= 1080.",
+      "excess_over_290B_T": 4821.541021,
+      "right_muls_one_way": 608,
+      "tail_and_right_T": 73720,
+      "top_k": 10,
+      "whole_B_if_unphysical_Q889": 294.539375578
+    }
+  },
+  "return_T": null,
+  "scope": "Complete word-level K_BM (0 errors on 102,400 weighted + 14 historical + 631 directed; unimplemented coherent jump/recursion controls => full-solver quantum T/Q/HMR marked null). Gate-verified hardest primitives only: G1_m18 (fwd=11088T, rev=8568T, both=19656T, peak=1056Q, HMR_both=5004), G1_m17 (fwd=11802T, rev=9072T, both=20874T, peak=1068Q, HMR_both=5412), G2_r8 (fwd=2058T, rev=2058T, both=4116T, peak=876Q, HMR_both=984), G2_r9 (fwd=2478T, rev=2478T, both=4956T, peak=876Q, HMR_both=1200).",
+  "track": "neon_parity",
+  "verified": {
+    "binary_affine_rank_DWQOmega": 1020,
+    "bm_recursion_R2_unit_checks": 1396979,
+    "cartier_theorem_1_and_1B_verified": true,
+    "gate_G1_m17": {
+      "HMR_both": 5412,
+      "HMR_forward": 2856,
+      "aux_Q": 228,
+      "base_live_Q": 840,
+      "both_ways_T": 20874,
+      "forward_T": 11802,
+      "forward_muls": {
+        "mulD": 150,
+        "omega": 65,
+        "stage1": 66,
+        "total": 281
+      },
+      "m": 17,
+      "omega_words": 16,
+      "peak_Q": 1068,
+      "r": 18,
+      "return_T": 9072,
+      "return_muls": {
+        "divD": 150,
+        "omega_hmr_erase": 0,
+        "stage1_inv": 66,
+        "total": 216
+      }
+    },
+    "gate_G1_m18": {
+      "HMR_both": 5004,
+      "HMR_forward": 2628,
+      "aux_Q": 216,
+      "base_live_Q": 840,
+      "both_ways_T": 19656,
+      "forward_T": 11088,
+      "forward_muls": {
+        "mulD": 141,
+        "omega": 60,
+        "stage1": 63,
+        "total": 264
+      },
+      "m": 18,
+      "omega_words": 15,
+      "peak_Q": 1056,
+      "r": 17,
+      "return_T": 8568,
+      "return_muls": {
+        "divD": 141,
+        "omega_hmr_erase": 0,
+        "stage1_inv": 63,
+        "total": 204
+      }
+    },
+    "gate_G2_r8": {
+      "HMR_both": 984,
+      "HMR_forward": 492,
+      "L2": 16,
+      "active_words": 31,
+      "aux_Q": 36,
+      "base_live_Q": 840,
+      "both_ways_T": 4116,
+      "forward_T": 2058,
+      "muls_per_way": 49,
+      "peak_Q": 876,
+      "r2": 8,
+      "return_T": 2058,
+      "tri_L2_ref": 49
+    },
+    "gate_G2_r9": {
+      "HMR_both": 1200,
+      "HMR_forward": 600,
+      "L2": 18,
+      "active_words": 35,
+      "aux_Q": 36,
+      "base_live_Q": 840,
+      "both_ways_T": 4956,
+      "forward_T": 2478,
+      "muls_per_way": 59,
+      "peak_Q": 876,
+      "r2": 9,
+      "return_T": 2478,
+      "tri_L2_ref": 59
+    },
+    "total_hmr_checked_lanes": 612697908,
+    "word_cohorts": {
+      "directed": 631,
+      "errors": 0,
+      "historical": 14,
+      "weighted": 102400
+    }
+  }
+}

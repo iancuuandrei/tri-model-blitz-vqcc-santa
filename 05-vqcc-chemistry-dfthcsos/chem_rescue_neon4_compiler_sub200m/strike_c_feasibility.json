@@ -1,0 +1,515 @@
+{
+  "lambda_eff_148": 46.940550616777564,
+  "lambda_eff_universal_floor": 46.78617959252637,
+  "nearest_round_ab_m20": {
+    "b14_delta_m20_nearest_round": {
+      "delta_H2_frob_mHa": 189.745,
+      "tick_rms": 1.0562
+    },
+    "b14_planted_m20_nearest_round": {
+      "delta_H2_frob_mHa": 163.323,
+      "tick_rms": 1.0568
+    },
+    "ratio_planted_over_delta": 0.8607
+  },
+  "short_shapes_64shot_verified": {
+    "10/111/43": {
+      "B0_car5": {
+        "ccx": 251.0,
+        "Q": 128,
+        "mut": 11,
+        "obs": 251.0
+      },
+      "B1_dense_car5": {
+        "ccx": 246.0,
+        "Q": 128,
+        "mut": 11,
+        "obs": 246.0
+      },
+      "car5_Planted_L15_m20": {
+        "ccx": 197.0,
+        "Q": 102,
+        "mut": 11,
+        "obs": 197.0,
+        "planted": 15
+      },
+      "car5_Planted_L15_m16": {
+        "ccx": 167.0,
+        "Q": 100,
+        "mut": 11,
+        "obs": 167.0,
+        "planted": 19
+      },
+      "car5_Planted_L12_m16": {
+        "ccx": 141.0,
+        "Q": 98,
+        "mut": 11,
+        "obs": 141.0,
+        "planted": 19
+      }
+    },
+    "9/127/45": {
+      "B0_car5": {
+        "ccx": 256.0,
+        "Q": 128,
+        "mut": 11,
+        "obs": 256.0
+      },
+      "B1_dense_car5": {
+        "ccx": 246.0,
+        "Q": 128,
+        "mut": 11,
+        "obs": 246.0
+      },
+      "car5_Planted_L15_m20": {
+        "ccx": 200.0,
+        "Q": 105,
+        "mut": 11,
+        "obs": 200.0,
+        "planted": 15
+      },
+      "car5_Planted_L15_m16": {
+        "ccx": 170.0,
+        "Q": 103,
+        "mut": 11,
+        "obs": 170.0,
+        "planted": 19
+      },
+      "car5_Planted_L12_m16": {
+        "ccx": 144.0,
+        "Q": 101,
+        "mut": 11,
+        "obs": 144.0,
+        "planted": 19
+      }
+    }
+  },
+  "feasibility_matrix": [
+    {
+      "shape": "11/127/35",
+      "A": 1473,
+      "Q": 405,
+      "T_nl": 6245,
+      "chem_status": "CERTIFIED (#148: 19.99/19.97 mHa, 255.45M)",
+      "unit_ccx": {
+        "B0": 278.0,
+        "B1": 270.0,
+        "m20_delta": 225.0,
+        "m20_car5_pl": 217.0,
+        "m16_car5_pl": 185.0,
+        "l12_delta": 176.0,
+        "l12_car5_pl": 162.0
+      },
+      "budgets": {
+        "max_P_243M73": 3287.8,
+        "max_P_230M": 2926.7,
+        "max_P_200M": 2137.6,
+        "max_P_200M_at_lam_floor": 2155.0,
+        "avg_loader_for_200M": 142.5
+      },
+      "floors_unconstrained": {
+        "unbounded_xor_pass": 2775,
+        "unbounded_xor_score_M": 224.234,
+        "q128_xor_b0": 233,
+        "q128_xor_b1": 222,
+        "q128_xor_pass": 3341,
+        "q128_xor_score_M": 245.754
+      },
+      "recipes": {
+        "all_dense": {
+          "P": 4058.0,
+          "score_M": 273.016
+        },
+        "mix_148_7f": {
+          "P": 3596.0,
+          "score_M": 255.45
+        },
+        "mix_148_7f_planted": {
+          "P": 3522.0,
+          "score_M": 252.636
+        },
+        "aggressive_pureL15_11f_planted": {
+          "P": 3283.0,
+          "score_M": 243.549
+        },
+        "extreme_all14_L12_planted": {
+          "P": 2546.0,
+          "score_M": 215.527
+        }
+      }
+    },
+    {
+      "shape": "12/111/35",
+      "A": 1408,
+      "Q": 405,
+      "T_nl": 6100,
+      "chem_status": "OPEN (A=1408, #143 verified prices)",
+      "unit_ccx": {
+        "B0": 273.0,
+        "B1": 262.0,
+        "m20_delta": 221.0,
+        "m20_car5_pl": 211.0,
+        "m16_car5_pl": 179.0,
+        "l12_delta": 169.0,
+        "l12_car5_pl": 156.0
+      },
+      "budgets": {
+        "max_P_243M73": 3360.3,
+        "max_P_230M": 2999.2,
+        "max_P_200M": 2210.1,
+        "max_P_200M_at_lam_floor": 2227.5,
+        "avg_loader_for_200M": 147.3
+      },
+      "floors_unconstrained": {
+        "unbounded_xor_pass": 2700,
+        "unbounded_xor_score_M": 218.626,
+        "q128_xor_b0": 224,
+        "q128_xor_b1": 214,
+        "q128_xor_pass": 3220,
+        "q128_xor_score_M": 238.397
+      },
+      "recipes": {
+        "all_dense": {
+          "P": 3941.0,
+          "score_M": 265.811
+        },
+        "mix_148_7f": {
+          "P": 3498.0,
+          "score_M": 248.967
+        },
+        "mix_148_7f_planted": {
+          "P": 3419.0,
+          "score_M": 245.963
+        },
+        "aggressive_pureL15_11f_planted": {
+          "P": 3188.0,
+          "score_M": 237.18
+        },
+        "extreme_all14_L12_planted": {
+          "P": 2457.0,
+          "score_M": 209.386
+        }
+      }
+    },
+    {
+      "shape": "13/95/33",
+      "A": 1311,
+      "Q": 405,
+      "T_nl": 5711,
+      "chem_status": "OPEN (A=1311, #143 verified prices)",
+      "unit_ccx": {
+        "B0": 262.0,
+        "B1": 252.0,
+        "m20_delta": 215.0,
+        "m20_car5_pl": 205.0,
+        "m16_car5_pl": 173.0,
+        "l12_delta": 163.0,
+        "l12_car5_pl": 150.0
+      },
+      "budgets": {
+        "max_P_243M73": 3554.8,
+        "max_P_230M": 3193.7,
+        "max_P_200M": 2404.6,
+        "max_P_200M_at_lam_floor": 2422.0,
+        "avg_loader_for_200M": 160.3
+      },
+      "floors_unconstrained": {
+        "unbounded_xor_pass": 2595,
+        "unbounded_xor_score_M": 207.238,
+        "q128_xor_b0": 211,
+        "q128_xor_b1": 201,
+        "q128_xor_pass": 3025,
+        "q128_xor_score_M": 223.587
+      },
+      "recipes": {
+        "all_dense": {
+          "P": 3790.0,
+          "score_M": 252.674
+        },
+        "mix_148_7f": {
+          "P": 3375.0,
+          "score_M": 236.895
+        },
+        "mix_148_7f_planted": {
+          "P": 3296.0,
+          "score_M": 233.891
+        },
+        "aggressive_pureL15_11f_planted": {
+          "P": 3081.0,
+          "score_M": 225.717
+        },
+        "extreme_all14_L12_planted": {
+          "P": 2362.0,
+          "score_M": 198.379
+        }
+      }
+    },
+    {
+      "shape": "15/95/29",
+      "A": 1501,
+      "Q": 405,
+      "T_nl": 5751,
+      "chem_status": "OPEN (A=1501, #143 verified prices)",
+      "unit_ccx": {
+        "B0": 288.0,
+        "B1": 278.0,
+        "m20_delta": 238.0,
+        "m20_car5_pl": 228.0,
+        "m16_car5_pl": 196.0,
+        "l12_delta": 183.0,
+        "l12_car5_pl": 170.0
+      },
+      "budgets": {
+        "max_P_243M73": 3534.8,
+        "max_P_230M": 3173.7,
+        "max_P_200M": 2384.6,
+        "max_P_200M_at_lam_floor": 2402.0,
+        "avg_loader_for_200M": 159.0
+      },
+      "floors_unconstrained": {
+        "unbounded_xor_pass": 2805,
+        "unbounded_xor_score_M": 215.983,
+        "q128_xor_b0": 237,
+        "q128_xor_b1": 226,
+        "q128_xor_pass": 3401,
+        "q128_xor_score_M": 238.644
+      },
+      "recipes": {
+        "all_dense": {
+          "P": 4180.0,
+          "score_M": 268.263
+        },
+        "mix_148_7f": {
+          "P": 3735.0,
+          "score_M": 251.343
+        },
+        "mix_148_7f_planted": {
+          "P": 3656.0,
+          "score_M": 248.34
+        },
+        "aggressive_pureL15_11f_planted": {
+          "P": 3438.0,
+          "score_M": 240.051
+        },
+        "extreme_all14_L12_planted": {
+          "P": 2668.0,
+          "score_M": 210.774
+        }
+      }
+    },
+    {
+      "shape": "10/111/43",
+      "A": 1186,
+      "Q": 405,
+      "T_nl": 6179,
+      "chem_status": "UNPROVEN / HIGH-TAX (A=1186, 1110 2b rows < 1143)",
+      "unit_ccx": {
+        "B0": 251.0,
+        "B1": 246.0,
+        "m20_delta": 207.0,
+        "m20_car5_pl": 197.0,
+        "m16_car5_pl": 167.0,
+        "l12_delta": 155.0,
+        "l12_car5_pl": 141.0
+      },
+      "budgets": {
+        "max_P_243M73": 3320.8,
+        "max_P_230M": 2959.7,
+        "max_P_200M": 2170.6,
+        "max_P_200M_at_lam_floor": 2188.0,
+        "avg_loader_for_200M": 144.7
+      },
+      "floors_unconstrained": {
+        "unbounded_xor_pass": 2460,
+        "unbounded_xor_score_M": 211.002,
+        "q128_xor_b0": 194,
+        "q128_xor_b1": 185,
+        "q128_xor_pass": 2784,
+        "q128_xor_score_M": 223.321
+      },
+      "recipes": {
+        "all_dense": {
+          "P": 3695.0,
+          "score_M": 257.959
+        },
+        "mix_148_7f": {
+          "P": 3266.0,
+          "score_M": 241.648
+        },
+        "mix_148_7f_planted": {
+          "P": 3184.0,
+          "score_M": 238.53
+        },
+        "aggressive_pureL15_11f_planted": {
+          "P": 2976.0,
+          "score_M": 230.622
+        },
+        "extreme_all14_L12_planted": {
+          "P": 2225.0,
+          "score_M": 202.067
+        }
+      }
+    },
+    {
+      "shape": "9/127/45",
+      "A": 1219,
+      "Q": 405,
+      "T_nl": 6422,
+      "chem_status": "HARD LOCK GAP (A=1219; clean-room e2=21.9 mHa, needs lock breakthrough)",
+      "unit_ccx": {
+        "B0": 256.0,
+        "B1": 246.0,
+        "m20_delta": 210.0,
+        "m20_car5_pl": 200.0,
+        "m16_car5_pl": 170.0,
+        "l12_delta": 158.0,
+        "l12_car5_pl": 144.0
+      },
+      "budgets": {
+        "max_P_243M73": 3199.3,
+        "max_P_230M": 2838.2,
+        "max_P_200M": 2049.1,
+        "max_P_200M_at_lam_floor": 2066.5,
+        "avg_loader_for_200M": 136.6
+      },
+      "floors_unconstrained": {
+        "unbounded_xor_pass": 2490,
+        "unbounded_xor_score_M": 216.763,
+        "q128_xor_b0": 199,
+        "q128_xor_b1": 189,
+        "q128_xor_pass": 2845,
+        "q128_xor_score_M": 230.26
+      },
+      "recipes": {
+        "all_dense": {
+          "P": 3700.0,
+          "score_M": 262.769
+        },
+        "mix_148_7f": {
+          "P": 3292.0,
+          "score_M": 247.256
+        },
+        "mix_148_7f_planted": {
+          "P": 3210.0,
+          "score_M": 244.138
+        },
+        "aggressive_pureL15_11f_planted": {
+          "P": 3014.0,
+          "score_M": 236.686
+        },
+        "extreme_all14_L12_planted": {
+          "P": 2272.0,
+          "score_M": 208.474
+        }
+      }
+    },
+    {
+      "shape": "24/63/24",
+      "A": 1588,
+      "Q": 390,
+      "T_nl": 5462,
+      "chem_status": "HARD CHEM (A=1588; 24/63/26 failed e2 in D-CHEM-0039)",
+      "unit_ccx": {
+        "B0": 298.5,
+        "B1": 297.5,
+        "m20_delta": 258.0,
+        "m20_car5_pl": 232.0,
+        "m16_car5_pl": 197.0,
+        "l12_delta": 198.0,
+        "l12_car5_pl": 184.0
+      },
+      "budgets": {
+        "max_P_243M73": 3925.8,
+        "max_P_230M": 3550.8,
+        "max_P_200M": 2731.4,
+        "max_P_200M_at_lam_floor": 2749.5,
+        "avg_loader_for_200M": 182.1
+      },
+      "floors_unconstrained": {
+        "unbounded_xor_pass": 2895,
+        "unbounded_xor_score_M": 205.988,
+        "q128_xor_b0": 249,
+        "q128_xor_b1": 238,
+        "q128_xor_pass": 3581,
+        "q128_xor_score_M": 231.105
+      },
+      "recipes": {
+        "all_dense": {
+          "P": 4463.5,
+          "score_M": 263.417
+        },
+        "mix_148_7f": {
+          "P": 4007.0,
+          "score_M": 246.703
+        },
+        "mix_148_7f_planted": {
+          "P": 3861.0,
+          "score_M": 241.357
+        },
+        "aggressive_pureL15_11f_planted": {
+          "P": 3533.0,
+          "score_M": 229.348
+        },
+        "extreme_all14_L12_planted": {
+          "P": 2874.5,
+          "score_M": 205.238
+        }
+      }
+    },
+    {
+      "shape": "26/63/20",
+      "A": 1714,
+      "Q": 390,
+      "T_nl": 5209,
+      "chem_status": "HARD CHEM (A=1714; C=20 below 24 copy-rank floor)",
+      "unit_ccx": {
+        "B0": 371.0,
+        "B1": 371.0,
+        "m20_delta": 283.0,
+        "m20_car5_pl": 273.0,
+        "m16_car5_pl": 230.0,
+        "l12_delta": 214.0,
+        "l12_car5_pl": 200.0
+      },
+      "budgets": {
+        "max_P_243M73": 4052.3,
+        "max_P_230M": 3677.3,
+        "max_P_200M": 2857.9,
+        "max_P_200M_at_lam_floor": 2876.0,
+        "avg_loader_for_200M": 190.5
+      },
+      "floors_unconstrained": {
+        "unbounded_xor_pass": 3030,
+        "unbounded_xor_score_M": 206.299,
+        "q128_xor_b0": 266,
+        "q128_xor_b1": 254,
+        "q128_xor_pass": 3822,
+        "q128_xor_score_M": 235.297
+      },
+      "recipes": {
+        "all_dense": {
+          "P": 5565.0,
+          "score_M": 299.115
+        },
+        "mix_148_7f": {
+          "P": 4742.0,
+          "score_M": 268.982
+        },
+        "mix_148_7f_planted": {
+          "P": 4660.0,
+          "score_M": 265.98
+        },
+        "aggressive_pureL15_11f_planted": {
+          "P": 4229.0,
+          "score_M": 250.199
+        },
+        "extreme_all14_L12_planted": {
+          "P": 3171.0,
+          "score_M": 211.462
+        }
+      }
+    }
+  ],
+  "seconds": 162.22,
+  "peak_rss_mb": 165.32
+}

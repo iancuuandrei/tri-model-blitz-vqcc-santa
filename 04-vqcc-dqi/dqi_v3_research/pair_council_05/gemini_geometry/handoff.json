@@ -1,0 +1,85 @@
+{
+  "track": "gemini_geometry",
+  "input": {
+    "field": "GF(2^12) mod 0x1053",
+    "state": "(D_r, u, v) with r nonleading coeffs of monic split D_r(X) = X^(r-k)*prod(X+x_i), 24 target bits (u, v), 12 clean extra bits at r=35,33,31 (Q=876), 420 idle spectator wires S_0..S_34",
+    "bounded_class_input": "Optionally an h-bit quantum prefix c_hi identifying an affine flat c_hi + V_4 (size 16, line of AG(3,16)) containing (a, b)"
+  },
+  "output": {
+    "full_selector": "Excluded for non-adaptive CGT / mod-2 incidence / low-degree pool tests; full-field 12-clean-bit streaming Chien scan feasible at Q=876 but ~380835 T/call (92x over budget)",
+    "constructive_primitives": {
+      "controlled_taylor_shift": "(D_r(X), c) -> (D_r(X + c*delta), c) in-place, 0 ancillas, 6(r-1) T/bit (204 T/bit at r=35)",
+      "streaming_point_zero_oracle": "(D_35, target) -> (D_35, target ^ [D_35(alpha)==0]) in 11 T, 11 clean bits (Q=875), 0 dirty qubits",
+      "window16_V4_selector": "(D_35, u, v) -> (D_35, u^a, v^b) involutive XOR in AB layout for a,b in V_4={0..15}, exact restore on all inputs, 856 T fwd / 856 T inv, Q=876, 12 clean bits, 0 dirty qubits"
+    }
+  },
+  "identity": {
+    "artin_schreier_involution": "With Y=X/delta and Z=Y^2+Y invariant under Y->Y+1, D_r(delta*Y)/delta^r = Y^r + sum_{m=0}^M alpha_m Z^m + Y*sum_{m=0}^{M-1} beta_m Z^m maps under Y->Y+c to alpha_m ^= c*beta_m (6(r-1) CCX, optimal = rank_{F2}(L_delta+I)) plus 0-T GF(2) affine CX.",
+    "ordered_min_finding_recursion": "Right-r-disjunct min-finding matrices satisfy T_ord(n,r) <= min_k (sum_{s=s0}^k binom(n,s) + 1_{n>=rk+1}(1 + T_ord(n-rk-1, r-1, nonempty))), forcing n >= 479 tests at r=35, N=4096.",
+    "projective_line_degree_bound": "Restricting F(D_r) to the affine line D_r(z)=(X+z)*prod_{i=2}^r(X+x_i) in AG(r,4096) proves deg_{F4096}(F) >= |P| for every pool P with 1 <= |P| <= 4096-r (2048 on V_11, 17.5x over R4's 117)."
+  },
+  "needs": [
+    "Stage-1 coherent coarse flat locator (e.g., 8-bit prefix c_hi of (a,b) in <= 12 clean bits) OR a non-D_r-only amortized/reordered architecture",
+    "Reversible H and H^{-1} mapping S_35..S_69 <-> D_35 within the joint <132622.43 T (SP) / <134442.43 T (AB) budget at Q=876"
+  ],
+  "provides": [
+    "VERIFIED zero-ancilla Artin-Schreier controlled Taylor shift (204 T/bit at r=35, 1824 T/bit summed over all 16 levels r=5..35, 816 T for 4-bit GROUP16 shift on 102440 cases, Q=840)",
+    "VERIFIED 11-T streaming point-zero oracle [D_35(alpha)==0] in 11 clean bits (Q=875, 0 dirty qubits, 102440 cases)",
+    "VERIFIED 856-T forward/inverse involutive AB-layout selector for the 16-point 4-flat V_4 (line of AG(3,16)) in 12 clean bits (Q=876, 0 dirty qubits, 10405 cases, 17064200 HMR lanes checked, 0 errors)",
+    "VERIFIED exact exclusions & reproducible witnesses: ordered min-finding CGT LB >= 479 tests, Brouwer-Schrijver blocking sets in AG(12,2)/AG(6,4)/AG(4,8), BRS affine-multiple phase transition at r<=11 vs r>=13, AG(12,2) 6-flat codim<=5 witness, AG(2,64) 66-pt hyperoval witness (all 4160 lines), AG(3,16) 18-pt hyperoval witness (all 4368 planes), projective-line deg_{F4096} >= |P| bound, odd-pool RM deg=12 barrier, and 2-root F2 deg>=6 on even affine flats"
+  ],
+  "evidence": {
+    "status": "VERIFIED_LOCAL_GATES_AND_WITNESSES",
+    "runner": "python -I -B ..\\guard.py check.py",
+    "exit_code": 0,
+    "peak_rss_bytes": 100216832,
+    "time_s": 29.432,
+    "cohort_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "shift_4bit_cases": 102440,
+    "oracle_11T_cases": 102440,
+    "window16_cases": 10405,
+    "window16_hmr_lanes_checked": 17064200,
+    "errors": 0,
+    "submission_eligible": false
+  },
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": 876,
+  "assumptions": [
+    "T_forward and T_inverse are null for the full general degree-35 selector because Stage-1 coarse localization (or global amortization) and H/H^{-1} remain unimplemented.",
+    "Constructive verified component costs: Artin-Schreier controlled shift = 204 T/bit at r=35 (816 T for 4-bit shift, 0 ancillas, Q=840); streaming point-zero oracle = 11 T (Q=875); V_4 16-point windowed selector = 856 T fwd / 856 T inv (Q=876, 12 clean bits, 0 dirty qubits).",
+    "Projected Stage-2 combined cost (8-bit shift + V_4 select + 8-bit unshift) = 4120 T one-way at r=35 assuming Stage-1 provides c_hi with a,b in c_hi + V_4.",
+    "Projected full-field 4096-point streaming Chien selector in 12 clean bits (6-bit counter) = ~380835 T one-way per call (excluded from <290B budget).",
+    "Global budget projections use R0 = 1.1912604648115832 and verified R4 partial totals SP=184614 T, AB=182794 T at Q=876."
+  ],
+  "files": [
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\pair_council_05\\gemini_geometry\\REPORT.md",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\pair_council_05\\gemini_geometry\\check.py",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\pair_council_05\\gemini_geometry\\receipt.json",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\pair_council_05\\gemini_geometry\\handoff.json"
+  ],
+  "sources": [
+    {"citation": "Kautz & Singleton (1964), Nonrandom binary superimposed codes, IEEE Trans. Inf. Theory 10(4):363-377", "url": "https://doi.org/10.1109/TIT.1964.1053689"},
+    {"citation": "D'yachkov & Rykov (1982), Bounds on the length of disjunctive codes, Probl. Peredachi Inf. 18(3):7-13", "url": "https://www.mathnet.ru/eng/ppi1232"},
+    {"citation": "Erdos, Frankl & Furedi (1985), Families of finite sets in which no set is covered by the union of r others, Israel J. Math. 51:79-89", "url": "https://doi.org/10.1007/BF02772959"},
+    {"citation": "Furedi (1996), On r-cover-free families, JCTA 73(1):172-173", "url": "https://doi.org/10.1016/0097-3165(95)90048-9"},
+    {"citation": "Macula (1996), A simple construction of d-disjunct matrices with certain constant weights, Discrete Math. 162:311-312", "url": "https://doi.org/10.1016/0012-365X(95)00296-9"},
+    {"citation": "Ngo & Du (2002), New constructions of non-adaptive and error-tolerance pooling designs, Discrete Math. 243:161-170", "url": "https://doi.org/10.1016/S0012-365X(00)00465-9"},
+    {"citation": "Huang & Weng (2004), Pooling spaces and non-adaptive pooling designs, Discrete Math. 282:163-169", "url": "https://doi.org/10.1016/j.disc.2003.11.004"},
+    {"citation": "Stinson & Wei (2004), Generalized cover-free families, Discrete Math. 279:463-477", "url": "https://doi.org/10.1016/S0012-365X(03)00287-5"},
+    {"citation": "De Bonis, Gasieniec & Vaccaro (2005), Optimal Two-Stage Algorithms for Group Testing Problems, SIAM J. Comput. 34(5):1253-1270", "url": "https://doi.org/10.1137/S0097539703428002"},
+    {"citation": "Porat & Rothschild (2011), Explicit Non-Adaptive Combinatorial Group Testing Schemes, IEEE Trans. Inf. Theory 57(12):7982-7989 (arXiv:0712.3876)", "url": "https://doi.org/10.1109/TIT.2011.2163296"},
+    {"citation": "Jamison (1977), Covering finite fields with cosets of subspaces, JCTA 22(3):253-266", "url": "https://doi.org/10.1016/0097-3165(77)90001-2"},
+    {"citation": "Brouwer & Schrijver (1978), The blocking number of an affine space, JCTA 24(2):251-253", "url": "https://doi.org/10.1016/0097-3165(78)90013-4"},
+    {"citation": "Bruen (1992), Polynomial multiplicities over finite fields and intersection sets, JCTA 60(1):19-33", "url": "https://doi.org/10.1016/0097-3165(92)90035-S"},
+    {"citation": "Alon & Furedi (1993), Covering the Cube by Affine Hyperplanes, Eur. J. Combin. 14(2):79-83", "url": "https://doi.org/10.1006/eujc.1993.1011"},
+    {"citation": "Alon (1999), Combinatorial Nullstellensatz, Combin. Probab. Comput. 8:7-29", "url": "https://doi.org/10.1017/S0963548398003411"},
+    {"citation": "Delsarte, Goethals & MacWilliams (1970), On generalized Reed-Muller codes and their relatives, Inf. Control 16(5):403-442", "url": "https://doi.org/10.1016/S0019-9958(70)80084-2"},
+    {"citation": "Hamada (1973), On the p-rank of the incidence matrix of a BIBD/PBIBD, Hiroshima Math. J. 3(1):153-226", "url": "https://doi.org/10.32917/hmj/1206137446"},
+    {"citation": "Assmus & Key (1992), Designs and Their Codes, Cambridge Tracts Math. 103", "url": "https://doi.org/10.1017/CBO9781316529836"},
+    {"citation": "Berlekamp, Rumsey & Solomon (1967), On the Solution of Algebraic Equations over Finite Fields, Inf. Control 10(6):553-564", "url": "https://doi.org/10.1016/S0019-9958(67)91200-4"},
+    {"citation": "Ambainis & Montanaro (2012/2014), Quantum algorithms for search with wildcards and combinatorial group testing", "url": "https://arxiv.org/abs/1210.1148"},
+    {"citation": "Belovs (2013/2015), Quantum Algorithms for Learning Symmetric Juntas via the Adversary Bound", "url": "https://arxiv.org/abs/1311.6777"},
+    {"citation": "Beals, Buhrman, Cleve, Mosca & de Wolf (2001), Quantum lower bounds by polynomials, JACM 48(4):778-797", "url": "https://doi.org/10.1145/502090.502097"}
+  ]
+}

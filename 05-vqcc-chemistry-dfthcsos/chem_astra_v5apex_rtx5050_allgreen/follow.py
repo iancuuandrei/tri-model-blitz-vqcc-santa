@@ -26,7 +26,11 @@ def train_follow(raw,native,log,name,source,steps='150'):
             y=tensor(decode(q,book.tree),w,tie)
             log('probe',wave=it,e2_mHa=1000*np.linalg.norm(y.T@y-raw.M),
                 changed=int((q!=book.q[76:]).sum()))
-        q,w=relock(eng,book,angular_costs,splitmass,steps=int(steps),probe=probe)
+        if steps=='deep':
+            from deep_lock import focused
+            q,w=focused(eng,book,probe)
+        else:
+            q,w=relock(eng,book,angular_costs,splitmass,steps=int(steps),probe=probe)
         rec=checks.trial(eng,'relock_book',q,w,book.q[:76])
         archive=checks.path/rec['stage']/rec['archive']
         book.check(np.vstack((book.q[:76],q)),0)

@@ -1,0 +1,436 @@
+{
+  "PROJECTED": {
+    "build": false,
+    "full_Q": null,
+    "full_T": null,
+    "measured_carry17_core_both_T": 132382,
+    "measured_core_both_T": 119920,
+    "measured_local_drop_both_T": 12462,
+    "missing": [
+      "upstream paired-tape preparation from 70 syndromes",
+      "coherent physical execution of internal gaps >= 3 (610 directed rows, verified on words only)",
+      "full connected integration with idle35, dual_frame35, Chien scan and competition verifier"
+    ],
+    "net_saving": null,
+    "new_score": null,
+    "projected_if_plugged_into_joint_carry_T": 283912,
+    "projected_if_plugged_note": "Estimate only (296374 - local_drop_T); not wired or measured end-to-end in this track."
+  },
+  "VERIFIED": {
+    "benchmark": "Fixed public Google VQCC DQI bounded-distance Reed-Solomon benchmark (GF(4096), deg 35)",
+    "carry17_both_T": 132382,
+    "dual35_fixture_sha256": "54ab869bfc279ab92c3ea4e39a485c3552d8b5c9b4d92fea595a3b705ff48b7c",
+    "failed": 0,
+    "gate_cohorts": {
+      "directed": {
+        "doubles": 0,
+        "excluded": 610,
+        "linked": 54,
+        "rows": 664,
+        "stops": {
+          "0": 10,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "13": 11,
+          "14": 2,
+          "15": 11,
+          "16": 7,
+          "17": 4,
+          "8": 1,
+          "9": 2
+        }
+      },
+      "historical": {
+        "doubles": 0,
+        "excluded": 0,
+        "linked": 14,
+        "rows": 14,
+        "stops": {
+          "0": 1,
+          "1": 6,
+          "2": 5,
+          "3": 2
+        }
+      },
+      "weighted": {
+        "doubles": 356,
+        "excluded": 0,
+        "linked": 102400,
+        "rows": 102400,
+        "stops": {
+          "0": 12322,
+          "1": 34811,
+          "2": 32117,
+          "3": 16502,
+          "4": 5325,
+          "5": 1117,
+          "6": 179,
+          "7": 26,
+          "8": 1
+        }
+      }
+    },
+    "histories": {
+      "columns": 20292,
+      "doubles": 83778,
+      "max_doubles": 8,
+      "patterns": 6764,
+      "q_zero_family": 6764,
+      "stops": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "license": "Apache-2.0",
+    "local_drop_vs_carry17_both_T": 12462,
+    "physical": {
+      "HMR_forward": 8150,
+      "HMR_return": 8885,
+      "failed_phases": 0,
+      "failed_values": 0,
+      "forward_T": 58876,
+      "forward_ledger": {
+        "K_rem": 2786,
+        "den_head": 2538,
+        "den_tail": 6630,
+        "diagonal": 5642,
+        "in_control": 2962,
+        "once_restore": 7356,
+        "out_control": 6192,
+        "payload": 19688,
+        "prepare_both": 1614,
+        "reciprocal": 3468
+      },
+      "forward_ops": {
+        "CCX": 58876,
+        "CX": 4201922,
+        "CZ_IF": 89632,
+        "HMR": 8150,
+        "SWAP": 2064,
+        "X": 5360,
+        "Z_IF": 6331
+      },
+      "input_sha": "78db97fed9b73e7ee94737c19a36adaa86d57e3d1fc22e468c267fa9e3a674bc",
+      "output_sha": "2606e41088ad511ddbc7c678c30a741d7bd055ebb8073dac352cb39ba004c50d",
+      "peak_Q": 889,
+      "pending_at_phase": 411,
+      "return_T": 61044,
+      "return_ledger": {
+        "K_rem": 2973,
+        "den_head": 4488,
+        "den_tail": 13260,
+        "diagonal": 5642,
+        "in_control": 3529,
+        "out_control": 6192,
+        "payload": 19776,
+        "prepare_both": 1716,
+        "reciprocal": 3468
+      },
+      "return_ops": {
+        "CCX": 61044,
+        "CX": 4281890,
+        "CZ_IF": 97822,
+        "HMR": 8885,
+        "SWAP": 2064,
+        "X": 7144,
+        "Z_IF": 6862
+      },
+      "rows": 102468,
+      "sign_lane_pairs": 1745542380,
+      "unclean_scratch": 0
+    },
+    "same_ports_as_carry17": true,
+    "scope": "ExactGateSim physical reversible solver on the paired dual35 cut (852 live Q, <=889 Q) using the alternating-remainder continued-fraction basis M_2step, sparse unit-triangular middle transition K_rem, odd-clock shift-feedback quotient extension, and deferred forward polynomial restore. Verified on all 102,468 eligible benchmark rows (all 102,400 weighted, 14 historical, 54 directed) plus all 20,292 synthetic all_patterns columns (all 6,764 gap-1/2 patterns and all 18 stops). Generalized arbitrary-gap M_2step verified on words across all 103,078 rows (gaps up to 15), together with 5 concrete symplectic maps and obstruction certificates.",
+    "shift_feedback_clocks": [
+      7,
+      9,
+      11,
+      13,
+      15,
+      17
+    ],
+    "symp_alt_both_T": 119920,
+    "symplectic_certificates": {
+      "block_symplectic_householder": {
+        "isotropic_rank4_involution_exact": true,
+        "nonisotropic_rank4_lower_split_exact": true,
+        "preserves_SJST_offdiag_HH": true,
+        "witness_global_index": 90756
+      },
+      "continued_fraction_jacobi": {
+        "n17_jacobi_tridiagonal_exact": true,
+        "n17_witness_global_index": 90756,
+        "n4_exhaustive_bases_checked": 15000,
+        "n4_unique_diagonal_basis": [
+          [
+            4,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "n4_unique_diagonal_basis_count": 1,
+        "stride_b_unit_gap_payload_plus_K_products_both_rows": {
+          "b1_carry17": 646,
+          "b2_alternating_remainder": 482,
+          "b3": 502,
+          "b4": 582,
+          "optimal_stride": 2
+        }
+      },
+      "local_mixing_and_singular_sylvester": {
+        "companion_CB_H_eq_H_CBT": true,
+        "companion_SL2_symmetry_exact": true,
+        "shift_displacement_shear_exact": true,
+        "singular_sylvester_checks": [
+          {
+            "cohort": "historical",
+            "global_index": 1,
+            "ker_S_isotropic": true,
+            "omega_ker_S_eq_ST_e_upper": true,
+            "rank_HH": 32,
+            "rank_S": 33,
+            "reversible_right_inverse_exact": true,
+            "s": 1
+          },
+          {
+            "cohort": "historical",
+            "global_index": 0,
+            "ker_S_isotropic": true,
+            "omega_ker_S_eq_ST_e_upper": true,
+            "rank_HH": 30,
+            "rank_S": 32,
+            "reversible_right_inverse_exact": true,
+            "s": 2
+          },
+          {
+            "cohort": "historical",
+            "global_index": 10,
+            "ker_S_isotropic": true,
+            "omega_ker_S_eq_ST_e_upper": true,
+            "rank_HH": 28,
+            "rank_S": 31,
+            "reversible_right_inverse_exact": true,
+            "s": 3
+          },
+          {
+            "cohort": "directed",
+            "global_index": 290,
+            "ker_S_isotropic": true,
+            "omega_ker_S_eq_ST_e_upper": true,
+            "rank_HH": 24,
+            "rank_S": 29,
+            "reversible_right_inverse_exact": true,
+            "s": 5
+          },
+          {
+            "cohort": "directed",
+            "global_index": 167,
+            "ker_S_isotropic": true,
+            "omega_ker_S_eq_ST_e_upper": true,
+            "rank_HH": 18,
+            "rank_S": 26,
+            "reversible_right_inverse_exact": true,
+            "s": 8
+          },
+          {
+            "cohort": "directed",
+            "global_index": 42,
+            "ker_S_isotropic": true,
+            "omega_ker_S_eq_ST_e_upper": true,
+            "rank_HH": 8,
+            "rank_S": 21,
+            "reversible_right_inverse_exact": true,
+            "s": 13
+          },
+          {
+            "cohort": "directed",
+            "global_index": 14,
+            "ker_S_isotropic": true,
+            "omega_ker_S_eq_ST_e_upper": true,
+            "rank_HH": 0,
+            "rank_S": 17,
+            "reversible_right_inverse_exact": true,
+            "s": 17
+          }
+        ],
+        "witness_global_index": 90756
+      },
+      "symplectic_triangular_rigidity": {
+        "omega_J34_row33_nnz_in_HH": 17,
+        "omega_J34_upper_tri_impossible": true,
+        "omega_J34_upper_tri_max_row33_nnz": 1,
+        "omega_blk_2x2_upper_tri_collapses_to_block_diag_SL2": true,
+        "omega_offdiag_I_asymmetric_with_companion_shear_exact": true,
+        "witness_global_index": 90756
+      },
+      "toeplitz_circulant_splitting": {
+        "E_phi_identity_exact": true,
+        "X17p1_irreducible_quadratic_traces": [
+          1970,
+          1971,
+          2036,
+          2037,
+          2877,
+          2939,
+          3214,
+          3273
+        ],
+        "X17p1_linear_roots_in_GF4096": [
+          1
+        ],
+        "schur_complement_equals_H_J_Circ1B_inv": true,
+        "singular_Circ1B_witness": {
+          "B_at_1": 0,
+          "cohort": "weighted",
+          "cohort_index": 519,
+          "gcd_B_X17p1_deg": 1,
+          "global_index": 1197,
+          "s": 5
+        },
+        "witness_global_index": 90756
+      }
+    },
+    "synthetic": {
+      "HMR_forward": 8150,
+      "HMR_return": 8885,
+      "failed_phases": 0,
+      "failed_values": 0,
+      "forward_T": 58876,
+      "forward_ledger": {
+        "K_rem": 2786,
+        "den_head": 2538,
+        "den_tail": 6630,
+        "diagonal": 5642,
+        "in_control": 2962,
+        "once_restore": 7356,
+        "out_control": 6192,
+        "payload": 19688,
+        "prepare_both": 1614,
+        "reciprocal": 3468
+      },
+      "forward_ops": {
+        "CCX": 58876,
+        "CX": 4201922,
+        "CZ_IF": 89632,
+        "HMR": 8150,
+        "SWAP": 2064,
+        "X": 5360,
+        "Z_IF": 6331
+      },
+      "input_sha": "c8887009be59bb3bbfd9d12327abff2e82ff6dbdbd888d9af0bc81617211d9b4",
+      "output_sha": "1b9ecc596a5eca9a68689b6144b7c8eaad3b3288975d6640f1fa1de94f1accf0",
+      "peak_Q": 889,
+      "pending_at_phase": 411,
+      "return_T": 61044,
+      "return_ledger": {
+        "K_rem": 2973,
+        "den_head": 4488,
+        "den_tail": 13260,
+        "diagonal": 5642,
+        "in_control": 3529,
+        "out_control": 6192,
+        "payload": 19776,
+        "prepare_both": 1716,
+        "reciprocal": 3468
+      },
+      "return_ops": {
+        "CCX": 61044,
+        "CX": 4281890,
+        "CZ_IF": 97822,
+        "HMR": 8885,
+        "SWAP": 2064,
+        "X": 7144,
+        "Z_IF": 6862
+      },
+      "rows": 20292,
+      "sign_lane_pairs": 345674220,
+      "unclean_scratch": 0
+    },
+    "track": "neon_symp",
+    "words_all_103078": {
+      "directed": {
+        "circ1_B_quadratic_only_rows": 0,
+        "circ1_B_root_at_1_rows": 0,
+        "circ1_B_singular_rows": 0,
+        "failed": 0,
+        "hashes": {
+          "all_D_K": "41bbe3928a87d13064edeece1e1faccd95328c38d6c12305f4122bf76e62d0c1",
+          "all_P": "0ce3735e0e8e268e988f96ad8bec41df791325c22e344183461fca886d707cc0",
+          "dual": "188d32cd043fb4d29a2d0afefd231f3fbea6950c408d9e093e4b23e6ade10a7e"
+        },
+        "max_gap": 15,
+        "rows": 664
+      },
+      "historical": {
+        "circ1_B_quadratic_only_rows": 0,
+        "circ1_B_root_at_1_rows": 0,
+        "circ1_B_singular_rows": 0,
+        "failed": 0,
+        "hashes": {
+          "all_D_K": "a9e2b37c5d00e78862a06052d40d62b1fa88c92a765167ca9072ffdfaca1dc3a",
+          "all_P": "c0627403f9fde5eae2a8ff68187e22ca7be2c20d6b94dee379eaa20139e70fd9",
+          "dual": "674759c82d8791d4c686ab69548511df85b4ec6add45e848512b85290ad500e2"
+        },
+        "max_gap": 1,
+        "rows": 14
+      },
+      "weighted": {
+        "circ1_B_quadratic_only_rows": 0,
+        "circ1_B_root_at_1_rows": 25,
+        "circ1_B_singular_rows": 25,
+        "failed": 0,
+        "hashes": {
+          "all_D_K": "3364d8c72593bb5d2e157c67af5f0841505d542cc248076e9f61a59f49205a2b",
+          "all_P": "8ab4f02c1a92659f45d4ecb3a4db4aa267221e14642bc35460d66071c435552b",
+          "dual": "712d700bef739e99b3b4e055f08d82f56a5e731decbfe6b927936029863f6c5a"
+        },
+        "max_gap": 2,
+        "rows": 102400
+      }
+    }
+  }
+}

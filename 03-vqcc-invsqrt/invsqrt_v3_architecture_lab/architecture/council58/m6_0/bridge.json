@@ -1,0 +1,116 @@
+{
+  "complete_circuit": false,
+  "peak_per_block": 35,
+  "domain": 3133452,
+  "distinct_back_inputs": 3133452,
+  "margin": 28958391,
+  "worst_margin_x": 1075946,
+  "max_error_ratio": 0.9999543821047614,
+  "front": {
+    "measurements": 639,
+    "products_by_probability": {
+      "1": 753,
+      "1/2": 75,
+      "1/4": 6,
+      "1/8": 1
+    },
+    "static": 835,
+    "expected": 792.125,
+    "products_by_kind": {
+      "CCX": 724.125,
+      "CSWAP": 66.0,
+      "CCZ": 2.0
+    },
+    "phases": {
+      "direct_t": 1
+    },
+    "arbitrary_wires": []
+  },
+  "back": {
+    "measurements": 369,
+    "products_by_probability": {
+      "1": 479,
+      "1/2": 65
+    },
+    "static": 544,
+    "expected": 511.5,
+    "products_by_kind": {
+      "CCX": 473.0,
+      "CSWAP": 17.0,
+      "CCZ": 21.5
+    },
+    "phases": {
+      "arbitrary": 33,
+      "clifford": 1
+    },
+    "arbitrary_wires": [
+      2,
+      3,
+      26,
+      27
+    ]
+  },
+  "proofs": [
+    {
+      "kmx_sha256": "16ecf166d9303abe80987b105206e018a7d3d7ba1b9e97241c45551ae54b3e3b",
+      "measurements": 639,
+      "residual_signs": 0,
+      "input_restored": true,
+      "scratch_clean": true,
+      "external_measurements": 561,
+      "fixed_phase_operations": 2,
+      "local_measurements": 78,
+      "conditional_intervals": 48,
+      "assignments_checked": 106,
+      "largest_group": 3,
+      "nested_controls": 1,
+      "nested_assignments": 4,
+      "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin"
+    },
+    {
+      "kmx_sha256": "30fea91b6e5670e53dbba6a6d758a8b99b19c6a64b8c4b7108b352c4ff89e14f",
+      "measurements": 369,
+      "residual_signs": 0,
+      "input_restored": true,
+      "scratch_clean": true,
+      "external_measurements": 347,
+      "local_measurements": 22,
+      "conditional_intervals": 21,
+      "assignments_checked": 42,
+      "largest_group": 1,
+      "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin"
+    }
+  ],
+  "front_split_operation": 5217,
+  "front_wires": [
+    26,
+    27,
+    29,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    31
+  ],
+  "arithmetic_two_blocks": 1303.625,
+  "phase": 240.81203984901856,
+  "strict_budget_remaining": 112.70581729383855,
+  "unpriced": [
+    "convert P to U and invert the map",
+    "erase/recover three residues and high k with phase repayment",
+    "compose registers, ancillary workspace and the two adjoints"
+  ],
+  "scope": "Numerical bridge, two separately parsed KMX programs, complete reference comparison. No score for the unfinished combination."
+}

@@ -1,0 +1,154 @@
+{
+  "SPDX_License_Identifier": "Apache-2.0",
+  "VERIFIED": {
+    "H": {
+      "scope": "Fixed coherent schedule, word-level arithmetic replay, checked local tensors. No 100k bit replay for H.",
+      "tests": 323,
+      "unpromised": 37,
+      "sha_pairs": "9cadb94af474ec7bad71d46be7a70d65a5184176a262ef5771c7dcd767ead72a",
+      "sha_S": "49328035d19d0bf1cfa5a762ea32712629d7b2c0ae429ca8c683e406dc0109d7",
+      "sha_ND": "0bc391b746c321fb2cffbb481a00cfae686b6953eacbebbe3b6f04d96908bbe5",
+      "sha_lowD": "831799dc9312397720ccbdb28ef9be64007016dbfd61b553cf57f12e9426b4a4",
+      "value_errors": 0,
+      "restoration_errors": 0,
+      "primitives": {
+        "inverse_xor": 102,
+        "conditional_scale_per_target": 120,
+        "self_product": {
+          "1": 42,
+          "2": 42,
+          "4": 42
+        },
+        "multiplier": 42
+      },
+      "joint_per_direction": {
+        "T": 3215440,
+        "peak_Q": 876,
+        "aux": 36,
+        "HMR": 0,
+        "categories": {
+          "merge.CSWAP": 86940,
+          "merge.add_even": 7140,
+          "merge.compare": 42534,
+          "merge.convolution": 299880,
+          "merge.inverse": 6936,
+          "merge.marker": 107736,
+          "merge.mask": 14280,
+          "merge.transfer": 71400,
+          "series.CSWAP": 329820,
+          "series.compare": 145510,
+          "series.inverse": 7140,
+          "series.marker": 110508,
+          "series.reciprocal": 1801800,
+          "series.transfer": 147000,
+          "series.truncate": 36816
+        },
+        "steps": 5270
+      },
+      "lowD_per_direction": {
+        "T": 3221614,
+        "peak_Q": 876,
+        "aux": 36,
+        "HMR": 0,
+        "categories": {
+          "low.middle": 6174,
+          "merge.CSWAP": 86940,
+          "merge.add_even": 7140,
+          "merge.compare": 42534,
+          "merge.convolution": 299880,
+          "merge.inverse": 6936,
+          "merge.marker": 107736,
+          "merge.mask": 14280,
+          "merge.transfer": 71400,
+          "series.CSWAP": 329820,
+          "series.compare": 145510,
+          "series.inverse": 7140,
+          "series.marker": 110508,
+          "series.reciprocal": 1801800,
+          "series.transfer": 147000,
+          "series.truncate": 36816
+        },
+        "steps": 5270
+      }
+    },
+    "phase_obstruction": {
+      "Slow_D_high_rank_bits": 408,
+      "Slow_q2_high_rank_bits": 420,
+      "post_contractions_S33_69_rank_bits": 444,
+      "ND_high_rank_bits": 420,
+      "degree_modulo": 2,
+      "cubes": 2,
+      "cube_size": 128,
+      "extra_pairs_of_differences": 2,
+      "support_evaluations_for_last": [
+        132,
+        132
+      ],
+      "first_sha256": "064c3f1b6424ba7d7ea5d7e8fc4566d51503b955c10075418ee77cd7d431aa10",
+      "scope": "Ranks on the promise via independent continuation in the amplitudes. No lower bound on interleaved nonlinear operations.",
+      "weighted": {
+        "A": {
+          "field_rank": 35,
+          "bit_rank": 420,
+          "minor_sha256": "21e5242b81873ddafbaf1aba11d6520d83b2b0fad2a421ab69583b529de2614d"
+        },
+        "B": {
+          "field_rank": 35,
+          "bit_rank": 420,
+          "minor_sha256": "535694c3b139bb095959972f8b7de41b1538d0009c263380b6cbe1f1155e6eaa"
+        },
+        "AB": {
+          "field_rank": 70,
+          "bit_rank": 840,
+          "minor_sha256": "3d768b1f15cabdc4360369996b3344862a66b9f4caf71c70e0e5b196b0e50c3c"
+        },
+        "one_rank_above_degree": {
+          "1": 828,
+          "2": 804,
+          "3": 756,
+          "4": 660,
+          "5": 468,
+          "6": 84,
+          "7": 0
+        },
+        "row_interval_inclusive": [
+          2065,
+          2134
+        ]
+      }
+    }
+  },
+  "PROJECTED": {
+    "conditional": {
+      "sp": {
+        "chair_snapshot": 168102,
+        "subtotal_with_H_no_selectors": 6598982,
+        "remaining_T_for_alternative_H_and_selectors": 149134.4320781094
+      },
+      "ab": {
+        "chair_snapshot": 166618,
+        "subtotal_with_H_no_selectors": 6597498,
+        "remaining_T_for_alternative_H_and_selectors": 150618.4320781094
+      }
+    },
+    "global_T": null,
+    "global_Q": null,
+    "score": null,
+    "build": false,
+    "warning": "Full H counted by reversible macro schedules, not a weighted bit-level test. 32 selector calls missing. No full integration."
+  },
+  "CERTIFIED": null,
+  "peak_RSS_bytes": 23617536,
+  "hashes": {
+    "pair_council_05\\astra_link\\check.py": "01c4ad96bed27295ed81bcc445c5e2e2d7c860e45a4d323d618569e790072196",
+    "pair_council_05\\astra_link\\bridge.py": "ab32343bdc803b788972c992e14d26ee4826d2edab347e0d5b8c0b0ddcb97fb8",
+    "pair_council_05\\astra_link\\witness.py": "ae22fa161140e8c181f819037ee76bda7f12f74f25b56ff66b021341f45b686d",
+    "pair_council_04\\astra_division\\check.py": "7ffa749353c9e856d088d1de518263a0db5316e8df055895b3d560717d139609",
+    "pair_council_04\\chair\\q2chain.py": "68fbb8d3f4a8e2102ebab81051526c22c17815cce237c93820becd9f485f1944",
+    "pair_council_04\\receipts\\q2chain.json": "05d68758b9c4e0c0e6ad7e62e3f2a44f5cbcde5ed55931ca8d1703de41bd9a91",
+    "pair_council_02\\chair\\boolean.py": "3aeaa9510c6f0616b8354fa064672ab097bc00f3f12045eb18c3bb0c600f971c",
+    "pair_council_02\\chair\\retain.py": "a6eb8d34dfcd89da0b8bace780fc95623b6b21676b536ef79afd3af84183c05a",
+    "pair_council_02\\chair\\check.py": "a350ada81e66b1fc517b9b938ed60d1d842c252eee92693f9ad2b94aee7cb6e8"
+  },
+  "runtime_s": 57.244
+}

@@ -1,0 +1,78 @@
+{
+  "inputs": 3133452,
+  "shots_per_input": 1,
+  "arithmetic_and_sign_mismatches": 0,
+  "outside": 987.0,
+  "stages": [
+    [
+      "NORM_ROOT_CENTRE",
+      22,
+      36,
+      96.0,
+      86.75
+    ],
+    [
+      "RECOVER3",
+      22,
+      34,
+      0.0,
+      0.0
+    ],
+    [
+      "DIV2_LINEAR",
+      30,
+      36,
+      122.0,
+      128.5
+    ],
+    [
+      "DIV2_RESIDUAL",
+      31,
+      31,
+      0.0,
+      7.0
+    ],
+    [
+      "FOLD_K",
+      30,
+      31,
+      1.0,
+      3.0
+    ],
+    [
+      "BM_HEAD",
+      30,
+      36,
+      47.0,
+      55.25
+    ],
+    [
+      "BM",
+      34,
+      36,
+      104.0,
+      133.25
+    ],
+    [
+      "BM_TAIL",
+      34,
+      36,
+      35.0,
+      40.75
+    ],
+    [
+      "END",
+      34,
+      36,
+      127.5,
+      0
+    ]
+  ],
+  "linear_including_join": 318.125,
+  "missing": [
+    "SHIFT forward and its inverse",
+    "decode3 gates before the three Z repairs"
+  ],
+  "scope": "Hybrid, not an emitted submission",
+  "physical_width_of_emitted_blocks": 36
+}

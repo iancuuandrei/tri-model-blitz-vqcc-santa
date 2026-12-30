@@ -1,0 +1,97 @@
+{
+  "track": "astra_return",
+  "source_call": "S2 #76, 33 × fused_crt_synthesis.emit_closing:141 → npclose._body:73–98",
+  "inputs": "d=D mod f, a=A mod f, A=fN+PD. Mediul de 865 de fire include și restul de r valori A(β), D, capetele și martorii terminali.",
+  "outputs": "Restaurarea lui (N,D,P) și a fazelor cu inv0 la d=0. Testăm scările pe întreaga recurență și plata măștilor celor patru sferturi ale capului recuperat.",
+  "baseline_T": {
+    "forward_static": 27720,
+    "return_static": 36102,
+    "both_static": 63822,
+    "return_mean_archived": 36099.93010416667,
+    "both_mean_archived": 63819.93010416667,
+    "body_each_static": 338,
+    "norm_reformation_static": 495
+  },
+  "candidate_T": null,
+  "net_saved_T": null,
+  "peak_Q": {
+    "baseline": 889,
+    "unchanged_plus_one_copy_C": 895,
+    "candidate": null
+  },
+  "coverage": {
+    "kind": "VERIFIED pe cuvinte și în modelele din raport",
+    "weighted": 102400,
+    "weighted_steps": 3379200,
+    "zero_pivots": 128753,
+    "weighted_differ_before_ripple": 42131,
+    "historical_singular": 14,
+    "prior_zero_witnesses": 7,
+    "additional_weight35_rows": 7168,
+    "affine_ranks": [
+      4988,
+      5186,
+      5978
+    ],
+    "same_parity_pairs": 256,
+    "min_distinct_ratios": 63,
+    "quarter_nonzero_masks": 16777215,
+    "polar_projections": 63,
+    "build_eligible": false
+  },
+  "HMR": {
+    "result": "Modelul unei singure etape de produse de forme afine ale pivotului, cu fază liniară în P, cere cel puțin 15 T pentru fiecare mască de sferturi nenulă. Semnele celorlalte măști nu sunt creditate.",
+    "obstruction_15T": "Rang polar 12 pe fiecare proiecție nenulă. Codul binar [14,6,6] ar impune [8,5,≥3], imposibil.",
+    "delayed": [
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31
+    ],
+    "word_level_only": true
+  },
+  "assumptions": [
+    "Identitate pe toate reziduurile regulate locale. Se admite inv0 la perechea nulă.",
+    "Pentru limita HMR se păstrează vechile sferturi C p_j, măsurătorile și operațiile premergătoare. Plata folosește un singur strat de produse.",
+    "Se admit scări inițiale distincte și dependente de intrare dar se păstrează recurența, evaluările și pozițiile fixe ale simplificărilor."
+  ],
+  "missing": [
+    "Nicio construcție completă mai ieftină. Frontierele codificate neliniar și porțile mixte în cascadă rămân deschise.",
+    "Fără simularea internă a tuturor semnelor HMR și fără ramură de escrow nenul observată."
+  ],
+  "files": [
+    "REPORT.md",
+    "check.py",
+    "receipt.json",
+    "handoff.json"
+  ],
+  "sources": [
+    "../../source76/stack/code/confluent_ext.py",
+    "../../source76/stack/code/npclose.py",
+    "../../source76/vendor/dqi_source.zip (fused_crt_synthesis.py, scalar_inverse_phase.py)",
+    "../../../dqi_astra76_grandfusion_q889/evidence.zip (isolated/stack, isolated/receipts/accounting)",
+    "../../council/chair/RETUR.md",
+    "../../source76/stack/code/endnode.py",
+    "../../source76/terminal67.py",
+    "../../source76/stack/fixed_input/src/dqi_v8/v8_model.py",
+    "../../source76/cases63.json",
+    "../../source76/additional76.json",
+    "../../council/chair/front.py",
+    "../../council/chair/projective.py",
+    "../../council/chair/zero_witnesses.json",
+    "../../../dqi_astra63_s3_and_singular_q889/pencil/tmp/controls.json",
+    "../../../dqi_astra63_s3_and_singular_q889/pencil/receipts/extra63.json",
+    "../../../dqi_astra76_grandfusion_q889/RESULTS.json"
+  ],
+  "scaled_bound": {
+    "max_fixed_normalizations": 2,
+    "max_static_T_removed_if_only_after_adjoint": 478,
+    "static_T_pair_lower_bound_if_only_after_adjoint": 63344,
+    "credit": false
+  }
+}

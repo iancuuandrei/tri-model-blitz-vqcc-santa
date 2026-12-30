@@ -1,0 +1,21 @@
+{"tag": "assignment", "peak_host_bytes": 375394304, "elapsed_s": 1.0735602999920957, "it": 0, "old": 19.941100877437524, "proposed": 19.939638756653178, "moved": 330, "safety": 1.007}
+{"tag": "assignment", "peak_host_bytes": 375394304, "elapsed_s": 2.2288229999976465, "it": 1, "old": 19.93963875665318, "proposed": 19.959611603203772, "moved": 384, "safety": 0.985}
+{"tag": "assignment", "peak_host_bytes": 375394304, "elapsed_s": 3.227551999996649, "it": 2, "old": 19.93963875665318, "proposed": 19.954398691339133, "moved": 346, "safety": 1.025}
+{"tag": "assignment", "peak_host_bytes": 375394304, "elapsed_s": 4.295124199998099, "it": 3, "old": 19.93963875665318, "proposed": 19.962396606367587, "moved": 394, "safety": 0.965}
+{"tag": "assignment", "peak_host_bytes": 375394304, "elapsed_s": 5.423649899996235, "it": 4, "old": 19.93963875665318, "proposed": 19.956859595248332, "moved": 365, "safety": 1.007}
+{"tag": "assignment", "peak_host_bytes": 375394304, "elapsed_s": 6.6787076999899, "it": 5, "old": 19.93963875665318, "proposed": 19.959611603203772, "moved": 384, "safety": 0.985}
+{"tag": "assignment", "peak_host_bytes": 375394304, "elapsed_s": 7.790013899997575, "it": 6, "old": 19.93963875665318, "proposed": 19.954398691339133, "moved": 346, "safety": 1.025}
+{"tag": "assignment", "peak_host_bytes": 375394304, "elapsed_s": 8.936513299995568, "it": 7, "old": 19.93963875665318, "proposed": 19.962396606367587, "moved": 394, "safety": 0.965}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_v5apex_rtx5050_allgreen\rematch.py", line 87, in <module>
+    for tag in sys.argv[2:]:optimize(sys.argv[1],tag,raw)
+                            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_v5apex_rtx5050_allgreen\rematch.py", line 76, in optimize
+    q=refine(raw,q,w,tree,plans,log,rounds=20)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_v5apex_rtx5050_allgreen\transition.py", line 111, in refine
+    check(q,plans,N)
+    ~~~~~^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_v5apex_rtx5050_allgreen\grouped.py", line 15, in check
+    for p in plans:assert np.array_equal(parity(z[:,p['idx']],np.asarray(p["P"])),target(p,start,len(z)))
+                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

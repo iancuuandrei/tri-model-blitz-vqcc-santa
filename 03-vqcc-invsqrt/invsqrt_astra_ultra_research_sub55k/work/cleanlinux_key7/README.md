@@ -1,0 +1,50 @@
+# Inverse square root on 36 qubits
+
+This Apache-2.0 Python generator builds a Kickmix phase oracle for the 22-bit input x, with legal values 1 through 3,133,452. The source archive has no circuit input, gate dump, solver dependency or network step. The parent is Astra #69. Its credits and license notices are preserved.
+
+## Build and verify
+
+Extract to a new directory. Use CPython 3.13 and NumPy 2.5.5. Run the following in that directory.
+
+    python -I -B check.py
+
+The launcher disables CUDA, bounds CPU numerical libraries to one thread and runs each check in a fresh process. It verifies the manifest, rebuilds the circuit using exact arithmetic, counts the final instructions by stage and verifies the expected hashes in expected.sha256. It also checks the product programs, small inputs and dyadic boundaries.
+
+The standalone build steps are available individually.
+
+    python -B rebuild.py manifest
+    python -B build.py
+    python -B ledger.py output
+    python -B rebuild.py
+
+The distributable binary is output/invsqrt.kmb. Its SHA-256 digest is `06148ec8fa4f5f2bb990a4cae6bbe308d4729aca58fd1d4f6229049f23b47323`.
+
+## Stronger independent checks
+
+With the external QHDL scripts directory set in QHDL_SCRIPTS, run the following command. The reader qhdl_bitsim.py and its local dependencies are external to this archive.
+
+    python -I -B check.py --proof
+
+The proof checks all 3,133,452 values in disjoint batches. It enumerates each combination of the three overflow measurement bits. The remaining repair outcomes are checked by local sign coefficients and equality of the computational state at branch rejoins. The phase check independently reconstructs all physical rotation selectors and checks the signed modular 64-bit error and the clean output register. The final accounting walks the emitted text using exact rational probabilities.
+
+In WSL, set VQCC_BASE to the local Google benchmark project. Set VQK_BINARY to the local vqk executable if needed. The following command checks the official Kickmix binary round trip and runs a single local vqk shot at every input.
+
+    bash check.sh
+
+This local pass and the 64-shot Google verifier exercise different sample counts. The verification receipts are separate from the generator.
+
+## Implementation
+
+- vendor/norm_root.py uses seven scale coordinates and seven records for the inverse shifts. The final low scale product is rebuilt with probability three quarters. The local sign checker explicitly enumerates a control measured within the last repair interval.
+- front.py and vendor/invsqrt_fc_narrow.py defer one DIV1 sign to the next inverse row and recycle restored low columns in DIV1 and DIV2.
+- The inverse of the first DIV2 row leaves three low carries alive. The scale decoder in scale.py consumes them in two phases and erases each by measurement while its controls are available. The arithmetic result is unchanged.
+- folded.py uses a shared overflow measurement. It can retire the next overflow sooner on one outcome. The second release is represented by distinct early and late measurement bits.
+- The upper two cubic bits use their original products. In the folded magnitude code A B D, the low bit is A XOR B. This frees a workspace line during the fourth correction row. The exceptional pre-division addresses are pinned to the original arithmetic profile.
+- idle.py accumulates 78 taps of live digits in the low numerator line before the row at shift zero. Each update uses X or CNOT and has an adjoint in the generated inverse. bm.py applies the least significant phase on the final sign before the output permutation.
+- angles.py solves the 34 active equalities with rational arithmetic and rounds to integer ticks. The endpoint decoder in scale.py uses two products and a conditioned cubic sign on the second branch.
+- residue.py and folded.py reconstruct the missing carry and both high lift bits in one eight-product network. Its first projection adds U7 to folded digits 2, 3 and 4. A cofactor stays in the future sign wire through the low lift bit. verify_logic.py checks the expanded grid and domain.py checks the actual reachable inputs.
+- The endpoint streams the zero residue class in two orders, retains the high scale predicate for restoration, and uses the lower-cost inverse q18 circuit in shear.py. These endpoint changes are from the Neon follow-up on #65.
+- In endpoint.py, q18 is measured inside the w23 calculation. Two product features go to the spare wires. Their signs are paid when the missing inputs return. The inverse q19 calculation overwrites w22 and defers the last two signs until bm.py restores w22. These four-product programs were obtained by a separate finite search on the 48 reachable input combinations at each cut.
+- The final static circuit contains 22,177 operations and 1,235 measurement sites. Expected arithmetic is 1439.250000 Toffoli-like gates. Its 33 non-Clifford rotations and 1 direct T gate consume 235.771421326 additional equivalents. The exact expected-count score using the verifier's floating cost formula is 60300.771167745. Finite-shot scores fluctuate slightly.
+
+The minimum unsigned slack is 61,689,477 ticks of size 2^-64 turns, first attained at x = 1,081,836. The maximum relative use of the tolerance is 0.999241008648 at x = 183.

@@ -1,0 +1,512 @@
+{
+  "seconds": 194.79,
+  "peak_rss_bytes": 289554432,
+  "baseline_B14_ccx": {
+    "dynamic38_strict": {
+      "engine": "dynamic_38",
+      "mode": "strict_xor",
+      "ccx": 295,
+      "nq": 128,
+      "r_mix": 30,
+      "W_pairs": 97,
+      "hi_ccx": 194,
+      "hi_floor": 179,
+      "n_2and": 3,
+      "n_carriers": 0,
+      "kickmix_pass": true,
+      "mutations_rejected": "23/23",
+      "shots_per_address": 64,
+      "sha256": "ea12ab112c000dcb129c93c80fbe333b5b5bc2e9aefbd4b119dba2a030f4f70d",
+      "peak_rss_bytes": 205869056
+    },
+    "hybrid112_47": {
+      "error": "rc=1",
+      "stderr": "    raw_kmb, len(prev), prev, post, strict_xor=True, run_kickmix=True, shots_per_address=shots, run_mutations=True\n    )\n  File \"D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_103_dynamic38_compiler\\kmb_codec.py\", line 577, in verify_kmb_full\n    sim = km.Simulator(\n        batch_size=A * cur_s,\n    ...<2 lines>...\n        counting_operations=True,\n    )\nMemoryError: bad allocation\n"
+    }
+  },
+  "attack_2a_M8": {
+    "M_split": 8,
+    "batch_k": 14,
+    "steps": [
+      {
+        "drop": 0,
+        "ranks": {
+          "rank_M16": 30,
+          "rank_M8": 30,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4874
+        },
+        "metrics": {
+          "e1_mHa": 19.879315478718713,
+          "e2_mHa": 19.25647566384836,
+          "Lambda": 283.57354250646,
+          "E_SOS": -22144.188262,
+          "E_gap": 3.914912000000186,
+          "lambda_eff": 46.957474302973964,
+          "gap_in_domain": true,
+          "all_green": true
+        },
+        "bits_flipped": 0
+      },
+      {
+        "drop": 1,
+        "check_bits": [
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "bits_flipped": 629,
+        "est_cost_mHa2": 8.547350229248183,
+        "ranks": {
+          "rank_M16": 30,
+          "rank_M8": 29,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4884
+        },
+        "metrics": {
+          "e1_mHa": 20.831835138017283,
+          "e2_mHa": 19.34608069037376,
+          "Lambda": 283.5762046090576,
+          "E_SOS": -22144.190924102597,
+          "E_gap": 3.9175741025974276,
+          "lambda_eff": 46.97354791506901,
+          "gap_in_domain": true,
+          "all_green": false
+        }
+      },
+      {
+        "drop": 2,
+        "check_bits": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "bits_flipped": 622,
+        "est_cost_mHa2": 14.0302065752164,
+        "ranks": {
+          "rank_M16": 30,
+          "rank_M8": 28,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4882
+        },
+        "metrics": {
+          "e1_mHa": 23.743405202576152,
+          "e2_mHa": 19.50063267868176,
+          "Lambda": 283.58022967077085,
+          "E_SOS": -22144.19494916431,
+          "E_gap": 3.9215991643104644,
+          "lambda_eff": 46.99784083740665,
+          "gap_in_domain": true,
+          "all_green": false
+        }
+      },
+      {
+        "drop": 3,
+        "check_bits": [
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "bits_flipped": 631,
+        "est_cost_mHa2": 49.56104301005519,
+        "ranks": {
+          "rank_M16": 30,
+          "rank_M8": 27,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4877
+        },
+        "metrics": {
+          "e1_mHa": 27.936934807981043,
+          "e2_mHa": 19.850440885132436,
+          "Lambda": 283.58013141634626,
+          "E_SOS": -22144.194850909887,
+          "E_gap": 3.921500909887982,
+          "lambda_eff": 46.997247976498144,
+          "gap_in_domain": true,
+          "all_green": false
+        }
+      },
+      {
+        "drop": 4,
+        "check_bits": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "bits_flipped": 624,
+        "est_cost_mHa2": 65.58684675984918,
+        "ranks": {
+          "rank_M16": 30,
+          "rank_M8": 26,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4910
+        },
+        "metrics": {
+          "e1_mHa": 37.69919917050503,
+          "e2_mHa": 21.121491976727913,
+          "Lambda": 283.5752293870313,
+          "E_SOS": -22144.189948880572,
+          "E_gap": 3.9165988805725647,
+          "lambda_eff": 46.96766020528815,
+          "gap_in_domain": true,
+          "all_green": false
+        }
+      }
+    ],
+    "best_all_green_drop": 0,
+    "best_all_green_ranks": {
+      "rank_M16": 30,
+      "rank_M8": 30,
+      "rank_M32": 30,
+      "anf_9_11_13_nz": 4874
+    },
+    "best_all_green_metrics": {
+      "e1_mHa": 19.879315478718713,
+      "e2_mHa": 19.25647566384836,
+      "Lambda": 283.57354250646,
+      "E_SOS": -22144.188262,
+      "E_gap": 3.914912000000186,
+      "lambda_eff": 46.957474302973964,
+      "gap_in_domain": true,
+      "all_green": true
+    },
+    "compiled_best": null
+  },
+  "attack_2a_M16": {
+    "M_split": 16,
+    "batch_k": 14,
+    "steps": [
+      {
+        "drop": 0,
+        "ranks": {
+          "rank_M16": 30,
+          "rank_M8": 30,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4874
+        },
+        "metrics": {
+          "e1_mHa": 19.879315478718713,
+          "e2_mHa": 19.25647566384836,
+          "Lambda": 283.57354250646,
+          "E_SOS": -22144.188262,
+          "E_gap": 3.914912000000186,
+          "lambda_eff": 46.957474302973964,
+          "gap_in_domain": true,
+          "all_green": true
+        },
+        "bits_flipped": 0
+      },
+      {
+        "drop": 1,
+        "check_bits": [
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "bits_flipped": 684,
+        "est_cost_mHa2": 7.046850724401818,
+        "ranks": {
+          "rank_M16": 29,
+          "rank_M8": 30,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4880
+        },
+        "metrics": {
+          "e1_mHa": 21.480101685484073,
+          "e2_mHa": 19.380654425887432,
+          "Lambda": 283.57504013442406,
+          "E_SOS": -22144.189759627963,
+          "E_gap": 3.9164096279637306,
+          "lambda_eff": 46.96651754698566,
+          "gap_in_domain": true,
+          "all_green": false
+        }
+      },
+      {
+        "drop": 2,
+        "check_bits": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "bits_flipped": 643,
+        "est_cost_mHa2": 17.28657897833484,
+        "ranks": {
+          "rank_M16": 28,
+          "rank_M8": 30,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4899
+        },
+        "metrics": {
+          "e1_mHa": 24.146095348823632,
+          "e2_mHa": 19.569342624700212,
+          "Lambda": 283.58001361120614,
+          "E_SOS": -22144.19473310475,
+          "E_gap": 3.9213831047491112,
+          "lambda_eff": 46.99653713822755,
+          "gap_in_domain": true,
+          "all_green": false
+        }
+      },
+      {
+        "drop": 3,
+        "check_bits": [
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "bits_flipped": 695,
+        "est_cost_mHa2": 35.32303437637365,
+        "ranks": {
+          "rank_M16": 27,
+          "rank_M8": 30,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4906
+        },
+        "metrics": {
+          "e1_mHa": 29.425125102952055,
+          "e2_mHa": 19.962518810867266,
+          "Lambda": 283.5785437191413,
+          "E_SOS": -22144.19326321268,
+          "E_gap": 3.919913212681422,
+          "lambda_eff": 46.98766690441527,
+          "gap_in_domain": true,
+          "all_green": false
+        }
+      },
+      {
+        "drop": 4,
+        "check_bits": [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "bits_flipped": 655,
+        "est_cost_mHa2": 57.65984824759926,
+        "ranks": {
+          "rank_M16": 26,
+          "rank_M8": 30,
+          "rank_M32": 30,
+          "anf_9_11_13_nz": 4878
+        },
+        "metrics": {
+          "e1_mHa": 38.030591936345914,
+          "e2_mHa": 20.830084816035033,
+          "Lambda": 283.5868576012535,
+          "E_SOS": -22144.201577094795,
+          "E_gap": 3.9282270947951474,
+          "lambda_eff": 47.03781656716043,
+          "gap_in_domain": true,
+          "all_green": false
+        }
+      }
+    ],
+    "best_all_green_drop": 0,
+    "best_all_green_ranks": {
+      "rank_M16": 30,
+      "rank_M8": 30,
+      "rank_M32": 30,
+      "anf_9_11_13_nz": 4874
+    },
+    "best_all_green_metrics": {
+      "e1_mHa": 19.879315478718713,
+      "e2_mHa": 19.25647566384836,
+      "Lambda": 283.57354250646,
+      "E_SOS": -22144.188262,
+      "E_gap": 3.914912000000186,
+      "lambda_eff": 46.957474302973964,
+      "gap_in_domain": true,
+      "all_green": true
+    },
+    "compiled_best": null
+  },
+  "attack_2b_margin_anf": {
+    "label": "margin",
+    "batch_k": 14,
+    "words_changed": 2671,
+    "est_cost_mHa2": 37997.030400148484,
+    "ranks_before": {
+      "rank_M16": 30,
+      "rank_M8": 30,
+      "rank_M32": 30,
+      "anf_9_11_13_nz": 4874
+    },
+    "ranks_after": {
+      "rank_M16": 30,
+      "rank_M8": 30,
+      "rank_M32": 30,
+      "anf_9_11_13_nz": 0
+    },
+    "before": {
+      "e1_mHa": 19.879315478718713,
+      "e2_mHa": 19.25647566384836,
+      "Lambda": 283.57354250646,
+      "E_SOS": -22144.188262,
+      "E_gap": 3.914912000000186,
+      "lambda_eff": 46.957474302973964,
+      "gap_in_domain": true,
+      "all_green": true
+    },
+    "frozen": {
+      "e1_mHa": 495.08111115646506,
+      "e2_mHa": 121.4032025641778,
+      "Lambda": 283.98785270758117,
+      "E_SOS": -22144.60257220112,
+      "E_gap": 4.32922220112232,
+      "lambda_eff": 49.39788324123556,
+      "gap_in_domain": true,
+      "all_green": false
+    },
+    "refit": {
+      "e1_mHa": 495.08111115646506,
+      "e2_mHa": 121.4032025641778,
+      "Lambda": 283.98785270758117,
+      "E_SOS": -22144.60257220112,
+      "E_gap": 4.32922220112232,
+      "lambda_eff": 49.39788324123556,
+      "gap_in_domain": true,
+      "all_green": false
+    },
+    "compiled": {
+      "dynamic38_strict": {
+        "engine": "dynamic_38",
+        "mode": "strict_xor",
+        "ccx": 295,
+        "nq": 128,
+        "r_mix": 30,
+        "W_pairs": 97,
+        "hi_ccx": 194,
+        "hi_floor": 179,
+        "n_2and": 3,
+        "n_carriers": 0,
+        "kickmix_pass": true,
+        "mutations_rejected": "23/23",
+        "shots_per_address": 64,
+        "sha256": "83e9b81952211d24dd1522d71fe8e03366039565cbf7b32277510ab0e0ec1656",
+        "peak_rss_bytes": 209371136
+      },
+      "hybrid112_47": {
+        "error": "rc=1",
+        "stderr": "    raw_kmb, len(prev), prev, post, strict_xor=True, run_kickmix=True, shots_per_address=shots, run_mutations=True\n    )\n  File \"D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_103_dynamic38_compiler\\kmb_codec.py\", line 577, in verify_kmb_full\n    sim = km.Simulator(\n        batch_size=A * cur_s,\n    ...<2 lines>...\n        counting_operations=True,\n    )\nMemoryError: bad allocation\n"
+      }
+    }
+  },
+  "attack_2b_compressed_anf": {
+    "label": "compressed_B14",
+    "batch_k": 14,
+    "words_changed": 2712,
+    "est_cost_mHa2": 2648.885077386688,
+    "ranks_before": {
+      "rank_M16": 20,
+      "rank_M8": 27,
+      "rank_M32": 30,
+      "anf_9_11_13_nz": 4965
+    },
+    "ranks_after": {
+      "rank_M16": 30,
+      "rank_M8": 30,
+      "rank_M32": 30,
+      "anf_9_11_13_nz": 0
+    },
+    "before": {
+      "e1_mHa": 19.941793994414187,
+      "e2_mHa": 19.90087907512114,
+      "Lambda": 283.44504513761837,
+      "E_SOS": -22144.188262,
+      "E_gap": 3.914912000000186,
+      "lambda_eff": 46.946760070658414,
+      "gap_in_domain": true,
+      "all_green": true
+    },
+    "frozen": {
+      "e1_mHa": 245.4256035974823,
+      "e2_mHa": 65.64658932254154,
+      "Lambda": 283.62873400426685,
+      "E_SOS": -22144.371950866647,
+      "E_gap": 4.098600866647757,
+      "lambda_eff": 48.04334939331461,
+      "gap_in_domain": true,
+      "all_green": false
+    },
+    "refit": {
+      "e1_mHa": 245.4256035974823,
+      "e2_mHa": 65.64658932254154,
+      "Lambda": 283.62873400426685,
+      "E_SOS": -22144.371950866647,
+      "E_gap": 4.098600866647757,
+      "lambda_eff": 48.04334939331461,
+      "gap_in_domain": true,
+      "all_green": false
+    },
+    "compiled": null
+  },
+  "attack_2c_bank_elim": {
+    "top5_single_bank_merges": [
+      {
+        "victim_bank": 8,
+        "donor_bank": 12,
+        "est_mHa2": 7.499
+      },
+      {
+        "victim_bank": 7,
+        "donor_bank": 30,
+        "est_mHa2": 11.376
+      },
+      {
+        "victim_bank": 6,
+        "donor_bank": 20,
+        "est_mHa2": 19.413
+      },
+      {
+        "victim_bank": 51,
+        "donor_bank": 23,
+        "est_mHa2": 21.166
+      },
+      {
+        "victim_bank": 48,
+        "donor_bank": 60,
+        "est_mHa2": 27.642
+      }
+    ]
+  }
+}

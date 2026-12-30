@@ -1,0 +1,101 @@
+{
+  "track": "gemini_group",
+  "input": "35 dual-polynomial slots W[0..34] = (D[u], N[u]) in GF(2^12)^2 (840 qubits, ascending per node, implicit monic leading term, zero-padding X^z in slots [0..z-1] of Parent 0), plus level-h frontier metadata (851-bit R5 canonical packet, or unpacked 34-bit cut mask, 34-bit parent-boundary mask, and 6-bit zero count z).",
+  "output": "Parent-level 35 dual-polynomial slots (D_i, N_i) = (L_i + eps*U_i)(R_i + eps*V_i) mod eps^2 across all sibling pairs simultaneously (out-of-place accumulation W_out ^= M_pi(W_in) with dense buffer, or reversible in-place only when paired with a trace-promise SPLIT circuit).",
+  "identity": "1) Level h=1 exact cyclic dual convolution mod (X^35 + 1, eps^2): (1 + tilde_D + eps*N) == (1 + X^(-t)(A + eps*U_A))(1 + B + eps*V_B) mod (X^35+1, eps^2) for all t in [0..35], with char-2 step mask 1[u<t] = (u&1) ^ (((u-t)%35)&1) ^ (t&1). 2) All 12 levels Window-Clamped Cyclic Dyadic Segment Tree T_35: sum_{I in T_35} shift_{-t_I}(A_I B_I mod (X^{K_I}+1, eps^2)) with K_I | 4095, K_I >= min(|I|-1, W_h-1), W_h = min(35, 2^(13-h)), Parent 0 identity at h=12. 3) Exact in-place numerator factorization N = UR + VL via shear U' = U + floor(VL/R), modular multiply V' = VL mod R, and shear + unitriangular Toeplitz N = U'R + V'. 4) 12-T HMR-paid controlled constant multiplier Z -> c^b Z with tmp_meas = c*Z_new ^ b*(c^c^-1)*Z_new (0 T CZ payment).",
+  "needs": [
+    "Single-node reversible in-place SPLIT circuit (Astra track) to uncompute (L_i, R_i) without a dense buffer.",
+    "Architecture decision to abandon full 12-level oblivious level-wide recombination and instead fuse shallow-depth (h=1..2) or node-local in-place split/join."
+  ],
+  "provides": [
+    "Exact Alder-Strassen rank 3K for A_K = F[X,eps]/(X^K+1, eps^2) and two-stage substitution lower bound 2(m+n-1)+max(m,n) <= R(Phi_{m,n}) <= 3(m+n-1) (tight at min(m,n)=1).",
+    "Exact worst-case per-level lower bound (376 dual pts = 47376 T/dir arithmetic, vs R5 342 pts = 43092 T) and proof that oblivious 12-level dyadic recombination exceeds the 317236.43 T budget in both directions (326088 T raw / 338940 T cyclic arithmetic-only, before control, split, phase, and H).",
+    "Non-injectivity witnesses, in-place numerator modular-multiplication obstruction, and exact r=2 HMR degree-<=2 obstruction (all 11 root bits independent mod degree 2 in (s,p), rank 277 -> 288).",
+    "Verified Level-1 cyclic dual convolution with Frobenius-coset shift twist (2836 T vs 4896 T barrel shift, -42.08%) and 12-level Window-Clamped Cyclic Dyadic Tree T_35 + 34-slot in-place Segmented Newton interpolation.",
+    "Bit-level + HMR verified 12-T controlled GF(2^12) constant multiplier (12 CSWAP, 0 T HMR, 12 clean ancillas, 491520 bit checks, 0 errors).",
+    "Explicit 35-slot interface (Interface-35) separating 840 data qubits, 851-bit frontier code, and derived boolean cut controls."
+  ],
+  "evidence": {
+    "VERIFIED": {
+      "scope": "Algebraic/tensorial checks on 254 real DQI inputs (40 common_directed + 114 new_directed + 100 weighted w_k^2, 3048 level transitions, sha256=0b25d7868bc2f0893975d1f3c37b3500cbf125b37b73c4ecbbba1e3d083ec145) plus exhaustive bit-level + HMR verification of the 12-T controlled GF(2^12) constant multiplier (40960 state pairs, 491520 HMR bit checks). No full 102400-shot gate-level circuit simulation.",
+      "errors": 0,
+      "peak_RSS_bytes": 69562368,
+      "elapsed_s": 17.629,
+      "receipt": "receipt.json"
+    },
+    "PROJECTED": {
+      "h1_cyclic_1dir_with_buffer_T_approx": 8960,
+      "dyadic_hybrid_arith_only_1dir_T": 163044,
+      "dyadic_hybrid_arith_only_both_dirs_T": 326088,
+      "dyadic_cyclic_arith_only_1dir_T": 169470,
+      "dyadic_cyclic_arith_only_both_dirs_T": 338940,
+      "harmonic_raw_arith_only_1dir_T": 100926,
+      "harmonic_raw_arith_only_both_dirs_T": 201852,
+      "r5_budget_ceiling_Q876_T": 317236.4320781094
+    },
+    "CERTIFIED": {
+      "archive_76_only": true,
+      "Q": 889,
+      "score_B": 306.231705418
+    }
+  },
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "assumptions": [
+    "GF(2^12) in polynomial basis with modulus 0x1053; 42 CCX per field multiplication; CCX, CCZ, CSWAP each cost 1 charged T; Clifford gates and classical controls cost 0 T.",
+    "All padding zeros X^z route to the left child of Parent 0 at every level h=1..12.",
+    "Non-injectivity / dense-buffer obstruction holds for any domain-oblivious recombination circuit that does not invoke the trace-bit split promise; budget obstruction assumes independent oblivious level-by-level processing across all 12 levels.",
+    "Primary literature checked via web search abstracts/metadata (not full PDF downloads); all GF(2^12) proofs and numerical checks derived and verified independently in check.py."
+  ],
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "receipt.json"
+  ],
+  "sources": [
+    {
+      "title": "On the algorithmic complexity of associative algebras (A. Alder, V. Strassen, 1981, TCS 15(2):201-211)",
+      "url": "https://doi.org/10.1016/0304-3975(81)90070-0",
+      "result_used": "Alder-Strassen lower bound R(A) >= 2 dim(A) - t giving exact rank 3K for A_K = F[X,eps]/(X^K+1, eps^2).",
+      "checked": "Bibliographic metadata and theorem statement via web search; applied and verified directly on A_K in check.py."
+    },
+    {
+      "title": "A Complete Characterization of the Algebras of Minimal Bilinear Complexity (M. Blaser, 2006, SIAM J. Comput.)",
+      "url": "https://epubs.siam.org/doi/10.1137/S009753970544719X",
+      "result_used": "Characterization of minimal-rank associative algebras achieving R(A) = 2 dim(A) - t.",
+      "checked": "Bibliographic metadata and abstract via web search."
+    },
+    {
+      "title": "Some bilinear forms whose multiplicative complexity depends on the field of constants / Arithmetic Complexity of Computations (S. Winograd, 1977/1980)",
+      "url": "https://epubs.siam.org/doi/book/10.1137/1.9781611970364",
+      "result_used": "Bilinear rank m+n-1 of polynomial multiplication and substitution method over large fields.",
+      "checked": "Bibliographic metadata and theorem summaries via web search; two-stage substitution proof derived independently."
+    },
+    {
+      "title": "Optimal Evaluation of Pairs of Bilinear Forms (J. Ja'Ja', 1979, SIAM J. Comput. 8(3):443-462)",
+      "url": "https://epubs.siam.org/doi/10.1137/0208037",
+      "result_used": "Kronecker canonical form and invariant-factor rank formula for matrix pencils confirming R(Phi_{m,1}) = 3m.",
+      "checked": "Bibliographic metadata and abstract via web search; direct proof verified for J_2(0)^{\\oplus m}."
+    },
+    {
+      "title": "Tellegen's Principle into Practice (A. Bostan, G. Lecerf, E. Schost, ISSAC 2003, pp. 37-44)",
+      "url": "https://hal.science/hal-00186758",
+      "result_used": "Transposition principle, middle product, and subproduct-tree evaluation/interpolation.",
+      "checked": "HAL/Inria abstract and section overview via web search."
+    },
+    {
+      "title": "Generic reductions for in-place polynomial multiplication (P. Giorgi, B. Grenet, A. Khorrami, 2019)",
+      "url": "https://arxiv.org/abs/1902.02967",
+      "result_used": "Distinction between classical in-place polynomial multiplication (separate output array, 2n-3n words) and strict reversible overwriting in 70 words.",
+      "checked": "Direct arXiv abstract via web search."
+    },
+    {
+      "title": "An in-place truncated Fourier transform and applications to polynomial multiplication (D. Harvey, D. S. Roche, ISSAC 2010)",
+      "url": "https://arxiv.org/abs/1001.5272",
+      "result_used": "In-place TFT space model (O(1) extra space alongside separate input/output buffers).",
+      "checked": "Direct arXiv abstract via web search."
+    }
+  ]
+}

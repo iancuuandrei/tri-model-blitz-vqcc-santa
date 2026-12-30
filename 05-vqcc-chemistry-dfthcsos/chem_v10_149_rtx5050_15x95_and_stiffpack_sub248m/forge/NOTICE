@@ -1,0 +1,26 @@
+FeMoCo V9-TITAN #105, 2026
+SPDX-License-Identifier: Apache-2.0
+
+New solver, projection, instrumentation and replay source in this directory
+is distributed under the Apache License, Version 2.0. See LICENSE.
+
+The packed conventions, dual-density correction and optimization techniques
+draw on the supplied Apache-2.0 APEX research (Astra 90, 91 and 101, including
+the earlier work by Moonshot Research Lab #3). Source written here uses a
+new PyTorch implementation of the coupled matrix-free normal operator,
+new CUDA projector kernels and a new mixed-global/local cold initializer.
+
+Astra 101 supplied the cached official integral arrays and the trained 9/127/48
+control. Astra 91 supplied the trained 15/95/29 control. These are numeric
+inputs. Pins are in inputs.json. The unmodified Google reference loader,
+math, cost module, molecular data and shifts remain external read-only
+dependencies. No public fit archive, circuit or external solver code was
+imported into this directory. The license for these sources does not assert
+rights to any third-party input data.
+
+Experiment #139 adapts the portable #113 engine, #135 lock and projection,
+#132 offset snap, #123 trellis and local move code, #134 fault tests,
+#131 and #136 compiler engines and #04b continuous optimizer. #139 adds
+frozen transition handling, a corrected optimizer update, campaign controls,
+replay and reporting. These solver changes are distributed under Apache-2.0.
+The official dfthcsos sources and numerical inputs retain their original terms.

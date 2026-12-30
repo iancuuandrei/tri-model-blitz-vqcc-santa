@@ -1,0 +1,184 @@
+{
+  "lock_density": {
+    "24_63_24": [
+      {
+        "stage": 50,
+        "total_rows": 1512,
+        "rows_ge1": 41,
+        "rows_ge5": 0,
+        "rows_ge15": 0,
+        "rows_ge30": 0,
+        "max_locked_in_row": 4,
+        "median_locked_in_row": 0.0
+      },
+      {
+        "stage": 100,
+        "total_rows": 1512,
+        "rows_ge1": 178,
+        "rows_ge5": 31,
+        "rows_ge15": 0,
+        "rows_ge30": 0,
+        "max_locked_in_row": 7,
+        "median_locked_in_row": 0.0
+      },
+      {
+        "stage": 150,
+        "total_rows": 1512,
+        "rows_ge1": 743,
+        "rows_ge5": 441,
+        "rows_ge15": 2,
+        "rows_ge30": 0,
+        "max_locked_in_row": 15,
+        "median_locked_in_row": 0.0
+      },
+      {
+        "stage": 200,
+        "total_rows": 1512,
+        "rows_ge1": 1500,
+        "rows_ge5": 1480,
+        "rows_ge15": 696,
+        "rows_ge30": 198,
+        "max_locked_in_row": 60,
+        "median_locked_in_row": 14.0
+      }
+    ],
+    "26_63_20": [
+      {
+        "stage": 50,
+        "total_rows": 1638,
+        "rows_ge1": 45,
+        "rows_ge5": 0,
+        "rows_ge15": 0,
+        "rows_ge30": 0,
+        "max_locked_in_row": 4,
+        "median_locked_in_row": 0.0
+      },
+      {
+        "stage": 100,
+        "total_rows": 1638,
+        "rows_ge1": 186,
+        "rows_ge5": 31,
+        "rows_ge15": 0,
+        "rows_ge30": 0,
+        "max_locked_in_row": 8,
+        "median_locked_in_row": 0.0
+      },
+      {
+        "stage": 150,
+        "total_rows": 1638,
+        "rows_ge1": 767,
+        "rows_ge5": 476,
+        "rows_ge15": 2,
+        "rows_ge30": 0,
+        "max_locked_in_row": 17,
+        "median_locked_in_row": 0.0
+      },
+      {
+        "stage": 200,
+        "total_rows": 1638,
+        "rows_ge1": 1602,
+        "rows_ge5": 1561,
+        "rows_ge15": 714,
+        "rows_ge30": 237,
+        "max_locked_in_row": 58,
+        "median_locked_in_row": 13.0
+      }
+    ]
+  },
+  "relax_snapshots": [
+    {
+      "file": "24_63_24_100.npz",
+      "stage": 100,
+      "n_locked": 606,
+      "n_free": 112794,
+      "e2_start_mHa": 17.519,
+      "e2_end_mHa": 17.4047,
+      "drop_mHa2": 3.99,
+      "iters": 80,
+      "evals": 88,
+      "elapsed_s": 70.9,
+      "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "file": "24_63_24_150.npz",
+      "stage": 150,
+      "n_locked": 3927,
+      "n_free": 109473,
+      "e2_start_mHa": 19.6396,
+      "e2_end_mHa": 19.5413,
+      "drop_mHa2": 3.85,
+      "iters": 80,
+      "evals": 87,
+      "elapsed_s": 61.6,
+      "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "file": "26_63_20_100.npz",
+      "stage": 100,
+      "n_locked": 627,
+      "n_free": 122223,
+      "e2_start_mHa": 18.4786,
+      "e2_end_mHa": 18.3593,
+      "drop_mHa2": 4.4,
+      "iters": 80,
+      "evals": 86,
+      "elapsed_s": 62.5,
+      "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    {
+      "file": "26_63_20_150.npz",
+      "stage": 150,
+      "n_locked": 4128,
+      "n_free": 118722,
+      "e2_start_mHa": 19.5549,
+      "e2_end_mHa": 19.4462,
+      "drop_mHa2": 4.24,
+      "iters": 80,
+      "evals": 84,
+      "elapsed_s": 63.2,
+      "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+  ],
+  "psd_floors": [
+    {
+      "file": "26_63_20_repair_snap.npz",
+      "shape": [
+        26,
+        63,
+        20
+      ],
+      "e2_current_mHa": 22.5412,
+      "rank_C_e2_mHa": 22.4986,
+      "rank_C_gain_mHa2": 1.92,
+      "rank_B_full_PSD_e2_mHa": 20.9788,
+      "rank_B_full_PSD_gain_mHa2": 67.99
+    },
+    {
+      "file": "24_63_24_repair_snap.npz",
+      "shape": [
+        24,
+        63,
+        24
+      ],
+      "e2_current_mHa": 22.6957,
+      "rank_C_e2_mHa": 22.6535,
+      "rank_C_gain_mHa2": 1.91,
+      "rank_B_full_PSD_e2_mHa": 21.4745,
+      "rank_B_full_PSD_gain_mHa2": 53.94
+    },
+    {
+      "file": "24_63_22_repair_snap.npz",
+      "shape": [
+        24,
+        63,
+        22
+      ],
+      "e2_current_mHa": 23.4008,
+      "rank_C_e2_mHa": 23.3546,
+      "rank_C_gain_mHa2": 2.16,
+      "rank_B_full_PSD_e2_mHa": 21.875,
+      "rank_B_full_PSD_gain_mHa2": 69.08
+    }
+  ],
+  "peak_rss_mb": 364.76
+}

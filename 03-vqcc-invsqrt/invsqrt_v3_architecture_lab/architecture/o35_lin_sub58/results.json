@@ -1,0 +1,56 @@
+{
+  "architecture": "Q35_m6_DIV1_lin_DIV2_dm1",
+  "verdict": "OBSTRUCTED_SUB58K",
+  "Q": 35,
+  "m": 6,
+  "target_Q_times_T": 58000,
+  "target_T_ceiling": 1657.142857,
+  "achievable_Q_times_T_range": [58700, 59800],
+  "achievable_T_range": [1677.0, 1709.0],
+  "shortfall_T_vs_58k": [20.0, 52.0],
+  "gain_vs_o35_l7_mid_61522": [-2800, -1700],
+  "tape35_ksim_verified_modules": {
+    "div1_lin_r19_F1_4_dm1": {"fwd": 108.0, "rev": 107.0, "total": 215.0, "peak": 35},
+    "div1_lin_r19_F1_5_dm1": {"fwd": 113.0, "rev": 114.0, "total": 227.0, "peak": 35},
+    "div1_lin_r19_F1_4_mux": {"fwd": 114.0, "rev": 116.5, "total": 230.5, "peak": 35},
+    "div1_lin_r19_F1_5_mux": {"fwd": 118.0, "rev": 127.5, "total": 245.5, "peak": 35},
+    "div2_from_D20_f2_0d": {"fwd": 105.0, "rev": 111.0, "total": 216.0, "peak": 35},
+    "div2_from_D20_dm1": {"fwd": 111.0, "rev": 117.0, "total": 228.0, "peak": 35},
+    "div2_from_D20_f2_0m": {"fwd": 112.0, "rev": 118.5, "total": 230.5, "peak": 35},
+    "div2_from_D20_mux18": {"fwd": 116.0, "rev": 125.5, "total": 241.5, "peak": 35},
+    "div2_from_D20_mux19": {"fwd": 117.0, "rev": 126.5, "total": 243.5, "peak": 35},
+    "div3_from_zero_w9_6p3": {"fwd": 7.0, "rev": 4.0, "total": 11.0, "peak": 35},
+    "div3_from_zero_w9_7p2": {"fwd": 7.0, "rev": 5.0, "total": 12.0, "peak": 35},
+    "div3_from_zero_w10_7p3": {"fwd": 8.0, "rev": 5.0, "total": 13.0, "peak": 35},
+    "mul3_2pass_w9_C4": {"fwd": 9.0, "rev": 8.25, "total": 17.25, "peak": 35},
+    "mul3_2pass_w9_C3": {"fwd": 10.0, "rev": 9.125, "total": 19.125, "peak": 35},
+    "mul3_2pass_w10_C3": {"fwd": 13.0, "rev": 11.3125, "total": 24.3125, "peak": 35},
+    "five_mtop_5row_sq_w10_C_rev4": {"fwd": 45.0, "rev": 48.75, "total": 93.75, "peak": 35},
+    "five_mtop_5row_sq_w9_C_rev4": {"fwd": 40.0, "rev": 41.25, "total": 81.25, "peak": 35},
+    "five_kernel_w10_7p3_total": {"fwd": 66.0, "rev": 65.0625, "total": 131.0625, "peak": 35},
+    "five_kernel_w9_6p3_total": {"fwd": 57.0, "rev": 54.375, "total": 111.375, "peak": 35}
+  },
+  "disqualified_branches_3133452": {
+    "L8_exact_taylor_664T": {"rel33_margin": -432150000},
+    "L9_exact_taylor_664T": {"rel33_margin": -131000000000},
+    "r18_D19_F1_5_mux_D2_mux19_L7": {"wraps": 0, "rel33_margin": -2098400000},
+    "r18_D19_F1_5_mux_D2_mux19_L6": {"wraps": 0, "rel33_margin": -4298500000},
+    "F1_4_dm1_D2_dm1_618T_L6": {"rel33_margin": -11050223366},
+    "F1_4_dm1_D2_mux19_634T_L7": {"rel33_margin": -384144662},
+    "F1_5_dm1_D2_f2_0m_633T_L7": {"rel33_margin": -80636830},
+    "fold_k_pre_640T_L7": {"rel33_margin": -4190119384},
+    "mod3_rounded_630T_L6": {"rel33_margin": -8259738996},
+    "true_32rot_664T_L7": {"rel33_margin": 25800000, "phase_T": 234.07, "vs_33rot_T": 231.95}
+  },
+  "surviving_pareto_3133452": [
+    {"front": "F1=5_dm1_1ms + D2_mux19", "front_T": 646.0, "L": 7, "H_model": "ij<=17 + oct8+q4 (1.06H)", "rel33_M": 29.9, "phase_T": 240.59, "o35_end_T": 500.5, "bud_58k_relaxed_T": 270.05, "bud_58k_phys_est_T": 266.5, "five_floor_T": [200.0, 214.0], "lift_floor_T": [90.0, 105.0], "total_mid_floor_T": [290.0, 319.0]},
+    {"front": "F1=5_mux + D2_dm1", "front_T": 649.0, "L": 7, "H_model": "ij<=17 + oct8+q4 (1.06H)", "rel33_M": 29.9, "phase_T": 240.60, "o35_end_T": 500.5, "bud_58k_relaxed_T": 267.04, "bud_58k_phys_est_T": 263.5, "five_floor_T": [200.0, 214.0], "lift_floor_T": [90.0, 105.0], "total_mid_floor_T": [290.0, 319.0]},
+    {"front": "F1=5_mux + D2_mux19", "front_T": 664.5, "L": 7, "H_model": "ij<=17 + oct8+q4 (1.06H)", "rel33_M": 77.8, "phase_T": 234.22, "o35_end_T": 500.5, "bud_58k_relaxed_T": 257.92, "bud_58k_phys_est_T": 254.5, "five_floor_T": [200.0, 214.0], "lift_floor_T": [90.0, 105.0], "total_mid_floor_T": [290.0, 319.0]},
+    {"front": "F1=5_dm1 + D2_dm1", "front_T": 630.5, "L": 6, "H_model": "ij<=17 + oct8+q4 (1.25H)", "rel33_M": 54.7, "phase_T": 236.57, "o35_end_T": 500.5, "bud_58k_relaxed_T": 289.58, "bud_58k_phys_est_T": 286.0, "five_floor_T": [180.0, 195.0], "lift_floor_T": [125.0, 145.0], "total_mid_floor_T": [305.0, 340.0]}
+  ],
+  "lift_decodability_exact": {
+    "L7_7p3_C_0_48": {"fwd_key": "(a0..a3, c0..c2) [7b, 83 states]; M(a)=floor((3*a^2-4)/16) exact 0 errs", "rev_r1": "A7_new + lbits=2 + s=1; 3/2*A7n^2 - 32*sgn*(b6&b5) - 16*sgn*(b6&b4) exact 0 errs (span=254.0<256)"},
+    "L7_7p2_C_0_48": {"fwd_key": "A6+s (345 states) or A7 (332 states) -> obstructed"},
+    "L6_6p3_C_0_95": {"fwd_key": "A5+s+c0..c2 (311 states; s-oblivious needs A6), 4 full bits C[3..6]", "rev_r1": "A8_new + lbits=2 + s=1; 3/2*A8n^2 - 64*sgn*(A8n/256)^3 exact 0 errs (span=120.7<128)"}
+  }
+}

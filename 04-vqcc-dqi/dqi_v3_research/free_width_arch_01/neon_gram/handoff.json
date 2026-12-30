@@ -1,0 +1,86 @@
+{
+  "track": "35d_payload_chart_horner_bezoutian_and_obstructions",
+  "input": {
+    "live_qubits": 840,
+    "words": 70,
+    "layout": "q[0..34] = monic D[0..34] (D[35]=1 implicit, read-only across chart); q[35..69] = low syndromes S[0..34] (overwritten in-place)",
+    "sha_input": "6cbfa8077a45d20252cc3de61e0bcee46823e14dd18ed97c48e1a25c8a1af7d8",
+    "raw_70_moments_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac"
+  },
+  "output": {
+    "external_scan_boundary": "q[0..34] = monic D[0..34] (unchanged); q[35..69] = K_raw[0..34] (unweighted Chien polynomial, monic_D_K_sha256 = 6ab14120529e0ef4a7568f9fbf2299f90385a4297ee078345277e72cbac9a5a3)",
+    "internal_middle_boundary": "q[0..34] = L[0..34] = sqrt(D[0..34]) (read-only); rhs[0] = mu_0 = sqrt(S_0) (invariant); rhs[1::2] = p1_rev (17 words) <-> f0_rev (17 words); rhs[2::2] = p0_tilde_rev (17 words) <-> f1_rev (17 words); decouples H(F) into 1 (+) [[0, B17], [B17, 0]] with B17 = J_flip * Bez(A, B) * J_flip",
+    "r_bez_sha256": "8829bf2b1dd2680638519c374dd39aa2b532d2044bf7094cc6bad7845bc16d78",
+    "y_bez_sha256": "3e25e5661f2ab1cea0580ba50c63f3ebeb6f254e13a7eb6954a42f6d3bf18954"
+  },
+  "compatible_with": [
+    "monic_D_plus_S_low_840q_interface",
+    "euclid17_B17_bezout_middle",
+    "unweighted_chien_scan_with_U_P2_remap"
+  ],
+  "forward_T": 13272,
+  "return_T": 13272,
+  "peak_Q": 840,
+  "HMR": 0,
+  "scope": "Exact reversible gate-level verification (Q=840, 0 extra qubits, 0 HMR, read-only on D) of the 35-dimensional Horner-Bezoutian payload chart J_tilde = J*(1 (+) E (+) E) in both directions across 102,400 weighted cases and 14 historical witnesses, plus exact algebraic and obstruction analysis of direct continuant W, Christoffel-Darboux Cauchy B(L,M), structured orthogonal wavelet C_M, and Pade-banded J_E. The middle 17x17 Bezoutian/Hankel solve is strictly a word reference and is never credited as gates.",
+  "verified": {
+    "chart_T_both_ways": 26544,
+    "chair_chart_T_both_ways": 31584,
+    "verified_chart_saving_T": 5040,
+    "disjoint_subtotals_T": {
+      "mu_to_bez_tri": 5922,
+      "mu_to_bez_r1": 714,
+      "bez_to_scan_r1": 714,
+      "bez_to_scan_tri": 5922,
+      "from_scan_tri": 5922,
+      "from_scan_r1": 714,
+      "bez_to_mu_r1": 714,
+      "bez_to_mu_tri": 5922
+    },
+    "register_overlap_extra_Q": 0,
+    "weighted_cases": 102400,
+    "historical_witnesses": 14,
+    "errors": 0,
+    "normal_cut_misses_at_k0": 0,
+    "normal_cut_misses_k1_to_k16_total": 409,
+    "cauchy_cd_verified_all_cases": 102414,
+    "cauchy_cd_errors": 0,
+    "cauchy_L_zero_hits": {
+      "xi_hits": 24158,
+      "eta_hits": 24005
+    },
+    "explicit_35x35_matrix_checks": 19,
+    "wavelet_cuts_verified": 76,
+    "pade_banded_k8_verified": 3,
+    "deterministic_receipt": "receipt.json"
+  },
+  "projected": {
+    "complete_T": null,
+    "complete_Q": null,
+    "new_score_B": null,
+    "chair_H17_separate_tariff_T": 93576,
+    "chair_euclid17_B17_separate_tariff_T": 82824,
+    "total_J_plus_H17_tariff_T": 125160,
+    "total_Jtilde_plus_euclid17_tariff_T": 109368,
+    "projected_total_tariff_saving_T": 15792,
+    "score_889_Jtilde_plus_euclid17_B": 322.562695,
+    "remaining_middle_budget_at_889_with_Jtilde_T": 58858.818,
+    "obstructions": {
+      "direct_continuant_W_penalty_T": 32760,
+      "christoffel_darboux_cauchy_min_Q": 1668,
+      "christoffel_darboux_cauchy_score_B_even_zero_middle_T": 773.056506,
+      "wavelet_C17_oop_saving_T": 25200,
+      "wavelet_C17_inplace_penalty_T": 4536,
+      "wavelet_C17_extra_Q_for_Rtilde": 204,
+      "wavelet_C17_cut_misses_k8": 26,
+      "pade_banded_k8_raw_saving_before_setup_T": 1344
+    }
+  },
+  "missing": [
+    "actual reversible gate-level B17 Bezout middle solve (inversions, q1 correction, coherent handling of 409 jump cases, flags, HMR cleanup)",
+    "reversible S -> D front integration and global Q budget closure (<58,859 T middle budget at Q=889 with current 189,280 T front)",
+    "end-to-end verified circuit crossing <300 B"
+  ],
+  "net_saving": null,
+  "build": false
+}

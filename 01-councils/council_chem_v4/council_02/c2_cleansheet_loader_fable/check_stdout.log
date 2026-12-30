@@ -1,0 +1,44 @@
+[   7.3s] cold table: sign-extension gauge True | distinct f_k (J=5): [1445, 1473, 1473, 1473, 1471, 1465, 1473, 1455, 1423, 1468, 1446, 1415, 1473, 1473, 1469]
+[   8.2s] BASE metrics {'error_1_mHa': 19.64661881909367, 'error_2_mHa': 18.967807228625837, 'Lambda': 283.30225358577377, 'E_gap': 3.914912000000186, 'lambda_eff': 46.934851106745164, 'one_body_abs_eigenvalue_quantiles_Ha_min_25_50_75_max': [2.1377775986808323e-06, 0.039896306088388934, 0.13291623904536617, 0.22816363808753481, 0.7007811666459702], 'one_body_rows_replaceable_within_1mHa_triangle_bound': 2, 'one_body_rows_replaceable_within_5mHa_triangle_bound': 3}
+[   9.2s] #89 metrics (validates the packed evaluator against BRIEF.md) {'error_1_mHa': 19.83205193396567, 'error_2_mHa': 19.927365414721233, 'Lambda': 283.2382873513619, 'E_gap': 3.914912000000186, 'lambda_eff': 46.9295152761559}
+[   9.5s] table statistics cold_base {'bit6_xor_bit5_conserved_along_all_batches': True, 'distinct_label_values': 1, 'label_is_function_of_a_shift_4': True, 'max_16blocks_per_label': 93, 'distinct_f_k_min_max': [1415, 1473], 'gf2_rank_f_k': [30], 'two_body_rows_violating_256class_plus_affine_twist_k1_k7_k14': [1141, 1141, 1141], 'seed_rank_256x180_k1_k7_k14': [180, 180, 180], 'bank_code_rank_93x480_k1_k7_k14': [93, 93, 93], 'equal_difference_pair_coincidences_k1': 531, 'uniform_expectation_pair_coincidences': 442.76551866717637}
+[   9.5s] table statistics certified_89 {'bit6_xor_bit5_conserved_along_all_batches': True, 'distinct_label_values': 29, 'label_is_function_of_a_shift_4': True, 'max_16blocks_per_label': 6, 'distinct_f_k_min_max': [1463, 1473], 'gf2_rank_f_k': [30], 'two_body_rows_violating_256class_plus_affine_twist_k1_k7_k14': [1141, 1141, 1141], 'seed_rank_256x180_k1_k7_k14': [180, 164, 164], 'bank_code_rank_93x480_k1_k7_k14': [93, 93, 93], 'equal_difference_pair_coincidences_k1': 1830, 'uniform_expectation_pair_coincidences': 442.76551866717637}
+[   9.5s] counting floors {'xor_oracle_35bit': 199, 'any_involution_35bit_avg': 169, 'xor_oracle_30bit_gauge': 185, 'any_involution_30bit_gauge_avg': 159, 'any_involution_plus_free_msb_advice_30bit_gauge': 137}
+[   9.6s] counting floors by J (score in M: xor / involution / involution+advice): {'J4': (237.2, 222.5, 208.5), 'J5': (227.9, 213.0, 200.5), 'J6': (223.8, 208.8, 197.0), 'J7': (219.6, 204.0, 193.0), 'J8': (217.9, 202.2, 191.5), 'J10': (215.2, 199.1, 188.9), 'J13': (213.4, 196.9, 187.3), 'J15': (212.9, 195.9, 186.8)}
+[  10.2s] VERIFIED A_J15_L8_wide_fanout_unary_256cls_twist qubits 123 CCX/loader 254.0 CCX/pass 1270.0
+[  10.3s] negative control missing_CZ_IF -> neg ANGLE_0: uncorrected phase
+[  10.3s] negative control missing_CX -> neg ANGLE_0: wrong words
+[  10.6s] VERIFIED A_J15_L7_wide_fanout_unary_128cls_twist qubits 122 CCX/loader 126.0 CCX/pass 630.0
+[  11.4s] VERIFIED A1_J15_L8_256cls_twist_decoupled_one_body qubits 126 CCX/loader 332.0 CCX/pass 1660.0
+[  11.9s] VERIFIED A1_J15_L7_128cls_twist_decoupled_one_body qubits 126 CCX/loader 205.0 CCX/pass 1025.0
+[  12.7s] VERIFIED B_J5_L6_m1_banked_128cls_twist qubits 102 CCX/loader 87.0 CCX/pass 1305.0
+[  16.5s] VERIFIED B_J5_L6_m2_banked_256affine_twist qubits 128 CCX/loader 120.0 CCX/pass 1800.0
+[  24.4s] VERIFIED Q_J5_L7_128cls_twist_plus_15_rank_one_terms qubits 95 CCX/loader 135.0 CCX/pass 2025.0
+[  81.7s] VERIFIED C_J5_selectswap_arbitrary_real_cold_table qubits 114 CCX/loader 607.0 CCX/pass 9105.0
+[  81.8s] cost certified_89_J5_3817_per_pass {'J': 5, 'K': 15, 'T_nl': 6439, 'T_total': 14073.0, 'Q_total': 405, 'TQ': 5699565.0, 'score_at_lambda89': 267477821.2}
+[  81.8s] cost council_target_J5_135_per_loader {'J': 5, 'K': 15, 'T_nl': 6439, 'T_total': 10489.0, 'Q_total': 405, 'TQ': 4248045.0, 'score_at_lambda89': 199358691.5}
+[  81.8s] cost counting_floor_incompressible_J5_185_per_loader {'J': 5, 'K': 15, 'T_nl': 6439, 'T_total': 11989.0, 'Q_total': 405, 'TQ': 4855545.0, 'score_at_lambda89': 227868371.9}
+[  81.8s] cost hypothetical_payload_independent_254_J6 {'J': 6, 'K': 13, 'T_nl': 6439, 'T_total': 13043.0, 'Q_total': 412, 'TQ': 5373716.0, 'score_at_lambda89': 252185885.6}
+[  81.8s] cost hypothetical_payload_independent_254_J7 {'J': 7, 'K': 11, 'T_nl': 6439, 'T_total': 12027.0, 'Q_total': 419, 'TQ': 5039313.0, 'score_at_lambda89': 236492515.0}
+[  81.8s] cost hypothetical_payload_independent_254_J8 {'J': 8, 'K': 10, 'T_nl': 6439, 'T_total': 11519.0, 'Q_total': 426, 'TQ': 4907094.0, 'score_at_lambda89': 230287541.5}
+[  81.8s] cost hypothetical_payload_independent_254_J10 {'J': 10, 'K': 8, 'T_nl': 6439, 'T_total': 10503.0, 'Q_total': 440, 'TQ': 4621320.0, 'score_at_lambda89': 216876306.3}
+[  81.8s] cost hypothetical_payload_independent_254_J13 {'J': 13, 'K': 6, 'T_nl': 6439, 'T_total': 9487.0, 'Q_total': 461, 'TQ': 4373507.0, 'score_at_lambda89': 205246562.4}
+[  81.8s] cost hypothetical_payload_independent_254_J15 {'J': 15, 'K': 5, 'T_nl': 6439, 'T_total': 8979.0, 'Q_total': 475, 'TQ': 4265025.0, 'score_at_lambda89': 200155554.7}
+[  81.8s] cost A_J15_L8_wide_fanout_unary_256cls_twist {'J': 15, 'K': 5, 'T_nl': 6439, 'T_total': 8979.0, 'Q_total': 475, 'TQ': 4265025.0, 'score_at_lambda89': 200155554.7}
+[  81.8s] cost A_J15_L7_wide_fanout_unary_128cls_twist {'J': 15, 'K': 5, 'T_nl': 6439, 'T_total': 7699.0, 'Q_total': 475, 'TQ': 3657025.0, 'score_at_lambda89': 171622409.6}
+[  81.8s] cost A1_J15_L8_256cls_twist_decoupled_one_body {'J': 15, 'K': 5, 'T_nl': 6439, 'T_total': 9759.0, 'Q_total': 475, 'TQ': 4635525.0, 'score_at_lambda89': 217542940.0}
+[  81.8s] cost A1_J15_L7_128cls_twist_decoupled_one_body {'J': 15, 'K': 5, 'T_nl': 6439, 'T_total': 8489.0, 'Q_total': 475, 'TQ': 4032275.0, 'score_at_lambda89': 189232710.1}
+[  81.8s] cost B_J5_L6_m1_banked_128cls_twist {'J': 5, 'K': 15, 'T_nl': 6439, 'T_total': 9049.0, 'Q_total': 405, 'TQ': 3664845.0, 'score_at_lambda89': 171989398.4}
+[  81.8s] cost B_J5_L6_m2_banked_256affine_twist {'J': 5, 'K': 15, 'T_nl': 6439, 'T_total': 10039.0, 'Q_total': 405, 'TQ': 4065795.0, 'score_at_lambda89': 190805787.4}
+[  81.8s] cost Q_J5_L7_128cls_twist_plus_15_rank_one_terms {'J': 5, 'K': 15, 'T_nl': 6439, 'T_total': 10489.0, 'Q_total': 405, 'TQ': 4248045.0, 'score_at_lambda89': 199358691.5}
+[  81.8s] cost C_J5_selectswap_arbitrary_real_cold_table {'J': 5, 'K': 15, 'T_nl': 6439, 'T_total': 24649.0, 'Q_total': 405, 'TQ': 9982845.0, 'score_at_lambda89': 468490074.2}
+[  92.4s] spectral floors (mHa): {'64': 555.6995964477246, '96': 386.9793506354539, '128': 294.4139087036393, '160': 205.0082842511269, '192': 90.02499656815363, '224': 53.17574355659469, '256': 33.76848165684014, '288': 20.51434980845271, '320': 11.743128105747115, '352': 7.361139556542403, '384': 4.984116764773553, '407': 3.8060764874743622, '448': 2.349458220578806, '512': 1.1395875376776867, '640': 0.42596223624689405, '768': 0.3095718643535097, '1024': 0.2977912921650729, '1397': 0.2976507941792585} | r20 = 290 | negative part 0.2976497842924421
+[  94.6s] projection A1_J15_L8_256cls_decoupled rows changed 1141 e2 12336.29 mHa e1 78473.15 mHa
+[  96.3s] projection A1_J15_L7_128cls_decoupled rows changed 1269 e2 19632.83 mHa e1 142280.81 mHa
+[  98.4s] projection B_J5_L6_m2_256affine rows changed 1281 e2 12431.03 mHa e1 79806.69 mHa
+[ 101.5s] projection C_arbitrary rows changed 0 e2 18.97 mHa e1 19.65 mHa
+[ 106.1s] LS floors (mHa, rank): {'classes_128_rep_frame': (8615.640125716021, 128), 'classes_256_rep_frame': (2469.3277175605826, 256), 'classes_512_rep_frame': (1396.0670945992308, 512), 'all_1397_cold_rows_one_frame': (9.697335790598306, 1397)}
+[ 106.1s] nearest-neighbour overlaps {'projector_overlap_quantiles_50_90_99_max': [0.8993865509698472, 0.9688920215470336, 0.993432489465941, 0.9963590710541779], 'sign_free_overlap_quantiles_50_90_99_max': [0.9524147583952364, 0.9863321297273989, 0.9957627588484793, 0.9982627927944433]}
+[ 106.4s] MSB sign symmetry {'exact_diagonal_sign_action': True, 'gf2_rank_of_75_msb_generators': 44, 'exact_gauge_relations_per_row': 31, 'slot_uniform_patterns_that_are_pure_gauge': {'J5': 0, 'J15': 0}}
+[ 106.4s] receipt written; peak RSS 366252032
+GUARD peak_RSS_bytes 366252032 time_s 106.689

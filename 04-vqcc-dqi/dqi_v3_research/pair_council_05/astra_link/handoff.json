@@ -1,0 +1,52 @@
+{
+  "SPDX_License_Identifier": "Apache-2.0",
+  "track": "astra_link / H prin fracții continue cu salturi intercalate",
+  "input": "S[0:70] în 840 de fire, 36 temporare curate, GF(4096) 0x1053",
+  "output": "N_1[0:35],D[0:35] în ordine crescătoare, termenul monic implicit, toate temporarele zero. Inversa restituie S.",
+  "identity": "N_1/D=sum g/(X+x). La primul termen a X^(-h), N=aE și a/F=Q+P/E. Recompun D=Q E+P și N=aE. Se păstrează zerourile de umplere.",
+  "needs": [
+    "Înlocuirea conversiei H pentru bugetul competitiv",
+    "Selectorii cuantici și inversele lor",
+    "Reluare binară ponderată a întregului lanț"
+  ],
+  "provides": [
+    "Program coerent înainte și înapoi cu 6+30 biți auxiliari și zero HMR",
+    "Interfața directă chair/numerator.py rational cu w=1, fără repoziționare dependentă de date",
+    "Criteriu exact pentru grad <=d, 1<=d<=11, al oricărei măști P a momentelor în N_w,D. Gradul reprezentantului P/w modulo X^4095+1 trebuie să fie <=2^d-2",
+    "În L,D gradul exact pentru ultimul indice i>=35 este 2+floor(log2(i-34))"
+  ],
+  "evidence": {
+    "scope": "VERIFIED pe cuvinte și tensorii locali. PROJECTED costul programului prin descompuneri constructive. Fără certificare.",
+    "value_tests": 323,
+    "additional_roundtrips": 37,
+    "value_or_restoration_errors": 0,
+    "HMR_per_direction": 0,
+    "weighted_bit_tests_H": 0,
+    "phase_rank_mod_2_Slow_D": 408,
+    "phase_rank_mod_2_Slow_q2": 420,
+    "phase_rank_mod_2_after_contractions": 444,
+    "phase_rank_mod_11_N_AB_D": 840,
+    "N1_D_sha256": "0bc391b746c321fb2cffbb481a00cfae686b6953eacbebbe3b6f04d96908bbe5"
+  },
+  "T_forward": 3215440,
+  "T_inverse": 3215440,
+  "peak_Q": 876,
+  "standard_H": {
+    "output": "S[0:35],D[0:35]",
+    "T_forward": 3221614,
+    "T_inverse": 3221614,
+    "peak_Q": 876,
+    "delta_per_direction": 6174
+  },
+  "assumptions": [
+    "Costuri locale, fără selector, fără altă aritmetică F35 și fără credit pentru integrarea pe lotul ponderat",
+    "42 CCX per produs, 1 T per CCX ori CSWAP, Clifford gratuit",
+    "N_1 este pentru g=xe. Nu se folosește conversia din numerator.cpp pentru ponderea (X^35+2)(X^35+4)"
+  ],
+  "build": false,
+  "global_T": null,
+  "global_Q": null,
+  "score": null,
+  "files": ["REPORT.md", "MATH.md", "bridge.py", "witness.py", "check.py", "receipt.json"],
+  "sources": ["../BRIEF.md", "../chair/ANCHORS.md", "../chair/numerator.py", "../chair/numerator.cpp", "../../pair_council_04/chair/q2chain.py", "../../pair_council_04/astra_division/check.py", "../../pair_council_03/chair/LOCATOR.md", "../../pair_council_02/chair/boolean.py", "../../pair_council_02/chair/retain.py"]
+}

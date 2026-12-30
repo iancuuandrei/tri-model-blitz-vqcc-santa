@@ -1,0 +1,704 @@
+{
+  "VERIFIED": {
+    "spdx": "Apache-2.0",
+    "scope": "Local pair of quadratic-place digits only. No global trajectory.",
+    "code_sha256": "361010f1bec7ea8c63edd8f62d69e9cde203931ee32be96843fccaf0d786a965",
+    "input_sha256": {
+      "rows": "c09f0fe7c7f5006bf25f3e02da685b405d7f268abf93c53261d3d308140ec9d3",
+      "P": "1627c4c0d368fe0deac5301c45226e2e1f83184f2ca8e56131d077e68e9afe41",
+      "max_place": "629ff41b4bbf2ab1ea02a6a25deec3e5e422c8fd52ca97cbcd838dc07b1c9d83"
+    },
+    "place_ascending": [
+      2048,
+      1,
+      1
+    ],
+    "absolute_trace": 1,
+    "field": "GF(4096)",
+    "public_clock": "max_place m=17 forward descent before tails and role changes",
+    "promise": "C mod Q != 0. Exclude every zero divisor, including stops, before the kernel.",
+    "layout": "C[0:17], B[0:18], F[0:33], eta, tau, T. Grid order 1,X,Q,XQ,...",
+    "digit_words": [
+      0,
+      1,
+      17,
+      18,
+      35,
+      36
+    ],
+    "data_Q": 852,
+    "spectator_Q": 780,
+    "sample_policy": "Every mode is applied to the same actual digit pairs, then its inverse after an external phase probe.",
+    "sha_format": "Row-major little-endian uint16. Digits C0,C1,B0,B1,F0,F1. Outputs B0,B1,F0,F1.",
+    "rows": 115941,
+    "cohorts": {
+      "historical": {
+        "rows": 14,
+        "six_words_sha256": "8f8d5b2617bbd46c248f18af2838f9a78e4cb0ea8c697456514ec04dd4d79721",
+        "all_71_words_sha256": "fe1f81dc897e3bafe69ad296759fc9b7e8a80d85390c7b6881795e1d610c24c3",
+        "norm_values": 14,
+        "C0_zero": 0,
+        "C1_zero": 0,
+        "C0_eq_C1": 0,
+        "B_zero": 0,
+        "F_zero": 0,
+        "zeros_by_word": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first": 0,
+        "input_D_P_sha256": "6470258e426dbac242b0da938aca92c7ca655fd5356b5b8a1dd1e73a1b2936ca",
+        "excluded_CmodQ_zero": 0
+      },
+      "directed": {
+        "rows": 660,
+        "six_words_sha256": "8ef9bae2b6506b8a423e527b867ab7f909f7dd881725dc077159c00578aa12ff",
+        "all_71_words_sha256": "62db7e181511cec6aefe5439c87690b8175ae941bacb4b1c357f13a79581594f",
+        "norm_values": 608,
+        "C0_zero": 0,
+        "C1_zero": 103,
+        "C0_eq_C1": 0,
+        "B_zero": 0,
+        "F_zero": 326,
+        "zeros_by_word": [
+          0,
+          103,
+          0,
+          0,
+          330,
+          328
+        ],
+        "first": 14,
+        "input_D_P_sha256": "004aaaee6023b1614358601f993f9587b40fb9718221114d61bfa20035ed01fa",
+        "excluded_CmodQ_zero": 4
+      },
+      "weighted": {
+        "rows": 102400,
+        "six_words_sha256": "b3398882d7d021d5253efdc51949c9a893c67aae8b5296c985b2da3e40a14744",
+        "all_71_words_sha256": "41f82658a841fea33600155d5433716583c86d803ec2a50b7be2d23efa0e9ab6",
+        "norm_values": 4095,
+        "C0_zero": 18,
+        "C1_zero": 21,
+        "C0_eq_C1": 22,
+        "B_zero": 0,
+        "F_zero": 0,
+        "zeros_by_word": [
+          18,
+          21,
+          31,
+          24,
+          23,
+          24
+        ],
+        "first": 674,
+        "input_D_P_sha256": "fc7bd84bae1ad0d9c57f7d709d0324447718fed53a68e07c9bc94e6515cf3cc2",
+        "excluded_CmodQ_zero": 0
+      },
+      "axis_and_basis": {
+        "rows": 12867,
+        "six_words_sha256": "addc3694b509285706c77685c25bf418254c161eadbf67d12dd4f96a2bafe262",
+        "all_71_words_sha256": "97bd5b4033e2ebc6af12ae886c1df41406a3b4282f18199f53f267b6c089eb05",
+        "norm_values": 4095,
+        "C0_zero": 4289,
+        "C1_zero": 4289,
+        "C0_eq_C1": 4192,
+        "B_zero": 186,
+        "F_zero": 4281,
+        "zeros_by_word": [
+          4289,
+          4289,
+          4437,
+          4437,
+          8532,
+          8532
+        ],
+        "first": 103074,
+        "excluded_CmodQ_zero": 0
+      }
+    },
+    "outputs": {
+      "forward_down": {
+        "B_F_sha256": "ac06e887896733da17a7cb13f874a262c6cf92857707e89d13ee22189244a394",
+        "weighted_B_F_sha256": "e1bafa17cc4e15b0673bbc8cfe1220062d36e368c698d635effe7ab9133100ec",
+        "B_zero_coordinates": [
+          4386,
+          4416
+        ],
+        "F_zero_coordinates": [
+          4738,
+          12952
+        ]
+      },
+      "forward_up": {
+        "B_F_sha256": "626ce320c48c347d03665ad0164e577d3dd35420cbd01f465361405500476870",
+        "weighted_B_F_sha256": "7809345aa549ef6da49d5c81b620ed55fad590c77efe45b17256063066b4fcac",
+        "B_zero_coordinates": [
+          8516,
+          309
+        ],
+        "F_zero_coordinates": [
+          4725,
+          12937
+        ]
+      },
+      "return_down": {
+        "B_F_sha256": "658c0601065380e13180c99c98e5709b004e99a3e4ffd5e89d887199a2fae9bd",
+        "weighted_B_F_sha256": "32049b0ed238fe76847881ca5b935294805a0fd44699e811a3636d508b1cdc92",
+        "B_zero_coordinates": [
+          4386,
+          4416
+        ],
+        "F_zero_coordinates": [
+          4757,
+          8800
+        ]
+      },
+      "return_up": {
+        "B_F_sha256": "79660c422d7e9b1851cf3a49b79be59c98fb0aee08c018e363ca6f8d45c55184",
+        "weighted_B_F_sha256": "bd264a98799126e7fa3353be1411921df7f3ee24c60fe4258d0b3f5fd9593e98",
+        "B_zero_coordinates": [
+          8516,
+          309
+        ],
+        "F_zero_coordinates": [
+          4739,
+          8816
+        ]
+      }
+    },
+    "operations": {
+      "D": "M(C)^-1",
+      "M": "M(C)",
+      "T": "M(C)^T",
+      "IT": "M(C)^-T"
+    },
+    "cost_unit": "T is the simulator Toffoli count. Gate ledgers exclude the independent external phase probe.",
+    "by_spare_Q": {
+      "24": {
+        "modes": {
+          "forward_down": {
+            "operations": [
+              "D",
+              "D"
+            ],
+            "T": 609,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 357
+            },
+            "gates": {
+              "CX": 27298,
+              "CCX": 609,
+              "SWAP": 96,
+              "HMR": 165,
+              "X": 8,
+              "CZ_IF": 3531,
+              "Z_IF": 195
+            },
+            "peak_Q": 876,
+            "spare_Q": 24,
+            "HMR": 165,
+            "sign_lane_pairs": 19130265,
+            "inverse_operations": [
+              "M",
+              "M"
+            ],
+            "inverse_T": 525,
+            "inverse_gates": {
+              "CX": 23370,
+              "CCX": 525,
+              "SWAP": 48,
+              "HMR": 141,
+              "X": 8,
+              "CZ_IF": 3019,
+              "Z_IF": 195
+            },
+            "inverse_HMR": 141,
+            "inverse_sign_lane_pairs": 16347681
+          },
+          "forward_up": {
+            "operations": [
+              "M",
+              "IT"
+            ],
+            "T": 609,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 357
+            },
+            "gates": {
+              "CX": 27298,
+              "CCX": 609,
+              "SWAP": 72,
+              "HMR": 165,
+              "X": 8,
+              "CZ_IF": 3531,
+              "Z_IF": 195
+            },
+            "peak_Q": 876,
+            "spare_Q": 24,
+            "HMR": 165,
+            "sign_lane_pairs": 19130265,
+            "inverse_operations": [
+              "D",
+              "T"
+            ],
+            "inverse_T": 609,
+            "inverse_gates": {
+              "CX": 27298,
+              "CCX": 609,
+              "SWAP": 72,
+              "HMR": 165,
+              "X": 8,
+              "CZ_IF": 3531,
+              "Z_IF": 195
+            },
+            "inverse_HMR": 165,
+            "inverse_sign_lane_pairs": 19130265
+          },
+          "return_down": {
+            "operations": [
+              "D",
+              "T"
+            ],
+            "T": 609,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 357
+            },
+            "gates": {
+              "CX": 27298,
+              "CCX": 609,
+              "SWAP": 72,
+              "HMR": 165,
+              "X": 8,
+              "CZ_IF": 3531,
+              "Z_IF": 195
+            },
+            "peak_Q": 876,
+            "spare_Q": 24,
+            "HMR": 165,
+            "sign_lane_pairs": 19130265,
+            "inverse_operations": [
+              "M",
+              "IT"
+            ],
+            "inverse_T": 609,
+            "inverse_gates": {
+              "CX": 27298,
+              "CCX": 609,
+              "SWAP": 72,
+              "HMR": 165,
+              "X": 8,
+              "CZ_IF": 3531,
+              "Z_IF": 195
+            },
+            "inverse_HMR": 165,
+            "inverse_sign_lane_pairs": 19130265
+          },
+          "return_up": {
+            "operations": [
+              "M",
+              "M"
+            ],
+            "T": 525,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 273
+            },
+            "gates": {
+              "CX": 23370,
+              "CCX": 525,
+              "SWAP": 48,
+              "HMR": 141,
+              "X": 8,
+              "CZ_IF": 3019,
+              "Z_IF": 195
+            },
+            "peak_Q": 876,
+            "spare_Q": 24,
+            "HMR": 141,
+            "sign_lane_pairs": 16347681,
+            "inverse_operations": [
+              "D",
+              "D"
+            ],
+            "inverse_T": 609,
+            "inverse_gates": {
+              "CX": 27298,
+              "CCX": 609,
+              "SWAP": 96,
+              "HMR": 165,
+              "X": 8,
+              "CZ_IF": 3531,
+              "Z_IF": 195
+            },
+            "inverse_HMR": 165,
+            "inverse_sign_lane_pairs": 19130265
+          }
+        },
+        "peak_Q": 876,
+        "one_call_per_mode_T": 2352,
+        "tested_sign_lane_pairs": 147476952,
+        "weighted_sign_lane_pairs": 130252800
+      },
+      "27": {
+        "modes": {
+          "forward_down": {
+            "operations": [
+              "D",
+              "D"
+            ],
+            "T": 603,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 351
+            },
+            "gates": {
+              "CX": 27145,
+              "CCX": 603,
+              "SWAP": 96,
+              "HMR": 162,
+              "X": 4,
+              "CZ_IF": 3521,
+              "Z_IF": 186
+            },
+            "peak_Q": 879,
+            "spare_Q": 27,
+            "HMR": 162,
+            "sign_lane_pairs": 18782442,
+            "inverse_operations": [
+              "M",
+              "M"
+            ],
+            "inverse_T": 519,
+            "inverse_gates": {
+              "CX": 23217,
+              "CCX": 519,
+              "SWAP": 48,
+              "HMR": 138,
+              "X": 4,
+              "CZ_IF": 3009,
+              "Z_IF": 186
+            },
+            "inverse_HMR": 138,
+            "inverse_sign_lane_pairs": 15999858
+          },
+          "forward_up": {
+            "operations": [
+              "M",
+              "IT"
+            ],
+            "T": 603,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 351
+            },
+            "gates": {
+              "CX": 27145,
+              "CCX": 603,
+              "SWAP": 72,
+              "HMR": 162,
+              "X": 4,
+              "CZ_IF": 3521,
+              "Z_IF": 186
+            },
+            "peak_Q": 879,
+            "spare_Q": 27,
+            "HMR": 162,
+            "sign_lane_pairs": 18782442,
+            "inverse_operations": [
+              "D",
+              "T"
+            ],
+            "inverse_T": 603,
+            "inverse_gates": {
+              "CX": 27145,
+              "CCX": 603,
+              "SWAP": 72,
+              "HMR": 162,
+              "X": 4,
+              "CZ_IF": 3521,
+              "Z_IF": 186
+            },
+            "inverse_HMR": 162,
+            "inverse_sign_lane_pairs": 18782442
+          },
+          "return_down": {
+            "operations": [
+              "D",
+              "T"
+            ],
+            "T": 603,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 351
+            },
+            "gates": {
+              "CX": 27145,
+              "CCX": 603,
+              "SWAP": 72,
+              "HMR": 162,
+              "X": 4,
+              "CZ_IF": 3521,
+              "Z_IF": 186
+            },
+            "peak_Q": 879,
+            "spare_Q": 27,
+            "HMR": 162,
+            "sign_lane_pairs": 18782442,
+            "inverse_operations": [
+              "M",
+              "IT"
+            ],
+            "inverse_T": 603,
+            "inverse_gates": {
+              "CX": 27145,
+              "CCX": 603,
+              "SWAP": 72,
+              "HMR": 162,
+              "X": 4,
+              "CZ_IF": 3521,
+              "Z_IF": 186
+            },
+            "inverse_HMR": 162,
+            "inverse_sign_lane_pairs": 18782442
+          },
+          "return_up": {
+            "operations": [
+              "M",
+              "M"
+            ],
+            "T": 519,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 267
+            },
+            "gates": {
+              "CX": 23217,
+              "CCX": 519,
+              "SWAP": 48,
+              "HMR": 138,
+              "X": 4,
+              "CZ_IF": 3009,
+              "Z_IF": 186
+            },
+            "peak_Q": 879,
+            "spare_Q": 27,
+            "HMR": 138,
+            "sign_lane_pairs": 15999858,
+            "inverse_operations": [
+              "D",
+              "D"
+            ],
+            "inverse_T": 603,
+            "inverse_gates": {
+              "CX": 27145,
+              "CCX": 603,
+              "SWAP": 96,
+              "HMR": 162,
+              "X": 4,
+              "CZ_IF": 3521,
+              "Z_IF": 186
+            },
+            "inverse_HMR": 162,
+            "inverse_sign_lane_pairs": 18782442
+          }
+        },
+        "peak_Q": 879,
+        "one_call_per_mode_T": 2328,
+        "tested_sign_lane_pairs": 144694368,
+        "weighted_sign_lane_pairs": 127795200
+      },
+      "36": {
+        "modes": {
+          "forward_down": {
+            "operations": [
+              "D",
+              "D"
+            ],
+            "T": 564,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 312
+            },
+            "gates": {
+              "CX": 27807,
+              "CCX": 564,
+              "SWAP": 96,
+              "HMR": 162,
+              "X": 8,
+              "CZ_IF": 3594,
+              "Z_IF": 213
+            },
+            "peak_Q": 888,
+            "spare_Q": 36,
+            "HMR": 162,
+            "sign_lane_pairs": 18782442,
+            "inverse_operations": [
+              "M",
+              "M"
+            ],
+            "inverse_T": 480,
+            "inverse_gates": {
+              "CX": 23879,
+              "CCX": 480,
+              "SWAP": 48,
+              "HMR": 138,
+              "X": 8,
+              "CZ_IF": 3082,
+              "Z_IF": 213
+            },
+            "inverse_HMR": 138,
+            "inverse_sign_lane_pairs": 15999858
+          },
+          "forward_up": {
+            "operations": [
+              "M",
+              "IT"
+            ],
+            "T": 564,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 312
+            },
+            "gates": {
+              "CX": 27807,
+              "CCX": 564,
+              "SWAP": 72,
+              "HMR": 162,
+              "X": 8,
+              "CZ_IF": 3594,
+              "Z_IF": 213
+            },
+            "peak_Q": 888,
+            "spare_Q": 36,
+            "HMR": 162,
+            "sign_lane_pairs": 18782442,
+            "inverse_operations": [
+              "D",
+              "T"
+            ],
+            "inverse_T": 564,
+            "inverse_gates": {
+              "CX": 27807,
+              "CCX": 564,
+              "SWAP": 72,
+              "HMR": 162,
+              "X": 8,
+              "CZ_IF": 3594,
+              "Z_IF": 213
+            },
+            "inverse_HMR": 162,
+            "inverse_sign_lane_pairs": 18782442
+          },
+          "return_down": {
+            "operations": [
+              "D",
+              "T"
+            ],
+            "T": 564,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 312
+            },
+            "gates": {
+              "CX": 27807,
+              "CCX": 564,
+              "SWAP": 72,
+              "HMR": 162,
+              "X": 8,
+              "CZ_IF": 3594,
+              "Z_IF": 213
+            },
+            "peak_Q": 888,
+            "spare_Q": 36,
+            "HMR": 162,
+            "sign_lane_pairs": 18782442,
+            "inverse_operations": [
+              "M",
+              "IT"
+            ],
+            "inverse_T": 564,
+            "inverse_gates": {
+              "CX": 27807,
+              "CCX": 564,
+              "SWAP": 72,
+              "HMR": 162,
+              "X": 8,
+              "CZ_IF": 3594,
+              "Z_IF": 213
+            },
+            "inverse_HMR": 162,
+            "inverse_sign_lane_pairs": 18782442
+          },
+          "return_up": {
+            "operations": [
+              "M",
+              "M"
+            ],
+            "T": 480,
+            "ledger": {
+              "extension_T": 252,
+              "normalize_and_repay_T": 228
+            },
+            "gates": {
+              "CX": 23879,
+              "CCX": 480,
+              "SWAP": 48,
+              "HMR": 138,
+              "X": 8,
+              "CZ_IF": 3082,
+              "Z_IF": 213
+            },
+            "peak_Q": 888,
+            "spare_Q": 36,
+            "HMR": 138,
+            "sign_lane_pairs": 15999858,
+            "inverse_operations": [
+              "D",
+              "D"
+            ],
+            "inverse_T": 564,
+            "inverse_gates": {
+              "CX": 27807,
+              "CCX": 564,
+              "SWAP": 96,
+              "HMR": 162,
+              "X": 8,
+              "CZ_IF": 3594,
+              "Z_IF": 213
+            },
+            "inverse_HMR": 162,
+            "inverse_sign_lane_pairs": 18782442
+          }
+        },
+        "peak_Q": 888,
+        "one_call_per_mode_T": 2172,
+        "tested_sign_lane_pairs": 144694368,
+        "weighted_sign_lane_pairs": 127795200
+      }
+    },
+    "tested_sign_lane_pairs": 436865688,
+    "failed_values": 0,
+    "failed_phases": 0,
+    "failed_reversal": 0,
+    "failed_cleanup": 0,
+    "pending_signs": 0
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "missing": [
+      "coherent stop and pivot selection",
+      "integration with tails, centre, outer frames and tape preparation"
+    ]
+  }
+}

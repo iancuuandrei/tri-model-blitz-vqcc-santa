@@ -1,0 +1,23 @@
+{
+  "binary": "augb.exe",
+  "sha256": "f8668e24b2f73565111d90d9651c67399571039bcf23166c25c6801a20d22865",
+  "cpp_sha256": "456c7a2c7baffac2ad3ab0a44acf6ba5bed943c2d3cf6590c64fc179d13cae26",
+  "compiler": [
+    "g++",
+    "-std=c++20",
+    "-march=native",
+    "-O2",
+    "--param=ggc-min-expand=12",
+    "--param=ggc-min-heapsize=8192",
+    "-Wall",
+    "-Wextra",
+    "-pthread",
+    "-Wl,--no-insert-timestamp",
+    "-o",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\meta_flip_37\\augb.exe",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\meta_flip_37\\augb.cpp",
+    "-lpsapi"
+  ],
+  "sampled_peak_rss_bytes": 352419840,
+  "self_test": "[SELF-TEST v2] AVX512=1\n  [OK] Regression fixture: GPT 6.3 Astra Max 2x4x4 pencil (7 -> 6 via BR_PENCIL_EXACT)\n  [OK] Regression fixture: 3x3x3 651-subspace solver (6 -> 5 via BR_3X3X3_651: 30 hits)\n  [OK] Negative UNSAT fixture: GF(8) mul (3x3x3, exact rank 6) certified irreducible < 6\n  [OK] Forced branch coverage: BR_RANK1_SCAN=30/30, BR_RANK2_VOTE=30/30\n  [OK] Boundary + reduce_after_flip mul12 R=56..62     (R=56->56, anti_boom=16)\n  [OK] Boundary + reduce_after_flip wr12 R=65 (cross64) (R=65->69, anti_boom=5)\n  [OK] Boundary + reduce_after_flip mul24 R=129 (x128) (R=129->138, anti_boom=6)\n  [OK] Symmetric W-bucket congruence factorization (dropped=4, wf=144, 100% EXACT)\n  [OK] Global 4095-u Rank-1 Span Completion & Basis Exchange (100% EXACT)\n  [AUGTEST] kernel=4/4 one=151 two=105 joint=254 flat=7 lower=0 bad=0\n[SELF-TEST v2] ALL REGRESSION & BRANCH-COVERAGE CHECKS PASSED 100%!\n"
+}

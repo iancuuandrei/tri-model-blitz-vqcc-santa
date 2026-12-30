@@ -1,0 +1,164 @@
+{
+  "control": {
+    "name": "engine",
+    "qubits": 36,
+    "arithmetic": 1422.0,
+    "phase": 238.884442596504,
+    "sha256": "117e7a3cf778656e5daae008d2d74ba8dad7240b1767e4f47cc52e5254efbbf2",
+    "expected": 59791.83993347414,
+    "saved_to_reach_strict_target_more_than": 49.773331485392795,
+    "checks": {
+      "google1": {
+        "score": 59792.04331045263,
+        "shots": 3133452
+      },
+      "vqk": {
+        "score": 59791.74781526075,
+        "shots": 3133452
+      }
+    }
+  },
+  "complete_candidate": {
+    "name": "skip",
+    "qubits": 36,
+    "arithmetic": 1421.0,
+    "phase": 238.884442596504,
+    "sha256": "df43e6992f94bb2a46a7192a71eaf728d7d7718096f69abb35ed99cf1b36e06a",
+    "expected": 59755.83993347414,
+    "saved_to_reach_strict_target_more_than": 48.773331485392795,
+    "checks": {
+      "google1": {
+        "score": 59755.63546504763,
+        "shots": 3133452
+      },
+      "vqk": {
+        "score": 59755.8715854669,
+        "shots": 3133452
+      },
+      "google64": {
+        "score": 59755.83941719051,
+        "shots": 200540928
+      }
+    }
+  },
+  "m6": {
+    "complete_circuit": false,
+    "Q": 35,
+    "measured_front": 809.5,
+    "measured_back": 511.5,
+    "phase": 240.81203984901856,
+    "strict_budget_for_missing_conversion": 95.33081729383844,
+    "missing": "gate implementation of P to U and inverse; phase and scratch cleanup during that conversion",
+    "low_square": 77.75,
+    "remaining_if_separate": 17.580817293838436,
+    "lower_bound_after_separate_low_square": 37,
+    "score_floor_separate": 58679.67139471565,
+    "test_domain": 3133452,
+    "margin": 28958391
+  },
+  "agents": [
+    {
+      "lane": "main",
+      "requestedModel": "gemini-4-neon",
+      "thought_level": "xhigh",
+      "executedModel": "gemini-4-neon-xhigh",
+      "terminalStatus": "completed"
+    },
+    {
+      "lane": "norm",
+      "requestedModel": "gemini-4-neon",
+      "thought_level": "xhigh",
+      "executedModel": "gemini-4-neon-xhigh",
+      "terminalStatus": "completed"
+    },
+    {
+      "lane": "end",
+      "requestedModel": "gemini-4-neon",
+      "thought_level": "xhigh",
+      "executedModel": "gemini-4-neon-xhigh",
+      "terminalStatus": "completed"
+    },
+    {
+      "lane": "skip",
+      "requestedModel": "gemini-4-neon",
+      "thought_level": "xhigh",
+      "executedModel": "gemini-4-neon-xhigh",
+      "terminalStatus": "completed"
+    },
+    {
+      "lane": "div",
+      "requestedModel": "gemini-4-neon",
+      "thought_level": "xhigh",
+      "executedModel": "gemini-4-neon-xhigh",
+      "terminalStatus": "completed"
+    },
+    {
+      "lane": "primitive",
+      "requestedModel": "gemini-4-neon",
+      "thought_level": "xhigh",
+      "executedModel": "gemini-4-neon-xhigh",
+      "terminalStatus": "completed"
+    },
+    {
+      "lane": "width",
+      "requestedModel": "gemini-4-neon",
+      "thought_level": "xhigh",
+      "executedModel": "gemini-4-neon-xhigh",
+      "terminalStatus": "completed"
+    },
+    {
+      "lane": "radix",
+      "requestedModel": "gemini-4-neon",
+      "thought_level": "xhigh",
+      "executedModel": "gemini-4-neon-xhigh",
+      "terminalStatus": "completed"
+    },
+    {
+      "lane": "short",
+      "requestedModel": "gemini-4-neon",
+      "thought_level": "xhigh",
+      "executedModel": "gemini-4-neon-xhigh",
+      "terminalStatus": "completed"
+    }
+  ],
+  "norm_36_tests": [
+    {
+      "name": "u5",
+      "qubits": 36,
+      "arithmetic": 1422.25,
+      "phase": 238.884442596504,
+      "sha256": "32177e70f2528eb5cfde1d243a285621a4a86cd8bbd1070d377802a3463e8d96",
+      "expected": 59800.83993347414,
+      "saved_to_reach_strict_target_more_than": 50.023331485392795,
+      "checks": {
+        "google1": {
+          "score": 59800.58800429188,
+          "shots": 3133452
+        },
+        "vqk": {
+          "score": 59800.79435690236,
+          "shots": 3133452
+        }
+      }
+    },
+    {
+      "name": "skip_u5",
+      "qubits": 36,
+      "arithmetic": 1421.25,
+      "phase": 238.884442596504,
+      "sha256": "9acbafcf3cd7f41b6e5aa5011985f5c3b44c188f79d8bd9e8509f02ca97466ac",
+      "expected": 59764.83993347414,
+      "saved_to_reach_strict_target_more_than": 49.023331485392795,
+      "checks": {
+        "google1": {
+          "score": 59764.92125209654,
+          "shots": 3133452
+        },
+        "vqk": {
+          "score": 59764.88991030481,
+          "shots": 3133452
+        }
+      }
+    }
+  ]
+}

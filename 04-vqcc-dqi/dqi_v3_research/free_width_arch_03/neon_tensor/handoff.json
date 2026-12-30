@@ -1,0 +1,47 @@
+{
+  "track": "neon_tensor",
+  "input": "70-word live state (D[1:], Q, E) at cut m over GF(4096); isolated gate kernel takes 10 words (x, y, v, u, q, p, vu, qp, pu, qv) at evaluation point alpha_1=1 embedded in 840 live data qubits",
+  "output": "Normalized adjacent pair (A[1:], B) and residual V (full path 18->35 matching canonical sweep hashes); isolated gate kernel updates (D(1), Q(1)) -> (A(1), B(1)) in-place",
+  "compatible_with": [
+    "sweep",
+    "blocks",
+    "exchange",
+    "pivot"
+  ],
+  "forward_T": 126,
+  "return_T": 126,
+  "peak_Q": 864,
+  "HMR": 4947744,
+  "scope": "Joint algebraic complexity analysis (word-level theorems + constructive GF(4096) sharing verified on all 102400+14+664 + exhaustive 65536 partitions) AND isolated gate-level verification of the single-point 2x2 det=1 Winograd kernel (126 T each sense, 864 Q local peak). Gate numbers are ONLY for that isolated single-point kernel, NOT a full 70-word block or right-half circuit.",
+  "verified": {
+    "step_by_step_h1_universal_lb_per_dir": 1102,
+    "winograd_block_shared_products_18_to_23": 22,
+    "middle_product_W_muls_18_to_23": 46,
+    "full_path_local_errors": 0,
+    "full_path_designed_errors": 0,
+    "canonical_local_final_DQ_sha": "4f9980d838afc145d07a07a576c3d5a98997212bf551c92b7cbb5ca99ed94174",
+    "canonical_designed_final_DQ_sha": "eb6bda1cbd92dfadf9dbad66cedef4cd29ecd7d3b2fc789dcb2317b4c3c7a852",
+    "affine_rank_ABTuv_t5_bits": 960,
+    "isolated_kernel_HMR_checks": 4947744,
+    "isolated_kernel_errors": 0
+  },
+  "projected": {
+    "out_of_place_winograd_unscaled_tri_B": 288.005517,
+    "out_of_place_winograd_with_head_carry_B": 292.592399,
+    "width_coupled_winograd_B": 321.279637,
+    "inplace_schedule_with_winograd_B": 300.896236,
+    "global_Q": null,
+    "new_score": null,
+    "net_saving": null,
+    "build": false
+  },
+  "missing": [
+    "70-word in-place block embedding of Vandermonde Winograd without +24*t+24 extra qubits",
+    "in-place reversible V = W/D circuit beating recursive O(L log L) schedule(L) non-cascading shear penalty",
+    "uncomputation of (v, u, q, p) from (A, B) at block boundaries without extra ancilla words",
+    "coherent branch selection and exception handlers for m!=18, E0=0, jump>1, and early termination",
+    "final Q -> N conversion to S3 interface"
+  ],
+  "net_saving": null,
+  "build": false
+}

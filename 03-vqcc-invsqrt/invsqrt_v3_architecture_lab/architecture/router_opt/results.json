@@ -1,0 +1,293 @@
+{
+  "architecture": "router_opt",
+  "router_costs": {
+    "free2_standalone_T": 100.0,
+    "free2_with_settle_seven_T": 100.5,
+    "free3_standalone_T": 96.0,
+    "free3_with_incoming_tab_T": 95.0,
+    "free4_standalone_T": 95.0,
+    "free4_with_incoming_tab_T": 94.0,
+    "baseline_router_T": 101.0,
+    "baseline_with_settle_seven_T": 101.5
+  },
+  "q36_integrated": {
+    "qubits": 36,
+    "m": 7,
+    "affine_erase_used": false,
+    "clifford_quadratic_reduction": {
+      "rank_reductions": [],
+      "products_saved": 0,
+      "signs_cancelled": 0
+    },
+    "expected_toffolis": 1419.5,
+    "direct_t": 0.25,
+    "direct_t_gates": 1,
+    "arbitrary_rotations": 33,
+    "arbitrary_wires": [
+      18,
+      20,
+      24,
+      28
+    ],
+    "margin": 40032813,
+    "worst_x": 3171,
+    "rotation_equivalents": 238.403569,
+    "total_expected_toffolis": 1658.153569,
+    "expected_score": 59693.5285,
+    "delta_vs_q36_front_mid_pts": -36.0,
+    "delta_vs_skip_pts": -62.3115,
+    "stages": [
+      {
+        "stage": "NORM",
+        "q_in": 22,
+        "q_peak": 36,
+        "fwd": 52.0,
+        "rev": 42.75,
+        "total": 94.75
+      },
+      {
+        "stage": "ROOT",
+        "q_in": 27,
+        "q_peak": 36,
+        "fwd": 35.0,
+        "rev": 35.0,
+        "total": 70.0
+      },
+      {
+        "stage": "CENTRE",
+        "q_in": 27,
+        "q_peak": 36,
+        "fwd": 9.0,
+        "rev": 9.0,
+        "total": 18.0
+      },
+      {
+        "stage": "DIV1",
+        "q_in": 27,
+        "q_peak": 36,
+        "fwd": 149.0,
+        "rev": 171.0,
+        "total": 320.0
+      },
+      {
+        "stage": "DIV1_LOW",
+        "q_in": 30,
+        "q_peak": 30,
+        "fwd": 0.0,
+        "rev": 0.0,
+        "total": 0.0
+      },
+      {
+        "stage": "FOLD_K",
+        "q_in": 30,
+        "q_peak": 36,
+        "fwd": 0.0,
+        "rev": 9.0,
+        "total": 9.0
+      },
+      {
+        "stage": "DIV2",
+        "q_in": 28,
+        "q_peak": 36,
+        "fwd": 122.0,
+        "rev": 121.0,
+        "total": 243.0
+      },
+      {
+        "stage": "DIV2_LOW",
+        "q_in": 29,
+        "q_peak": 29,
+        "fwd": 0.0,
+        "rev": 0.0,
+        "total": 0.0
+      },
+      {
+        "stage": "FIVE",
+        "q_in": 29,
+        "q_peak": 36,
+        "fwd": 43.0,
+        "rev": 41.25,
+        "total": 84.25
+      },
+      {
+        "stage": "LIFT",
+        "q_in": 31,
+        "q_peak": 36,
+        "fwd": 13.0,
+        "rev": 13.75,
+        "total": 26.75
+      },
+      {
+        "stage": "RECOVER",
+        "q_in": 31,
+        "q_peak": 36,
+        "fwd": 0.0,
+        "rev": 8.0,
+        "total": 8.0
+      },
+      {
+        "stage": "BM_HEAD",
+        "q_in": 30,
+        "q_peak": 36,
+        "fwd": 47.0,
+        "rev": 55.25,
+        "total": 102.25
+      },
+      {
+        "stage": "BM",
+        "q_in": 34,
+        "q_peak": 36,
+        "fwd": 104.0,
+        "rev": 133.25,
+        "total": 237.25
+      },
+      {
+        "stage": "BM_TAIL",
+        "q_in": 34,
+        "q_peak": 36,
+        "fwd": 35.0,
+        "rev": 40.75,
+        "total": 75.75
+      },
+      {
+        "stage": "END",
+        "q_in": 34,
+        "q_peak": 36,
+        "fwd": 130.5,
+        "rev": 0,
+        "total": 130.5
+      }
+    ],
+    "endpoint_ledger": {
+      "digits": 7.0,
+      "class": 9.5,
+      "rotations": 100.5,
+      "unclass": 0.0,
+      "undigits": 13.5
+    },
+    "kmb_header": {
+      "bytes": 199285,
+      "version": 2,
+      "qubits": 36,
+      "nbits": 1199,
+      "nregs": 1
+    },
+    "audit_cost": {
+      "measurements": 1199,
+      "products_by_probability": {
+        "1": 1332,
+        "1/2": 137,
+        "1/4": 71,
+        "1/8": 10
+      },
+      "static": 1550,
+      "expected": 1419.5,
+      "products_by_kind": {
+        "CCX": 1298.25,
+        "CSWAP": 82.0,
+        "CCZ": 39.25
+      },
+      "phases": {
+        "direct_t": 1,
+        "clifford": 2,
+        "arbitrary": 33
+      },
+      "arbitrary_wires": [
+        18,
+        20,
+        24,
+        28
+      ]
+    },
+    "ksim_multiseed": {
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "n_per_seed": 6175,
+      "passed": true
+    },
+    "bitsim_full_domain": {
+      "domain": 3133452,
+      "qubits": 36,
+      "failures": 0,
+      "margin": 40032813,
+      "worst_x": 3171,
+      "max_ratio": 0.9990149192491805,
+      "x_restored": true,
+      "scratch_clean": true,
+      "random_hmr_bitsim_seeds": [
+        42,
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "random_hmr_bitsim_passed": true,
+      "kmx_sha256": "e1baf16af54adeb7b6c4479159d04f6ab01dffcfffe20c5dc2cfbca9f50ec296",
+      "seconds": 4.04
+    },
+    "branches_proof_3m": {
+      "kmx_sha256": "e1baf16af54adeb7b6c4479159d04f6ab01dffcfffe20c5dc2cfbca9f50ec296",
+      "domain": 3133452,
+      "bit_invert_keys": [
+        288,
+        289,
+        290
+      ],
+      "branches_checked": 8,
+      "residual_signs": 0,
+      "input_restored": true,
+      "scratch_clean": true,
+      "seconds": 41.21
+    }
+  },
+  "o35_dropin": {
+    "peak_Q": 35,
+    "backend_T": 499.5,
+    "end_T": 134.0,
+    "rotations_T": 100.5,
+    "endpoint": {
+      "digits": 7.0,
+      "unscale": 9.5,
+      "router": 100.5,
+      "close": 3.5,
+      "restore": 13.5
+    },
+    "arbitrary_wires": [
+      2,
+      3,
+      25,
+      27
+    ],
+    "ksim_5seed_x4096_pass": true
+  },
+  "deliverable_hashes": {
+    "router_opt.py": {
+      "bytes": 29491,
+      "sha256": "4c891a5da7290101b3a9a5baa3e2c12afef0fb4e67c83cd4179cbdeae53cd05d"
+    },
+    "build_q36_router_opt.py": {
+      "bytes": 15679,
+      "sha256": "ec21e6df9c43e87b0f9ea2d82b258e1338dc9c4c4e08e3ae92317e9c4f259874"
+    },
+    "prove_bounds.py": {
+      "bytes": 10718,
+      "sha256": "4d8887efa765119593cd5243f45edfb3789a602e6176e3e85da49e93d2eefe57"
+    },
+    "invsqrt.kmx": {
+      "bytes": 247638,
+      "sha256": "e1baf16af54adeb7b6c4479159d04f6ab01dffcfffe20c5dc2cfbca9f50ec296"
+    },
+    "invsqrt.kmb": {
+      "bytes": 199285,
+      "sha256": "4e6d901aec7bbfbf2685bdb9dd44e29fd10fd3daa416da7e0780af1307c130fb"
+    }
+  },
+  "total_seconds": 48.92
+}

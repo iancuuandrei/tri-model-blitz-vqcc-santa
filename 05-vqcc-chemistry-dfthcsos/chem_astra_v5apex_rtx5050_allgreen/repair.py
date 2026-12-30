@@ -21,7 +21,34 @@ def repair(name,stage):
     with Checks(log) as reader:
         eng=SimpleNamespace(raw=raw,tie=tie,edges=tree,log=log,checks=reader,keep_words=True)
         qp=refine(raw,q[76:],w,tree,plans,log,rounds=22)
-        best=recover(eng,qp,w,plans,'repair')
+        from book_recover import incumbent
+        from endgame import rank,constrained,read_candidate
+        from sharp import sharpen
+        from physics import decode
+        from grouped import y_of
+        y=y_of(decode(qp,tree),w)
+        origin=next(x for x in (prev.parent).glob('f*r*/report.json')
+                    if json.loads(x.read_text())['best']['archive_sha256']==report['parent_sha256'])
+        source=HERE/json.loads(origin.read_text())['path']
+        assert digest(source)==report['parent_sha256']
+        parent=dict(np.load(source,allow_pickle=False))
+        assert np.array_equal(parent['tree_edges'],tree)
+        wp=parent['W'];op=parent['H2_I']-wp.sum(1)
+        o,_=raw.offsets(y,w)
+        rec=incumbent(eng,qp,w,q[:76],o,plans,'original')
+        anchor=incumbent(eng,qp,wp,q[:76],op,plans,'parentweights')
+        results=[rec,anchor]
+        if anchor['official']['lambda_eff']<46.93497 and anchor['official']['error_2']<.02045:
+            results+=constrained(eng,anchor,cap=46.93498,tag='parentnull')
+        if rec['official']['lambda_eff']<46.9348 and rec['official']['error_2']<.02045:
+            results+=constrained(eng,rec,cap=46.93485,tag='weight')
+        best=min(results,key=rank)
+        if not best['gate']:
+            results.append(recover(eng,qp,w,plans,'repair'))
+            best=min(results,key=rank)
+        if best['official']['lambda_eff']<46.93497 and best['official']['error_2']<.02030:
+            results+=sharpen(eng,read_candidate(eng,best),cap=46.93498)
+            best=min(results,key=rank)
         finish(eng,name,meta,best)
     assert 'torch' not in sys.modules
 if __name__=='__main__':

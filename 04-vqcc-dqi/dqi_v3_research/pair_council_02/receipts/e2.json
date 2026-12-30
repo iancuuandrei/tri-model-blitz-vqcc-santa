@@ -1,0 +1,133 @@
+{
+  "VERIFIED": {
+    "scope": "E2 and inverse only. Incoming support after E35 to E3 is a test fixture. No implementation charged for these unknown exchanges.",
+    "same_field_scan_cohort": true,
+    "sample_seed": 290070631,
+    "random_n": 102400,
+    "previous_directed": 40,
+    "new_directed_rows": 15358,
+    "cases": 117798,
+    "lane_sha256": "3eba5d13849d499384c3904b0346d37c7bbb41bf6812bace46da2546d59f2f72",
+    "empty": 2,
+    "one_point": 4096,
+    "two_points_S0_zero": 4117,
+    "two_points_S1_zero": 4122,
+    "field_constant": 2048,
+    "forward": {
+      "ops": {
+        "X": 129,
+        "CCX": 1004,
+        "HMR": 387,
+        "CZ_IF": 4135,
+        "CSWAP": 108,
+        "CX": 94826,
+        "Z_IF": 360,
+        "SWAP": 96
+      },
+      "T": 1112,
+      "Q": 877,
+      "stages": [
+        {
+          "stage": "prefix_chart",
+          "T": 23,
+          "HMR": 10
+        },
+        {
+          "stage": "normalize",
+          "T": 243,
+          "HMR": 72
+        },
+        {
+          "stage": "symmetric_pair",
+          "T": 294,
+          "HMR": 96
+        },
+        {
+          "stage": "order",
+          "T": 66,
+          "HMR": 23
+        },
+        {
+          "stage": "payload",
+          "T": 463,
+          "HMR": 176
+        },
+        {
+          "stage": "restore_chart",
+          "T": 23,
+          "HMR": 10
+        }
+      ],
+      "HMR_coefficient_errors": 0,
+      "peak_classical_bit_count": 49141,
+      "ledger_sha256": "78535ef089b3bc387647c72518e05dd7be1b31faa8778d4574f6fb60bbdcf53a"
+    },
+    "inverse": {
+      "ops": {
+        "X": 131,
+        "CCX": 1004,
+        "HMR": 387,
+        "CZ_IF": 4135,
+        "CSWAP": 108,
+        "SWAP": 96,
+        "CX": 94826,
+        "Z_IF": 360
+      },
+      "T": 1112,
+      "Q": 877,
+      "stages": [
+        {
+          "stage": "prefix_chart",
+          "T": 23,
+          "HMR": 10
+        },
+        {
+          "stage": "payload",
+          "T": 463,
+          "HMR": 176
+        },
+        {
+          "stage": "order",
+          "T": 66,
+          "HMR": 23
+        },
+        {
+          "stage": "symmetric_pair",
+          "T": 294,
+          "HMR": 96
+        },
+        {
+          "stage": "normalize",
+          "T": 243,
+          "HMR": 72
+        },
+        {
+          "stage": "restore_chart",
+          "T": 23,
+          "HMR": 10
+        }
+      ],
+      "HMR_coefficient_errors": 0,
+      "peak_classical_bit_count": 49141,
+      "ledger_sha256": "a3bfc46e933789d6a8c5a1c0003d1732ab68aef5b9835a1dfb3434ab59381353"
+    },
+    "all_values_and_restored_prefix_errors": 0,
+    "HMR_unpaid_coefficients": 0,
+    "zero_divisor_preconditions_failed": 0,
+    "HMR_coefficients_weighted": 79257600,
+    "partial_T_if_previous_modules_retained": 222601,
+    "peak_RSS_bytes": 55771136,
+    "time_s": 14.713
+  },
+  "PROJECTED": {
+    "missing": "E3..E35 and inverses",
+    "T_exclusive_remaining": {
+      "877": 93912.38631409203,
+      "880": 91758.0189855001,
+      "889": 85425.26312899601
+    },
+    "total_score": null,
+    "total_Q": null,
+    "build": false
+  }
+}

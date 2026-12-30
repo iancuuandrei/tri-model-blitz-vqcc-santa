@@ -7,9 +7,9 @@ from physics import (Raw,HERE,STEP,N,json,digest,savejson,decode,chart_gradient,
                      polish_one,absorb_one,active_offsets,gauge,Checks)
 from endgame import LogCPU,STEMS,publish,rank,constrained
 from types import SimpleNamespace
-from geometry import leader_order
+from order import ordered
 from grouped import check,trial_groups,bestblock,greedy,one_repair,y_of,prices1
-from codes import masks,solve,targets,assignment,search_assignment
+from codes import masks,separated,solve,targets,assignment,search_assignment
 from scoreboard import batches
 from working_set import limit_rss
 
@@ -51,10 +51,12 @@ def design(q,g,h,w,num,seed,checks=6):
     a=np.arange(len(q))
     P=[]
     for k in (4,6,8,10,12,14):
+        if seed>=9000 and k<16-2*num:continue
         idx=list(range(5*k-5,5*k+5))
         best=None
-        for trial in range(5):
+        for trial in range(7 if seed>=10000 else 5):
             mat=masks(checks,seed+57*k+trial,mode=trial%3)
+            if seed>=10000 and checks==6:mat=separated(seed+57*k+trial)
             # Every one of the requested checks must be independent.
             from resources import rank as binary_rank
             if binary_rank([int(v) for v in mat[:5].flat])!=checks:continue
@@ -172,7 +174,7 @@ def prepare(name,num,seed=7400,checks=6):
     assert w.shape==tuple(receipt['shape'])
     edges=z['tree_edges'];q=z['angle_words']
     u=decode(q[N:],edges)
-    order,stiff=leader_order(u,w,edges)
+    order,stiff=ordered(u,w,edges,num,seed)
     tree=edges[order];q=q[:,order].copy()
     assert np.max(abs(decode(q,tree)-decode(z['angle_words'],edges)))<1.e-13
     _,y,_,g,h=derivatives(raw,q[N:],w,tree)

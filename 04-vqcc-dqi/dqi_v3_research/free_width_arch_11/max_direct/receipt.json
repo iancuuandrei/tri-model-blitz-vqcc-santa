@@ -1,0 +1,2619 @@
+{
+  "VERIFIED": {
+    "scope": "Direct reversible field-word map S -> (D*,P*) -> S, fixed public DQI benchmark only.",
+    "inputs": {
+      "readonly": true,
+      "D_fixture_sha256": "c09f0fe7c7f5006bf25f3e02da685b405d7f268abf93c53261d3d308140ec9d3",
+      "P_fixture_sha256": "1627c4c0d368fe0deac5301c45226e2e1f83184f2ca8e56131d077e68e9afe41",
+      "check_sha256": "04bcc7eb323433a765f147d2acf7d7e80da3e768431885990de902e685167f7d",
+      "derivation": "Independent division rev(P*)/rev(D*) mod z^70. Require double35 moments and max_adapt all_padded_DP hashes."
+    },
+    "counts": "Direct: branch-specific field operations executed in both directions. Each division temporarily inverts the coefficient and restores it. Fast counts use additive Vandermonde factorizations; separately executed on the regular witness.",
+    "width": "70 payload words + one unit per suspended left child (at most two) + up to two active seeds. No additional arrays in the logical state. Arithmetic scratch below a word operation, controls and routing are unspecified.",
+    "normalization": "Exact reference scale, no rescaling or hidden normalization channel.",
+    "cohorts": {
+      "historical": {
+        "rows": 14,
+        "hashes": {
+          "moments": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+          "all_padded_DP": "6470258e426dbac242b0da938aca92c7ca655fd5356b5b8a1dd1e73a1b2936ca",
+          "recovered": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518"
+        },
+        "events": {
+          "gap_1": 440,
+          "incomplete": 2
+        },
+        "support": {
+          "28": 1,
+          "29": 1,
+          "30": 2,
+          "31": 3,
+          "32": 2,
+          "33": 4,
+          "34": 1
+        },
+        "regular": 0,
+        "unit_lengths": {
+          "leaf_10": 80,
+          "leaf_2": 124,
+          "leaf_4": 84,
+          "leaf_6": 75,
+          "leaf_8": 77
+        },
+        "forward": {
+          "total": {
+            "madd": 129241,
+            "scale": 23480,
+            "inv": 4796,
+            "square": 16039,
+            "extra_xor": 2899,
+            "fast_madd": 73197,
+            "direct_products_and_scales": 152721,
+            "fast_products_and_scales": 96677,
+            "direct_xor_including_madd": 132140
+          },
+          "by_stage": {
+            "leaf": {
+              "madd": 3143,
+              "scale": 3896,
+              "inv": 440,
+              "square": 5462,
+              "extra_xor": 1097,
+              "fast_madd": 3143,
+              "direct_products_and_scales": 7039,
+              "fast_products_and_scales": 7039,
+              "direct_xor_including_madd": 4240
+            },
+            "leaf_push": {
+              "madd": 1446,
+              "scale": 608,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1240,
+              "direct_products_and_scales": 2054,
+              "fast_products_and_scales": 1848,
+              "direct_xor_including_madd": 1446
+            },
+            "leaf_flip": {
+              "madd": 2892,
+              "scale": 1216,
+              "inv": 608,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 2480,
+              "direct_products_and_scales": 4108,
+              "fast_products_and_scales": 3696,
+              "direct_xor_including_madd": 2892
+            },
+            "projection": {
+              "madd": 31688,
+              "scale": 6136,
+              "inv": 1008,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 14800,
+              "direct_products_and_scales": 37824,
+              "fast_products_and_scales": 20936,
+              "direct_xor_including_madd": 31688
+            },
+            "boundary": {
+              "madd": 10262,
+              "scale": 1770,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 755,
+              "fast_madd": 4574,
+              "direct_products_and_scales": 12032,
+              "fast_products_and_scales": 6344,
+              "direct_xor_including_madd": 11017
+            },
+            "seam": {
+              "madd": 14,
+              "scale": 12,
+              "inv": 8,
+              "square": 0,
+              "extra_xor": 6,
+              "fast_madd": 12,
+              "direct_products_and_scales": 26,
+              "fast_products_and_scales": 24,
+              "direct_xor_including_madd": 20
+            },
+            "flip": {
+              "madd": 15844,
+              "scale": 2564,
+              "inv": 1282,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 10318,
+              "direct_products_and_scales": 18408,
+              "fast_products_and_scales": 12882,
+              "direct_xor_including_madd": 15844
+            },
+            "basis": {
+              "madd": 18494,
+              "scale": 2700,
+              "inv": 168,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 8056,
+              "direct_products_and_scales": 21194,
+              "fast_products_and_scales": 10756,
+              "direct_xor_including_madd": 18494
+            },
+            "power": {
+              "madd": 7370,
+              "scale": 0,
+              "inv": 0,
+              "square": 10577,
+              "extra_xor": 1041,
+              "fast_madd": 7370,
+              "direct_products_and_scales": 7370,
+              "fast_products_and_scales": 7370,
+              "direct_xor_including_madd": 8411
+            },
+            "final_F": {
+              "madd": 10262,
+              "scale": 1770,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 4574,
+              "direct_products_and_scales": 12032,
+              "fast_products_and_scales": 6344,
+              "direct_xor_including_madd": 10262
+            },
+            "merge": {
+              "madd": 27826,
+              "scale": 2808,
+              "inv": 1282,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 16630,
+              "direct_products_and_scales": 30634,
+              "fast_products_and_scales": 19438,
+              "direct_xor_including_madd": 27826
+            }
+          },
+          "min_fast_products_and_scales": 6641,
+          "max_fast_products_and_scales": 7074,
+          "peak_logical_words": 74,
+          "word_peaks": {
+            "74": 14
+          }
+        },
+        "backward": {
+          "total": {
+            "madd": 129241,
+            "scale": 23480,
+            "inv": 6144,
+            "square": 16039,
+            "extra_xor": 2899,
+            "fast_madd": 73197,
+            "direct_products_and_scales": 152721,
+            "fast_products_and_scales": 96677,
+            "direct_xor_including_madd": 132140
+          },
+          "by_stage": {
+            "leaf": {
+              "madd": 3143,
+              "scale": 3896,
+              "inv": 440,
+              "square": 5462,
+              "extra_xor": 1097,
+              "fast_madd": 3143,
+              "direct_products_and_scales": 7039,
+              "fast_products_and_scales": 7039,
+              "direct_xor_including_madd": 4240
+            },
+            "leaf_push": {
+              "madd": 1446,
+              "scale": 608,
+              "inv": 608,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1240,
+              "direct_products_and_scales": 2054,
+              "fast_products_and_scales": 1848,
+              "direct_xor_including_madd": 1446
+            },
+            "leaf_flip": {
+              "madd": 2892,
+              "scale": 1216,
+              "inv": 608,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 2480,
+              "direct_products_and_scales": 4108,
+              "fast_products_and_scales": 3696,
+              "direct_xor_including_madd": 2892
+            },
+            "projection": {
+              "madd": 31688,
+              "scale": 6136,
+              "inv": 1008,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 14800,
+              "direct_products_and_scales": 37824,
+              "fast_products_and_scales": 20936,
+              "direct_xor_including_madd": 31688
+            },
+            "boundary": {
+              "madd": 10262,
+              "scale": 1770,
+              "inv": 252,
+              "square": 0,
+              "extra_xor": 755,
+              "fast_madd": 4574,
+              "direct_products_and_scales": 12032,
+              "fast_products_and_scales": 6344,
+              "direct_xor_including_madd": 11017
+            },
+            "seam": {
+              "madd": 14,
+              "scale": 12,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 6,
+              "fast_madd": 12,
+              "direct_products_and_scales": 26,
+              "fast_products_and_scales": 24,
+              "direct_xor_including_madd": 20
+            },
+            "flip": {
+              "madd": 15844,
+              "scale": 2564,
+              "inv": 1282,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 10318,
+              "direct_products_and_scales": 18408,
+              "fast_products_and_scales": 12882,
+              "direct_xor_including_madd": 15844
+            },
+            "basis": {
+              "madd": 18494,
+              "scale": 2700,
+              "inv": 168,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 8056,
+              "direct_products_and_scales": 21194,
+              "fast_products_and_scales": 10756,
+              "direct_xor_including_madd": 18494
+            },
+            "power": {
+              "madd": 7370,
+              "scale": 0,
+              "inv": 0,
+              "square": 10577,
+              "extra_xor": 1041,
+              "fast_madd": 7370,
+              "direct_products_and_scales": 7370,
+              "fast_products_and_scales": 7370,
+              "direct_xor_including_madd": 8411
+            },
+            "final_F": {
+              "madd": 10262,
+              "scale": 1770,
+              "inv": 252,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 4574,
+              "direct_products_and_scales": 12032,
+              "fast_products_and_scales": 6344,
+              "direct_xor_including_madd": 10262
+            },
+            "merge": {
+              "madd": 27826,
+              "scale": 2808,
+              "inv": 1526,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 16630,
+              "direct_products_and_scales": 30634,
+              "fast_products_and_scales": 19438,
+              "direct_xor_including_madd": 27826
+            }
+          },
+          "min_fast_products_and_scales": 6641,
+          "max_fast_products_and_scales": 7074,
+          "peak_logical_words": 74,
+          "word_peaks": {
+            "74": 14
+          }
+        },
+        "failed_DP": 0,
+        "failed_raw": 0
+      },
+      "directed": {
+        "rows": 664,
+        "hashes": {
+          "moments": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+          "all_padded_DP": "004aaaee6023b1614358601f993f9587b40fb9718221114d61bfa20035ed01fa",
+          "recovered": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b"
+        },
+        "events": {
+          "gap_1": 5956,
+          "gap_2": 167,
+          "incomplete": 2049,
+          "crossed": 784,
+          "gap_3": 112,
+          "gap_5": 67,
+          "gap_4": 78,
+          "gap_6": 53,
+          "gap_7": 46,
+          "gap_8": 38,
+          "defect_1": 81,
+          "defect_2": 52,
+          "gap_9": 37,
+          "defect_3": 35,
+          "defect_4": 23,
+          "defect_5": 19,
+          "gap_10": 34,
+          "gap_11": 34,
+          "gap_12": 31,
+          "gap_13": 29,
+          "gap_14": 25,
+          "gap_15": 24,
+          "gap_16": 20,
+          "gap_17": 19,
+          "gap_18": 20,
+          "gap_19": 18,
+          "defect_6": 16,
+          "defect_7": 13,
+          "defect_8": 12,
+          "gap_20": 17,
+          "defect_9": 3,
+          "defect_10": 2,
+          "gap_21": 15,
+          "gap_22": 14,
+          "gap_23": 13,
+          "gap_24": 12,
+          "gap_25": 11,
+          "gap_26": 10,
+          "gap_27": 9,
+          "gap_28": 8,
+          "gap_29": 7,
+          "gap_30": 6,
+          "gap_31": 5,
+          "gap_32": 4,
+          "gap_33": 3,
+          "gap_34": 2,
+          "gap_35": 2,
+          "defect_11": 1
+        },
+        "support": {
+          "0": 2,
+          "1": 2,
+          "2": 3,
+          "3": 4,
+          "4": 5,
+          "5": 6,
+          "6": 7,
+          "7": 8,
+          "8": 9,
+          "9": 10,
+          "10": 11,
+          "11": 12,
+          "12": 13,
+          "13": 14,
+          "14": 15,
+          "15": 16,
+          "16": 17,
+          "17": 18,
+          "18": 20,
+          "19": 20,
+          "20": 21,
+          "21": 21,
+          "22": 22,
+          "23": 23,
+          "24": 24,
+          "25": 25,
+          "26": 26,
+          "27": 27,
+          "28": 28,
+          "29": 29,
+          "30": 30,
+          "31": 31,
+          "32": 32,
+          "33": 33,
+          "34": 34,
+          "35": 46
+        },
+        "regular": 0,
+        "unit_lengths": {
+          "cross_10": 47,
+          "cross_11": 63,
+          "cross_12": 41,
+          "cross_13": 38,
+          "cross_14": 39,
+          "cross_15": 6,
+          "cross_16": 6,
+          "cross_17": 6,
+          "cross_18": 7,
+          "cross_19": 10,
+          "cross_20": 27,
+          "cross_21": 28,
+          "cross_22": 30,
+          "cross_23": 20,
+          "cross_24": 22,
+          "cross_25": 22,
+          "cross_26": 23,
+          "cross_27": 24,
+          "cross_28": 25,
+          "cross_29": 33,
+          "cross_30": 35,
+          "cross_31": 5,
+          "cross_32": 6,
+          "cross_33": 10,
+          "cross_34": 9,
+          "cross_35": 7,
+          "cross_36": 4,
+          "cross_37": 2,
+          "cross_38": 3,
+          "cross_39": 4,
+          "cross_40": 5,
+          "cross_41": 6,
+          "cross_42": 7,
+          "cross_43": 8,
+          "cross_44": 9,
+          "cross_45": 10,
+          "cross_46": 11,
+          "cross_47": 12,
+          "cross_48": 13,
+          "cross_49": 14,
+          "cross_50": 15,
+          "cross_51": 17,
+          "cross_7": 4,
+          "cross_8": 14,
+          "cross_9": 37,
+          "leaf_10": 1084,
+          "leaf_2": 1579,
+          "leaf_3": 57,
+          "leaf_4": 1151,
+          "leaf_5": 35,
+          "leaf_6": 1103,
+          "leaf_7": 40,
+          "leaf_8": 1092,
+          "leaf_9": 21
+        },
+        "forward": {
+          "total": {
+            "madd": 3070799,
+            "scale": 512339,
+            "inv": 72224,
+            "square": 812969,
+            "extra_xor": 76577,
+            "fast_madd": 1780657,
+            "direct_products_and_scales": 3583138,
+            "fast_products_and_scales": 2292996,
+            "direct_xor_including_madd": 3147376
+          },
+          "by_stage": {
+            "leaf": {
+              "madd": 44344,
+              "scale": 55639,
+              "inv": 6162,
+              "square": 77230,
+              "extra_xor": 15780,
+              "fast_madd": 44344,
+              "direct_products_and_scales": 99983,
+              "fast_products_and_scales": 99983,
+              "direct_xor_including_madd": 60124
+            },
+            "leaf_push": {
+              "madd": 17669,
+              "scale": 7976,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 15455,
+              "direct_products_and_scales": 25645,
+              "fast_products_and_scales": 23431,
+              "direct_xor_including_madd": 17669
+            },
+            "leaf_flip": {
+              "madd": 35171,
+              "scale": 16051,
+              "inv": 7904,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 30847,
+              "direct_products_and_scales": 51222,
+              "fast_products_and_scales": 46898,
+              "direct_xor_including_madd": 35171
+            },
+            "cross": {
+              "madd": 191560,
+              "scale": 35820,
+              "inv": 784,
+              "square": 296236,
+              "extra_xor": 13659,
+              "fast_madd": 191560,
+              "direct_products_and_scales": 227380,
+              "fast_products_and_scales": 227380,
+              "direct_xor_including_madd": 205219
+            },
+            "cross_push": {
+              "madd": 8575,
+              "scale": 1098,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 3910,
+              "direct_products_and_scales": 9673,
+              "fast_products_and_scales": 5008,
+              "direct_xor_including_madd": 8575
+            },
+            "projection": {
+              "madd": 718128,
+              "scale": 128254,
+              "inv": 18822,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 324782,
+              "direct_products_and_scales": 846382,
+              "fast_products_and_scales": 453036,
+              "direct_xor_including_madd": 718128
+            },
+            "boundary": {
+              "madd": 298882,
+              "scale": 46360,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 15744,
+              "fast_madd": 128514,
+              "direct_products_and_scales": 345242,
+              "fast_products_and_scales": 174874,
+              "direct_xor_including_madd": 314626
+            },
+            "seam": {
+              "madd": 40602,
+              "scale": 13808,
+              "inv": 3052,
+              "square": 0,
+              "extra_xor": 2857,
+              "fast_madd": 26322,
+              "direct_products_and_scales": 54410,
+              "fast_products_and_scales": 40130,
+              "direct_xor_including_madd": 43459
+            },
+            "flip": {
+              "madd": 207921,
+              "scale": 38228,
+              "inv": 15924,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 134351,
+              "direct_products_and_scales": 246149,
+              "fast_products_and_scales": 172579,
+              "direct_xor_including_madd": 207921
+            },
+            "basis": {
+              "madd": 511544,
+              "scale": 71036,
+              "inv": 3378,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 223426,
+              "direct_products_and_scales": 582580,
+              "fast_products_and_scales": 294462,
+              "direct_xor_including_madd": 511544
+            },
+            "power": {
+              "madd": 308690,
+              "scale": 0,
+              "inv": 0,
+              "square": 439503,
+              "extra_xor": 28537,
+              "fast_madd": 308690,
+              "direct_products_and_scales": 308690,
+              "fast_products_and_scales": 308690,
+              "direct_xor_including_madd": 337227
+            },
+            "final_F": {
+              "madd": 310839,
+              "scale": 46360,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 135926,
+              "direct_products_and_scales": 357199,
+              "fast_products_and_scales": 182286,
+              "direct_xor_including_madd": 310839
+            },
+            "merge": {
+              "madd": 376874,
+              "scale": 51709,
+              "inv": 16198,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 212530,
+              "direct_products_and_scales": 428583,
+              "fast_products_and_scales": 264239,
+              "direct_xor_including_madd": 376874
+            }
+          },
+          "min_fast_products_and_scales": 0,
+          "max_fast_products_and_scales": 7291,
+          "peak_logical_words": 74,
+          "word_peaks": {
+            "71": 4,
+            "72": 103,
+            "73": 154,
+            "74": 403
+          }
+        },
+        "backward": {
+          "total": {
+            "madd": 3070799,
+            "scale": 512339,
+            "inv": 91484,
+            "square": 812969,
+            "extra_xor": 76577,
+            "fast_madd": 1780657,
+            "direct_products_and_scales": 3583138,
+            "fast_products_and_scales": 2292996,
+            "direct_xor_including_madd": 3147376
+          },
+          "by_stage": {
+            "leaf": {
+              "madd": 44344,
+              "scale": 55639,
+              "inv": 6162,
+              "square": 77230,
+              "extra_xor": 15780,
+              "fast_madd": 44344,
+              "direct_products_and_scales": 99983,
+              "fast_products_and_scales": 99983,
+              "direct_xor_including_madd": 60124
+            },
+            "leaf_push": {
+              "madd": 17669,
+              "scale": 7976,
+              "inv": 7904,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 15455,
+              "direct_products_and_scales": 25645,
+              "fast_products_and_scales": 23431,
+              "direct_xor_including_madd": 17669
+            },
+            "leaf_flip": {
+              "madd": 35171,
+              "scale": 16051,
+              "inv": 7904,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 30847,
+              "direct_products_and_scales": 51222,
+              "fast_products_and_scales": 46898,
+              "direct_xor_including_madd": 35171
+            },
+            "cross": {
+              "madd": 191560,
+              "scale": 35820,
+              "inv": 784,
+              "square": 296236,
+              "extra_xor": 13659,
+              "fast_madd": 191560,
+              "direct_products_and_scales": 227380,
+              "fast_products_and_scales": 227380,
+              "direct_xor_including_madd": 205219
+            },
+            "cross_push": {
+              "madd": 8575,
+              "scale": 1098,
+              "inv": 274,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 3910,
+              "direct_products_and_scales": 9673,
+              "fast_products_and_scales": 5008,
+              "direct_xor_including_madd": 8575
+            },
+            "projection": {
+              "madd": 718128,
+              "scale": 128254,
+              "inv": 18822,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 324782,
+              "direct_products_and_scales": 846382,
+              "fast_products_and_scales": 453036,
+              "direct_xor_including_madd": 718128
+            },
+            "boundary": {
+              "madd": 298882,
+              "scale": 46360,
+              "inv": 4872,
+              "square": 0,
+              "extra_xor": 15744,
+              "fast_madd": 128514,
+              "direct_products_and_scales": 345242,
+              "fast_products_and_scales": 174874,
+              "direct_xor_including_madd": 314626
+            },
+            "seam": {
+              "madd": 40602,
+              "scale": 13808,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 2857,
+              "fast_madd": 26322,
+              "direct_products_and_scales": 54410,
+              "fast_products_and_scales": 40130,
+              "direct_xor_including_madd": 43459
+            },
+            "flip": {
+              "madd": 207921,
+              "scale": 38228,
+              "inv": 15924,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 134351,
+              "direct_products_and_scales": 246149,
+              "fast_products_and_scales": 172579,
+              "direct_xor_including_madd": 207921
+            },
+            "basis": {
+              "madd": 511544,
+              "scale": 71036,
+              "inv": 3378,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 223426,
+              "direct_products_and_scales": 582580,
+              "fast_products_and_scales": 294462,
+              "direct_xor_including_madd": 511544
+            },
+            "power": {
+              "madd": 308690,
+              "scale": 0,
+              "inv": 0,
+              "square": 439503,
+              "extra_xor": 28537,
+              "fast_madd": 308690,
+              "direct_products_and_scales": 308690,
+              "fast_products_and_scales": 308690,
+              "direct_xor_including_madd": 337227
+            },
+            "final_F": {
+              "madd": 310839,
+              "scale": 46360,
+              "inv": 4872,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 135926,
+              "direct_products_and_scales": 357199,
+              "fast_products_and_scales": 182286,
+              "direct_xor_including_madd": 310839
+            },
+            "merge": {
+              "madd": 376874,
+              "scale": 51709,
+              "inv": 20588,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 212530,
+              "direct_products_and_scales": 428583,
+              "fast_products_and_scales": 264239,
+              "direct_xor_including_madd": 376874
+            }
+          },
+          "min_fast_products_and_scales": 0,
+          "max_fast_products_and_scales": 7291,
+          "peak_logical_words": 74,
+          "word_peaks": {
+            "71": 4,
+            "72": 103,
+            "73": 154,
+            "74": 403
+          }
+        },
+        "failed_DP": 0,
+        "failed_raw": 0
+      },
+      "weighted": {
+        "rows": 102400,
+        "hashes": {
+          "moments": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+          "all_padded_DP": "fc7bd84bae1ad0d9c57f7d709d0324447718fed53a68e07c9bc94e6515cf3cc2",
+          "recovered": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7"
+        },
+        "events": {
+          "gap_1": 3177503,
+          "gap_2": 731,
+          "defect_1": 221,
+          "incomplete": 23862,
+          "crossed": 191
+        },
+        "support": {
+          "19": 1,
+          "20": 9,
+          "21": 17,
+          "22": 50,
+          "23": 129,
+          "24": 314,
+          "25": 803,
+          "26": 1821,
+          "27": 3504,
+          "28": 6416,
+          "29": 10086,
+          "30": 14497,
+          "31": 17620,
+          "32": 19024,
+          "33": 15787,
+          "34": 9504,
+          "35": 2818
+        },
+        "regular": 2786,
+        "unit_lengths": {
+          "cross_11": 126,
+          "cross_13": 19,
+          "cross_23": 27,
+          "cross_33": 19,
+          "leaf_10": 575175,
+          "leaf_2": 900331,
+          "leaf_3": 160,
+          "leaf_4": 613163,
+          "leaf_5": 129,
+          "leaf_6": 533123,
+          "leaf_7": 132,
+          "leaf_8": 555711,
+          "leaf_9": 119
+        },
+        "forward": {
+          "total": {
+            "madd": 940712498,
+            "scale": 170976826,
+            "inv": 34901162,
+            "square": 117228645,
+            "extra_xor": 21139739,
+            "fast_madd": 532965365,
+            "direct_products_and_scales": 1111689324,
+            "fast_products_and_scales": 703942191,
+            "direct_xor_including_madd": 961852237
+          },
+          "by_stage": {
+            "leaf": {
+              "madd": 22604378,
+              "scale": 28048803,
+              "inv": 3178043,
+              "square": 39284653,
+              "extra_xor": 7888215,
+              "fast_madd": 22604378,
+              "direct_products_and_scales": 50653181,
+              "fast_products_and_scales": 50653181,
+              "direct_xor_including_madd": 30492593
+            },
+            "leaf_push": {
+              "madd": 10442031,
+              "scale": 4386718,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 8949536,
+              "direct_products_and_scales": 14828749,
+              "fast_products_and_scales": 13336254,
+              "direct_xor_including_madd": 10442031
+            },
+            "leaf_flip": {
+              "madd": 20884171,
+              "scale": 8773402,
+              "inv": 4386318,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 17899106,
+              "direct_products_and_scales": 29657573,
+              "fast_products_and_scales": 26672508,
+              "direct_xor_including_madd": 20884171
+            },
+            "cross": {
+              "madd": 15800,
+              "scale": 5380,
+              "inv": 191,
+              "square": 24709,
+              "extra_xor": 2006,
+              "fast_madd": 15800,
+              "direct_products_and_scales": 21180,
+              "fast_products_and_scales": 21180,
+              "direct_xor_including_madd": 17806
+            },
+            "cross_push": {
+              "madd": 2715,
+              "scale": 381,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1483,
+              "direct_products_and_scales": 3096,
+              "fast_products_and_scales": 1864,
+              "direct_xor_including_madd": 2715
+            },
+            "projection": {
+              "madd": 229941528,
+              "scale": 44661048,
+              "inv": 7372140,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 107432492,
+              "direct_products_and_scales": 274602576,
+              "fast_products_and_scales": 152093540,
+              "direct_xor_including_madd": 229941528
+            },
+            "boundary": {
+              "madd": 75409430,
+              "scale": 12999322,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 5503243,
+              "fast_madd": 33653329,
+              "direct_products_and_scales": 88408752,
+              "fast_products_and_scales": 46652651,
+              "direct_xor_including_madd": 80912673
+            },
+            "seam": {
+              "madd": 416910,
+              "scale": 196484,
+              "inv": 95180,
+              "square": 0,
+              "extra_xor": 88274,
+              "fast_madd": 300822,
+              "direct_products_and_scales": 613394,
+              "fast_products_and_scales": 497306,
+              "direct_xor_including_madd": 505184
+            },
+            "flip": {
+              "madd": 114955944,
+              "scale": 18642294,
+              "inv": 9320178,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 74889108,
+              "direct_products_and_scales": 133598238,
+              "fast_products_and_scales": 93531402,
+              "direct_xor_including_madd": 114955944
+            },
+            "basis": {
+              "madd": 135827424,
+              "scale": 19855308,
+              "inv": 1228680,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 59285952,
+              "direct_products_and_scales": 155682732,
+              "fast_products_and_scales": 79141260,
+              "direct_xor_including_madd": 135827424
+            },
+            "power": {
+              "madd": 54299854,
+              "scale": 0,
+              "inv": 0,
+              "square": 77919283,
+              "extra_xor": 7658001,
+              "fast_madd": 54299854,
+              "direct_products_and_scales": 54299854,
+              "fast_products_and_scales": 54299854,
+              "direct_xor_including_madd": 61957855
+            },
+            "final_F": {
+              "madd": 75411176,
+              "scale": 12999322,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 33654272,
+              "direct_products_and_scales": 88410498,
+              "fast_products_and_scales": 46653594,
+              "direct_xor_including_madd": 75411176
+            },
+            "merge": {
+              "madd": 200501137,
+              "scale": 20408364,
+              "inv": 9320432,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 119979233,
+              "direct_products_and_scales": 220909501,
+              "fast_products_and_scales": 140387597,
+              "direct_xor_including_madd": 200501137
+            }
+          },
+          "min_fast_products_and_scales": 4887,
+          "max_fast_products_and_scales": 7323,
+          "peak_logical_words": 74,
+          "word_peaks": {
+            "74": 102400
+          }
+        },
+        "backward": {
+          "total": {
+            "madd": 940712498,
+            "scale": 170976826,
+            "inv": 44643522,
+            "square": 117228645,
+            "extra_xor": 21139739,
+            "fast_madd": 532965365,
+            "direct_products_and_scales": 1111689324,
+            "fast_products_and_scales": 703942191,
+            "direct_xor_including_madd": 961852237
+          },
+          "by_stage": {
+            "leaf": {
+              "madd": 22604378,
+              "scale": 28048803,
+              "inv": 3178043,
+              "square": 39284653,
+              "extra_xor": 7888215,
+              "fast_madd": 22604378,
+              "direct_products_and_scales": 50653181,
+              "fast_products_and_scales": 50653181,
+              "direct_xor_including_madd": 30492593
+            },
+            "leaf_push": {
+              "madd": 10442031,
+              "scale": 4386718,
+              "inv": 4386318,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 8949536,
+              "direct_products_and_scales": 14828749,
+              "fast_products_and_scales": 13336254,
+              "direct_xor_including_madd": 10442031
+            },
+            "leaf_flip": {
+              "madd": 20884171,
+              "scale": 8773402,
+              "inv": 4386318,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 17899106,
+              "direct_products_and_scales": 29657573,
+              "fast_products_and_scales": 26672508,
+              "direct_xor_including_madd": 20884171
+            },
+            "cross": {
+              "madd": 15800,
+              "scale": 5380,
+              "inv": 191,
+              "square": 24709,
+              "extra_xor": 2006,
+              "fast_madd": 15800,
+              "direct_products_and_scales": 21180,
+              "fast_products_and_scales": 21180,
+              "direct_xor_including_madd": 17806
+            },
+            "cross_push": {
+              "madd": 2715,
+              "scale": 381,
+              "inv": 254,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1483,
+              "direct_products_and_scales": 3096,
+              "fast_products_and_scales": 1864,
+              "direct_xor_including_madd": 2715
+            },
+            "projection": {
+              "madd": 229941528,
+              "scale": 44661048,
+              "inv": 7372140,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 107432492,
+              "direct_products_and_scales": 274602576,
+              "fast_products_and_scales": 152093540,
+              "direct_xor_including_madd": 229941528
+            },
+            "boundary": {
+              "madd": 75409430,
+              "scale": 12999322,
+              "inv": 1842936,
+              "square": 0,
+              "extra_xor": 5503243,
+              "fast_madd": 33653329,
+              "direct_products_and_scales": 88408752,
+              "fast_products_and_scales": 46652651,
+              "direct_xor_including_madd": 80912673
+            },
+            "seam": {
+              "madd": 416910,
+              "scale": 196484,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 88274,
+              "fast_madd": 300822,
+              "direct_products_and_scales": 613394,
+              "fast_products_and_scales": 497306,
+              "direct_xor_including_madd": 505184
+            },
+            "flip": {
+              "madd": 114955944,
+              "scale": 18642294,
+              "inv": 9320178,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 74889108,
+              "direct_products_and_scales": 133598238,
+              "fast_products_and_scales": 93531402,
+              "direct_xor_including_madd": 114955944
+            },
+            "basis": {
+              "madd": 135827424,
+              "scale": 19855308,
+              "inv": 1228680,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 59285952,
+              "direct_products_and_scales": 155682732,
+              "fast_products_and_scales": 79141260,
+              "direct_xor_including_madd": 135827424
+            },
+            "power": {
+              "madd": 54299854,
+              "scale": 0,
+              "inv": 0,
+              "square": 77919283,
+              "extra_xor": 7658001,
+              "fast_madd": 54299854,
+              "direct_products_and_scales": 54299854,
+              "fast_products_and_scales": 54299854,
+              "direct_xor_including_madd": 61957855
+            },
+            "final_F": {
+              "madd": 75411176,
+              "scale": 12999322,
+              "inv": 1842936,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 33654272,
+              "direct_products_and_scales": 88410498,
+              "fast_products_and_scales": 46653594,
+              "direct_xor_including_madd": 75411176
+            },
+            "merge": {
+              "madd": 200501137,
+              "scale": 20408364,
+              "inv": 11085528,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 119979233,
+              "direct_products_and_scales": 220909501,
+              "fast_products_and_scales": 140387597,
+              "direct_xor_including_madd": 200501137
+            }
+          },
+          "min_fast_products_and_scales": 4887,
+          "max_fast_products_and_scales": 7323,
+          "peak_logical_words": 74,
+          "word_peaks": {
+            "74": 102400
+          }
+        },
+        "failed_DP": 0,
+        "failed_raw": 0
+      }
+    },
+    "regular_35": {
+      "weighted_index": 99582,
+      "moments_sha256": "cc064e49738b9d35c09890d39c6c209919128df330d078a4b87023a62d8da72f",
+      "DP_sha256": "657d036f54e14b4c392139c256ca8324e5deaee46b3d449f342b06dd854b034f",
+      "fast_run": true,
+      "unit_lengths": {
+        "leaf_10": 6,
+        "leaf_2": 10,
+        "leaf_4": 7,
+        "leaf_6": 6,
+        "leaf_8": 6
+      },
+      "forward": {
+        "total": {
+          "madd": 9531,
+          "scale": 1724,
+          "inv": 353,
+          "square": 1172,
+          "extra_xor": 213,
+          "fast_madd": 5405,
+          "direct_products_and_scales": 11255,
+          "fast_products_and_scales": 7129,
+          "direct_xor_including_madd": 9744
+        },
+        "by_stage": {
+          "leaf": {
+            "madd": 241,
+            "scale": 304,
+            "inv": 35,
+            "square": 420,
+            "extra_xor": 85,
+            "fast_madd": 241,
+            "direct_products_and_scales": 545,
+            "fast_products_and_scales": 545,
+            "direct_xor_including_madd": 326
+          },
+          "leaf_push": {
+            "madd": 122,
+            "scale": 50,
+            "inv": 0,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 104,
+            "direct_products_and_scales": 172,
+            "fast_products_and_scales": 154,
+            "direct_xor_including_madd": 122
+          },
+          "leaf_flip": {
+            "madd": 244,
+            "scale": 100,
+            "inv": 50,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 208,
+            "direct_products_and_scales": 344,
+            "fast_products_and_scales": 308,
+            "direct_xor_including_madd": 244
+          },
+          "projection": {
+            "madd": 2280,
+            "scale": 440,
+            "inv": 72,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 1064,
+            "direct_products_and_scales": 2720,
+            "fast_products_and_scales": 1504,
+            "direct_xor_including_madd": 2280
+          },
+          "boundary": {
+            "madd": 729,
+            "scale": 126,
+            "inv": 0,
+            "square": 0,
+            "extra_xor": 54,
+            "fast_madd": 325,
+            "direct_products_and_scales": 855,
+            "fast_products_and_scales": 451,
+            "direct_xor_including_madd": 783
+          },
+          "flip": {
+            "madd": 1140,
+            "scale": 184,
+            "inv": 92,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 742,
+            "direct_products_and_scales": 1324,
+            "fast_products_and_scales": 926,
+            "direct_xor_including_madd": 1140
+          },
+          "basis": {
+            "madd": 1314,
+            "scale": 192,
+            "inv": 12,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 572,
+            "direct_products_and_scales": 1506,
+            "fast_products_and_scales": 764,
+            "direct_xor_including_madd": 1314
+          },
+          "power": {
+            "madd": 524,
+            "scale": 0,
+            "inv": 0,
+            "square": 752,
+            "extra_xor": 74,
+            "fast_madd": 524,
+            "direct_products_and_scales": 524,
+            "fast_products_and_scales": 524,
+            "direct_xor_including_madd": 598
+          },
+          "final_F": {
+            "madd": 729,
+            "scale": 126,
+            "inv": 0,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 325,
+            "direct_products_and_scales": 855,
+            "fast_products_and_scales": 451,
+            "direct_xor_including_madd": 729
+          },
+          "merge": {
+            "madd": 2208,
+            "scale": 202,
+            "inv": 92,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 1300,
+            "direct_products_and_scales": 2410,
+            "fast_products_and_scales": 1502,
+            "direct_xor_including_madd": 2208
+          }
+        },
+        "min_fast_products_and_scales": 7129,
+        "max_fast_products_and_scales": 7129,
+        "peak_logical_words": 74,
+        "word_peaks": {
+          "74": 1
+        }
+      },
+      "backward": {
+        "total": {
+          "madd": 9531,
+          "scale": 1724,
+          "inv": 457,
+          "square": 1172,
+          "extra_xor": 213,
+          "fast_madd": 5405,
+          "direct_products_and_scales": 11255,
+          "fast_products_and_scales": 7129,
+          "direct_xor_including_madd": 9744
+        },
+        "by_stage": {
+          "leaf": {
+            "madd": 241,
+            "scale": 304,
+            "inv": 35,
+            "square": 420,
+            "extra_xor": 85,
+            "fast_madd": 241,
+            "direct_products_and_scales": 545,
+            "fast_products_and_scales": 545,
+            "direct_xor_including_madd": 326
+          },
+          "leaf_push": {
+            "madd": 122,
+            "scale": 50,
+            "inv": 50,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 104,
+            "direct_products_and_scales": 172,
+            "fast_products_and_scales": 154,
+            "direct_xor_including_madd": 122
+          },
+          "leaf_flip": {
+            "madd": 244,
+            "scale": 100,
+            "inv": 50,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 208,
+            "direct_products_and_scales": 344,
+            "fast_products_and_scales": 308,
+            "direct_xor_including_madd": 244
+          },
+          "projection": {
+            "madd": 2280,
+            "scale": 440,
+            "inv": 72,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 1064,
+            "direct_products_and_scales": 2720,
+            "fast_products_and_scales": 1504,
+            "direct_xor_including_madd": 2280
+          },
+          "boundary": {
+            "madd": 729,
+            "scale": 126,
+            "inv": 18,
+            "square": 0,
+            "extra_xor": 54,
+            "fast_madd": 325,
+            "direct_products_and_scales": 855,
+            "fast_products_and_scales": 451,
+            "direct_xor_including_madd": 783
+          },
+          "flip": {
+            "madd": 1140,
+            "scale": 184,
+            "inv": 92,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 742,
+            "direct_products_and_scales": 1324,
+            "fast_products_and_scales": 926,
+            "direct_xor_including_madd": 1140
+          },
+          "basis": {
+            "madd": 1314,
+            "scale": 192,
+            "inv": 12,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 572,
+            "direct_products_and_scales": 1506,
+            "fast_products_and_scales": 764,
+            "direct_xor_including_madd": 1314
+          },
+          "power": {
+            "madd": 524,
+            "scale": 0,
+            "inv": 0,
+            "square": 752,
+            "extra_xor": 74,
+            "fast_madd": 524,
+            "direct_products_and_scales": 524,
+            "fast_products_and_scales": 524,
+            "direct_xor_including_madd": 598
+          },
+          "final_F": {
+            "madd": 729,
+            "scale": 126,
+            "inv": 18,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 325,
+            "direct_products_and_scales": 855,
+            "fast_products_and_scales": 451,
+            "direct_xor_including_madd": 729
+          },
+          "merge": {
+            "madd": 2208,
+            "scale": 202,
+            "inv": 110,
+            "square": 0,
+            "extra_xor": 0,
+            "fast_madd": 1300,
+            "direct_products_and_scales": 2410,
+            "fast_products_and_scales": 1502,
+            "direct_xor_including_madd": 2208
+          }
+        },
+        "min_fast_products_and_scales": 7129,
+        "max_fast_products_and_scales": 7129,
+        "peak_logical_words": 74,
+        "word_peaks": {
+          "74": 1
+        }
+      }
+    },
+    "local_binary_rank": {
+      "columns": 1536,
+      "steps": 320,
+      "bits_forward": 39948,
+      "bits_backward": 39936,
+      "words_forward": 3329,
+      "words_backward": 3328,
+      "words_both": 6657,
+      "by_stage_words_both": {
+        "leaf": 384,
+        "leaf_push": 215,
+        "leaf_flip": 358,
+        "projection": 874,
+        "boundary": 252,
+        "flip": 1336,
+        "basis": 384,
+        "power": 180,
+        "final_F": 252,
+        "merge": 2422
+      },
+      "sequence_sha256": "f7f5dca14225aa59c716d7b541c738d08de0b498befe146e4186cc61f10f5422",
+      "histogram": [
+        [
+          "basis",
+          10,
+          120,
+          120,
+          6
+        ],
+        [
+          "basis",
+          12,
+          144,
+          144,
+          2
+        ],
+        [
+          "basis",
+          22,
+          264,
+          264,
+          2
+        ],
+        [
+          "basis",
+          32,
+          384,
+          384,
+          2
+        ],
+        [
+          "boundary",
+          10,
+          120,
+          120,
+          6
+        ],
+        [
+          "boundary",
+          12,
+          144,
+          144,
+          1
+        ],
+        [
+          "boundary",
+          22,
+          264,
+          264,
+          1
+        ],
+        [
+          "boundary",
+          32,
+          384,
+          384,
+          1
+        ],
+        [
+          "final_F",
+          10,
+          120,
+          120,
+          6
+        ],
+        [
+          "final_F",
+          12,
+          144,
+          144,
+          1
+        ],
+        [
+          "final_F",
+          22,
+          264,
+          264,
+          1
+        ],
+        [
+          "final_F",
+          32,
+          384,
+          384,
+          1
+        ],
+        [
+          "flip",
+          3,
+          24,
+          36,
+          1
+        ],
+        [
+          "flip",
+          3,
+          36,
+          24,
+          1
+        ],
+        [
+          "flip",
+          7,
+          72,
+          84,
+          2
+        ],
+        [
+          "flip",
+          7,
+          84,
+          72,
+          2
+        ],
+        [
+          "flip",
+          7,
+          84,
+          84,
+          8
+        ],
+        [
+          "flip",
+          9,
+          96,
+          108,
+          1
+        ],
+        [
+          "flip",
+          9,
+          108,
+          96,
+          1
+        ],
+        [
+          "flip",
+          9,
+          108,
+          108,
+          6
+        ],
+        [
+          "flip",
+          12,
+          132,
+          144,
+          1
+        ],
+        [
+          "flip",
+          12,
+          144,
+          132,
+          1
+        ],
+        [
+          "flip",
+          12,
+          144,
+          144,
+          9
+        ],
+        [
+          "flip",
+          20,
+          228,
+          240,
+          1
+        ],
+        [
+          "flip",
+          20,
+          240,
+          228,
+          1
+        ],
+        [
+          "flip",
+          20,
+          240,
+          240,
+          17
+        ],
+        [
+          "leaf",
+          2,
+          24,
+          24,
+          10
+        ],
+        [
+          "leaf",
+          4,
+          48,
+          48,
+          7
+        ],
+        [
+          "leaf",
+          6,
+          72,
+          72,
+          6
+        ],
+        [
+          "leaf",
+          8,
+          96,
+          96,
+          6
+        ],
+        [
+          "leaf",
+          10,
+          120,
+          120,
+          6
+        ],
+        [
+          "leaf_flip",
+          3,
+          24,
+          36,
+          1
+        ],
+        [
+          "leaf_flip",
+          3,
+          36,
+          24,
+          1
+        ],
+        [
+          "leaf_flip",
+          6,
+          60,
+          72,
+          6
+        ],
+        [
+          "leaf_flip",
+          6,
+          72,
+          60,
+          6
+        ],
+        [
+          "leaf_flip",
+          6,
+          72,
+          72,
+          18
+        ],
+        [
+          "leaf_push",
+          2,
+          0,
+          0,
+          10
+        ],
+        [
+          "leaf_push",
+          3,
+          36,
+          24,
+          7
+        ],
+        [
+          "leaf_push",
+          4,
+          48,
+          48,
+          6
+        ],
+        [
+          "leaf_push",
+          5,
+          60,
+          60,
+          6
+        ],
+        [
+          "leaf_push",
+          6,
+          72,
+          72,
+          6
+        ],
+        [
+          "merge",
+          7,
+          84,
+          84,
+          3
+        ],
+        [
+          "merge",
+          9,
+          96,
+          108,
+          1
+        ],
+        [
+          "merge",
+          9,
+          108,
+          108,
+          1
+        ],
+        [
+          "merge",
+          12,
+          132,
+          144,
+          2
+        ],
+        [
+          "merge",
+          12,
+          144,
+          144,
+          10
+        ],
+        [
+          "merge",
+          17,
+          192,
+          204,
+          1
+        ],
+        [
+          "merge",
+          17,
+          204,
+          204,
+          10
+        ],
+        [
+          "merge",
+          20,
+          228,
+          240,
+          1
+        ],
+        [
+          "merge",
+          20,
+          240,
+          240,
+          7
+        ],
+        [
+          "merge",
+          36,
+          420,
+          432,
+          1
+        ],
+        [
+          "merge",
+          36,
+          432,
+          432,
+          18
+        ],
+        [
+          "power",
+          10,
+          72,
+          72,
+          6
+        ],
+        [
+          "power",
+          12,
+          96,
+          96,
+          1
+        ],
+        [
+          "power",
+          22,
+          216,
+          216,
+          1
+        ],
+        [
+          "power",
+          32,
+          336,
+          336,
+          1
+        ],
+        [
+          "projection",
+          1,
+          0,
+          12,
+          3
+        ],
+        [
+          "projection",
+          1,
+          12,
+          0,
+          3
+        ],
+        [
+          "projection",
+          1,
+          12,
+          12,
+          18
+        ],
+        [
+          "projection",
+          2,
+          24,
+          24,
+          8
+        ],
+        [
+          "projection",
+          6,
+          72,
+          72,
+          16
+        ],
+        [
+          "projection",
+          8,
+          96,
+          96,
+          8
+        ],
+        [
+          "projection",
+          11,
+          132,
+          132,
+          8
+        ],
+        [
+          "projection",
+          19,
+          228,
+          228,
+          8
+        ]
+      ],
+      "weighted_indices_sha256_u32le": "82697b9f0c286fa2c5fcd22317b10880c29c8674ee02631305dd16cf3f9b516c",
+      "sample_raw_sha256": "77045c0324cf528572f3f41db2898a1ea71378a290699413ab1cb248193d814f"
+    },
+    "plans": {
+      "primary_tree": [
+        [
+          [
+            2,
+            [
+              1,
+              5
+            ]
+          ],
+          [
+            [
+              1,
+              5
+            ],
+            5
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              5
+            ],
+            5
+          ],
+          5
+        ]
+      ],
+      "narrow_tree": [
+        [
+          [
+            [
+              1,
+              5
+            ],
+            5
+          ],
+          [
+            [
+              4,
+              3
+            ],
+            3
+          ]
+        ],
+        [
+          [
+            [
+              5,
+              3
+            ],
+            3
+          ],
+          3
+        ]
+      ],
+      "optimization": "Minimize interpolation products and scales for ordinary pivots with full prefix degrees. Leaf at n<=5. At most two waiting pairs. Cap 5 or 3 for the second right descent.",
+      "narrow_regular_only": {
+        "weighted_index": 99582,
+        "moments_sha256": "cc064e49738b9d35c09890d39c6c209919128df330d078a4b87023a62d8da72f",
+        "DP_sha256": "657d036f54e14b4c392139c256ca8324e5deaee46b3d449f342b06dd854b034f",
+        "fast_run": true,
+        "unit_lengths": {
+          "leaf_10": 3,
+          "leaf_2": 10,
+          "leaf_4": 9,
+          "leaf_6": 9,
+          "leaf_8": 4
+        },
+        "forward": {
+          "total": {
+            "madd": 10780,
+            "scale": 1916,
+            "inv": 433,
+            "square": 808,
+            "extra_xor": 188,
+            "fast_madd": 5998,
+            "direct_products_and_scales": 12696,
+            "fast_products_and_scales": 7914,
+            "direct_xor_including_madd": 10968
+          },
+          "by_stage": {
+            "leaf": {
+              "madd": 168,
+              "scale": 264,
+              "inv": 35,
+              "square": 306,
+              "extra_xor": 70,
+              "fast_madd": 168,
+              "direct_products_and_scales": 432,
+              "fast_products_and_scales": 432,
+              "direct_xor_including_madd": 238
+            },
+            "leaf_push": {
+              "madd": 102,
+              "scale": 50,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 92,
+              "direct_products_and_scales": 152,
+              "fast_products_and_scales": 142,
+              "direct_xor_including_madd": 102
+            },
+            "leaf_flip": {
+              "madd": 204,
+              "scale": 100,
+              "inv": 50,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 184,
+              "direct_products_and_scales": 304,
+              "fast_products_and_scales": 284,
+              "direct_xor_including_madd": 204
+            },
+            "projection": {
+              "madd": 3200,
+              "scale": 592,
+              "inv": 72,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1496,
+              "direct_products_and_scales": 3792,
+              "fast_products_and_scales": 2088,
+              "direct_xor_including_madd": 3200
+            },
+            "boundary": {
+              "madd": 633,
+              "scale": 98,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 66,
+              "fast_madd": 267,
+              "direct_products_and_scales": 731,
+              "fast_products_and_scales": 365,
+              "direct_xor_including_madd": 699
+            },
+            "flip": {
+              "madd": 1600,
+              "scale": 260,
+              "inv": 130,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1044,
+              "direct_products_and_scales": 1860,
+              "fast_products_and_scales": 1304,
+              "direct_xor_including_madd": 1600
+            },
+            "basis": {
+              "madd": 1202,
+              "scale": 176,
+              "inv": 16,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 516,
+              "direct_products_and_scales": 1378,
+              "fast_products_and_scales": 692,
+              "direct_xor_including_madd": 1202
+            },
+            "power": {
+              "madd": 350,
+              "scale": 0,
+              "inv": 0,
+              "square": 502,
+              "extra_xor": 52,
+              "fast_madd": 350,
+              "direct_products_and_scales": 350,
+              "fast_products_and_scales": 350,
+              "direct_xor_including_madd": 402
+            },
+            "final_F": {
+              "madd": 633,
+              "scale": 98,
+              "inv": 0,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 267,
+              "direct_products_and_scales": 731,
+              "fast_products_and_scales": 365,
+              "direct_xor_including_madd": 633
+            },
+            "merge": {
+              "madd": 2688,
+              "scale": 278,
+              "inv": 130,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1614,
+              "direct_products_and_scales": 2966,
+              "fast_products_and_scales": 1892,
+              "direct_xor_including_madd": 2688
+            }
+          },
+          "min_fast_products_and_scales": 7914,
+          "max_fast_products_and_scales": 7914,
+          "peak_logical_words": 73,
+          "word_peaks": {
+            "73": 1
+          }
+        },
+        "backward": {
+          "total": {
+            "madd": 10780,
+            "scale": 1916,
+            "inv": 537,
+            "square": 808,
+            "extra_xor": 188,
+            "fast_madd": 5998,
+            "direct_products_and_scales": 12696,
+            "fast_products_and_scales": 7914,
+            "direct_xor_including_madd": 10968
+          },
+          "by_stage": {
+            "leaf": {
+              "madd": 168,
+              "scale": 264,
+              "inv": 35,
+              "square": 306,
+              "extra_xor": 70,
+              "fast_madd": 168,
+              "direct_products_and_scales": 432,
+              "fast_products_and_scales": 432,
+              "direct_xor_including_madd": 238
+            },
+            "leaf_push": {
+              "madd": 102,
+              "scale": 50,
+              "inv": 50,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 92,
+              "direct_products_and_scales": 152,
+              "fast_products_and_scales": 142,
+              "direct_xor_including_madd": 102
+            },
+            "leaf_flip": {
+              "madd": 204,
+              "scale": 100,
+              "inv": 50,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 184,
+              "direct_products_and_scales": 304,
+              "fast_products_and_scales": 284,
+              "direct_xor_including_madd": 204
+            },
+            "projection": {
+              "madd": 3200,
+              "scale": 592,
+              "inv": 72,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1496,
+              "direct_products_and_scales": 3792,
+              "fast_products_and_scales": 2088,
+              "direct_xor_including_madd": 3200
+            },
+            "boundary": {
+              "madd": 633,
+              "scale": 98,
+              "inv": 18,
+              "square": 0,
+              "extra_xor": 66,
+              "fast_madd": 267,
+              "direct_products_and_scales": 731,
+              "fast_products_and_scales": 365,
+              "direct_xor_including_madd": 699
+            },
+            "flip": {
+              "madd": 1600,
+              "scale": 260,
+              "inv": 130,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1044,
+              "direct_products_and_scales": 1860,
+              "fast_products_and_scales": 1304,
+              "direct_xor_including_madd": 1600
+            },
+            "basis": {
+              "madd": 1202,
+              "scale": 176,
+              "inv": 16,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 516,
+              "direct_products_and_scales": 1378,
+              "fast_products_and_scales": 692,
+              "direct_xor_including_madd": 1202
+            },
+            "power": {
+              "madd": 350,
+              "scale": 0,
+              "inv": 0,
+              "square": 502,
+              "extra_xor": 52,
+              "fast_madd": 350,
+              "direct_products_and_scales": 350,
+              "fast_products_and_scales": 350,
+              "direct_xor_including_madd": 402
+            },
+            "final_F": {
+              "madd": 633,
+              "scale": 98,
+              "inv": 18,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 267,
+              "direct_products_and_scales": 731,
+              "fast_products_and_scales": 365,
+              "direct_xor_including_madd": 633
+            },
+            "merge": {
+              "madd": 2688,
+              "scale": 278,
+              "inv": 148,
+              "square": 0,
+              "extra_xor": 0,
+              "fast_madd": 1614,
+              "direct_products_and_scales": 2966,
+              "fast_products_and_scales": 1892,
+              "direct_xor_including_madd": 2688
+            }
+          },
+          "min_fast_products_and_scales": 7914,
+          "max_fast_products_and_scales": 7914,
+          "peak_logical_words": 73,
+          "word_peaks": {
+            "73": 1
+          }
+        }
+      }
+    }
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "full_T": null,
+    "peak_Q": null,
+    "HMR": null,
+    "new_score": null,
+    "conditional_42T": {
+      "lower_bound_both": 279594,
+      "target_both": 120000,
+      "assumptions": "Fixed locally isolated transitions of this implementation. Each transition can read only its listed controls and current segment; no nonlinear result carried across boundaries. At most 12 new affine dimensions per nonlinear primitive at >=42 T per primitive."
+    },
+    "generic_split_DP": {
+      "cases": {
+        "0": {
+          "words_each_direction": 663,
+          "conditional_T_both": 55692,
+          "by_length": [
+            0,
+            3,
+            7,
+            12,
+            18,
+            25,
+            33,
+            42,
+            52,
+            63,
+            75,
+            88,
+            102,
+            117,
+            133,
+            150,
+            168,
+            187,
+            207,
+            228,
+            250,
+            273,
+            297,
+            322,
+            348,
+            375,
+            403,
+            432,
+            462,
+            493,
+            525,
+            558,
+            592,
+            627,
+            663
+          ],
+          "cuts": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "2": {
+          "words_each_direction": 1307,
+          "conditional_T_both": 109788,
+          "by_length": [
+            0,
+            5,
+            13,
+            24,
+            38,
+            55,
+            75,
+            96,
+            120,
+            145,
+            173,
+            202,
+            232,
+            265,
+            299,
+            334,
+            372,
+            411,
+            451,
+            494,
+            538,
+            583,
+            629,
+            678,
+            728,
+            779,
+            831,
+            886,
+            942,
+            999,
+            1057,
+            1118,
+            1180,
+            1243,
+            1307
+          ],
+          "cuts": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "4": {
+          "words_each_direction": 1601,
+          "conditional_T_both": 134484,
+          "by_length": [
+            0,
+            7,
+            19,
+            32,
+            48,
+            67,
+            89,
+            114,
+            142,
+            173,
+            207,
+            244,
+            284,
+            325,
+            367,
+            412,
+            460,
+            509,
+            559,
+            610,
+            664,
+            721,
+            779,
+            838,
+            898,
+            961,
+            1025,
+            1092,
+            1160,
+            1229,
+            1299,
+            1372,
+            1446,
+            1523,
+            1601
+          ],
+          "cuts": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "8": {
+          "words_each_direction": 1837,
+          "conditional_T_both": 154308,
+          "by_length": [
+            0,
+            7,
+            19,
+            32,
+            48,
+            67,
+            89,
+            114,
+            142,
+            173,
+            207,
+            244,
+            284,
+            327,
+            373,
+            422,
+            474,
+            529,
+            587,
+            648,
+            712,
+            779,
+            849,
+            922,
+            998,
+            1073,
+            1149,
+            1226,
+            1306,
+            1389,
+            1475,
+            1562,
+            1652,
+            1745,
+            1837
+          ],
+          "cuts": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            7,
+            8,
+            8,
+            8,
+            8,
+            9,
+            9,
+            9,
+            9
+          ]
+        }
+      },
+      "assumptions": "Generic independent ports of each transfer (one pop and append), leaf append and two F triangular maps. No carried nonlinear intermediates. Each nonlinear word yields <=12 dimensions and costs >=42 T. Unrestricted binary trees, no projection or reciprocal price. Rates 0,2,4,8 credit zero, one, two F stages, or also both g basis changes when k>1."
+    },
+    "missing": [
+      "Coherent routing, occupancy and degree tests including long jumps",
+      "Physical field kernels, scratch and cleanup, HMR signs and global phase",
+      "Connection to the terminal, scan, full gate count and score"
+    ]
+  }
+}

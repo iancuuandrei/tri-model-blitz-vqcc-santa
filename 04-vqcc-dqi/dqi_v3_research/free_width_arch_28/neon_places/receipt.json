@@ -1,0 +1,1957 @@
+{
+  "VERIFIED": {
+    "schema": "free_width_arch_28/neon_places/1",
+    "scope": "Independent static, read-only mathematical and source-code audit of the #76 S3 (converter + chien + converter_return) width, HMR sign-debt, postpass, and cost assumptions when (D, N) is supplied at 852 live qubits instead of #76's 865 live qubits.",
+    "source_manifest": {
+      "manifest_entries": 559,
+      "audited_files_verified": 51,
+      "dqi_source_zip_sha256": "49e2b331d4008afb724985caf1038765b7a910f08838b590bf6e8fb692772763",
+      "archived_76_sha256": "cb87bbce768c4f85efbb8a13e436e7e2335ae5a43db02ac3b266165dee8053e6",
+      "archived_76_Q": 889,
+      "archived_76_raw_T": 326113,
+      "archived_76_saved_T": 317,
+      "archived_76_static_T": 325796
+    },
+    "extra_13_qubits_audit": {
+      "syndromes_Q": 840,
+      "carry_total_Q": 24,
+      "carry_lo_consumed_in_DN_Q": 12,
+      "carry_hi_spectator_Q": 12,
+      "tail_gauge_flag_spectator_Q": 1,
+      "active_DN_words": 71,
+      "active_DN_Q": 852,
+      "spectator_Q": 13,
+      "entry_76_Q": 865,
+      "assert_sum_852_plus_13_eq_865": true,
+      "finish_map_args": [
+        "b",
+        "D",
+        "N",
+        "reverse",
+        "record"
+      ],
+      "s3_reads_spectators": false,
+      "chien_reads_spectators": false,
+      "open_close_gauge_qubits": 0,
+      "chien_helpers_Q": 24,
+      "standalone_harness_spectator_proof": "emit_finish_member.py:113 creates sp of 865-12*(4*17+3)=13 opaque spectator qubits and asserts zero mutation",
+      "spectators_algebraically_removable": true
+    },
+    "source_width_dependencies": {
+      "dependencies": [
+        {
+          "id": "DEP1_leaf_schedule_assert_865",
+          "file": "source76/leaf_schedule.py",
+          "lines": [
+            12,
+            46,
+            56
+          ],
+          "code": "assert b.num_allocated_qubits==865",
+          "severity": "HARD_CRASH",
+          "at_E852_unmodified": "Raises AssertionError immediately at leaf_div entry (852 != 865).",
+          "fix_for_876": "Replace literal 865 with entry width E (852) or relative delta check.",
+          "affects_algebra": false
+        },
+        {
+          "id": "DEP2_stack_core_WIDTH_889",
+          "file": "source76/stack_core.py",
+          "lines": [
+            18,
+            104,
+            140,
+            146,
+            150
+          ],
+          "code": "WIDTH=int(os.environ.get('WIDTH',889)); assert 889<=WIDTH<=905; +18<=WIDTH; +13==WIDTH",
+          "severity": "WIDTH_OVERFLOW_PLUS_10Q",
+          "at_E852_unmodified": "All 48 S3 inverse_twelve_deferred calls enter at live=864; 864+18=882<=889 dispatches to neon.inverse_twelve_deferred_61 (+18 helpers -> 882 Q, and +22 -> 886 Q with deferred17), overflowing 876 Q by +10 Q while saving 336 T.",
+          "fix_for_876": "Set WIDTH=876 and relax assert 889<=WIDTH<=905; change +13==WIDTH to +13<=WIDTH if targeting 877..880 Q.",
+          "affects_algebra": false
+        },
+        {
+          "id": "DEP3_inverse20_literal_889",
+          "file": "source76/inverse20.py",
+          "lines": [
+            59
+          ],
+          "code": "spare=889-b.num_allocated_qubits",
+          "severity": "WIDTH_OVERFLOW_PLUS_5Q_TO_10Q",
+          "at_E852_unmodified": "Ignores stack_core.WIDTH completely! All 72 S3 inverse_six_deferred calls see spare=889-870=19 (or 889-875=14 inside inv12_61) >= 11 and dispatch to reduced17.deferred17 (+11 helpers -> 881 Q or 886 Q), overflowing 876 Q even if WIDTH=876 is set in stack_core.",
+          "fix_for_876": "Replace literal 889 with stack_core.WIDTH (876), yielding spare=6 -> narrow19 (+6 helpers -> 876 Q).",
+          "affects_algebra": false
+        },
+        {
+          "id": "DEP4_return_pass_pairsign_literal_889",
+          "file": "source76/return_pass.py",
+          "lines": [
+            37
+          ],
+          "code": "if b.num_allocated_qubits < 889 and not getattr(b,'force_tight',False):",
+          "severity": "WIDTH_OVERFLOW_PLUS_1Q",
+          "at_E852_unmodified": "Called 16*75=1,200 times in return_pass.stream at live=E+24=876; 876<889 takes the ancilla branch tmp=alloc(1) -> 877 Q (+1 Q overflow above 876 Q, also losing 600/2^24 conditional CCZ skip on len(pairs)=1).",
+          "fix_for_876": "Replace literal 889 with stack_core.WIDTH (876) or set b.force_tight=True -> zero-ancilla _selected_parity_ccz at 876 Q.",
+          "affects_algebra": false
+        },
+        {
+          "id": "DEP5_postpass_jet_and_build_guards",
+          "file": "source76/jet_macros.py + apply_jet.py + r2_early.py + post.py/resources55.py/audit_calls.py/select76.py",
+          "lines": [
+            125
+          ],
+          "code": "apply_jet.py (-273 T on converter cells 1..7 in full.kmb); r2_early.py:125 assert <=865; post.py:78 assert Q==889",
+          "severity": "POSTPASS_T_DELTA_273_AND_HARNESS_ASSERTS",
+          "at_E852_unmodified": "Raw Python emission without apply_jet.py emits 42,194 T (+273 T) in converter. apply_jet.py expects terminal border macro i=-1 as well as converter cells 1..7 and calls post.ledger (assert Q==889). Direct Python emission of jet_macros.joint inside final_cells_fused0 recovers all -273 T at identical peak E+24=876 Q.",
+          "fix_for_876": "Inline jet_macros.joint (297 T, +24 helpers) directly in final_cells_fused0 for i=1..7; update build-harness Q assertions.",
+          "affects_algebra": false
+        }
+      ],
+      "chien_hardcoded_width_checks": 0,
+      "build_harness_889_assertions": {
+        "post.py": [
+          {
+            "line": 78,
+            "text": "assert k.num_qubits==peak==889 and max(k.num_qubits,k.num_bits)-1<699050 and not zp"
+          }
+        ],
+        "resources55.py": [
+          {
+            "line": 18,
+            "text": "assert k.num_qubits==info['Q']==889 and k.num_bits==info['num_bits']<699050"
+          }
+        ],
+        "audit_calls.py": [
+          {
+            "line": 50,
+            "text": "assert ledger['Q']==ledger['emitter_peak']==889"
+          }
+        ],
+        "select76.py": [
+          {
+            "line": 12,
+            "text": "assert resource['Q']==889 and resource['Z_POW']==0 and resource['highest_index']<699050"
+          }
+        ],
+        "cache11.py": [
+          {
+            "line": 102,
+            "text": "assert after['static_T']==prev['static_T']-len(selected) and after['Q']==889"
+          }
+        ]
+      }
+    },
+    "postpass_audit": {
+      "raw_T_total": 326113,
+      "final_static_T_total": 325796,
+      "total_postpass_saved": 317,
+      "raw_stages": {
+        "extract": 55213,
+        "terminal": 6365,
+        "synthesis": 27720,
+        "converter": 42194,
+        "chien": 44286,
+        "converter_return": 47038,
+        "synthesis_return": 36102,
+        "terminal_return": 7222,
+        "extract_return": 59973
+      },
+      "final_stages": {
+        "extract": 55212,
+        "terminal": 6323,
+        "synthesis": 27720,
+        "converter": 41921,
+        "chien": 44286,
+        "converter_return": 47038,
+        "synthesis_return": 36102,
+        "terminal_return": 7222,
+        "extract_return": 59972
+      },
+      "postpass_deltas_by_stage": {
+        "extract": 1,
+        "terminal": 42,
+        "synthesis": 0,
+        "converter": 273,
+        "chien": 0,
+        "converter_return": 0,
+        "synthesis_return": 0,
+        "terminal_return": 0,
+        "extract_return": 1
+      },
+      "s3_postpass_breakdown": {
+        "converter_apply_jet_T": 273,
+        "converter_cells_replaced": "i=1..7 (7 cells * (336 - 297) = 273 T; cell 0 already fused)",
+        "converter_local_lower_T": 0,
+        "converter_cache11_T": 0,
+        "chien_postpass_T": 0,
+        "converter_return_postpass_T": 0,
+        "inlining_jet_macros_joint_eliminates_kmb_postpass": true,
+        "inlining_jet_macros_joint_peak_helpers": 24
+      }
+    },
+    "symbolic_width_and_charge_witness": {
+      "baseline_76_E865_W889": {
+        "entry_Q": 865,
+        "width_cap": 889,
+        "peak_Q": 889,
+        "stage_peak_Q": {
+          "converter": 889,
+          "chien": 889,
+          "converter_return": 889
+        },
+        "static_T": {
+          "converter": 41921,
+          "chien": 44286,
+          "converter_return": 47038
+        },
+        "unconditional_T": {
+          "converter": 41921,
+          "chien": 0,
+          "converter_return": 45416
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 1622
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2312,
+          "scalar_c": 6048,
+          "lower": 5240,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2094,
+          "source_ratio_retire": 891,
+          "upper": 3997,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2079
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6480,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4456,
+          "scalar_c": 6048,
+          "ratio": 2312,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4120,
+          "single_return": 2536,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 88959,
+        "s3_chien_static_T": 133245,
+        "converter_return_expected_saving_exact": "19037062120823345643595/590295810358705651712",
+        "converter_return_expected_saving_float": 32.2500376705284,
+        "converter_return_expected_charged_float": 47005.74996232947,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:fresh57": 1,
+          "converter:inv12_orig": 24,
+          "converter:narrow19": 24,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_orig": 24,
+          "converter_return:narrow19": 49,
+          "converter_return:pairsign_tight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "chien",
+            "site": "zero_mask_scan.ladder10",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "adjoint_consume.tmp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "consume_halves24.tmp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "direct_cross.temp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "emit_prefix24.tmp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "fresh17.spare",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "fused0.t1",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "fused0.t2",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "inv12_orig.tmp6",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "jet_macros.joint.t",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "kernel19.narrow19",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "mul_keep.tmp12",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "adjoint_consume.tmp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "consume_halves24.tmp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "direct_cross.temp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "emit_prefix24.tmp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "fresh17.spare",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "inv12_orig.tmp6",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "kernel19.narrow19",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "mul_keep.tmp12",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "narrow19_direct_phase6",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.adj_tmp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.half_tmp",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.phase_inverse_six.scale",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.temp6",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "stream.phase_inverse_six.scale",
+            "peak_Q": 889,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "stream.z",
+            "peak_Q": 889,
+            "helpers": 24
+          }
+        ]
+      },
+      "retargeted_E852_W876": {
+        "entry_Q": 852,
+        "width_cap": 876,
+        "peak_Q": 876,
+        "stage_peak_Q": {
+          "converter": 876,
+          "chien": 876,
+          "converter_return": 876
+        },
+        "static_T": {
+          "converter": 41921,
+          "chien": 44286,
+          "converter_return": 47038
+        },
+        "unconditional_T": {
+          "converter": 41921,
+          "chien": 0,
+          "converter_return": 45416
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 1622
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2312,
+          "scalar_c": 6048,
+          "lower": 5240,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2094,
+          "source_ratio_retire": 891,
+          "upper": 3997,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2079
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6480,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4456,
+          "scalar_c": 6048,
+          "ratio": 2312,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4120,
+          "single_return": 2536,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 88959,
+        "s3_chien_static_T": 133245,
+        "converter_return_expected_saving_exact": "19037062120823345643595/590295810358705651712",
+        "converter_return_expected_saving_float": 32.2500376705284,
+        "converter_return_expected_charged_float": 47005.74996232947,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:fresh57": 1,
+          "converter:inv12_orig": 24,
+          "converter:narrow19": 24,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_orig": 24,
+          "converter_return:narrow19": 49,
+          "converter_return:pairsign_tight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "chien",
+            "site": "zero_mask_scan.ladder10",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "adjoint_consume.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "consume_halves24.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "direct_cross.temp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "emit_prefix24.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "fresh17.spare",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "fused0.t1",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "fused0.t2",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "inv12_orig.tmp6",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "jet_macros.joint.t",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "kernel19.narrow19",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "mul_keep.tmp12",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "adjoint_consume.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "consume_halves24.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "direct_cross.temp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "emit_prefix24.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "fresh17.spare",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "inv12_orig.tmp6",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "kernel19.narrow19",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "mul_keep.tmp12",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "narrow19_direct_phase6",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.adj_tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.half_tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.phase_inverse_six.scale",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.temp6",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "stream.phase_inverse_six.scale",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "stream.z",
+            "peak_Q": 876,
+            "helpers": 24
+          }
+        ]
+      },
+      "retargeted_E852_W876_pre_jet": {
+        "entry_Q": 852,
+        "width_cap": 876,
+        "peak_Q": 876,
+        "stage_peak_Q": {
+          "converter": 876,
+          "chien": 876,
+          "converter_return": 876
+        },
+        "static_T": {
+          "converter": 42194,
+          "chien": 44286,
+          "converter_return": 47038
+        },
+        "unconditional_T": {
+          "converter": 42194,
+          "chien": 0,
+          "converter_return": 45416
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 1622
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2312,
+          "scalar_c": 6048,
+          "lower": 5240,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2094,
+          "source_ratio_retire": 891,
+          "upper": 3997,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2352
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6480,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4456,
+          "scalar_c": 6048,
+          "ratio": 2312,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4120,
+          "single_return": 2536,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 89232,
+        "s3_chien_static_T": 133518,
+        "converter_return_expected_saving_exact": "19037062120823345643595/590295810358705651712",
+        "converter_return_expected_saving_float": 32.2500376705284,
+        "converter_return_expected_charged_float": 47005.74996232947,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:fresh57": 1,
+          "converter:inv12_orig": 24,
+          "converter:narrow19": 24,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_orig": 24,
+          "converter_return:narrow19": 49,
+          "converter_return:pairsign_tight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "chien",
+            "site": "zero_mask_scan.ladder10",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "adjoint_consume.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "consume_halves24.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "direct_cross.temp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "emit_prefix24.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "fresh17.spare",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "fused0.t1",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "fused0.t2",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "inv12_orig.tmp6",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "jet_prefix.temp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "kernel19.narrow19",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter",
+            "site": "mul_keep.tmp12",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "adjoint_consume.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "consume_halves24.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "direct_cross.temp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "emit_prefix24.tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "fresh17.spare",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "inv12_orig.tmp6",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "kernel19.narrow19",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "mul_keep.tmp12",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "narrow19_direct_phase6",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.adj_tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.half_tmp",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.phase_inverse_six.scale",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "npclose.temp6",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "stream.phase_inverse_six.scale",
+            "peak_Q": 876,
+            "helpers": 24
+          },
+          {
+            "stage": "converter_return",
+            "site": "stream.z",
+            "peak_Q": 876,
+            "helpers": 24
+          }
+        ]
+      },
+      "unmodified_dispatch_E852_W889": {
+        "entry_Q": 852,
+        "width_cap": 889,
+        "peak_Q": 886,
+        "stage_peak_Q": {
+          "converter": 886,
+          "chien": 876,
+          "converter_return": 886
+        },
+        "static_T": {
+          "converter": 41753,
+          "chien": 44286,
+          "converter_return": 46822
+        },
+        "unconditional_T": {
+          "converter": 41753,
+          "chien": 0,
+          "converter_return": 46400
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 422
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2256,
+          "scalar_c": 6048,
+          "lower": 5184,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2087,
+          "source_ratio_retire": 891,
+          "upper": 3948,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2079
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6408,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4400,
+          "scalar_c": 6048,
+          "ratio": 2256,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4104,
+          "single_return": 2520,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 88575,
+        "s3_chien_static_T": 132861,
+        "converter_return_expected_saving_exact": "2216203255835/68719476736",
+        "converter_return_expected_saving_float": 32.250001907741535,
+        "converter_return_expected_charged_float": 46789.74999809226,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:deferred17": 24,
+          "converter:fresh57": 1,
+          "converter:inv12_wide61": 24,
+          "converter_return:deferred17": 48,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_wide61": 24,
+          "converter_return:narrow19": 1,
+          "converter_return:pairsign_nontight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "converter",
+            "site": "reduced17.deferred17",
+            "peak_Q": 886,
+            "helpers": 34
+          },
+          {
+            "stage": "converter_return",
+            "site": "reduced17.deferred17",
+            "peak_Q": 886,
+            "helpers": 34
+          }
+        ]
+      },
+      "ablation_only_WIDTH876_E852": {
+        "entry_Q": 852,
+        "width_cap": 876,
+        "peak_Q": 881,
+        "stage_peak_Q": {
+          "converter": 881,
+          "chien": 876,
+          "converter_return": 881
+        },
+        "static_T": {
+          "converter": 41873,
+          "chien": 44286,
+          "converter_return": 46942
+        },
+        "unconditional_T": {
+          "converter": 41873,
+          "chien": 0,
+          "converter_return": 46520
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 422
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2296,
+          "scalar_c": 6048,
+          "lower": 5224,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2092,
+          "source_ratio_retire": 891,
+          "upper": 3983,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2079
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6448,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4440,
+          "scalar_c": 6048,
+          "ratio": 2296,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4104,
+          "single_return": 2520,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 88815,
+        "s3_chien_static_T": 133101,
+        "converter_return_expected_saving_exact": "2216203255835/68719476736",
+        "converter_return_expected_saving_float": 32.250001907741535,
+        "converter_return_expected_charged_float": 46909.74999809226,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:deferred17": 24,
+          "converter:fresh57": 1,
+          "converter:inv12_orig": 24,
+          "converter_return:deferred17": 48,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_orig": 24,
+          "converter_return:narrow19": 1,
+          "converter_return:pairsign_nontight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "converter",
+            "site": "reduced17.deferred17",
+            "peak_Q": 881,
+            "helpers": 29
+          },
+          {
+            "stage": "converter_return",
+            "site": "reduced17.deferred17",
+            "peak_Q": 881,
+            "helpers": 29
+          }
+        ]
+      },
+      "ablation_only_pairsign889_E852": {
+        "entry_Q": 852,
+        "width_cap": 876,
+        "peak_Q": 877,
+        "stage_peak_Q": {
+          "converter": 876,
+          "chien": 876,
+          "converter_return": 877
+        },
+        "static_T": {
+          "converter": 41921,
+          "chien": 44286,
+          "converter_return": 47038
+        },
+        "unconditional_T": {
+          "converter": 41921,
+          "chien": 0,
+          "converter_return": 46616
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 422
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2312,
+          "scalar_c": 6048,
+          "lower": 5240,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2094,
+          "source_ratio_retire": 891,
+          "upper": 3997,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2079
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6480,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4456,
+          "scalar_c": 6048,
+          "ratio": 2312,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4120,
+          "single_return": 2536,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 88959,
+        "s3_chien_static_T": 133245,
+        "converter_return_expected_saving_exact": "2216203255835/68719476736",
+        "converter_return_expected_saving_float": 32.250001907741535,
+        "converter_return_expected_charged_float": 47005.74999809226,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:fresh57": 1,
+          "converter:inv12_orig": 24,
+          "converter:narrow19": 24,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_orig": 24,
+          "converter_return:narrow19": 49,
+          "converter_return:pairsign_nontight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "converter_return",
+            "site": "stream.pairsign_nontight_tmp",
+            "peak_Q": 877,
+            "helpers": 25
+          }
+        ]
+      },
+      "regime_E852_W877_lift64": {
+        "entry_Q": 852,
+        "width_cap": 877,
+        "peak_Q": 877,
+        "stage_peak_Q": {
+          "converter": 877,
+          "chien": 876,
+          "converter_return": 877
+        },
+        "static_T": {
+          "converter": 41897,
+          "chien": 44286,
+          "converter_return": 47014
+        },
+        "unconditional_T": {
+          "converter": 41897,
+          "chien": 0,
+          "converter_return": 45392
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 1622
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2304,
+          "scalar_c": 6048,
+          "lower": 5232,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2093,
+          "source_ratio_retire": 891,
+          "upper": 3990,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2079
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6472,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4448,
+          "scalar_c": 6048,
+          "ratio": 2304,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4120,
+          "single_return": 2536,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 88911,
+        "s3_chien_static_T": 133197,
+        "converter_return_expected_saving_exact": "19037062120823345643595/590295810358705651712",
+        "converter_return_expected_saving_float": 32.2500376705284,
+        "converter_return_expected_charged_float": 46981.74996232947,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:fresh57": 1,
+          "converter:inv12_lift64": 24,
+          "converter:narrow19": 24,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_lift64": 24,
+          "converter_return:narrow19": 49,
+          "converter_return:pairsign_tight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "converter",
+            "site": "lift64.narrow19",
+            "peak_Q": 877,
+            "helpers": 25
+          },
+          {
+            "stage": "converter_return",
+            "site": "lift64.narrow19",
+            "peak_Q": 877,
+            "helpers": 25
+          }
+        ]
+      },
+      "regime_E852_W880_eq_miss_lift64": {
+        "entry_Q": 852,
+        "width_cap": 880,
+        "peak_Q": 880,
+        "stage_peak_Q": {
+          "converter": 880,
+          "chien": 876,
+          "converter_return": 880
+        },
+        "static_T": {
+          "converter": 41921,
+          "chien": 44286,
+          "converter_return": 47038
+        },
+        "unconditional_T": {
+          "converter": 41921,
+          "chien": 0,
+          "converter_return": 46616
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 422
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2312,
+          "scalar_c": 6048,
+          "lower": 5240,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2094,
+          "source_ratio_retire": 891,
+          "upper": 3997,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2079
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6480,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4456,
+          "scalar_c": 6048,
+          "ratio": 2312,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4120,
+          "single_return": 2536,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 88959,
+        "s3_chien_static_T": 133245,
+        "converter_return_expected_saving_exact": "2216203255835/68719476736",
+        "converter_return_expected_saving_float": 32.250001907741535,
+        "converter_return_expected_charged_float": 47005.74999809226,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:deferred19": 24,
+          "converter:fresh57": 1,
+          "converter:inv12_orig": 24,
+          "converter_return:deferred19": 48,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_orig": 24,
+          "converter_return:narrow19": 1,
+          "converter_return:pairsign_nontight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "converter",
+            "site": "compact19.deferred19",
+            "peak_Q": 880,
+            "helpers": 28
+          },
+          {
+            "stage": "converter_return",
+            "site": "compact19.deferred19",
+            "peak_Q": 880,
+            "helpers": 28
+          }
+        ]
+      },
+      "regime_E852_W881_lift64_plus_d17": {
+        "entry_Q": 852,
+        "width_cap": 881,
+        "peak_Q": 881,
+        "stage_peak_Q": {
+          "converter": 877,
+          "chien": 876,
+          "converter_return": 881
+        },
+        "static_T": {
+          "converter": 41897,
+          "chien": 44286,
+          "converter_return": 46966
+        },
+        "unconditional_T": {
+          "converter": 41897,
+          "chien": 0,
+          "converter_return": 45344
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 1622
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2304,
+          "scalar_c": 6048,
+          "lower": 5232,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2093,
+          "source_ratio_retire": 891,
+          "upper": 3990,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2079
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6456,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4448,
+          "scalar_c": 6048,
+          "ratio": 2304,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4104,
+          "single_return": 2520,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 88863,
+        "s3_chien_static_T": 133149,
+        "converter_return_expected_saving_exact": "19037062120823345643595/590295810358705651712",
+        "converter_return_expected_saving_float": 32.2500376705284,
+        "converter_return_expected_charged_float": 46933.74996232947,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:fresh57": 1,
+          "converter:inv12_lift64": 24,
+          "converter:narrow19": 24,
+          "converter_return:deferred17": 24,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_lift64": 24,
+          "converter_return:narrow19": 25,
+          "converter_return:pairsign_tight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "converter_return",
+            "site": "reduced17.deferred17",
+            "peak_Q": 881,
+            "helpers": 29
+          }
+        ]
+      },
+      "regime_E852_W882_wide61": {
+        "entry_Q": 852,
+        "width_cap": 882,
+        "peak_Q": 882,
+        "stage_peak_Q": {
+          "converter": 882,
+          "chien": 876,
+          "converter_return": 882
+        },
+        "static_T": {
+          "converter": 41801,
+          "chien": 44286,
+          "converter_return": 46870
+        },
+        "unconditional_T": {
+          "converter": 41801,
+          "chien": 0,
+          "converter_return": 45248
+        },
+        "conditional_T": {
+          "converter": 0,
+          "chien": 44286,
+          "converter_return": 1622
+        },
+        "converter_buckets": {
+          "outer": 183,
+          "border": 1971,
+          "ratio": 2272,
+          "scalar_c": 6048,
+          "lower": 5200,
+          "three_rows": 5520,
+          "scalar_payload": 1344,
+          "scalar_e": 3276,
+          "centre": 2089,
+          "source_ratio_retire": 891,
+          "upper": 3962,
+          "direct_cross": 6600,
+          "cell0": 366,
+          "hermite_after_jets": 2079
+        },
+        "converter_return_buckets": {
+          "hermite_after_jets": 6424,
+          "outer": 269,
+          "border": 1971,
+          "upper": 4416,
+          "scalar_c": 6048,
+          "ratio": 2272,
+          "direct_cross": 6600,
+          "scalar_e": 3276,
+          "centre": 2106,
+          "scalar_payload": 1344,
+          "lower": 4104,
+          "single_return": 2520,
+          "three_rows": 5520
+        },
+        "s3_pair_static_T": 88671,
+        "s3_chien_static_T": 132957,
+        "converter_return_expected_saving_exact": "19037062120823345643595/590295810358705651712",
+        "converter_return_expected_saving_float": 32.2500376705284,
+        "converter_return_expected_charged_float": 46837.74996232947,
+        "masks_pending_before_scan": 2484,
+        "masks_breakdown_before_scan": {
+          "scalar_debt_s": 12,
+          "record_border": 24,
+          "record_q": 12,
+          "record_core_leaf": 36,
+          "record_core_lower_8_levels": 768,
+          "record_core_post_q_8_levels": 288,
+          "record_core_post_r_level0": 36,
+          "record_core_post_r_levels1to7": 168,
+          "record_core_up_levels1to7": 756,
+          "record_final_cell0_fused0": 48,
+          "record_final_cells1to7": 336
+        },
+        "masks_pending_after_return": 0,
+        "dispatch_counts": {
+          "charge_paid_on_reappearance": 1,
+          "converter:fresh57": 1,
+          "converter:inv12_wide61": 24,
+          "converter:narrow19": 24,
+          "converter_return:deferred17": 24,
+          "converter_return:fresh57": 1,
+          "converter_return:inv12_wide61": 24,
+          "converter_return:narrow19": 25,
+          "converter_return:pairsign_tight": 1200,
+          "converter_return:quotient59": 1,
+          "converter_return:return_pass.stream": 16,
+          "scalar_prefix": 3,
+          "scalar_return": 2
+        },
+        "peak_witness_sites": [
+          {
+            "stage": "converter",
+            "site": "inv12_wide61.target",
+            "peak_Q": 882,
+            "helpers": 30
+          },
+          {
+            "stage": "converter_return",
+            "site": "inv12_wide61.target",
+            "peak_Q": 882,
+            "helpers": 30
+          }
+        ]
+      },
+      "converter_return_charge_reconciliation": {
+        "static_T": 47038,
+        "exact_expected_saving_fraction": "19037062120823345643595/590295810358705651712",
+        "exact_expected_saving_T": 32.2500376705284,
+        "exact_expected_charged_T": 47005.74996232947,
+        "archived_76_replay_307200_mean_T": 47005.76374348958,
+        "single_shot_std_T": 9.529354319679797,
+        "mean_307200_std_T": 0.017193047755220167,
+        "z_score_replay_vs_theory": 0.8015542273321188,
+        "components": {
+          "npclose_8x_phase_inv6": "8 * 4/64 = 0.500000 T",
+          "stream_16x_tail": "16 * 19/64 = 4.750000 T",
+          "multi_qphase_1x_exclusive": "27 + 32/2^24 + 27/2^36 = 27.0000019073 T",
+          "pairsign_tight_1200x": "600/2^24 + 600/2^72 = 0.0000357628 T"
+        }
+      },
+      "negative_controls": {
+        "leaf_schedule_865_assert_crash_caught": true,
+        "unpaid_mask_debt_caught": true,
+        "pairsign_literal_889_overflow_877_caught": true,
+        "inverse20_literal_889_overflow_881_caught": true,
+        "stack_core_WIDTH_889_overflow_886_caught": true
+      }
+    },
+    "r24_neon_compat_assumption_audit": {
+      "r24_claimed_peak_Q_with_852_live": 876,
+      "r24_claimed_converter_fwd_static": 41921,
+      "algebraically_true_after_retargeting": true,
+      "true_for_unmodified_76_source": false,
+      "corrections_required": [
+        "Fix leaf_schedule.py:12,46,56 hard assert ==865 (otherwise AssertionError crash).",
+        "Retarget stack_core.py WIDTH=876, inverse20.py:59 literal 889 -> WIDTH, and return_pass.py:37 literal 889 -> WIDTH (otherwise overflows to 886 Q / 881 Q / 877 Q).",
+        "Inline jet_macros.joint into final_cells_fused0 for i=1..7 (otherwise raw Python emission costs 42,194 T instead of 41,921 T, missing -273 T from apply_jet.py).",
+        "Explicitly account for the 2,484 diagonal classical HMR mask bits carried by S3 forward across Chien (0 unresolved signs only AFTER S3 return, NOT before Chien)."
+      ]
+    },
+    "known_vs_requires_execution": {
+      "known_by_source_and_static_proof": [
+        "The 13 extra live qubits at #76 S3 entry (865 - 852) are exactly carry[12:] (12 Q) and key['gauge'].flag (1 Q); neither S3 nor Chien reads, writes, or entangles them, so they are 100% removable algebraically.",
+        "Every operation in #76 S3 forward, Chien, and S3 return fits in at most +24 helpers above live entry E, giving an exact tight symbolic peak of E+24 = 876 Q across all 6 subsystems (GF(2^24) temporaries, fresh57+mul_keep, 48 inverse_twelve_deferred via orig+narrow19, 16 return_pass.stream via tight _selected_parity_ccz, leaf_div reverse phase6.phase, and Chien acc14+ladder10).",
+        "876 Q is NOT realized automatically by unmodified #76 Python source at E=852: leaf_schedule.py:12,46,56 hard-crashes (assert ==865); stack_core.py WIDTH=889 overflows to 886 Q (+10 Q, saving 336 T); inverse20.py:59 literal 889 overflows to 881 Q (+5 Q); return_pass.py:37 literal 889 overflows to 877 Q (+1 Q). Retargeting all 4 sites to W=876 recovers the exact #76 algebra at exactly 876 Q.",
+        "Postpass correction: of #76's 317 total postpass T savings (326,113 -> 325,796), exactly 273 T are in converter (apply_jet.py replacing Hermite cells i=1..7 with jet_macros.joint, 7*(336-297)=273 T), 0 T in chien, and 0 T in converter_return (local_lower.py ran only on terminal_return; cache11.py ran only on extract/extract_return). Raw Python emission of converter without jet_macros.joint is 42,194 T (+273 T), while inlining jet_macros.joint achieves 41,921 T at identical peak 876 Q.",
+        "HMR sign-debt status: #76 S3 forward does NOT leave zero unresolved signs before the scan; it deliberately carries 2,484 classical HMR mask bits across Chien (12 in stack_core.debt[s] + 24 border + 12 q + 36 leaf + 2,016 fwalk levels 0..7 + 384 final cells 0..7). Every bit is a diagonal phase in (D, K) that commutes past diagonal Chien and is 100% settled during S3 return, leaving exactly 0 unresolved signs after return.",
+        "Exact S3 static/charged accounting at E=852, W=876: converter = 41,921 static / 41,921.0 charged (0 conditional T); converter_return = 47,038 static / 47,005.749962 exact analytical expected charged T (saving 32.250038 T via 8 npclose + 16 stream + 1 multi_qphase + 1,200 tight pairsign; matches #76 307,200-shot replay 47,005.763743 within 0.80 sigma); Chien = 44,286 static (44,027 all-active), law 11*(4026-|Z|)-259+rank(H[:,Z])."
+      ],
+      "requires_later_execution": [
+        "Physical value and phase simulation of the retargeted 876-Q S3+Chien circuit on >=100k real w_k^2 inputs in the reversed z=1/x orientation with the R28 squarefree-padded (H_h F, H_h P*) and (H_h F, H_h A*) inputs (owned by chair).",
+        "Empirical measurement of inherited #76 S3 regular-path singularities (16 unguarded GF(2^24) pivot divisions s3_div1_i/s3_div2_i) under reversed orientation and the R28 squarefree padding family across official/native shot counts.",
+        "Realized finite-sample charged T of Chien (dependent on final lowered KMB SHA-256 draw) and converter_return under the new circuit digest, plus classical bit-index ceiling check (highest_index < 699,050).",
+        "Full upstream integration (raw moments -> D*,N* -> R28 adapter -> S3 -> Chien -> return) at global Q<=876 or Q<=880, verifying total T, zero errors, and whether any S3-side postpass (retain/andmerge/rankmerge/cache11) extracts additional savings without exceeding width cap."
+      ]
+    }
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "official_run": false,
+    "upload": false,
+    "economics": {
+      "R0": 1.1912604648115832,
+      "s3_chien_regimes_at_E852": {
+        "876": {
+          "s3_peak_Q": 876,
+          "static_T": 133245,
+          "expected_charged_T": 132891.7903692305,
+          "replay_ref_charged_T": 132891.8041503906,
+          "delta_T_vs_76_S3": 0,
+          "note": "Exact #76 algebra (inlined jet_macros.joint, retargeted WIDTH=876, tight pairsign)."
+        },
+        "876_pre_jet": {
+          "s3_peak_Q": 876,
+          "static_T": 133518,
+          "expected_charged_T": 133164.7903692305,
+          "replay_ref_charged_T": 133164.8041503906,
+          "delta_T_vs_76_S3": 273,
+          "note": "Without apply_jet.py / inlined jet_macros.joint (+273 T penalty)."
+        },
+        "877": {
+          "s3_peak_Q": 877,
+          "static_T": 133197,
+          "expected_charged_T": 132843.7903692305,
+          "replay_ref_charged_T": 132843.8041503906,
+          "delta_T_vs_76_S3": -48,
+          "note": "Enables lift64.inverse12 on 48 S3 sites (+1 Q -> 877 Q, free if global Q>=880)."
+        },
+        "882": {
+          "s3_peak_Q": 882,
+          "static_T": 132957,
+          "expected_charged_T": 132603.7903692305,
+          "replay_ref_charged_T": 132603.8041503906,
+          "delta_T_vs_76_S3": -288,
+          "note": "inv12_wide61+narrow19 (48 sites, -240 T) + direct deferred17 (24 sites, -48 T) at 882 Q."
+        },
+        "886": {
+          "s3_peak_Q": 886,
+          "static_T": 132861,
+          "expected_charged_T": 132507.79040499328,
+          "replay_ref_charged_T": 132507.8041503906,
+          "delta_T_vs_76_S3": -384,
+          "note": "Unmodified #76 W=889 dispatchers at E=852 (inv12_wide61+deferred17 at 886 Q)."
+        }
+      },
+      "global_zero_error_budgets": {
+        "876": {
+          "global_Q": 876,
+          "best_fitting_S3_regime": "876",
+          "s3_chien_charged_T": 132891.7903692305,
+          "one_qubit_equiv_T_at_285B": 711.7964347524892,
+          "targets": {
+            "280": {
+              "max_total_T_exclusive": 306297.2447650712,
+              "max_total_T_int": 306297,
+              "remaining_for_upstream_plus_adapter_T": 173405.4543958407,
+              "remaining_for_upstream_plus_adapter_int": 173405
+            },
+            "285": {
+              "max_total_T_exclusive": 311766.8384215903,
+              "max_total_T_int": 311766,
+              "remaining_for_upstream_plus_adapter_T": 178875.04805235978,
+              "remaining_for_upstream_plus_adapter_int": 178875
+            },
+            "290": {
+              "max_total_T_exclusive": 317236.4320781094,
+              "max_total_T_int": 317236,
+              "remaining_for_upstream_plus_adapter_T": 184344.64170887892,
+              "remaining_for_upstream_plus_adapter_int": 184344
+            }
+          }
+        },
+        "877": {
+          "global_Q": 877,
+          "best_fitting_S3_regime": "877",
+          "s3_chien_charged_T": 132843.7903692305,
+          "one_qubit_equiv_T_at_285B": 709.3643305903057,
+          "targets": {
+            "280": {
+              "max_total_T_exclusive": 305599.1316136061,
+              "max_total_T_int": 305599,
+              "remaining_for_upstream_plus_adapter_T": 172755.34124437562,
+              "remaining_for_upstream_plus_adapter_int": 172755
+            },
+            "285": {
+              "max_total_T_exclusive": 311056.25896384905,
+              "max_total_T_int": 311056,
+              "remaining_for_upstream_plus_adapter_T": 178212.46859461855,
+              "remaining_for_upstream_plus_adapter_int": 178212
+            },
+            "290": {
+              "max_total_T_exclusive": 316513.38631409203,
+              "max_total_T_int": 316513,
+              "remaining_for_upstream_plus_adapter_T": 183669.59594486153,
+              "remaining_for_upstream_plus_adapter_int": 183669
+            }
+          }
+        },
+        "880": {
+          "global_Q": 880,
+          "best_fitting_S3_regime": "877",
+          "s3_chien_charged_T": 132843.7903692305,
+          "one_qubit_equiv_T_at_285B": 702.1341724989618,
+          "targets": {
+            "280": {
+              "max_total_T_exclusive": 303519.0528135863,
+              "max_total_T_int": 303519,
+              "remaining_for_upstream_plus_adapter_T": 170675.26244435582,
+              "remaining_for_upstream_plus_adapter_int": 170675
+            },
+            "285": {
+              "max_total_T_exclusive": 308939.0358995432,
+              "max_total_T_int": 308939,
+              "remaining_for_upstream_plus_adapter_T": 176095.2455303127,
+              "remaining_for_upstream_plus_adapter_int": 176095
+            },
+            "290": {
+              "max_total_T_exclusive": 314359.0189855001,
+              "max_total_T_int": 314359,
+              "remaining_for_upstream_plus_adapter_T": 181515.2286162696,
+              "remaining_for_upstream_plus_adapter_int": 181515
+            }
+          }
+        },
+        "882": {
+          "global_Q": 882,
+          "best_fitting_S3_regime": "882",
+          "s3_chien_charged_T": 132603.7903692305,
+          "one_qubit_equiv_T_at_285B": 697.3685722612028,
+          "targets": {
+            "280": {
+              "max_total_T_exclusive": 302144.10983443266,
+              "max_total_T_int": 302144,
+              "remaining_for_upstream_plus_adapter_T": 169540.31946520216,
+              "remaining_for_upstream_plus_adapter_int": 169540
+            },
+            "285": {
+              "max_total_T_exclusive": 307539.54036719044,
+              "max_total_T_int": 307539,
+              "remaining_for_upstream_plus_adapter_T": 174935.74999795994,
+              "remaining_for_upstream_plus_adapter_int": 174935
+            },
+            "290": {
+              "max_total_T_exclusive": 312934.97089994815,
+              "max_total_T_int": 312934,
+              "remaining_for_upstream_plus_adapter_T": 180331.18053071765,
+              "remaining_for_upstream_plus_adapter_int": 180331
+            }
+          }
+        },
+        "886": {
+          "global_Q": 886,
+          "best_fitting_S3_regime": "886",
+          "s3_chien_charged_T": 132507.79040499328,
+          "one_qubit_equiv_T_at_285B": 687.9659774160492,
+          "targets": {
+            "280": {
+              "max_total_T_exclusive": 299422.1046971465,
+              "max_total_T_int": 299422,
+              "remaining_for_upstream_plus_adapter_T": 166914.31429215323,
+              "remaining_for_upstream_plus_adapter_int": 166914
+            },
+            "285": {
+              "max_total_T_exclusive": 304768.9279953098,
+              "max_total_T_int": 304768,
+              "remaining_for_upstream_plus_adapter_T": 172261.13759031653,
+              "remaining_for_upstream_plus_adapter_int": 172261
+            },
+            "290": {
+              "max_total_T_exclusive": 310115.7512934732,
+              "max_total_T_int": 310115,
+              "remaining_for_upstream_plus_adapter_T": 177607.9608884799,
+              "remaining_for_upstream_plus_adapter_int": 177607
+            }
+          }
+        },
+        "889": {
+          "global_Q": 889,
+          "best_fitting_S3_regime": "886",
+          "s3_chien_charged_T": 132507.79040499328,
+          "one_qubit_equiv_T_at_285B": 681.0246692662338,
+          "targets": {
+            "280": {
+              "max_total_T_exclusive": 297404.6678486858,
+              "max_total_T_int": 297404,
+              "remaining_for_upstream_plus_adapter_T": 164896.87744369253,
+              "remaining_for_upstream_plus_adapter_int": 164896
+            },
+            "285": {
+              "max_total_T_exclusive": 302715.46548884094,
+              "max_total_T_int": 302715,
+              "remaining_for_upstream_plus_adapter_T": 170207.67508384766,
+              "remaining_for_upstream_plus_adapter_int": 170207
+            },
+            "290": {
+              "max_total_T_exclusive": 308026.263128996,
+              "max_total_T_int": 308026,
+              "remaining_for_upstream_plus_adapter_T": 175518.47272400273,
+              "remaining_for_upstream_plus_adapter_int": 175518
+            }
+          }
+        }
+      },
+      "width_vs_T_verdict": {
+        "cap_285B_at_876Q_T": 311766.8384215903,
+        "cap_285B_at_886Q_T": 304768.9279953098,
+        "qubit_penalty_876_to_886_in_T": 6997.910426280461,
+        "s3_wide_T_gain_876_to_886": 384,
+        "net_T_equiv_loss_if_global_peak_rises_876_to_886": 6613.910426280461,
+        "free_gain_at_global_880Q_via_lift64_T": 48,
+        "free_gain_at_global_889Q_via_wide61_T": 384,
+        "delta_vs_R27_combined_scan_at_880Q_before_adapter_T": 55715.2096307695,
+        "domain_caveat": "#76 S3+Chien (~132.9k T before adapter) is ~55.7k T below R27 combined_scan (188,559 T at 880 Q) and ~88.2k T below R24 continuous (221,073 T at 889 Q), BEFORE subtracting the R28 squarefree adapter; however #76 S3 inherits 16 unguarded GF(2^24) pivot divisions whereas R24 continuous is universal."
+      }
+    },
+    "missing": [
+      "Physical value and phase simulation of the retargeted 876-Q S3+Chien circuit on >=100k real w_k^2 inputs in the reversed z=1/x orientation with the R28 squarefree-padded (H_h F, H_h P*) and (H_h F, H_h A*) inputs (owned by chair).",
+      "Empirical measurement of inherited #76 S3 regular-path singularities (16 unguarded GF(2^24) pivot divisions s3_div1_i/s3_div2_i) under reversed orientation and the R28 squarefree padding family across official/native shot counts.",
+      "Realized finite-sample charged T of Chien (dependent on final lowered KMB SHA-256 draw) and converter_return under the new circuit digest, plus classical bit-index ceiling check (highest_index < 699,050).",
+      "Full upstream integration (raw moments -> D*,N* -> R28 adapter -> S3 -> Chien -> return) at global Q<=876 or Q<=880, verifying total T, zero errors, and whether any S3-side postpass (retain/andmerge/rankmerge/cache11) extracts additional savings without exceeding width cap."
+    ]
+  }
+}

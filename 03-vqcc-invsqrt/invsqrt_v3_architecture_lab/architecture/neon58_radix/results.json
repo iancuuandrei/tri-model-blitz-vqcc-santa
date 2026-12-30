@@ -1,0 +1,612 @@
+{
+  "verdict": {
+    "sub_58k_achieved": false,
+    "drop_in_patch_favorable": false,
+    "control_q36_score": 59791.83993347414,
+    "control_q36_toffolis": 1422.0,
+    "toffolis_needed_for_58k_at_q36": 49.77333148539278,
+    "summary": "All three short-odd-divisor radix-4 architectures (Radix-4 SRT q4 in {-2..2}, Biased-Residual Svoboda-Tung K=12/K=11, and Collapsed 2-Digit Non-Restoring q4 in {-3,-1,+1,+3}) are strictly more expensive in BOTH expected Toffolis and peak qubits than two fusion36 radix-2 non-restoring rows (32.0 T in DIV2 at C=7; 36.5 T in BM at C=3). Machine-checked ANF degree (deg(R2[9])=17 => >=16 ANDs forward) proves two radix-2 rows are already at the exact forward Toffoli minimum for exact 2-digit non-restoring collapse, and GF(2) bilinear rank (w+1 ANDs for multiple formation) plus adder width (w+4 ANDs) proves 2w+5 > 2w+2 for all w >= 0 even with a zero-Toffoli SRT selection oracle. Exhaustive pebbling search also confirms fusion36's 10.25 T reverse cost for (L=7, C=3) is globally optimal under pay2 + BST0/CREDIT."
+  },
+  "baseline_two_radix2_rows": {
+    "DIV2_C7": {
+      "C_avail": 7,
+      "peak_qubits": 26,
+      "fwd_T": 16.0,
+      "rev_T": 16.0,
+      "total_T": 32.0
+    },
+    "BM_C3": {
+      "C_avail": 3,
+      "peak_qubits": 22,
+      "fwd_T": 16.0,
+      "rev_T": 20.5,
+      "total_T": 36.5
+    }
+  },
+  "radix4_srt": {
+    "pd_exhaustive": {
+      "total_pairs_checked": 261800,
+      "max_abs_R_in": 1360,
+      "R_in_signed_bits_needed": 12,
+      "max_abs_R_after": 338,
+      "R_after_signed_bits_needed": 10,
+      "q4_mod4_collisions_at_d385": 388,
+      "q4_mod4_counterexample": [
+        385,
+        [
+          -964,
+          -2,
+          -194
+        ],
+        [
+          576,
+          2,
+          -194
+        ]
+      ]
+    },
+    "gate_level_step": {
+      "width_cap": 48,
+      "peak_qubits": 43,
+      "extra_ancillas_beyond_22": 21,
+      "select_fwd_T": 14.0,
+      "karatsuba_mult_fwd_T": 11.0,
+      "karatsuba_erase_fwd_T": 0.0,
+      "adder_12b_fwd_T": 11.0,
+      "adder_12b_rev_T": 11.0,
+      "step_fwd_total_T": 36.0,
+      "step_rev_mirrored_T": 34.0,
+      "step_rev_hmr_opt_T": 26.5,
+      "step_total_mirrored_T": 70.0,
+      "step_total_hmr_opt_T": 62.5,
+      "samples_verified": 4096,
+      "fwd_errors": 0,
+      "rev_state_errors": 0,
+      "rev_phase_errors": 0
+    },
+    "multistep_conversion": {
+      "n_steps": 6,
+      "quotient_bits": 12,
+      "verified_exact_identity": true,
+      "max_abs_final_rem_ratio": 0.6504065040650406,
+      "Q_pos_minus_Q_neg_adder_fwd_T": 11,
+      "extra_qubits_for_3bit_digits": 6
+    }
+  },
+  "svoboda_tung": {
+    "exhaustive_k12": {
+      "top_bits_for_M": 4,
+      "M_range": [
+        8,
+        16
+      ],
+      "max_abs_eps": 248,
+      "eps_mag_bits": 8,
+      "worst_abs_R_after": 2540,
+      "R_tilde_bits": 13,
+      "R_tilde_in_bits": 15,
+      "pairs_checked": 1310208,
+      "violations": 0
+    },
+    "gate_level_k12_step": {
+      "width_cap": 56,
+      "peak_qubits": 50,
+      "decode_fwd_T": 2.0,
+      "karatsuba_2x8_mult_fwd_T": 12.0,
+      "bias_plus512_fwd_T": 2.0,
+      "bias_plus512_rev_T": 2.0,
+      "adder_13b_fwd_T": 12.0,
+      "adder_13b_rev_T": 12.0,
+      "step_fwd_total_T": 28.0,
+      "step_rev_total_T": 28.0,
+      "step_total_T": 56.0,
+      "samples_verified": 4096,
+      "fwd_errors": 0,
+      "rev_state_errors": 0,
+      "rev_phase_errors": 0
+    },
+    "overhead_and_k11": {
+      "K11_sparse_buckets": [
+        {
+          "v_top2": 0,
+          "M": 7,
+          "max_abs_eps": 249,
+          "delta": 0.12158203125
+        },
+        {
+          "v_top2": 1,
+          "M": 6,
+          "max_abs_eps": 250,
+          "delta": 0.1220703125
+        },
+        {
+          "v_top2": 2,
+          "M": 5,
+          "max_abs_eps": 187,
+          "delta": 0.09130859375
+        },
+        {
+          "v_top2": 3,
+          "M": 4,
+          "max_abs_eps": 252,
+          "delta": 0.123046875
+        }
+      ],
+      "K11_note": "M in {4,5,6,7} has CSD weight <= 2 (1 add for M*d and 1 add for M*N), BUT requires q4 in {-3,-2,-1,0,+1,+2,+3} (needs 3*eps multiple AND 3 magnitudes {1,2,3} -> even larger multiple cost > 25 T/step!).",
+      "K12_prescale_est_fwd_T": {
+        "M_of_v": 6,
+        "eps_M_times_d": 36,
+        "prescale_N_18b": 70,
+        "total_overhead_both_ways_est": 224
+      },
+      "K12_extra_qubits_est": {
+        "eps_register": 9,
+        "wider_residual_vs_10b": 5,
+        "3bit_digits_6steps": 6,
+        "total_extra_qubits": 20
+      }
+    }
+  },
+  "collapsed_non_restoring": {
+    "gate_level_step": {
+      "width_cap": 56,
+      "peak_qubits": 46,
+      "precompute_3d_once_T": 8.0,
+      "precompute_diff_extra_qubits": 9,
+      "select_s2_fwd_T": 8.0,
+      "select_s2_rev_hmr_T": 3.5,
+      "mux_M_fwd_T": 9.0,
+      "adder_11b_fwd_T": 9.0,
+      "adder_11b_rev_T": 9.0,
+      "step_fwd_total_T": 26.0,
+      "step_rev_total_T": 21.5,
+      "step_total_T": 47.5,
+      "conversion_cost_T": 0.0,
+      "samples_verified": 4096,
+      "fwd_errors": 0,
+      "rev_state_errors": 0,
+      "rev_phase_errors": 0
+    },
+    "algebraic_bounds": {
+      "subcube_17b_legal_all_d": {
+        "deg_s2": 9,
+        "min_ANDs_for_s2_from_degree": 8,
+        "deg_R2_bits_0_to_9": [
+          1,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "max_deg_R2": 17,
+        "min_ANDs_for_R2_from_degree": 16
+      },
+      "subcube_18b_with_s1_legal_all_d": {
+        "deg_s2": 9,
+        "deg_R2_bits_0_to_9": [
+          1,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "max_deg_R2": 17,
+        "min_ANDs_for_R2_from_degree": 16
+      },
+      "gf2_nonlinear_rank_multiple_formation": {
+        "SRT_e1d_plus_e2_2d_min_ANDs": 8,
+        "NR_m_select_d_vs_3d_min_ANDs": 7,
+        "SvobodaTung_K12_e1eps_plus_e2_2eps_min_ANDs": 9
+      }
+    },
+    "hmr_debt_incompatibility": {
+      "witness_d": 341,
+      "witness_R": 1000,
+      "row1_carries_c2_c8": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "row2_carries_c2_c8": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "collapsed_carries_c2_c9": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "forward_hmr_debts_2xR2": 14,
+      "repayable_by_collapsed_reverse": false
+    }
+  },
+  "pebbling_and_widths": {
+    "nw_plan_matrix": {
+      "L=5": {
+        "2": {
+          "plan_static": 9.5,
+          "actual_with_pay2_credit": 8.625
+        },
+        "3": {
+          "plan_static": 7.0,
+          "actual_with_pay2_credit": 7.0
+        },
+        "4": {
+          "plan_static": 6.5,
+          "actual_with_pay2_credit": 6.5
+        },
+        "5": {
+          "plan_static": 6.0,
+          "actual_with_pay2_credit": 6.0
+        },
+        "6": {
+          "plan_static": 6.0,
+          "actual_with_pay2_credit": 6.0
+        },
+        "7": {
+          "plan_static": 6.0,
+          "actual_with_pay2_credit": 6.0
+        }
+      },
+      "L=6": {
+        "2": null,
+        "3": {
+          "plan_static": 8.5,
+          "actual_with_pay2_credit": 8.5
+        },
+        "4": {
+          "plan_static": 8.0,
+          "actual_with_pay2_credit": 8.0
+        },
+        "5": {
+          "plan_static": 7.5,
+          "actual_with_pay2_credit": 7.5
+        },
+        "6": {
+          "plan_static": 7.0,
+          "actual_with_pay2_credit": 7.0
+        },
+        "7": {
+          "plan_static": 7.0,
+          "actual_with_pay2_credit": 7.0
+        }
+      },
+      "L=7": {
+        "2": null,
+        "3": {
+          "plan_static": 10.5,
+          "actual_with_pay2_credit": 10.25
+        },
+        "4": {
+          "plan_static": 9.5,
+          "actual_with_pay2_credit": 9.5
+        },
+        "5": {
+          "plan_static": 9.0,
+          "actual_with_pay2_credit": 9.0
+        },
+        "6": {
+          "plan_static": 8.5,
+          "actual_with_pay2_credit": 8.5
+        },
+        "7": {
+          "plan_static": 8.0,
+          "actual_with_pay2_credit": 8.0
+        }
+      },
+      "L=8": {
+        "2": null,
+        "3": {
+          "plan_static": 12.5,
+          "actual_with_pay2_credit": 12.0
+        },
+        "4": {
+          "plan_static": 11.0,
+          "actual_with_pay2_credit": 11.0
+        },
+        "5": {
+          "plan_static": 10.5,
+          "actual_with_pay2_credit": 10.5
+        },
+        "6": {
+          "plan_static": 10.0,
+          "actual_with_pay2_credit": 10.0
+        },
+        "7": {
+          "plan_static": 9.5,
+          "actual_with_pay2_credit": 9.5
+        }
+      },
+      "L=9": {
+        "2": null,
+        "3": {
+          "plan_static": 15.0,
+          "actual_with_pay2_credit": 14.25
+        },
+        "4": {
+          "plan_static": 12.5,
+          "actual_with_pay2_credit": 12.5
+        },
+        "5": {
+          "plan_static": 12.0,
+          "actual_with_pay2_credit": 12.0
+        },
+        "6": {
+          "plan_static": 11.5,
+          "actual_with_pay2_credit": 11.5
+        },
+        "7": {
+          "plan_static": 11.0,
+          "actual_with_pay2_credit": 11.0
+        }
+      },
+      "L=10": {
+        "2": null,
+        "3": {
+          "plan_static": 18.0,
+          "actual_with_pay2_credit": 16.625
+        },
+        "4": {
+          "plan_static": 14.0,
+          "actual_with_pay2_credit": 14.0
+        },
+        "5": {
+          "plan_static": 13.5,
+          "actual_with_pay2_credit": 13.5
+        },
+        "6": {
+          "plan_static": 13.0,
+          "actual_with_pay2_credit": 13.0
+        },
+        "7": {
+          "plan_static": 12.5,
+          "actual_with_pay2_credit": 12.5
+        }
+      },
+      "L=11": {
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": {
+          "plan_static": 15.0,
+          "actual_with_pay2_credit": 15.0
+        },
+        "6": {
+          "plan_static": 14.5,
+          "actual_with_pay2_credit": 14.5
+        },
+        "7": {
+          "plan_static": 14.0,
+          "actual_with_pay2_credit": 14.0
+        }
+      },
+      "L=12": {
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": {
+          "plan_static": 16.5,
+          "actual_with_pay2_credit": 16.5
+        },
+        "6": {
+          "plan_static": 16.0,
+          "actual_with_pay2_credit": 16.0
+        },
+        "7": {
+          "plan_static": 15.5,
+          "actual_with_pay2_credit": 15.5
+        }
+      }
+    },
+    "exact_pebbling_L7_C3": {
+      "L": 7,
+      "C": 3,
+      "optimal_expected_T": 10.25,
+      "fusion36_current_T": 10.25,
+      "optimal_path": [
+        [
+          "place",
+          1
+        ],
+        [
+          "place",
+          2
+        ],
+        [
+          "remove",
+          1,
+          0.0
+        ],
+        [
+          "place",
+          3
+        ],
+        [
+          "place",
+          4
+        ],
+        [
+          "remove",
+          3,
+          0.0
+        ],
+        [
+          "ghost",
+          2,
+          0.0
+        ],
+        [
+          "place",
+          5
+        ],
+        [
+          "place",
+          6
+        ],
+        [
+          "remove",
+          5,
+          0.0
+        ],
+        [
+          "place",
+          7
+        ],
+        [
+          "top"
+        ],
+        [
+          "remove",
+          7,
+          0.0
+        ],
+        [
+          "ghost",
+          6,
+          0.0
+        ],
+        [
+          "ghost",
+          4,
+          0.5
+        ],
+        [
+          "flush0",
+          1.75
+        ]
+      ]
+    }
+  },
+  "crossover_analysis": [
+    {
+      "case": "fusion36 actual (d=257+2v)",
+      "n": 9,
+      "w": 7,
+      "two_r2_fwd_T": 16,
+      "srt_fwd_actual_T": 36,
+      "srt_fwd_magic0sel_LB_T": 19,
+      "srt_beats_r2_actual": false,
+      "srt_beats_r2_even_at_LB": false
+    },
+    {
+      "case": "reciprocal/m5 (d=65+2v, n=7 -> scaled n=9)",
+      "n": 9,
+      "w": 5,
+      "two_r2_fwd_T": 16,
+      "srt_fwd_actual_T": 33,
+      "srt_fwd_magic0sel_LB_T": 17,
+      "srt_beats_r2_actual": false,
+      "srt_beats_r2_even_at_LB": false
+    },
+    {
+      "case": "reciprocal/m5 actual (d=65+2v)",
+      "n": 7,
+      "w": 5,
+      "two_r2_fwd_T": 12,
+      "srt_fwd_actual_T": 31,
+      "srt_fwd_magic0sel_LB_T": 15,
+      "srt_beats_r2_actual": false,
+      "srt_beats_r2_even_at_LB": false
+    },
+    {
+      "case": "wide variable odd divisor",
+      "n": 16,
+      "w": 14,
+      "two_r2_fwd_T": 30,
+      "srt_fwd_actual_T": 53,
+      "srt_fwd_magic0sel_LB_T": 33,
+      "srt_beats_r2_actual": false,
+      "srt_beats_r2_even_at_LB": false
+    },
+    {
+      "case": "16-bit classical CONSTANT odd divisor",
+      "n": 16,
+      "w": 0,
+      "two_r2_fwd_T": 30,
+      "srt_fwd_actual_T": 24,
+      "srt_fwd_magic0sel_LB_T": 18,
+      "srt_beats_r2_actual": true,
+      "srt_beats_r2_even_at_LB": true
+    },
+    {
+      "case": "24-bit classical CONSTANT odd divisor",
+      "n": 24,
+      "w": 0,
+      "two_r2_fwd_T": 46,
+      "srt_fwd_actual_T": 32,
+      "srt_fwd_magic0sel_LB_T": 26,
+      "srt_beats_r2_actual": true,
+      "srt_beats_r2_even_at_LB": true
+    }
+  ],
+  "whole_circuit_comparison": [
+    {
+      "name": "Control fusion36 (radix-2 non-restoring)",
+      "Q": 36,
+      "10_pairs_T": 347.0,
+      "overhead_T": 0.0,
+      "total_T": 1422.0,
+      "score": 59791.83993347414,
+      "delta_vs_58k": 1791.8399334741407
+    },
+    {
+      "name": "Radix-4 SRT (Karatsuba 2x7, ample ancillas, 10 pairs)",
+      "Q": 47,
+      "10_pairs_T": 625.0,
+      "overhead_T": 36.0,
+      "total_T": 1736.0,
+      "score": 92819.56880203569,
+      "score_if_Q36_impossible": 71095.83993347414
+    },
+    {
+      "name": "Radix-4 SRT LOWER BOUND (0-T magic selection, 0-T conv, impossible Q36)",
+      "Q": 36,
+      "10_pairs_T": 440.0,
+      "overhead_T": 0.0,
+      "total_T": 1515.0,
+      "score": 63139.83993347414
+    },
+    {
+      "name": "Svoboda-Tung K=12 biased residual (10 pairs + prescale)",
+      "Q": 54,
+      "10_pairs_T": 560.0,
+      "overhead_T": 260.0,
+      "total_T": 1895.0,
+      "score": 115229.75990021121,
+      "score_if_Q36_impossible": 76819.83993347414
+    },
+    {
+      "name": "Collapsed 2-Digit Non-Restoring (precomputed 3d, 10 pairs)",
+      "Q": 45,
+      "10_pairs_T": 475.0,
+      "overhead_T": 16.0,
+      "total_T": 1566.0,
+      "score": 81219.79991684268,
+      "score_if_Q36_impossible": 64975.83993347414
+    }
+  ]
+}

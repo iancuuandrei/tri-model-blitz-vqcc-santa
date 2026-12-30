@@ -1,0 +1,38 @@
+{
+  "track": "neon_factor",
+  "source_call": "python -I -B ..\\guard.py check.py",
+  "scope": "Global Bezout factorization of the two rank-17 systems on the dual35 interface: exact Frobenius-Hankel-Toeplitz non-Euclidean solver (word-verified on all 103,078 rows), gate-verified <=889-Q reversible global Toeplitz-Bezout shear, and scoped algebraic/space obstructions.",
+  "verified": {
+    "benchmark_rows": 103078,
+    "synthetic_rows": 180,
+    "dual35_hashes_match": true,
+    "rs_splitting_rows": 103078,
+    "frobenius_hankel_exact_rows": 103078,
+    "global_shear_gate_rows_per_rhs": 103078,
+    "global_shear_peak_Q": 877,
+    "global_shear_one_way_T": 15358,
+    "global_shear_round_trip_T": 30716,
+    "non_hankel_weighted_rows": 90078,
+    "non_squarefree_B_weighted_rows": 30,
+    "failed": 0
+  },
+  "projected": {
+    "global_shear_one_way_T": 15358,
+    "global_shear_round_trip_T": 30716,
+    "r_determinant_min_ancilla_Q": 204,
+    "frobenius_S_min_extra_Q": 1260,
+    "frobenius_Phi11_min_extra_Q": 1680,
+    "half_gcd_matrix_strict_overflow_k_ge": 3,
+    "half_gcd_matrix_with_inv_overflow_k_ge": 2,
+    "cauchy_gko_payload_round_trip_T": 45696,
+    "available_spare_Q": 37
+  },
+  "missing": [
+    "in-place 889-Q core solver for both rank-17 systems (cannot be built from R-block shears on (U,V) or out-of-place Frobenius within 37 Q)",
+    "quotient tape preparation from 70 syndromes",
+    "upstream jumps > 2 in physical synthesis",
+    "Chien scan integration, global phase, and full-decoder certification"
+  ],
+  "build": false,
+  "net_saving": null
+}

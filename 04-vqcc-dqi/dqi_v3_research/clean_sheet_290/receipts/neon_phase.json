@@ -1,0 +1,33 @@
+{
+  "VERIFIED": {
+    "check": "neon_phase/verify_cartier_phase.py",
+    "source_sha256": "bbbb5c56743ed0155384c52530ad1176d0b1581caeff4d2d153f471bf1274d88",
+    "seconds": 102.695,
+    "peak_RSS_bytes": 31629312,
+    "scope": "author script ran to completion under the chair's guard. Claims in stdout retain their own scope.",
+    "stdout_lines": [
+      "[VERIFIED] Transposed middle-product (16 x 18) exact with M=33 field muls.",
+      "[VERIFIED] Dual-basis map + classical 4095-pt Mattson-Solomon DFT exact.",
+      "[VERIFIED] Exact Lagrange matrices L^(K) (K=0..4) and explicit folded W_tilde^(2) spot rows built.",
+      "[VERIFIED] Identities A, B, C, D passed BIT-EXACTLY on all 10 cases (wt=0..35) for K=0..4!",
+      "",
+      "=== EXACT NON-OVERLAPPING COST LEDGER (Char-2 Cartier-Split + Paired Middle-Product Newton) ===",
+      "Assumptions: S1+Term+S2 baseline = 192,551 T (Q=889); mul12=42 T, paired62=62 T (all HMR 0-T return);",
+      "             scratch for streamed point chain = 48..60 qubits (4..5 GF(2^12) registers).",
+      " K |   D_K | IT |   Left_T |  N_K | Pairs |  Right_T |  Phase_T | Q_peak |    Score_B",
+      "----------------------------------------------------------------------------------------",
+      " 0 |    35 |  0 |        0 | 4096 |  2192 |  135,904 |  135,904 | 50,052 |  980224.33B",
+      " 1 |    70 |  1 |    2,940 | 2048 |  1151 |   71,362 |   74,302 | 25,476 |  206319.99B",
+      " 2 |   140 |  2 |   11,760 | 1024 |   622 |   38,564 |   50,324 | 13,188 |   50320.79B",
+      " 3 |   280 |  3 |   35,280 |  512 |   349 |   21,638 |   56,918 |  7,044 |   14745.59B",
+      " 4 |   560 |  3 |   70,560 |  256 |   204 |   12,648 |   83,208 |  3,972 |    5182.69B",
+      " 5 |  1120 |  4 |  188,160 |  128 |   123 |    7,626 |  195,786 |  2,436 |    2745.18B",
+      " 6 |  2240 |  4 |  376,320 |   64 |    74 |    4,588 |  380,908 |  1,668 |    1900.65B",
+      " 7 |  4480 |  5 |  940,800 |   32 |    41 |    2,542 |  943,342 |  1,284 |    2230.87B",
+      "",
+      "[CHECK] At K=2 with conservative 51 T/mul (no paired62): Left=14,280 T, Right=63,444 T, Phase=77,724 T (still < 132,924 T of #76 S3+Chien!).",
+      "[VERIFIED] Empirical GF(2^12)-rank of classical coupling matrix W_tilde (K=4, 560x256): 256/256 (FULL RANK!).",
+      "[RESOURCE] Exact process Peak RSS: 31.63 MB (limit 400 MB)."
+    ]
+  }
+}

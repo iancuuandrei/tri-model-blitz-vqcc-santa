@@ -1,0 +1,58 @@
+{
+  "track": "neon_bezout",
+  "input": "Normalized (D[1:m+1], Q[0:m], E[0:2r]) in 70 words (840 live qubits); gate primitives operate on 25-word (D[1:10],Q[0:8],E[0:8]) and 14-word (C[1:10],v[1:6]) ports",
+  "output": "Split-Bezout state S_D(m,K)=(C[1:K+1],D[K+1:m+1],Q[0:m],E[0:2r]) and full parent (D[1:36],Q[0:35]) at word level; C[1:10] and A[1:10] at gate level",
+  "compatible_with": [
+    "free_width_arch_02/chair/sweep.py (canonical local and designed final_DQ_sha matched identically)",
+    "free_width_arch_02/chair/opening.py (bezout_open_9 replaces singular A*H=u opening with singularity-free A*C=v at 1,386 T vs 2,202 T)",
+    "free_width_arch_02/chair/exchange.py (70-word lossless intermediate chart)"
+  ],
+  "forward_T": {
+    "pack_C_9": 2016,
+    "bezout_open_9": 1386
+  },
+  "return_T": {
+    "pack_C_9": 2016,
+    "bezout_open_9": 1386
+  },
+  "peak_Q": {
+    "pack_C_9": 876,
+    "bezout_open_9": 888
+  },
+  "HMR": {
+    "pack_C_9_per_shot_both": 72,
+    "pack_C_9_total_lanes": 7421616,
+    "bezout_open_9_total_lanes": 0
+  },
+  "scope": "Exact verification of the Split-Bezout dynamic-storage family (D*C + z^2*Q*E = 1, N*Q + D*P = z^(2m-2)) on all 102,400 weighted + 14 historical + 664 directed DQI RS [4095,4025,71] cases: (1) all four cross-Bezout identities and shared 2x2 shear; (2) Theorem 1 singularity-free C-in-D packing and crossover m=23 plus singularity counts/witnesses for C-in-Q, C-in-E, and non-aligned packings; (3) Theorem 2 Sylvester-LDU in-place block merge and exact 4r-1-word zero-F reversible shear matching canonical sweep.json hashes; (4) two gate-level singularity-free circuits (pack_C_9 at 876 Q and bezout_open_9 at 888 Q) replayed in both senses on all 103,078 cases with exact HMR, phase, and clean scratch.",
+  "verified": {
+    "cases": 103078,
+    "local_final_DQ_sha": "4f9980d838afc145d07a07a576c3d5a98997212bf551c92b7cbb5ca99ed94174",
+    "designed_final_DQ_sha": "eb6bda1cbd92dfadf9dbad66cedef4cd29ecd7d3b2fc789dcb2317b4c3c7a852",
+    "pack_C_9_T_each": 2016,
+    "pack_C_9_peak_Q": 876,
+    "bezout_open_9_T_each": 1386,
+    "bezout_open_9_peak_Q": 888,
+    "crossover_m": 23,
+    "zero_value_phase_hmr_errors": true
+  },
+  "projected": {
+    "R2_baseline_B_889": 310.702673,
+    "B0_joint_step_shear_B_889": 330.078293,
+    "B1_zeroF_all65536_opt_B_889": 299.472721,
+    "B2_zeroF_all65536_inplace_B_889": 310.702673,
+    "best_zeroF_suffix_B_889": 305.087697,
+    "best_localF_suffix_B_889": 306.48485,
+    "best_localF_free_qref_B_889": 299.404935,
+    "complete_Q": null,
+    "new_score": null
+  },
+  "missing": [
+    "Coherent quantum implementation of zero-F block shear and in-place Sylvester-LDU merge across all 17 right steps",
+    "Coherent branch/degree selection and exception handling for jumps skipping fixed block boundaries (e.g. skip-23 cases)",
+    "In-place K>10 packing circuit for D[1:K+1] <-> C[1:K+1] at 889 Q without extra clean ancillas",
+    "Final Q -> N conversion to S3 interface"
+  ],
+  "net_saving": null,
+  "build": false
+}

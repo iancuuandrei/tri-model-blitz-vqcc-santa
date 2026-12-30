@@ -1,0 +1,77 @@
+{
+  "shape": [
+    9,
+    127,
+    48
+  ],
+  "seed": 42,
+  "admit": false,
+  "screen_threshold_mHa": 14.5,
+  "stages": [
+    {
+      "phase": 1,
+      "steps": 11000,
+      "e2_mHa": 20.71882110080517,
+      "sha256": "a5de72a04bbdea025f06003dd57e6a3c145400b7fe8f32983df6f0167c02097e",
+      "receipt": "results/diag_runs_C_continuous_phase1.json"
+    },
+    {
+      "phase": 2,
+      "steps": 23500,
+      "e2_mHa": 17.85259949505226,
+      "sha256": "c1c4679a14a4debd30dd2f67e5925981cce939755f1490717f7a35ed690158e8",
+      "receipt": "results/diag_runs_C_continuous_phase2.json"
+    },
+    {
+      "phase": 3,
+      "steps": 34000,
+      "e2_mHa": 16.320227699834543,
+      "sha256": "48dd3012f73480c684329f1c31b576858a07123beec3216e7fddb7e9bcf80344",
+      "receipt": "results/diag_runs_C_continuous_phase3.json"
+    },
+    {
+      "phase": 4,
+      "steps": 45500,
+      "e2_mHa": 15.268866237930894,
+      "sha256": "52221faafd33fb90c6a644e37d08ea329787a10810b42b84b54cdf099c8c3f65",
+      "receipt": "results/diag_runs_C_continuous_phase4.json"
+    },
+    {
+      "phase": 5,
+      "steps": 55500,
+      "e2_mHa": 14.755008905030122,
+      "sha256": "b6432a28192acc6ca55cfead6e4721aee7215753533f3d70287157f51a0bdc77",
+      "receipt": "results/diag_runs_C_continuous_phase5.json"
+    }
+  ],
+  "gap_corrected_e_c_mHa": 14.762633064491187,
+  "phase5_sha256": "b6432a28192acc6ca55cfead6e4721aee7215753533f3d70287157f51a0bdc77",
+  "initial_PSD_steps": 600,
+  "positive_warmup": 7600,
+  "signed": 55500,
+  "nearest_grid_receipt": "runs/C/screen/candidates/direct/dfthc_math.json",
+  "optimized_grid": false,
+  "continuation": false,
+  "bridge_measured": false,
+  "paragraphs": [
+    "## R9 admission and remaining scope",
+    "",
+    "9/127/48 started with seed 42, pivoted Cholesky and 600 PSD steps. The solver ran 7,600 positive warm-up steps and 55,500 signed Block-Kronecker L-BFGS steps. The five stages tapered the flatness penalty. Only the last 10,000 signed steps used zero base and zero tangent weight.",
+    "",
+    "| Signed steps | Continuous e\u2082 (mHa) |",
+    "|---:|---:|",
+    "| 11,000 | [20.718821101](results/diag_runs_C_continuous_phase1.json) |",
+    "| 23,500 | [17.852599495](results/diag_runs_C_continuous_phase2.json) |",
+    "| 34,000 | [16.320227700](results/diag_runs_C_continuous_phase3.json) |",
+    "| 45,500 | [15.268866238](results/diag_runs_C_continuous_phase4.json) |",
+    "| 55,500 | [14.755008905](results/diag_runs_C_continuous_phase5.json) |",
+    "| After gap correction | [14.762633064](results/diag_runs_C_continuous_gap_corrected.json) |",
+    "",
+    "**R9 screening miss.** The gap-corrected continuous value exceeded 14.5 mHa by 0.262633 mHa. This closed the 9/127/48 locking and 48\u219245 continuation gate. It does not exclude other R9 fits.",
+    "",
+    "The [7-bit nearest-grid control](runs/C/screen/candidates/direct/dfthc_math.json) gave e\u2081 = 123.069200111 mHa, e\u2082 = 308.193051744 mHa, \u039b = 284.919377372, gap = 6.418131804454, and \u03bb_eff = 60.134082012. It used the native tree and dual offsets without SHL or an endgame. This negative control measures direct rounding only.",
+    "",
+    "The optional 11/127/36 bridge was left unmeasured because the mandatory GPU work exhausted the target window. The preparation model gives T_nl of 6,341 at that shape versus 6,439 at 11/127/37. That difference is shape arithmetic only.",
+    ""
+  ]
+}

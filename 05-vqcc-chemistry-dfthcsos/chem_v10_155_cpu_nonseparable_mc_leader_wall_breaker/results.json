@@ -1,0 +1,4802 @@
+{
+  "status": "REVISE",
+  "verdicts": {
+    "local_Karatsuba": "KILL within 78 paired writes on B1",
+    "trilinear": "KILL per-output and unshared 236 CP. REVISE arbitrary shared",
+    "four_seven": "KILL disjoint ANF groups <=4. REVISE unrestricted",
+    "nonseparable": "REVISE. Tie on cubic shear. Shallow address pools excluded"
+  },
+  "scope": "A=1408 uses a prefix of #148. Endpoint/gauge semantics for general car5 circuits. No new chemistry qualification.",
+  "source": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_148_certify_144_255m_allgreen\\release\\best.zip",
+  "replay": {
+    "verified_control": "8314d7d4e700f1e30ff44a33b44d037d6bdbf750753db1c47cceaf7701adac42",
+    "regenerated": {
+      "nonlinear_B1_128": "dd4a28564be85c996b63341547776a1bb8e375434b038e273abd8fe745e0293f",
+      "nonlinear_fast_B1_1408": "a35c845b5c72ab261c0c0237ce2b44ab2c9ad6e575c0aee87f2aaf800b25f9cc",
+      "groups47_B1_1473": "8529e1eff6ec345455574793d055b5e74f43bd1bcf911c8d7ec751144f98ebc2",
+      "tri128_B1_1473": "51baa36ce06386589611bce3b61e7a490d6376c79cbf63955dc73e03ae8da12b",
+      "tri227_B1_1473": "d4aeaa557009d8fddb7e4bcfefc11917e7335bd21d452c579326b6a6fc017db9",
+      "tri137_B1_1473": "9d5c82442ec085ba64d39649fa6a6092584da26ed109eb3e2dfbd02a9872d459",
+      "tri236_B1_1473": "f0a9727dd6de2154ad8a85ce7c6a296100a9ce806ceb19c9629336d3f18babfd",
+      "groups47_B1_1408": "86d0c4e04e3e73b748c5c0a39856cddc64d30e67c1023bd460d771a6a2d0c134",
+      "tri128_B1_1408": "0c8cfab1ffe618fec180a152b09aba5ee34dbde675c208a070d05bc48b4642a1",
+      "tri227_B1_1408": "dc0cfd35399af66e5a308bf00fda3aba1d0467e77e1bbc3063796351039c4bb3",
+      "tri137_B1_1408": "c8dd78679f5f5fb25684f071e67efaacdbc21c7102e4495dec2f342f7ec4b039",
+      "tri236_B1_1408": "288d3d19ba907eae5971a1a1a42c6d46965795e043bd1edd9e0663538360cff7",
+      "tri236_lift_B1_1473": "9e0c5a022076a09cfaf443990d8f7ff244c9b2f47f780aee7dec9962b539ca97"
+    }
+  },
+  "baseline": {
+    "zip_sha256": "a8f13645d39f68d8d6ed7f0a90e0c00762c923272acabcabf00d90827cef0166",
+    "npz_sha256": "6660cf1c3a64d7f344c47a9956a09e4af5541077c9e28619c6c7dd23c6d917a7",
+    "words_sha256": "a59f5f3f858b404e4f29ee8cc154f0e7dd2790397bc41f361b0e50274dcf9192",
+    "V": 1473,
+    "seed": 155148,
+    "shots_each_direction": 94272,
+    "shots_per_address": 64,
+    "errors": 0,
+    "ccx_both": 7192.0,
+    "loaders": [
+      {
+        "k": 0,
+        "num_qubits": 128,
+        "max_magic": 278,
+        "reaction_depth": 150,
+        "num_instructions": 66649
+      },
+      {
+        "k": 1,
+        "num_qubits": 128,
+        "max_magic": 270,
+        "reaction_depth": 135,
+        "num_instructions": 66017
+      },
+      {
+        "k": 2,
+        "num_qubits": 128,
+        "max_magic": 270,
+        "reaction_depth": 136,
+        "num_instructions": 65962
+      },
+      {
+        "k": 3,
+        "num_qubits": 128,
+        "max_magic": 270,
+        "reaction_depth": 133,
+        "num_instructions": 65918
+      },
+      {
+        "k": 4,
+        "num_qubits": 128,
+        "max_magic": 225,
+        "reaction_depth": 72,
+        "num_instructions": 42964
+      },
+      {
+        "k": 5,
+        "num_qubits": 128,
+        "max_magic": 225,
+        "reaction_depth": 69,
+        "num_instructions": 42450
+      },
+      {
+        "k": 6,
+        "num_qubits": 128,
+        "max_magic": 270,
+        "reaction_depth": 137,
+        "num_instructions": 66042
+      },
+      {
+        "k": 7,
+        "num_qubits": 128,
+        "max_magic": 225,
+        "reaction_depth": 73,
+        "num_instructions": 42507
+      },
+      {
+        "k": 8,
+        "num_qubits": 128,
+        "max_magic": 225,
+        "reaction_depth": 74,
+        "num_instructions": 42434
+      },
+      {
+        "k": 9,
+        "num_qubits": 128,
+        "max_magic": 270,
+        "reaction_depth": 138,
+        "num_instructions": 66114
+      },
+      {
+        "k": 10,
+        "num_qubits": 128,
+        "max_magic": 176,
+        "reaction_depth": 72,
+        "num_instructions": 32814
+      },
+      {
+        "k": 11,
+        "num_qubits": 128,
+        "max_magic": 270,
+        "reaction_depth": 136,
+        "num_instructions": 66208
+      },
+      {
+        "k": 12,
+        "num_qubits": 128,
+        "max_magic": 176,
+        "reaction_depth": 72,
+        "num_instructions": 32752
+      },
+      {
+        "k": 13,
+        "num_qubits": 128,
+        "max_magic": 270,
+        "reaction_depth": 135,
+        "num_instructions": 66079
+      },
+      {
+        "k": 14,
+        "num_qubits": 128,
+        "max_magic": 176,
+        "reaction_depth": 71,
+        "num_instructions": 32698
+      }
+    ],
+    "kmb_sha256": [
+      "6230ddfd300fa7164063933f02b1f4fd19852368d35932605deb465079c14d99",
+      "8314d7d4e700f1e30ff44a33b44d037d6bdbf750753db1c47cceaf7701adac42",
+      "fe17d1b59bb6f563eb6ad3d8604b48ebedd212a5cb77effd8b13465012459a85",
+      "eda9ff839460cbfc005980b2b3b84708d1d76268f117c6d9e502f22c8da920eb",
+      "5a91ace65ac4756d42821bf005ff251c90e02bda2433c53ce50e9b8190e1b24d",
+      "b6f1d7569756a2aa3a137d3823fcaa0819b4c011154ddb291a9b76bfa505291c",
+      "378d89dba5655cbbbef8d063c17918902e2b6c0b5c1a945ff73f68a6c3dc6929",
+      "1b56a7676bdddc6dadbad112b7e66fa6efdf455314d056fdf5f4187ca0914727",
+      "58b4829004b446e6d3f8bdd8500ff7d9a3c35938d23224b8d35f9fdd184524e2",
+      "9a3dbf2474e7fd64cfd03d8b927be406e39f06531d284675515ca7a0567d52b9",
+      "107983e80b180f9832de53a3b46885034e3ae998b460ed94092e29214bbbbaa5",
+      "f6384dc408bcf597aed9a77cf9de84e2a1a30360e0a6a078bf71a255ae51bd9c",
+      "caf90074f9ab97bc24690142251379c2332924a1394bb2d4bc42e47f39195696",
+      "b2d35036231c3e33306d085f9eb177a3f5c9bc5d67ac4ad70346455c32c55836",
+      "adaa541369f8e72bdd5da6ae0f44b142eeb200ad6fa57b67b834e6c15511b664"
+    ],
+    "kickmix_sha256": "cf84657d91fb53d7558872ac64969dd5ad88d0bf7fdd8ae5f7e00b8c95fdf4cc",
+    "circuits_sha256": "fc027b52fdcebe14404f403a089122485d097ed65d03e6d989623d620b1ab68c",
+    "kmb77_sha256": "ba9967504d79273ed8cb5e38ff8b012e2f8528643b21eb9f475c4a387a8f953f"
+  },
+  "receipts": [
+    {
+      "ccx": 290,
+      "hmr": 86,
+      "ops": 52623,
+      "nq": 128,
+      "nb": 86,
+      "max_id": 127,
+      "word_controls": 9233,
+      "z_pow": 0,
+      "sha256": "86d0c4e04e3e73b748c5c0a39856cddc64d30e67c1023bd460d771a6a2d0c134",
+      "name": "groups47_B1_1408",
+      "k": 1,
+      "A": 1408,
+      "model": {
+        "hi": 75,
+        "W": 204,
+        "lo": 11,
+        "span_high": 88,
+        "free_high": 13,
+        "terminal": null,
+        "step": null,
+        "groups": [
+          {
+            "kernel": 33,
+            "d": 14,
+            "pool": 121,
+            "trials": 1,
+            "price": 53
+          },
+          {
+            "kernel": 33,
+            "d": 14,
+            "pool": 141,
+            "trials": 1,
+            "price": 53
+          },
+          {
+            "kernel": 33,
+            "d": 14,
+            "pool": 141,
+            "trials": 1,
+            "price": 53
+          },
+          {
+            "d": 0,
+            "kernel": 3,
+            "price": 45
+          }
+        ]
+      },
+      "seed": 9714480863902593975,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1136.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 90112,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 9714480863902593976,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 9714480863902593977,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 9714480863902593978,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 9714480863902593979,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 9714480863902593980,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 9714480863902593981,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 9714480863902593982,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 9714480863902593983,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 9714480863902593984,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 9714480863902593985,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 9714480863902593986,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 9714480863902593987,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 9714480863902593988,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          19665,
+          [
+            "CCX",
+            1,
+            125,
+            126
+          ],
+          "Uncorrected phase kickback on HMR bit b4 (popcount=176)!"
+        ],
+        [
+          13859,
+          [
+            "CCX",
+            6,
+            0,
+            11
+          ],
+          "Word mismatch at word_0[0]: 356 addresses wrong!"
+        ],
+        [
+          41971,
+          [
+            "CCX",
+            3,
+            4,
+            11
+          ],
+          "Word mismatch at word_0[0]: 356 addresses wrong!"
+        ],
+        [
+          38336,
+          [
+            "CCX",
+            6,
+            4,
+            11
+          ],
+          "Word mismatch at word_0[0]: 400 addresses wrong!"
+        ],
+        [
+          50582,
+          [
+            "CZ",
+            31,
+            6,
+            39
+          ],
+          "Uncorrected phase kickback on HMR bit b39 (popcount=432)!"
+        ],
+        [
+          52363,
+          [
+            "CZ",
+            8,
+            4,
+            79
+          ],
+          "Uncorrected phase kickback on HMR bit b79 (popcount=320)!"
+        ],
+        [
+          50107,
+          [
+            "CZ",
+            4,
+            46,
+            28
+          ],
+          "Uncorrected phase kickback on HMR bit b28 (popcount=160)!"
+        ],
+        [
+          50204,
+          [
+            "CZ",
+            7,
+            6,
+            31
+          ],
+          "Uncorrected phase kickback on HMR bit b31 (popcount=320)!"
+        ],
+        [
+          20307,
+          [
+            "CX",
+            56,
+            1
+          ],
+          "Selection qubit q1 mutated!"
+        ],
+        [
+          25126,
+          [
+            "CX",
+            75,
+            1
+          ],
+          "Selection qubit q1 mutated!"
+        ],
+        [
+          12341,
+          [
+            "CX",
+            17,
+            4
+          ],
+          "Selection qubit q4 mutated!"
+        ],
+        [
+          30048,
+          [
+            "CX",
+            14,
+            30
+          ],
+          "Word mismatch at word_2[5]: 692 addresses wrong!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "Uncorrected phase kickback on HMR bit b11 (popcount=672)!",
+      "receipt": "artifacts/groups47_B1_1408.json",
+      "circuit": "artifacts/groups47_B1_1408.kmb"
+    },
+    {
+      "ccx": 294,
+      "hmr": 90,
+      "ops": 55396,
+      "nq": 128,
+      "nb": 90,
+      "max_id": 127,
+      "word_controls": 9360,
+      "z_pow": 0,
+      "sha256": "8529e1eff6ec345455574793d055b5e74f43bd1bcf911c8d7ec751144f98ebc2",
+      "name": "groups47_B1_1473",
+      "k": 1,
+      "A": 1473,
+      "model": {
+        "hi": 79,
+        "W": 204,
+        "lo": 11,
+        "span_high": 92,
+        "free_high": 13,
+        "terminal": 2130731757070783922218163124,
+        "step": 39867,
+        "groups": [
+          {
+            "kernel": 29,
+            "d": 14,
+            "pool": 137,
+            "trials": 1,
+            "price": 53
+          },
+          {
+            "kernel": 29,
+            "d": 14,
+            "pool": 129,
+            "trials": 1,
+            "price": 53
+          },
+          {
+            "kernel": 29,
+            "d": 14,
+            "pool": 161,
+            "trials": 1,
+            "price": 53
+          },
+          {
+            "d": 0,
+            "kernel": 0,
+            "price": 45
+          }
+        ]
+      },
+      "seed": 9595448901845660756,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1144.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 94272,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 9595448901845660757,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 9595448901845660758,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 9595448901845660759,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 9595448901845660760,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 9595448901845660761,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 9595448901845660762,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 9595448901845660763,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 9595448901845660764,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 9595448901845660765,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 9595448901845660766,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 9595448901845660767,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 9595448901845660768,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 9595448901845660769,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          35938,
+          [
+            "CCX",
+            2,
+            4,
+            11
+          ],
+          "Word mismatch at word_0[0]: 314 addresses wrong!"
+        ],
+        [
+          6339,
+          [
+            "CCX",
+            10,
+            4,
+            108
+          ],
+          "Uncorrected phase kickback on HMR bit b11 (popcount=80)!"
+        ],
+        [
+          810,
+          [
+            "CCX",
+            5,
+            7,
+            57
+          ],
+          "Uncorrected phase kickback on HMR bit b11 (popcount=64)!"
+        ],
+        [
+          23434,
+          [
+            "CCX",
+            1,
+            4,
+            11
+          ],
+          "Word mismatch at word_0[0]: 387 addresses wrong!"
+        ],
+        [
+          55344,
+          [
+            "CZ",
+            9,
+            7,
+            88
+          ],
+          "Uncorrected phase kickback on HMR bit b88 (popcount=256)!"
+        ],
+        [
+          53473,
+          [
+            "CZ",
+            31,
+            24,
+            48
+          ],
+          "Uncorrected phase kickback on HMR bit b48 (popcount=416)!"
+        ],
+        [
+          55318,
+          [
+            "CZ",
+            38,
+            46,
+            87
+          ],
+          "Uncorrected phase kickback on HMR bit b87 (popcount=240)!"
+        ],
+        [
+          52636,
+          [
+            "CZ",
+            24,
+            17,
+            30
+          ],
+          "Uncorrected phase kickback on HMR bit b30 (popcount=352)!"
+        ],
+        [
+          3964,
+          [
+            "CX",
+            82,
+            4
+          ],
+          "Selection qubit q4 mutated!"
+        ],
+        [
+          8502,
+          [
+            "CX",
+            24,
+            7
+          ],
+          "Selection qubit q7 mutated!"
+        ],
+        [
+          39651,
+          [
+            "CX",
+            97,
+            17
+          ],
+          "Uncorrected phase kickback on HMR bit b11 (popcount=144)!"
+        ],
+        [
+          8570,
+          [
+            "CX",
+            56,
+            7
+          ],
+          "Selection qubit q7 mutated!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "Uncorrected phase kickback on HMR bit b11 (popcount=784)!",
+      "receipt": "artifacts/groups47_B1_1473.json",
+      "circuit": "artifacts/groups47_B1_1473.kmb"
+    },
+    {
+      "ccx": 270,
+      "hmr": 174,
+      "ops": 66017,
+      "nq": 128,
+      "nb": 174,
+      "max_id": 173,
+      "word_controls": 9032,
+      "z_pow": 0,
+      "sha256": "8314d7d4e700f1e30ff44a33b44d037d6bdbf750753db1c47cceaf7701adac42",
+      "name": "inherited_B1",
+      "k": 1,
+      "A": 1473,
+      "model": "original #148 cache89",
+      "seed": 9445411627911410147,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1096.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 94272,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 9445411627911410148,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 9445411627911410149,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 9445411627911410150,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 9445411627911410151,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 9445411627911410152,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 9445411627911410153,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 9445411627911410154,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 9445411627911410155,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 9445411627911410156,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 9445411627911410157,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 9445411627911410158,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 9445411627911410159,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 9445411627911410160,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          36388,
+          [
+            "CCX",
+            3,
+            4,
+            107
+          ],
+          "Uncorrected phase kickback on HMR bit b56 (popcount=208)!"
+        ],
+        [
+          22869,
+          [
+            "CCX",
+            0,
+            2,
+            11
+          ],
+          "Word mismatch at word_0[0]: 359 addresses wrong!"
+        ],
+        [
+          56440,
+          [
+            "CCX",
+            5,
+            1,
+            12
+          ],
+          "Word mismatch at word_0[1]: 357 addresses wrong!"
+        ],
+        [
+          34333,
+          [
+            "CCX",
+            4,
+            3,
+            102
+          ],
+          "Uncorrected phase kickback on HMR bit b51 (popcount=184)!"
+        ],
+        [
+          63173,
+          [
+            "CZ",
+            7,
+            87,
+            141
+          ],
+          "Uncorrected phase kickback on HMR bit b141 (popcount=329)!"
+        ],
+        [
+          63162,
+          [
+            "CZ",
+            8,
+            103,
+            141
+          ],
+          "Uncorrected phase kickback on HMR bit b141 (popcount=320)!"
+        ],
+        [
+          64292,
+          [
+            "CZ",
+            62,
+            119,
+            153
+          ],
+          "Uncorrected phase kickback on HMR bit b153 (popcount=408)!"
+        ],
+        [
+          62415,
+          [
+            "CZ",
+            82,
+            103,
+            133
+          ],
+          "Uncorrected phase kickback on HMR bit b133 (popcount=336)!"
+        ],
+        [
+          47932,
+          [
+            "CX",
+            116,
+            0
+          ],
+          "Selection qubit q0 mutated!"
+        ],
+        [
+          42213,
+          [
+            "CX",
+            121,
+            126
+          ],
+          "Uncorrected phase kickback on HMR bit b70 (popcount=416)!"
+        ],
+        [
+          50670,
+          [
+            "CX",
+            11,
+            42
+          ],
+          "Word mismatch at word_4[3]: 747 addresses wrong!"
+        ],
+        [
+          49122,
+          [
+            "CX",
+            92,
+            3
+          ],
+          "Selection qubit q3 mutated!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "Uncorrected phase kickback on HMR bit b0 (popcount=672)!",
+      "receipt": "artifacts/inherited_B1.json",
+      "circuit": "artifacts/inherited_B1.kmb"
+    },
+    {
+      "ccx": 270,
+      "hmr": 174,
+      "ops": 65671,
+      "nq": 128,
+      "nb": 174,
+      "max_id": 173,
+      "word_controls": 8896,
+      "z_pow": 0,
+      "sha256": "dd4a28564be85c996b63341547776a1bb8e375434b038e273abd8fe745e0293f",
+      "name": "nonlinear_B1_128",
+      "k": 1,
+      "A": 1473,
+      "model": {
+        "hi": 170,
+        "W": 96,
+        "lo": 4,
+        "span_high": 184,
+        "free_high": 14,
+        "stalls": [],
+        "high": 170,
+        "tail_functional": 19330245258012799936889863731677884437229480525583535765,
+        "tail_step": 85158,
+        "locks": {
+          "68": 1928352,
+          "69": 42585474,
+          "70": 23327602,
+          "71": 12224713,
+          "72": 3105074,
+          "73": 2551464,
+          "74": 706148,
+          "75": 675976,
+          "76": 73010,
+          "77": 181575,
+          "78": 7090,
+          "79": 58019,
+          "80": 10800,
+          "81": 3633,
+          "82": 4317,
+          "83": 648,
+          "84": 2459,
+          "85": 419,
+          "86": 960,
+          "87": 883,
+          "88": 35,
+          "89": 187,
+          "90": 11,
+          "91": 1
+        },
+        "truth": 128,
+        "anf": 128,
+        "seed": 155,
+        "dt": 18
+      },
+      "seed": 15945601781764480153,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1096.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 94272,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 15945601781764480154,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 15945601781764480155,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 15945601781764480156,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 15945601781764480157,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 15945601781764480158,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 15945601781764480159,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 15945601781764480160,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 15945601781764480161,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 15945601781764480162,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 15945601781764480163,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 15945601781764480164,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 15945601781764480165,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 15945601781764480166,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          1819,
+          [
+            "CCX",
+            5,
+            4,
+            87
+          ],
+          "Uncorrected phase kickback on HMR bit b0 (popcount=192)!"
+        ],
+        [
+          7574,
+          [
+            "CCX",
+            9,
+            4,
+            126
+          ],
+          "Uncorrected phase kickback on HMR bit b0 (popcount=128)!"
+        ],
+        [
+          49866,
+          [
+            "CCX",
+            6,
+            3,
+            61
+          ],
+          "Uncorrected phase kickback on HMR bit b87 (popcount=128)!"
+        ],
+        [
+          39521,
+          [
+            "CCX",
+            6,
+            4,
+            114
+          ],
+          "Uncorrected phase kickback on HMR bit b63 (popcount=152)!"
+        ],
+        [
+          65600,
+          [
+            "CZ",
+            24,
+            10,
+            168
+          ],
+          "Uncorrected phase kickback on HMR bit b168 (popcount=241)!"
+        ],
+        [
+          15292,
+          [
+            "CZ",
+            61,
+            116,
+            11
+          ],
+          "Uncorrected phase kickback on HMR bit b11 (popcount=176)!"
+        ],
+        [
+          60315,
+          [
+            "CZ",
+            17,
+            10,
+            110
+          ],
+          "Uncorrected phase kickback on HMR bit b110 (popcount=192)!"
+        ],
+        [
+          27952,
+          [
+            "CZ",
+            86,
+            112,
+            36
+          ],
+          "Uncorrected phase kickback on HMR bit b36 (popcount=272)!"
+        ],
+        [
+          41831,
+          [
+            "CX",
+            12,
+            29
+          ],
+          "Word mismatch at word_2[4]: 746 addresses wrong!"
+        ],
+        [
+          3323,
+          [
+            "CX",
+            85,
+            3
+          ],
+          "Selection qubit q3 mutated!"
+        ],
+        [
+          21859,
+          [
+            "CX",
+            75,
+            102
+          ],
+          "Uncorrected phase kickback on HMR bit b26 (popcount=728)!"
+        ],
+        [
+          56963,
+          [
+            "CX",
+            108,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "Uncorrected phase kickback on HMR bit b0 (popcount=712)!",
+      "receipt": "artifacts/nonlinear_B1_128.json",
+      "circuit": "artifacts/nonlinear_B1_128.kmb"
+    },
+    {
+      "ccx": 262,
+      "hmr": 166,
+      "ops": 62318,
+      "nq": 128,
+      "nb": 166,
+      "max_id": 165,
+      "word_controls": 8883,
+      "z_pow": 0,
+      "sha256": "a35c845b5c72ab261c0c0237ce2b44ab2c9ad6e575c0aee87f2aaf800b25f9cc",
+      "name": "nonlinear_fast_B1_1408",
+      "k": 1,
+      "A": 1408,
+      "model": {
+        "hi": 162,
+        "W": 96,
+        "lo": 4,
+        "span_high": 176,
+        "free_high": 14,
+        "terminal_subset_attempt": 668,
+        "high": 162,
+        "dt": 18,
+        "locks": {
+          "60": 33759358,
+          "61": 17669242,
+          "62": 28138106,
+          "63": 1120798,
+          "64": 20454964,
+          "65": 4574916,
+          "66": 1625803,
+          "67": 69652,
+          "68": 141592,
+          "69": 656205,
+          "70": 33627,
+          "71": 30870,
+          "72": 858,
+          "73": 36583,
+          "74": 6236,
+          "75": 3323,
+          "76": 174,
+          "77": 212,
+          "78": 634,
+          "79": 335,
+          "80": 310,
+          "81": 1,
+          "82": 44,
+          "83": 14,
+          "84": 7,
+          "85": 9,
+          "86": 1,
+          "87": 4,
+          "88": 1,
+          "89": 5,
+          "90": 6,
+          "91": 1
+        },
+        "truth": 128,
+        "seed": 158
+      },
+      "seed": 11771429053967543078,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1080.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 90112,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 11771429053967543079,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 11771429053967543080,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 11771429053967543081,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 11771429053967543082,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 11771429053967543083,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 11771429053967543084,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 11771429053967543085,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 11771429053967543086,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 11771429053967543087,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 11771429053967543088,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 11771429053967543089,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 11771429053967543090,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 11771429053967543091,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          16131,
+          [
+            "CCX",
+            3,
+            6,
+            58
+          ],
+          "Uncorrected phase kickback on HMR bit b11 (popcount=136)!"
+        ],
+        [
+          12743,
+          [
+            "CCX",
+            5,
+            4,
+            52
+          ],
+          "Uncorrected phase kickback on HMR bit b3 (popcount=192)!"
+        ],
+        [
+          48271,
+          [
+            "CCX",
+            0,
+            1,
+            11
+          ],
+          "Word mismatch at word_0[0]: 318 addresses wrong!"
+        ],
+        [
+          34658,
+          [
+            "CCX",
+            3,
+            7,
+            103
+          ],
+          "Uncorrected phase kickback on HMR bit b55 (popcount=136)!"
+        ],
+        [
+          61826,
+          [
+            "CZ",
+            98,
+            84,
+            154
+          ],
+          "Uncorrected phase kickback on HMR bit b154 (popcount=384)!"
+        ],
+        [
+          55668,
+          [
+            "CZ",
+            9,
+            98,
+            85
+          ],
+          "Uncorrected phase kickback on HMR bit b85 (popcount=256)!"
+        ],
+        [
+          27730,
+          [
+            "CZ",
+            89,
+            77,
+            38
+          ],
+          "Uncorrected phase kickback on HMR bit b38 (popcount=320)!"
+        ],
+        [
+          60325,
+          [
+            "CZ",
+            9,
+            5,
+            138
+          ],
+          "Uncorrected phase kickback on HMR bit b138 (popcount=256)!"
+        ],
+        [
+          8989,
+          [
+            "CX",
+            11,
+            23
+          ],
+          "Word mismatch at word_1[5]: 710 addresses wrong!"
+        ],
+        [
+          15853,
+          [
+            "CX",
+            109,
+            0
+          ],
+          "Selection qubit q0 mutated!"
+        ],
+        [
+          28,
+          [
+            "CX",
+            47,
+            20
+          ],
+          "Word mismatch at word_1[2]: 352 addresses wrong!"
+        ],
+        [
+          46459,
+          [
+            "CX",
+            54,
+            100
+          ],
+          "Uncorrected phase kickback on HMR bit b82 (popcount=720)!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "Uncorrected phase kickback on HMR bit b0 (popcount=736)!",
+      "receipt": "artifacts/nonlinear_fast_B1_1408.json",
+      "circuit": "artifacts/nonlinear_fast_B1_1408.kmb"
+    },
+    {
+      "ccx": 629,
+      "hmr": 269,
+      "ops": 56526,
+      "nq": 112,
+      "nb": 269,
+      "max_id": 268,
+      "word_controls": 10,
+      "z_pow": 0,
+      "sha256": "0c8cfab1ffe618fec180a152b09aba5ee34dbde675c208a070d05bc48b4642a1",
+      "name": "tri128_B1_1408",
+      "k": 1,
+      "A": 1408,
+      "model": {
+        "split": [
+          1,
+          2,
+          8
+        ],
+        "high": 176,
+        "middle": 3,
+        "low": 0,
+        "paired_mid": 180,
+        "single_mid": 180,
+        "final": 90,
+        "high_tiles": 3
+      },
+      "seed": 904373267604052222,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1814.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 90112,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 904373267604052223,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 904373267604052224,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 904373267604052225,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 904373267604052226,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 904373267604052227,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 904373267604052228,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 904373267604052229,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 904373267604052230,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 904373267604052231,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 904373267604052232,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 904373267604052233,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 904373267604052234,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 904373267604052235,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          41036,
+          [
+            "CCX",
+            88,
+            3,
+            89
+          ],
+          "Uncorrected phase kickback on HMR bit b225 (popcount=16)!"
+        ],
+        [
+          42602,
+          [
+            "CCX",
+            1,
+            2,
+            21
+          ],
+          "Word mismatch at word_1[3]: 352 addresses wrong!"
+        ],
+        [
+          24189,
+          [
+            "CCX",
+            110,
+            46,
+            29
+          ],
+          "Word mismatch at word_2[4]: 76 addresses wrong!"
+        ],
+        [
+          17138,
+          [
+            "CCX",
+            1,
+            2,
+            111
+          ],
+          "Uncorrected phase kickback on HMR bit b23 (popcount=352)!"
+        ],
+        [
+          19795,
+          [
+            "CZ",
+            110,
+            47,
+            28
+          ],
+          "Uncorrected phase kickback on HMR bit b28 (popcount=60)!"
+        ],
+        [
+          11146,
+          [
+            "CZ",
+            1,
+            2,
+            9
+          ],
+          "Uncorrected phase kickback on HMR bit b9 (popcount=352)!"
+        ],
+        [
+          29857,
+          [
+            "CZ",
+            110,
+            46,
+            100
+          ],
+          "Uncorrected phase kickback on HMR bit b100 (popcount=62)!"
+        ],
+        [
+          50783,
+          [
+            "CZ",
+            1,
+            2,
+            203
+          ],
+          "Uncorrected phase kickback on HMR bit b203 (popcount=352)!"
+        ],
+        [
+          395,
+          [
+            "CX",
+            76,
+            1
+          ],
+          "Selection qubit q1 mutated!"
+        ],
+        [
+          5384,
+          [
+            "CX",
+            52,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ],
+        [
+          31133,
+          [
+            "CX",
+            102,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ],
+        [
+          47593,
+          [
+            "CX",
+            89,
+            47
+          ],
+          "Uncorrected phase kickback on HMR bit b194 (popcount=8)!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "pass",
+      "receipt": "artifacts/tri128_B1_1408.json",
+      "circuit": "artifacts/tri128_B1_1408.kmb"
+    },
+    {
+      "ccx": 638,
+      "hmr": 278,
+      "ops": 59338,
+      "nq": 112,
+      "nb": 278,
+      "max_id": 277,
+      "word_controls": 10,
+      "z_pow": 0,
+      "sha256": "51baa36ce06386589611bce3b61e7a490d6376c79cbf63955dc73e03ae8da12b",
+      "name": "tri128_B1_1473",
+      "k": 1,
+      "A": 1473,
+      "model": {
+        "split": [
+          1,
+          2,
+          8
+        ],
+        "high": 185,
+        "middle": 3,
+        "low": 0,
+        "paired_mid": 180,
+        "single_mid": 180,
+        "final": 90,
+        "high_tiles": 3
+      },
+      "seed": 5889199150756759128,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1832.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 94272,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 5889199150756759129,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 5889199150756759130,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 5889199150756759131,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 5889199150756759132,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 5889199150756759133,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 5889199150756759134,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 5889199150756759135,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 5889199150756759136,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 5889199150756759137,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 5889199150756759138,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 5889199150756759139,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 5889199150756759140,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 5889199150756759141,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          27,
+          [
+            "CCX",
+            62,
+            4,
+            64
+          ],
+          "Uncorrected phase kickback on HMR bit b76 (popcount=128)!"
+        ],
+        [
+          23,
+          [
+            "CCX",
+            58,
+            4,
+            60
+          ],
+          "Uncorrected phase kickback on HMR bit b80 (popcount=64)!"
+        ],
+        [
+          24312,
+          [
+            "CCX",
+            1,
+            2,
+            30
+          ],
+          "Word mismatch at word_2[5]: 368 addresses wrong!"
+        ],
+        [
+          29611,
+          [
+            "CCX",
+            110,
+            46,
+            111
+          ],
+          "Uncorrected phase kickback on HMR bit b100 (popcount=62)!"
+        ],
+        [
+          59216,
+          [
+            "CZ",
+            1,
+            2,
+            220
+          ],
+          "Uncorrected phase kickback on HMR bit b220 (popcount=368)!"
+        ],
+        [
+          56635,
+          [
+            "CZ",
+            1,
+            2,
+            213
+          ],
+          "Uncorrected phase kickback on HMR bit b213 (popcount=369)!"
+        ],
+        [
+          17422,
+          [
+            "CZ",
+            1,
+            2,
+            23
+          ],
+          "Uncorrected phase kickback on HMR bit b23 (popcount=368)!"
+        ],
+        [
+          40922,
+          [
+            "CZ",
+            78,
+            3,
+            156
+          ],
+          "Uncorrected phase kickback on HMR bit b156 (popcount=128)!"
+        ],
+        [
+          35362,
+          [
+            "CX",
+            98,
+            46
+          ],
+          "Uncorrected phase kickback on HMR bit b113 (popcount=32)!"
+        ],
+        [
+          23412,
+          [
+            "CX",
+            107,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ],
+        [
+          7250,
+          [
+            "CX",
+            69,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ],
+        [
+          56712,
+          [
+            "CX",
+            96,
+            46
+          ],
+          "Uncorrected phase kickback on HMR bit b213 (popcount=8)!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "pass",
+      "receipt": "artifacts/tri128_B1_1473.json",
+      "circuit": "artifacts/tri128_B1_1473.kmb"
+    },
+    {
+      "ccx": 349,
+      "hmr": 109,
+      "ops": 74856,
+      "nq": 126,
+      "nb": 109,
+      "max_id": 125,
+      "word_controls": 4937,
+      "z_pow": 0,
+      "sha256": "c8dd78679f5f5fb25684f071e67efaacdbc21c7102e4495dec2f342f7ec4b039",
+      "name": "tri137_B1_1408",
+      "k": 1,
+      "A": 1408,
+      "model": {
+        "split": [
+          1,
+          3,
+          7
+        ],
+        "high": 75,
+        "middle": 4,
+        "low": 0,
+        "paired_mid": 180,
+        "single_mid": 60,
+        "final": 30,
+        "high_tiles": 1
+      },
+      "seed": 14473857163889434546,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1254.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 90112,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 14473857163889434547,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 14473857163889434548,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 14473857163889434549,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 14473857163889434550,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 14473857163889434551,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 14473857163889434552,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 14473857163889434553,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 14473857163889434554,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 14473857163889434555,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 14473857163889434556,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 14473857163889434557,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 14473857163889434558,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 14473857163889434559,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          22418,
+          [
+            "CCX",
+            123,
+            4,
+            36
+          ],
+          "Word mismatch at word_3[4]: 184 addresses wrong!"
+        ],
+        [
+          7042,
+          [
+            "CCX",
+            4,
+            6,
+            120
+          ],
+          "Uncorrected phase kickback on HMR bit b34 (popcount=320)!"
+        ],
+        [
+          13721,
+          [
+            "CCX",
+            123,
+            8,
+            21
+          ],
+          "Word mismatch at word_1[3]: 176 addresses wrong!"
+        ],
+        [
+          15802,
+          [
+            "CCX",
+            123,
+            5,
+            25
+          ],
+          "Word mismatch at word_2[0]: 152 addresses wrong!"
+        ],
+        [
+          68685,
+          [
+            "CZ",
+            4,
+            8,
+            40
+          ],
+          "Uncorrected phase kickback on HMR bit b40 (popcount=384)!"
+        ],
+        [
+          43121,
+          [
+            "CZ",
+            3,
+            4,
+            11
+          ],
+          "Uncorrected phase kickback on HMR bit b11 (popcount=392)!"
+        ],
+        [
+          64471,
+          [
+            "CZ",
+            9,
+            5,
+            27
+          ],
+          "Uncorrected phase kickback on HMR bit b27 (popcount=290)!"
+        ],
+        [
+          67660,
+          [
+            "CZ",
+            1,
+            2,
+            33
+          ],
+          "Uncorrected phase kickback on HMR bit b33 (popcount=352)!"
+        ],
+        [
+          54379,
+          [
+            "CX",
+            115,
+            6
+          ],
+          "Selection qubit q6 mutated!"
+        ],
+        [
+          52512,
+          [
+            "CX",
+            82,
+            4
+          ],
+          "Selection qubit q4 mutated!"
+        ],
+        [
+          12681,
+          [
+            "CX",
+            98,
+            1
+          ],
+          "Selection qubit q1 mutated!"
+        ],
+        [
+          32849,
+          [
+            "CX",
+            115,
+            7
+          ],
+          "Selection qubit q7 mutated!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "Word mismatch at word_0[0]: 727 addresses wrong!",
+      "receipt": "artifacts/tri137_B1_1408.json",
+      "circuit": "artifacts/tri137_B1_1408.kmb"
+    },
+    {
+      "ccx": 383,
+      "hmr": 143,
+      "ops": 82735,
+      "nq": 128,
+      "nb": 143,
+      "max_id": 142,
+      "word_controls": 5147,
+      "z_pow": 0,
+      "sha256": "9d5c82442ec085ba64d39649fa6a6092584da26ed109eb3e2dfbd02a9872d459",
+      "name": "tri137_B1_1473",
+      "k": 1,
+      "A": 1473,
+      "model": {
+        "split": [
+          1,
+          3,
+          7
+        ],
+        "high": 79,
+        "middle": 4,
+        "low": 0,
+        "paired_mid": 180,
+        "single_mid": 60,
+        "final": 60,
+        "high_tiles": 1,
+        "terminal": 2413015935950799834390005359,
+        "step": 34156
+      },
+      "seed": 11339081191165822394,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1322.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 94272,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 11339081191165822395,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 11339081191165822396,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 11339081191165822397,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 11339081191165822398,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 11339081191165822399,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 11339081191165822400,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 11339081191165822401,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 11339081191165822402,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 11339081191165822403,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 11339081191165822404,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 11339081191165822405,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 11339081191165822406,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 11339081191165822407,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          71132,
+          [
+            "CCX",
+            3,
+            6,
+            127
+          ],
+          "Uncorrected phase kickback on HMR bit b56 (popcount=309)!"
+        ],
+        [
+          18592,
+          [
+            "CCX",
+            4,
+            6,
+            40
+          ],
+          "Word mismatch at word_4[1]: 334 addresses wrong!"
+        ],
+        [
+          62108,
+          [
+            "CCX",
+            0,
+            127,
+            22
+          ],
+          "Word mismatch at word_1[4]: 166 addresses wrong!"
+        ],
+        [
+          67826,
+          [
+            "CCX",
+            3,
+            5,
+            127
+          ],
+          "Uncorrected phase kickback on HMR bit b51 (popcount=316)!"
+        ],
+        [
+          62895,
+          [
+            "CZ",
+            3,
+            6,
+            43
+          ],
+          "Uncorrected phase kickback on HMR bit b43 (popcount=408)!"
+        ],
+        [
+          57232,
+          [
+            "CZ",
+            126,
+            4,
+            34
+          ],
+          "Uncorrected phase kickback on HMR bit b34 (popcount=196)!"
+        ],
+        [
+          77121,
+          [
+            "CZ",
+            5,
+            4,
+            78
+          ],
+          "Uncorrected phase kickback on HMR bit b78 (popcount=416)!"
+        ],
+        [
+          81706,
+          [
+            "CZ",
+            7,
+            4,
+            120
+          ],
+          "Uncorrected phase kickback on HMR bit b120 (popcount=401)!"
+        ],
+        [
+          11636,
+          [
+            "CX",
+            66,
+            7
+          ],
+          "Selection qubit q7 mutated!"
+        ],
+        [
+          26805,
+          [
+            "CX",
+            94,
+            1
+          ],
+          "Selection qubit q1 mutated!"
+        ],
+        [
+          43408,
+          [
+            "CX",
+            65,
+            10
+          ],
+          "Selection qubit q10 mutated!"
+        ],
+        [
+          23218,
+          [
+            "CX",
+            81,
+            45
+          ],
+          "Uncorrected phase kickback on HMR bit b65 (popcount=144)!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "Word mismatch at word_0[0]: 729 addresses wrong!",
+      "receipt": "artifacts/tri137_B1_1473.json",
+      "circuit": "artifacts/tri137_B1_1473.kmb"
+    },
+    {
+      "ccx": 407,
+      "hmr": 167,
+      "ops": 80189,
+      "nq": 124,
+      "nb": 167,
+      "max_id": 166,
+      "word_controls": 5269,
+      "z_pow": 0,
+      "sha256": "dc0cfd35399af66e5a308bf00fda3aba1d0467e77e1bbc3063796351039c4bb3",
+      "name": "tri227_B1_1408",
+      "k": 1,
+      "A": 1408,
+      "model": {
+        "split": [
+          2,
+          2,
+          7
+        ],
+        "high": 75,
+        "middle": 1,
+        "low": 1,
+        "paired_mid": 120,
+        "single_mid": 120,
+        "final": 90,
+        "high_tiles": 1
+      },
+      "seed": 15856326793106224750,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1370.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 90112,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 15856326793106224751,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 15856326793106224752,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 15856326793106224753,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 15856326793106224754,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 15856326793106224755,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 15856326793106224756,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 15856326793106224757,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 15856326793106224758,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 15856326793106224759,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 15856326793106224760,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 15856326793106224761,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 15856326793106224762,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 15856326793106224763,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          72623,
+          [
+            "CCX",
+            121,
+            123,
+            44
+          ],
+          "Word mismatch at word_4[5]: 176 addresses wrong!"
+        ],
+        [
+          46444,
+          [
+            "CCX",
+            2,
+            3,
+            123
+          ],
+          "Uncorrected phase kickback on HMR bit b48 (popcount=352)!"
+        ],
+        [
+          64772,
+          [
+            "CCX",
+            122,
+            4,
+            123
+          ],
+          "Uncorrected phase kickback on HMR bit b77 (popcount=144)!"
+        ],
+        [
+          3185,
+          [
+            "CCX",
+            5,
+            4,
+            92
+          ],
+          "Uncorrected phase kickback on HMR bit b120 (popcount=288)!"
+        ],
+        [
+          45632,
+          [
+            "CZ",
+            122,
+            4,
+            46
+          ],
+          "Uncorrected phase kickback on HMR bit b46 (popcount=156)!"
+        ],
+        [
+          79984,
+          [
+            "CZ",
+            7,
+            4,
+            160
+          ],
+          "Uncorrected phase kickback on HMR bit b160 (popcount=368)!"
+        ],
+        [
+          76957,
+          [
+            "CZ",
+            5,
+            4,
+            120
+          ],
+          "Uncorrected phase kickback on HMR bit b120 (popcount=288)!"
+        ],
+        [
+          80060,
+          [
+            "CZ",
+            5,
+            6,
+            162
+          ],
+          "Uncorrected phase kickback on HMR bit b162 (popcount=448)!"
+        ],
+        [
+          72163,
+          [
+            "CX",
+            6,
+            4
+          ],
+          "Selection qubit q4 mutated!"
+        ],
+        [
+          42254,
+          [
+            "CX",
+            61,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ],
+        [
+          32924,
+          [
+            "CX",
+            60,
+            123
+          ],
+          "Uncorrected phase kickback on HMR bit b26 (popcount=448)!"
+        ],
+        [
+          18949,
+          [
+            "CX",
+            64,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "Word mismatch at word_0[0]: 701 addresses wrong!",
+      "receipt": "artifacts/tri227_B1_1408.json",
+      "circuit": "artifacts/tri227_B1_1408.kmb"
+    },
+    {
+      "ccx": 411,
+      "hmr": 171,
+      "ops": 83986,
+      "nq": 128,
+      "nb": 171,
+      "max_id": 170,
+      "word_controls": 5169,
+      "z_pow": 0,
+      "sha256": "d4aeaa557009d8fddb7e4bcfefc11917e7335bd21d452c579326b6a6fc017db9",
+      "name": "tri227_B1_1473",
+      "k": 1,
+      "A": 1473,
+      "model": {
+        "split": [
+          2,
+          2,
+          7
+        ],
+        "high": 79,
+        "middle": 1,
+        "low": 1,
+        "paired_mid": 120,
+        "single_mid": 120,
+        "final": 90,
+        "high_tiles": 1,
+        "terminal": 4891313866160789640949051002,
+        "step": 3153
+      },
+      "seed": 15325373865917012221,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1378.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 94272,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 15325373865917012222,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 15325373865917012223,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 15325373865917012224,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 15325373865917012225,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 15325373865917012226,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 15325373865917012227,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 15325373865917012228,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 15325373865917012229,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 15325373865917012230,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 15325373865917012231,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 15325373865917012232,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 15325373865917012233,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 15325373865917012234,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          40493,
+          [
+            "CCX",
+            2,
+            3,
+            127
+          ],
+          "Uncorrected phase kickback on HMR bit b35 (popcount=369)!"
+        ],
+        [
+          7216,
+          [
+            "CCX",
+            6,
+            5,
+            121
+          ],
+          "Uncorrected phase kickback on HMR bit b95 (popcount=448)!"
+        ],
+        [
+          45654,
+          [
+            "CCX",
+            2,
+            3,
+            127
+          ],
+          "Uncorrected phase kickback on HMR bit b43 (popcount=368)!"
+        ],
+        [
+          32536,
+          [
+            "CCX",
+            2,
+            3,
+            127
+          ],
+          "Uncorrected phase kickback on HMR bit b23 (popcount=368)!"
+        ],
+        [
+          83966,
+          [
+            "CZ",
+            6,
+            4,
+            170
+          ],
+          "Uncorrected phase kickback on HMR bit b170 (popcount=400)!"
+        ],
+        [
+          24539,
+          [
+            "CZ",
+            126,
+            4,
+            10
+          ],
+          "Uncorrected phase kickback on HMR bit b10 (popcount=192)!"
+        ],
+        [
+          20068,
+          [
+            "CZ",
+            126,
+            5,
+            3
+          ],
+          "Uncorrected phase kickback on HMR bit b3 (popcount=184)!"
+        ],
+        [
+          21357,
+          [
+            "CZ",
+            126,
+            5,
+            5
+          ],
+          "Uncorrected phase kickback on HMR bit b5 (popcount=188)!"
+        ],
+        [
+          38369,
+          [
+            "CX",
+            69,
+            5
+          ],
+          "Selection qubit q5 mutated!"
+        ],
+        [
+          58703,
+          [
+            "CX",
+            73,
+            4
+          ],
+          "Selection qubit q4 mutated!"
+        ],
+        [
+          48961,
+          [
+            "CX",
+            100,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ],
+        [
+          42352,
+          [
+            "CX",
+            90,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "Word mismatch at word_0[0]: 711 addresses wrong!",
+      "receipt": "artifacts/tri227_B1_1473.json",
+      "circuit": "artifacts/tri227_B1_1473.kmb"
+    },
+    {
+      "ccx": 612,
+      "hmr": 132,
+      "ops": 74404,
+      "nq": 89,
+      "nb": 132,
+      "max_id": 131,
+      "word_controls": 10,
+      "z_pow": 0,
+      "sha256": "288d3d19ba907eae5971a1a1a42c6d46965795e043bd1edd9e0663538360cff7",
+      "name": "tri236_B1_1408",
+      "k": 1,
+      "A": 1408,
+      "model": {
+        "split": [
+          2,
+          3,
+          6
+        ],
+        "high": 37,
+        "middle": 4,
+        "low": 1,
+        "paired_mid": 360,
+        "single_mid": 120,
+        "final": 90,
+        "high_tiles": 1
+      },
+      "seed": 2922058913946828462,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1780.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 90112,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 2922058913946828463,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 2922058913946828464,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 2922058913946828465,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 2922058913946828466,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 2922058913946828467,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 2922058913946828468,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 2922058913946828469,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 2922058913946828470,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 2922058913946828471,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 2922058913946828472,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 2922058913946828473,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 2922058913946828474,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 2922058913946828475,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          52450,
+          [
+            "CCX",
+            4,
+            5,
+            88
+          ],
+          "Uncorrected phase kickback on HMR bit b60 (popcount=328)!"
+        ],
+        [
+          71548,
+          [
+            "CCX",
+            86,
+            5,
+            88
+          ],
+          "Uncorrected phase kickback on HMR bit b88 (popcount=200)!"
+        ],
+        [
+          34959,
+          [
+            "CCX",
+            86,
+            5,
+            88
+          ],
+          "Uncorrected phase kickback on HMR bit b34 (popcount=192)!"
+        ],
+        [
+          6,
+          [
+            "CCX",
+            8,
+            10,
+            46
+          ],
+          "Uncorrected phase kickback on HMR bit b131 (popcount=256)!"
+        ],
+        [
+          36529,
+          [
+            "CZ",
+            52,
+            8,
+            36
+          ],
+          "Uncorrected phase kickback on HMR bit b36 (popcount=444)!"
+        ],
+        [
+          22314,
+          [
+            "CZ",
+            5,
+            6,
+            15
+          ],
+          "Uncorrected phase kickback on HMR bit b15 (popcount=336)!"
+        ],
+        [
+          21539,
+          [
+            "CZ",
+            2,
+            3,
+            14
+          ],
+          "Uncorrected phase kickback on HMR bit b14 (popcount=352)!"
+        ],
+        [
+          39903,
+          [
+            "CZ",
+            4,
+            6,
+            41
+          ],
+          "Uncorrected phase kickback on HMR bit b41 (popcount=376)!"
+        ],
+        [
+          59469,
+          [
+            "CX",
+            77,
+            3
+          ],
+          "Selection qubit q3 mutated!"
+        ],
+        [
+          18973,
+          [
+            "CX",
+            79,
+            5
+          ],
+          "Selection qubit q5 mutated!"
+        ],
+        [
+          42577,
+          [
+            "CX",
+            80,
+            6
+          ],
+          "Selection qubit q6 mutated!"
+        ],
+        [
+          23527,
+          [
+            "CX",
+            54,
+            2
+          ],
+          "Selection qubit q2 mutated!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "pass",
+      "receipt": "artifacts/tri236_B1_1408.json",
+      "circuit": "artifacts/tri236_B1_1408.kmb"
+    },
+    {
+      "ccx": 615,
+      "hmr": 135,
+      "ops": 79272,
+      "nq": 92,
+      "nb": 135,
+      "max_id": 134,
+      "word_controls": 10,
+      "z_pow": 0,
+      "sha256": "f0a9727dd6de2154ad8a85ce7c6a296100a9ce806ceb19c9629336d3f18babfd",
+      "name": "tri236_B1_1473",
+      "k": 1,
+      "A": 1473,
+      "model": {
+        "split": [
+          2,
+          3,
+          6
+        ],
+        "high": 40,
+        "middle": 4,
+        "low": 1,
+        "paired_mid": 360,
+        "single_mid": 120,
+        "final": 90,
+        "high_tiles": 1
+      },
+      "seed": 17341517724968165716,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1786.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 94272,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 17341517724968165717,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 17341517724968165718,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 17341517724968165719,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 17341517724968165720,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 17341517724968165721,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 17341517724968165722,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 17341517724968165723,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 17341517724968165724,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 17341517724968165725,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 17341517724968165726,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 17341517724968165727,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 17341517724968165728,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 17341517724968165729,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          14310,
+          [
+            "CCX",
+            89,
+            6,
+            91
+          ],
+          "Uncorrected phase kickback on HMR bit b2 (popcount=136)!"
+        ],
+        [
+          65036,
+          [
+            "CCX",
+            2,
+            3,
+            91
+          ],
+          "Uncorrected phase kickback on HMR bit b73 (popcount=369)!"
+        ],
+        [
+          21595,
+          [
+            "CCX",
+            89,
+            5,
+            91
+          ],
+          "Uncorrected phase kickback on HMR bit b12 (popcount=128)!"
+        ],
+        [
+          6605,
+          [
+            "CCX",
+            89,
+            7,
+            25
+          ],
+          "Word mismatch at word_2[0]: 136 addresses wrong!"
+        ],
+        [
+          62747,
+          [
+            "CZ",
+            89,
+            5,
+            69
+          ],
+          "Uncorrected phase kickback on HMR bit b69 (popcount=176)!"
+        ],
+        [
+          41696,
+          [
+            "CZ",
+            7,
+            5,
+            40
+          ],
+          "Uncorrected phase kickback on HMR bit b40 (popcount=420)!"
+        ],
+        [
+          75781,
+          [
+            "CZ",
+            89,
+            9,
+            87
+          ],
+          "Uncorrected phase kickback on HMR bit b87 (popcount=168)!"
+        ],
+        [
+          28958,
+          [
+            "CZ",
+            89,
+            7,
+            22
+          ],
+          "Uncorrected phase kickback on HMR bit b22 (popcount=240)!"
+        ],
+        [
+          49571,
+          [
+            "CX",
+            59,
+            8
+          ],
+          "Selection qubit q8 mutated!"
+        ],
+        [
+          7007,
+          [
+            "CX",
+            72,
+            26
+          ],
+          "Word mismatch at word_2[1]: 161 addresses wrong!"
+        ],
+        [
+          38437,
+          [
+            "CX",
+            84,
+            4
+          ],
+          "Selection qubit q4 mutated!"
+        ],
+        [
+          116,
+          [
+            "CX",
+            49,
+            6
+          ],
+          "Selection qubit q6 mutated!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "pass",
+      "receipt": "artifacts/tri236_B1_1473.json",
+      "circuit": "artifacts/tri236_B1_1473.kmb"
+    },
+    {
+      "ccx": 614,
+      "hmr": 134,
+      "ops": 77150,
+      "nq": 91,
+      "nb": 134,
+      "max_id": 133,
+      "word_controls": 10,
+      "z_pow": 0,
+      "sha256": "9e0c5a022076a09cfaf443990d8f7ff244c9b2f47f780aee7dec9962b539ca97",
+      "name": "tri236_lift_B1_1473",
+      "k": 1,
+      "A": 1473,
+      "model": {
+        "split": [
+          2,
+          3,
+          6
+        ],
+        "high": 39,
+        "middle": 4,
+        "low": 1,
+        "paired_mid": 360,
+        "single_mid": 120,
+        "final": 90,
+        "high_tiles": 1,
+        "terminal": 44546935723247,
+        "step": 83845
+      },
+      "seed": 11388576522894221468,
+      "official_Circuit_roundtrip": true,
+      "official_prefix_ccx": 278,
+      "official_cost_both": 1784.0,
+      "errors": {
+        "phase": 0,
+        "selection": 0,
+        "workspace": 0,
+        "word": 0
+      },
+      "shots_per_address": 64,
+      "shots_each_direction": 94272,
+      "domain": "B0..Bk on reachable forward and reverse endpoints",
+      "native_faults_rejected": 13,
+      "fault_shots_per_address": 1,
+      "native_faults": [
+        {
+          "mutation": "X q0",
+          "seed": 11388576522894221469,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q1",
+          "seed": 11388576522894221470,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q2",
+          "seed": 11388576522894221471,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q3",
+          "seed": 11388576522894221472,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q4",
+          "seed": 11388576522894221473,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q5",
+          "seed": 11388576522894221474,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q6",
+          "seed": 11388576522894221475,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q7",
+          "seed": 11388576522894221476,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q8",
+          "seed": 11388576522894221477,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q9",
+          "seed": 11388576522894221478,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q10",
+          "seed": 11388576522894221479,
+          "reason": "ANGLE_1: the selection register changed"
+        },
+        {
+          "mutation": "X q46",
+          "seed": 11388576522894221480,
+          "reason": "ANGLE_1: workspace qubits are not returned to |0>"
+        },
+        {
+          "mutation": "Z q0",
+          "seed": 11388576522894221481,
+          "reason": "ANGLE_1: uncorrected phase (measurement kickback)"
+        }
+      ],
+      "symbolic_deletions_rejected": 12,
+      "deletions": [
+        [
+          14320,
+          [
+            "CCX",
+            2,
+            3,
+            90
+          ],
+          "Uncorrected phase kickback on HMR bit b3 (popcount=369)!"
+        ],
+        [
+          50148,
+          [
+            "CCX",
+            2,
+            3,
+            90
+          ],
+          "Uncorrected phase kickback on HMR bit b54 (popcount=368)!"
+        ],
+        [
+          5977,
+          [
+            "CCX",
+            88,
+            8,
+            23
+          ],
+          "Word mismatch at word_1[5]: 216 addresses wrong!"
+        ],
+        [
+          14510,
+          [
+            "CCX",
+            4,
+            5,
+            90
+          ],
+          "Uncorrected phase kickback on HMR bit b3 (popcount=376)!"
+        ],
+        [
+          59195,
+          [
+            "CZ",
+            88,
+            8,
+            66
+          ],
+          "Uncorrected phase kickback on HMR bit b66 (popcount=176)!"
+        ],
+        [
+          33689,
+          [
+            "CZ",
+            7,
+            5,
+            30
+          ],
+          "Uncorrected phase kickback on HMR bit b30 (popcount=404)!"
+        ],
+        [
+          43734,
+          [
+            "CZ",
+            4,
+            5,
+            44
+          ],
+          "Uncorrected phase kickback on HMR bit b44 (popcount=368)!"
+        ],
+        [
+          71558,
+          [
+            "CZ",
+            8,
+            5,
+            84
+          ],
+          "Uncorrected phase kickback on HMR bit b84 (popcount=448)!"
+        ],
+        [
+          21558,
+          [
+            "CX",
+            86,
+            49
+          ],
+          "Uncorrected phase kickback on HMR bit b13 (popcount=168)!"
+        ],
+        [
+          31251,
+          [
+            "CX",
+            59,
+            5
+          ],
+          "Selection qubit q5 mutated!"
+        ],
+        [
+          69287,
+          [
+            "CX",
+            46,
+            7
+          ],
+          "Selection qubit q7 mutated!"
+        ],
+        [
+          45536,
+          [
+            "CX",
+            5,
+            90
+          ],
+          "Uncorrected phase kickback on HMR bit b47 (popcount=736)!"
+        ]
+      ],
+      "peak_RSS_so_far": 226000896,
+      "standalone_zero_XOR_test": "pass",
+      "receipt": "artifacts/tri236_lift_B1_1473.json",
+      "circuit": "artifacts/tri236_lift_B1_1473.kmb"
+    }
+  ],
+  "rank_audit": {
+    "1473": {
+      "counts": {
+        "3": {
+          "mixed_bits": 38430,
+          "minimum_to_cover_all": 96,
+          "log2_fraction_previous": -220.49699501348368,
+          "log2_fraction_174": null
+        },
+        "4": {
+          "mixed_bits": 40950,
+          "minimum_to_cover_all": 176,
+          "log2_fraction_previous": -108.9339059500926,
+          "log2_fraction_174": -340.89760025016585
+        }
+      },
+      "mc": {
+        "ordered_planes_unlimited": 182,
+        "log2_fraction_previous": -345.8783447116366
+      },
+      "data": {
+        "1": {
+          "anf": {
+            "degree": {
+              "10": 16,
+              "9": 14
+            },
+            "rank_above_8": 14,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              39578858
+            ]
+          },
+          "grouped": {
+            "rank_high": 91,
+            "rank_low": 15,
+            "high_decode": 79,
+            "low_decode": 11,
+            "group_ranks": [
+              91,
+              91,
+              91,
+              90
+            ],
+            "group_floor": 273,
+            "rank_over_coordinate_subsets": {
+              "3": {
+                "88": 16,
+                "90": 251,
+                "89": 188
+              },
+              "4": {
+                "91": 1365
+              }
+            },
+            "any_4443_floor": 272,
+            "any_33333_floor": 310
+          },
+          "schedule": {
+            "rebuilt_bytes_equal": true,
+            "low": 4,
+            "high": 170,
+            "writes": 96,
+            "rank_histogram": {
+              "2": 96
+            },
+            "fan_rank": 30,
+            "fan_low_span": 192,
+            "hash": "8314d7d4e700f1e30ff44a33b44d037d6bdbf750753db1c47cceaf7701adac42"
+          },
+          "tri": [
+            {
+              "split": [
+                2,
+                3,
+                6
+              ],
+              "bank_count": 46,
+              "decoder_floor": 44,
+              "rank_histogram": {
+                "7": 120
+              },
+              "per_output_floor": 614,
+              "hm_rank": 120,
+              "hl_rank": 135,
+              "hm_nonconstant": 90,
+              "CP_no_sharing_floor": 314,
+              "shared_intermediate_floor": 209
+            },
+            {
+              "split": [
+                2,
+                2,
+                7
+              ],
+              "bank_count": 92,
+              "decoder_floor": 81,
+              "rank_histogram": {
+                "3": 120
+              },
+              "per_output_floor": 411,
+              "hm_rank": 120,
+              "hl_rank": 90,
+              "hm_nonconstant": 90,
+              "CP_no_sharing_floor": 261,
+              "shared_intermediate_floor": 246
+            },
+            {
+              "split": [
+                1,
+                3,
+                7
+              ],
+              "bank_count": 92,
+              "decoder_floor": 83,
+              "rank_histogram": {
+                "7": 60
+              },
+              "per_output_floor": 353,
+              "hm_rank": 60,
+              "hl_rank": 91,
+              "hm_nonconstant": 30,
+              "CP_no_sharing_floor": 265,
+              "shared_intermediate_floor": 158
+            },
+            {
+              "split": [
+                1,
+                2,
+                8
+              ],
+              "bank_count": 184,
+              "decoder_floor": 171,
+              "rank_histogram": {
+                "3": 60
+              },
+              "per_output_floor": 321,
+              "hm_rank": 60,
+              "hl_rank": 90,
+              "hm_nonconstant": 30,
+              "CP_no_sharing_floor": 351,
+              "shared_intermediate_floor": 246
+            }
+          ]
+        },
+        "2": {
+          "anf": {
+            "degree": {
+              "10": 17,
+              "9": 13
+            },
+            "rank_above_8": 14,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              593074867
+            ]
+          },
+          "grouped": {
+            "rank_high": 91,
+            "rank_low": 15,
+            "high_decode": 79,
+            "low_decode": 11,
+            "group_ranks": [
+              91,
+              91,
+              91,
+              89
+            ],
+            "group_floor": 273
+          },
+          "schedule": {
+            "rebuilt_bytes_equal": true,
+            "low": 4,
+            "high": 170,
+            "writes": 96,
+            "rank_histogram": {
+              "2": 96
+            },
+            "fan_rank": 30,
+            "fan_low_span": 192,
+            "hash": "fe17d1b59bb6f563eb6ad3d8604b48ebedd212a5cb77effd8b13465012459a85"
+          }
+        },
+        "3": {
+          "anf": {
+            "degree": {
+              "10": 16,
+              "9": 14
+            },
+            "rank_above_8": 14,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              10604266
+            ]
+          },
+          "grouped": {
+            "rank_high": 91,
+            "rank_low": 15,
+            "high_decode": 79,
+            "low_decode": 11,
+            "group_ranks": [
+              91,
+              91,
+              91,
+              89
+            ],
+            "group_floor": 273
+          },
+          "schedule": {
+            "rebuilt_bytes_equal": true,
+            "low": 4,
+            "high": 170,
+            "writes": 96,
+            "rank_histogram": {
+              "2": 96
+            },
+            "fan_rank": 30,
+            "fan_low_span": 192,
+            "hash": "eda9ff839460cbfc005980b2b3b84708d1d76268f117c6d9e502f22c8da920eb"
+          }
+        },
+        "6": {
+          "anf": {
+            "degree": {
+              "10": 12,
+              "9": 18
+            },
+            "rank_above_8": 14,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              104024739
+            ]
+          },
+          "grouped": {
+            "rank_high": 91,
+            "rank_low": 15,
+            "high_decode": 79,
+            "low_decode": 11,
+            "group_ranks": [
+              91,
+              91,
+              91,
+              89
+            ],
+            "group_floor": 273
+          },
+          "schedule": {
+            "rebuilt_bytes_equal": true,
+            "low": 4,
+            "high": 170,
+            "writes": 96,
+            "rank_histogram": {
+              "2": 96
+            },
+            "fan_rank": 30,
+            "fan_low_span": 192,
+            "hash": "378d89dba5655cbbbef8d063c17918902e2b6c0b5c1a945ff73f68a6c3dc6929"
+          }
+        },
+        "9": {
+          "anf": {
+            "degree": {
+              "9": 14,
+              "10": 16
+            },
+            "rank_above_8": 14,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              166428681
+            ]
+          },
+          "grouped": {
+            "rank_high": 91,
+            "rank_low": 15,
+            "high_decode": 79,
+            "low_decode": 11,
+            "group_ranks": [
+              91,
+              91,
+              91,
+              90
+            ],
+            "group_floor": 273
+          },
+          "schedule": {
+            "rebuilt_bytes_equal": true,
+            "low": 4,
+            "high": 170,
+            "writes": 96,
+            "rank_histogram": {
+              "2": 96
+            },
+            "fan_rank": 30,
+            "fan_low_span": 192,
+            "hash": "9a3dbf2474e7fd64cfd03d8b927be406e39f06531d284675515ca7a0567d52b9"
+          }
+        },
+        "11": {
+          "anf": {
+            "degree": {
+              "9": 14,
+              "10": 16
+            },
+            "rank_above_8": 14,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              369646138
+            ]
+          },
+          "grouped": {
+            "rank_high": 91,
+            "rank_low": 15,
+            "high_decode": 79,
+            "low_decode": 11,
+            "group_ranks": [
+              91,
+              91,
+              91,
+              90
+            ],
+            "group_floor": 273
+          },
+          "schedule": {
+            "rebuilt_bytes_equal": true,
+            "low": 4,
+            "high": 170,
+            "writes": 96,
+            "rank_histogram": {
+              "2": 96
+            },
+            "fan_rank": 30,
+            "fan_low_span": 192,
+            "hash": "f6384dc408bcf597aed9a77cf9de84e2a1a30360e0a6a078bf71a255ae51bd9c"
+          }
+        },
+        "13": {
+          "anf": {
+            "degree": {
+              "9": 11,
+              "10": 19
+            },
+            "rank_above_8": 14,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              321472660
+            ]
+          },
+          "grouped": {
+            "rank_high": 91,
+            "rank_low": 15,
+            "high_decode": 79,
+            "low_decode": 11,
+            "group_ranks": [
+              91,
+              91,
+              91,
+              90
+            ],
+            "group_floor": 273
+          },
+          "schedule": {
+            "rebuilt_bytes_equal": true,
+            "low": 4,
+            "high": 170,
+            "writes": 96,
+            "rank_histogram": {
+              "2": 96
+            },
+            "fan_rank": 30,
+            "fan_low_span": 192,
+            "hash": "b2d35036231c3e33306d085f9eb177a3f5c9bc5d67ac4ad70346455c32c55836"
+          }
+        }
+      }
+    },
+    "1408": {
+      "counts": {
+        "3": {
+          "mixed_bits": 36750,
+          "minimum_to_cover_all": 96,
+          "log2_fraction_previous": -60.496995013483684,
+          "log2_fraction_174": null
+        },
+        "4": {
+          "mixed_bits": 39150,
+          "minimum_to_cover_all": 174,
+          "log2_fraction_previous": -156.86956216621184,
+          "log2_fraction_174": 67.10239974983415
+        }
+      },
+      "mc": {
+        "ordered_planes_unlimited": 178,
+        "log2_fraction_previous": -61.53849470875139
+      },
+      "data": {
+        "1": {
+          "anf": {
+            "degree": {
+              "10": 16,
+              "9": 14
+            },
+            "rank_above_8": 13,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              39578858
+            ]
+          },
+          "grouped": {
+            "rank_high": 87,
+            "rank_low": 15,
+            "high_decode": 75,
+            "low_decode": 11,
+            "group_ranks": [
+              87,
+              87,
+              87,
+              87
+            ],
+            "group_floor": 262,
+            "rank_over_coordinate_subsets": {
+              "3": {
+                "87": 400,
+                "86": 52,
+                "85": 3
+              },
+              "4": {
+                "87": 1365
+              }
+            },
+            "any_4443_floor": 261,
+            "any_33333_floor": 301
+          },
+          "tri": [
+            {
+              "split": [
+                2,
+                3,
+                6
+              ],
+              "bank_count": 44,
+              "decoder_floor": 42,
+              "rank_histogram": {
+                "7": 120
+              },
+              "per_output_floor": 612,
+              "hm_rank": 120,
+              "hl_rank": 129,
+              "hm_nonconstant": 90,
+              "CP_no_sharing_floor": 300,
+              "shared_intermediate_floor": 207
+            },
+            {
+              "split": [
+                2,
+                2,
+                7
+              ],
+              "bank_count": 88,
+              "decoder_floor": 77,
+              "rank_histogram": {
+                "3": 120
+              },
+              "per_output_floor": 407,
+              "hm_rank": 120,
+              "hl_rank": 90,
+              "hm_nonconstant": 90,
+              "CP_no_sharing_floor": 257,
+              "shared_intermediate_floor": 242
+            },
+            {
+              "split": [
+                1,
+                3,
+                7
+              ],
+              "bank_count": 88,
+              "decoder_floor": 79,
+              "rank_histogram": {
+                "7": 60
+              },
+              "per_output_floor": 349,
+              "hm_rank": 60,
+              "hl_rank": 87,
+              "hm_nonconstant": 30,
+              "CP_no_sharing_floor": 253,
+              "shared_intermediate_floor": 154
+            },
+            {
+              "split": [
+                1,
+                2,
+                8
+              ],
+              "bank_count": 176,
+              "decoder_floor": 163,
+              "rank_histogram": {
+                "3": 60
+              },
+              "per_output_floor": 313,
+              "hm_rank": 60,
+              "hl_rank": 90,
+              "hm_nonconstant": 30,
+              "CP_no_sharing_floor": 343,
+              "shared_intermediate_floor": 238
+            }
+          ]
+        },
+        "2": {
+          "anf": {
+            "degree": {
+              "10": 17,
+              "9": 13
+            },
+            "rank_above_8": 13,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              593074867
+            ]
+          },
+          "grouped": {
+            "rank_high": 87,
+            "rank_low": 15,
+            "high_decode": 75,
+            "low_decode": 11,
+            "group_ranks": [
+              87,
+              87,
+              87,
+              87
+            ],
+            "group_floor": 262
+          }
+        },
+        "3": {
+          "anf": {
+            "degree": {
+              "10": 16,
+              "9": 14
+            },
+            "rank_above_8": 13,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              10604266
+            ]
+          },
+          "grouped": {
+            "rank_high": 87,
+            "rank_low": 15,
+            "high_decode": 75,
+            "low_decode": 11,
+            "group_ranks": [
+              87,
+              87,
+              87,
+              87
+            ],
+            "group_floor": 262
+          }
+        },
+        "6": {
+          "anf": {
+            "degree": {
+              "10": 12,
+              "9": 18
+            },
+            "rank_above_8": 13,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              104024739
+            ]
+          },
+          "grouped": {
+            "rank_high": 87,
+            "rank_low": 15,
+            "high_decode": 75,
+            "low_decode": 11,
+            "group_ranks": [
+              87,
+              87,
+              87,
+              87
+            ],
+            "group_floor": 262
+          }
+        },
+        "9": {
+          "anf": {
+            "degree": {
+              "9": 14,
+              "10": 16
+            },
+            "rank_above_8": 13,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              166428681
+            ]
+          },
+          "grouped": {
+            "rank_high": 87,
+            "rank_low": 15,
+            "high_decode": 75,
+            "low_decode": 11,
+            "group_ranks": [
+              87,
+              87,
+              87,
+              87
+            ],
+            "group_floor": 262
+          }
+        },
+        "11": {
+          "anf": {
+            "degree": {
+              "9": 14,
+              "10": 16
+            },
+            "rank_above_8": 13,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              369646138
+            ]
+          },
+          "grouped": {
+            "rank_high": 87,
+            "rank_low": 15,
+            "high_decode": 75,
+            "low_decode": 11,
+            "group_ranks": [
+              87,
+              87,
+              87,
+              87
+            ],
+            "group_floor": 262
+          }
+        },
+        "13": {
+          "anf": {
+            "degree": {
+              "9": 11,
+              "10": 19
+            },
+            "rank_above_8": 13,
+            "rank_high_times_low4": 30,
+            "witness": [
+              511,
+              321472660
+            ]
+          },
+          "grouped": {
+            "rank_high": 87,
+            "rank_low": 15,
+            "high_decode": 75,
+            "low_decode": 11,
+            "group_ranks": [
+              87,
+              87,
+              87,
+              86
+            ],
+            "group_floor": 261
+          }
+        }
+      }
+    }
+  },
+  "multi_partition": {
+    "1473": {
+      "halves": {
+        "histogram": {
+          "323": 140,
+          "320": 70
+        },
+        "mincase": [
+          320,
+          214,
+          106,
+          1,
+          3,
+          105,
+          105
+        ],
+        "fields": "total pool writes first_parity second_parity rank1 rank2"
+      },
+      "shears": {
+        "1": {
+          "rank_histogram": {
+            "183": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 183
+        },
+        "2": {
+          "rank_histogram": {
+            "183": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 183
+        },
+        "3": {
+          "rank_histogram": {
+            "183": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 183
+        },
+        "6": {
+          "rank_histogram": {
+            "183": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 183
+        },
+        "9": {
+          "rank_histogram": {
+            "183": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 183
+        },
+        "11": {
+          "rank_histogram": {
+            "183": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 183
+        },
+        "13": {
+          "rank_histogram": {
+            "183": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 183
+        }
+      }
+    },
+    "1408": {
+      "halves": {
+        "histogram": {
+          "323": 140,
+          "320": 70
+        },
+        "mincase": [
+          320,
+          214,
+          106,
+          1,
+          3,
+          105,
+          105
+        ],
+        "fields": "total pool writes first_parity second_parity rank1 rank2"
+      },
+      "shears": {
+        "1": {
+          "rank_histogram": {
+            "175": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 175
+        },
+        "2": {
+          "rank_histogram": {
+            "175": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 175
+        },
+        "3": {
+          "rank_histogram": {
+            "175": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 175
+        },
+        "6": {
+          "rank_histogram": {
+            "175": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 175
+        },
+        "9": {
+          "rank_histogram": {
+            "175": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 175
+        },
+        "11": {
+          "rank_histogram": {
+            "175": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 175
+        },
+        "13": {
+          "rank_histogram": {
+            "175": 1920
+          },
+          "best": [
+            1,
+            0
+          ],
+          "minimum": 175
+        }
+      }
+    }
+  },
+  "local_codes": {
+    "local": {
+      "1": {
+        "rank": 183,
+        "nullity": 9,
+        "distance": 59,
+        "witness": "0x81dd5311ee964e202118a0768801bc100e10b8865c81b13c",
+        "min_two_support": 79,
+        "min_two_witness": [
+          "0x1f47ccf00433af9c9b213e7d82434c04f64efe48b76dc733",
+          "0x2ec54c09382c91e8f9253a9ce233802900e5701490964ecb"
+        ],
+        "max_unimprovable": 78
+      },
+      "2": {
+        "rank": 183,
+        "nullity": 9,
+        "distance": 55,
+        "witness": "0x1903030783748a0f0a0005342d22003d181481957a56a8d3",
+        "min_two_support": 77,
+        "min_two_witness": [
+          "0x1903030783748a0f0a0005342d22003d181481957a56a8d3",
+          "0xaf693ac5e79f08230c1d8c0cf183c082ab3893969a9ee8d2"
+        ],
+        "max_unimprovable": 76
+      },
+      "3": {
+        "rank": 183,
+        "nullity": 9,
+        "distance": 60,
+        "witness": "0x1545ff8417e31740bbc0c302e67cb09030473c043b8b72c6",
+        "min_two_support": 79,
+        "min_two_witness": [
+          "0x541645470686e2a9983d6930029d04ec717ab467b3f105fe",
+          "0xb328c4cb800a105118bd5f3a4795cc84d1056aaa61a00d0f"
+        ],
+        "max_unimprovable": 78
+      },
+      "6": {
+        "rank": 183,
+        "nullity": 9,
+        "distance": 60,
+        "witness": "0x34db3e2340bbe005805862223e95690c284c22179c807335",
+        "min_two_support": 78,
+        "min_two_witness": [
+          "0x5b72d319c6c3af8a90823aaf23f02b1e4307c218bf74123c",
+          "0x9ae17720c9b57b94e410707f236063c7d3033824c9307204"
+        ],
+        "max_unimprovable": 77
+      },
+      "9": {
+        "rank": 183,
+        "nullity": 9,
+        "distance": 61,
+        "witness": "0x44610b97fd03c116ef0911fe02d0a404aa11e0562d5e82",
+        "min_two_support": 80,
+        "min_two_witness": [
+          "0x44610b97fd03c116ef0911fe02d0a404aa11e0562d5e82",
+          "0xca62870071e7d04765924003b034ac8b4f8d0048f9176a61"
+        ],
+        "max_unimprovable": 79
+      },
+      "11": {
+        "rank": 183,
+        "nullity": 9,
+        "distance": 59,
+        "witness": "0x5febb0d8445d0602c8213161263c1f045303c5c37d6800cf",
+        "min_two_support": 79,
+        "min_two_witness": [
+          "0x27b413b76445f2ee805032870d32a901e3e6470d068c11f4",
+          "0x5febb0d8445d0602c8213161263c1f045303c5c37d6800cf"
+        ],
+        "max_unimprovable": 78
+      },
+      "13": {
+        "rank": 183,
+        "nullity": 9,
+        "distance": 60,
+        "witness": "0x25b862418000c16d480a4b422f58c5a78cd4950c14f18898",
+        "min_two_support": 77,
+        "min_two_witness": [
+          "0x1e8d91f1ccc3d21440189ec3c85d73ad6344060dc46480a2",
+          "0x25b862418000c16d480a4b422f58c5a78cd4950c14f18898"
+        ],
+        "max_unimprovable": 76
+      }
+    },
+    "four": {
+      "1408": {
+        "four_masks": 1365,
+        "rank_one_span_upper_hist": {
+          "3": 213,
+          "0": 195,
+          "2": 397,
+          "1": 417,
+          "5": 32,
+          "4": 105,
+          "6": 5,
+          "7": 1
+        },
+        "threshold": 43,
+        "ruled_out": 1365
+      },
+      "1473": {
+        "four_masks": 1365,
+        "rank_one_span_upper_hist": {
+          "24": 147,
+          "26": 43,
+          "20": 166,
+          "21": 242,
+          "23": 192,
+          "22": 262,
+          "18": 51,
+          "27": 20,
+          "25": 88,
+          "17": 18,
+          "19": 123,
+          "28": 9,
+          "29": 2,
+          "30": 1,
+          "15": 1
+        },
+        "threshold": 45,
+        "ruled_out": 1365
+      }
+    }
+  },
+  "generalized_support": {
+    "1": {
+      "subspaces_visited": 16039,
+      "savings": {
+        "2": {
+          "required_changed": 89,
+          "retained_indices": [
+            2,
+            10,
+            33,
+            34,
+            58,
+            82,
+            87
+          ]
+        },
+        "3": {
+          "required_changed": 93,
+          "retained_indices": [
+            10,
+            82,
+            87
+          ]
+        },
+        "4": {
+          "required_changed": 96,
+          "retained_indices": []
+        }
+      }
+    },
+    "2": {
+      "subspaces_visited": 16959,
+      "savings": {
+        "2": {
+          "required_changed": 89,
+          "retained_indices": [
+            21,
+            35,
+            57,
+            78,
+            82,
+            85,
+            89
+          ]
+        },
+        "3": {
+          "required_changed": 94,
+          "retained_indices": [
+            39,
+            95
+          ]
+        },
+        "4": {
+          "required_changed": 96,
+          "retained_indices": []
+        }
+      }
+    },
+    "3": {
+      "subspaces_visited": 18872,
+      "savings": {
+        "2": {
+          "required_changed": 90,
+          "retained_indices": [
+            7,
+            9,
+            32,
+            46,
+            82,
+            91
+          ]
+        },
+        "3": {
+          "required_changed": 93,
+          "retained_indices": [
+            27,
+            35,
+            37
+          ]
+        },
+        "4": {
+          "required_changed": 95,
+          "retained_indices": [
+            27
+          ]
+        }
+      }
+    },
+    "6": {
+      "subspaces_visited": 19001,
+      "savings": {
+        "2": {
+          "required_changed": 90,
+          "retained_indices": [
+            2,
+            7,
+            39,
+            78,
+            88,
+            90
+          ]
+        },
+        "3": {
+          "required_changed": 93,
+          "retained_indices": [
+            23,
+            35,
+            67
+          ]
+        },
+        "4": {
+          "required_changed": 95,
+          "retained_indices": [
+            60
+          ]
+        }
+      }
+    },
+    "9": {
+      "subspaces_visited": 15421,
+      "savings": {
+        "2": {
+          "required_changed": 90,
+          "retained_indices": [
+            17,
+            20,
+            31,
+            44,
+            82,
+            87
+          ]
+        },
+        "3": {
+          "required_changed": 93,
+          "retained_indices": [
+            21,
+            30,
+            94
+          ]
+        },
+        "4": {
+          "required_changed": 96,
+          "retained_indices": []
+        }
+      }
+    },
+    "11": {
+      "subspaces_visited": 19003,
+      "savings": {
+        "2": {
+          "required_changed": 90,
+          "retained_indices": [
+            22,
+            40,
+            53,
+            65,
+            67,
+            85
+          ]
+        },
+        "3": {
+          "required_changed": 94,
+          "retained_indices": [
+            80,
+            95
+          ]
+        },
+        "4": {
+          "required_changed": 95,
+          "retained_indices": [
+            29
+          ]
+        }
+      }
+    },
+    "13": {
+      "subspaces_visited": 16273,
+      "savings": {
+        "2": {
+          "required_changed": 90,
+          "retained_indices": [
+            24,
+            59,
+            74,
+            78,
+            85,
+            95
+          ]
+        },
+        "3": {
+          "required_changed": 93,
+          "retained_indices": [
+            16,
+            34,
+            56
+          ]
+        },
+        "4": {
+          "required_changed": 96,
+          "retained_indices": []
+        }
+      }
+    }
+  },
+  "proofs": {
+    "1473": {
+      "minimum_writes_by_group_size": [
+        0,
+        28,
+        29,
+        44,
+        47
+      ],
+      "partition_dp": [
+        0,
+        28,
+        29,
+        44,
+        47,
+        73,
+        76,
+        91,
+        94,
+        120,
+        123,
+        138,
+        141,
+        167,
+        170,
+        185
+      ],
+      "all_disjoint_ANF_groups_le4_floor": 275
+    },
+    "1408": {
+      "minimum_writes_by_group_size": [
+        0,
+        25,
+        28,
+        43,
+        45
+      ],
+      "partition_dp": [
+        0,
+        25,
+        28,
+        43,
+        45,
+        70,
+        73,
+        88,
+        90,
+        115,
+        118,
+        133,
+        135,
+        160,
+        163,
+        178
+      ],
+      "all_disjoint_ANF_groups_le4_floor": 264
+    }
+  },
+  "external_apache_source_hashes": {
+    "legacy134\\leader.dll": "1b05b4ce9931a0ba8cb9a47a179229e0f3303e1aa955d792d5a828c609d3a73b",
+    "legacy134\\planes89.dll": "10242c0e172840d8946bc90b02e07c9ed3813f8b1940bed94b068feee6efd051",
+    "legacy134\\leader.py": "ad9fbee4b8e71742a41a3a41721b07eafc70d128218fb99b0334b78a6255fb22",
+    "legacy134\\council96.py": "368d97e7209820c8c578b3ea79f0ceafb1dcb4b7ed26f0e5f7b7c25bddd92699",
+    "legacy134\\columns93.py": "70337c5ad2bdbbff35ff97b12f8f014a50d6e1d01be9aab426f5813d57bd0510",
+    "legacy134\\gates77.py": "5f7847868e5570694656627d8d690808c902f44152457b509ac58476165b98fc",
+    "legacy134\\follower93.py": "c723da44e8d40faaf61c362f1c9e615b3080fb101798a10bace8535f1a97e8af",
+    "legacy134\\cache89.py": "20140e186fc3d857e880c5e864f5b9b167c1c1541d677c12d56ce05b069ff05e",
+    "src\\build.py": "16d64e39991f70fe9df243b703aab7ebca6216e7a45c665aba29eaebd1977bab",
+    "src\\kmb77.py": "ba9967504d79273ed8cb5e38ff8b012e2f8528643b21eb9f475c4a387a8f953f"
+  },
+  "peak_RSS_bytes": 226000896,
+  "requested_hard_cap": 226000000,
+  "per_worker_log": "rss.jsonl",
+  "new_release": false,
+  "prototype_summary": {
+    "count": 14,
+    "native_faults": 182,
+    "symbolic_deletions": 168,
+    "B1_executions_per_direction": 1294848
+  }
+}

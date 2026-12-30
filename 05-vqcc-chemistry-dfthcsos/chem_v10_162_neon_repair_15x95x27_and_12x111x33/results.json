@@ -1,0 +1,582 @@
+{
+  "mission": "V10-TITAN #162: Pure-CPU car5-Preserving Surgical Repair of 15/95/27 & 12/111/33",
+  "generated_utc": "2026-12-29T19:49:07Z",
+  "license": "Apache-2.0",
+  "compliance": {
+    "cpu_only": true,
+    "single_threaded_blas": true,
+    "torch_or_cuda_imported": false,
+    "wsl_used": false,
+    "guarded_npz_touched": false,
+    "uploads_performed": false,
+    "ws_cap_requested_bytes": 220000000,
+    "ws_effective_max_bytes_observed": [
+      219996160
+    ],
+    "ws_effective_flags_observed": [
+      6
+    ],
+    "ws_hard_max_verified_via_GetProcessWorkingSetSizeEx": true,
+    "logged_process_count": 14,
+    "max_peak_rss_bytes": 220004352,
+    "max_peak_rss_mb": 220.004,
+    "within_240mb_hard_cap": true
+  },
+  "targets": {
+    "15_95_27": {
+      "status": "VERIFIED_FLIPPED_TO_PASS",
+      "shape": [
+        15,
+        95,
+        27
+      ],
+      "A": 1501,
+      "T_nl": 5548,
+      "before_raw": {
+        "status": "VERIFIED_RAW_FCIDUMP",
+        "file": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_162_neon_repair_15x95x27_and_12x111x33\\inputs\\15_95_27_base_car5.npz",
+        "file_sha256": "6c03487dba60092658564ad7ca4c933e05cc452e7f07bda00cff2ebf81c905f2",
+        "fcidump_sha256": "e5a48af746fd075026dec9e8f5df2d363802a121e8c53af9a0b984bde695e1bd",
+        "chemistry_pass": false,
+        "e1_mHa": 19.752067814474426,
+        "e2_mHa": 20.05177739383592,
+        "Lambda": 285.8775179277881,
+        "E_gap": 3.914912000000186,
+        "lambda_eff": 47.14916876217211,
+        "gap_in_domain": true,
+        "e_gap_margin_ok": true,
+        "metrics": {
+          "error_1": 0.019752067814474427,
+          "error_2": 0.02005177739383592,
+          "Lambda": 285.8775179277881,
+          "E_SOS": -22144.188262,
+          "E_gap": 3.914912000000186,
+          "lambda_eff": 47.14916876217211,
+          "gap_in_domain": true
+        },
+        "contract": {
+          "exact_keys": true,
+          "keys": [
+            "H1_I",
+            "H2_I",
+            "Hsym_lower",
+            "U",
+            "W",
+            "angle_words",
+            "brot",
+            "tree_edges"
+          ],
+          "brot": 7,
+          "shape_W": [
+            15,
+            95,
+            27
+          ],
+          "shape_angle_words": [
+            1501,
+            75
+          ],
+          "max_U_diff": 3.3306690738754696e-16,
+          "u_match_lt_1e13": true,
+          "fixed_shifts_exact": true
+        },
+        "ws_limit": {
+          "requested_ws_cap_bytes": 220000000,
+          "effective_ws_min_bytes": 1048576,
+          "effective_ws_max_bytes": 219996160,
+          "effective_ws_max_mb": 219.996,
+          "effective_ws_flags": 6,
+          "hard_max_enabled": true
+        },
+        "peak_rss_mb": 220.004
+      },
+      "after_raw": {
+        "status": "VERIFIED_RAW_FCIDUMP",
+        "file": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_162_neon_repair_15x95x27_and_12x111x33\\outputs\\15_95_27_repaired_car5.npz",
+        "file_sha256": "89f691dae22c44d9784049114be4a9504e654987be8e7b291c53dd902797608f",
+        "fcidump_sha256": "e5a48af746fd075026dec9e8f5df2d363802a121e8c53af9a0b984bde695e1bd",
+        "chemistry_pass": true,
+        "e1_mHa": 19.385369340283706,
+        "e2_mHa": 19.993577377929537,
+        "Lambda": 286.32153080619406,
+        "E_gap": 4.059779136146972,
+        "lambda_eff": 48.04500543614293,
+        "gap_in_domain": true,
+        "e_gap_margin_ok": true,
+        "metrics": {
+          "error_1": 0.019385369340283707,
+          "error_2": 0.019993577377929537,
+          "Lambda": 286.32153080619406,
+          "E_SOS": -22144.333129136146,
+          "E_gap": 4.059779136146972,
+          "lambda_eff": 48.04500543614293,
+          "gap_in_domain": true
+        },
+        "contract": {
+          "exact_keys": true,
+          "keys": [
+            "H1_I",
+            "H2_I",
+            "Hsym_lower",
+            "U",
+            "W",
+            "angle_words",
+            "brot",
+            "tree_edges"
+          ],
+          "brot": 7,
+          "shape_W": [
+            15,
+            95,
+            27
+          ],
+          "shape_angle_words": [
+            1501,
+            75
+          ],
+          "max_U_diff": 0.0,
+          "u_match_lt_1e13": true,
+          "fixed_shifts_exact": true,
+          "ref_path": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_162_neon_repair_15x95x27_and_12x111x33\\inputs\\15_95_27_base_car5.npz",
+          "ref_keys_identical": true,
+          "tree_edges_identical": true,
+          "shape_W_identical": true,
+          "car5_diff_total": 0,
+          "car5_diff_h1": 0,
+          "car5_diff_h2": 0,
+          "car5_exact_match": true,
+          "angle_words_changed_h1": 911,
+          "angle_words_changed_h2": 746
+        },
+        "ws_limit": {
+          "requested_ws_cap_bytes": 220000000,
+          "effective_ws_min_bytes": 1048576,
+          "effective_ws_max_bytes": 219996160,
+          "effective_ws_max_mb": 219.996,
+          "effective_ws_flags": 6,
+          "hard_max_enabled": true
+        },
+        "peak_rss_mb": 220.004
+      },
+      "deltas": {
+        "e1_mHa": -0.366698,
+        "e2_mHa": -0.0582,
+        "e2_headroom_before_mHa2": -2.0738,
+        "e2_headroom_after_mHa2": 0.2569,
+        "E_gap": 0.144867,
+        "lambda_eff": 0.895837
+      },
+      "discrete_accepts": 747,
+      "pareto_sweep": [
+        {
+          "name": "noret",
+          "e1_mHa": 18.91168477848774,
+          "e2_mHa": 19.99358386088057,
+          "Lambda": 286.3348335590414,
+          "E_gap": 4.07756227870243,
+          "lambda_eff": 48.15049032627886,
+          "gap_in_domain": true,
+          "chemistry_pass": true
+        },
+        {
+          "name": "coupled_eta0_0.0e+00",
+          "e1_mHa": 19.294867341009418,
+          "e2_mHa": 20.053720916775998,
+          "Lambda": 286.2262570343339,
+          "E_gap": 3.9149079999994,
+          "lambda_eff": 47.17809260979865,
+          "gap_in_domain": true,
+          "chemistry_pass": false
+        },
+        {
+          "name": "coupled_eta1_1.0e-07",
+          "e1_mHa": 19.423485145986884,
+          "e2_mHa": 20.053671107403673,
+          "Lambda": 285.89333307100156,
+          "E_gap": 3.9149079999992864,
+          "lambda_eff": 47.1504579927257,
+          "gap_in_domain": true,
+          "chemistry_pass": false
+        },
+        {
+          "name": "coupled_eta2_2.2e-07",
+          "e1_mHa": 19.473896079275555,
+          "e2_mHa": 20.056785660406653,
+          "Lambda": 285.6656142919515,
+          "E_gap": 3.914907999999741,
+          "lambda_eff": 47.131546683557296,
+          "gap_in_domain": true,
+          "chemistry_pass": false
+        },
+        {
+          "name": "coupled_eta3_3.8e-07",
+          "e1_mHa": 19.48124577769605,
+          "e2_mHa": 20.062464941507827,
+          "Lambda": 285.4644356297951,
+          "E_gap": 3.914908000000082,
+          "lambda_eff": 47.114833130095256,
+          "gap_in_domain": true,
+          "chemistry_pass": false
+        }
+      ],
+      "intermediate_egap_pareto": [
+        {
+          "stage": "noret_oopt_selected",
+          "e1_mHa": 19.385369340283706,
+          "e2_mHa": 19.993577377929537,
+          "E_gap": 4.059779136146972,
+          "lambda_eff": 48.04500543614293,
+          "chemistry_pass": true
+        },
+        {
+          "stage": "aim_4.055_eta0",
+          "e1_mHa": 19.25376,
+          "e2_mHa": 19.994568,
+          "E_gap": 4.055,
+          "lambda_eff": 48.01476,
+          "chemistry_pass": true
+        },
+        {
+          "stage": "aim_4.040_eta0",
+          "e1_mHa": 19.42774,
+          "e2_mHa": 19.996345,
+          "E_gap": 4.04,
+          "lambda_eff": 47.92569,
+          "chemistry_pass": true
+        },
+        {
+          "stage": "aim_4.020_eta0",
+          "e1_mHa": 19.42166,
+          "e2_mHa": 20.000393,
+          "E_gap": 4.02,
+          "lambda_eff": 47.80671,
+          "chemistry_pass": false
+        },
+        {
+          "stage": "aim_3.914908_eta0",
+          "e1_mHa": 19.29487,
+          "e2_mHa": 20.05372,
+          "E_gap": 3.914908,
+          "lambda_eff": 47.17809,
+          "chemistry_pass": false
+        }
+      ]
+    },
+    "12_111_33": {
+      "status": "VERIFIED_WIDENED_PASS",
+      "shape": [
+        12,
+        111,
+        33
+      ],
+      "A": 1408,
+      "T_nl": 5913,
+      "before_raw": {
+        "status": "VERIFIED_RAW_FCIDUMP",
+        "file": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_162_neon_repair_15x95x27_and_12x111x33\\inputs\\12_111_33_base_car5.npz",
+        "file_sha256": "753a8a43511612eb1f5adb6d6cf449ae2ad586ef6a7a1172821bee6ed7c4880e",
+        "fcidump_sha256": "e5a48af746fd075026dec9e8f5df2d363802a121e8c53af9a0b984bde695e1bd",
+        "chemistry_pass": true,
+        "e1_mHa": 19.513205438316074,
+        "e2_mHa": 19.72691582795981,
+        "Lambda": 286.05335780027775,
+        "E_gap": 3.914912000000186,
+        "lambda_eff": 47.16376692141503,
+        "gap_in_domain": true,
+        "e_gap_margin_ok": true,
+        "metrics": {
+          "error_1": 0.019513205438316073,
+          "error_2": 0.01972691582795981,
+          "Lambda": 286.05335780027775,
+          "E_SOS": -22144.188262,
+          "E_gap": 3.914912000000186,
+          "lambda_eff": 47.16376692141503,
+          "gap_in_domain": true
+        },
+        "contract": {
+          "exact_keys": true,
+          "keys": [
+            "H1_I",
+            "H2_I",
+            "Hsym_lower",
+            "U",
+            "W",
+            "angle_words",
+            "brot",
+            "tree_edges"
+          ],
+          "brot": 7,
+          "shape_W": [
+            12,
+            111,
+            33
+          ],
+          "shape_angle_words": [
+            1408,
+            75
+          ],
+          "max_U_diff": 3.3306690738754696e-16,
+          "u_match_lt_1e13": true,
+          "fixed_shifts_exact": true
+        },
+        "ws_limit": {
+          "requested_ws_cap_bytes": 220000000,
+          "effective_ws_min_bytes": 1048576,
+          "effective_ws_max_bytes": 219996160,
+          "effective_ws_max_mb": 219.996,
+          "effective_ws_flags": 6,
+          "hard_max_enabled": true
+        },
+        "peak_rss_mb": 220.004
+      },
+      "after_raw": {
+        "status": "VERIFIED_RAW_FCIDUMP",
+        "file": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_162_neon_repair_15x95x27_and_12x111x33\\outputs\\12_111_33_repaired_car5.npz",
+        "file_sha256": "e1fa70f6a86106b62eba3cf8a5fea89dcfca6c254cc9ebb66470c4beadbe689e",
+        "fcidump_sha256": "e5a48af746fd075026dec9e8f5df2d363802a121e8c53af9a0b984bde695e1bd",
+        "chemistry_pass": true,
+        "e1_mHa": 19.23103464009022,
+        "e2_mHa": 19.662400674388163,
+        "Lambda": 287.16381555322397,
+        "E_gap": 4.058534442257951,
+        "lambda_eff": 48.108801379445566,
+        "gap_in_domain": true,
+        "e_gap_margin_ok": true,
+        "metrics": {
+          "error_1": 0.019231034640090218,
+          "error_2": 0.019662400674388163,
+          "Lambda": 287.16381555322397,
+          "E_SOS": -22144.331884442257,
+          "E_gap": 4.058534442257951,
+          "lambda_eff": 48.108801379445566,
+          "gap_in_domain": true
+        },
+        "contract": {
+          "exact_keys": true,
+          "keys": [
+            "H1_I",
+            "H2_I",
+            "Hsym_lower",
+            "U",
+            "W",
+            "angle_words",
+            "brot",
+            "tree_edges"
+          ],
+          "brot": 7,
+          "shape_W": [
+            12,
+            111,
+            33
+          ],
+          "shape_angle_words": [
+            1408,
+            75
+          ],
+          "max_U_diff": 0.0,
+          "u_match_lt_1e13": true,
+          "fixed_shifts_exact": true,
+          "ref_path": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_162_neon_repair_15x95x27_and_12x111x33\\inputs\\12_111_33_base_car5.npz",
+          "ref_keys_identical": true,
+          "tree_edges_identical": true,
+          "shape_W_identical": true,
+          "car5_diff_total": 0,
+          "car5_diff_h1": 0,
+          "car5_diff_h2": 0,
+          "car5_exact_match": true,
+          "angle_words_changed_h1": 970,
+          "angle_words_changed_h2": 703
+        },
+        "ws_limit": {
+          "requested_ws_cap_bytes": 220000000,
+          "effective_ws_min_bytes": 1048576,
+          "effective_ws_max_bytes": 219996160,
+          "effective_ws_max_mb": 219.996,
+          "effective_ws_flags": 6,
+          "hard_max_enabled": true
+        },
+        "peak_rss_mb": 220.0
+      },
+      "lowlam_alt_raw": {
+        "status": "VERIFIED_RAW_FCIDUMP",
+        "file": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_162_neon_repair_15x95x27_and_12x111x33\\outputs\\12_111_33_repaired_lowlam_car5.npz",
+        "file_sha256": "24e07caaa238e9bb2a524b013403ce19a0db62c525c56f44861038874c513d11",
+        "fcidump_sha256": "e5a48af746fd075026dec9e8f5df2d363802a121e8c53af9a0b984bde695e1bd",
+        "chemistry_pass": true,
+        "e1_mHa": 19.475747653371467,
+        "e2_mHa": 19.724542464132345,
+        "Lambda": 286.1971527057621,
+        "E_gap": 3.9149079999988317,
+        "lambda_eff": 47.17567742768402,
+        "gap_in_domain": true,
+        "e_gap_margin_ok": true,
+        "metrics": {
+          "error_1": 0.019475747653371466,
+          "error_2": 0.019724542464132345,
+          "Lambda": 286.1971527057621,
+          "E_SOS": -22144.188258,
+          "E_gap": 3.9149079999988317,
+          "lambda_eff": 47.17567742768402,
+          "gap_in_domain": true
+        },
+        "contract": {
+          "exact_keys": true,
+          "keys": [
+            "H1_I",
+            "H2_I",
+            "Hsym_lower",
+            "U",
+            "W",
+            "angle_words",
+            "brot",
+            "tree_edges"
+          ],
+          "brot": 7,
+          "shape_W": [
+            12,
+            111,
+            33
+          ],
+          "shape_angle_words": [
+            1408,
+            75
+          ],
+          "max_U_diff": 0.0,
+          "u_match_lt_1e13": true,
+          "fixed_shifts_exact": true,
+          "ref_path": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_162_neon_repair_15x95x27_and_12x111x33\\inputs\\12_111_33_base_car5.npz",
+          "ref_keys_identical": true,
+          "tree_edges_identical": true,
+          "shape_W_identical": true,
+          "car5_diff_total": 0,
+          "car5_diff_h1": 0,
+          "car5_diff_h2": 0,
+          "car5_exact_match": true,
+          "angle_words_changed_h1": 1066,
+          "angle_words_changed_h2": 703
+        },
+        "ws_limit": {
+          "requested_ws_cap_bytes": 220000000,
+          "effective_ws_min_bytes": 1048576,
+          "effective_ws_max_bytes": 219996160,
+          "effective_ws_max_mb": 219.996,
+          "effective_ws_flags": 6,
+          "hard_max_enabled": true
+        },
+        "peak_rss_mb": 220.004
+      },
+      "deltas": {
+        "e1_mHa": -0.282171,
+        "e2_mHa": -0.064515,
+        "e2_headroom_before_mHa2": 10.8488,
+        "e2_headroom_after_mHa2": 13.39,
+        "e2_headroom_gain_pct": 23.42,
+        "E_gap": 0.143622,
+        "lambda_eff": 0.945034
+      },
+      "discrete_accepts": 720,
+      "pareto_sweep": [
+        {
+          "name": "noret",
+          "e1_mHa": 18.623464244940035,
+          "e2_mHa": 19.662399590001304,
+          "Lambda": 287.2185801924646,
+          "E_gap": 4.063138344631625,
+          "lambda_eff": 48.14050851137425,
+          "gap_in_domain": true,
+          "chemistry_pass": true
+        },
+        {
+          "name": "coupled_eta0_0.0e+00",
+          "e1_mHa": 19.19792312047495,
+          "e2_mHa": 19.717068426194793,
+          "Lambda": 287.0893192649663,
+          "E_gap": 3.9149079999992864,
+          "lambda_eff": 47.24965651474171,
+          "gap_in_domain": true,
+          "chemistry_pass": true
+        },
+        {
+          "name": "coupled_eta1_1.0e-07",
+          "e1_mHa": 19.38935304103594,
+          "e2_mHa": 19.71861758804733,
+          "Lambda": 286.57568076470875,
+          "E_gap": 3.9149079999989453,
+          "lambda_eff": 47.2070794035529,
+          "gap_in_domain": true,
+          "chemistry_pass": true
+        },
+        {
+          "name": "coupled_eta2_2.2e-07",
+          "e1_mHa": 19.3764669511101,
+          "e2_mHa": 19.7213164180141,
+          "Lambda": 286.3970846258345,
+          "E_gap": 3.9149079999994,
+          "lambda_eff": 47.19226600734394,
+          "gap_in_domain": true,
+          "chemistry_pass": true
+        },
+        {
+          "name": "coupled_eta3_3.8e-07",
+          "e1_mHa": 19.344954037340408,
+          "e2_mHa": 19.73054684063915,
+          "Lambda": 286.0173446149515,
+          "E_gap": 3.914907999999741,
+          "lambda_eff": 47.16075356156909,
+          "gap_in_domain": true,
+          "chemistry_pass": true
+        }
+      ],
+      "intermediate_egap_pareto": [
+        {
+          "stage": "noret_oopt_primary",
+          "e1_mHa": 19.23103464009022,
+          "e2_mHa": 19.662400674388163,
+          "E_gap": 4.058534442257951,
+          "lambda_eff": 48.108801379445566,
+          "chemistry_pass": true
+        },
+        {
+          "stage": "aim_4.020_eta0",
+          "e1_mHa": 18.83522,
+          "e2_mHa": 19.666786,
+          "E_gap": 4.02,
+          "lambda_eff": 47.87662,
+          "chemistry_pass": true
+        },
+        {
+          "stage": "aim_3.980_eta0",
+          "e1_mHa": 19.26837,
+          "e2_mHa": 19.679335,
+          "E_gap": 3.98,
+          "lambda_eff": 47.63738,
+          "chemistry_pass": true
+        },
+        {
+          "stage": "aim_3.950_eta0",
+          "e1_mHa": 19.30249,
+          "e2_mHa": 19.694186,
+          "E_gap": 3.95,
+          "lambda_eff": 47.45725,
+          "chemistry_pass": true
+        },
+        {
+          "stage": "aim_3.914908_eta0",
+          "e1_mHa": 19.379451,
+          "e2_mHa": 19.716193,
+          "E_gap": 3.914908,
+          "lambda_eff": 47.24609,
+          "chemistry_pass": true
+        },
+        {
+          "stage": "aim_3.914908_lowlam_alt",
+          "e1_mHa": 19.475747653371467,
+          "e2_mHa": 19.724542464132345,
+          "E_gap": 3.9149079999988317,
+          "lambda_eff": 47.17567742768402,
+          "chemistry_pass": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "task": "V10-TITAN #143 (Neon XHigh, CPU-Only <= 240 MB RSS)",
+  "license": "Apache-2.0",
+  "hardware": "CPU-only (CUDA_VISIBLE_DEVICES=empty, OMP/OPENBLAS/MKL_NUM_THREADS=1, zero torch/CUDA)",
+  "peak_rss_mb_max": 219.03,
+  "peak_rss_by_run_mb": {
+    "deliverable_1_car5_quad": 183.92,
+    "deliverable_2_price_table_45": 179.47,
+    "deliverable_3_smoke_11_127_35_15loaders": 219.03,
+    "deliverable_3_smoke_134_4batches": 182.46
+  },
+  "verified_circuits_total": 125,
+  "deliverable_1_summary": {
+    "chemistry_invariance_11_127_35": {
+      "input": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_a100_overnight\\job04c_winners\\11_127_35\\candidate.npz",
+      "A": 1473,
+      "shape": "11/127/35",
+      "max_u_diff": 8.326672684688674e-16,
+      "max_X_diff": 2.7755575615628914e-16,
+      "max_gram_1b_diff": 4.440892098500626e-16,
+      "zero_chemistry_loss_proven": true,
+      "saved_npz": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_143_neon_car5quad_cache89_priority66_compiler\\smoke_11_127_35_car5quad\\candidate_car5quad.npz"
+    },
+    "algebraic_quad_ranks": {
+      "1311": {
+        "car5_quad": {
+          "quad_rank_47": 54,
+          "quad_rank_38": 67
+        },
+        "car5_quad_lin": {
+          "quad_rank_47": 63,
+          "quad_rank_38": 76
+        },
+        "car5_random": {
+          "quad_rank_47": 78,
+          "quad_rank_38": 91
+        }
+      },
+      "1406": {
+        "car5_quad": {
+          "quad_rank_47": 54,
+          "quad_rank_38": 67
+        },
+        "car5_quad_lin": {
+          "quad_rank_47": 63,
+          "quad_rank_38": 76
+        },
+        "car5_random": {
+          "quad_rank_47": 78,
+          "quad_rank_38": 91
+        }
+      },
+      "1408": {
+        "car5_quad": {
+          "quad_rank_47": 54,
+          "quad_rank_38": 67
+        },
+        "car5_quad_lin": {
+          "quad_rank_47": 63,
+          "quad_rank_38": 76
+        },
+        "car5_random": {
+          "quad_rank_47": 78,
+          "quad_rank_38": 91
+        }
+      },
+      "1473": {
+        "car5_quad": {
+          "quad_rank_47": 54,
+          "quad_rank_38": 67
+        },
+        "car5_quad_lin": {
+          "quad_rank_47": 63,
+          "quad_rank_38": 76
+        },
+        "car5_random": {
+          "quad_rank_47": 78,
+          "quad_rank_38": 91
+        }
+      },
+      "1501": {
+        "car5_quad": {
+          "quad_rank_47": 54,
+          "quad_rank_38": 67
+        },
+        "car5_quad_lin": {
+          "quad_rank_47": 63,
+          "quad_rank_38": 76
+        },
+        "car5_random": {
+          "quad_rank_47": 78,
+          "quad_rank_38": 91
+        }
+      }
+    },
+    "ablation_1473_car5_quad_B1": {
+      "naive_anc2": {
+        "exp": 273.0,
+        "ccx": 272,
+        "ccz": 2,
+        "stalls": 2,
+        "anc": 2,
+        "tb": 0,
+        "obs": 272.99874830278344
+      },
+      "auto_anc4": {
+        "exp": 270.0,
+        "ccx": 270,
+        "ccz": 0,
+        "comp": {
+          "low": 4,
+          "high": 170,
+          "writes": 96
+        },
+        "stalls": 0,
+        "anc": 4,
+        "tb": 0,
+        "T": true,
+        "obs": 270.0,
+        "q": 128,
+        "mut": 11
+      }
+    },
+    "comparison_file": "car5_quad_comparison.json"
+  },
+  "deliverable_2_summary": {
+    "n_verified_circuits": 45,
+    "price_table_compact": {
+      "1311": {
+        "B0_car5": 262.0,
+        "B1_dense_car5": 252.0,
+        "L15_m20_car5": 215.0,
+        "L15_m16_car5": 189.0,
+        "L14_m20_car5": 207.0,
+        "L14_m16_car5": 180.0,
+        "L13_m20_car5": 196.0,
+        "L13_m16_car5": 172.0,
+        "L12_m16_car5": 163.0
+      },
+      "1406": {
+        "B0_car5": 272.0,
+        "B1_dense_car5": 263.0,
+        "L15_m20_car5": 221.0,
+        "L15_m16_car5": 195.0,
+        "L14_m20_car5": 213.0,
+        "L14_m16_car5": 187.0,
+        "L13_m20_car5": 202.0,
+        "L13_m16_car5": 179.0,
+        "L12_m16_car5": 169.0
+      },
+      "1408": {
+        "B0_car5": 273.0,
+        "B1_dense_car5": 262.0,
+        "L15_m20_car5": 221.0,
+        "L15_m16_car5": 195.0,
+        "L14_m20_car5": 213.0,
+        "L14_m16_car5": 187.0,
+        "L13_m20_car5": 202.0,
+        "L13_m16_car5": 179.0,
+        "L12_m16_car5": 169.0
+      },
+      "1473": {
+        "B0_car5": 281.5,
+        "B1_dense_car5": 270.0,
+        "L15_m20_car5": 225.0,
+        "L15_m16_car5": 203.0,
+        "L14_m20_car5": 219.0,
+        "L14_m16_car5": 194.0,
+        "L13_m20_car5": 208.0,
+        "L13_m16_car5": 185.0,
+        "L12_m16_car5": 176.0
+      },
+      "1501": {
+        "B0_car5": 288.0,
+        "B1_dense_car5": 278.0,
+        "L15_m20_car5": 238.0,
+        "L15_m16_car5": 207.0,
+        "L14_m20_car5": 227.0,
+        "L14_m16_car5": 198.0,
+        "L13_m20_car5": 215.0,
+        "L13_m16_car5": 192.0,
+        "L12_m16_car5": 183.0
+      }
+    },
+    "price_table_file": "price_table_v143.json",
+    "score_matrix_file": "official_score_matrix_v143.json"
+  },
+  "deliverable_3_summary": {
+    "cli": "v10_mega_compile_v143.py",
+    "smoke_11_127_35_car5quad": {
+      "shape": "11/127/35",
+      "A": 1473,
+      "batches": 15,
+      "expected_one_way_pass": 4082.5,
+      "observed_mean_one_way_pass": 4082.5010554565515,
+      "max_qubits": 128,
+      "z_pow": 0,
+      "projected_walk_score": 274196887.965,
+      "lam_eff": 46.9833,
+      "peak_rss_mb": 219.03,
+      "manifest": "smoke_11_127_35_car5quad/compile_manifest.json"
+    },
+    "smoke_134_real_4batches": {
+      "A": 1473,
+      "batches": [
+        0,
+        1,
+        4,
+        14
+      ],
+      "per_batch_exp": {
+        "B0": 280.5,
+        "B1": 270.0,
+        "B4": 225.0,
+        "B14": 176.0
+      },
+      "per_batch_obs": {
+        "B0": 280.49844068228106,
+        "B1": 270.0,
+        "B4": 225.0,
+        "B14": 176.0
+      },
+      "peak_rss_mb": 182.46,
+      "manifest": "smoke_134_v143/compile_manifest.json"
+    }
+  }
+}

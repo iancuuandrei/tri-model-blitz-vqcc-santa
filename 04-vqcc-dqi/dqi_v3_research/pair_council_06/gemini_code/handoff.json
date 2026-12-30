@@ -1,0 +1,83 @@
+{
+  "SPDX_License_Identifier": "Apache-2.0",
+  "track": "Council 6 / gemini_code / FODEF-861 & FODEF-866 local reversible tree metadata",
+  "input": "FODEF-861 (861 bits + 15 clean ancillas) or FODEF-866 Layout Y-866 (866 bits: bm1[6] | H_pref[b+15] | Payload[840-4b with L_pref in D] | L_cuts[2b-2] | H_cuts[b+7] + 10 clean ancillas) at any uniform depth h=4..12 or mixed cut with h_i>=4; for local_split_update(i), split_flag[1] and e_L[6] plus 4 clean |0> boundary wires freed by Astra when split_flag=1.",
+  "output": "Reversible XOR/in-place targets: b[6] (read_b), q_i[4] (access_q), same_bkt_i[1] (test_same_bucket), (e_i[6], exists[1]) (access_e), (r_i[6] with parity r_i[0], exists[1]) (access_deg), or exact post-split/post-join FODEF-866 state with all ancillas and 4 freed bits restored on inverse.",
+  "identity": "FODEF exact constant-width conservation: (b+15) + (b+8) + 2(b-1) + (840-4b) = 861 bits (resting) and 6 + (b+15) + (b+7) + 2(b-1) + (840-4b) = 866 bits (working) for all b=1..35 and any public cut with h_i>=4. Each effective split adds +1 bit to H_pref, +1 to H_cuts, +2 to L_cuts, matching the exact +4 net freed bits in D_L[m-1].",
+  "needs": [
+    "Level-fused O(L_meta) batch metadata update replacing the 34x per-node tail-shift loop (currently 1,099,258 T one-way across h=4..11)",
+    "Word-routing module (Astra) delivering/reabsorbing the 4 freed boundary bits per split and managing 4-bit nibble-aligned node payloads (24*r_i - 4 bits)",
+    "In-place reversible polynomial split/join (Tr, mod, gcd, quot) in <=10..15 clean ancillas",
+    "Gate-level early-level transitions h=0..4, terminal cleanup h=12 -> R2 phase, and competitive H/H^-1"
+  ],
+  "provides": [
+    "Zero-big-integer FODEF-861 (861 bits, 15 clean ancillas) and FODEF-866 (866 bits, 10 clean ancillas) replacing R5 448-bit Kraft header",
+    "Verified bit-level reversible circuits (forward & inverse, all HMR signs verified, peak_Q=876, 0 payload dirty wires) on all 102,400 weighted + 154 directed cases: read_b (472 T), access_q (170-1211 T), test_same_bucket (173-492 T), access_e (1073-1348 T), access_deg (1360-2709 T), local_split_update/join (3452-5193 T)",
+    "Four verified sharp bounds/counterexamples: 860-bit non-terminated FODEF collision, h=6 34-bit non-adaptive word-aligned lower bound (Q=880>876 for unary+6b degree), h=9 GF(2^12) interior-coeff history-merge counterexample (p=32, roots {256,257,258,260}, d_2=0x70e) for single-counter in-slot linked lists, and k=1 x=4095 sharp 23-bit witness for streaming Rice-Pair",
+    "Full 12-level serialization and h=9 Witt prefix-pair transfer compatibility verified on 1,435,756 pairs (0 errors)"
+  ],
+  "evidence": {
+    "scope": "VERIFIED isolated metadata encoding, rank/select access, local split/join update circuits, and counterexamples only. Excludes Astra word routing, polynomial arithmetic, H, and phase.",
+    "common_shots_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "all_shots_sha256": "a17a770cf4c7318be332e61e60931bf1b220b44692641a2b65ffc0610be7649e",
+    "weighted": 102400,
+    "directed": 154,
+    "total_cases": 102554,
+    "errors": 0,
+    "HMR_errors": 0,
+    "payload_dirty_wires_used": 0,
+    "fodef_resting_width_h4_to_12": 861,
+    "fodef_working_width_h4_to_12": 866,
+    "early_widths_h0_to_3": [840, 846, 852, 854],
+    "witt_h9_pairs_verified": 1435756,
+    "T_read_b_861_to_866": 472,
+    "T_access_q_range": [170, 1211],
+    "T_same_bkt_range": [173, 492],
+    "T_access_e_range": [1073, 1348],
+    "T_access_deg_range": [1360, 2709],
+    "T_local_split_update_range": [3452, 5193],
+    "sum_T_access_deg_one_way_h4_to_11": 576039,
+    "sum_T_access_q_one_way_h4_to_11": 247710,
+    "sum_T_split_update_one_way_h4_to_11": 1099258,
+    "sum_T_same_bkt_one_way_h4_to_11": 102712,
+    "peak_RSS_bytes": 257261568,
+    "elapsed_s": 122.67,
+    "global_Q": null,
+    "global_T": null,
+    "score": null,
+    "build": false
+  },
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": 876,
+  "assumptions": [
+    "CCX, CSWAP, CCZ each cost 1 charged T; X, CX, SWAP, HMR, Z_IF, CZ_IF cost 0 T.",
+    "T_forward and T_inverse are set to null because this isolated metadata track excludes Astra word routing, polynomial split/join arithmetic, H/H^-1, early h=0..4 gate transitions, and leaf-to-phase conversion; exact isolated per-operation and h=4..11 summed T counts are reported in evidence and receipt.json.",
+    "Per-node local_split_update assumes Astra delivers 4 clean |0> boundary wires when split_flag=1 and leaves payload undisturbed when split_flag=0.",
+    "Zero payload wires are used as dirty ancillas; Barenco Lemma 7.2 fallback uses only disjoint metadata/ancilla registers and restores them immediately."
+  ],
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "receipt.json"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../../pair_council_05/chair/TREE.md",
+    "../../pair_council_05/chair/PROJECTOR.md",
+    "../../pair_council_05/chair/tree.cpp",
+    "../../pair_council_05/chair/tree.py",
+    "../../pair_council_05/synthesis/SYNTHESIS_1.md",
+    "../../pair_council_05/RESULTS.md",
+    "../../pair_council_03/chair/dual.py",
+    "../../pair_council_02/chair/boolean.py",
+    "https://doi.org/10.1109/TIT.1973.1054929",
+    "https://doi.org/10.1145/321812.321820",
+    "https://doi.org/10.1109/SFCS.1989.63533",
+    "https://doi.org/10.1145/1290672.1290680",
+    "https://arxiv.org/abs/1709.06648",
+    "https://arxiv.org/abs/1805.03662",
+    "https://arxiv.org/abs/quant-ph/9503016"
+  ]
+}

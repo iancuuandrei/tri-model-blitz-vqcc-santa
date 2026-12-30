@@ -1,0 +1,119 @@
+{
+  "track": "neon_width",
+  "source_call": "source76 full 9-stage register lifecycle audit (Q=888 feasibility) and separate S3/S2/Chien structural redesign audit (Q=900, >10,000 T threshold)",
+  "inputs": {
+    "benchmark": "Fixed #76 DQI [4095,4025,71] RS decoder",
+    "certified_baseline": {
+      "Q": 889,
+      "raw_T": 326113,
+      "static_T": 325796,
+      "mean_T": 325266.92369466147,
+      "mean_score": 306231705417.759,
+      "R0": 1.1912604648115832,
+      "price_per_T_889": 941478.1618103553
+    },
+    "persistent_state_qubits": {
+      "syndromes_S0_to_S69": 840,
+      "carry_0_to_23": 24,
+      "gauge_flag_stages_2_to_8": 1,
+      "E_flag_extract_return_a16_to_9": 1,
+      "max_persistent_live": 865
+    },
+    "targets": {
+      "q888_breakeven_extra_T": 732.9956519933122,
+      "q888_max_extra_T_for_500_net": 231.8688917871914,
+      "q900_breakeven_save_T": 7902.379989366988,
+      "q900_target_304332B_save_T": 9871.147861586767,
+      "q900_structural_threshold_T": 10000
+    }
+  },
+  "outputs": {
+    "verdict": "VERIFIED_NEGATIVE_BOTH_TRACKS",
+    "recommendation": "Keep #76 at Q=889. Do NOT attempt Q=888 (residual overhead >= +28,276.5 T vs +733.0 T break-even, with 4 independent blockers each > 733 T) and do NOT propose Q=900 (35-qubit workspace wall < 36; 0/11 structural candidates pass both Q<=900 and >10,000 T saved; wide ceiling on #76 is only 2,347 T).",
+    "q888_summary": {
+      "cheap_stages_extra_T_verified": 158.0,
+      "cheap_stages_extra_T_lower_bound": 124.0,
+      "cheap_stages_list": [
+        "extract (+30.0 T)",
+        "extract_return[a=8..1] (+16.0 T)",
+        "terminal (+2.5 T)",
+        "chien W=14->13 (+15.0 T)",
+        "terminal_return (+94.5 T verified phase6 / +60.5 T LB)"
+      ],
+      "shared_flag_gauge_E_saving_Q": 0,
+      "virtual_constant_wire_saving_Q": 0,
+      "hard_blockers": {
+        "synthesis_33_steps_split_P0_P1_extra_T": 24948,
+        "synthesis_return_33_steps": "no 12-bit nonzero anchor at steps 0..32 + 4 internal 24-helper bottlenecks in npclose._body",
+        "converter_virtual_monic_A17_extra_T": 1463,
+        "extract_return_a16_to_9_E_parking_extra_T_min": 1707.5,
+        "extract_return_a16_to_9_E_parking_extra_T_exact_4parks": 2275.5
+      },
+      "residual_overhead_floor_T": 28276.5
+    },
+    "q900_summary": {
+      "workspace_at_live_865": 35,
+      "workspace_needed_for_1_word_plus_24Q_child": 36,
+      "candidates_audited": 11,
+      "candidates_passing_both_Q900_and_10kT": 0,
+      "sole_Q900_fitting_candidate": "Chien W=25 Tr(D^3) lanes (+163 T static / -162.99 T dynamic at z=12; unconditional area bound <= 527 T at span 128, <= 2,461 T at wt>=37)",
+      "naive_wide_ceiling_on_76_T": 2347
+    }
+  },
+  "baseline_T": 325266.92369466147,
+  "candidate_T": null,
+  "net_saved_T": 0,
+  "peak_Q": 889,
+  "coverage": "CERTIFIED #76 archive baseline (RESULTS.json, evidence.zip); VERIFIED 102,400 local real w_k^2 shots via council/chair/front.py (seed 0x76D310: 819,200 E_a node checks with 0 violations, all 34 synthesis steps D/N zero census showing 0 globally nonzero 12-bit coeffs in steps 0..32, gauge_flag=1 hit 18x, ambiguous other==0 hit 43x); VERIFIED exact trace_plan Chien W=12..26 with 512-draw dynamic rank; VERIFIED algebraic pigeonhole (+4,095 excess states) and parking capacity theorem (delta >= 1/4097); inspected cases63.json (5 entries) and additional76.json (7 entries) metadata.",
+  "HMR": "Baseline #76 certified with full HMR repayment across all 9 stages; no replacement circuit emitted. All Q=888 fallback costs include exact HMR-conditional CCZ expectations (+0.5 mean T per measured triple in zero24/zero20/zero19, +2.9375 mean T for dependent drop-w3, exact phase6.phase / multi_qphase repayment at F10+F8).",
+  "assumptions": [
+    "Exact #76 quadratic width-time score model S = R0 * Q^2 * mean_T with certified R0 = 1.1912604648115832.",
+    "Real local w_k^2 error distribution via council/chair/front.py (weights t in 18..35) with fixed #76 geometry.",
+    "No unsupported measurement discharge, no free CPU oracle, and exact reversible cleanup of all ancillas and HMR phases."
+  ],
+  "missing": [
+    "No replacement .kmb circuit build or verifier run (forbidden by brief and moot given sharp negative obstructions on both Q=888 and Q=900).",
+    "cases63.json and additional76.json store SHA-256 witness hashes rather than raw syndromes; singular/exceptional branches were instead hit directly across 102,400 real w_k^2 shots."
+  ],
+  "files": [
+    "check.py",
+    "receipt.json",
+    "handoff.json",
+    "REPORT.md"
+  ],
+  "sources": [
+    "dqi_astra76_grandfusion_q889/RESULTS.json",
+    "dqi_astra76_grandfusion_q889/RESULTS.md",
+    "dqi_astra76_grandfusion_q889/evidence.zip",
+    "dqi_v3_research/RESULTS.md",
+    "dqi_v3_research/COUNCIL.md",
+    "dqi_v3_research/audit/budget.json",
+    "dqi_v3_research/council/chair/front.py",
+    "dqi_v3_research/council/chair/S3.md",
+    "dqi_v3_research/council/chair/RETUR.md",
+    "dqi_v3_research/source76/CHANGES76.md",
+    "dqi_v3_research/source76/KERNELS.md",
+    "dqi_v3_research/source76/stack/code/component.py",
+    "dqi_v3_research/source76/stack/code/confluent_ext.py",
+    "dqi_v3_research/source76/stack/code/endnode.py",
+    "dqi_v3_research/source76/stack/code/npclose.py",
+    "dqi_v3_research/source76/stack/code/multi_qphase.py",
+    "dqi_v3_research/source76/polarized_gf16_kernels.py",
+    "dqi_v3_research/source76/terminal67.py",
+    "dqi_v3_research/source76/lift64.py",
+    "dqi_v3_research/source76/neon_kernels.py",
+    "dqi_v3_research/source76/phase6.py",
+    "dqi_v3_research/source76/phase17_component.py",
+    "dqi_v3_research/source76/compact19.py",
+    "dqi_v3_research/source76/reduced17.py",
+    "dqi_v3_research/source76/ripple22.py",
+    "dqi_v3_research/source76/seam76.py",
+    "dqi_v3_research/source76/trace_plan.py",
+    "dqi_v3_research/source76/trace_scan.py",
+    "dqi_v3_research/source76/virtual63.py",
+    "dqi_v3_research/source76/cases63.json",
+    "dqi_v3_research/source76/additional76.json",
+    "dqi_v3_research/source76/vendor/dqi_source.zip",
+    "dqi_v3_research/pair_council_07/synthesis/SYNTHESIS.md"
+  ]
+}

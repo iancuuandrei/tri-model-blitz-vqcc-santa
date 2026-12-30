@@ -1,0 +1,402 @@
+--- a/endpoint.py
++++ b/endpoint.py
+@@ -70,9 +70,9 @@
+     record("class")
+     from router import route
+     assert coeff['mode']==4
+-    route(c,flags,word,coeff)
++    k9 = route(c,flags,word,coeff)
+     record("rotations")
+-    close()
++    close(k9)
+     record("unclass")
+     restore()
+     record("undigits")
+--- a/router.py
++++ b/router.py
+@@ -168,6 +168,8 @@
+     del c.ops[start:]
+     first(True)
+     mark('initial')
++    k9_debts=[]
++    m_end_bit=None
+     for r in (3,2,1,0):
+         if r==1:switch()
+ 
+@@ -260,38 +262,106 @@
+             mark('lane'+str(r))
+             term_exit(r,m1,keep=True,m2=m2)
+         else:
+-            lane=[select(g,0) for g in range(6)]
+-            if r==0:c.cx(b,lane[0])
+-            phase(lane[0],r)
+-            if r==0:c.cx(b,lane[0])
+-            d=lane
+-            for i in range(5,0,-1):c.cswap(l,d[i],d[i-1])
+-            phase(d[1],4+r)
+-            for g in range(2,6):
+-                mux(4*g+r,[(None,[d[g]]),(h,[d[g],d[g-2]])])
+-            J=term_enter(r)
+-            # l and h can coincide only where J=0 (k=9).
+-            mux(28+r,[(l,[J]),(h,[d[5]])])
+-            # Fuse (g=6, g=8) via s = l&(J^d[0]) -> J' = J^s = (J if l=0 else d[0]);
+-            # repay both l*(t&~y24) cubic terms for 0 extra T via tl in term_exit(0).
+-            s=c.alloc()[0]
+-            c.cx(d[0],J);c.ccx(l,J,s);c.cx(d[0],J)
++            # Streaming M_g backwards-even + odd chain for r=0 (20.0 T incl. pre-undo k9 vs 22.0 T + 1.0 T unclass = -3.0 T).
++            # Zero CCZ in r=0: all k9=l_pre&h_pre debts and m_end's [k==8]&~q=(h_post^k9)&~q debt
++            # are repaid as pure Cliffords using the single k9 = h_post & a wire reused by unclass.
++            d=[select(g,0) for g in range(6)]
++            q=word[24]
++            t_debts=[]
++            tl_debts=[]
++
++            def comp_M(hi_w,lo_w,dst):
++                c.cx(lo_w,hi_w)
++                c.and_compute(l,hi_w,dst)
++                c.cx(lo_w,hi_w)
++                c.cx(hi_w,dst)
++
++            c.cswap(l,d[5],d[4])
++            J=term_enter(0)
++            mux(28,[(l,[J]),(h,[d[5]])])
++            s=c.alloc()[0]
++            c.cx(d[4],J);c.ccx(l,J,s);c.cx(d[4],J)
+             c.cx(s,J)
+-            m2=c.hmr(s);c.free_([s])
+-            mux(32+r,[(h,[J])])
+-            mux(24+r,[(None,[J]),(h,[J,d[4]])])
+-            m=c.hmr(J);c.free_([J])
+-            _linear(r,J,m)
+-            for bit in (m2,m):
+-                c.cz(l,d[0],bit)
+-                c.z(l,bit);c.cz(l,a,bit);c.cz(l,b,bit)
+-            for i in range(1,6):c.cswap(l,d[i],d[i-1])
+-            term_exit(r,m,keep=False,m2=m2)
++            m_s=c.hmr(s);c.free_([s])
++            c.z(l,m_s);c.cz(l,a,m_s);c.cz(l,b,m_s);c.cz(l,d[4],m_s)
++            tl_debts.append(m_s)
++            mux(32,[(h,[J])])
++            # Backwards even chain (j=24, 16, 8)
++            s=c.alloc()[0]
++            comp_M(d[4],d[3],s)
++            c.cswap(h,J,s)
++            phase(J,24)
++            m24=c.hmr(J);c.free_([J])
++            c.z(s,m24);_linear(0,J,m24);c.z(d[4],m24)
++            c.z(l,m24);c.cz(l,a,m24);c.cz(l,b,m24);c.cz(l,d[3],m24)
++            t_debts.append(m24);tl_debts.append(m24)
++            t0=c.alloc()[0]
++            comp_M(d[2],d[1],t0)
++            c.cswap(h,s,t0)
++            phase(s,16)
++            m16=c.hmr(s);c.free_([s])
++            s=c.alloc()[0]
++            comp_M(d[0],d[4],s)
++            c.cswap(h,t0,s)
++            phase(t0,8)
++            m8=c.hmr(t0);c.free_([t0])
++            m_end_bit=c.hmr(s);c.free_([s])
++            # Odd chain (j=4, 12, 20) reusing d[5]=M_5
++            t0=c.alloc()[0]
++            comp_M(d[1],d[0],t0)
++            phase(t0,4)
++            t1=c.alloc()[0]
++            comp_M(d[3],d[2],t1)
++            c.x(h);c.cswap(h,t0,t1);c.x(h)
++            phase(t0,12)
++            m12=c.hmr(t0);c.free_([t0])
++            c.z(t1,m12);c.z(d[1],m12);c.z(d[3],m12)
++            for w_i in (d[1],d[0],d[3],d[2]):c.cz(l,w_i,m12)
++            mux(20,[(None,[d[5]]),(h,[d[5],t1])])
++            m_odd=c.hmr(t1);c.free_([t1])
++            c.cswap(l,d[5],d[4])
++            # Repay m16, m8, m_end_bit, m_odd linear/quadratic terms now and defer k9 terms to post-exit k9
++            c.z(d[4],m16)
++            for w_i in (d[4],d[3]):c.cz(l,w_i,m16)
++            for w_i in (d[4],d[2]):c.cz(h,w_i,m16)
++            k9_debts.append(([d[4],d[3],d[2],d[1]],m16))
++            c.z(d[2],m8)
++            for w_i in (d[2],d[1]):c.cz(l,w_i,m8)
++            for w_i in (d[2],d[0]):c.cz(h,w_i,m8)
++            k9_debts.append(([d[2],d[1],d[0],d[5]],m8))
++            c.z(d[0],m_end_bit)
++            for w_i in (d[0],d[5]):c.cz(l,w_i,m_end_bit)
++            c.z(h,m_end_bit)
++            for w_i in (d[0],a,b):c.cz(h,w_i,m_end_bit)
++            k9_debts.append(([d[0]],m_end_bit))
++            c.z(d[1],m_odd)
++            for w_i in (d[1],d[0]):c.cz(l,w_i,m_odd)
++            for w_i in (d[1],d[3]):c.cz(h,w_i,m_odd)
++            k9_debts.append(([d[1],d[0],d[3],d[2]],m_odd))
++            with pair(c,[a,b],0) as ab:
++                t=c.and_compute(*ab)
++                for bit in t_debts:
++                    c.z(t,bit);c.cz(t,q,bit)
++                tl=c.and_compute(t,l)
++                c.cx(tl,h)
++                for bit in tl_debts:
++                    c.z(tl,bit);c.cz(tl,q,bit)
++                c.and_erase(t,l,tl)
++                c.cx(t,l)
++                c.and_erase(*ab,t)
+         mark('terminal'+str(r))
+ 
+     c.x(l);c.cx(l,h)
++    k9=c.and_compute(h,a)
++    for ws,bit in k9_debts:
++        for w_i in ws:c.cz(k9,w_i,bit)
++    # Zero-CCZ repayment of m_end_bit's [k==8]&~q = (h^k9)&~q term
++    q=word[24]
++    c.z(h,m_end_bit);c.z(k9,m_end_bit)
++    c.cz(h,q,m_end_bit);c.cz(k9,q,m_end_bit)
+     c.ops.extend(undo)
+     mark('restore')
++    return k9
+ 
+ 
+ def settle_seven(c,t):
+--- a/scale.py
++++ b/scale.py
+@@ -17,6 +17,9 @@
+ # Astra #69. Same (1,3) rank and endpoint, retargeted to the tail-5 word.
+ POST_Q1 = (906192070, 2115152606, 270732088)
+ POST_Q2_L = (403655140, 132476022, 1387501435)
++# Exact 3.5-T Stump-CCZ Q2 on POST_Q1's 128 survivors:
++# q2(x) = L0_base(x) ^ (w2(x) & (L0(x) ^ (La(x) & Lb(x)))), with (w2, La, Lb) linearly independent.
++POST_Q2_STUMP = (1832556271, 1933901273, 920518416, 1197534199, 496780098)
+ 
+ 
+ def _solve_post_q2(bits, q1_terms, target, L_masks):
+@@ -222,6 +225,94 @@
+         c.cx(u, p)
+ 
+ 
++def _z_mask(c, xs, mask, bit):
++    """Apply (-1)^(bit * L(xs)) using 0 ancillas and 0 Toffolis."""
++    if mask & 1:
++        c.neg(bit)
++    for k, w in enumerate(xs):
++        if (mask >> (k + 1)) & 1:
++            c.z(w, bit)
++
++
++def _cz_affine_pair(c, xs, mask_a, mask_b, bit):
++    """Apply (-1)^(bit * L_a(xs) * L_b(xs)) using 0 ancillas and 0 Toffolis."""
++    ca, cb = mask_a & 1, mask_b & 1
++    va = {k for k in range(len(xs)) if (mask_a >> (k + 1)) & 1}
++    vb = {k for k in range(len(xs)) if (mask_b >> (k + 1)) & 1}
++    if not va:
++        if ca:
++            _z_mask(c, xs, mask_b, bit)
++        return
++    if not vb:
++        if cb:
++            _z_mask(c, xs, mask_a, bit)
++        return
++    if va == vb:
++        if ca == cb:
++            _z_mask(c, xs, mask_a, bit)
++        return
++    if not (va - vb):
++        va, vb, ca, cb = vb, va, cb, ca
++    ia = min(va - vb)
++    ib = min(vb)
++    A, B = xs[ia], xs[ib]
++    seq = [(xs[k], A) for k in sorted(va - {ia})] + [(xs[k], B) for k in sorted(vb - {ib})]
++    for x, y in seq:
++        c.cx(x, y)
++    if ca:
++        c.x(A)
++    if cb:
++        c.x(B)
++    c.cz(A, B, bit)
++    if cb:
++        c.x(B)
++    if ca:
++        c.x(A)
++    for x, y in reversed(seq):
++        c.cx(x, y)
++
++
++def _ccz_affine_triple(c, xs, mask0, mask1, mask2, bit):
++    """Apply (-1)^(bit * L0(xs) * L1(xs) * L2(xs)) for 3 linearly independent affine forms
++    using 0 ancillas and 1 conditioned CCZ (0.5 T expected)."""
++    c0, c1, c2 = mask0 & 1, mask1 & 1, mask2 & 1
++    f = [mask0 >> 1, mask1 >> 1, mask2 >> 1]
++    pivs = []
++    seq = []
++    for idx in range(3):
++        rem = f[idx]
++        for p in pivs:
++            rem &= ~(1 << p)
++        assert rem != 0, "Linearly dependent triple in _ccz_affine_triple"
++        p = (rem & -rem).bit_length() - 1
++        pivs.append(p)
++        others = f[idx] & ~(1 << p)
++        for k in range(len(xs)):
++            if (others >> k) & 1:
++                c.cx(xs[k], xs[p])
++                seq.append((xs[k], xs[p]))
++                for m_i in range(3):
++                    if (f[m_i] >> p) & 1:
++                        f[m_i] ^= (1 << k)
++        assert f[idx] == (1 << p)
++    p0, p1, p2 = xs[pivs[0]], xs[pivs[1]], xs[pivs[2]]
++    if c0:
++        c.x(p0)
++    if c1:
++        c.x(p1)
++    if c2:
++        c.x(p2)
++    c.ccz(p0, p1, p2, cond=bit)
++    if c2:
++        c.x(p2)
++    if c1:
++        c.x(p1)
++    if c0:
++        c.x(p0)
++    for x, y in reversed(seq):
++        c.cx(x, y)
++
++
+ def eval_split_tree_into(c, xs, aux_i, e, g, i_r, tree):
+     """Compute [k==9] onto g (3 T) and [k==8] onto i_r (3 T), then g ^= i_r -> g=[k>=8]. Total 7 T!"""
+     (w2_0, (L0_0, La_0, Lb_0)), (L0_base, w2_1, (L0_1, La_1, Lb_1)) = tree
+@@ -279,6 +370,12 @@
+     tree = build_split_tree(pre, hi, (k_orig >= 8).astype(int), PRE_STUMP_H0, PRE_STUMP_H1)
+     q1 = _fi_from_masks(len(post), POST_Q1)
+     q2 = _solve_post_q2(post, q1[1], (k_orig >= 8).astype(int), POST_Q2_L)
++    X_post = np.column_stack([np.ones(len(x), dtype=np.int64)] + post)
++    L0_b, w2_m, L0_m, La_m, Lb_m = POST_Q2_STUMP
++    q2_stump_v = _mask_eval(X_post, L0_b) ^ (
++        _mask_eval(X_post, w2_m) & (_mask_eval(X_post, L0_m) ^ (_mask_eval(X_post, La_m) & _mask_eval(X_post, Lb_m)))
++    )
++    assert np.array_equal(projection(post, q1) & q2_stump_v, (k_orig >= 8).astype(int))
+     return [tree, fi], (q1, q2), [p9]
+ 
+ 
+@@ -421,9 +518,25 @@
+         # first cofactor debt until the high barrel crosses residue three.
+         c.sat_phase = c.hmr(e)
+         c.free_([e])
+-        t0 = project(c, signals, q2)
++        # 3.5-T Stump-CCZ q2 + g in 2 free wires (-0.5 T vs 4.0-T rank-3 q2):
++        # t1 = L0 ^ (La & Lb) (1 T), t0 = L0_base ^ (w2 & t1) (1 T),
++        # HMR(t1) (0 T, frees t1), g = e1 & t0 (1 T), HMR(t0) (0.5 T via CCZ(w2, La, Lb)).
++        L0_base, w2_m, L0_m, La_m, Lb_m = POST_Q2_STUMP
++        t1, t0 = c.alloc(2)
++        _and_affine_pair(c, signals, La_m, Lb_m, t1)
++        _xor_mask(c, signals, L0_m, t1)
++        _and_wire_affine(c, signals, t1, w2_m, t0)
++        _xor_mask(c, signals, L0_base, t0)
++        m_t1 = c.hmr(t1)
++        c.free_([t1])
++        _z_mask(c, signals, L0_m, m_t1)
++        _cz_affine_pair(c, signals, La_m, Lb_m, m_t1)
+         g = c.and_compute(e1, t0)
+-        drop(c, signals, q2, t0)
++        m_t0 = c.hmr(t0)
++        c.free_([t0])
++        _z_mask(c, signals, L0_base, m_t0)
++        _cz_affine_pair(c, signals, w2_m, L0_m, m_t0)
++        _ccz_affine_triple(c, signals, w2_m, La_m, Lb_m, m_t0)
+         m = c.hmr(e1)
+         c.free_([e1])
+         c.cx(g, F[2])
+@@ -437,10 +550,10 @@
+             c.ccx(g, h, t)
+             drop(c, signals, p, h)
+ 
+-    def repeat():
++    def repeat(k9=None):
+         c.cx(g, F[1])
+         for t, bit in [(F[0], c.low_debt)]:
+-            h = c.and_compute(g, t)
++            h = c.and_compute(g, t) if k9 is None else k9
+             c.xor(h, t, g)
+             c.ops.append(("HMR", t, bit))
+             c.cx(h, t); c.cx(t, h); c.free_([h])
+--- a/shear.py
++++ b/shear.py
+@@ -1,47 +1,39 @@
+ # SPDX-License-Identifier: Apache-2.0
+-"""Specialized reversible substitution for the third hidden q18 product.
++"""HMR + CANDC 6.5-T exact replacement for the q18 inverse digit (-0.5 T vs 7.0-T shear).
+ 
+-The direction (1,1,0,...) leaves both of its factors fixed. Split out
+-the derivative with respect to that product and absorb the original
+-linear form into a fresh quadratic factorization.
++Holds a = m0, b = m0 ^ m1(x, m0), then overwrites a with m0 ^ m2'(x, b) where m2' depends
++only on (x, b). Output q18 has exact symplectic rank 3 in (x, b, a) on all 95 care states.
++Uncomputing a via HMR costs 0 T; uncomputing b via HMR + CANDC(m0) costs 0.5 T expected.
+ """
+-from formulae import q18
+-from logic import evaluate, plain
++from logic import evaluate
+ 
+ def restore18(c,inputs,target):
+-    w=list(inputs)
+-    start=len(c.ops)
+-    for gate in q18['gates'][:2]:
+-        t=c.alloc()[0]
+-        evaluate(c,w,gate['left'],gate['right'],lambda a,b:c.and_compute(a,b,t))
+-        w.append(t)
+-    release=c.mirror(c.ops[start:])
+-    z=len(w)
+-    linear=[0,3,4,5]
+-    terms=set()
+-    for i in q18['outputs'][0]:
+-        if i<z: terms.symmetric_difference_update([(i,)])
++    x=list(inputs)
++    a,b=c.alloc(2)
++    def term(xs,A,B,tgt=None,phase=None):
++        if phase is None:
++            evaluate(c,xs,A,B,lambda u,v:c.ccx(u,v,tgt))
+         else:
+-            g=q18['gates'][i-len(inputs)]
+-            for a in g['left']:
+-                for b in g['right']:
+-                    terms.symmetric_difference_update([tuple(sorted({a,b}))])
+-    deriv=sorted(k for k in range(z) if (k,z) in terms)
+-    assert (z,) not in terms and {0,1}.issubset(deriv)
+-    terms={e for e in terms if z not in e}
+-    for a in linear:
+-        for b in deriv:
+-            terms.symmetric_difference_update([tuple(sorted({a,b}))])
+-    plain(c,target,w,sorted(terms))
+-    def toggle():
+-        g=q18['gates'][2]
+-        assert all((0 in e)==(1 in e) for e in [g['left'],g['right']])
+-        c.cx(w[0],w[1])
+-        evaluate(c,w,set(g['left'])-{0},set(g['right'])-{0},
+-                 lambda a,b:c.ccx(a,b,w[0]))
+-        c.cx(w[0],w[1])
+-    toggle()
+-    evaluate(c,w,linear,deriv,lambda a,b:c.ccx(a,b,target))
+-    toggle()
+-    c.ops.extend(release)
+-    c.free_(w[len(inputs):])
++            evaluate(c,xs,A,B,lambda u,v:c.cz(u,v,phase))
++    m0=([0,1,3,5],[4])
++    m1=([0,1,2,4,6,7],[5,6])
++    m2p=([0,1,3,4,5,7],[2,3,4])
++    prods=[([0,4,5,7],[1,4,5,7]),([3,4,6],[5,6]),([6],[8])]
++    lin=[0,1,2,4,6]
++    term(x,*m0,a)
++    term(x+[a],*m1,b)
++    c.cx(a,b)
++    term(x+[b],*m2p,a)
++    for A,B in prods:
++        term(x+[b,a],A,B,target)
++    for j in lin:
++        c.cx(x[j],target)
++    p=c.hmr(a)
++    term(x,*m0,phase=p)
++    term(x+[b],*m2p,phase=p)
++    g=c.hmr(b)
++    term(x,*m0,phase=g)
++    evaluate(c,x,*m0,lambda u,v:c.cand_compute(u,v,a,g))
++    term(x+[a],*m1,phase=g)
++    evaluate(c,x,*m0,lambda u,v:c.cand_erase(u,v,a,g))
++    c.free_([a,b])

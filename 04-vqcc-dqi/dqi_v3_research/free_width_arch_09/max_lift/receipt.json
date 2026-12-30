@@ -1,0 +1,542 @@
+{
+  "VERIFIED": {
+    "scope": "Două ferestre E la grad atins 23. La intrare A,B canonice, E[:4] și proiecția următoare preîncărcată pe fire disjuncte. Pe traseele ajunse la 25 ieșirea fizică de la 27 este identică în ambele variante, inclusiv pentru opriri la 25 sau 26.",
+    "script_sha256": "0143c6e376f39666dc91564ff0e1b4df4dacee55203b30e9539411cc36fe77d5",
+    "tape_sha256": "4287662131e3d3ee235fc92cbe21abce321950db447ee554f4bd4d903ec979f8",
+    "charges": {
+      "carried_T_per_direction": 8484,
+      "exchange_T_per_direction": 8612,
+      "saved_T_per_direction": 128,
+      "saved_T_round_trip": 256,
+      "exchange_avoided_T_per_direction": 288,
+      "extra_header_T_per_direction": 12,
+      "extra_lift_T_per_direction": 148,
+      "peak_Q": 889,
+      "weighted_matched": 101827,
+      "matched_rows": 110233,
+      "stopped_before_25": 4623,
+      "phase_errors": 0,
+      "value_errors": 0,
+      "unclean_scratch": 0,
+      "carried_sign_lane_pairs": 252852100,
+      "exchange_sign_lane_pairs": 245797188
+    },
+    "cohorts": {
+      "weighted": {
+        "input_rows": 102400,
+        "reached_23": 102300,
+        "reached_25": 101827,
+        "input_B0_zero": 24,
+        "at_23": {
+          "halt": 129,
+          "one": 344,
+          "jump2": 23,
+          "two_units": 101804
+        },
+        "at_25": {
+          "halt": 803,
+          "one": 1842,
+          "jump2": 15,
+          "two_units": 99167
+        },
+        "following_jump": {
+          "halt": 0,
+          "one": 1,
+          "jump2": 0,
+          "two_units": 22
+        }
+      },
+      "historical": {
+        "input_rows": 14,
+        "reached_23": 14,
+        "reached_25": 14,
+        "input_B0_zero": 0,
+        "at_23": {
+          "halt": 0,
+          "one": 0,
+          "jump2": 0,
+          "two_units": 14
+        },
+        "at_25": {
+          "halt": 0,
+          "one": 0,
+          "jump2": 0,
+          "two_units": 14
+        },
+        "following_jump": {
+          "halt": 0,
+          "one": 0,
+          "jump2": 0,
+          "two_units": 0
+        }
+      },
+      "directed": {
+        "input_rows": 664,
+        "reached_23": 257,
+        "reached_25": 202,
+        "input_B0_zero": 31,
+        "at_23": {
+          "halt": 23,
+          "one": 32,
+          "jump2": 0,
+          "two_units": 202
+        },
+        "at_25": {
+          "halt": 23,
+          "one": 23,
+          "jump2": 2,
+          "two_units": 154
+        },
+        "following_jump": {
+          "halt": 0,
+          "one": 0,
+          "jump2": 0,
+          "two_units": 0
+        }
+      },
+      "synthetic": {
+        "input_rows": 12285,
+        "reached_23": 12285,
+        "reached_25": 8190,
+        "input_B0_zero": 12285,
+        "at_23": {
+          "halt": 2048,
+          "one": 2047,
+          "jump2": 8190,
+          "two_units": 0
+        },
+        "at_25": {
+          "halt": 2048,
+          "one": 2047,
+          "jump2": 4095,
+          "two_units": 0
+        },
+        "following_jump": {
+          "halt": 2048,
+          "one": 2047,
+          "jump2": 4095,
+          "two_units": 0
+        }
+      }
+    },
+    "circuits": {
+      "carried": {
+        "through_25": {
+          "rows": 110233,
+          "input_sha256": "e38835b9822eb05adef132c4399f0e1a7b5dc08c034f1730bce13f628fa0e3e5",
+          "forward": {
+            "windows": {
+              "23": {
+                "T": 3934,
+                "HMR": 540,
+                "parts_T": {
+                  "pivot3": 347,
+                  "reciprocal": 66,
+                  "lift": 1452,
+                  "markers": 47,
+                  "open_e": 66,
+                  "residual": 426,
+                  "clear": 36,
+                  "change_control": 23,
+                  "second": 1412,
+                  "close_e": 36,
+                  "selector": 23
+                },
+                "output_sha256": "d1ce0544d14c51d39ec18ab08a9765a7ceda7f9760359e4aa087f6a0951374f2"
+              },
+              "25": {
+                "T": 4550,
+                "HMR": 572,
+                "parts_T": {
+                  "pivot3": 335,
+                  "reciprocal": 66,
+                  "lift": 1684,
+                  "markers": 47,
+                  "open_e": 66,
+                  "residual": 426,
+                  "clear": 36,
+                  "change_control": 23,
+                  "second": 1496,
+                  "exchange": 312,
+                  "close_e": 36,
+                  "selector": 23
+                },
+                "output_sha256": "b11735d2cfa5aee2e228520a49a6203956319157aabef983b067f62b32ddbd3b"
+              }
+            },
+            "T": 8484,
+            "peak_Q": 889,
+            "HMR": 1112,
+            "sign_lane_pairs": 122579096,
+            "ops": {
+              "X": 532,
+              "CCX": 8484,
+              "HMR": 1112,
+              "CZ_IF": 13661,
+              "CX": 628940,
+              "Z_IF": 936,
+              "SWAP": 120
+            },
+            "phase_probe_lanes": 0
+          },
+          "inverse": {
+            "windows": {
+              "25": {
+                "T": 4550,
+                "HMR": 584,
+                "parts_T": {
+                  "selector": 23,
+                  "open_e": 66,
+                  "exchange": 312,
+                  "second": 1484,
+                  "change_control": 23,
+                  "reciprocal": 66,
+                  "residual": 426,
+                  "close_e": 36,
+                  "markers": 47,
+                  "lift": 1684,
+                  "clear": 36,
+                  "pivot3": 347
+                },
+                "output_sha256": "d1ce0544d14c51d39ec18ab08a9765a7ceda7f9760359e4aa087f6a0951374f2"
+              },
+              "23": {
+                "T": 3934,
+                "HMR": 552,
+                "parts_T": {
+                  "selector": 23,
+                  "open_e": 66,
+                  "second": 1400,
+                  "change_control": 23,
+                  "reciprocal": 66,
+                  "residual": 426,
+                  "close_e": 36,
+                  "markers": 47,
+                  "lift": 1452,
+                  "clear": 36,
+                  "pivot3": 359
+                },
+                "output_sha256": "e38835b9822eb05adef132c4399f0e1a7b5dc08c034f1730bce13f628fa0e3e5"
+              }
+            },
+            "T": 8484,
+            "peak_Q": 889,
+            "HMR": 1136,
+            "sign_lane_pairs": 125224688,
+            "ops": {
+              "Z_IF": 936,
+              "X": 532,
+              "CCX": 8484,
+              "HMR": 1136,
+              "CZ_IF": 13709,
+              "CX": 628940,
+              "SWAP": 120
+            },
+            "phase_probe_lanes": 55291
+          },
+          "failed_values": 0,
+          "failed_phases": 0,
+          "unclean_scratch": 0
+        },
+        "stopped_before_25": {
+          "rows": 4623,
+          "input_sha256": "58b136a657bcdff60a533a8cd7b543e4438828d76e2ffe5d70d4af59cc3157ca",
+          "forward": {
+            "windows": {
+              "23": {
+                "T": 3934,
+                "HMR": 540,
+                "parts_T": {
+                  "pivot3": 347,
+                  "reciprocal": 66,
+                  "lift": 1452,
+                  "markers": 47,
+                  "open_e": 66,
+                  "residual": 426,
+                  "clear": 36,
+                  "change_control": 23,
+                  "second": 1412,
+                  "close_e": 36,
+                  "selector": 23
+                },
+                "output_sha256": "ca75d5e4d614ffd8ad18b985413d2e9cc776fba77aa26c723cb5fff341815e03"
+              }
+            },
+            "T": 3934,
+            "peak_Q": 889,
+            "HMR": 540,
+            "sign_lane_pairs": 2496420,
+            "ops": {
+              "X": 243,
+              "CCX": 3934,
+              "HMR": 540,
+              "CZ_IF": 6639,
+              "CX": 299306,
+              "Z_IF": 468,
+              "SWAP": 60
+            },
+            "phase_probe_lanes": 0
+          },
+          "inverse": {
+            "windows": {
+              "23": {
+                "T": 3934,
+                "HMR": 552,
+                "parts_T": {
+                  "selector": 23,
+                  "open_e": 66,
+                  "second": 1400,
+                  "change_control": 23,
+                  "reciprocal": 66,
+                  "residual": 426,
+                  "close_e": 36,
+                  "markers": 47,
+                  "lift": 1452,
+                  "clear": 36,
+                  "pivot3": 359
+                },
+                "output_sha256": "58b136a657bcdff60a533a8cd7b543e4438828d76e2ffe5d70d4af59cc3157ca"
+              }
+            },
+            "T": 3934,
+            "peak_Q": 889,
+            "HMR": 552,
+            "sign_lane_pairs": 2551896,
+            "ops": {
+              "Z_IF": 468,
+              "X": 243,
+              "CCX": 3934,
+              "HMR": 552,
+              "CZ_IF": 6663,
+              "CX": 299306,
+              "SWAP": 60
+            },
+            "phase_probe_lanes": 2347
+          },
+          "failed_values": 0,
+          "failed_phases": 0,
+          "unclean_scratch": 0
+        }
+      },
+      "exchange": {
+        "through_25": {
+          "rows": 110233,
+          "input_sha256": "e38835b9822eb05adef132c4399f0e1a7b5dc08c034f1730bce13f628fa0e3e5",
+          "forward": {
+            "windows": {
+              "23": {
+                "T": 4210,
+                "HMR": 540,
+                "parts_T": {
+                  "pivot3": 335,
+                  "reciprocal": 66,
+                  "lift": 1452,
+                  "markers": 47,
+                  "open_e": 66,
+                  "residual": 426,
+                  "clear": 36,
+                  "change_control": 23,
+                  "second": 1412,
+                  "exchange": 288,
+                  "close_e": 36,
+                  "selector": 23
+                },
+                "output_sha256": "c1a94abc3800092a027d73dcdf6144735a1619bdfb0c25ce27297ddcad49e40a"
+              },
+              "25": {
+                "T": 4402,
+                "HMR": 540,
+                "parts_T": {
+                  "pivot3": 335,
+                  "reciprocal": 66,
+                  "lift": 1536,
+                  "markers": 47,
+                  "open_e": 66,
+                  "residual": 426,
+                  "clear": 36,
+                  "change_control": 23,
+                  "second": 1496,
+                  "exchange": 312,
+                  "close_e": 36,
+                  "selector": 23
+                },
+                "output_sha256": "b11735d2cfa5aee2e228520a49a6203956319157aabef983b067f62b32ddbd3b"
+              }
+            },
+            "T": 8612,
+            "peak_Q": 889,
+            "HMR": 1080,
+            "sign_lane_pairs": 119051640,
+            "ops": {
+              "X": 482,
+              "CCX": 8612,
+              "HMR": 1080,
+              "CZ_IF": 13278,
+              "CX": 639868,
+              "Z_IF": 936,
+              "SWAP": 120
+            },
+            "phase_probe_lanes": 0
+          },
+          "inverse": {
+            "windows": {
+              "25": {
+                "T": 4402,
+                "HMR": 552,
+                "parts_T": {
+                  "selector": 23,
+                  "open_e": 66,
+                  "exchange": 312,
+                  "second": 1484,
+                  "change_control": 23,
+                  "reciprocal": 66,
+                  "residual": 426,
+                  "close_e": 36,
+                  "markers": 47,
+                  "lift": 1536,
+                  "clear": 36,
+                  "pivot3": 347
+                },
+                "output_sha256": "c1a94abc3800092a027d73dcdf6144735a1619bdfb0c25ce27297ddcad49e40a"
+              },
+              "23": {
+                "T": 4210,
+                "HMR": 552,
+                "parts_T": {
+                  "selector": 23,
+                  "open_e": 66,
+                  "exchange": 288,
+                  "second": 1400,
+                  "change_control": 23,
+                  "reciprocal": 66,
+                  "residual": 426,
+                  "close_e": 36,
+                  "markers": 47,
+                  "lift": 1452,
+                  "clear": 36,
+                  "pivot3": 347
+                },
+                "output_sha256": "e38835b9822eb05adef132c4399f0e1a7b5dc08c034f1730bce13f628fa0e3e5"
+              }
+            },
+            "T": 8612,
+            "peak_Q": 889,
+            "HMR": 1104,
+            "sign_lane_pairs": 121697232,
+            "ops": {
+              "Z_IF": 936,
+              "X": 482,
+              "CCX": 8612,
+              "HMR": 1104,
+              "CZ_IF": 13326,
+              "CX": 639868,
+              "SWAP": 120
+            },
+            "phase_probe_lanes": 55291
+          },
+          "failed_values": 0,
+          "failed_phases": 0,
+          "unclean_scratch": 0
+        },
+        "stopped_before_25": {
+          "rows": 4623,
+          "input_sha256": "58b136a657bcdff60a533a8cd7b543e4438828d76e2ffe5d70d4af59cc3157ca",
+          "forward": {
+            "windows": {
+              "23": {
+                "T": 4210,
+                "HMR": 540,
+                "parts_T": {
+                  "pivot3": 335,
+                  "reciprocal": 66,
+                  "lift": 1452,
+                  "markers": 47,
+                  "open_e": 66,
+                  "residual": 426,
+                  "clear": 36,
+                  "change_control": 23,
+                  "second": 1412,
+                  "exchange": 288,
+                  "close_e": 36,
+                  "selector": 23
+                },
+                "output_sha256": "0e23d6fa5a796a51d2a3bdfc4b6bde73f934fc294099148e272848c858709702"
+              }
+            },
+            "T": 4210,
+            "peak_Q": 889,
+            "HMR": 540,
+            "sign_lane_pairs": 2496420,
+            "ops": {
+              "X": 241,
+              "CCX": 4210,
+              "HMR": 540,
+              "CZ_IF": 6639,
+              "CX": 299880,
+              "Z_IF": 468,
+              "SWAP": 60
+            },
+            "phase_probe_lanes": 0
+          },
+          "inverse": {
+            "windows": {
+              "23": {
+                "T": 4210,
+                "HMR": 552,
+                "parts_T": {
+                  "selector": 23,
+                  "open_e": 66,
+                  "exchange": 288,
+                  "second": 1400,
+                  "change_control": 23,
+                  "reciprocal": 66,
+                  "residual": 426,
+                  "close_e": 36,
+                  "markers": 47,
+                  "lift": 1452,
+                  "clear": 36,
+                  "pivot3": 347
+                },
+                "output_sha256": "58b136a657bcdff60a533a8cd7b543e4438828d76e2ffe5d70d4af59cc3157ca"
+              }
+            },
+            "T": 4210,
+            "peak_Q": 889,
+            "HMR": 552,
+            "sign_lane_pairs": 2551896,
+            "ops": {
+              "Z_IF": 468,
+              "X": 241,
+              "CCX": 4210,
+              "HMR": 552,
+              "CZ_IF": 6663,
+              "CX": 299880,
+              "SWAP": 60
+            },
+            "phase_probe_lanes": 2369
+          },
+          "failed_values": 0,
+          "failed_phases": 0,
+          "unclean_scratch": 0
+        }
+      }
+    },
+    "comparison": "Două circuite locale noi. Economie măsurată doar pe lanțul cu aceleași porturi externe.",
+    "units": "T este un CCX sau CCZ. HMR numără rezultate măsurate, semnele se verifică separat pe fiecare intrare."
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "full_T": null,
+    "full_Q": null,
+    "score": null,
+    "missing": [
+      "Intrări sub gradul public, trecerea la următorul bloc după o oprire și salturi mai lungi.",
+      "Proiecția E, conversia B/R și rutarea spre prefix și ieșire.",
+      "Integrarea în decodor, costul și lățimea globale."
+    ],
+    "carried_internal_T_per_direction": "84*m+2150",
+    "local_saved_T_per_join_per_direction": "12*m-148",
+    "condition": "Aceeași familie de porți la alte grade, fără cost de schimbare a proiecției."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "sample": 65536,
+  "unique_x": 64827,
+  "seed": 42,
+  "first": 512,
+  "inputs_sha256": "8be72c6231b120478cc5e004aa4cafcfc93170611fce5293df082db772f71ce4",
+  "rank_start": 28,
+  "rank_end": 34,
+  "rank_output": 31,
+  "shift": [
+    {
+      "required": "direct",
+      "rank": 41,
+      "forward": 13,
+      "reverse": 7,
+      "both": 20
+    },
+    {
+      "required": "S",
+      "rank": 52,
+      "forward": 24,
+      "reverse": 18,
+      "both": 42
+    },
+    {
+      "required": "signed_t",
+      "rank": 47,
+      "forward": 19,
+      "reverse": 13,
+      "both": 32
+    },
+    {
+      "required": "K/2",
+      "rank": 50,
+      "forward": 22,
+      "reverse": 16,
+      "both": 38
+    },
+    {
+      "required": "S, signed_t",
+      "rank": 57,
+      "forward": 29,
+      "reverse": 23,
+      "both": 52
+    },
+    {
+      "required": "S, signed_t, K/2",
+      "rank": 66,
+      "forward": 38,
+      "reverse": 32,
+      "both": 70
+    }
+  ],
+  "decoder": [
+    {
+      "required": "direct",
+      "rank": 34,
+      "products": 3
+    },
+    {
+      "required": "W",
+      "rank": 42,
+      "products": 11
+    },
+    {
+      "required": "chi",
+      "rank": 47,
+      "products": 16
+    },
+    {
+      "required": "chi,W",
+      "rank": 55,
+      "products": 24
+    },
+    {
+      "required": "chi,W,v,a,z,K_low",
+      "rank": 80,
+      "products": 49
+    },
+    {
+      "required": "literal",
+      "rank": 90,
+      "products": 59
+    }
+  ],
+  "combinations": [
+    {
+      "shift": "S, signed_t, K/2",
+      "decoder": "direct",
+      "lower": 73,
+      "score_floor": 58192.49284877384
+    },
+    {
+      "shift": "S, signed_t",
+      "decoder": "chi",
+      "lower": 68,
+      "score_floor": 58012.49284877384
+    },
+    {
+      "shift": "S, signed_t",
+      "decoder": "chi,W",
+      "lower": 76,
+      "score_floor": 58300.49284877384
+    },
+    {
+      "shift": "S, signed_t",
+      "decoder": "W",
+      "lower": 63,
+      "score_floor": 57832.49284877384
+    },
+    {
+      "shift": "direct",
+      "decoder": "literal",
+      "lower": 79,
+      "score_floor": 58408.49284877384
+    },
+    {
+      "shift": "direct",
+      "decoder": "direct",
+      "lower": 23,
+      "score_floor": 56392.49284877384
+    }
+  ],
+  "unpriced_budget": 67.65297642294883,
+  "assumptions": "Fixed measured stages. Clean boundary around SHIFT, same required shift signals in both directions. Separate decoder from D,q,k with clean initial scratch. Boolean gates and fixed measurement transcript."
+}

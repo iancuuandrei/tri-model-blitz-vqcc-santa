@@ -1,0 +1,46 @@
+{
+  "discovery_id": "D-CHEM-0013",
+  "title": "Common Leaf-Permutation Tree Alignment (-52.5% Quant Error) & Wave 240->320 Cure (C1 Pista A)",
+  "source_run": "Council 1 astra_quant (STEPPING STONE!)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Swapping leaf labels on a fixed sign-safe tree topology aligns high-sensitivity angles to the pi/64 grid and prevents wave 240->320 blowup.",
+  "mechanism": "20x600 leaf swaps optimizing exact Jacobian sensitivity s_j + sin^2(64 theta) flatness penalty cut local quant error 52.54% (D) and 52.30% (A).",
+  "component": "quantizer",
+  "requires": [
+    "sign_safe_14_of_14_tree"
+  ],
+  "provides": [
+    "leaf_aligned_low_extra_quant",
+    "exact_wave240_320_cure",
+    "extra_quant_reduction_for_R9"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "extra_quant_fixed_at_14.9mHa",
+    "tree_leaves_frozen_during_training"
+  ],
+  "resource_delta": {
+    "local_quant_error_pct": -52.4,
+    "full_direct_q_pct": -8.3,
+    "ccx": 0
+  },
+  "assumptions": [
+    "must_keep_sign_safe_topology_and_reoptimize_U_W_jointly"
+  ],
+  "evidence": [
+    "True #78 extra_quant = 14.247 mHa (D) and 13.126 mHa (A); huge cancelling weights disproven (<0.000035% sign cancellation)",
+    "D: 56.81->26.96 mHa (-52.54%); A: 52.33->24.96 mHa (-52.30%); B83: 54.39->32.72 mHa (-39.85%)",
+    "B83 wave 240->320 burned 138.64 mHa^2 (41.46% of total rise); 10/127/43 needs ONLY -16.27% q reduction to pass <=20 mHa",
+    "9/127/45 fixed-U PSD optimization reached 21.507 mHa continuous; verified RSS 530.9 MB, 114.7s via guard.py"
+  ],
+  "counterexamples": [
+    "OBQ alone had negligible effect (56.840 vs 56.841)",
+    "Direct full-table rounding without joint retraining only improved 8.3%/2.8% on D/A and worsened B83 (258.1->273.9 mHa)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/astra_quant/check.py",
+  "reproduction_command": "python -I -B ../guard.py check.py (in council_01/astra_quant)",
+  "unresolved_questions": [
+    "Full 76-orbital GPU A/B reduction of global extra_quant on 10/127/43 and 9/127/48"
+  ]
+}

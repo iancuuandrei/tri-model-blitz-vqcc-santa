@@ -1,0 +1,63 @@
+{
+  "HMR": {
+    "backward": 1124,
+    "forward": 1124,
+    "lane_checks": 286892008
+  },
+  "build": false,
+  "compatible_with": "Normal z chart, deferred residual update. Normalized four-word adapter implemented. No supplied selector.",
+  "forward_T": 6062,
+  "input": "70 live words with E[0:8],D[1:8],Q[0:6] front ports and occupied remainder. Missing ports at m<7 are spectators on the forced gap branch.",
+  "missing": [
+    "Coherent initial physical alignment if not already at the stated ports",
+    "Long jumps, exhausted branches and one-step continuations beyond local escape",
+    "Remaining tail, chart transport and normalized merges in a complete right circuit"
+  ],
+  "net_saving": null,
+  "output": "Two compact four-word windows. Second uses updated residual and (D+,Q+) only when first has degree two. D,Q and all E[8:] restored or unchanged.",
+  "peak_Q": 889,
+  "projected": {
+    "eager_compact_screen_T": 83680,
+    "full_HMR": null,
+    "full_Q": null,
+    "full_T": null
+  },
+  "return_T": 6062,
+  "scope": "Fixed two-window circuit only. Complete all-jump right recursion tested as classical algebra.",
+  "track": "astra_cell",
+  "verified": {
+    "errors": {
+      "HMR": 0,
+      "inverse": 0,
+      "phase": 0,
+      "scratch": 0,
+      "value": 0,
+      "word": 0
+    },
+    "rows": 127621,
+    "source_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac",
+    "variants": {
+      "carry": [
+        3769,
+        3769,
+        889
+      ],
+      "compact": [
+        673,
+        673,
+        884
+      ],
+      "normalized": [
+        911,
+        911,
+        884
+      ],
+      "twice": [
+        6062,
+        6062,
+        889
+      ]
+    },
+    "word_rows": 103045
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "lane": "END plus BM inverse boundary (neon58_end)",
+  "control": {
+    "source": "architecture/chair/fusion36",
+    "reproduced_kmb_path": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_end/src/baseline_out/invsqrt.kmb",
+    "kmb_sha256": "117e7a3cf778656e5daae008d2d74ba8dad7240b1767e4f47cc52e5254efbbf2",
+    "qubits": 36,
+    "expected_toffolis": 1422.0,
+    "raw_toffolis_before_6_div_rewrites": 1428.0,
+    "rotation_equivalents": 238.634442596504,
+    "direct_t": 1,
+    "phase_total": 238.884442596504,
+    "analytical_score": 59791.83993347414,
+    "end_breakdown": {
+      "digits": 7.0,
+      "class": 9.5,
+      "rotations": 101.5,
+      "unclass": 0.0,
+      "undigits": 13.5,
+      "total": 131.5
+    },
+    "bm_reverse_breakdown": {
+      "BM_HEAD_rev": 55.25,
+      "BM_rev": 133.25,
+      "BM_TAIL_rev": 40.75,
+      "MAIN_rev_total": 229.25
+    },
+    "required_net_toffolis_for_sub58k_at_q36": 49.77333148539278
+  },
+  "measured_experiments": {
+    "composable_3free_END_plus_4free_BM_diagnostic": {
+      "status": "measured_verified_25k_inputs_zero_errors",
+      "script": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_end/exp_end126_3free.py",
+      "result_json": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_end/end126_3free_out/result.json",
+      "kmx_path": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_end/end126_3free_out/invsqrt_3free_diag.kmx",
+      "width_diagnostic": 37,
+      "end_breakdown": {
+        "digits": 7.0,
+        "class": 9.5,
+        "rotations": 96.5,
+        "unclass": 0.0,
+        "undigits": 13.0,
+        "total": 126.0
+      },
+      "bm_reverse_breakdown": {
+        "BM_HEAD_rev": 55.25,
+        "BM_rev": 124.25,
+        "BM_TAIL_rev": 38.5,
+        "MAIN_rev_total": 218.0
+      },
+      "end_saving_vs_fusion36": 5.5,
+      "router_eq_carry_saving": 5.0,
+      "restore18_3ancilla_zero_candc_saving": 0.5,
+      "bm_rev_saving_vs_fusion36": 11.25,
+      "combined_gross_saving": 16.75,
+      "raw_expected_toffolis": 1411.25,
+      "expected_toffolis_after_unchanged_6_div_rewrites": 1405.25,
+      "arbitrary_wires": [18, 19, 24, 28],
+      "direct_t": 1,
+      "fine_rotations": 33,
+      "sample_25k_errors": {
+        "qubit_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      "note": "Diagnostic Q=37 wire-budget proof isolating gross value of 1 extra free wire in END (-5.5 T, hitting END=126.0 exactly) and BM_TAIL+BM(t=0..11) reverse (-11.25 T) before paying wire-restoration cost."
+    },
+    "real_q36_w21_boundary_release_dropin": {
+      "status": "measured_executable_q36_kmb_verified_2x25k_random_hmr",
+      "script": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_end/exp_q36_w21_dropin.py",
+      "result_json": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_end/w21_q36_out/result.json",
+      "kmb_path": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_end/w21_q36_out/invsqrt.kmb",
+      "kmx_path": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_end/w21_q36_out/invsqrt.kmx",
+      "kmb_sha256": "85fd4b16ae5ceb9a089352e0e235c88ca30fea2979b16d0223faf4e22d9e022b",
+      "peak_qubits": 36,
+      "end_total": 131.5,
+      "bm_tail_rev": 38.5,
+      "bm_rev_including_w21_restore": 144.25,
+      "bm_gross_saving": 11.25,
+      "w21_restore_measured_cost": 20.0,
+      "w21_piece_costs": {
+        "sp10": 1,
+        "sp11": 3,
+        "sp01": 2,
+        "sp000": 3,
+        "sp001": 2
+      },
+      "expected_toffolis": 1430.75,
+      "net_delta_vs_fusion36_toffolis": 8.75,
+      "analytical_score": 60106.83993347414,
+      "net_delta_vs_fusion36_score": 315.0,
+      "breakeven_w21_restore_toffolis": 11.25,
+      "arbitrary_wires": [18, 20, 24, 28],
+      "affine_rewrites": 6,
+      "quadratic_reductions": 0,
+      "sample_2x25k_random_hmr_errors": {
+        "qubit_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      "note": "Measured negative net result (+8.75 T) on real Q=36 drop-in KMB: proves the C=4 boundary mechanism works at peak Q=36 with 0-T HMR sign repayment, and quantifies the exact restoration gap (20.0 T vs 11.25 T breakeven)."
+    }
+  },
+  "proved_bounds_and_counterexamples": {
+    "router_lanes_321_bilinear_lower_bound": {
+      "status": "proved",
+      "statement": "Computing g=1..7 in each lane r in {3,2,1} under l&h==0 requires >= 10 bilinear products over GF(2) (a+c>=7, a+b>=6, b+c>=6 => a+b+c>=10); fusion36 already achieves 10 T/lane (30 T total)."
+    },
+    "w21_and_q17_reciprocal_duality": {
+      "status": "proved_and_measured_full_domain",
+      "w21_from_q15_to_q21_w20": {
+        "reachable_care_states_full_domain_3133452": 191,
+        "bin_care_states": 192,
+        "conflicts_full_domain": 0,
+        "min_gf2_degree": 5,
+        "min_gf2_degree_with_r8": 4,
+        "quarter_cares_q21_q20": [57, 49, 44, 42],
+        "quarter_min_degrees": [4, 3, 2, 3],
+        "displacement_subspace_dim": 8,
+        "good_displacements": "255/255",
+        "min_products_separate_restore": 4,
+        "sat_unsat_quarter_Q01_k2": "UNSAT in 0.47s (CaDiCaL) => Q(0,1) alone requires >= 3 ANDs"
+      },
+      "q17_from_q16_w19_to_w25": {
+        "reachable_care_states_258k_sample": 191,
+        "bin_care_states": 192,
+        "conflicts_on_bins_and_258k": 0,
+        "min_gf2_degree": 5,
+        "min_gf2_degree_with_q18": 4,
+        "quarter_cares_w25_w24": [57, 49, 44, 42],
+        "quarter_min_degrees": [4, 3, 2, 3],
+        "displacement_subspace_dim": 8,
+        "good_displacements": "255/255",
+        "min_products_separate_restore": 4,
+        "end_gross_saving_if_freed_after_w23": 5.5,
+        "conclusion": "Exact dual isomorph of w21 under d <-> y symmetry; separate q17 restoration has only 5.5 T gross END budget (tighter than w21's 11.25 T)."
+      }
+    },
+    "w20_and_low_idle_wire_counterexamples": {
+      "status": "measured_counterexamples",
+      "w20_from_q15_to_q21_w19": "21 conflicts across 234 keys on full 3,133,452 domain",
+      "w20_from_q15_to_q21_w19_w18": "9 conflicts across 374 keys on full 3,133,452 domain",
+      "r0_from_y_r1_q15_to_q17": "3 conflicts on 258,755 inputs",
+      "r1_from_y_r0_q15_to_q17": "12 conflicts on 258,755 inputs",
+      "q17_from_y_top10_only": "31 conflicts without q16"
+    },
+    "unscale_and_delayed_hmr_negatives": {
+      "status": "measured_negatives",
+      "x1_to_63_affine_nullity": 0,
+      "x1_to_255_affine_nullity": 0,
+      "p9_affine_on_x1_to_63": false,
+      "post_q1_affine_on_k7": false,
+      "restore18_cubic_or_bval_quadratic_on_j1_j2_end_bmhead": false,
+      "q19_rank2_with_restore18_pair_w23_and_w24_xor_w25": "0 hits in 10,000 trials on exact q19^J",
+      "sat_timeouts_no_solution_found": [
+        "w23 k=3 (5.01s, 90k conflicts)",
+        "q19 k=3 (5.17s, 90k conflicts)",
+        "Q(0,0) w21 k=3 (9.19s, 120k conflicts)",
+        "H_1 w21 k=3 (7.79s, 120k conflicts)",
+        "q18 k=5 int=2 (8.80s, 120k conflicts)",
+        "q18 share_q19_5t (8.73s, 150k conflicts)",
+        "q18 share_q19 6T (20.42s, 250k conflicts)",
+        "q18 zero_candc 6T (19.00s, 250k conflicts)"
+      ]
+    }
+  },
+  "conjectured_or_projected_ceilings": {
+    "w21_separate_restore_at_4T_lower_bound": {
+      "status": "theoretical_ceiling_not_constructed",
+      "net_saving_toffolis": 7.25,
+      "projected_q36_score": 59530.83993347414
+    },
+    "end126_plus_w21_4T_combined_ceiling": {
+      "status": "theoretical_ceiling_not_constructed",
+      "net_saving_toffolis": 12.75,
+      "projected_q36_score": 59332.83993347414,
+      "remaining_gap_to_58000_toffolis": 37.02333148539278
+    }
+  }
+}

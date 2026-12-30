@@ -1,0 +1,83 @@
+{
+  "track": "neon_roll",
+  "source_call": "free_width_arch_09/neon_roll",
+  "scope": "Studiu complet (word-level pe 103.078 intrări + circuite exacte de porți ExactGateSim la Q <= 889) pentru traversarea ferestrelor de grad 2 cu jump2, formula inversă A=(Q0^2 D+L Q)/z^2 și supraviețuirea Q0,Q1=E0,E1. Include punți cuplate bridge4/bridge2, proiecția extinsă proj8, selectorul de reversie sel_A0, teorema de peeling local, starea intermediară (D,A,Q0,Q1), seria aditivă X=E/A, martori negativi pentru momente pare/impare și involuția reciprocă B_tilde*W_tilde = x^{2k} mod A_tilde.",
+  "verified": {
+    "gate_summary": {
+      "rows_per_circuit": 103078,
+      "weighted_rows": 102400,
+      "historical_rows": 14,
+      "directed_rows": 664,
+      "synthetic_stress_rows": 8190,
+      "peak_Q_all_circuits": 889,
+      "proj8_peak_Q": 882,
+      "sel_A0_peak_Q": 889,
+      "bridge4_peak_Q": 889,
+      "bridge2_peak_Q": 889,
+      "total_sign_lane_pairs": 1316864492,
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0
+    },
+    "unit_gate_T": {
+      "sel_A0_each_T": 244,
+      "sel_A0_vs_routed_right_saving_each_T": 46,
+      "bridge4_forward_T": 4624,
+      "bridge4_return_T": 4552,
+      "bridge4_both_T": 9176,
+      "bridge2_forward_T": 2410,
+      "bridge2_return_T": 2338,
+      "bridge2_both_T": 4748,
+      "proj8_formula": "42*(k+32)+102 per sense at Q=882",
+      "proj8_six_pairs_saving_vs_proj4_both_T": 7776
+    },
+    "word_schedules_verified": [
+      "S7_stride2",
+      "S3_windows8",
+      "S1_single_R9",
+      "S0_zero_R"
+    ],
+    "total_rows_per_schedule": 103078,
+    "mirror_W_bezout_checks": 1205276,
+    "negative_witnesses": [
+      "odd_even_collision_k10_valid_RS",
+      "half_BR_quadratic_collision_k2_valid_RS",
+      "bostan_mori_inplace_singular_and_width_gt_889",
+      "defective_unpadded_AW_collision_k2"
+    ]
+  },
+  "projected": {
+    "build": false,
+    "net_saving": null,
+    "full_T": null,
+    "full_Q": null,
+    "new_score": null,
+    "baseline_certified_76_score_B": 306231705417.759,
+    "baseline_Q": 889,
+    "required_saving_to_break_300B_T": 6619.0653,
+    "isolated_local_savings_T": {
+      "proj8_vs_pair_proj4_six_pairs_both_T": 7776,
+      "sel_A0_vs_routed_right_26_calls_T": 1196,
+      "eliminated_BR_conversions_S7_both_senses": 24,
+      "eliminated_BR_conversions_S3_both_senses": 40,
+      "eliminated_BR_conversions_S0_both_senses": 52
+    },
+    "isolated_local_new_costs_T": {
+      "six_bridge4_calls_S7_both_T": 55056,
+      "S7_local_proj_plus_bridge4_minus_S13_proj4_both_T": 47280,
+      "note_tradeoff": "Fără tarifarea conversiei B<->R, 6 apeluri bridge4 depășesc economia locală proj8; cu tarifare fizică a B<->R (O(k^2) per tăietură), reducerea de la 13 la 7, 3, 1 sau 0 materializări R produce economie netă masivă odată ce conversia B<->R este închisă."
+    },
+    "unresolved_costs": [
+      "Circuitul fizic jump2 pe rânduri (D,Q) și ramura fallback Delta=0 (unificate la Q <= 889)",
+      "Eliminarea sau tarifarea completă a conversiei B<->R pentru tăieturile rămase (sau integrarea S0/arbore complet cu fereastra 0->9)",
+      "Alinierea fizică a gradului pe porți, interfața terminală (Chien/involution) și integrarea completă cu scorul global"
+    ]
+  },
+  "missing": [
+    "Circuitul fizic jump2 pe rânduri (D,Q) și ramura fallback Delta=0 (unificate la Q <= 889)",
+    "Eliminarea sau tarifarea completă a conversiei B<->R pentru tăieturile rămase (sau integrarea S0/arbore complet cu fereastra 0->9)",
+    "Alinierea fizică a gradului pe porți, interfața terminală (Chien/involution) și integrarea completă cu scorul global"
+  ],
+  "build": false,
+  "net_saving": null
+}

@@ -1,0 +1,42 @@
+{
+  "discovery_id": "D-CHEM-0001",
+  "title": "5-Lane Sign-Gauge Word-Control Invariants (#61)",
+  "source_run": "Neon Chem #61 / Astra #71 / Neon #77 / Astra #86",
+  "status_tag": "CERTIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Under discussion/753092, encoding 5 high-bank functions into word_j[6]^word_j[5] yields 5 zero-CCX controls.",
+  "mechanism": "Vector sign invariance u -> -u maps bit6^bit5 to pure high-bank controls preserved at both endpoints of ANGLE_k.",
+  "component": "angle_compiler",
+  "requires": [
+    "J=5_brot=7"
+  ],
+  "provides": [
+    "5_free_high_controls",
+    "753092_sign_invariants"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "all_35_bits_uncontrolled"
+  ],
+  "resource_delta": {
+    "ccx_per_follower": -5,
+    "qubits": 0,
+    "e2_mHa": 0.0
+  },
+  "assumptions": [
+    "sign_safe_tree_or_verified_mask",
+    "J=5",
+    "brot=7"
+  ],
+  "evidence": [
+    "3/3 official WSL PASS in #61 (277.68M), #77 (276.91M), #86 (274.28M); max_vec_err <= 8.88e-16"
+  ],
+  "counterexamples": [
+    "Accidental M=8 gauge in #78 broke 5 free controls on M=16 followers (+10 CCX conjugation cost)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra86_certify_f10_274m_allgreen/source.zip",
+  "reproduction_command": "See chem_astra86_certify_f10_274m_allgreen/README.md",
+  "unresolved_questions": [
+    "Can nonlinear word invariants extend beyond 5 linear sign bits?"
+  ]
+}

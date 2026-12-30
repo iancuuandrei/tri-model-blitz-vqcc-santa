@@ -1,0 +1,426 @@
+{
+  "architecture": "q35_q36_u19",
+  "target": "Q = 36 / Q = 35, m = 7, 18-bit P_18 -> 19-bit U_19 (U19_B: U = 2*U_19 + c0, ZERO U[0] wire)",
+  "verdict": "PROVED_STRUCTURAL_OBSTRUCTION",
+  "summary": "Exact 3,133,452-input minimax LP (gap <= 4 ticks, verified to 0 ticks against council58/skip +38,669,880) plus exact unitarity & Pigeonhole proofs establish three independent structural obstructions against U19_B (18-bit P_18 -> 19-bit U_19) and 19->19 P_19 -> U_19 on m = 7. The coordinator's +141M 70k signal is a 70k-vs-3.13M extreme-value tail cliff (~150M-245M drop on all 3.13M inputs).",
+  "lp_solver_control": {
+    "council58_skip_exact_3m": 38669880,
+    "council58_skip_expected": 38669880,
+    "council58_skip_nofold_notaps_70k": 157857696,
+    "council58_skip_nofold_notaps_3m": 10140848,
+    "tail_cliff_skip_notaps": -147716848
+  },
+  "info_theoretic_3m_ceilings_x_ge_4": {
+    "U_perf_20b": {
+      "eU_span": 1.0,
+      "M33": 375211674,
+      "M32": 269729716
+    },
+    "ideal_19b_U19_c0": {
+      "eU_span": 2.0,
+      "M33": 338047359,
+      "M32": 233964922
+    },
+    "ideal_19b_U19_c1": {
+      "eU_span": 2.0,
+      "M33": 334722289,
+      "M32": 231905902
+    },
+    "P18_round_exactH_c0": {
+      "eU_span": 6.02,
+      "M33": 199942184,
+      "M32": 101392882
+    },
+    "P18_round_L6_noPar_c0": {
+      "eU_span": 7.48,
+      "M33": 186696089,
+      "M32": 88979631
+    },
+    "P18_round_L6_PAR_c0": {
+      "eU_span": 11.38,
+      "M33": -73702029
+    },
+    "P18_round_L7_noPar_c0": {
+      "eU_span": 9.18,
+      "M33": 146664433,
+      "M32": 51729401,
+      "bijective": false,
+      "collisions_2p18": 252
+    },
+    "P18_round_L7_PAR_c0": {
+      "eU_span": 12.98,
+      "M33": -119290012
+    },
+    "D18_round_true_D2_18_L6_sh0_c1": {
+      "eU_span": 12.03,
+      "M33": 80082051,
+      "M32": -5285306,
+      "relU0": 130937351
+    }
+  },
+  "obstruction_1_D17_precision_wall_3m": {
+    "D17_round_EXACT_D2_EXACT_H19_sh-1": {
+      "eU_span": 13.63,
+      "c0": -19872224,
+      "c1": -59120809,
+      "relU0": 56642975
+    },
+    "D17_round_EXACT_D2_EXACT_H19_sh0": {
+      "eU_span": 13.63,
+      "c0": -240639351,
+      "c1": -87496501,
+      "relU0": 52955612
+    },
+    "D17_round_EXACT_D2_L6_sh-1": {
+      "eU_span": 15.08,
+      "c0": -77422155,
+      "c1": -82912426,
+      "relU0": 38404090
+    },
+    "D17_round_D2_17_F2_2_EXACT_H19_sh-1": {
+      "eU_span": 15.17,
+      "c0": -868658228,
+      "c1": -330992084,
+      "relU0": -293567518
+    },
+    "D17_round_D2_17_F2_2_EXACT_H19_sh0": {
+      "eU_span": 15.17,
+      "c0": -1003103175,
+      "c1": -298809005,
+      "relU0": -187730119
+    },
+    "D17_F5_a15_EXACT_D2_L6_sh1": {
+      "eU_span": 17.5,
+      "c0": -615921300,
+      "c1": -1067332178
+    },
+    "D17_F5_a15_D2_17_F2_1_L6_sh0": {
+      "eU_span": 20.62,
+      "c0": -1449942592,
+      "c1": -1255240402
+    }
+  },
+  "obstruction_2_D18_to_P18_precision_and_unitarity_3m": {
+    "D18_a15_D2_18_s_L6_noPar": {
+      "sh0_c0": -100162205,
+      "sh0_c1": -8896619,
+      "sh1_c0": -44700402,
+      "sh0_relU0": 46306659,
+      "sh1_relU0": 57356487,
+      "sh0_c1_all_fmask_0_to_7": {
+        "0": -54582417,
+        "1": -46548647,
+        "2": -47094251,
+        "3": -8896619,
+        "4": -54582417,
+        "5": -46548647,
+        "6": -47094251,
+        "7": -8896619
+      }
+    },
+    "D18_a15_D2_18_s_L6_PAR": {
+      "sh0_c0": -602464748,
+      "sh0_c1": -962841307
+    },
+    "D18_a15_D2_18_s_L7_noPar": {
+      "sh0_c0": -110433590,
+      "sh1_c0": -103724839
+    },
+    "D18_a15_D2_18_s_L5_noPar": {
+      "sh0_c1": -60801322,
+      "sh1_c0": -27240913
+    },
+    "D18_a15_D2_18_s_EXACT_H19": {
+      "sh0_c1": -30302060,
+      "sh1_c0": -26267879,
+      "sh0_relU0": 50379503
+    },
+    "D18_a16_D2_18_s_L6_noPar": {
+      "sh0_c0": -52004379,
+      "sh0_c1": -26393457,
+      "sh1_c0": -49360332
+    },
+    "D18_a15_D2_18_1ms_L6_noPar": {
+      "sh2_c1": -54080016
+    },
+    "HYB_K5_F5_1ms_D18_L6_noPar": {
+      "sh0_c0": -761785088,
+      "sh0_c1": -317415708
+    },
+    "HYB_K6_F5_1ms_D18_L6_noPar": {
+      "sh0_c0": -636362909,
+      "sh0_c1": -432961426
+    },
+    "unitarity_proof": {
+      "V1_min_3m": -130785,
+      "V1_max_3m": 130815,
+      "V1_bits_required": 18,
+      "total_wires_required_in_DIV2": 19,
+      "q255_2p18_to_unique_P18": 131329,
+      "q255_compression_ratio": 1.9960861652795652,
+      "col_p0_from_P18_alone": 208063,
+      "col_p0_from_P18_v_lo3": 421824,
+      "col_p0_from_P18_v_lo5": 140827,
+      "col_p0_from_P18_all_v7": 0
+    }
+  },
+  "obstruction_3_P19_to_U19_pigeonhole_and_recover_3m": {
+    "P19_s_exactH19_L7_sh-1_x_ge_4": {
+      "U19_max": 262142,
+      "C_range": [
+        -1,
+        8
+      ],
+      "M33_c0": 78752050,
+      "M33_c1": 91913739,
+      "M33_relU0": 137469465,
+      "pigeonhole_all_int_collisions": 1012,
+      "col_c0_from_all_19b_U19": 451,
+      "col_c0_drop_L0": 1354,
+      "col_c0_drop_L01": 2382,
+      "col_c0_drop_T_lo4": 1643,
+      "col_c0_U19_plus_v_hi3": 839,
+      "col_c0_U19_plus_v_lo3": 847,
+      "col_c0_U19_plus_all_v7": 0
+    },
+    "P19_s_exactH19_L7_sh0_x_ge_4": {
+      "U19_max": 262143,
+      "C_range": [
+        0,
+        8
+      ],
+      "M33_c0": 73235131,
+      "M33_c1": 73990102,
+      "M33_relU0": 129168134,
+      "pigeonhole_all_int_collisions": 1012,
+      "col_c0_from_all_19b_U19": 451,
+      "col_c0_drop_L0": 1298,
+      "col_c0_drop_L01": 2355,
+      "col_c0_drop_T_lo4": 1643,
+      "col_c0_U19_plus_v_hi3": 839,
+      "col_c0_U19_plus_v_lo3": 847,
+      "col_c0_U19_plus_all_v7": 0
+    },
+    "P19_s_exactH19_L8_sh-1_x_ge_4": {
+      "U19_max": 262143,
+      "C_range": [
+        -1,
+        4
+      ],
+      "M33_c0": 38295920,
+      "M33_c1": -33965152,
+      "M33_relU0": 72497029,
+      "pigeonhole_all_int_collisions": 1011,
+      "col_c0_from_all_19b_U19": 327,
+      "col_c0_drop_L0": 614,
+      "col_c0_drop_L01": 1061,
+      "col_c0_drop_T_lo4": 1594,
+      "col_c0_U19_plus_v_hi3": 490,
+      "col_c0_U19_plus_v_lo3": 534,
+      "col_c0_U19_plus_all_v7": 0
+    }
+  },
+  "cliff_70k_vs_3m": {
+    "c0_observable_lin": {
+      "m70": 144472646,
+      "m70_on_3m": -416610607,
+      "n_fail_70_on_3m": 104,
+      "m3m": -100162205,
+      "lp3m_gap": 2.8,
+      "wx3m": 574,
+      "n_fail_3m": 452
+    },
+    "c0_pure_cyclic": {
+      "m70": 150585258,
+      "m70_on_3m": -411484808,
+      "n_fail_70_on_3m": 73,
+      "m3m": -70921730,
+      "lp3m_gap": 1.9,
+      "wx3m": 1275906,
+      "n_fail_3m": 245
+    },
+    "c1_observable_lin": {
+      "m70": 121341999,
+      "m70_on_3m": -401388689,
+      "n_fail_70_on_3m": 128,
+      "m3m": -8896619,
+      "lp3m_gap": 2.1,
+      "wx3m": 1379937,
+      "n_fail_3m": 48
+    },
+    "c1_pure_cyclic": {
+      "m70": 121341999,
+      "m70_on_3m": -1102656736,
+      "n_fail_70_on_3m": 214,
+      "m3m": -34991000,
+      "lp3m_gap": 2.6,
+      "wx3m": 2092964,
+      "n_fail_3m": 88
+    },
+    "c2_observable_lin": {
+      "m70": 133007031,
+      "m70_on_3m": -464454178,
+      "n_fail_70_on_3m": 97,
+      "m3m": -44700402,
+      "lp3m_gap": 3.7,
+      "wx3m": 5115,
+      "n_fail_3m": 148
+    },
+    "c2_pure_cyclic": {
+      "m70": 107983193,
+      "m70_on_3m": -420304199,
+      "n_fail_70_on_3m": 252,
+      "m3m": -56920429,
+      "lp3m_gap": 2.6,
+      "wx3m": 217,
+      "n_fail_3m": 177
+    }
+  },
+  "bm_sensitivity_3m": {
+    "U19_c0_ms3": {
+      "m3m": -100162205,
+      "wx": 574,
+      "gap": 2.8
+    },
+    "U19_c0_ms4": {
+      "m3m": -149189451,
+      "wx": 121,
+      "gap": 1.8
+    },
+    "U19_c0_ms5": {
+      "m3m": -173628217,
+      "wx": 121,
+      "gap": 1.3
+    },
+    "U19_c0_ms6": {
+      "m3m": -65615271,
+      "wx": 2980939,
+      "gap": 3.1
+    },
+    "U19_c0_msexact": {
+      "m3m": 24106637,
+      "wx": 353628,
+      "gap": 1.8
+    },
+    "U19_c1_ms3": {
+      "m3m": -8896619,
+      "wx": 1379937,
+      "gap": 2.1
+    },
+    "U19_c1_ms4": {
+      "m3m": -31367025,
+      "wx": 1161236,
+      "gap": 2.0
+    },
+    "U19_c1_ms5": {
+      "m3m": -31195889,
+      "wx": 352359,
+      "gap": 2.1
+    },
+    "U19_c1_ms6": {
+      "m3m": 16048107,
+      "wx": 1100037,
+      "gap": 2.1
+    },
+    "U19_c1_msexact": {
+      "m3m": 29492624,
+      "wx": 318901,
+      "gap": 1.9
+    },
+    "U19_c2_ms3": {
+      "m3m": -44700402,
+      "wx": 5115,
+      "gap": 3.7
+    },
+    "U19_c2_ms4": {
+      "m3m": -3821540029,
+      "wx": 36285,
+      "gap": 3.9
+    },
+    "U19_c2_ms5": {
+      "m3m": -120785134,
+      "wx": 974982,
+      "gap": 2.1
+    },
+    "U19_c2_ms6": {
+      "m3m": 24320042,
+      "wx": 3358,
+      "gap": 1.4
+    },
+    "U19_c2_msexact": {
+      "m3m": 42034252,
+      "wx": 1238170,
+      "gap": 1.7
+    },
+    "D17_all_oracle_sh-1_c0": {
+      "m3m": 57871359,
+      "wx": 79950
+    },
+    "D17_all_oracle_sh-1_c1": {
+      "m3m": 53323844,
+      "wx": 232292
+    },
+    "D17_all_oracle_sh0_c0": {
+      "m3m": 64264093,
+      "wx": 1139913
+    },
+    "D17_all_oracle_sh0_c1": {
+      "m3m": 68809483,
+      "wx": 1103150
+    }
+  },
+  "artifact_hashes": {
+    "REPORT.md": {
+      "bytes": 14827,
+      "sha256": "34b6e041ed1aeffd3327644a25b177909790cc2cd6773b2df8c69238c26a6184"
+    },
+    "exact_lp_3m.py": {
+      "bytes": 3986,
+      "sha256": "a41778414f10aea6fbb76fda0e78a06c7618c8dabb3e5efb754ce97f4075f9a1"
+    },
+    "fast_models.py": {
+      "bytes": 7850,
+      "sha256": "0651cc8d2450fa3e0ff5d6adeabb49834c3baf4d108dd0e2fa8fab5f143ad751"
+    },
+    "phase1_u19_screen.py": {
+      "bytes": 17906,
+      "sha256": "ba522cec9515a1cb915342d249a974af27bbdcf8289f4786237373ed3202c071"
+    },
+    "screen_real_frontends_3m.py": {
+      "bytes": 5765,
+      "sha256": "8d2ab9021f616c9e383c45cd6f13fb320567933c0249a2dc46f080f85991b933"
+    },
+    "check_u19_3m_ceilings.py": {
+      "bytes": 12312,
+      "sha256": "c827ed3e4d996cf5fc40e3f9a4471179bd6217c7beb655a1cb82c1cb7b61c4d5"
+    },
+    "rescreen_u19_exact_lp.py": {
+      "bytes": 5918,
+      "sha256": "fc48d6555abee33553680a1d44a593e606aedface4fbbc20c4273e3f79129b49"
+    },
+    "prove_u19_obstructions_3m.py": {
+      "bytes": 9308,
+      "sha256": "91552dd3d1343df00d9294c3c7fc942407a7a687a5b749aab75c3d6ec302c2ae"
+    },
+    "check_p19_to_u19_3m.py": {
+      "bytes": 7485,
+      "sha256": "0923f51b259e70ef3fb4b55c41c906122309544114e9554bf665b02f977a5859"
+    },
+    "verify_70k_vs_3m_cliff.py": {
+      "bytes": 5793,
+      "sha256": "f5fb70a6ffc6cb01fc8ac9e1124afae993d0fdfa0c5e8be449b8e8a46cdc4a27"
+    },
+    "audit_p19_u19_recover.py": {
+      "bytes": 4298,
+      "sha256": "8ca1529a35f64aa219e52429036e1ecd0427f8c4364ba8772a2dd8d9ef938b57"
+    },
+    "u19_obstruction_proof.json": {
+      "bytes": 3102,
+      "sha256": "f6229cb4cf34c34a522f2f6ca47803ade0baed427abbd13b0f49ff2fc979142c"
+    },
+    "recover_collision_audit.json": {
+      "bytes": 1110,
+      "sha256": "cd359f94e592a01a1cd44a6ddc10f99a008c2123328777fac51beb1e42dad93a"
+    }
+  }
+}

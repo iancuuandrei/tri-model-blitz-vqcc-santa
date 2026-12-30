@@ -1,0 +1,108 @@
+{
+  "SPDX": "Apache-2.0",
+  "track": "neon_module",
+  "input": "Live right-child frame (D=D1 with D(0)=1 implicit, Q=Q1, E) in increasing z-order over GF(4096), sizes (m, m, 2r) with m+r=35 (70 words = 840 Q). Isolated gate primitive operates on live 70-word frame [D[1..18], Q[0..17], v1[1..9], u1[0..8], y[0..15]].",
+  "output": "Word-level exact normalized right pair (u=N2, v=D2) with deg u < r, deg v <= r, v(0)=1, minimal denominator, plus A = D*v + z^2*Q*u and exact zero-F_r inverse E = u / A mod z^(2r). Gate-verified primitive outputs in-place y <-> ((D*v1 + z^2*Q*u1)/D)*y mod z^16 with <=3-word panels and 0-T HMR erasure.",
+  "compatible_with": [
+    "shared.py right_reference(D1, Q1, E) and whole_reference(s) (normal z-chart with zero high padding)",
+    "chair/lifting.py adaptive normal cut m <= 18 and merged (A, N)",
+    "chair/align.py 70-word frame (840 live qubits)",
+    "Downstream squarefree padding conversion (chair/bridge.py) and #76 native converter remain separate"
+  ],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "Complete word-level proofs and verification of three zero-F_r two-place module solvers (M-1, M-2, M-3) + direct inverse on 102,400 weighted + 14 historical + 631 directed + synthetic cases; exact F_2 affine-rank obstructions; gate-verified compact reversible linear transition primitive ImplicitA_over_D_Kernel at Q=888 (both ways, all 103,301 rows, all HMR signs); exact conditional cost screen over Q=889..1150. Full right-child circuit is NOT built and all unimplemented controls/quantum costs remain null.",
+  "verified": {
+    "word_solvers_zero_Fr": {
+      "algorithms": [
+        "M-1_Place1_to_Place2_Popov",
+        "M-2_Direct_Split",
+        "M-3_Order_Basis_M_vu",
+        "Direct_Zero_Fr_Inverse"
+      ],
+      "weighted": 102400,
+      "historical": 14,
+      "directed": 631,
+      "physical_w35_deg_D_lt_m_witnesses": 5,
+      "diagonal_shift_impossibility_witnesses": 5,
+      "F_r_words_materialized": 0,
+      "errors": 0,
+      "local_uv_sha256": "dadb1191b2106f633c8a94862d75e0639356f9561a1fa4fead0abe46d1d8183a"
+    },
+    "f2_affine_ranks": {
+      "live_DQE": {
+        "rank": 840,
+        "bits": 840
+      },
+      "M1_DQ_B1_monic": {
+        "rank": 1236,
+        "bits": 1272
+      },
+      "M2_DQE_v1u1_r9": {
+        "rank": 1044,
+        "bits": 1056
+      },
+      "M2_DQEhi_v1u1_A1B1_trunc": {
+        "rank": 1176,
+        "bits": 1188
+      },
+      "Inv_DQvu_A_mod34": {
+        "rank": 1224,
+        "bits": 1236
+      }
+    },
+    "gate_primitive_implicit_A_over_D": {
+      "peak_Q": 888,
+      "aux_Q": 48,
+      "forward_T": 12138,
+      "return_T": 12138,
+      "both_T": 24276,
+      "HMR_one_way": 3024,
+      "HMR_both": 6048,
+      "max_A1_words_materialized": 3,
+      "F_r_words_materialized": 0,
+      "total_rows": 103301,
+      "total_hmr_checked_lanes": 624764448,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "dirty_scratch": 0
+    }
+  },
+  "projected": {
+    "Q889_budget_300B_comb_T": 79520.054259,
+    "Q889_budget_290B_comb_T": 68898.458979,
+    "Q889_gate_anchored_M2_lb_T": 71368,
+    "Q889_gate_anchored_M2_score_B": 292.325019,
+    "best_M2_opt_Q": 943,
+    "best_M2_opt_T": 121096,
+    "best_M2_opt_B": 374.03127,
+    "best_M2_hon_Q": 943,
+    "best_M2_hon_T": 145960,
+    "best_M2_hon_B": 400.37038,
+    "best_M2_imp_free_mat_Q": 889,
+    "best_M2_imp_free_mat_T": 78760,
+    "best_M2_imp_free_mat_B": 299.284426,
+    "best_M1_bennett_Q": 889,
+    "best_M1_bennett_T": 159016,
+    "best_M1_bennett_B": 374.843697,
+    "best_M3_G_free_Q": 889,
+    "best_M3_G_free_T": 154224,
+    "best_M3_G_free_B": 370.332134,
+    "best_Recip_imp_lb_Q": 889,
+    "best_Recip_imp_lb_T": 80020,
+    "best_Recip_imp_lb_B": 300.470688,
+    "all_honest_module_families_exceed_300B": true,
+    "all_honest_module_families_exceed_300B_even_with_A_credit": true
+  },
+  "missing": [
+    "Rutarea coerentă a tăieturilor adaptive (m=0..18 și sub-tăieturile interne) și curățarea fanioanelor",
+    "Reconstrucția reversibilă a prefixului suprascris E_<2r1 fără buffer de 2*r1 cuvinte",
+    "Construcția/transportul reversibil complet al lui B1 și scării în recurența Direct-Split",
+    "Implementarea integrală pe porți a sub-rezolvărilor M-1/M-2/M-3 și a fuziunii la rădăcină",
+    "Interfața nativă spre convertorul #76 S3 și scanare"
+  ],
+  "net_saving": null,
+  "build": false
+}

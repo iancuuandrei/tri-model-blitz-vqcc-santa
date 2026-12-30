@@ -1,0 +1,61 @@
+{
+  "license": "Apache-2.0",
+  "build": false,
+  "net_saving": null,
+  "new_score": null,
+  "exact_T": null,
+  "exact_Q": null,
+  "HMR": null,
+  "full_score": false,
+  "input": "70 moments only",
+  "output": "one GF4096 centre and 35 K slots, folded F,A then zeros",
+  "technique": "Conjugate folded A, constant-size dyadic reciprocal and base field interpolation, paired discrepancies and self-delimiting strip and push",
+  "cohort_rows": {
+    "historical": 14,
+    "directed": 664,
+    "missed_draws": 6,
+    "synthetic": 648,
+    "weighted": 102400
+  },
+  "inverse_errors": 0,
+  "weighted_tape_sha256": "a1c1ebf90c98b5db2072bad45e6e80c3c818cc4886a4b7d130e4ee08b42eeade",
+  "direct_checks": {
+    "seed": 20261222,
+    "tested": 2975,
+    "dimensions": 595,
+    "vectors_per_dimension": 5,
+    "literal_vs_division_and_fast": true,
+    "sha256": "0a19e5c435704f51cbae9678d83c5029bc298b53d054e3c30c750e9cb3550e58"
+  },
+  "regular_both_directions": {
+    "K_MAC": 14212,
+    "K_div": 1680,
+    "K_masked_xor": 30,
+    "K_reciprocal": 70,
+    "K_scale": 1680,
+    "K_trace_MAC": 646,
+    "base_MAC": 51360,
+    "base_div_nonzero": 92160,
+    "base_scale_nonzero": 92160,
+    "monomial_guard": 434,
+    "pair_accept": 17,
+    "pair_probe": 17
+  },
+  "regular_column_one_direction": 8041,
+  "projected": {
+    "build": false,
+    "new_score": null,
+    "net_saving": null,
+    "exact_T": null,
+    "exact_Q": null,
+    "HMR": null,
+    "full_score": false,
+    "linear_complete_clock": false,
+    "limits": [
+      "For n<=34 the direct translation uses p<=8 and at most ten short monomials. The cutoff is fixed, not an asymptotic result.",
+      "The paired edit trades two stack visits for one and remains quadratic per pair.",
+      "No physical routing, measurement signs, coherent controller, or gate cost."
+    ]
+  },
+  "runner": "python -I -B ..\\guard.py check.py"
+}

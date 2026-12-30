@@ -34,6 +34,7 @@ def load_official_verifier():
         sys.modules["kickmix"] = types.ModuleType("kickmix")
     spec = importlib.util.spec_from_file_location("ver_official_ro", OFFICIAL_VERIFIER)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules["ver_official_ro"] = mod
     spec.loader.exec_module(mod)
     return mod
 

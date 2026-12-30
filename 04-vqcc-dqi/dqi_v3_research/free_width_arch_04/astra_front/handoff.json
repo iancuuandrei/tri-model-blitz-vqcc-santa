@@ -1,0 +1,122 @@
+{
+  "track": "astra_front",
+  "input": "c, a=d3[:8], b=q3[:6], T[:2]. Other 55 occupied words inaccessible.",
+  "output": "c, a, b, Y. c=0 identity. Exact inverse restores T and all data.",
+  "compatible_with": [
+    "right boundary at m=18 and m=28 on three unit jumps",
+    "replace only the two transfer charges in the 88022 T model"
+  ],
+  "forward_T": 9918,
+  "return_T": 9918,
+  "peak_Q": 889,
+  "HMR": {
+    "forward": 1896,
+    "reverse": 1896,
+    "sign_lane_pairs": 390871776
+  },
+  "scope": "Two standalone boundary sites combined, supplied flag. Local gates fully priced. No H or quotient ports.",
+  "verified": {
+    "18": {
+      "rows": 103078,
+      "active": 102492,
+      "identity": 586,
+      "forward_T": 4812,
+      "return_T": 4812,
+      "peak_Q": 889,
+      "sign_lane_pairs": 185540400
+    },
+    "28": {
+      "rows": 103078,
+      "active": 64863,
+      "identity": 38215,
+      "forward_T": 5106,
+      "return_T": 5106,
+      "peak_Q": 889,
+      "sign_lane_pairs": 205331376
+    }
+  },
+  "projected": {
+    "scope": "Static 889 Q. Both transfers replace exactly 2*(467+563) in 88022. All other terms fixed.",
+    "room_both_T": 4898.054258915654,
+    "retained_T": 85962,
+    "direct3_prior_products_each_direction": 90,
+    "separate_GF_lower_bound": {
+      "model": "Generic GF-bilinear stages with 2 scalar products for each reciprocal ratio. Share its correction product with row contractions. Two parity outputs may share products. Both senses use this separation. Free reciprocals, initial reciprocal series and T update.",
+      "products_each_direction": {
+        "18": 30,
+        "28": 31
+      },
+      "both_sites_both_directions_T": 5124,
+      "over_envelope_T": 225.94574108434608,
+      "whole_replacement_T": 91086,
+      "whole_B": 300.212722980985,
+      "meets_300_B": false
+    },
+    "word_plan": {
+      "sites": {
+        "18": {
+          "products": 39,
+          "inverses": 3,
+          "parts": {
+            "ratio3_and_d1": 8,
+            "ratio2_and_d0": 5,
+            "u": 3,
+            "two_parities": 10,
+            "final_projection": 4,
+            "low_reciprocal": 5,
+            "apply_a": 3,
+            "apply_d0": 1
+          }
+        },
+        "28": {
+          "products": 42,
+          "inverses": 4,
+          "parts": {
+            "ratio3_and_d1": 8,
+            "ratio2_and_d0": 6,
+            "u": 3,
+            "two_parities": 10,
+            "final_projection": 4,
+            "low_reciprocal": 5,
+            "apply_a": 3,
+            "apply_d0": 3
+          }
+        }
+      },
+      "products_each_direction": 81,
+      "tariff": "42 T per product, reciprocals, control, phase and storage free. Forward data flow priced symmetrically.",
+      "complete_Q": null,
+      "HMR": null,
+      "charged_T": null,
+      "both_sites_both_directions_T": 6804,
+      "over_envelope_T": 1905.945741084346,
+      "whole_replacement_T": 92766,
+      "whole_B": 301.79440629282635,
+      "meets_300_B": false
+    },
+    "physical_local_substitution": {
+      "both_sites_both_directions_T": 19836,
+      "over_envelope_T": 14937.945741084346,
+      "whole_replacement_T": 105798,
+      "whole_B": 314.0637496975389,
+      "meets_300_B": false
+    },
+    "missing": [
+      "construct and erase c",
+      "nonunit jumps and different cuts",
+      "other internal nodes, routing and full algorithm phases"
+    ],
+    "complete_Q": null,
+    "complete_HMR": null,
+    "complete_T": null,
+    "net_saving": null,
+    "build": false
+  },
+  "missing": [
+    "construct and erase c",
+    "nonunit jumps and different cuts",
+    "other internal nodes, routing and full algorithm phases"
+  ],
+  "net_saving": null,
+  "build": false
+}

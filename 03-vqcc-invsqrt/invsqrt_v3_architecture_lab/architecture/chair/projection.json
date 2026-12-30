@@ -1,0 +1,270 @@
+{
+  "sha": "9a49f1ca4a76a1c5469da9c57711cd746501a96f554597bf489b99f11c4e7181",
+  "legal": 3133452,
+  "distinct": 22849,
+  "model": "Low 12 bits cannot change decisions through t=12. Every y and retained bit at every step is granted for XOR remapping. Quadratic features across different times are an optimistic relaxation.",
+  "projection": [
+    {
+      "width": 23,
+      "transitions": [
+        {
+          "step": 16,
+          "transition": {
+            "inputs": 5,
+            "states": 32,
+            "degree": 5,
+            "products_at_least": 4
+          }
+        },
+        {
+          "step": 15,
+          "transition": {
+            "inputs": 6,
+            "states": 54,
+            "degree": 5,
+            "products_at_least": 4
+          }
+        },
+        {
+          "step": 14,
+          "transition": {
+            "inputs": 6,
+            "states": 54,
+            "degree": 4,
+            "products_at_least": 3
+          }
+        },
+        {
+          "step": 13,
+          "transition": {
+            "inputs": 6,
+            "states": 56,
+            "degree": 5,
+            "products_at_least": 4
+          }
+        },
+        {
+          "step": 12,
+          "transition": {
+            "inputs": 7,
+            "states": 95,
+            "degree": 4,
+            "products_at_least": 3
+          }
+        }
+      ],
+      "linear_rank": 58,
+      "lost_taps": {
+        "post14.23": [
+          "1",
+          "y13"
+        ]
+      },
+      "combined_xor": [
+        "1",
+        "y13"
+      ],
+      "linear_obstruction_legal_x": [],
+      "quadratic_possible_in_union": true,
+      "quadratic_rank_examined": 58,
+      "sample_number_of_products": 0
+    },
+    {
+      "width": 22,
+      "transitions": [
+        {
+          "step": 16,
+          "transition": {
+            "inputs": 7,
+            "states": 107,
+            "degree": 6,
+            "products_at_least": 5
+          }
+        },
+        {
+          "step": 15,
+          "transition": {
+            "inputs": 7,
+            "states": 109,
+            "degree": 5,
+            "products_at_least": 4
+          }
+        },
+        {
+          "step": 14,
+          "transition": {
+            "inputs": 7,
+            "states": 109,
+            "degree": 5,
+            "products_at_least": 4
+          }
+        },
+        {
+          "step": 13,
+          "transition": {
+            "inputs": 7,
+            "states": 111,
+            "degree": 5,
+            "products_at_least": 4
+          }
+        },
+        {
+          "step": 12,
+          "transition": {
+            "inputs": 7,
+            "states": 114,
+            "degree": 5,
+            "products_at_least": 4
+          }
+        }
+      ],
+      "linear_rank": 54,
+      "lost_taps": {
+        "init.22": null,
+        "post16.22": null,
+        "post14.23": [
+          "1",
+          "y13"
+        ],
+        "post13.22": [
+          "1",
+          "y12"
+        ]
+      },
+      "combined_xor": null,
+      "linear_obstruction_legal_x": [
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719
+      ],
+      "quadratic_possible_in_union": true,
+      "quadratic_rank_examined": 926,
+      "sample_number_of_products": 5
+    },
+    {
+      "width": 21,
+      "transitions": [
+        {
+          "step": 16,
+          "transition": {
+            "inputs": 7,
+            "states": 128,
+            "degree": 7,
+            "products_at_least": 6
+          }
+        },
+        {
+          "step": 15,
+          "transition": {
+            "inputs": 8,
+            "states": 216,
+            "degree": 7,
+            "products_at_least": 6
+          }
+        },
+        {
+          "step": 14,
+          "transition": {
+            "inputs": 8,
+            "states": 217,
+            "degree": 6,
+            "products_at_least": 5
+          }
+        },
+        {
+          "step": 13,
+          "transition": {
+            "inputs": 8,
+            "states": 218,
+            "degree": 6,
+            "products_at_least": 5
+          }
+        },
+        {
+          "step": 12,
+          "transition": {
+            "inputs": 8,
+            "states": 222,
+            "degree": 6,
+            "products_at_least": 5
+          }
+        }
+      ],
+      "linear_rank": 48,
+      "lost_taps": {
+        "init.21": null,
+        "init.22": null,
+        "post16.21": null,
+        "post16.22": null,
+        "post14.23": [
+          "1",
+          "y13"
+        ],
+        "post13.22": [
+          "1",
+          "y12"
+        ]
+      },
+      "combined_xor": null,
+      "linear_obstruction_legal_x": [
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719,
+        1056719
+      ],
+      "quadratic_possible_in_union": false,
+      "quadratic_rank_examined": 1041,
+      "sample_number_of_products": null
+    }
+  ],
+  "bridge22": {
+    "identity": "y12 ^ y13 ^ y16 ^ v5 ^ v4 ^ ((v4 ^ R16.21 ^ y16) & (R16.21 ^ R15.21))",
+    "mismatches": 0,
+    "mismatches_if_product_removed": 5438,
+    "min_products_with_union": 1,
+    "pre_add_y16": {
+      "inputs": 7,
+      "states": 109,
+      "degree": 6,
+      "products_at_least": 5
+    },
+    "post_add_y16": {
+      "inputs": 7,
+      "states": 107,
+      "degree": 6,
+      "products_at_least": 5
+    },
+    "c6_without_y16": {
+      "inputs": 9,
+      "states": 215,
+      "degree": 6,
+      "products_at_least": 5
+    },
+    "caveat": "The product mixes epochs. Need co-resident values at the reverse carry boundary. A Boolean identity alone gives no gate saving."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "track": "neon_mul24",
+  "source_call": "24x24->24 native GF(2^24) bilinear multiplication tensor (MOD12=0x1053, X^2+X+2048; reference tensor_masks(24) rank 99)",
+  "scope": "Direct binary 24x24->24 bilinear rank search below 99 via coordinated multi-pivot meta flip graph (Star-Hub + Cross-Block Syzygy + 3-Key Plane Contraction + Global 576-bit GF(2) reduction + Matroid Pool extraction), contrasted against ordinary flip+plus control walk across 9 algebraic seeds and 6 sub-block/direct-sum tensors.",
+  "verdict": "NO_HIT_BELOW_99_WITH_OBSTRUCTION_AUDIT",
+  "verified": {
+    "best_rank": 99,
+    "baseline_rank": 99,
+    "basis_pairs_checked": 576,
+    "mismatches": 0,
+    "seeds_verified_576": 9,
+    "control_S0_max_outside_s0_at_best": 0,
+    "meta_S0_max_outside_s0_during_walk": 18,
+    "escaped_rank99_disjoint_families_verified": 3,
+    "calibration_descent_SB168_best_rank": 126,
+    "calibration_hybrid116_best_rank": 115,
+    "calibration_hybrid116_outside_s0_dims": 29,
+    "kruskal_S0_unique_max_k": 8,
+    "kruskal_S0_subsets_6_of_11_full24": 462,
+    "s0_interp_span_exact_dim": 176,
+    "pool_P1_GF16_17_terms": 153,
+    "pool_P1_GF16_17_mat_rank": 126,
+    "pool_5families_terms": 555,
+    "pool_5families_mat_rank": 300,
+    "weil_ag_floor_GF4_GF8_GF16": 99,
+    "total_flips_all": 3336772,
+    "best_certificate_sha256": "c3e40594765ed15bbbc3e22f5d749fc0caf718c05c4e127808ea4312dfad6032",
+    "elliptic_S3_certificate_sha256": "f469633f6ef20b0b67b8ce5a6211ee04e426c9066c1b8db441a6155582c8ac5e"
+  },
+  "projected": {
+    "build": false,
+    "net_saving": null,
+    "optimality_claimed": false
+  },
+  "missing": [
+    "No bilinear 24x24->24 decomposition of rank <= 98 found; global optimality at 99 is NOT proved (theoretical lower bound remains >= 66 via Griesmer).",
+    "No physical gate schedule, CNOT count optimization, ancilla/width check at Q <= 889, HMR sign check, or >=102,400-shot circuit verification.",
+    "No circuit build or competition verifier run (build=false, net_saving=null)."
+  ],
+  "build": false,
+  "net_saving": null,
+  "files": [
+    "check.py",
+    "mul24_meta.cpp",
+    "receipt.json",
+    "handoff.json",
+    "REPORT.md"
+  ],
+  "sources": [
+    "dqi_v3_research/free_width_arch_30/neon_bridge/check.py",
+    "dqi_v3_research/s3_chien_s2_council_01/neon_walk/check.py",
+    "dqi_v3_research/source76/THEOREM_POLARIZED_GF16_R5.md",
+    "dqi_v3_research/source76/research/wave10/flip.cpp",
+    "dqi_v3_research/source76/research/place_spaces.py",
+    "dqi_v3_research/source76/research/ranklab.py",
+    "dqi_astra76_grandfusion_q889/RESULTS.json",
+    "dqi_280b_moonshot/track6_arxiv_web_research/REPORT.md",
+    "dqi_v3_research/binary_divsteps_01/neon_mul24/mul24_meta.cpp"
+  ]
+}

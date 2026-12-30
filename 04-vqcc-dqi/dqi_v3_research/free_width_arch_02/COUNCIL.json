@@ -1,0 +1,74 @@
+{
+  "astra_carry": {
+    "requested_model": "gpt-6.3-astra",
+    "setting": "max",
+    "scope": "Transfer prin recurență omogenă",
+    "status": "delivered",
+    "replayed": true,
+    "executed_model": "gpt-6.3-astra",
+    "summary": "VERIFIED prin reproducere. Recurență independentă pe un singur reziduu, inclusiv recodificare omogenă. 14.226 T pe sens pentru pasul m=18,h=1 cu salt furnizat. Două actualizări separate ale sufixului depășesc deja bugetul."
+  },
+  "astra_join": {
+    "requested_model": "gpt-6.3-astra",
+    "setting": "max",
+    "scope": "Îmbinarea în locatorul părinte",
+    "status": "delivered",
+    "replayed": true,
+    "executed_model": "gpt-6.3-astra",
+    "summary": "VERIFIED pe cuvinte, prin reproducere. Două câturi unitare consecutive citesc doar doi coeficienți intermediari. PROJECTED 301,718 B în modelul optimist, care omite rutarea, capetele și conversia la N."
+  },
+  "astra_cell": {
+    "requested_model": "gpt-6.3-astra",
+    "setting": "max",
+    "scope": "Celulă de consum direct al reziduului",
+    "status": "delivered",
+    "replayed": true,
+    "executed_model": "gpt-6.3-astra",
+    "summary": "VERIFIED prin reproducere. Două blocuri de ordin doi conectate, 6.062 T pe sens și 889 Q. A doua fereastră este dezactivată când prima nu ajunge la ordinul doi. Am conectat ieșirea fizică la continuarea compactă pe cuvinte."
+  },
+  "neon_module": {
+    "requested_model": "gemini-4-neon",
+    "setting": "xhigh",
+    "scope": "Bază de aproximanți cu condiție modulară",
+    "status": "delivered",
+    "replayed": true,
+    "executed_model": "gemini-4-neon-xhigh",
+    "summary": "VERIFIED prin reproducere. Trei rezolvări modulare fără F. Aplicarea factorului A/D pe 16 poziții, cu trei coeficienți A simultan, consumă 24.276 T dus și întors la 888 Q. Termenul din prefixul vechi lipsește din acest cost."
+  },
+  "neon_parity": {
+    "requested_model": "gemini-4-neon",
+    "setting": "xhigh",
+    "scope": "Secțiuni pare și impare",
+    "status": "delivered",
+    "replayed": true,
+    "executed_model": "gemini-4-neon-xhigh",
+    "summary": "VERIFIED prin reproducere. Rang 1.020 pentru citirea afină simultană a stării cu Ω. Transformarea pentru m=18 costă 19.656 T dus și întors la 1.056 Q. Proiecția de 294,539 B presupune stocare gratuită."
+  },
+  "neon_schur": {
+    "requested_model": "gemini-4-neon",
+    "setting": "xhigh",
+    "scope": "Complement Schur și generatoare",
+    "status": "delivered",
+    "replayed": true,
+    "executed_model": "gemini-4-neon-xhigh",
+    "summary": "VERIFIED prin reproducere. Rang deficitar pe 99.582 din 102.400 de probe ponderate. Citirea simultană a ambilor generatori cu D,Q are rang afin 1.224. Nucleul 2×2 costă 1.319+1.541 T la 957 Q și utilizează temporar primii trei coeficienți echivalenți cu F."
+  },
+  "neon_tree": {
+    "requested_model": "gemini-4-neon",
+    "setting": "xhigh",
+    "scope": "Compoziția recursivă a acțiunii fracționare",
+    "status": "delivered",
+    "replayed": true,
+    "executed_model": "gemini-4-neon-xhigh",
+    "summary": "VERIFIED prin reproducere. Compoziția recursivă și trei tipuri de circuite locale au trecut 25.187.012 verificări HMR. Prima treaptă cu pivot nenul costă 658+646 T la 883 Q. Pe pivot nul păstrează datele."
+  },
+  "neon_defects": {
+    "requested_model": "gemini-4-neon",
+    "setting": "xhigh",
+    "scope": "Grade deficitare și refacerea etichetelor",
+    "status": "delivered",
+    "replayed": true,
+    "executed_model": "gemini-4-neon-xhigh",
+    "summary": "VERIFIED prin reproducere. Oprirea cere primii r coeficienți ai reziduului pe promisiunea de grad. Sunt acoperite algebric și cele 339 de cazuri cu m sub 17. Patru circuite izolate au trecut 1.245.384.364 verificări HMR."
+  }
+}

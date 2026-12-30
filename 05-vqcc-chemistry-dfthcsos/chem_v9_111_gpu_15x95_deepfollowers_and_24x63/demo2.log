@@ -1,0 +1,20 @@
+{"time": 1798483042.8486931, "pid": 656, "kind": "start", "rss_peak": 547876864, "free_MiB": 7665, "used_MiB": 246, "torch": "2.11.0+cu128", "cuda": "12.8", "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU", "engine": "aa7a72047c6a229e19ca9848235ab37f02ef3229f84f98eca1835133be9a3e50"}
+{"time": 1798483045.734573, "pid": 656, "kind": "trellis_test", "rss_peak": 643833856, "m": 16}
+{"time": 1798483045.7829354, "pid": 656, "kind": "trellis_test", "rss_peak": 643833856, "m": 20}
+{"time": 1798483045.8063617, "pid": 656, "kind": "trellis_test", "rss_peak": 643833856, "m": 22}
+{"time": 1798483045.8226967, "pid": 656, "kind": "trellis_test", "rss_peak": 643833856, "m": 24}
+{"time": 1798483046.0045965, "pid": 656, "kind": "release", "rss_peak": 643833856, "allocated": 1125888, "reserved": 4194304, "max_reserved": 29360128, "max_allocated": 20585472}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_111_gpu_15x95_deepfollowers_and_24x63\test111.py", line 33, in <module>
+    compiled();test()
+               ~~~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_111_gpu_15x95_deepfollowers_and_24x63\test111.py", line 16, in test
+    d,v=c.trace(take)
+        ~~~~~~~^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_111_gpu_15x95_deepfollowers_and_24x63\codec.py", line 202, in trace
+    else:delta,val=solve(self.data[ix],self.look,self.k,self.T[0])
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_111_gpu_15x95_deepfollowers_and_24x63\codec.py", line 65, in solve
+    assert not bool(tag.any())
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,110 @@
+{
+  "track": "astra_fuse",
+  "scope": "7→9 și revenire, două trepte unitare cu bit furnizat. Cuvinte GF(4096), toate registrele ocupate și pachetul, fără circuit.",
+  "verified": {
+    "samples": 103078,
+    "active": 102209,
+    "bypass": 869,
+    "A7_zero": 28,
+    "failed_words": 0,
+    "words": {
+      "forward": {
+        "products": 145,
+        "inversions": 9,
+        "groups": {
+          "old_rows": 38,
+          "coordinates": 30,
+          "remainders": 21,
+          "three_pairs": 21,
+          "scale_raw": 4,
+          "stencil": 8,
+          "slopes": 2,
+          "outgoing": 19,
+          "head": 2
+        }
+      },
+      "reverse": {
+        "products": 148,
+        "inversions": 8,
+        "groups": {
+          "return_rows": 21,
+          "coordinates": 30,
+          "old_rows": 38,
+          "remainders": 21,
+          "three_pairs": 21,
+          "normalization": 5,
+          "stencil": 8,
+          "scale_raw": 4
+        }
+      }
+    },
+    "joint_bilinear_exact_M": [
+      36,
+      39
+    ],
+    "exposure_floor_M": {
+      "rows_and_coordinates": [
+        74,
+        74
+      ],
+      "rows_and_remainders": [
+        76,
+        76
+      ],
+      "listed_words": [
+        105,
+        105
+      ]
+    },
+    "exposure_plus_free_forward_L_N_M": {
+      "rows_and_coordinates": [
+        72,
+        74
+      ],
+      "rows_and_remainders": [
+        74,
+        76
+      ],
+      "listed_words": [
+        103,
+        105
+      ]
+    },
+    "output_sha256": "cae2d3613b8d896f34e530db5b5552b90c6932a11f3df6663737f00f730a8b4b",
+    "rank_cases": 5632,
+    "gates": null,
+    "HMR": null,
+    "global_Q": null
+  },
+  "projected": {
+    "build": false,
+    "net_saving": null,
+    "target_exclusive_T": 6120,
+    "assumption": "42 T/M doar pentru produsele variabile, fără tariful inversărilor și al rutării.",
+    "prototype_products_only_T": 12306,
+    "exposure_floors_products_only_T": {
+      "rows_and_coordinates": 6216,
+      "rows_and_remainders": 6384,
+      "listed_words": 8820
+    },
+    "exposure_with_L_N_granted_T": {
+      "rows_and_coordinates": 6132,
+      "rows_and_remainders": 6300,
+      "listed_words": 8736
+    },
+    "max_roundtrip_M_at_rate": 145,
+    "remaining_M_if_bilinear_module_separate": 70,
+    "physical_T": null,
+    "global_Q": null,
+    "gates": null,
+    "HMR": null,
+    "score": null
+  },
+  "missing": [
+    "Un calcul al contribuțiilor vechi care evită familiile excluse.",
+    "Costul inversărilor, al controlului și al rutării salturilor.",
+    "Circuit reversibil, auxiliare, faze HMR, lățime și scor global."
+  ],
+  "build": false,
+  "net_saving": null
+}

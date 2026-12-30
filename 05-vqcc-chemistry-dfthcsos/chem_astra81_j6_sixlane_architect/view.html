@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#20262b);font-family:var(--font-sans,system-ui)}
+h3{margin:0 0 6px;font-size:16px;font-weight:650}p{margin:4px 0;font-size:12px;line-height:1.55;color:var(--muted-foreground,#78808a)}
+#legend{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:12px;margin:12px 0 0}
+#legend span{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+i{width:12px;height:3px;display:inline-block}svg{width:100%;height:230px;display:block;overflow:visible}
+text{font-family:inherit;font-size:11px;fill:var(--muted-foreground,#78808a)}
+#read{min-height:21px;font-variant-numeric:tabular-nums;font-size:12px}
+</style></head>
+<body><h3>Six-lane score penalty at equal payload</h3>
+<p>J6 minus J5, millions of score units at λ_eff = 46.93. Lower is better.</p>
+<div id="legend"></div><svg id="figure" role="img" aria-label="All 32 six-lane cost projections exceed their matched five-lane projections"></svg>
+<div id="read"></div><p>Active bits per pass along the horizontal axis. All newly rounded tables failed chemistry.</p>
+<script>
+const data=[[220, "9/127/45", 3.036, -21], [250, "9/127/45", 2.832, -30], [280, "9/127/45", 2.66, -38], [310, "9/127/45", 3.222, -27], [340, "9/127/45", 3.246, -30], [380, "9/127/45", 3.581, -26], [420, "9/127/45", 3.956, -21], [450, "9/127/45", 3.326, -41], [220, "10/127/43", 5.303, 33], [250, "10/127/43", 6.467, 60], [280, "10/127/43", 7.184, 75], [310, "10/127/43", 8.21, 98], [340, "10/127/43", 8.389, 99], [380, "10/127/43", 9.42, 121], [420, "10/127/43", 10.259, 138], [450, "10/127/43", 9.746, 121], [220, "11/127/37", 9.728, 144], [250, "11/127/37", 11.686, 192], [280, "11/127/37", 16.498, 313], [310, "11/127/37", 20.039, 401], [340, "11/127/37", 18.888, 367], [380, "11/127/37", 22.198, 447], [420, "11/127/37", 25.163, 519], [450, "11/127/37", 25.973, 536], [220, "28/63/24", 13.001, 222], [250, "28/63/24", 10.622, 152], [280, "28/63/24", 24.322, 517], [310, "28/63/24", 32.608, 736], [340, "28/63/24", 30.541, 673], [380, "28/63/24", 27.922, 592], [420, "28/63/24", 36.407, 813], [450, "28/63/24", 41.724, 950]],shapes=[...new Set(data.map(d=>d[1]))],b=[...new Set(data.map(d=>d[0]))],
+colors=['var(--chart-1,#377fc5)','var(--chart-2,#008e7a)','var(--chart-3,#bc720e)','var(--chart-4,#ac5090)'],
+chart=document.getElementById('figure'),read=document.getElementById('read');
+document.getElementById('legend').innerHTML=shapes.map((s,i)=>'<span><i style="background:'+colors[i]+'"></i>'+s+'</span>').join('');
+function paint(){
+const w=chart.clientWidth,left=29,right=40,top=11,bot=201;
+const x=t=>left+(t-220)/230*(w-left-right),y=t=>bot-(bot-top)*t/45;
+let s='';
+for(let v=0;v<=40;v+=10){
+ s+='<path d="M'+left+','+y(v)+' H'+(w-right+5)+'" stroke="var(--border,#bbb)" stroke-width="'+(v===0?1.4:0.6)+'"/><text x="20" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+}
+for(const t of b)s+='<text x="'+x(t)+'" y="221" text-anchor="middle">'+t+'</text>';
+shapes.forEach((name,i)=>{
+ const ds=data.filter(d=>d[1]===name);
+ s+='<polyline stroke="'+colors[i]+'" fill="none" stroke-width="2.1" stroke-linejoin="round" points="'+ds.map(d=>[x(d[0]),y(d[2])].join(',')).join(' ')+'"/>';
+ ds.forEach((d,k)=>{s+='<circle data-index="'+(8*i+k)+'" tabindex="0" cx="'+x(d[0])+'" cy="'+y(d[2])+'" r="3.3" fill="'+colors[i]+'"><title>'+name+' · B '+d[0]+' · +'+d[2]+'M</title></circle>';});
+ s+='<text x="'+(w-right+5)+'" y="'+(y(ds[7][2])+4)+'">'+ds[7][2].toFixed(1)+'</text>';
+});
+chart.innerHTML=s;
+function show(d){read.textContent=d[1]+'   ·   '+d[0]+' bits   ·   +'+d[2].toFixed(3)+'M   ·   '+(d[3]>0?'+':'')+d[3]+' CCX/pass';}
+chart.querySelectorAll('circle').forEach(el=>{for(let event of ['focus','pointerenter','click'])el.addEventListener(event,()=>show(data[Number(el.dataset.index)]));});
+show(data[20]);
+}
+paint();window.addEventListener('resize',paint);
+</script></body></html>

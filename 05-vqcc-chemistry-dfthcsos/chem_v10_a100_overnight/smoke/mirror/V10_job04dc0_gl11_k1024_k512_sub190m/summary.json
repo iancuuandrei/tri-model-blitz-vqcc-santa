@@ -1,0 +1,204 @@
+{
+  "job": "V10_job04dc0_gl11_k1024_k512_sub190m",
+  "workers": 3,
+  "waves": [
+    [
+      "K1024_14_95_29",
+      "K512_80_95_5",
+      "K512_60_127_7"
+    ]
+  ],
+  "strict_fp32": true,
+  "continuous_s": 2400,
+  "relax_s": 300,
+  "gate_mHa": 16.5,
+  "lock_stages": 500,
+  "target_gap": 3.914906,
+  "tasks": {
+    "K512_14_95_29": {
+      "tag": "K512_14_95_29",
+      "status": "smoke",
+      "control": {
+        "path": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_a100_overnight\\smoke\\V10_job04dc0_gl11_k1024_k512_sub190m\\K512_14_95_29\\control.npz",
+        "sha256": "59a919460b3e92e4a1229ceb22f1c00b54dbbca4691316a2724c5b92bcd853c5",
+        "chemistry_pass": true,
+        "metrics": {
+          "error_1": 0.01691499541792661,
+          "error_2": 0.015961994260434334,
+          "Lambda": 283.1413273225947,
+          "E_SOS": -22144.193433313943,
+          "E_gap": 3.9200833139439055,
+          "lambda_eff": 46.95218985587578,
+          "gap_in_domain": 1.0
+        },
+        "resources": {
+          "Q": 405,
+          "T_nl": 6439,
+          "J": 5,
+          "assumed_max_width": 128,
+          "max_pass_ccx": {
+            "195": 1907,
+            "200": 2039,
+            "218": 2512,
+            "230": 2828,
+            "232": 2880,
+            "238": 3038
+          }
+        }
+      },
+      "compressed": {
+        "path": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_a100_overnight\\smoke\\V10_job04dc0_gl11_k1024_k512_sub190m\\K512_14_95_29\\candidate.npz",
+        "sha256": "2a3d4aba3c714ad94596b2b9f41d3bf7849401b74f9f1f0b8458aaa4bc69ac5d",
+        "chemistry_pass": false,
+        "metrics": {
+          "error_1": 25.50985226129092,
+          "error_2": 4.74116087130047,
+          "Lambda": 641.4433511007655,
+          "E_SOS": -22248.828483898684,
+          "E_gap": 108.55513389868429,
+          "lambda_eff": 357.0430235119676,
+          "gap_in_domain": 1.0
+        },
+        "resources": {
+          "Q": 405,
+          "T_nl": 5554,
+          "J": 5,
+          "assumed_max_width": 128,
+          "max_pass_ccx": {
+            "195": -2103,
+            "200": -2086,
+            "218": -2024,
+            "230": -1982,
+            "232": -1975,
+            "238": -1955
+          }
+        }
+      },
+      "roundtrip": {
+        "path": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_a100_overnight\\smoke\\V10_job04dc0_gl11_k1024_k512_sub190m\\K512_14_95_29\\roundtrip.npz",
+        "sha256": "2a3d4aba3c714ad94596b2b9f41d3bf7849401b74f9f1f0b8458aaa4bc69ac5d",
+        "chemistry_pass": false,
+        "metrics": {
+          "error_1": 25.50985226129092,
+          "error_2": 4.74116087130047,
+          "Lambda": 641.4433511007655,
+          "E_SOS": -22248.828483898684,
+          "E_gap": 108.55513389868429,
+          "lambda_eff": 357.0430235119676,
+          "gap_in_domain": 1.0
+        },
+        "resources": {
+          "Q": 405,
+          "T_nl": 5554,
+          "J": 5,
+          "assumed_max_width": 128,
+          "max_pass_ccx": {
+            "195": -2103,
+            "200": -2086,
+            "218": -2024,
+            "230": -1982,
+            "232": -1975,
+            "238": -1955
+          }
+        }
+      },
+      "drift_mHa": 0.0,
+      "address_checks": {
+        "K1024_14_95_29": {
+          "A": 1406,
+          "K": 1024,
+          "shape": [
+            14,
+            95,
+            29
+          ],
+          "within_group_collisions": 0,
+          "h1_collisions": 0,
+          "gathered": 1406,
+          "unique_h2_ids": 1024,
+          "free_angles": 71100
+        },
+        "K512_80_95_5": {
+          "A": 7676,
+          "K": 512,
+          "shape": [
+            80,
+            95,
+            5
+          ],
+          "within_group_collisions": 0,
+          "h1_collisions": 0,
+          "gathered": 7676,
+          "unique_h2_ids": 512,
+          "free_angles": 32700
+        },
+        "K512_60_127_7": {
+          "A": 7696,
+          "K": 512,
+          "shape": [
+            60,
+            127,
+            7
+          ],
+          "within_group_collisions": 0,
+          "h1_collisions": 0,
+          "gathered": 7696,
+          "unique_h2_ids": 512,
+          "free_angles": 32700
+        }
+      },
+      "stages": 500,
+      "pinned_rows": 76,
+      "pin_bitwise_checks": 502,
+      "control_pin_mHa": 14.542913678660101,
+      "control_fit_trials": [
+        {
+          "eta": 1.2e-06,
+          "iterations": 2,
+          "gap": 3.9149059999992915,
+          "e1_mHa": 14.543310187356289
+        },
+        {
+          "eta": 3e-07,
+          "iterations": 2,
+          "gap": 3.914905999999519,
+          "e1_mHa": 14.543641333921553
+        },
+        {
+          "eta": 1e-07,
+          "iterations": 2,
+          "gap": 3.9149059999996325,
+          "e1_mHa": 14.544052442880377
+        }
+      ],
+      "free_adjoint": {
+        "lhs": -3.5419394072151045,
+        "rhs": -3.541941356840548,
+        "relative": 5.504397862330596e-07
+      },
+      "pinned_adjoint": {
+        "lhs": -17.743476553770783,
+        "rhs": -17.743480676182045,
+        "relative": 2.3233385474725212e-07
+      },
+      "objective": [
+        7.119418569345726e-06,
+        6.766612159481156e-07,
+        3.294489125948985e-09
+      ],
+      "memory": {
+        "pid": 18640,
+        "argv": [
+          "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_a100_overnight\\job_04dc0_v10_a100_gl11_k1024_k512_sub190m.py",
+          "--smoke",
+          "--cpu"
+        ],
+        "cap_requested": 185000000,
+        "cap_effective": 184999936,
+        "peak_rss_bytes": 185008128,
+        "torch_imported": false
+      }
+    }
+  },
+  "updated_utc": "2026-12-29T20:37:07Z"
+}

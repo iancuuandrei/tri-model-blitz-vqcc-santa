@@ -1,0 +1,148 @@
+{
+  "j": 7,
+  "engine": "stream47_lazy_cczif",
+  "A": 1311,
+  "J": 5,
+  "H": 128,
+  "rank": 30,
+  "L": 10,
+  "mode": "sign",
+  "use_ccz_low": true,
+  "n_phase1": 60,
+  "n_phase2": 90,
+  "components": {
+    "high": 166,
+    "low": 6,
+    "writes": 150
+  },
+  "ccx": 322,
+  "ccz_if": 1,
+  "expected_one_way": 322.5,
+  "evictions": 79,
+  "cuts": [
+    {
+      "start": 13,
+      "end": 93,
+      "cap": 93,
+      "evictions": 9,
+      "goals": 80
+    },
+    {
+      "start": 93,
+      "end": 93,
+      "cap": 93,
+      "evictions": 35,
+      "goals": 40
+    },
+    {
+      "start": 91,
+      "end": 95,
+      "cap": 95,
+      "evictions": 33,
+      "goals": 60
+    }
+  ],
+  "bracket_cx_x": 30,
+  "seed": 145,
+  "retry": 0,
+  "stiff_writes": 60,
+  "other_writes": 90,
+  "K": 32,
+  "m_soft": 30,
+  "L_soft": 6,
+  "stiff": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    9,
+    12,
+    13,
+    16,
+    17,
+    18,
+    19,
+    20,
+    26,
+    28,
+    30,
+    31,
+    33,
+    34,
+    41,
+    43,
+    44,
+    46,
+    50,
+    59,
+    62,
+    64,
+    67,
+    83,
+    90,
+    93,
+    96
+  ],
+  "plan": "138 three-mode duals + 131 paired emitter",
+  "compile_seconds": 0.5829496383666992,
+  "sha256": "886e0fd5a0b81f49974b019f44c98f672830dc76e524ca039219c5c8c4b54a0a",
+  "qubits": 128,
+  "shots_per_addr_per_dir": 64,
+  "word_errors": 0,
+  "selection_errors": 0,
+  "scratch_errors": 0,
+  "phase_errors": 0,
+  "z_pow": 0,
+  "mutations": [
+    "('X', 0)",
+    "('X', 11)",
+    "('CX', 11, 12)",
+    "('Z_POW', 0, 0.5)",
+    "('HMR', 11, 0)",
+    "('X', 127)",
+    "('Z', 0, 0)",
+    "delete CCX",
+    "delete HMR",
+    "delete CZ",
+    "delete CCZ",
+    "last reference bit"
+  ],
+  "chunks": [
+    {
+      "seed": "43495298984700155660562742122154917084158366501521659128479990597050215414725",
+      "executed": [
+        6764764,
+        6764669
+      ]
+    },
+    {
+      "seed": "87442892343061986790997885809245975395621986156991577307498470875931592891874",
+      "executed": [
+        6764769,
+        6764746
+      ]
+    },
+    {
+      "seed": "82086016255458650025128702873186209942908830269545180494576194394759877196643",
+      "executed": [
+        6764695,
+        6764745
+      ]
+    },
+    {
+      "seed": "55574843808451017769807059181369576832418266288541405849571591794132261136693",
+      "executed": [
+        6764843,
+        6764771
+      ]
+    }
+  ],
+  "totals": [
+    27059071,
+    27058931
+  ],
+  "observed_mean_one_way": 322.49953518306637,
+  "peak_bytes": 54013952,
+  "seconds": 6.689424753189087
+}

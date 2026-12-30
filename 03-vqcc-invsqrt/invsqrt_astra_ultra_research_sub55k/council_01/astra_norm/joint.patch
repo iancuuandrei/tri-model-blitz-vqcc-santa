@@ -1,0 +1,342 @@
+--- a/vendor/norm_root.py
++++ b/vendor/norm_root.py
+@@ -92,6 +92,28 @@
+     return [f0, f1, f2, f3]
+ 
+ 
++
++# Experimental common shift core. Displaced top bits are routed back after
++# the core. Thresholds P1 and P9 always occur together in the controls.
++NET9 = _butterfly_net(9, 9)
++CORE28 = [(lane, a, b, tuple(terms)) for lane, net in enumerate((NET10, NET9))
++          for _, a, b, terms in net]
++LEADS = [(0, 0, 10, (1, 3, 9)), (0, 2, 10, (3,)),
++         (1, 0, 9, (1, 2, 9)), (1, 1, 9, (2,)),
++         (1, 0, 10, (1, 3, 9)), (1, 2, 10, (3,))]
++
++
++def _switches(c, X, P, s, rows, compressed=False):
++    for lane, a, b, terms in rows:
++        assert (1 in terms) == (9 in terms)
++        taps = [P[j] for j in terms if not (compressed and j == 9)]
++        for t in taps:
++            c.cx(t, s)
++        c.cswap(s, X[2*a + lane], X[2*b + lane])
++        for t in reversed(taps):
++            c.cx(t, s)
++
++
+ def st_norm(c: Circ, X: list[int]) -> list[int]:
+     """Return binary k in 0..9 after shifting both lanes by k positions, recoding x=1,2,3 -> k=8."""
+     bid = c.begin_block()
+@@ -143,24 +165,10 @@
+     for w in top:
+         c.x(w)
+ 
+-    # Pruned zero-supported butterfly shift (17 even + 15 odd = 32 CSWAPs, k in 0..9)
++    # The previously extracted leading odd bit bypasses all switches.
+     s = c.alloc(1)[0]
+-
+-    def sel(terms):
+-        for t in terms:
+-            if t == 0:
+-                c.x(s)
+-            else:
+-                c.cx(P[t], s)
+-
+-    for _, a, b, terms in NET11:
+-        sel(terms)
+-        c.cswap(s, X[2 * a], X[2 * b])
+-        sel(terms)
+-    for _, a, b, terms in NET10:
+-        sel(terms)
+-        c.cswap(s, X[2 * a + 1], X[2 * b + 1])
+-        sel(terms)
++    _switches(c, X, P, s, CORE28)
++    _switches(c, X, P, s, LEADS[:4])
+ 
+     # Restore bit 21 = Lodd (and clear Lodd to 0 since bit 21 was 0!)
+     c.cx(Lodd, X[21])
+@@ -193,7 +201,7 @@
+     F = _erase_excess_P(c, P[:10])
+     c.end_block(bid)
+ 
+-    # Independent inverse networks also record selected switch differences.
++    # Reverse uses all three lead positions.
+     save_ops = c.ops
+     # Match the incoming generator's free-wire order at the block exit.
+     pool = c.free.copy()
+@@ -221,222 +229,58 @@
+     c.x(X[20]); c.x(X[21])
+     c.and_erase(X[20], X[21], p10)
+     c.x(X[21]); c.x(X[20])
+-    # Besides the four binary bits, only three pairwise products are needed.
+-    # P7 = f3 XOR f0*f1*f2 for classes 0..9, even after the small recode.
+-    # Their span contains the control of each switch on its live classes.
+-    U = [f0, f1, f2, f3, c.and_compute(f0, f1), c.and_compute(f0, f2), c.and_compute(f1, f2)]
++    # Keep an explicit P9 to obtain P1 during the lead move.
++    p9 = c.and_compute(f3, f0)
++    p6 = c.and_compute(f2, f1)
++    c.cx(p6, f2)
++    p5 = c.and_compute(f2, f0)
++    c.cx(p6, f2)
++    c.cx(f3, p5)
++    c.cx(p6, p5)
++    c.cx(p6, f1)
++    p3 = c.and_compute(f1, f0)
++    c.cx(p6, f1)
++    c.cx(f2, p3)
++    c.cx(f3, p3)
++    p7 = c.and_compute(p6, f0)
++    c.cx(f3, p7)
++    c.cx(f3, p6)
++    c.cx(f3, f2)
++    c.xor(f1, f2, p6, f3)
++    T = [None, f0, f1, p3, f2, p5, p6, p7, f3]
++    c.xor(f0, *T[2:])
+     c.fold_e_phase = c.bit()
+-    c.z(f3, c.fold_e_phase)
+-    c.cz(f0, U[6], c.fold_e_phase)
+-
+-    # Per-lane switches in forward order. The last two columns give
+-    # U indices for a parity control and records to receive the change.
+-    # A before/after CNOT pair saves the XOR difference of either endpoint.
+-    # "hm" is a single parity accumulated from both lanes.
+-    routes = (
+-        (
+-            [0, 7, [0], []],
+-            [2, 5, [0], []],
+-            [4, 3, [0], []],
+-            [6, 1, [0], ['a8']],
+-            [8, 9, [0, 5], ['a2', 'a6']],
+-            [0, 4, [2], ['a7']],
+-            [0, 8, [0, 1, 2, 3, 4, 5], []],
+-            [0, 10, [0, 1, 4, 5], ['a6']],
+-            [2, 6, [0, 1, 2], []],
+-            [2, 8, [1], []],
+-            [2, 10, [2, 3, 4, 6], ['a8']],
+-            [4, 6, [1], []],
+-            [1, 3, [0, 1], ['hm']],
+-            [5, 7, [0, 1], []],
+-            [1, 5, [0, 1, 2], []],
+-            [1, 9, [1, 2, 3, 6], []],
+-            [3, 7, [0, 2], []],
+-        ),
+-        (
+-            [7, 3, [2, 4], ['b8']],
+-            [9, 1, [1, 2, 3, 6], []],
+-            [9, 5, [0, 1, 2, 4], []],
+-            [5, 3, [0, 1], ['b7', 'b8', 'hm']],
+-            [9, 7, [1], []],
+-            [4, 0, [1, 2], []],
+-            [6, 2, [2], ['hm']],
+-            [4, 2, [1], ['b6']],
+-            [8, 0, [1, 2, 3, 6], []],
+-            [8, 6, [0, 1], []],
+-            [10, 0, [0, 1, 5, 6], ['b2', 'b8']],
+-            [10, 2, [0, 2, 3], ['b8', 'hm']],
+-            [2, 1, [0, 5], []],
+-            [4, 5, [0, 6], ['hm']],
+-            [6, 9, [0], []],
+-            [8, 7, [0], []],
+-            [10, 3, [0], ['b7', 'b8', 'hm']],
+-        ),
+-    )
+-    aux = {k: c.alloc()[0] for k in ('a6', 'a7', 'a8', 'b2', 'hm', 'b7', 'b8')}
+-
+-    def switch(lane, a, b, q, records):
+-        y = X[2 * a + lane]
+-        for k in records:
+-            c.cx(y, aux[k])
+-        c.cswap(q, y, X[2 * b + lane])
+-        for k in records:
+-            c.cx(y, aux[k])
+-
+-    for lane, route in enumerate(routes):
+-        for i in range(16, -1, -1):
+-            # Postpone disjoint switches until two records have been released.
+-            if (lane == 0 and i == 4) or (lane == 1 and i in (5, 6, 7)):
+-                continue
+-            a, b, indices, records = route[i]
+-            q = U[indices[0]]
+-            for j in indices[1:]:
+-                c.cx(U[j], q)
+-            switch(lane, a, b, q, records)
+-            for j in indices[1:]:
+-                c.cx(U[j], q)
+-    c.cx(X[7], aux['b8'])
+-
+-    # P_i = [inverse class >= i]. Q_i = P_i XOR P3 for odd i >=5,
+-    # Q_i = P_i for even i. The last row initially gives Q9 XOR P1.
+-    transform = (
+-        (6, 4), (6, 3), (6, 1), (6, 0), (5, 6), (5, 2), (6, 5),
+-        (4, 6), (4, 2), (4, 0), (6, 4), (3, 6), (3, 5), (3, 0),
+-        (2, 6), (2, 4), (2, 0), (1, 6), (6, 1), (0, 6), (6, 0),
+-    )
+-    for u, v in transform:
+-        c.cx(U[u], U[v])
+-    q = dict(zip(('2', '4', '5', '6', '7', '8', '9'), U))
+-    c.xor(q['9'], "1", X[20], X[21])
+-    # Each expression is the sign bit of the indicated measured value,
+-    # as a polynomial of degree at most two on reachable states. Numeric
+-    # labels are Q wires, x labels are physical data positions at this cut.
+-    # The first two repairs refer to a partially unshifted word. In a8, hm
+-    # has yet to receive the odd switch at index 6.
+-    repairs = {
+-        'p9': '4 4*x12 5 5*b8 8 8*a8 8*x5 a8*b8',
+-        'a8': (
+-            '1*x12 1*x2 2*x12 2*x2 4*b7 4*x2 5*x10 5*x14 5*x2 6*hm 6*x5 6*x6 7*x10 7*x12 '
+-            '8*x2 8*x4'
+-        ),
+-        'b8': '1*x7 2*b7 2*x17 2*x7 4*x13 5*b7 6*x9 7*x7 8*x5 x7',
+-        'p8': '6 6*7 6*b7 7*a7 a7 a7*b7',
+-        'a7': '1*a6 4*x0 4*x8 5*x0 5*x6 5*x8 6*x0 6*x6 7*x0 7*x6 7*x8',
+-        'b7': (
+-            '1*x5 1*x7 2*b6 2*x1 2*x3 4*b6 4*hm 4*x3 5*hm 5*x1 5*x5 5*x8 6*hm 6*x1 6*x5 '
+-            '6*x8 7*x7 7*x8'
+-        ),
+-        'p7': '1*a6 4 4*5 5 6 6*b6 a6*b6',
+-        'a6': '1*x16 6*x8 x16',
+-        'b6': '2*x1 2*x5 4*x1 4*x5 6*x9',
+-        'hm': (
+-            '1*x1 1*x12 1*x8 1*x9 2*b6 2*x12 2*x2 2*x3 2*x5 2*x6 2*x7 2*x8 2*x9 4*a6 4*x3 '
+-            '5*b6 5*x1 5*x8 6*x1 6*x2 6*x6 7*x15 7*x2 7*x6 7*x7 7*x8'
+-        ),
+-    }
+-    def erase(name):
+-        wire = q[name[1:]] if name[0]=='p' else aux[name]
+-        m = c.hmr(wire)
+-        def loc(k):
+-            if k[0] == 'x': return X[int(k[1:])]
+-            return q[k] if k.isdecimal() else aux[k]
+-        for term in repairs[name].split():
+-            if '*' in term:
+-                a, b = term.split('*')
+-                c.cz(loc(a), loc(b), m)
+-            else:
+-                c.z(loc(term), m)
+-        c.free_([wire])
+-
+-    erase('p9')
+-    q['1'] = c.alloc()[0]
+-    c.xor(q['1'], "1", X[20], X[21])
+-    erase('a8')
+-    aux['b6'] = c.alloc()[0]
+-    for i, terms in ((7, '2468'), (6, '48'), (5, '26')):
+-        a, b, _, records = routes[1][i]
+-        control = q[terms[0]]
+-        for j in terms[1:]:
+-            c.cx(q[j], control)
+-        switch(1, a, b, control, records)
+-        for j in terms[1:]:
+-            c.cx(q[j], control)
+-    erase('b8')
+-    # The remaining even switch acts only on classes 0, 1, 2. P1 XOR P2
+-    # is the required control there. Higher classes have 0 at both ends.
+-    aux['a2'] = c.alloc()[0]
+-    c.cx(q['2'], q['1'])
+-    switch(0, 8, 9, q['1'], ('a2', 'a6'))
+-    c.cx(q['2'], q['1'])
+-    c.cx(X[16], aux['a2'])
+-    c.cx(X[18], aux['a2'])
+-    c.cx(X[16], aux['a6'])
+-    for name in ('p8', 'a7', 'b7', 'hm', 'p7', 'a6', 'b6'):
+-        erase(name)
+-
+-    # At class 2, a2 and b2 are the leading bits. Their OR is one.
+-    # Above class 2 they vanish. Below it their product is zero.
+-    # Thus (a2 XOR P2) * (b2 XOR P2) = P3, without storing P3.
+-    # Only the P6 and P4 sign corrections may need the actual wire.
+-    # Their independent outcomes use it with probability 3/4.
+-    a, b = aux['a2'], aux['b2']
+-    c.cx(q['2'], a)
+-    c.cx(q['2'], b)
+-    z = q['6']
+-    m6 = c.hmr(z)
+-    c.cand_compute(a, b, z, m6)
+-    c.cx(z, q['5'])
+-    c.x(X[10]); c.x(X[11])
+-    c.ccz(q['5'], X[10], X[11], m6)
+-    c.x(X[10]); c.x(X[11])
+-    c.cx(z, q['5'])
+-
+-    # Q5 = P5 XOR P3. The second term costs a CZ on the two records.
+-    m5 = c.hmr(q['5'])
+-    c.cz(a, b, m5)
+-    c.x(X[12]); c.x(X[13])
+-    c.ccz(q['4'], X[12], X[13], m5)
+-    c.x(X[12]); c.x(X[13])
+-    m4 = c.hmr(q['4'])
+-    c.x(X[14]); c.x(X[15])
+-    c.push_cond(m6)
+-    c.ccz(z, X[14], X[15], m4)
+-    c.pop_cond()
+-    # If m6 was set, the P4 correction is already complete.
+-    c.bit_store0(m4, m6)
+-    c.push_cond(m4)
+-    c.ccx(a, b, z)
+-    c.ccz(z, X[14], X[15])
+-    c.pop_cond()
+-    c.x(X[14]); c.x(X[15])
+-
+-    # Now z = (m6 OR original_m4) AND P3. The retained classical
+-    # bits m6 and m4 are disjoint, so only one CZ repair can fire.
+-    prior = [m6, m4]
+-    tag = c.hmr(z)
+-    for m in prior:
+-        c.push_cond(m)
+-        c.cz(a, b, tag)
+-        c.pop_cond()
+-    c.free_([z, q['4'], q['5']])
+-    c.cx(q['2'], a)
+-    c.cx(q['2'], b)
+-    h = c.hmr(a)
+-    for x in (X[16], X[18]):
+-        c.z(x, h)
+-        c.cz(q['1'], x, h)
+-    c.cz(q['2'], X[16], h)
+-    h = c.hmr(b)
+-    c.cz(q['1'], X[1], h)
+-    c.cz(q['2'], X[1], h)
+-    c.cz(q['2'], X[17], h)
+-    c.free_([a, b])
+-    h = c.hmr(q['2'])
+-    c.x(X[18]); c.x(X[19])
+-    c.ccz(q['1'], X[18], X[19], h)
+-    c.x(X[18]); c.x(X[19])
+-    c.xor(q['1'], "1", X[20], X[21])
+-    c.free_([q['1'], q['2']])
++    c.z(p7, c.fold_e_phase)
++    aux = c.alloc(1)[0]
++    # First restore the even lane top E10. On class 0 the raw top
++    # pair has parity 1. On all other classes both raw top bits are 0.
++    _switches(c, X, T, aux, reversed(LEADS[:2]), compressed=True)
++    c.cx(p9, f0)  # f0 now holds P1
++    c.xor(X[21], "1", X[20], f0)
++    # This wire is zero in class 0 and the normalized odd leader otherwise.
++    # X[1] was zero for k>0. Its new value times P1 is the measured bit.
++    c.cx(X[21], X[1])
++    lead_m = c.hmr(X[21])
++    c.cz(f0, X[1], lead_m)
++    c.xor(X[21], "1", X[20], f0)
++    c.cswap(p3, X[1], X[5])
++    c.cx(p9, f0)  # P1 XOR P9
++    _switches(c, X, T, aux, reversed(LEADS[2:4]), compressed=True)
++    _switches(c, X, T, aux, reversed(CORE28), compressed=True)
++    c.free_([aux])
++
++    c.cx(p9, f0)
++    T.append(p9)
++    for j in range(9, 1, -1):
++        m = c.hmr(T[j])
++        a, b = X[22-2*j], X[23-2*j]
++        c.x(a)
++        c.x(b)
++        c.ccz(T[j-1], a, b, m)
++        c.x(b)
++        c.x(a)
++    c.xor(f0, "1", X[20], X[21])
++    c.free_(T[1:])
+     c.blocks[bid] = c.ops
+     c.ops = save_ops
+     c.reclaim(F)

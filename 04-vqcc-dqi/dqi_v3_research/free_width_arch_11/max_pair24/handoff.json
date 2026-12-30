@@ -1,0 +1,77 @@
+{
+  "spdx": "Apache-2.0",
+  "owner": "max_pair24",
+  "status": "VERIFIED_LOCAL_GATES",
+  "build": false,
+  "net_saving": null,
+  "program": "check.py",
+  "receipt": "receipt.json",
+  "report": "REPORT.md",
+  "entry": "pair24(s,c,b,f,*MODES[name],spare=24|27|36)",
+  "required": "C mod Q != 0, c b f each two disjoint little-endian 12-wire words",
+  "clock": 17,
+  "weighted": 102400,
+  "historical": 14,
+  "directed": 660,
+  "synthetic": 12867,
+  "mode_order": [
+    "forward_down",
+    "forward_up",
+    "return_down",
+    "return_up"
+  ],
+  "operations": {
+    "forward_down": [
+      "D",
+      "D"
+    ],
+    "forward_up": [
+      "M",
+      "IT"
+    ],
+    "return_down": [
+      "D",
+      "T"
+    ],
+    "return_up": [
+      "M",
+      "M"
+    ]
+  },
+  "T_by_spare_Q": {
+    "24": [
+      609,
+      609,
+      609,
+      525
+    ],
+    "27": [
+      603,
+      603,
+      603,
+      519
+    ],
+    "36": [
+      564,
+      564,
+      564,
+      480
+    ]
+  },
+  "sum_four_modes_T_by_spare_Q": {
+    "24": 2352,
+    "27": 2328,
+    "36": 2172
+  },
+  "peak_Q": {
+    "24": 876,
+    "27": 879,
+    "36": 888
+  },
+  "sign_lane_pairs": 436865688,
+  "failed": 0,
+  "missing": [
+    "coherent stop and pivot selection",
+    "integration with tails, centre, outer frames and tape preparation"
+  ]
+}

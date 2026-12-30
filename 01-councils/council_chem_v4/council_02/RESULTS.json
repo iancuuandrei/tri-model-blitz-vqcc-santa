@@ -1,0 +1,45 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0",
+  "council": "council_02",
+  "date": "2026-12-28",
+  "certified_champion": {
+    "run": "#89",
+    "score": 267477822.73494348,
+    "ccx_per_pass": 3817,
+    "shape": [11, 127, 37],
+    "Q": 405,
+    "T_nl": 6439,
+    "e1_mHa": 19.8321,
+    "e2_mHa": 19.9274,
+    "lambda_eff": 46.929515,
+    "peak_wsl_rss_MiB": 933.41,
+    "salts": "3/3 PASS"
+  },
+  "seats_completed": 6,
+  "seats_total": 6,
+  "blind_reviewers_completed": 2,
+  "asymmetric_specialists_completed": 4,
+  "discoveries_archived": 29,
+  "council_02_discoveries": ["D-CHEM-0024", "D-CHEM-0025", "D-CHEM-0026", "D-CHEM-0027"],
+  "parallel_gpu_discoveries": ["D-CHEM-0023", "D-CHEM-0028", "D-CHEM-0029"],
+  "blind_review_verdicts": {
+    "review_astra_a_scientific": {"STACK-1A": "REVISE", "STACK-2A": "REVISE", "STACK-2B": "KILL", "STACK-2C": "KILL"},
+    "review_astra_b_systems": {"STACK-1A": "KILL", "STACK-2A": "REVISE", "STACK-2B": "REVISE", "STACK-2C": "REVISE"}
+  },
+  "graph_corrections_applied": [
+    "Corrected (D-CHEM-0019, D-CHEM-0011): bank h=4 (64..79) is mixed (64..75 1-body + 76..79 2-body); use fb=0 (+0 CCX) or surgical fb=2 (h=0..1, 92.7% ev^2, +13..+18 CCX).",
+    "Corrected (D-CHEM-0019, D-CHEM-0008/0015): L=15 P_LSB QR=22.65 does not transfer to Split-L; exact measured QR floors are SL(15,6)=102.5, SL(12,6)=138.5, SL(7,6)=333.1 mHa.",
+    "Corrected STACK-2B arithmetic: 284 + 14*149 = 2,370 CCX (212.47M), not 2,240 CCX."
+  ],
+  "closed_dead_ends_added": [
+    "F-CHEM-30: Uncharted B=16/47/63/95 low-RC shape cliffs missed 13 mHa continuous gate (26 cold replays, #91).",
+    "F-CHEM-31: D-CHEM-0025 A1 256/128 templates x unconstrained signs stalled at 124.12/206.52 mHa (#92).",
+    "F-CHEM-32: Full-chain adjacent / 4-even 4-row bank-coupled L=12 & L16=8 failed (#92/#93); NO-GO for Colab full-chain adjacent L=12.",
+    "F-CHEM-33: Full fb=5 bank 0..4 exception patches (+40..+57 naive / +20..+33 exact) across all followers, weak L_04=4 (e1=24.4-43.0), SL(7c,7c) frozen (QR=437.7), #90 2-opt (20.174 mHa).",
+    "F-CHEM-34: Incompressible J=5 counting floor >=137 CCX/loader (>=200.50M, 185 XOR-oracle, 159 involution)."
+  ],
+  "reopened_by_council_02": [
+    "F-CHEM-02/25 (28/63/24 Q=390 proven 7-bit shape!) reopened via D-CHEM-0026 non-separated 2-bank/CCX compiler (247 CCX/loader = 3,705 CCX/pass -> 243.13M, breaking 4,875-CCX separated LB by -1,170 CCX!)"
+  ],
+  "next_active_gpu_gate": "Astra GPU #94 (row-independent L=15 P_LSB + planted pure-high SHL320) -> certify if <267.48M & package proven V8 engine for Google Colab A100/H100!"
+}

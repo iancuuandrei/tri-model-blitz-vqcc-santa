@@ -1,0 +1,11 @@
+sweep 9 1 legal 9984 pool 21090 unreachable 0 prior (6, [6, 6, 8, 1])
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\invsqrt_astra_ultra_research_sub55k\research\signend.py", line 104, in <module>
+    if __name__=='__main__':sweep(*map(int,sys.argv[1:]))
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\invsqrt_astra_ultra_research_sub55k\research\signend.py", line 91, in sweep
+    say=solve_lp(W[use],Y[use],T[use],33)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\invsqrt_astra_ultra_research_sub55k\research\angle_lp.py", line 45, in solve_lp
+    h.addRows(2*n,np.full(2*n,-highspy.kHighsInf),rhs.astype(float)/SCALE,len(ix),np.searchsorted(nz,np.arange(2*n+1)).astype(np.int32),ix.astype(np.int32),A[nz,ix].astype(float))
+                                                                                                                                        ~~~~~~~~~^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.22 MiB for an array with shape (581120,) and data type int32

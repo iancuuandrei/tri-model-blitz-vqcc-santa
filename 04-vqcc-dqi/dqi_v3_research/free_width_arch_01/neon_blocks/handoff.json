@@ -1,0 +1,127 @@
+{
+  "track": "moebius_tail_update_in_place",
+  "input": {
+    "interfaces": {
+      "E_to_F": "(D[1..m], Q[0..m-1], E[0..L-1]) with D(0)=1 implicit, m=18/L=34 or m=17/L=36; exact residual E=(D*S+N)/z^(2m)",
+      "H_to_F": "(D[1..m], Q[0..m-1], H[0..L-1]) with H = D*E = D^2*Delta, A = z^2*Q/D never materialized"
+    },
+    "live_words": 70,
+    "live_qubits_QD_frame": 840,
+    "live_qubits_if_N_retained": {
+      "m18_L34": 1056,
+      "m17_L36": 1044
+    },
+    "spare_words_budget": "4..15 (48..180 clean ancilla qubits); verified gate endpoints at B=4 (48 q) and B=15 (180 q)",
+    "register_overlap": "D and Q are read-only; payload E (or H) is overwritten strictly in-place by F; no access to erased prefix S_{<2m}, no A buffer, no C buffer."
+  },
+  "output": {
+    "E_to_F": "(D[1..m], Q[0..m-1], F[0..L-1]) where F = E/C = D*M_{z^2 Q}(E) mod z^L and C^{-1} = D + z^2 Q F",
+    "H_to_F": "(D[1..m], Q[0..m-1], F[0..L-1]) where F = H/(1 + (z^2 Q/D) H) = D*M_{z^2 Q}(H/D) mod z^L",
+    "scratch_state": "all 4..15 spare words restored cleanly to 0; arbitrary diagonal phase on output preserved identically on return"
+  },
+  "compatible_with": [
+    "../chair/lifting.py (exact normalized cuts m=18/L=34 and m=17/L=36, handles Q[0]=0 and H[0]=0 branch-free)",
+    "../chair/pivot.py (ExactGateSim, 42-T GF(4096) multiplication tensor, 0-T Clifford HMR cleanup)"
+  ],
+  "forward_T": {
+    "B15_E_to_F_L34": 17934,
+    "B15_E_to_F_L36": 20076,
+    "B15_H_to_F_L34": 23856,
+    "B15_H_to_F_L36": 26376,
+    "B4_E_to_F_L34": 48720,
+    "B4_E_to_F_L36": 54600,
+    "B4_H_to_F_L34": 54642,
+    "B4_H_to_F_L36": 60900
+  },
+  "return_T": {
+    "B15_E_to_F_L34": 17934,
+    "B15_E_to_F_L36": 20076,
+    "B15_H_to_F_L34": 23856,
+    "B15_H_to_F_L36": 26376,
+    "B4_E_to_F_L34": 48720,
+    "B4_E_to_F_L36": 54600,
+    "B4_H_to_F_L34": 54642,
+    "B4_H_to_F_L36": 60900
+  },
+  "peak_Q": {
+    "B4_QD_frame": 888,
+    "B4_with_separate_N_m18": 1104,
+    "B4_with_separate_N_m17": 1092,
+    "B15_QD_frame": 1020,
+    "B15_with_separate_N_m18": 1236,
+    "B15_with_separate_N_m17": 1224
+  },
+  "HMR": {
+    "payment_T": 0,
+    "payment_model": "pure Clifford CX + CZ_IF (degree <= 2 bilinear/quadratic payments)",
+    "B15_E_to_F_L34_bits_both_ways": 8472,
+    "B15_H_to_F_L34_bits_both_ways": 11448,
+    "B4_E_to_F_L34_bits_both_ways": 25680,
+    "max_pending_hmr_bits": {
+      "B15": 72,
+      "B4": 12
+    },
+    "total_hmr_lanes_verified": 4692380640,
+    "hmr_errors": 0
+  },
+  "scope": "Isolated reversible gate-level Möbius tail update kernel at normalized top cuts m=18 (L=34) and m=17 (L=36) plus scoped negative result on rescuing the lifting S->(D,N) architecture below 300B. Assumes read-only (D, Q) in live registers; does not price cut selection, (N,D)<->(Q,D) cofactor swap, E formation, or 2x2 merge.",
+  "verified": {
+    "receipt_sha256": "db6dfb2af60735de78b38222e1ac186c1fa1fa40d7e78344b2b093fc10b4ffaf",
+    "receipt_lf_sha256": "55dfa1f06256ba8216d4b37582c3ac7037ee46fa74daf541366b157fc6c2637f",
+    "input_S_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac",
+    "weighted_cases": 102400,
+    "historical_witnesses": 14,
+    "directed_cases_total": 631,
+    "directed_nonempty_cuts": 477,
+    "synthetic_edge_cases_per_cut": 64,
+    "edge_cases_covered": [
+      "Q[0]=0 (30 weighted, 58 directed, 16+4 synthetic)",
+      "H[0]=0 with H!=0 (57 weighted, 61 directed, 16 synthetic)",
+      "H=0 identically (171 directed, 8 synthetic)",
+      "Q[0]=0 and H[0]=0 simultaneously (30 directed, 12 synthetic)",
+      "Q=0 identically, D=1, higher-order leading zeros"
+    ],
+    "value_errors": 0,
+    "phase_errors": 0,
+    "hmr_errors": 0,
+    "exact_disjoint_cost_breakdown_B15_L34_muls_one_way": {
+      "stage1_e0_to_e1": 63,
+      "stage2_catalan_frobenius_M_z2Q": 223,
+      "M_z2Q_total": 286,
+      "mul_D_or_div_D": 141,
+      "E_to_F_total": 427,
+      "H_to_F_total": 568
+    },
+    "exact_disjoint_cost_breakdown_B4_L34_muls_one_way": {
+      "stage1": 63,
+      "stage2_3word_wrap": 474,
+      "stage3_u3_4word_wrap": 404,
+      "stage3_small": 78,
+      "M_z2Q_total": 1019,
+      "mul_D_or_div_D": 141,
+      "E_to_F_total": 1160,
+      "H_to_F_total": 1301
+    }
+  },
+  "projected": {
+    "parametric_B4_to_B15_E_to_F_muls_L34": "1160 (B=4) down to 427 (B=15) vs price.py counterfactual C+tri 327 (B=4) down to 225 (B=15)",
+    "parametric_B4_to_B15_E_to_F_muls_L36": "1300 (B=4) down to 478 (B=15) vs price.py counterfactual C+tri 332 (B=4) down to 236 (B=15)",
+    "global_DP_best_DN_score_B": 308.774525,
+    "global_DP_best_DN_Q": 889,
+    "global_DP_best_DN_top_m": 15,
+    "global_DP_best_DN_excess_T": 9319.9457,
+    "global_DP_forced_m18_best_DN_score_B": 372.227727,
+    "global_DP_forced_m18_best_DN_Q": 900,
+    "global_DP_best_DK_score_B": 342.887326,
+    "can_lifting_moebius_reach_under_300B": false
+  },
+  "missing": [
+    "coherent oblivious selector between m=18 (L=34) and m=17 (L=36) cuts",
+    "in-place reversible (N, D) <-> (Q, D) modular inversion (or +204..216 qubits to retain Q alongside N)",
+    "prefix-free E = (D*S+N)/z^(2m) formation after overwriting S_{<2m}",
+    "in-place reversible 2x2 merge (N1, D1, N2, D2) -> (N, D)",
+    "full multi-level S -> (D, N) circuit integration"
+  ],
+  "net_saving": null,
+  "build": false
+}

@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeMoCo continuous shape scout</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#20252c);font:13px var(--font-sans,system-ui)}
+h3{font-size:15px;letter-spacing:-.02em;margin:4px 0 6px}
+p{font-size:12px;color:var(--muted-foreground,#646d79);line-height:1.55;margin:5px 0 10px}
+#rows{display:grid;gap:2px}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0}
+.line{width:100%;display:grid;grid-template-columns:82px 1fr 78px 38px;align-items:center;text-align:left;gap:8px;padding:5px 4px;line-height:18px;border-radius:5px}
+.line:hover,.line[aria-pressed=true]{background:var(--secondary,#edf1f4)}
+.num,.item,.step,.tick{font:12px var(--font-mono,monospace);font-variant-numeric:tabular-nums}
+.num,.step{text-align:right}
+.track{height:8px;border-radius:2px;position:relative;background:var(--border,#e6eaed)}
+.fill{height:100%;border-radius:2px}
+.limit{position:absolute;top:-7px;bottom:-7px;width:0;border-left:1.4px dashed currentColor}
+.step,.head,.muted,.tick{color:var(--muted-foreground,#687684)}
+.head{font-size:11px;padding:0 4px}
+.head .track{height:13px;background:none}
+.tick{position:absolute;transform:translateX(-50%);font-size:11px}
+#detail{border-top:1px solid var(--border,#d9dee4);margin-top:12px;padding-top:12px}
+#detail b{font-size:13px}
+.table{display:grid;grid-template-columns:minmax(73px,1fr) repeat(4,1fr);align-items:center;gap:6px;padding:5px 0}
+.table span{text-align:right;font:12px var(--font-mono,monospace)}
+.table label{font-size:12px;text-align:left}
+@media(max-width:440px){.line{grid-template-columns:72px 1fr 64px 32px;gap:4px}.table span,.num,.item,.step{font-size:11px}.table{gap:2px}.tick{font-size:10px}}
+</style>
+<body><h3>FeMoCo76o113e · Gap-corrected continuous error</h3>
+<p>The dashed line marks the 13 mHa gate. Bars show final CPU measurements on a log scale starting at 10 mHa. Amber indicates error above 20 mHa.</p>
+<div id="rows"></div><div id="detail" aria-live="polite"></div>
+<script>
+const data=[["15/95/29",[[5,17.4117156264658,46.920160174923524,17.405675094132583],[10,16.153364843209165,46.919950740630156,16.146647026525127],[15,15.575705173416672,46.919913336170076,15.569166591828536],[30,14.73991352452162,46.919923971814214,14.732843047987746]]],["14/95/31",[[5,18.873215841059032,46.92010838318306,18.86694939240028],[10,17.523619792138426,46.92024685952886,17.51632538986327],[15,16.887550363350144,46.920081063994836,16.880347963659727],[30,15.861138200372281,46.920013915893165,15.852603684363524]]],["22/63/30",[[5,20.690842156479917,46.92463704903746,20.68886040588392],[10,19.328034600830225,46.92289404848666,19.325073133908543],[15,18.496331048719476,46.92329070101617,18.492499923923006],[30,17.014865099070562,46.92270713695002,17.009465808787773]]],["22/63/26",[[5,21.00854842383538,46.92034783265252,21.002617642700805],[10,19.702988399902896,46.920282386121976,19.697213063533944],[15,18.947215343465302,46.920378844978714,18.94191319637547],[30,17.837276712804453,46.92063362063613,17.831609817464685]]],["28/47/28",[[5,26.048718155435605,46.925973759777925,26.044066067683232],[10,24.492150454947396,46.92620868333419,24.486999441393657],[15,23.741544153982233,46.92274827786353,23.735740085372097],[30,22.67107709730943,46.923662111436805,22.66583348142287]]],["87/16/5",[[5,128.1483018551178,46.98875176592506,127.08012936047055],[10,126.83549119150678,46.97644788494851,125.74589410604797],[15,126.20978489841086,46.97776840809971,125.1129610262612]]],["60/16/8",[[5,190.9062320306411,46.97653866773,187.32082316883378],[10,189.68777696284226,46.97345930145706,186.03284224966055],[15,189.1215932547038,46.97316949178946,185.57804853399892]]]]
+const rows=document.getElementById('rows'), detail=document.getElementById('detail')
+const lo=10,hi=Math.max(200,...data.map(a=>a[1].at(-1)[1]*1.07))
+const pos=x=>Math.max(0,100*Math.log(x/lo)/Math.log(hi/lo))
+const rule='<div class="limit" style="left:'+pos(13)+'%"></div>'
+const ticks=[13,30,70,160]
+rows.innerHTML='<div class="line head"><div>R / B / C</div><div class="track">'+ticks.map(v=>'<span class="tick" style="left:'+pos(v)+'%">'+v+'</span>').join('')+'</div><div style="text-align:right">mHa</div><div style="text-align:right">Steps</div></div>'
+const buttons=[]
+function select(i){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ const [name,pts]=data[i]
+ function line(title,k,d){return '<div class="table"><label>'+title+'</label>'+[5,10,15,30].map(t=>{const p=pts.find(q=>q[0]===t);return '<span>'+(k===0?t+'k':p?p[k].toFixed(d):'—')+'</span>'}).join('')+'</div>'}
+ detail.innerHTML='<b>'+name+' · Signed L-BFGS checkpoints</b>'+line('Steps',0)+line('Raw mHa',3,3)+line('Corrected',1,3)+line('λ_eff',2,5)+'<p>'+(pts.at(-1)[0]===15?'Stopped early after a drop of '+(pts[1][1]-pts[2][1]).toFixed(4)+' mHa from 10k to 15k. ': 'Completed 30,000 signed steps. ')+ 'Choose a shape above to inspect its trajectory.</p>'
+}
+data.forEach(([name,pts],i)=>{
+ const [step,x]=pts.at(-1)
+ const b=document.createElement('button')
+ b.className='line'
+ const color=x<=13?'var(--success,#148463)':x<20?'var(--chart-1,#3776bd)':'var(--chart-3,#bc7d36)'
+ b.innerHTML='<span class="item">'+name+'</span><div class="track"><div class="fill" style="width:'+pos(x)+'%;background:'+color+'"></div>'+rule+'</div><span class="num">'+x.toFixed(4)+'</span><span class="step">'+step+'k</span>'
+ b.onclick=()=>select(i);rows.append(b);buttons.push(b)
+})
+select(0)
+</script></body></html>

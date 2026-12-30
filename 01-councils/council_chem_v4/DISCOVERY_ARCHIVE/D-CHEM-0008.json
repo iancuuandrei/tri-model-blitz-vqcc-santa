@@ -1,0 +1,41 @@
+{
+  "discovery_id": "D-CHEM-0008",
+  "title": "L=12 (178-183 CCX) & L=6 (149-173 CCX) Structured Low-Mode Codes (#80/#85/C1)",
+  "source_run": "Astra #80 / #85 / Council 1 astra_joint_codesign",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Restricting the 15 low ANF modes to L=12 (3 four-sums) or L=6 (6 features) cuts follower CCX below 185.",
+  "mechanism": "Paired writes (f^z)(g^y) with free anchor give 178 CCX (L=12) and 149-173 CCX (L=6) inside Q=128.",
+  "component": "table_code",
+  "requires": [
+    "pure_M16_gauge",
+    "within_rho_bank_clustering"
+  ],
+  "provides": [
+    "sub185_L12_code",
+    "sub150_L6_code"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "full_15_low_modes_required"
+  ],
+  "resource_delta": {
+    "ccx_L12_follower": 178,
+    "ccx_L6_follower": 149,
+    "qubits": 0
+  },
+  "assumptions": [
+    "requires_coupled_prefix_and_W_recovery_for_4plus_locks"
+  ],
+  "evidence": [
+    "1-lock L=6 (149/173 CCX) and 2-lock L=12 (183 CCX) PASSED dfthc_math.py in #85; 44,190 checks in Council 1 Seat 7"
+  ],
+  "counterexamples": [
+    "Frozen 4x(24,12) = 33.8 mHa, frozen 2x(30,6) = 63.0 mHa (#85)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/astra_joint_codesign/check.py",
+  "reproduction_command": "python -I -B ../guard.py check.py (in council_01/astra_joint_codesign)",
+  "unresolved_questions": [
+    "Can unified end-to-end GPU training scale L=12 to 12-14 followers (< 230M)?"
+  ]
+}

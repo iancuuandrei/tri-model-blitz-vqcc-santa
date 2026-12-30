@@ -1,0 +1,29 @@
+{
+  "schema": "free_width_arch_24/neon_compat/1",
+  "build": false,
+  "net_saving": null,
+  "new_score": null,
+  "full_T": null,
+  "full_Q": null,
+  "direct_entry_possible": false,
+  "direct_entry_obstruction": "X^h padding makes gcd(D, D') = X^(2*floor(h/2)), forcing 100% deterministic #76 S3 failure for all h >= 2 (m <= 33: 90,078/102,400 = 87.97% weighted).",
+  "alternative_handoff": "5-layer binary linearized squarefree padding adapter (X^h F, X^h N) <-> (H_h F, H_h N) with N = P (unweighted) or N = A (R13 q^35-weighted, avoiding terminal reciprocal).",
+  "adapter_forward_T": 3654,
+  "adapter_return_T": 3654,
+  "adapter_total_T": 7308,
+  "adapter_peak_Q": 889,
+  "live_Q_at_S3_entry": 852,
+  "readout_charged_T": 140199.8041503906,
+  "readout_static_T": 140553,
+  "weighted_padded_S3_failed": 0,
+  "weighted_padded_S3_passed": 102400,
+  "directed_padded_S3_failed": 0,
+  "historical_padded_S3_failed": 0,
+  "Q_numerator_verdict": "Incompatible with fixed public Chien masks for h >= 1 because Q(r)/F'(r) = q(r)^h * r * e(r) depends on quantum h; use R13 A(r)/F'(r) = q(r)^35 * r * e(r) instead.",
+  "missing": [
+    "physical raw-moments to q-adic tape extraction at Q <= 889",
+    "coherent odd-jump controls in q-tape synthesis",
+    "handling of rare inherited #76 S3 singularities on squarefree-padded inputs",
+    "complete circuit lowering, official verifier and qualification"
+  ]
+}

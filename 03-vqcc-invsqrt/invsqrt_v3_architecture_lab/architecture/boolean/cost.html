@@ -1,0 +1,37 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InvSqrt · Costul sintezei</title><style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground);font:14px/1.45 var(--font-sans);font-variant-numeric:tabular-nums}
+header,.label,footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+b,strong{font-weight:620}.sub,small,footer{font-size:12px;color:var(--muted-foreground)}.row{margin-top:11px}.track{background:var(--secondary);border-radius:3px;height:10px;margin-top:5px;position:relative}
+.bar{background:var(--chart-3);border-radius:3px;height:100%}.track:after{content:"";position:absolute;left:19.3333%;top:-2px;height:14px;border-left:2px solid var(--foreground)}
+#comp{margin-bottom:13px}.label{font-size:13px}footer{margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}.key{display:inline-block;height:11px;vertical-align:-1px;border-left:2px solid var(--foreground);margin-right:5px}
+details{border-top:1px solid var(--border);padding-top:10px;margin-top:12px}
+summary{font-size:13px;cursor:pointer}svg{display:block;width:100%;height:160px;color:var(--muted-foreground);overflow:visible}
+#out{font-size:13px}.slide{display:flex;gap:10px;align-items:center;margin:0 0 7px}input{flex:1;accent-color:var(--chart-1)}
+@media(max-width:450px){body{font-size:13px}.label{font-size:12px}.sub{font-size:11px}.label small{font-size:11px}footer{font-size:11px}}
+</style></head>
+<body><main>
+<header><strong>Scorul calculat din circuitele complete</strong><span class="sub">Mai mic e mai bine</span></header>
+<div id="comp"></div>
+<footer><span><span class="key"></span>Ținta de 58.000</span><span>Toate barele pornesc de la zero.</span></footer>
+<div style="margin-top:13px;padding-top:11px;border-top:1px solid var(--border)">
+<header><strong>Cât costă să păstrăm cei trei biți?</strong><small>De la 39 la 50 de qubiți</small></header>
+<svg id="trend" role="img" aria-label="Scorul scade până la 44 de qubiți, apoi crește."></svg>
+<div class="slide"><small>39</small><input type="range" min="39" max="50" value="44" id="width" aria-label="Număr de qubiți"><small>50</small></div>
+<div aria-live="polite" id="out"></div>
+</div></main>
+<script>
+const data=[{"width":39,"linear":295,"shift":1834.5,"other":987,"expected":130894.75306243256},{"width":40,"linear":292.5,"shift":1249,"other":969,"expected":110011.02878198211},{"width":41,"linear":292,"shift":977,"other":960.5,"expected":101240.30450153166},{"width":42,"linear":292,"shift":842,"other":952.5,"expected":97703.58022108123},{"width":43,"linear":292,"shift":703,"other":945.5,"expected":93751.85594063078},{"width":44,"linear":292,"shift":652,"other":945.5,"expected":93688.13166018033},{"width":45,"linear":292,"shift":617.5,"other":945.5,"expected":94264.90737972988},{"width":46,"linear":292,"shift":574,"other":945.5,"expected":94358.68309927943},{"width":47,"linear":292,"shift":573.5,"other":945.5,"expected":96386.45881882898},{"width":48,"linear":292,"shift":564,"other":945.5,"expected":97981.23453837854},{"width":49,"linear":292,"shift":541,"other":945.5,"expected":98895.5102579281},{"width":50,"linear":292,"shift":529.5,"other":945.5,"expected":100338.78597747764}];
+const byId=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x.toLocaleString("ro-RO",{maximumFractionDigits:n,minimumFractionDigits:n});
+const rows=[["Referința actuală",36,59791.83993,2],["Păstrare și refolosire",44,93688.13166,1],["Păstrare",43,96450.10594,3],["Recuperare la retur",36,284563.25379,3]];
+byId('comp').innerHTML=rows.map(([t,q,s,c])=>'<div class="row"><div class="label"><span>'+t+' <small>· '+q+' qubiți</small></span><b>'+fmt(s)+'</b></div><div class="track"><div class="bar" style="width:'+s/3000+'%;background:var(--chart-'+c+')"></div></div></div>').join('');
+const draw=()=>{
+const i=+byId('width').value-39;const obj=data[i],el=byId('trend'),w=el.clientWidth||600;
+const X=i=>54+i*(w-72)/11,Y=t=>126-(t-90000)/410;
+let svg='';for(const g of [90000,110000,130000]){
+const y=Y(g);svg+='<path d="M50 '+y+'H'+(w-10)+'" stroke="var(--border)"/><text x="0" y="'+(y+4)+'" fill="currentColor" font-size="11">'+fmt(g,0)+'</text>'}
+svg+='<path fill="none" stroke="var(--chart-1)" stroke-width="2.5" d="'+data.map((d,k)=>(k?'L':'M')+X(k)+' '+Y(d.expected)).join('')+'"/>';
+data.forEach((v,k)=>{svg+='<circle cx="'+X(k)+'" cy="'+Y(v.expected)+'" r="'+(i===k?5:3)+'" fill="var(--chart-1)"/>';if(w>430||k===0||k===5||k===11||k===i)svg+='<text x="'+X(k)+'" y="146" text-anchor="middle" fill="'+(k===i?'var(--foreground)':'currentColor')+'" font-size="11">'+v.width+'</text>'});
+el.innerHTML=svg;byId('out').innerHTML='<b>'+obj.width+' qubiți · '+fmt(obj.expected)+' puncte</b> <span class="sub">· Corecția consumă '+fmt(obj.shift,1)+' produse dus și întors.</span>'
+};byId('width').oninput=draw;window.addEventListener('resize',draw);draw();
+</script></body></html>

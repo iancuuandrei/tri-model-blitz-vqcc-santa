@@ -1,0 +1,166 @@
+{
+  "VERIFIED": {
+    "dqi_weights": {
+      "E_k": 31.046737,
+      "p_35": 0.027665924148,
+      "lam_max": 688.563061
+    },
+    "rank42_lowering": {
+      "CCX": 42,
+      "CX_regular": 1332,
+      "CX_twisted_sq": 1334,
+      "basis_checks": 144,
+      "dirty_trials": 4096
+    },
+    "test1_ruffini_forney_frobenius_RO": {
+      "directed_cases": 75,
+      "weighted_w_k2_cases": 10240,
+      "observed_k_range": [
+        21,
+        35
+      ],
+      "peak_Q": 877,
+      "mul12_reg": 1751,
+      "mul12_sq": 561,
+      "mul12_total": 2312,
+      "last_exchange_calls": 34,
+      "total_CCX_T": 109956,
+      "total_HMR_per_sample": 3672,
+      "total_CZ_IF_HMR_per_sample": 80172,
+      "hmr_coefficients_verified_total": 42208980,
+      "errors": 0,
+      "missing_operation": "Erasure of y_r (12 qubits/level, r=2..35) and final conversion (sigma^(35), S_{0..34}) -> S_{0..69}"
+    },
+    "test2_even_odd_sections": {
+      "cases_tested": 271,
+      "extrapolation_identities_verified": 18428,
+      "decoupled_even_odd_exact": true,
+      "bilinear_zero_T_HMR_when_sigma_live": true
+    },
+    "test3_hankel_minors_and_newton_diag": {
+      "S35_directed_zero_leading_minors": 34,
+      "S34_peeled_zero_leading_minors": 32,
+      "S34_peeled_longest_zero_run": 32,
+      "S33_peeled_longest_zero_run": 30,
+      "selected_peeled_runs": {
+        "20": 10,
+        "25": 14,
+        "30": 24,
+        "33": 30,
+        "34": 32,
+        "35": 34
+      },
+      "newton_diag_updates_verified": 24,
+      "deficient_weight_H_r_minus_1_singular_witness": {
+        "k": 5,
+        "r": 7,
+        "det_H6_nonzero": false
+      }
+    },
+    "test4_single_pass_newton_and_bespg": {
+      "cases_verified_roundtrip": 71,
+      "single_pass_shear_mul12": 1190,
+      "generalized_shear_mul12": 1122,
+      "sum_shears_mul12": 2312,
+      "bespg_sample_values": {
+        "L=3": {
+          "s=2": 4,
+          "s=3": 3,
+          "s=4": 3
+        },
+        "L=5": {
+          "s=2": 9,
+          "s=3": 7,
+          "s=4": 6
+        },
+        "L=8": {
+          "s=2": 20,
+          "s=3": 13,
+          "s=4": 12
+        },
+        "L=10": {
+          "s=2": 30,
+          "s=3": 19,
+          "s=4": 16
+        },
+        "L=15": {
+          "s=2": 64,
+          "s=3": 34,
+          "s=4": 28
+        },
+        "L=33": {
+          "s=2": 289,
+          "s=3": 115,
+          "s=4": 86
+        },
+        "L=35": {
+          "s=2": 324,
+          "s=3": 125,
+          "s=4": 94
+        }
+      },
+      "pricing_per_s": {
+        "2": {
+          "chain_mul12": 3417,
+          "total_mul12_per_dir": 5729,
+          "inversions_T_per_dir": 12852,
+          "total_T_per_dir": 253470,
+          "delta_vs_EXCHANGE_shear_per_dir": 156366,
+          "delta_roundtrip_T": 312732
+        },
+        "3": {
+          "chain_mul12": 1567,
+          "total_mul12_per_dir": 3879,
+          "inversions_T_per_dir": 12852,
+          "total_T_per_dir": 175770,
+          "delta_vs_EXCHANGE_shear_per_dir": 78666,
+          "delta_roundtrip_T": 157332
+        },
+        "4": {
+          "chain_mul12": 1216,
+          "total_mul12_per_dir": 3528,
+          "inversions_T_per_dir": 12852,
+          "total_T_per_dir": 161028,
+          "delta_vs_EXCHANGE_shear_per_dir": 63924,
+          "delta_roundtrip_T": 127848
+        },
+        "5": {
+          "chain_mul12": 1072,
+          "total_mul12_per_dir": 3384,
+          "inversions_T_per_dir": 12852,
+          "total_T_per_dir": 154980,
+          "delta_vs_EXCHANGE_shear_per_dir": 57876,
+          "delta_roundtrip_T": 115752
+        }
+      }
+    },
+    "test5_inverse_hmr_degree_bounds": {
+      "nonzero_ma_masks_verified_deg_12r": 4095,
+      "nonzero_mg_masks_verified_deg_12r_minus_11": 4095,
+      "already_emitted_pairs_zero_on_witness_family": true,
+      "post_restoration_expected_T_sum_r2_35": 7479.908268,
+      "post_restoration_r35": 417.99729,
+      "interleaved_unconditional_CCX_sum_r3_35": 6699,
+      "interleaved_r35": 395,
+      "zero_T_CZ_ladder_4wires_deg": 5,
+      "zero_T_CZ_ladder_6wires_deg": 7
+    },
+    "seconds": 123.295
+  },
+  "PROJECTED": {
+    "test6_budget_audit": {
+      "R0": 1.1912604648115832,
+      "known_subtotal_T": 220377,
+      "projected_combined_68_exchanges_budget_T": {
+        "877": 96136.386314,
+        "880": 93982.018986,
+        "889": 87649.263129
+      },
+      "layout_RO_stage1_verified_T": 109956,
+      "layout_RO_extra_over_rev_shear_and_E1inv_T": 12474,
+      "layout_N_extra_over_shear_roundtrip_s3_T": 157332,
+      "layout_N_extra_over_shear_roundtrip_s4_T": 127848
+    },
+    "achieved_sub_290B": false
+  }
+}

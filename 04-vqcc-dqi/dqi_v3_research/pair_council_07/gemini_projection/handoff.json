@@ -1,0 +1,92 @@
+{
+  "track": "gemini_projection",
+  "input": "Monic locator D(X) in GF(4096)[X] of degree 35 (420 bits) and numerator N(X) (420 bits) in the R6 aligned tower basis 0x1053 (and GF(64)->GF(8) local groups of degree r in 1..35, 6r + 12r bits), with <= 36 clean ancillas.",
+  "output": "Rigorous mixed F2-affine projection obstructions for (F(D), L(D), N) and joint (F(D), L(D,N)); plus two verified nonlinear in-place realizations on GF(64)->GF(8): (1) gate-level zero-scan r=2 overwrite D <-> R6 graded.compress (F, P), and (2) word/ancilla-budgeted r=1..35 in-place overwrite (D, N) <-> R6 h=9 local interface.",
+  "identity": "F(Z) = prod(Z + pi(x_i)) via Ore additive norm prod_{b in B} D(X+b) = delta^r F((X^q+X)/delta); Parity Lemma: (1/q) sum_{v in B^r} (-1)^{Tr_B(P(v))} == 1 (mod 2) for any multiaffine P with nonzero v_1...v_r term; Unified r=2 Artin-Schreier equation z^2 + z = delta^2 (b0^2 + a1*b1*b0 + b1^2*a0) / N1^2 with N1 = D1^{q+1} and trace selection Tr_B(nu/delta^2) = 1.",
+  "needs": [
+    "No-scan algebraic in-place algorithm for r >= 3 on GF(4096) -> GF(64) (since Galois resultant Res_X(D, D^sigma(X+delta*Z)) has spurious B-roots at collisions and Galois-CRT point testing does not scale to 4096 points).",
+    "Gate-level compilation and T-cost accounting for the r=1..35 GF(64)->GF(8) in-place transfer and coupling with H and h=6 transfer under the 251,855.432 T budget."
+  ],
+  "provides": [
+    "VERIFIED Theorem 1 (q=64, r=35): No F2-affine L(D): F2^420 -> F2^210 mixing all 420 bits of D can accompany F(D) with N fixed (rank(L_D) >= 211), via 5-line Multiaffine Parity Lemma + explicit full-support deg-35 witness D1 ^ D2 = 70 in B_64*.",
+    "VERIFIED Theorem 2 (q=64, r=35): No joint F2-affine L(D,N): F2^840 -> F2^630 mixing all 840 bits of (D,N) can accompany F(D) (rank(L_DN) >= 631), via quotient modulo im(L_N).",
+    "VERIFIED Theorem 3 (q=8, r=2,3,4 exhaustive): Delta_r = (B_8 x K_64^{r-1}) \\ {0} (511/511, 32767/32767, 2097151/2097151), proving tight minimum linear rank m = (2r-1)*3 (9/12, 15/18, 21/24) and joint M = (4r-1)*3 (21/24, 33/36, 45/48).",
+    "VERIFIED Theorem 4 & 5: Analytic Delta_2 (18-bit U_Q) and Delta_3 parabola parametrization (30-bit U_Q) on q=64, plus extended single-coordinate obstructions (D_26 >= 9 affine bits via ker(Tr_{K/F8}), D_14 3672/4095, D_21 1467/4095, D_0 in B_64*).",
+    "VERIFIED Galois resultant diagnosis: exact on squarefree fibers F = gcd(Res_X(D, D^sigma(X+delta*Z)), Z^q+Z) and explicit degree-3 collision counterexample with spurious root u1 + (v1+v2)/delta.",
+    "VERIFIED Realization 1 (r=2, GF(64)->GF(8), gate-level): zero-scan, zero-HMR reversible in-place circuit overwriting 12 bits of D with exact R6 graded.compress (F0, F1, P0, P1), T_forward=192, T_inverse=192 (147 T without final graded norm), peak_ancillas=23 (Q=35 isolated, Q=863 in 840-bit frame), verified exhaustively on all 2,017 valid inputs; unified formula also verified on 504 inputs of GF(4096)->GF(64).",
+    "VERIFIED Realization 2 (r=1..35, GF(64)->GF(8), word/ancilla-level): reversible in-place Galois-CRT deflation (D,N) <-> R6 h=9 with peak_ancillas <= 36 (never co-storing full D and full F), verified on 14 adversarial cases (all 35 in one group, two equal max groups, multi-order cancelling residues, all repeated-zero regimes) and 2,138 rows / 31,588 groups (incl. all 136 deg-35 single-group rows) of hash-verified R6 tower6/tower9."
+  ],
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "assumptions": [
+    "Promised DQI [4095,4025,71] bounded-distance domain: k in 0..35 distinct nonzero roots in GF(4096)*, left-padded by X^{35-k}, nonzero residues g_x in GF(4096)*.",
+    "Aligned tower basis 0x1053 with alpha=937, beta=70, gamma=12 from R6 chair/tower.py.",
+    "T_forward, T_inverse, and peak_Q are null at the global r=35 DQI circuit level because only the r=2 GF(64)->GF(8) sub-block (T_forward=192, T_inverse=192, peak_ancillas=23, Q=35 isolated / 863 in 840-bit frame) is gate-compiled; Realization 2 is verified at word + strict ancilla-budget level (<=36 ancillas) and its 56-point evaluation does not scale to GF(4096)->GF(64).",
+    "CERTIFIED status applies exclusively to historical archive #76 (306.231705418 B, Q=889, 325266.923695 T/shot); all results here are VERIFIED within their declared scopes."
+  ],
+  "evidence": {
+    "status": "VERIFIED",
+    "receipt": "receipt.json",
+    "peak_RSS_bytes": 83214336,
+    "runtime_s": 49.239,
+    "theorem1_deg35_witness_sha256": "6569afacc2e1e6ab1c195e0b01ba17699bfe3f7192792e9d1d3670175b6bf131",
+    "theorem1_rank_L_D_min": 211,
+    "theorem2_rank_L_DN_min": 631,
+    "theorem3_q8_exhaustive_min_ranks_D": {
+      "r2": 9,
+      "r3": 15,
+      "r4": 21
+    },
+    "realization1_r2_gate_q8": {
+      "cases_exhaustive": 2017,
+      "T_forward": 192,
+      "T_inverse": 192,
+      "T_without_graded_norm": 147,
+      "peak_ancillas": 23,
+      "peak_Q_isolated": 35,
+      "peak_Q_in_840_frame": 863,
+      "HMR": 0,
+      "ledger_sha256": "25f01f4514afde559ccc446e0b3d0d80ccba11afbe869cdfd7b949c8a404ab65",
+      "errors": 0
+    },
+    "realization1_r2_algebraic_q64_cases": 504,
+    "realization2_gf64_to_gf8": {
+      "adversarial_cases": 14,
+      "r6_rows_checked": 2138,
+      "r6_deg35_single_group_rows": 136,
+      "r6_groups_checked": 31588,
+      "max_group_degree": 35,
+      "max_peak_ancillas_forward": 36,
+      "max_peak_ancillas_inverse": 36,
+      "sha_h6_verified": "0437e5fdd1f9c1eccca3b4b6a056ba16f4fa252c4bb49a2e1c908210edcd01e8",
+      "sha_h9_verified": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599",
+      "errors": 0
+    }
+  },
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "obstruction_suite.py",
+    "r2_circuit.py",
+    "gf64_transfer.py",
+    "receipt.json"
+  ],
+  "sources": [
+    "C. Chevalley, Demonstration d'une hypothese de M. Artin, Abh. Math. Sem. Univ. Hamburg 11 (1935), 73-75",
+    "E. Warning, Bemerkung zur vorstehenden Arbeit von Herrn Chevalley, Abh. Math. Sem. Univ. Hamburg 11 (1935), 76-83",
+    "J. Ax, Zeroes of polynomials over finite fields, Amer. J. Math. 86(2) (1964), 255-261",
+    "H. Niederreiter, Permutation polynomials in several variables over finite fields, Proc. Japan Acad. 46 (1970), 1001-1005",
+    "R. Lidl and H. Niederreiter, Finite Fields, Encyclopedia of Mathematics and its Applications Vol. 20, Cambridge Univ. Press (1983), Ch. 7 Sec. 5",
+    "R. C. Bose and R. C. Burton, A characterization of flat spaces in a finite geometry and the uniqueness of the Hamming and the MacDonald codes, J. Combin. Theory 1(1) (1966), 96-104",
+    "R. E. Jamison, Covering finite fields with cosets of subspaces, J. Combin. Theory Ser. A 22(3) (1977), 253-266",
+    "A. E. Brouwer and A. Schrijver, The blocking number of an affine space, J. Combin. Theory Ser. A 24(2) (1978), 251-253",
+    "E. Artin and O. Schreier, Eine Kennzeichnung der reell abgeschlossenen Korper, Abh. Math. Sem. Univ. Hamburg 5 (1927), 225-231",
+    "O. Ore, On a special class of polynomials, Trans. Amer. Math. Soc. 35(3) (1933), 559-584",
+    "H. Hasse, Theorie der hoheren Differentiale in einem algebraischen Funktionenkorper mit vollkommenem Konstantenkorper bei beliebiger Charakteristik, J. Reine Angew. Math. 175 (1936), 50-54",
+    "M. Kalkbrener, A generalized Euclidean algorithm for computing triangular representations of algebraic varieties, J. Symbolic Comput. 15(2) (1993), 143-167",
+    "P. Aubry, D. Lazard, and M. Moreno Maza, On the theories of triangular sets, J. Symbolic Comput. 28(1-2) (1999), 105-124",
+    "F. Rouillier, Solving zero-dimensional systems through the rational univariate representation, AAECC 9(5) (1999), 433-461"
+  ]
+}

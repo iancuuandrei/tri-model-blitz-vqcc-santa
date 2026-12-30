@@ -1,0 +1,972 @@
+{
+  "VERIFIED": {
+    "scope": "Fixed DQI RS [4095,4025,71] over GF(4096) at both t=3 sites (m=18, m=28). All 102,400 weighted + 14 historical + 664 directed rows checked in order per site (206,156 rows total). Word-level verification of 7 Cross-Bezout & dual-residual identities, rank-9 single bilinear form for a*T+high(a*H), optimized right-boundary routes R1 (39/42 muls) and R2 (42/44 muls), pinned against direct3.json digests. Exact gate-level verification (values, reverse, all HMR signs, external phase, clean scratch, exact peak 889 Q) of three primitives: eta_apply_gate (342/552 T), bilinear_bridge_gate (696/906 T), and dual_bridge_3step_gate (1026/1026 T). Active control bit supplied; off-branch returns exact identity on arbitrary occupied/zero words.",
+    "fixtures": {
+      "site18_sha": "c86829a502de0d219c2891f02818111a5e1f1f45880f500b6c65c5ec12ddccc4",
+      "site28_sha": "71036d1ed13950b351418ed11a35247b40dd12c578ceca6dd29a63e1033f8a88"
+    },
+    "total_rows_per_site": 103078,
+    "total_rows_both_sites": 206156,
+    "exact_peak_Q": 889,
+    "total_HMR_sign_lane_pairs": {
+      "eta_apply": 69268416,
+      "bilinear_bridge": 103902624,
+      "dual_bridge_3step": 148432320,
+      "all_three_primitives": 321603360
+    },
+    "sites": {
+      "18": {
+        "weighted": {
+          "rows": 102400,
+          "stats": {
+            "active": 102293,
+            "nonzero_c0_67": 102293,
+            "nonzero_e0_45": 102293,
+            "nonzero_e1_23": 102293,
+            "nonzero_eta": 102293,
+            "zero_f1_1": 34,
+            "zero_f2_1": 25,
+            "zero_f3_1": 29,
+            "zero_u_2": 20,
+            "zero_v_3": 31
+          },
+          "direct3_pinned_sha": "62fa18b5c8ba6925f096931c8284b142fc26a543925f7733348d44ce3d6200d5",
+          "output_Y_sha": "995b5a4daeb5287f3915ff47cc7a67dc7f1d3006d421b2a24963a13a95911f85",
+          "dual_c0_67_active_sha": "64d646e9749cd113dd44890fac3dfb2cfc8f52c43e2e1a7041b8cb6c256c4f54",
+          "gate_eta_apply": {
+            "rows": 102400,
+            "forward_T": 342,
+            "return_T": 342,
+            "peak_Q": 889,
+            "HMR_forward": 120,
+            "HMR_return": 120,
+            "sign_lane_pairs": 24576000,
+            "forward_ops": {
+              "CCX": 342,
+              "CX": 17246,
+              "X": 12,
+              "HMR": 120,
+              "CZ_IF": 786,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "return_ops": {
+              "CCX": 342,
+              "CX": 17246,
+              "X": 12,
+              "HMR": 120,
+              "CZ_IF": 786,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_bilinear_bridge": {
+            "rows": 102400,
+            "forward_T": 696,
+            "return_T": 696,
+            "peak_Q": 889,
+            "HMR_forward": 204,
+            "HMR_return": 204,
+            "sign_lane_pairs": 41779200,
+            "forward_ops": {
+              "CX": 36424,
+              "CCX": 696,
+              "X": 12,
+              "HMR": 204,
+              "CZ_IF": 870,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "return_ops": {
+              "CX": 36424,
+              "CCX": 696,
+              "X": 12,
+              "HMR": 204,
+              "CZ_IF": 870,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_dual_bridge_3step": {
+            "rows": 102400,
+            "forward_T": 1026,
+            "return_T": 1026,
+            "peak_Q": 889,
+            "HMR_forward": 360,
+            "HMR_return": 360,
+            "sign_lane_pairs": 73728000,
+            "forward_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "return_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          }
+        },
+        "historical": {
+          "rows": 14,
+          "stats": {
+            "active": 14,
+            "nonzero_c0_67": 14,
+            "nonzero_e0_45": 14,
+            "nonzero_e1_23": 14,
+            "nonzero_eta": 14,
+            "zero_f1_1": 0,
+            "zero_f2_1": 0,
+            "zero_f3_1": 0,
+            "zero_u_2": 0,
+            "zero_v_3": 0
+          },
+          "direct3_pinned_sha": "4091e09820425d785fc33544d8fa746a213f6f6c3681bb45bd84ce90e39fee7e",
+          "output_Y_sha": "a243ca8732e5a58954a604a2e64abe5f266f68c7a42ce9e3b44f1a9710b0e8dc",
+          "dual_c0_67_active_sha": "11141f22602687e28fe0d88fbdb704af7f8030c7a1c41d7a584f8e71902c0774",
+          "gate_eta_apply": {
+            "rows": 14,
+            "forward_T": 342,
+            "return_T": 342,
+            "peak_Q": 889,
+            "HMR_forward": 120,
+            "HMR_return": 120,
+            "sign_lane_pairs": 3360,
+            "forward_ops": {
+              "CCX": 342,
+              "CX": 17246,
+              "X": 12,
+              "HMR": 120,
+              "CZ_IF": 786,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "return_ops": {
+              "CCX": 342,
+              "CX": 17246,
+              "X": 12,
+              "HMR": 120,
+              "CZ_IF": 786,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_bilinear_bridge": {
+            "rows": 14,
+            "forward_T": 696,
+            "return_T": 696,
+            "peak_Q": 889,
+            "HMR_forward": 204,
+            "HMR_return": 204,
+            "sign_lane_pairs": 5712,
+            "forward_ops": {
+              "CX": 36424,
+              "CCX": 696,
+              "X": 12,
+              "HMR": 204,
+              "CZ_IF": 870,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "return_ops": {
+              "CX": 36424,
+              "CCX": 696,
+              "X": 12,
+              "HMR": 204,
+              "CZ_IF": 870,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_dual_bridge_3step": {
+            "rows": 14,
+            "forward_T": 1026,
+            "return_T": 1026,
+            "peak_Q": 889,
+            "HMR_forward": 360,
+            "HMR_return": 360,
+            "sign_lane_pairs": 10080,
+            "forward_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "return_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          }
+        },
+        "directed": {
+          "rows": 664,
+          "stats": {
+            "active": 185,
+            "nonzero_c0_67": 169,
+            "nonzero_e0_45": 178,
+            "nonzero_e1_23": 181,
+            "nonzero_eta": 182,
+            "zero_f1_1": 0,
+            "zero_f2_1": 1,
+            "zero_f3_1": 2,
+            "zero_u_2": 0,
+            "zero_v_3": 3
+          },
+          "direct3_pinned_sha": "81f96eae5065163126c5c645878a85275eecf6731a39c54e99ba0da27dddb40a",
+          "output_Y_sha": "3a4de1dc27466cd27257a61f990a4c173b31cb35afca97d651116ab292dacbfe",
+          "dual_c0_67_active_sha": "c6b3706a7d2ced88da97f01e38a3712b16a3f1473f9f94293388e813bdc3fb9d",
+          "gate_eta_apply": {
+            "rows": 664,
+            "forward_T": 342,
+            "return_T": 342,
+            "peak_Q": 889,
+            "HMR_forward": 120,
+            "HMR_return": 120,
+            "sign_lane_pairs": 159360,
+            "forward_ops": {
+              "CCX": 342,
+              "CX": 17246,
+              "X": 12,
+              "HMR": 120,
+              "CZ_IF": 786,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "return_ops": {
+              "CCX": 342,
+              "CX": 17246,
+              "X": 12,
+              "HMR": 120,
+              "CZ_IF": 786,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_bilinear_bridge": {
+            "rows": 664,
+            "forward_T": 696,
+            "return_T": 696,
+            "peak_Q": 889,
+            "HMR_forward": 204,
+            "HMR_return": 204,
+            "sign_lane_pairs": 270912,
+            "forward_ops": {
+              "CX": 36424,
+              "CCX": 696,
+              "X": 12,
+              "HMR": 204,
+              "CZ_IF": 870,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "return_ops": {
+              "CX": 36424,
+              "CCX": 696,
+              "X": 12,
+              "HMR": 204,
+              "CZ_IF": 870,
+              "Z_IF": 90,
+              "SWAP": 24
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_dual_bridge_3step": {
+            "rows": 664,
+            "forward_T": 1026,
+            "return_T": 1026,
+            "peak_Q": 889,
+            "HMR_forward": 360,
+            "HMR_return": 360,
+            "sign_lane_pairs": 478080,
+            "forward_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "return_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          }
+        }
+      },
+      "28": {
+        "weighted": {
+          "rows": 102400,
+          "stats": {
+            "active": 64708,
+            "nonzero_c0_67": 64708,
+            "nonzero_e0_45": 64708,
+            "nonzero_e1_23": 64708,
+            "nonzero_eta": 64708,
+            "zero_f1_1": 16,
+            "zero_f2_1": 22,
+            "zero_f3_1": 16,
+            "zero_u_2": 13,
+            "zero_v_3": 15
+          },
+          "direct3_pinned_sha": "f6ddcf5c609868bf1b911d42f4113e70fcfdabdb1dab22f517ba7f23f065b266",
+          "output_Y_sha": "6e35653f5727396523c0f3695c2f9b998349788fc74ede9f44e9f1ce7fd41f77",
+          "dual_c0_67_active_sha": "b1acb0e858d6469b2d02c0a6818d55eb8108f4da7577d1588ab302f2053bb90c",
+          "gate_eta_apply": {
+            "rows": 102400,
+            "forward_T": 552,
+            "return_T": 552,
+            "peak_Q": 889,
+            "HMR_forward": 216,
+            "HMR_return": 216,
+            "sign_lane_pairs": 44236800,
+            "forward_ops": {
+              "CCX": 552,
+              "CX": 32100,
+              "X": 24,
+              "HMR": 216,
+              "CZ_IF": 1548,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "return_ops": {
+              "CCX": 552,
+              "CX": 32100,
+              "X": 24,
+              "HMR": 216,
+              "CZ_IF": 1548,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_bilinear_bridge": {
+            "rows": 102400,
+            "forward_T": 906,
+            "return_T": 906,
+            "peak_Q": 889,
+            "HMR_forward": 300,
+            "HMR_return": 300,
+            "sign_lane_pairs": 61440000,
+            "forward_ops": {
+              "CX": 51278,
+              "CCX": 906,
+              "X": 24,
+              "HMR": 300,
+              "CZ_IF": 1632,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "return_ops": {
+              "CX": 51278,
+              "CCX": 906,
+              "X": 24,
+              "HMR": 300,
+              "CZ_IF": 1632,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_dual_bridge_3step": {
+            "rows": 102400,
+            "forward_T": 1026,
+            "return_T": 1026,
+            "peak_Q": 889,
+            "HMR_forward": 360,
+            "HMR_return": 360,
+            "sign_lane_pairs": 73728000,
+            "forward_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "return_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          }
+        },
+        "historical": {
+          "rows": 14,
+          "stats": {
+            "active": 10,
+            "nonzero_c0_67": 10,
+            "nonzero_e0_45": 10,
+            "nonzero_e1_23": 10,
+            "nonzero_eta": 10,
+            "zero_f1_1": 0,
+            "zero_f2_1": 0,
+            "zero_f3_1": 0,
+            "zero_u_2": 0,
+            "zero_v_3": 0
+          },
+          "direct3_pinned_sha": "ffc91adce0784082106d976bd07d90cd1226db5e972371f80c91777eea0ae390",
+          "output_Y_sha": "9a5da557c6913e02f97485d328d2f098b8c33bdfcf04da7e7ffbe98b5ec159ac",
+          "dual_c0_67_active_sha": "8eb13c5a6c76808bd3befd1855f78dedc64e3f6c9a4b5654e04494c29eacfad0",
+          "gate_eta_apply": {
+            "rows": 14,
+            "forward_T": 552,
+            "return_T": 552,
+            "peak_Q": 889,
+            "HMR_forward": 216,
+            "HMR_return": 216,
+            "sign_lane_pairs": 6048,
+            "forward_ops": {
+              "CCX": 552,
+              "CX": 32100,
+              "X": 24,
+              "HMR": 216,
+              "CZ_IF": 1548,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "return_ops": {
+              "CCX": 552,
+              "CX": 32100,
+              "X": 24,
+              "HMR": 216,
+              "CZ_IF": 1548,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_bilinear_bridge": {
+            "rows": 14,
+            "forward_T": 906,
+            "return_T": 906,
+            "peak_Q": 889,
+            "HMR_forward": 300,
+            "HMR_return": 300,
+            "sign_lane_pairs": 8400,
+            "forward_ops": {
+              "CX": 51278,
+              "CCX": 906,
+              "X": 24,
+              "HMR": 300,
+              "CZ_IF": 1632,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "return_ops": {
+              "CX": 51278,
+              "CCX": 906,
+              "X": 24,
+              "HMR": 300,
+              "CZ_IF": 1632,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_dual_bridge_3step": {
+            "rows": 14,
+            "forward_T": 1026,
+            "return_T": 1026,
+            "peak_Q": 889,
+            "HMR_forward": 360,
+            "HMR_return": 360,
+            "sign_lane_pairs": 10080,
+            "forward_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "return_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          }
+        },
+        "directed": {
+          "rows": 664,
+          "stats": {
+            "active": 145,
+            "nonzero_c0_67": 102,
+            "nonzero_e0_45": 120,
+            "nonzero_e1_23": 117,
+            "nonzero_eta": 120,
+            "zero_f1_1": 3,
+            "zero_f2_1": 0,
+            "zero_f3_1": 0,
+            "zero_u_2": 3,
+            "zero_v_3": 0
+          },
+          "direct3_pinned_sha": "2cd2d8381e5467f084938bde8d295444991b0bfa8a6da6b3d32b7b50db615160",
+          "output_Y_sha": "0129858a6fca2754f7f5e329d393a7b2fc6bc351d3a4c3519f3c08993f8d6968",
+          "dual_c0_67_active_sha": "754b408351842b0f839abfc68a48f3c2c40e7cb5df3c43a7b6748f4466317039",
+          "gate_eta_apply": {
+            "rows": 664,
+            "forward_T": 552,
+            "return_T": 552,
+            "peak_Q": 889,
+            "HMR_forward": 216,
+            "HMR_return": 216,
+            "sign_lane_pairs": 286848,
+            "forward_ops": {
+              "CCX": 552,
+              "CX": 32100,
+              "X": 24,
+              "HMR": 216,
+              "CZ_IF": 1548,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "return_ops": {
+              "CCX": 552,
+              "CX": 32100,
+              "X": 24,
+              "HMR": 216,
+              "CZ_IF": 1548,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_bilinear_bridge": {
+            "rows": 664,
+            "forward_T": 906,
+            "return_T": 906,
+            "peak_Q": 889,
+            "HMR_forward": 300,
+            "HMR_return": 300,
+            "sign_lane_pairs": 398400,
+            "forward_ops": {
+              "CX": 51278,
+              "CCX": 906,
+              "X": 24,
+              "HMR": 300,
+              "CZ_IF": 1632,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "return_ops": {
+              "CX": 51278,
+              "CCX": 906,
+              "X": 24,
+              "HMR": 300,
+              "CZ_IF": 1632,
+              "Z_IF": 180,
+              "SWAP": 48
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          },
+          "gate_dual_bridge_3step": {
+            "rows": 664,
+            "forward_T": 1026,
+            "return_T": 1026,
+            "peak_Q": 889,
+            "HMR_forward": 360,
+            "HMR_return": 360,
+            "sign_lane_pairs": 478080,
+            "forward_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "return_ops": {
+              "CX": 51738,
+              "CCX": 1026,
+              "X": 36,
+              "HMR": 360,
+              "CZ_IF": 2358,
+              "Z_IF": 270,
+              "SWAP": 72
+            },
+            "failed_values": 0,
+            "failed_phases": 0,
+            "unclean_scratch": 0
+          }
+        }
+      }
+    },
+    "script_sha": "256731d12973600489fe78ca0a1a3b373aacfe9e3b02d5906f714cc8d089a044"
+  },
+  "PROJECTED": {
+    "scope": "Consistent whole-budget accounting via four.project4 and four.room4 at 889 Q and widths 889..1150 Q. Strictly prices input generation, persistent state width, and reversible cleanup for every parent-to-child dual-residual chart and every right-boundary Cross-Bezout/bilinear variant. Grants remaining non-t3 nodes their baseline retree.py tariffs; no build.",
+    "verdict": "SCOPED_NEGATIVE_FOR_SUB300B_AT_889Q_WITH_THREE_VERIFIED_889Q_PRIMITIVES",
+    "budget_audit": {
+      "base_without_t3_T": 85962,
+      "ref_t3_placeholder_T": 2060,
+      "room4_889_300_T": 4898.054259,
+      "existing_left_transfers_both_T": 7470,
+      "whole_block_budget_889_300_T": 12368.054259,
+      "first_width_failing_300B_even_at_zero_t3_T": 896,
+      "width_sensitivity": {
+        "889": {
+          "extra_words": 0.0,
+          "room4_300_T": 4898.054259,
+          "score_if_t3_zero_B": 295.388589
+        },
+        "895": {
+          "extra_words": 0.5,
+          "room4_300_T": 640.001543,
+          "score_if_t3_zero_B": 299.389292
+        },
+        "896": {
+          "extra_words": 0.5833333333333334,
+          "room4_300_T": -61.369807,
+          "score_if_t3_zero_B": 300.058692
+        },
+        "901": {
+          "extra_words": 1.0,
+          "room4_300_T": -2945.268194,
+          "score_if_t3_zero_B": 302.84827
+        },
+        "913": {
+          "extra_words": 2.0,
+          "room4_300_T": -9366.32948,
+          "score_if_t3_zero_B": 309.300745
+        },
+        "925": {
+          "extra_words": 3.0,
+          "room4_300_T": -15474.155816,
+          "score_if_t3_zero_B": 315.772377
+        },
+        "961": {
+          "extra_words": 6.0,
+          "room4_300_T": -32408.721708,
+          "score_if_t3_zero_B": 335.654587
+        },
+        "973": {
+          "extra_words": 7.0,
+          "room4_300_T": -38589.388836,
+          "score_if_t3_zero_B": 343.521145
+        }
+      },
+      "scenarios": {
+        "ref_placeholder": {
+          "T_both": 2060,
+          "q": 889,
+          "whole_B": 297.328034,
+          "margin_300_T": 2838.054259,
+          "passes_300": true,
+          "note": "Forced unroll-2 tree placeholder (467+563 T/dir)"
+        },
+        "direct3_products_only": {
+          "T_both": 7560,
+          "q": 889,
+          "whole_B": 302.506164,
+          "margin_300_T": -2661.945741,
+          "passes_300": false,
+          "note": "90 muls/dir, free inv/ctrl/cleanup"
+        },
+        "route_R1_products_only": {
+          "T_both": 6804,
+          "q": 889,
+          "whole_B": 301.794406,
+          "margin_300_T": -1905.945741,
+          "passes_300": false,
+          "note": "81 muls/dir (-9 vs direct3), free inv/ctrl/cleanup"
+        },
+        "route_R1_with_7_reciprocals": {
+          "T_both": 8400,
+          "q": 889,
+          "whole_B": 303.297005,
+          "margin_300_T": -3501.945741,
+          "passes_300": false,
+          "note": "81 muls + 7 controlled inv/dir, free ctrl/cleanup"
+        },
+        "route_R2_projective_products_only": {
+          "T_both": 7224,
+          "q": 889,
+          "whole_B": 302.189827,
+          "margin_300_T": -2325.945741,
+          "passes_300": false,
+          "note": "86 muls/dir (no d1[2:4]), free inv/ctrl/cleanup"
+        },
+        "common_terms_free_products_only": {
+          "T_both": 4368,
+          "q": 889,
+          "whole_B": 299.500965,
+          "margin_300_T": 530.054259,
+          "passes_300": true,
+          "note": "Counterfactual: 29 common muls + all inv/ctrl/cleanup FREE -> 52 new muls/dir"
+        },
+        "common_terms_free_plus_verified_eta_apply_overhead": {
+          "T_both": 5316,
+          "q": 889,
+          "whole_B": 300.393487,
+          "margin_300_T": -417.945741,
+          "passes_300": false,
+          "note": "52 new muls/dir + ONLY verified eta_apply_gate control/inv overhead (+474 T/dir); still free eta-cleanup"
+        },
+        "verified_eta_apply_floor_only": {
+          "T_both": 1788,
+          "q": 889,
+          "whole_B": 297.071952,
+          "margin_300_T": 3110.054259,
+          "passes_300": true,
+          "note": "Verified 889 Q floor for T->a(T+eta)/d0 GIVEN free (eta, d0)"
+        },
+        "verified_bilinear_bridge_floor_only": {
+          "T_both": 3204,
+          "q": 889,
+          "whole_B": 298.405085,
+          "margin_300_T": 1694.054259,
+          "passes_300": true,
+          "note": "Verified 889 Q floor for T->(aT+high(aH))/d0 GIVEN free (H, d0)"
+        },
+        "verified_dual_3step_core_standalone_only": {
+          "T_both": 4104,
+          "q": 889,
+          "whole_B": 299.252415,
+          "margin_300_T": 794.054259,
+          "passes_300": true,
+          "note": "Verified 889 Q propagation core ONLY, free (f1,f2,f3,c0[6:8],e0[4:6],e1[2:4])"
+        },
+        "dual_3step_core_fused_only": {
+          "T_both": 2724,
+          "q": 889,
+          "whole_B": 297.953175,
+          "margin_300_T": 2174.054259,
+          "passes_300": true,
+          "note": "Projected fused core inside high0..2 ONLY, free offsets"
+        },
+        "dual_3step_fused_plus_c0_67_io": {
+          "T_both": 11460,
+          "q": 889,
+          "whole_B": 306.177929,
+          "margin_300_T": -6561.945741,
+          "passes_300": false,
+          "note": "Fused core + c0[6:8] compute/uncompute only (still grants e0[4:6], e1[2:4] free)"
+        },
+        "full_8word_dual_shear_889_ignore_Q": {
+          "T_both": 11598,
+          "q": 889,
+          "whole_B": 306.307853,
+          "margin_300_T": -6699.945741,
+          "passes_300": false,
+          "note": "Whole-block 8-word dual shear (input+prop+cleanup), ignoring +72 Q penalty"
+        },
+        "full_8word_dual_shear_961_true_Q": {
+          "T_both": 11598,
+          "q": 961,
+          "whole_B": 348.414173,
+          "margin_300_T": -44006.721708,
+          "passes_300": false,
+          "note": "Whole-block 8-word dual shear at actual peak 961 Q (+6 words)"
+        },
+        "unroll3_literal_delta": {
+          "T_both": 8952,
+          "q": 889,
+          "whole_B": 303.816701,
+          "margin_300_T": -4053.945741,
+          "passes_300": false,
+          "note": "Literal step-by-step cascade delta (2196+2280 T/dir)"
+        },
+        "unroll3_step2_free_reciprocals": {
+          "T_both": 7776,
+          "q": 889,
+          "whole_B": 302.709523,
+          "margin_300_T": -2877.945741,
+          "passes_300": false,
+          "note": "Step-by-step cascade with step-2 reciprocals & y free"
+        }
+      },
+      "product_breakdown": {
+        "direct3_m18": {
+          "ratios": 6,
+          "d1": 8,
+          "d0": 2,
+          "u": 3,
+          "r0_3": 6,
+          "r4_7": 10,
+          "eta": 4,
+          "mul_a": 3,
+          "div_d0": 1,
+          "total": 43,
+          "inv": 3
+        },
+        "direct3_m28": {
+          "ratios": 6,
+          "d1": 8,
+          "d0": 4,
+          "u": 3,
+          "r0_3": 6,
+          "r4_7": 10,
+          "eta": 4,
+          "mul_a": 3,
+          "div_d0": 3,
+          "total": 47,
+          "inv": 4
+        },
+        "route_R1_m18": {
+          "f3": 3,
+          "d1_vdm5": 5,
+          "f2": 3,
+          "d0_1": 2,
+          "u": 3,
+          "r0_3_frob": 5,
+          "r4_7": 10,
+          "eta": 4,
+          "mul_a": 3,
+          "div_d0": 1,
+          "total": 39,
+          "inv": 3
+        },
+        "route_R1_m28": {
+          "f3": 3,
+          "d1_vdm5": 5,
+          "f2": 3,
+          "d0_vdm3": 3,
+          "u": 3,
+          "r0_3_frob": 5,
+          "r4_7": 10,
+          "eta": 4,
+          "mul_a": 3,
+          "div_d0": 3,
+          "total": 42,
+          "inv": 4
+        },
+        "route_R2_m18": {
+          "f3_b1": 4,
+          "d1_01": 3,
+          "alpha_lam_ut": 4,
+          "d0t_1": 4,
+          "r0_3_frob": 5,
+          "r4_7": 10,
+          "eta_t": 4,
+          "unscale_and_apply": 8,
+          "total": 42,
+          "inv": 3
+        },
+        "route_R2_m28": {
+          "f3_b1": 4,
+          "d1_01": 3,
+          "alpha_lam_ut": 4,
+          "d0t_01": 6,
+          "r0_3_frob": 5,
+          "r4_7": 10,
+          "eta_t": 4,
+          "scale_and_apply": 8,
+          "total": 44,
+          "inv": 4
+        },
+        "truly_common_with_steps_0_2_in_R1": {
+          "m18": {
+            "f3": 3,
+            "d1": 5,
+            "f2": 3,
+            "d0": 2,
+            "r0_1": 1,
+            "total": 14,
+            "inv": 3
+          },
+          "m28": {
+            "f3": 3,
+            "d1": 5,
+            "f2": 3,
+            "d0": 3,
+            "r0_1": 1,
+            "total": 15,
+            "inv": 3,
+            "extra_shared_inv_d0_0_from_high0": 1
+          },
+          "genuinely_new_m18": 25,
+          "genuinely_new_m28": 27,
+          "genuinely_new_both": 52
+        },
+        "single_bilinear_form_aHT": {
+          "out_of_place_exact_rank": 9,
+          "in_place_reversible_products": 10,
+          "reason": "Ja'Ja'-Grigoriev rank of J_8(0) pencil is 9; in-place HMR cannot pay cubic (1/a0)*high(a*H) at 0 T, forcing 3+7=10 products."
+        }
+      }
+    },
+    "complete_Q": null,
+    "HMR": null,
+    "charged_T": null,
+    "new_score": null,
+    "net_saving": null,
+    "build": false
+  }
+}

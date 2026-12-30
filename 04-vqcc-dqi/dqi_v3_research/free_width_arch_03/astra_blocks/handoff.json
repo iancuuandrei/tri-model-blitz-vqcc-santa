@@ -1,0 +1,186 @@
+{
+  "track": "astra_blocks",
+  "input": "normalized D[1:],Q,E at last cut m<=18, classical m",
+  "output": "normalized parent D[1:],Q and zero residual, interleaved to 70 words",
+  "compatible_with": "joint.join, joint.push, joint.pop_step, degree_code. Same interface before and after each threshold.",
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "Fixed DQI RS [4095,4025,71], word identities. CRT on full ordinary blocks. Other paths use exact scalar steps. Classical labels only.",
+  "verified": {
+    "cases": 103078,
+    "frame_words": 70,
+    "extension_words": 4,
+    "errors": 0,
+    "anchor": {
+      "rows": 2048,
+      "sha256": "37df317b9344c3437787d6de128f631d3146cd4dfb51d904c2ee5cc36857259f",
+      "rank_bits_by_words": {
+        "70": 840,
+        "71": 852,
+        "72": 864,
+        "73": 876,
+        "74": 888
+      },
+      "fields": "ahat[1:],scaled(bhat),di,primary_or_exception,T,extension; m18 t5 first 2048 eligible, little-endian uint16"
+    },
+    "local_final": "4f9980d838afc145d07a07a576c3d5a98997212bf551c92b7cbb5ca99ed94174",
+    "directed_final": "eb6bda1cbd92dfadf9dbad66cedef4cd29ecd7d3b2fc789dcb2317b4c3c7a852",
+    "shared_border_sample": {
+      "weighted": 8192,
+      "historical": 14,
+      "directed": 664,
+      "errors": 0,
+      "rank": {
+        "rows": 2048,
+        "rank_bits_by_words": {
+          "70": 840,
+          "71": 852,
+          "72": 864,
+          "73": 876
+        },
+        "sha256": "11a3ef10c24bc04fde10d5164973a683ac6a839e2f26e4b2c909c00d6cd650ad"
+      }
+    }
+  },
+  "projected": {
+    "normal_tested": {
+      "products_each": 1186,
+      "Q_hypothesis": 889,
+      "forward_T": 49812,
+      "return_T": 49812,
+      "replacement_T": 99624,
+      "whole_B": 308.25106352652176,
+      "margin300_T": -8763.945741084346,
+      "margin290_T": -19385.5410213946
+    },
+    "normal_min": {
+      "products_each": 1104,
+      "Q_hypothesis": 889,
+      "forward_T": 46368,
+      "return_T": 46368,
+      "replacement_T": 92736,
+      "whole_B": 301.766161947972,
+      "margin300_T": -1875.945741084346,
+      "margin290_T": -12497.541021394602,
+      "cuts": [
+        22,
+        26,
+        30,
+        34,
+        35
+      ],
+      "cooptimal": 1,
+      "partitions": 26784
+    },
+    "weighted_conditional": {
+      "products_each": 921.820546875,
+      "Q_hypothesis": 889,
+      "forward_T": 38716.46296875,
+      "return_T": 38716.46296875,
+      "replacement_T": 77432.9259375,
+      "whole_B": 287.3586519095619,
+      "margin300_T": 13427.128321415657,
+      "margin290_T": 2805.533041105402
+    },
+    "net_saving": null,
+    "build": false,
+    "shared_border": {
+      "shared": {
+        "products_each": 1064,
+        "Q_hypothesis": 889,
+        "forward_T": 44688,
+        "return_T": 44688,
+        "replacement_T": 89376,
+        "whole_B": 298.60279532428933,
+        "margin300_T": 1484.054258915654,
+        "margin290_T": -9137.541021394602,
+        "cuts": [
+          22,
+          26,
+          30,
+          34,
+          35
+        ],
+        "partitions": 26784,
+        "cooptimal": 1
+      },
+      "carry": {
+        "products_each": 1176,
+        "Q_hypothesis": 889,
+        "forward_T": 49392,
+        "return_T": 49392,
+        "replacement_T": 98784,
+        "whole_B": 307.46022187060106,
+        "margin300_T": -7923.945741084346,
+        "margin290_T": -18545.5410213946,
+        "cuts": [
+          22,
+          26,
+          30,
+          34,
+          35
+        ],
+        "partitions": 26784,
+        "cooptimal": 1
+      },
+      "clear": {
+        "products_each": 1148,
+        "Q_hypothesis": 889,
+        "forward_T": 48216,
+        "return_T": 48216,
+        "replacement_T": 96432,
+        "whole_B": 305.24586523402314,
+        "margin300_T": -5571.945741084346,
+        "margin290_T": -16193.541021394602,
+        "cuts": [
+          22,
+          26,
+          30,
+          34,
+          35
+        ],
+        "partitions": 26784,
+        "cooptimal": 1
+      },
+      "carry_and_clear": {
+        "products_each": 1260,
+        "Q_hypothesis": 889,
+        "forward_T": 52920,
+        "return_T": 52920,
+        "replacement_T": 105840,
+        "whole_B": 314.103291780335,
+        "margin300_T": -14979.945741084346,
+        "margin290_T": -25601.5410213946,
+        "cuts": [
+          22,
+          26,
+          30,
+          34,
+          35
+        ],
+        "partitions": 26784,
+        "cooptimal": 1
+      }
+    },
+    "extension_plus_43": {
+      "products_each": 1064,
+      "Q_hypothesis": 919,
+      "forward_T": 44688,
+      "return_T": 44688,
+      "replacement_T": 89376,
+      "whole_B": 315.1239553662078,
+      "margin300_T": -15032.376184972702,
+      "margin290_T": -24971.82378381997
+    }
+  },
+  "missing": [
+    "coherent cut, switches, alignment, zero-pivot routing and uncomputation",
+    "matrix controls and reciprocal generation, restoration of short operands, nonlinear scratch",
+    "carry and many header terms, in-place realization of evaluation and rank tariffs, all signs",
+    "complete path price, final Q to N, integration with the existing solver"
+  ],
+  "net_saving": null,
+  "build": false
+}

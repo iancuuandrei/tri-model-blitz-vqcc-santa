@@ -1,0 +1,160 @@
+{
+  "discovery_id": "D-CHEM-0023",
+  "title": "15/95/29 reached 14.739914 mHa, the lowest measured error across 7 cold shapes",
+  "source_run": "Astra GPU Scout #91 · chem_astra_gpu91_nonthrash_shape_cliff_scout",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Lowering B or trading groups for copies at nearly fixed RC can lower the preparation cost while preserving 13 mHa continuous capacity within 30k signed steps.",
+  "mechanism": "Apply the same disjoint, seed-42 FCIDUMP initialization and Cartesian fit at each shape. Retract offsets toward gap 3.914912 and evaluate the rotated factors on the full reference. Use the corrected error to admit seven-bit work.",
+  "component": "shape",
+  "requires": [
+    "Official FCIDUMP and fixed shifts",
+    "Unmodified dfthc_math and SpinFreeData_V1",
+    "Fresh private orbital rows",
+    "Isolated CPU measurement"
+  ],
+  "provides": [
+    "26 continuous checkpoint receipts",
+    "7 shape endpoints with exact preparation resources and conditional CCX budgets",
+    "Independent raw-FCIDUMP replay of the best corrected state"
+  ],
+  "incompatible_with": [
+    "Interpreting the bank-scaled score as compiled",
+    "Inferring an asymptotic lower bound or an integer-table pass from this test"
+  ],
+  "relaxes_assumptions": [
+    "Enumerate B below 33 and RC above 512 in one controlled screen."
+  ],
+  "resource_delta": {
+    "reference_shape": "11/127/37",
+    "shape": "15/95/29",
+    "A": 28,
+    "H16": 1,
+    "Q": 0,
+    "T_nl": -688,
+    "CCX_per_pass": null,
+    "score": null,
+    "excess_over_13_mHa": 1.7399135245216204
+  },
+  "assumptions": [
+    "One cold seed per shape",
+    "Zero signed flatness penalty",
+    "15k early stop for high flat B=16 runs, 30k otherwise",
+    "Only the resource projections assume 3817 times H16/93 CCX per pass."
+  ],
+  "evidence": [
+    {
+      "shape": "87/16/5",
+      "steps": 15000,
+      "e_c_mHa": 126.20978489841086,
+      "lambda_eff": 46.97776840809971,
+      "A": 1468,
+      "H16": 92,
+      "Q": 354,
+      "T_nl": 3711,
+      "receipt": "runs/87_16_5/s15000/cpu.json",
+      "receipt_sha256": "e31911cda3188613cd25a7fffd81f2ae05c6a8d5bf5ace9be42eff20bd057489"
+    },
+    {
+      "shape": "60/16/8",
+      "steps": 15000,
+      "e_c_mHa": 189.1215932547038,
+      "lambda_eff": 46.97316949178946,
+      "A": 1036,
+      "H16": 65,
+      "Q": 355,
+      "T_nl": 3838,
+      "receipt": "runs/60_16_8/s15000/cpu.json",
+      "receipt_sha256": "7a5aad1298d211be42a9670c017bfb0a39c401a2f0ad73766e89399898ef4ab9"
+    },
+    {
+      "shape": "22/63/30",
+      "steps": 30000,
+      "e_c_mHa": 17.014865099070562,
+      "lambda_eff": 46.92270713695002,
+      "A": 1462,
+      "H16": 92,
+      "Q": 390,
+      "T_nl": 5831,
+      "receipt": "runs/22_63_30/s30000/cpu.json",
+      "receipt_sha256": "baa22729401406d1cfdd936627ec847d130c7c2d823145085c8f9ab929af7771"
+    },
+    {
+      "shape": "22/63/26",
+      "steps": 30000,
+      "e_c_mHa": 17.837276712804453,
+      "lambda_eff": 46.92063362063613,
+      "A": 1462,
+      "H16": 92,
+      "Q": 390,
+      "T_nl": 5444,
+      "receipt": "runs/22_63_26/s30000/cpu.json",
+      "receipt_sha256": "d3871cbb7e218dea172310cbbe1aedb8654e1c4327bd9fc9a15ae41b2d3f6227"
+    },
+    {
+      "shape": "28/47/28",
+      "steps": 30000,
+      "e_c_mHa": 22.67107709730943,
+      "lambda_eff": 46.923662111436805,
+      "A": 1392,
+      "H16": 87,
+      "Q": 390,
+      "T_nl": 5530,
+      "receipt": "runs/28_47_28/s30000/cpu.json",
+      "receipt_sha256": "8a514980163f8f89452e3cf51fe737d2e0d8c9a997cad506e0ed4ae8d9fbe16c"
+    },
+    {
+      "shape": "14/95/31",
+      "steps": 30000,
+      "e_c_mHa": 15.861138200372281,
+      "lambda_eff": 46.920013915893165,
+      "A": 1406,
+      "H16": 88,
+      "Q": 405,
+      "T_nl": 5744,
+      "receipt": "runs/14_95_31/s30000/cpu.json",
+      "receipt_sha256": "11a4e005a3ded993aef62941cfbfc142bcbcdc2b84efa6548c586881b823c97e"
+    },
+    {
+      "shape": "15/95/29",
+      "steps": 30000,
+      "e_c_mHa": 14.73991352452162,
+      "lambda_eff": 46.919923971814214,
+      "A": 1501,
+      "H16": 94,
+      "Q": 405,
+      "T_nl": 5751,
+      "receipt": "runs/15_95_29/s30000/cpu.json",
+      "receipt_sha256": "6fdee9b8b9417c37b1ce340fcc4c0def81efbf8c6831449b4de224e5d8a406e6"
+    },
+    {
+      "path": "raw_audit.json",
+      "sha256": "da4cfac588401e75ddeecc0ede94d2a83a32a3151a48467a2868dc45574ccc0f",
+      "exact_matches": 26
+    },
+    {
+      "path": "independent_best.json",
+      "sha256": "7319d98f973d50d1a7133e60fcd31e025e53056a42c6397718b00d4c86d87d3a",
+      "equal_raw_replay": true
+    }
+  ],
+  "counterexamples": [
+    "87/16/5 finished at 126.209785 mHa after 15000 signed steps.",
+    "60/16/8 finished at 189.121593 mHa after 15000 signed steps.",
+    "22/63/30 finished at 17.014865 mHa after 30000 signed steps.",
+    "28/47/28 finished at 22.671077 mHa after 30000 signed steps."
+  ],
+  "implementation_patch": [
+    "scout91.py",
+    "check91.py",
+    "campaign91.py",
+    "ledger91.py",
+    "independent91.py",
+    "audit91.py"
+  ],
+  "reproduction_command": "pwsh -NoProfile -File .\\replay91.ps1",
+  "unresolved_questions": [
+    "Would another seed or more signed steps cross 13 mHa on the closest shape?",
+    "How much seven-bit rounding error and verified loader cost would remain after a successful continuous fit?"
+  ]
+}

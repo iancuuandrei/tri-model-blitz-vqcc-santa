@@ -1,0 +1,115 @@
+
+== A. zero-error budget (VERIFIED arithmetic on the public rule)
+eps_plus(k=0,N=102400) = 8.660587301658e-04
+R0 = 1.1912604648115832084   float match 1.1912604648115832: True
+#76 reproduced score = 306231705417.759 (archive 306231705417.759)
+score per charged T at Q=889 = 941478.161810
+ Q    T*(Q) exclusive      brief-diff   max int total/102400   saving vs #76   T*(Q-1)-T*(Q)
+ 840  345010.805417  -1.9e-07     35329106474     -19743.8817     822.924
+ 852  335360.632125  -4.2e-07     34340928729     -10093.7084     788.620
+ 860  329150.384400  -1.8e-07     33704999362      -3883.4607     766.803
+ 864  326109.750491  +2.1e-07     33393638450       -842.8268     756.196
+ 865  325356.175351  -4.9e-07     33316472355        -89.2517     753.575
+ 866  324605.209242  -1.0e-07     33239573426       +661.7145     750.966
+ 870  321627.195538  +4.5e-07     32934624823      +3639.7282     740.650
+ 875  317961.958272  -4.8e-07     32559304527      +7304.9654     728.018
+ 877  316513.386314  -9.2e-08     32410970758      +8753.5374     723.046
+ 879  315074.690966  +3.8e-07     32263648354     +10192.2327     718.119
+ 882  312934.970900  +5.2e-08     32044541020     +12331.9528     710.812
+ 889  308026.263129  +3.9e-09     31541889344     +17240.6606     694.143
+largest Q that clears the target at the #76 mean T: 865
+floor: Q >= 840 inputs, so any design with mean T >= 345010.805 is out at every width
+inverse table  T -> largest admissible Q:
+   T=345000  Q<=840
+   T=330000  Q<=858
+   T=320000  Q<=872
+   T=310000  Q<=886
+   T=300000  Q<=900
+   T=290000  Q<=916
+   T=280000  Q<=932
+   T=260000  Q<=967
+   T=240000  Q<=1007
+
+== A2. price of failed shots (k>0 is outside the round's policy; shown to size the risk)
+k= 1  R=1.196731499169  +0.4593%  = 1493.835 T at the #76 mean | margin needed under T*(889): 1408.2 T, under T*(865): 1487.4 T
+k= 2  R=1.201388060280  +0.8502%  = 2765.283 T at the #76 mean | margin needed under T*(889): 2596.6 T, under T*(865): 2742.7 T
+k= 3  R=1.205584323840  +1.2024%  = 3911.049 T at the #76 mean | margin needed under T*(889): 3659.7 T, under T*(865): 3865.6 T
+k=25  R=1.265946251444  +6.2695%  = 20392.531 T at the #76 mean | margin needed under T*(889): 18172.3 T, under T*(865): 19194.7 T
+one failure in one of three averaged draws: +0.1531%, margin 470.8 T at Q=889
+archive row F-DQI-11 (#55-Full, 2 official errors, 307.785e9): implied mean T under three readings
+   1 error in each of two draws   T = 325918.88   (expected about 325943.07-24.64 = 325918.43)
+   2 errors in one draw           T = 325992.95   (expected about 325943.07-24.64 = 325918.43)
+   pooled single run 2/307200     T = 350827.14   (expected about 325943.07-24.64 = 325918.43)
+
+== A3. the multiplier depends on the shot count
+N=  51200  R0=1.285529845  T*(889)=285438.34  T*(865)=301497.43
+N= 102400  R0=1.191260465  T*(889)=308026.26  T*(865)=325356.18
+N= 204800  R0=1.130405247  T*(889)=324608.82  T*(865)=342871.68
+N= 307200  R0=1.104819810  T*(889)=332126.11  T*(865)=350811.91
+N= 512000  R0=1.079948678  T*(889)=339774.95  T*(865)=358891.08
+N=1024000  R0=1.055675095  T*(889)=347587.54  T*(865)=367143.22
+
+== B. sampler weight law w_k^2 (m=4095, q=4096, r=2016, l=35)
+lambda_max = 688.563060744758  last-row residual = 8.0e-56  all components positive: True
+expected weight = 31.046737331746641  (chair file: 31.046737331746634, diff 7.1e-15)
+P(k<=18) = 3.466e-06   expected shots in 102400: 3.549e-01   in 512000: 1.775e+00   P(seen at least once in 102400) = 2.988e-01
+P(k<=20) = 5.452e-05   expected shots in 102400: 5.583e+00   in 512000: 2.792e+01   P(seen at least once in 102400) = 9.962e-01
+P(k<=22) = 6.187e-04   expected shots in 102400: 6.335e+01   in 512000: 3.168e+02   P(seen at least once in 102400) = 1.000e+00
+P(k<=24) = 5.075e-03   expected shots in 102400: 5.197e+02   in 512000: 2.598e+03   P(seen at least once in 102400) = 1.000e+00
+P(k<=26) = 2.995e-02   expected shots in 102400: 3.067e+03   in 512000: 1.533e+04   P(seen at least once in 102400) = 1.000e+00
+lowest weight w0 a design may leave unproved, by tolerated chance of meeting k<w0 in three draws:
+   tolerance 0.050 -> every k >= 17 must be exact (P(k<17) = 1.58e-07)
+   tolerance 0.010 -> every k >= 16 must be exact (P(k<16) = 2.95e-08)
+   tolerance 0.001 -> every k >= 14 must be exact (P(k<14) = 7.84e-10)
+ k   p_k        E[count|102400]
+19  1.0860e-05        1.11
+20  4.0198e-05        4.12
+21  1.3674e-04       14.00
+22  4.2743e-04       43.77
+23  1.2268e-03      125.63
+24  3.2293e-03      330.68
+25  7.7785e-03      796.51
+26  1.7093e-02     1750.37
+27  3.4123e-02     3494.20
+28  6.1510e-02     6298.60
+29  9.9282e-02    10166.46
+30  1.4176e-01    14516.45
+31  1.7583e-01    18004.94
+32  1.8394e-01    18835.72
+33  1.5395e-01    15764.10
+34  9.1992e-02     9419.99
+35  2.7666e-02     2832.99
+
+== C. chance that a rare exceptional set is never drawn
+per-shot p                  miss@102400  miss@307200  miss@512000  n for 95% hit
+2^-12                        1.3846e-11   2.6542e-33   5.0882e-55          12270
+1e-4                         3.5695e-05   4.5479e-14   5.7944e-23          29956
+3e-5                         4.6326e-02   9.9422e-05   2.1337e-07          99857
+1e-5                         3.5915e-01   4.6328e-02   5.9759e-03         299572
+2/307200 (#55-Full)          5.1342e-01   1.3533e-01   3.5674e-02         460143
+1/512000 (#55-Clean,#63)     8.1873e-01   5.4881e-01   3.6788e-01        1533814
+1e-6                         9.0267e-01   7.3550e-01   5.9930e-01        2995731
+2^-24                        9.9392e-01   9.8186e-01   9.6994e-01       50260046
+0/512000: one-sided 95% upper bound p <= 5.8510e-06 ; 99%: 8.9944e-06
+   at that 95% bound, P(>=1 failure in a fresh 102400) = 0.451, in a fresh 307200 = 0.834
+   uniform-prior predictive P(>=1 failure): next 102400 = 0.167, next 307200 = 0.375
+   likelihood ratio of p=0 against p=1/512000 given 0/512000 = 2.718
+P(no failure in 102400) >= 0.95 needs p <= 5.009e-07 = 2^-20.93 = 8.40 events of the 2^-24 class
+P(no failure in 307200) >= 0.95 needs p <= 1.670e-07 = 2^-22.51 = 2.80 events of the 2^-24 class
+P(no failure in 102400) >= 0.99 needs p <= 9.815e-08 = 2^-23.28 = 1.65 events of the 2^-24 class
+P(no failure in 307200) >= 0.99 needs p <= 3.272e-08 = 2^-24.87 = 0.55 events of the 2^-24 class
+
+== D. archived #76 stage table: noise floor and accounting identities
+five native draws: mean T = 325266.871002, sd of a draw mean = 0.0885 T, implied per-shot sd about 28.3 T
+official draws equal native draws 1-3 exactly: True
+unique random shots = 512000 (official 307200 is a subset); historical 4352 are selected fixtures, not random draws
+stage sum - verifier total = 0.000e+00 ; static T - charged mean = 529.076305 (0.162% of static)
+dynamic stage           draws 1-3      draws 4-5 4-5 minus 1-3     #63->#76
+chien                43965.040407   43965.023413    -0.016994    +3.992240
+converter_return     47005.763743   47005.727910    -0.035833    -0.047321
+synthesis_return     36099.930104   36099.936523    +0.006419    +0.007253
+terminal_return       7193.387555    7193.354595    -0.032961   +97.119525
+extract_return       59826.801885   59826.749521    -0.052363  +148.409844
+unpaired three-draw difference of totals: standard error about 0.072 T (total saving quoted 492.4815)
+forward 131176.000000, return 150125.883288, return premium 18949.883288, chien residual 43965.040407
+saving needed at Q=889: 17240.6606 = 5.30% of total = 91.0% of the return premium = 39.2% of the chien residual

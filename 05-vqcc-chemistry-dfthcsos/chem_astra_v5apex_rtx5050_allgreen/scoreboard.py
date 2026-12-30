@@ -74,10 +74,16 @@ def batches(q,m):
             L=[int(x) for x in L.astype('u4')@(1<<np.arange(30))]))
     return result
 
+def physical_mixed(q,m):
+    bits=((q.reshape(len(q),15,5,1)>>np.arange(7,dtype=np.uint8))&1).reshape(len(q),15,35)
+    d=bits.copy()
+    d[:,1:]^=bits[:,:-1]
+    return [len(pivots(mixed(d[:,k],m))[0]) for k in range(15)]
+
 def analyze(path,audit,schedule=None):
     assert digest(path)==audit['archive_sha256']
     with np.load(path,allow_pickle=False) as z:
-        q=z['angle_words'];shape=z['W'].shape
+        q=z['angle_words'];shape=z['W'].shape;edges=z['tree_edges']
         if not audit['canonical']:
             from gauge import gauge
             q=gauge(q,z['tree_edges'])[0]
@@ -97,8 +103,26 @@ def analyze(path,audit,schedule=None):
         row['ccx_3plus8']=ccx
         row['score_3plus8']=lam*row['Q']*(row['T_nonloader']+2*ccx)
         row['qualified_score']=False
-    path.with_suffix('.fans.json').write_text(json.dumps(maps,separators=(',',':'))+'\n')
-    path.with_suffix('.cost.json').write_text(json.dumps(row,indent=2)+'\n')
+        from schedule import plant_sign_gauge
+        transplanted,_=plant_sign_gauge(q,edges,5,schedule['gauge'])
+        row['planted_m16']=physical_mixed(transplanted,16)
+        row['planted_m8']=physical_mixed(transplanted,8)
+        row['surviving_followers']=[k for k in row['followers'] if row['planted_m16'][k]<=24]
+        row['replacement_count_range']={}
+        # These are the supplied per-follower price hypotheses. The schedule for
+        # the remaining batches remains fixed in this sensitivity calculation.
+        for price in (185,205):
+            projected=ccx+sum(price-schedule['batches'][k]['ccx'] for k in row['surviving_followers'])
+            row['replacement_count_range'][str(price)]=dict(ccx=projected,
+                conditional_score=lam*row['Q']*(row['T_nonloader']+2*projected))
+    # During a re-audit, verify existing projections without replacing them.
+    for suffix,data in [('.fans.json',maps),('.cost.json',row)]:
+        out=path.with_suffix(suffix)
+        if out.exists():
+            assert json.loads(out.read_text())==data, (path,suffix)
+        else:
+            body=json.dumps(data,indent=2) if data is row else json.dumps(data,separators=(',',':'))
+            with out.open('x') as stream: stream.write(body+'\n')
     return row
 
 def screen():

@@ -1,0 +1,42 @@
+{
+  "build": false,
+  "net_saving": null,
+  "license": "Apache-2.0",
+  "source": "check.py",
+  "paired": "paired_gates(s,w,reverse)",
+  "clean": "solve_gates(s,w,reverse)",
+  "paired_contract": "One simulator. Preserve the 408 HMR IDs from forward to return across the phase.",
+  "ledger": {
+    "diagonal_forward": {
+      "masks": 372,
+      "links": 2604,
+      "exchanges": 744,
+      "scales": 1428,
+      "inverse": 1122,
+      "controls": 30
+    },
+    "diagonal_return": {
+      "masks": 372,
+      "links": 2604,
+      "exchanges": 744,
+      "scales": 1428,
+      "inverse": 1122,
+      "controls": 28
+    },
+    "diagonal_before": 16120,
+    "diagonal_after": 12598,
+    "local_reductions_T": {
+      "diagonal": 3522,
+      "flags": 44,
+      "reciprocal": 1836
+    },
+    "solver_roundtrip_before": 138768,
+    "solver_roundtrip_after": 133366,
+    "solver_local_drop_T": 5402
+  },
+  "Q": 880,
+  "paired_rows": 146499,
+  "paired_sign_lane_pairs": 2372809323,
+  "clean_test_rows": 1044,
+  "scope": "17 fixed clocks, lengths 1/2/3 and every monomial stop. No scan or global score."
+}

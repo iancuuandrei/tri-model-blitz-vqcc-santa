@@ -1,0 +1,257 @@
+{
+  "VERIFIED": {
+    "scope": "Isolated S3 from padded reverse D,P through K, boundary phase probe and inverse.",
+    "sources": {
+      "chair/direct17.py": "b8f722b9ac1d8950170bbdcc19b5f1a27830088cfd2b34c233d4098182e4ff1e",
+      "R24/neon_compat/check.py": "48f19ccdc577fea66d6181c9269dd295f23dc88c128b4881d00e3f7b19299e15",
+      "source76/polarized_gf16_kernels.py": "e254d08b6073311f1f0cb9a9c6d7aeb2c58c8ea308ff51bd9b3145face380ab2",
+      "R25/tmp/boundary.bin": "b45a22ea93eafcd702e65305745a305cfcddbd32ed75efe1ff650df44fc915b4"
+    },
+    "weighted_rows": 102400,
+    "weighted_DP_sha256": "a21c8e5c04e74985a4a8d5867d467f6b8998ad776cb350b2c32ad4dd77a4c0d4",
+    "offset": 1332,
+    "singular_rows_observed": 0,
+    "input_words": 71,
+    "live_boundary_Q": 852,
+    "clean_scratch_Q": 24,
+    "baseline_sample": {
+      "rows": 103,
+      "forward_T": 44496,
+      "return_T": 50352,
+      "peak_Q": 876,
+      "HMR_forward": 4566,
+      "HMR_return": 6654,
+      "sign_lane_pairs": 1155660,
+      "forward_ops": {
+        "CX": 6639944,
+        "CCX": 44496,
+        "X": 120,
+        "HMR": 4566,
+        "CZ_IF": 134778,
+        "Z_IF": 1536,
+        "SWAP": 3156
+      },
+      "return_ops": {
+        "CX": 8510720,
+        "CCX": 50352,
+        "X": 344,
+        "HMR": 6654,
+        "CZ_IF": 240138,
+        "Z_IF": 8952,
+        "SWAP": 2772
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "forward": {
+        "outer": 2556,
+        "pivot_B": 6912,
+        "sweep": 11424,
+        "pivot_C": 6048,
+        "payload": 5376,
+        "centre": 2202,
+        "cross": 6930,
+        "cells": 3048
+      },
+      "backward": {
+        "cells": 7416,
+        "outer": 2556,
+        "pivot_B": 7560,
+        "sweep": 11424,
+        "pivot_C": 6888,
+        "cross": 6930,
+        "centre": 2202,
+        "payload": 5376
+      },
+      "pending_at_probe": 2016,
+      "total_T": 94848,
+      "phase_ones": 50,
+      "input_sha": "df55d4e7803a0d8bbdd51e4061c287bed07f75a83dd84bf4d23f211064be52c2",
+      "output_sha": "e00b3c894f080ed0c26dd89e651a7062eca8aa99d9b55c1a8030bd7f639f371d"
+    },
+    "optimized_weighted": {
+      "rows": 102400,
+      "forward_T": 43240,
+      "return_T": 49162,
+      "peak_Q": 876,
+      "HMR_forward": 4476,
+      "HMR_return": 6588,
+      "sign_lane_pairs": 1132953600,
+      "forward_ops": {
+        "CX": 7002528,
+        "CCX": 43240,
+        "X": 104,
+        "HMR": 4476,
+        "CZ_IF": 133950,
+        "Z_IF": 1326,
+        "SWAP": 3156
+      },
+      "return_ops": {
+        "CX": 8866088,
+        "CCX": 49162,
+        "X": 332,
+        "HMR": 6588,
+        "CZ_IF": 239407,
+        "Z_IF": 8805,
+        "SWAP": 2772
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "forward": {
+        "outer": 2306,
+        "pivot_B": 6912,
+        "sweep": 8736,
+        "pivot_C": 6048,
+        "three": 7536,
+        "centre": 2054,
+        "cross": 6600,
+        "cells": 3048
+      },
+      "backward": {
+        "cells": 7416,
+        "outer": 2372,
+        "pivot_B": 7560,
+        "sweep": 8736,
+        "pivot_C": 6888,
+        "cross": 6600,
+        "centre": 2054,
+        "three": 7536
+      },
+      "pending_at_probe": 2052,
+      "total_T": 92402,
+      "phase_ones": 51248,
+      "input_sha": "044112db382a43dad05a42ec96869b8e0b2bd5d99a90523c89b9a5516eecbcd3",
+      "output_sha": "ed42f04d3a6c355d2062fe79274078c0ecad74f8f13c562243b310f6bdfe91c8"
+    },
+    "cross_plans": [
+      {
+        "depth": 0,
+        "tail": 7,
+        "per_payload_literal_T": 693,
+        "per_payload_pencil_T": 630,
+        "method": "pencil",
+        "basis_tests": 224,
+        "final_product_T": 99
+      },
+      {
+        "depth": 1,
+        "tail": 6,
+        "per_payload_literal_T": 594,
+        "per_payload_pencil_T": 546,
+        "method": "pencil",
+        "basis_tests": 168,
+        "final_product_T": 99
+      },
+      {
+        "depth": 2,
+        "tail": 5,
+        "per_payload_literal_T": 495,
+        "per_payload_pencil_T": 462,
+        "method": "pencil",
+        "basis_tests": 120,
+        "final_product_T": 99
+      },
+      {
+        "depth": 3,
+        "tail": 4,
+        "per_payload_literal_T": 396,
+        "per_payload_pencil_T": 378,
+        "method": "pencil",
+        "basis_tests": 80,
+        "final_product_T": 99
+      },
+      {
+        "depth": 4,
+        "tail": 3,
+        "per_payload_literal_T": 297,
+        "per_payload_pencil_T": 294,
+        "method": "pencil",
+        "basis_tests": 48,
+        "final_product_T": 99
+      },
+      {
+        "depth": 5,
+        "tail": 2,
+        "per_payload_literal_T": 198,
+        "per_payload_pencil_T": 210,
+        "method": "literal",
+        "basis_tests": 24,
+        "final_product_T": 99
+      },
+      {
+        "depth": 6,
+        "tail": 1,
+        "per_payload_literal_T": 99,
+        "per_payload_pencil_T": 126,
+        "method": "literal",
+        "basis_tests": 8,
+        "final_product_T": 99
+      }
+    ],
+    "per_stage_saving_T": {
+      "forward": {
+        "cross": 330,
+        "centre": 148,
+        "deflation": 528,
+        "outer": 250
+      },
+      "backward": {
+        "cross": 330,
+        "centre": 148,
+        "deflation": 528,
+        "outer": 184
+      }
+    },
+    "isolated_saving_T": 2446,
+    "cross_saving_T": 660,
+    "isolated_excluding_outer_saving_T": 2012,
+    "proof_checks": {
+      "outer_bit_basis": 576,
+      "label_pairs_GF16": 256,
+      "corrected_u_cases_per_point": 256,
+      "points": 16,
+      "projection_coefficient_basis": 672
+    },
+    "triple_lengths": [
+      15,
+      13,
+      11,
+      9
+    ],
+    "cross_changed_depths": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "HMR_cross_per_direction": 336,
+    "prior_inverse_signs_at_probe": 24,
+    "prior_ratio_signs_at_probe": 12,
+    "split_scalar_saving_T": {
+      "centre": 72,
+      "outer": 210
+    },
+    "scalar_outer_product_saving_T": {
+      "centre": 224,
+      "outer": 224
+    },
+    "cross_HMR_payment": "Direct quadratic CRT sum on unchanged lower slots and restored C."
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "official_run": false,
+    "upload": false,
+    "missing": [
+      "Preparation of the input including padding",
+      "Chien and phase integration",
+      "Exceptional pivots outside this set",
+      "Full circuit and official qualification"
+    ]
+  }
+}

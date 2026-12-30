@@ -1,0 +1,438 @@
+{
+  "official": {
+    "verified": true,
+    "A": 1501,
+    "J": 5,
+    "n_loaders": 5,
+    "words_sha256": "e83f287d1e4b18794721d26579f00da2575788af1e9505e75d29b803a95e489c",
+    "submission_or_family_sha256": "6ca7c82cc7b11471ecaec4cd633ca54a555f36ba4f5456c9278d3b46067b3781",
+    "expected_one_way_pass": 1062.0,
+    "observed_mean_one_way_pass": 1062.0,
+    "salt_std_one_way_pass": 0.0,
+    "total_ccz_if": 0,
+    "max_qubits": 128,
+    "shots_per_addr_per_dir": 64,
+    "word_errors": 0,
+    "phase_errors": 0,
+    "selection_errors": 0,
+    "scratch_errors": 0,
+    "z_pow": 0,
+    "batches": [
+      {
+        "salt": "160-k10_A1501-0",
+        "seed": "56809023280325345962760439712777070316201508438683827095483130382209563152714",
+        "repeats": 16,
+        "toffoli_both": 2124.0,
+        "toffoli_one_way": 1062.0,
+        "total_executed": 51009984,
+        "peak_rss_mb": 125.44
+      },
+      {
+        "salt": "160-k10_A1501-1",
+        "seed": "54962870218206865155213785166649995241425241407175341871968866823238236506864",
+        "repeats": 16,
+        "toffoli_both": 2124.0,
+        "toffoli_one_way": 1062.0,
+        "total_executed": 51009984,
+        "peak_rss_mb": 126.18
+      },
+      {
+        "salt": "160-k10_A1501-2",
+        "seed": "11512511245554630053337706353675276735020078973315550479921055313073693774799",
+        "repeats": 16,
+        "toffoli_both": 2124.0,
+        "toffoli_one_way": 1062.0,
+        "total_executed": 51009984,
+        "peak_rss_mb": 126.18
+      },
+      {
+        "salt": "160-k10_A1501-3",
+        "seed": "17376691316922860571508938420355889843304345946486746199718790339964817773104",
+        "repeats": 16,
+        "toffoli_both": 2124.0,
+        "toffoli_one_way": 1062.0,
+        "total_executed": 51009984,
+        "peak_rss_mb": 126.33
+      }
+    ],
+    "records": [
+      {
+        "k": 0,
+        "sha256": "c80c384d12d8fcd24aad1ed6879b9ac35b3fe011e56b68c5499e28bc2743b7b4",
+        "symbolic_mode": "strict",
+        "ccx": 238,
+        "ccz_if": 0,
+        "expected_one_way": 238.0,
+        "qubits": 128,
+        "instructions": 46462,
+        "hmr": 142
+      },
+      {
+        "k": 1,
+        "sha256": "da41cb53c940193030f60b10e2222097a2920b4e7bbce9afd37b7665afe5c3d5",
+        "symbolic_mode": "trajectory",
+        "ccx": 232,
+        "ccz_if": 0,
+        "expected_one_way": 232.0,
+        "qubits": 128,
+        "instructions": 47008,
+        "hmr": 136
+      },
+      {
+        "k": 2,
+        "sha256": "eeb5d255bf142c3efbeed6dfa91504dcd8bfd8834ea8b8df4443c31996459ecc",
+        "symbolic_mode": "trajectory",
+        "ccx": 232,
+        "ccz_if": 0,
+        "expected_one_way": 232.0,
+        "qubits": 128,
+        "instructions": 46731,
+        "hmr": 136
+      },
+      {
+        "k": 3,
+        "sha256": "526053fbbd178a891b991632224b66ef96909202784a9e7091b9b74edbaa43b6",
+        "symbolic_mode": "strict",
+        "ccx": 196,
+        "ccz_if": 0,
+        "expected_one_way": 196.0,
+        "qubits": 114,
+        "instructions": 16270,
+        "hmr": 68
+      },
+      {
+        "k": 4,
+        "sha256": "fa43c95ad07c79610116fe2bacf760e915c1e31e113f10be41979cf70fe67a74",
+        "symbolic_mode": "strict",
+        "ccx": 164,
+        "ccz_if": 0,
+        "expected_one_way": 164.0,
+        "qubits": 114,
+        "instructions": 13161,
+        "hmr": 68
+      }
+    ],
+    "seconds": 18.06,
+    "peak_rss_mb": 126.33
+  },
+  "details": [
+    {
+      "key": "k10_A1501_0_B0_car5",
+      "ccx": 238,
+      "qubits": 128,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 127)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 148",
+        "remove HMR 8857",
+        "remove CZ 8907",
+        "last word"
+      ],
+      "sha256": "c80c384d12d8fcd24aad1ed6879b9ac35b3fe011e56b68c5499e28bc2743b7b4",
+      "extra": {
+        "kind": "B0_car5",
+        "pre": [
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "wrapper_ccx": 0,
+        "inner": {
+          "engine": "cache89_153",
+          "A": 1024,
+          "ns": 11,
+          "H": 128,
+          "H_eff": 128,
+          "t_regime": "full",
+          "t_hyperplane": false,
+          "mode": "strict",
+          "dt_used": 18,
+          "writes": 96,
+          "n_base": 8,
+          "cap_emit": 86,
+          "n_borrow_zero": 0,
+          "n_planted_high": 0,
+          "seeded_car5_quad": 0,
+          "n_pref_lock": 32,
+          "prefix_start": 22,
+          "n_pref_locked_hits": 63,
+          "n_emitted_after_prefix": 7,
+          "n_keep_anc": 4,
+          "rolling_b0_targets": 6,
+          "pool_size": 12,
+          "stalls": 18,
+          "recomp_w": 18,
+          "n_extra_high": 0,
+          "n_stream": 60,
+          "terminal_bridges": 0,
+          "components": {
+            "low": 4,
+            "high": 138,
+            "writes": 96
+          },
+          "ccx": 238,
+          "ccz_if": 0,
+          "ccz_batched_ks": [],
+          "expected_one_way": 238.0,
+          "bracket_cx_x": 0,
+          "word_cx": 11,
+          "zero_rels": [],
+          "seconds": 22.0,
+          "peak_rss_mb": 140.01
+        }
+      }
+    },
+    {
+      "key": "k10_A1501_1_B1_dense_car5",
+      "ccx": 232,
+      "qubits": 128,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 127)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 210",
+        "remove HMR 14787",
+        "remove CZ 14830",
+        "last word"
+      ],
+      "sha256": "da41cb53c940193030f60b10e2222097a2920b4e7bbce9afd37b7665afe5c3d5",
+      "extra": {
+        "kind": "B1_dense_car5",
+        "pre": [
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "wrapper_ccx": 0,
+        "inner": {
+          "engine": "cache89_153",
+          "A": 1024,
+          "ns": 11,
+          "H": 128,
+          "H_eff": 128,
+          "t_regime": "full",
+          "t_hyperplane": false,
+          "mode": "trajectory",
+          "dt_used": 18,
+          "writes": 96,
+          "n_base": 13,
+          "cap_emit": 91,
+          "n_borrow_zero": 0,
+          "n_planted_high": 5,
+          "seeded_car5_quad": 0,
+          "n_pref_lock": 32,
+          "prefix_start": 27,
+          "n_pref_locked_hits": 64,
+          "n_emitted_after_prefix": 32,
+          "n_keep_anc": 4,
+          "rolling_b0_targets": 0,
+          "pool_size": 12,
+          "stalls": 17,
+          "recomp_w": 17,
+          "n_extra_high": 0,
+          "n_stream": 54,
+          "terminal_bridges": 0,
+          "components": {
+            "low": 4,
+            "high": 132,
+            "writes": 96
+          },
+          "ccx": 232,
+          "ccz_if": 0,
+          "ccz_batched_ks": [],
+          "expected_one_way": 232.0,
+          "bracket_cx_x": 0,
+          "word_cx": 11,
+          "zero_rels": [],
+          "seconds": 2.54,
+          "peak_rss_mb": 140.01
+        }
+      }
+    },
+    {
+      "key": "k10_A1501_2_B1_dense_car5",
+      "ccx": 232,
+      "qubits": 128,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 127)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 214",
+        "remove HMR 14890",
+        "remove CZ 14947",
+        "last word"
+      ],
+      "sha256": "eeb5d255bf142c3efbeed6dfa91504dcd8bfd8834ea8b8df4443c31996459ecc",
+      "extra": {
+        "kind": "B1_dense_car5",
+        "pre": [
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "wrapper_ccx": 0,
+        "inner": {
+          "engine": "cache89_153",
+          "A": 1024,
+          "ns": 11,
+          "H": 128,
+          "H_eff": 128,
+          "t_regime": "full",
+          "t_hyperplane": false,
+          "mode": "trajectory",
+          "dt_used": 18,
+          "writes": 96,
+          "n_base": 13,
+          "cap_emit": 91,
+          "n_borrow_zero": 0,
+          "n_planted_high": 5,
+          "seeded_car5_quad": 0,
+          "n_pref_lock": 32,
+          "prefix_start": 27,
+          "n_pref_locked_hits": 64,
+          "n_emitted_after_prefix": 32,
+          "n_keep_anc": 4,
+          "rolling_b0_targets": 0,
+          "pool_size": 12,
+          "stalls": 17,
+          "recomp_w": 17,
+          "n_extra_high": 0,
+          "n_stream": 54,
+          "terminal_bridges": 0,
+          "components": {
+            "low": 4,
+            "high": 132,
+            "writes": 96
+          },
+          "ccx": 232,
+          "ccz_if": 0,
+          "ccz_batched_ks": [],
+          "expected_one_way": 232.0,
+          "bracket_cx_x": 0,
+          "word_cx": 11,
+          "zero_rels": [],
+          "seconds": 32.58,
+          "peak_rss_mb": 147.67
+        }
+      }
+    },
+    {
+      "key": "k10_A1501_3_L15_m16",
+      "ccx": 196,
+      "qubits": 114,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 113)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 2",
+        "remove HMR 16132",
+        "remove CZ 16133",
+        "last word"
+      ],
+      "sha256": "526053fbbd178a891b991632224b66ef96909202784a9e7091b9b74edbaa43b6",
+      "extra": {
+        "kind": "L15_m16",
+        "pre": [
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "wrapper_ccx": 0,
+        "inner": {
+          "engine": "160-planes153",
+          "rank": 16,
+          "low_bits": 4,
+          "stats": {
+            "monomial": 68,
+            "writes": 128
+          }
+        }
+      }
+    },
+    {
+      "key": "k10_A1501_4_L12_m16",
+      "ccx": 164,
+      "qubits": 114,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 113)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 2",
+        "remove HMR 13023",
+        "remove CZ 13024",
+        "last word"
+      ],
+      "sha256": "fa43c95ad07c79610116fe2bacf760e915c1e31e113f10be41979cf70fe67a74",
+      "extra": {
+        "kind": "L12_m16",
+        "pre": [
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            0
+          ]
+        ],
+        "wrapper_ccx": 0,
+        "inner": {
+          "engine": "160-planes153",
+          "rank": 16,
+          "low_bits": 4,
+          "stats": {
+            "monomial": 68,
+            "writes": 96
+          }
+        }
+      }
+    }
+  ],
+  "peak": 126328832
+}

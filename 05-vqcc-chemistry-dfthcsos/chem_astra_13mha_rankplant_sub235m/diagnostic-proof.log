@@ -1,0 +1,48 @@
+0 243 128 {'method': '3+8'}
+1 243 128 {'method': '3+8'}
+2 231 127 {'method': '4+7'}
+3 232 127 {'method': '4+7'}
+4 231 127 {'method': '4+7'}
+5 232 127 {'method': '4+7'}
+6 222 127 {'method': '4+7'}
+7 216 127 {'method': '4+7'}
+8 217 127 {'method': '4+7'}
+9 208 127 {'method': '4+7'}
+10 209 127 {'method': '4+7'}
+11 203 127 {'method': '4+7'}
+12 202 127 {'method': '4+7'}
+13 194 127 {'method': '4+7'}
+14 196 127 {'method': '4+7'}
+CCX per pass 3279
+0 full XOR 1219 243 243 128 16/16 rejected
+1 full XOR 1219 243 243 128 16/16 rejected
+2 full XOR 1219 231 228 127 16/16 rejected
+3 full XOR 1219 232 222 127 16/16 rejected
+4 full XOR 1219 231 202 127 16/16 rejected
+5 full XOR 1219 232 210 127 16/16 rejected
+6 full XOR 1219 222 205 127 16/16 rejected
+7 full XOR 1219 216 198 127 16/16 rejected
+8 full XOR 1219 217 199 127 16/16 rejected
+9 full XOR 1219 208 186 127 16/16 rejected
+10 full XOR 1219 209 188 127 16/16 rejected
+11 full XOR 1219 203 200 127 16/16 rejected
+12 full XOR 1219 202 196 127 16/16 rejected
+13 full XOR 1219 194 185 127 16/16 rejected
+14 full XOR 1219 196 189 127 16/16 rejected
+prove512.cc: In function ‘int main(int, char**)’:
+prove512.cc:85:11: error: ‘uint16_t’ was not declared in this scope
+   85 |     array<uint16_t,N*75> w{};
+      |           ^~~~~~~~
+prove512.cc:15:1: note: ‘uint16_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+   14 | #include <iostream>
+  +++ |+#include <cstdint>
+   15 | using namespace std;
+prove512.cc:85:24: error: template argument 1 is invalid
+   85 |     array<uint16_t,N*75> w{};
+      |                        ^
+prove512.cc:87:21: error: request for member ‘data’ in ‘w’, which is of non-class type ‘int’
+   87 |     F.read((char*)w.data(),sizeof(w));check(F.gcount()==sizeof(w)&&F.peek()==EOF,"angle file");
+      |                     ^~~~
+prove512.cc:104:24: error: invalid types ‘int[int]’ for array subscript
+  104 |                 int x=w[a*75+5*block+i/B];check(x<(1<<B),"word width");
+      |                        ^

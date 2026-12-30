@@ -1,0 +1,18 @@
+omega_37_16_12_1 {"pid": 9612, "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]", "torch": "2.11.0+cu128", "cuda": "12.8", "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU", "numpy": "2.5.5", "tf32": false, "cache": "4b135e567af661a22a2bf1b9e64d0a76f13aa5523181611eddad87a59b99dc70", "sources": {"apex.py": "d40742eebdc31169359acad698aca07e66e4b4b7f23be5c8277f641c033797db", "codes92.py": "9334bdf33098342bfe5ac727eb19b9a1652cae3623861bd476fa27ebd98f8eb2", "device92.py": "9e457197a04f31491350fea17e3e18d228c1b9c5570e13f9972aa6c991c287fd", "train92.py": "9d28edeb157b9ee31563ba5f02de2a5210299d18ffd520c2b61942465ad4eef2", "weights92.py": "1beda9be8712c6021933e496d3e5f4d89d0e7969c5613bbcbb64d5e4b7cafe3e", "working_set.py": "463774e3e5171ef329a3403707d937dcc7e4ee309c68d2e6d39a158dd070ac02"}, "stage_s": 0.8597971000126563, "smi_MiB": 78, "peak_sample_MiB": 78, "peak_host_bytes": 648228864, "tag": "start", "elapsed_s": 0.86044, "allocated_peak_MiB": 0.00048828125, "reserved_peak_MiB": 2.0}
+omega_37_16_12_1 {"continuous": "620f2af3a98490e7c1483b0f50a6c3c0a2a10f9151359beb4943e06c57d3247d", "e2": 12.522058579474278, "seed": "153cf00a1f602e3c2be33797025efbc7683dc423afc9deaec013b5735946fd1d", "head": 65, "stage_s": 9.182837400003336, "smi_MiB": 248, "peak_sample_MiB": 248, "peak_host_bytes": 1024524288, "tag": "warm", "elapsed_s": 10.0431, "allocated_peak_MiB": 147.6044921875, "reserved_peak_MiB": 156.0}
+omega_37_16_12_1 {"phase": "continuous", "analytic": 4.042209559694781e-08, "numeric": 4.04220070366083e-08, "relative": 2.1908941687858133e-06, "merit_diff": 0.0, "fd_step": 1e-05, "peak_host_bytes": 1090523136, "tag": "gradient_check", "elapsed_s": 12.76389, "allocated_peak_MiB": 366.77099609375, "reserved_peak_MiB": 656.0}
+omega_37_16_12_1 {"loss": 18.949716806926013, "accepted": 204, "stage_s": 7.291596399998525, "smi_MiB": 878, "peak_sample_MiB": 878, "peak_host_bytes": 1090523136, "tag": "relax", "elapsed_s": 17.33474, "allocated_peak_MiB": 381.82763671875, "reserved_peak_MiB": 762.0}
+omega_37_16_12_1 {"reserved_MiB": 530.0, "stage_s": 2.480747999972664, "smi_MiB": 646, "peak_sample_MiB": 878, "peak_host_bytes": 1090523136, "tag": "clear", "elapsed_s": 19.8156, "allocated_peak_MiB": 381.82763671875, "reserved_peak_MiB": 762.0}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu92_v8omega_pilot\train92.py", line 127, in <module>
+    job(name,run,name,float(sys.argv[2]) if len(sys.argv)>2 else .91)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu92_v8omega_pilot\device92.py", line 58, in job
+    out=fn(log,Packed(),Native(),*args)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu92_v8omega_pilot\train92.py", line 105, in run
+    a,n1,g1=adjust(eng,a,w,q,meta)
+            ~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu92_v8omega_pilot\train92.py", line 36, in adjust
+    target[76:]=np.clip(target[76:]-(grad/h).clip(-4,4),-32,31)
+                        ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (1397,2,5) (1397,10) 

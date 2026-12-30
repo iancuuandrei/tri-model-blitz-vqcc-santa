@@ -1,0 +1,100 @@
+{
+  "HMR": {
+    "G1_leaf2_lazy_lft_both_ways": 172,
+    "G2_L4_hmr_bits": 24,
+    "G2_L6_hmr_bits": 48,
+    "G3_dirty_DL_wrap_bits": 0,
+    "all_independent_signs_checked": true,
+    "full_right_child_circuit": null,
+    "hmr_errors": 0,
+    "total_checked_lanes": 25187012
+  },
+  "build": false,
+  "compatible_with": [
+    "../shared.py (packets, right_reference, whole_reference, entry_budget)",
+    "../../free_width_arch_01/chair/{lifting,price,council,pivot,chart,twin}.py",
+    "../../free_width_arch_01/neon_dual/check.py (subfield-jet short products)",
+    "INCOMPATIBLE with <300 B target in Q=889..1150 under honest register lifetime / non-M1 access"
+  ],
+  "forward_T": {
+    "G1_leaf2_lazy_lft": 658,
+    "G2_jet_merged_Dprime_L4_hmr": 198,
+    "G2_jet_merged_Dprime_L6_hmr": 450,
+    "G2_jet_merged_Dprime_L6_unitary": 450,
+    "G3_dirty_DL_wrap_a4_2b8": 3948,
+    "full_right_child_circuit": null
+  },
+  "input": {
+    "dataset": "102,400 weighted + 14 historical syndromes (S.npy sha256=70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac) + 631 directed cases",
+    "gate_primitives": {
+      "G1_leaf2_lazy_lft": "Read-only (D[1..3], Q[0..1]), in-place E[0..3] inside base_live=840 (covers 100% of rows including E0=0)",
+      "G2_jet_merged_Dprime": "Disjoint truncated operands (D[1..d], DL[1..d], Q[0..d-1], NL[0..d-1]) inside base_live=840 (d=2 for L=4, d=4 for L=6)",
+      "G3_dirty_DL_wrap": "Read-only D'[1..15], dirty borrowed DL[1..4], in-place NL[0..3] & Y[0..7] inside base_live=840 (a=4, 2b=8)"
+    },
+    "live_right_input": "(D=D1 with D(0)=1 implicit, Q=Q1, E), sizes (m, m, 2r), total 70 words = 840 qubits"
+  },
+  "missing": [
+    "Coherent adaptive sub-cut and long-jump routing across all internal tree levels",
+    "In-place reversible S0 <-> S_mid Sylvester/modular map without extra scratch",
+    "Coherent left-cut generation, cleanup, and variable-depth control",
+    "Conversion from monic (D, N) to native #76 squarefree padding and S3 interface",
+    "Full end-to-end S <-> (D, N) elementary-gate lowering and KMB build"
+  ],
+  "net_saving": null,
+  "output": {
+    "G1_leaf2_lazy_lft": "(E0, alpha, F_{R,0}, F_{R,1}) when E0!=0 (with exact D1-cancellation, zero 1/D division, zero full F4), identity when E0==0",
+    "G2_jet_merged_Dprime": "Exact merged short-product projection D'_{2..L-1} = D_{2..L-1} ^ DL_{2..L-1} ^ (D_tail*DL_tail + Q_head*NL_head) mod z^(L-2)",
+    "G3_dirty_DL_wrap": "Exact Y <- T4*Y ^ T2*E_A ^ T3*E_B = E_num in place with DL and NL restored untouched",
+    "full_right_child_circuit": null,
+    "word_algorithm": "Exact normalized (u=N2, v=D2) satisfying (D*v+z^2*Q*u)*E = u mod z^(2r) and merged (N, A), plus history-free E = u/A mod z^(2r) and S = N/A mod z^70 inverses, NEVER materializing full F_r"
+  },
+  "peak_Q": {
+    "G1_leaf2_lazy_lft": 883,
+    "G2_jet_merged_Dprime_L4_hmr": 864,
+    "G2_jet_merged_Dprime_L6_hmr": 888,
+    "G2_jet_merged_Dprime_L6_unitary": 840,
+    "G3_dirty_DL_wrap_a4_2b8": 840,
+    "affine_rank_min_Q_D_Dp_Elo_Ehi": 948,
+    "affine_rank_min_Q_D_Q_Dp_Qp_Ehi": 1272,
+    "affine_rank_min_Q_S0_plus_Elo": 1044,
+    "affine_rank_min_Q_Tproj_depth1": 1176,
+    "full_right_child_circuit": null
+  },
+  "projected": {
+    "A1a_clean_wrap_only_2way_T": 105568,
+    "A1b_dirty_wrap_only_2way_T": 115024,
+    "A3_refresh_only_2way_T": 88672,
+    "L0_optimistic_jet_2way_T": 72850,
+    "L0_optimistic_vdm_2way_T": 74140,
+    "L1_honest_clean_wrap_absorb_2way_T": 185074,
+    "L3_hybrid_honest_collapses_to": "TWIN(34)",
+    "best_Tproj_pareto_min_excess_T": 44768.874,
+    "best_root_split_L1_honest_Q889": "23+12",
+    "best_root_split_twin_opt_Q889": "20+15",
+    "best_whole_front_twin_honest_Q889_B": 494.836972,
+    "best_whole_front_twin_opt_Q889_B": 338.114751,
+    "can_beat_300B_honestly_in_889_1150": false,
+    "jet_amortization_2way_T": 1290,
+    "right_child_m18_r17_Q889_budget_290B_T": 68898.459,
+    "right_child_m18_r17_Q889_budget_300B_T": 79520.054
+  },
+  "return_T": {
+    "G1_leaf2_lazy_lft": 646,
+    "G2_jet_merged_Dprime_L4_hmr": 0,
+    "G2_jet_merged_Dprime_L6_hmr": 0,
+    "G2_jet_merged_Dprime_L6_unitary": 450,
+    "G3_dirty_DL_wrap_a4_2b8": 3948,
+    "full_right_child_circuit": null
+  },
+  "scope": "Independent study of right-child recursion as composition of fractional transformations with lazy prefix action. Establishes exact zero-full-F word algebra + 3 verified reversible gate primitives (Q<=888) AND a sharp multi-way lifetime/storage obstruction proving that every honest (non-M1) realization of this divide-and-conquer tree exceeds 300 B across Q=889..1150.",
+  "track": "neon_tree",
+  "verified": {
+    "affine_rank_rows": 2398,
+    "gate_value_phase_hmr_errors": 0,
+    "max_F_words_simultaneous_local_base_r1": 3,
+    "max_F_words_simultaneous_local_base_r2": 3,
+    "receipt_sha256": "828b6127d5493f0c176457ec78d85f73794c8402cb925415e620250aafc941b4",
+    "total_hmr_lanes_checked": 25187012,
+    "word_tree_errors": 0
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "track": "neon_tree",
+  "input": "Fixture arrays (a=d3[:8], b=d2[:6], T[:2], active) at m=18,28 (103,078 rows each); exact retree/serial DP tables and general ordered binary-tree scheduling space on [18,35] (and counterfactual [m0,35]).",
+  "output": "Balanced 2x2 re-bracketing plan ((m,m+1),(m+2,m+3)) using verified direct2_n4_opt (eliminating both t=3 sites, saving 39.57 eq. products/dir opt / 35.57 exec in products-only fixed-grant model -> 90,198/90,534 T, 299.38/299.69 B); verified direct3_opt (39/42 products) & direct2_opt (22/25 products); complete forensic audit distinguishing measured t=1 vs inaccessible t>=3 DP projections; quantitative scheduling obstruction under any physically consistent model across tree shape, root cut, left horizon, capacity, order, and adjacent sharing.",
+  "compatible_with": [
+    "four.py fixture views and budget helpers (project4, room4)",
+    "free_width_arch_03/chair/retree.py and serial.py DP accounting",
+    "reciprocal-gauge chart (d_j = f_j d_{j-1} + z^2 d_{j-2})"
+  ],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "Word-level algorithm verification on all 103,078 rows at m=18,28 plus exact multi-axis tree scheduling DP and obstruction analysis. No gate circuit synthesized.",
+  "verified": {
+    "rows_per_site": 103078,
+    "m18_active": {
+      "weighted": 102293,
+      "historical": 14,
+      "directed": 185
+    },
+    "m28_active": {
+      "weighted": 64708,
+      "historical": 10,
+      "directed": 145
+    },
+    "m18_weighted_direct3_opt_sha": "62fa18b5c8ba6925f096931c8284b142fc26a543925f7733348d44ce3d6200d5",
+    "m28_weighted_direct3_opt_sha": "f6ddcf5c609868bf1b911d42f4113e70fcfdabdb1dab22f517ba7f23f065b266",
+    "m18_weighted_direct2_n4_sha": "61855d1c2bdc6f21e601f20f256a8f7490a4191389830a86c2f13b7bbe3610bb",
+    "m28_weighted_direct2_n4_sha": "6a0717ab0852c6170f9d8b45ddbf0d150df19c3a332c87b1a45773862612772e",
+    "direct3_opt_products_each": {
+      "m18": 39,
+      "m28": 42,
+      "sum": 81,
+      "delta_vs_90": -9
+    },
+    "direct2_n4_products_each": {
+      "m18_opt": 39,
+      "m28_opt": 42,
+      "m18_exec": 40,
+      "m28_exec": 45
+    },
+    "direct2_opt_products_each": {
+      "m18": 22,
+      "m28": 25
+    },
+    "trees_enumerated": 35357670,
+    "widths_evaluated": 262
+  },
+  "projected": {
+    "verdict": "CONDITIONAL_PLAN_IN_PRODUCTS_ONLY_AND_QUANTITATIVE_OBSTRUCTION_FOR_PHYSICAL_CONSISTENT_MODELS",
+    "fixed_ref_with_direct3_lit_B": 302.50616378315505,
+    "balanced_2x2_direct2_n4_opt_B": 299.3766903732974,
+    "balanced_2x2_direct2_n4_exec_B": 299.69302703566564,
+    "balanced_2x2_plus_only_9_reciprocals_B": 300.2409673258393,
+    "balanced_2x2_reopt_t23_inplace_B": 300.6759302365957,
+    "balanced_2x2_plus_t4_inplace_floor_B": 299.7288032058145,
+    "retree_selective_direct3_lit_B": 301.30860356133223,
+    "retree_selective_direct3_opt_B": 300.992266898964,
+    "retree_unroll3_no_t3_B": 302.04295652754433,
+    "inplace_floor_unroll2_B": 298.33541552633517,
+    "inplace_floor_all_t_B": 294.07616832230514,
+    "consistent_direct_all_opt_products_only_B": 345.816042182755,
+    "consistent_direct_all_opt_with_recip_B": 351.38582698802503,
+    "consistent_direct_all_opt_with_inplace_B": 369.8689262606859,
+    "oracle_free_peel_u_d_B": 314.7246673671298,
+    "best_width_Q_by_model": {
+      "retree_unroll2": 889,
+      "selective_direct3_literal": 889,
+      "selective_direct3_opt": 889,
+      "inplace_floor_unroll2": 889,
+      "direct_all_opt_products": 889,
+      "direct_all_opt_with_inplace": 889
+    },
+    "build": false,
+    "net_saving": null
+  },
+  "missing": [
+    "gate-level realization of any t>=2 transfer at 889 Q",
+    "coherent branch-bit formation and uncomputation",
+    "long-jump (h>=2) gate circuits and routing",
+    "normalized Q to N export and live scale survival through S3",
+    "global width, phase, and HMR audit of full right-half tree"
+  ],
+  "net_saving": null,
+  "build": false
+}

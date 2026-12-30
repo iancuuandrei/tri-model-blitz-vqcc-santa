@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Leveraging verifiable structure in quantum circuits to find more efficient compilations with agentic AI",
+    "url": "https://arxiv.org/html/2610.23832",
+    "locator": "Section II.1 (Eq. 1, Kickmix gate set and HMR semantics), Section II.3 (Eqs. 2-4), Section III.2 (Eqs. 32-43, DQI Reed-Solomon contract and score S = R(eps+) * Q^2 * T)",
+    "insight": "Defines the exact Kickmix execution model (X, CX, CCX, SWAP, CSWAP, Z, CZ, CCZ, NEG, HMR, R, classical conditions, no standalone H, no Z_POW), proves trajectory fidelity 2*sqrt(eps) from classical fuzzing, and states the Benchmark II contract over GF(2^12) (mod 0x1053, m=4095, n=70, ell=35) with Q^2*T scoring where 1 qubit equals ~730-750 Toffolis at Q=889.",
+    "transferable_step": "Provides the exact charged-gate cost rule (CCX/CCZ/CSWAP = 1 T when all three operands are quantum; classically-controlled CX/Z/CZ = 0 T; mean T per shot counts only executed instructions under active classical conditions) and formalizes HMR phase kickback (-1)^(b*f(x)) as the sole irreversible primitive.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Verifiable Quantum Advantage via Optimized DQI Circuits",
+    "url": "https://arxiv.org/html/2510.10967",
+    "locator": "Section III.1 (Eq. 6), Section III.2 & III.4 (Eqs. 13-15, Table 6 explicit vs Dialog implicit model), Appendix C.3 (GF2MulMBUC), Appendix D.2 (Lemmas D.2-D.4, Theorem D.6 Half-PEEA 6*ceil(n/2) cycles)",
+    "insight": "Introduces sequential MBUC for DQI error erasure leaving the global phase (-1)^(c.e), contrasts explicit vs Dialog implicit access for reversible EEA, and establishes GF2MulMBUC: X-basis measurement of a GF(2^m) product followed by pure CZ phase repayment costs 0 non-Clifford gates when both factors remain live.",
+    "transferable_step": "Generalizes GF2MulMBUC from a single field multiplication to arbitrary GF(2)-bilinear polynomial convolutions (such as Omega = sigma*S_lo mod z^35 and Itoh-Tsujii chain edges) and identifies the key lifetime constraint that parent wires must remain live at HMR time.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Tight Bounds on the Spooky Pebble Game: Recycling Qubits with Measurements",
+    "url": "https://arxiv.org/src/2110.08973",
+    "locator": "2-preliminaries.tex (Def. def-ghosting-seq), 3-spooky-pebbling-the-line.tex (Lemma lem-spooky-pebble-alg, Theorem thm-spooky-pebble-alg), 4-lower-bounds.tex (Theorem thm-pebble-unpebble-unghost: T_P(n+1,s+1)=T_UG(n,s)+1), 6-DAG-spooky-pebble.tex (Lemma lem-irreversible-spooky-pebble-bound)",
+    "insight": "Formalizes Gidney's spooky pebble game where mid-circuit X-basis measurement frees a pebble into a classical ghost record, proves tight asymptotic time-space tradeoffs on the line (n <= C(m+s-2, s-2)+1 in O(mn) steps), and establishes that in standard spooky pebbling every computed node still requires >= 2 computations (Pebble + Unpebble or ghost re-pebbling).",
+    "transferable_step": "Supplies the exact baseline pebbling model and ghosting semantics that we extend to the Bilinear-Edge Spooky Pebble Game (BESPG) by adding 0-T FreeUnpebble and FreeExorcise moves in Kickmix, breaking the standard 2L-1 lower bound down to strictly sub-1x cleanup even at s=2..4.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Parallel Spooky Pebbling Makes Regev Factoring More Practical",
+    "url": "https://arxiv.org/html/2510.08432",
+    "locator": "Section 2.1 (Definitions 2.1-2.8, Remarks 2.5-2.7), Section 2.2 (Theorem 2.9, Corollary 2.11 lower bound Omega(m*l/s)), Section 2.3 (Theorem 2.12 Blast/Unblast depth 2*l in <= 2.47*log(l) pebbles, Def. 2.13 A-sequence)",
+    "insight": "Separates work (#Pebble + #Unpebble) from zero-cost Ghost moves, formalizes Blast/Unblast schedules using marker checkpoints to exorcise ghosted chains without full-space retention, and observes ('Not all pebbles are created equal') that heterogeneous register widths dominate real quantum spacetime costs.",
+    "transferable_step": "Directly motivates fine-grained heterogeneous pebbling in DQI: full-state 840-qubit pebbles blow up Q^2 by >=4x, whereas 12-qubit scalar/power-chain pebbles under marker-checkpoint Blast/Unblast cut scaffold qubits (e.g., 60 -> 25 or 37 qubits in inversion chains) with strictly sub-replay cleanup.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Optimal (Parallel) Spooky Pebbling on Binary Trees",
+    "url": "https://arxiv.org/html/2610.09434",
+    "locator": "Section 1.2 (Theorems 1.1-1.2), Section 2.2-2.3 (cost metric W = #Pebble + #Unpebble), Section 3 (Algorithms 1-4 SequentialPebble, Boundary, Contract, FastClean; Lemma 3.1; Theorem 3.4 W = O(nh/log(s+1)))",
+    "insight": "Proves tight sequential and parallel work-space tradeoffs on binary trees via block cleanup (holding a cut boundary while computing and clearing upper ghosts), improving prior KSS tree bounds by a log log n factor and showing that balanced trees minimize work across all tree shapes.",
+    "transferable_step": "Applies to divide-and-conquer polynomial/Karatsuba/product trees and zero-test trees inside DQI: holding a narrow boundary cut while applying 0-T bilinear FreeExorcise above the boundary minimizes recomputation under tight Q budgets.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Measurement-Based Uncomputation from an Error Correction Perspective",
+    "url": "https://arxiv.org/html/2609.31605",
+    "locator": "Section II (Theorem 1 affine support rank r_Lambda), Section IV.1 (Theorem 2 Eqs. 8-9), Section IV.2 (Eq. 10), Section IV.3.1-IV.3.2 (Eqs. 13-21 overcomplete stabilizer checks H_Lambda, syndrome a(k)=H_Lambda*k, transformed phase coordinate b(lambda)=K_Lambda(lambda+lambda_0)+z(lambda))",
+    "insight": "Recasts MBU as QEC syndrome decoding where X-measurement outcomes induce branch phases (-1)^(k.lambda) that can be compressed via linear or overcomplete coordinate transforms into an algebraically cheaper phase map phi_lambda -> b(lambda) with classical syndrome a(k), and characterizes when oracle reuse fails (Appendix C.5).",
+    "transferable_step": "Directly yields our Trace-Collapsed Trilinear HMR compression: using the GF(2^12) trace-dual linear map on the 420-bit HMR outcome r_0..r_34 compresses the phase correction for d=35 controlled field products Y_t = f*(A*B_t) into a single 12-bit linear combination W = sum rho_t*B_t and exactly 12 CCZ gates total (a >140x uncomputation asymmetry).",
+    "depth": "full_text"
+  },
+  {
+    "title": "MBUndo: Sound, Automatic, and Efficient Measurement-Based Uncomputation for Quantum Circuits",
+    "url": "https://arxiv.org/html/2611.02345",
+    "locator": "Section 2.1-2.3 (XOR-sum symbolic lifetime analysis, Endpoint vs Interval MBU), Section 4.2 (Algorithm 4 Interval MBU: measure immediately after last use g*, replace every subsequent XOR-write gate in place with classically-conditioned C^(k-1)Z)",
+    "insight": "Proves soundness of measuring an ancilla immediately after its last read/control use and transforming an entire trailing interval of XOR-writes into in-place controlled-Z phase gates conditioned on the measurement outcome, without requiring standalone H gates or contiguous monolithic uncomputation blocks.",
+    "transferable_step": "Shows how to execute Luongo-style 50%-expected-cost phase replay strictly inside the H-free Kickmix gate set: every trailing XOR write into a 1-bit predicate wire downgrades by one control (CX->Z, CCX->CZ, CCCX->CCZ) conditioned on the HMR bit m=1.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Measurement-based uncomputation of quantum circuits for modular arithmetic",
+    "url": "https://arxiv.org/html/2407.20167",
+    "locator": "Section 1.1 & Section 4 (Lemma 4.1 Measurement-Based Uncomputation Lemma, Bernoulli p=1/2 expected gate count), Theorems 4.2-4.6 (MBU modular adders)",
+    "insight": "Establishes that uncomputing a single-qubit Boolean predicate g(x) via X-basis measurement and outcome-conditioned phase kickback cuts expected cleanup cost by 50% (0 gates when m=0, single-pass phase kickback when m=1), reducing modular addition T-counts in expectation.",
+    "transferable_step": "Transfers to tight-Q 1-bit flags in DQI (pivot/zero-norm/degree predicates whose internal scaffold was released before the flag's last use), cutting expected cleanup from 100% to <=48% via Kickmix PUSH_CONDITION(m) without Z_POW; also exposes why k-bit monolithic MBU fails at k>=12 since P[r=0^k]=2^-k.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Rise of conditionally clean ancillae for efficient quantum circuit constructions",
+    "url": "https://arxiv.org/html/2407.17966",
+    "locator": "Section 1 & Section 3 (Conditionally clean ancillae definition and explicit MBU obstruction), Section 4 (Laddered toggle detection), Section 5.2 (n-bit Toffoli in 2n-3 Toffolis with 1 clean ancilla), Sections 7.3-7.4",
+    "insight": "Defines conditionally clean ancillae that avoid dirty-ancilla toggle detection during consumption, achieving 2n-3 Toffoli multi-controlled NOTs with 1-2 clean ancillas, while proving a crisp boundary: because conditionally clean ancillas must return to their unknown initial state, they CANNOT be cleared by measurement-based uncomputation (HMR).",
+    "transferable_step": "Establishes the exact architectural boundary between space-minimal borrowed qubits (no HMR possible, forcing symmetric 2n-3 cleanup) and allocated clean qubits (admitting 0-T HMR+CZ or 50%-expected MBUndo cleanup), governing optimal Q-vs-T allocation near Q=840..889.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Halving the cost of quantum addition",
+    "url": "https://arxiv.org/html/1709.06648",
+    "locator": "Introduction (spacetime opportunity cost ~n^2/480 + 4n) and Results (Figures 1-3, temporary logical-AND: 4 T compute, 0 T X-basis measurement + classically-controlled CZ uncompute)",
+    "insight": "Introduces the temporary logical-AND primitive (1 Toffoli compute, 0 Toffoli HMR+CZ uncompute) and explicitly models the quadratic spacetime opportunity cost of holding clean ancillas across serial depth, showing when holding ancillas becomes net-negative.",
+    "transferable_step": "Forms the atomic 1-bit degree-2 uncomputation primitive inside Kickmix and mirrors Benchmark II's Q^2*T tradeoff: holding 12-48 clean ancillas purely to keep HMR bilinear parents alive only pays off when saved T exceeds ~750 T per qubit.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Asymptotically Efficient Quantum Karatsuba Multiplication",
+    "url": "https://arxiv.org/html/1904.07356",
+    "locator": "Section 2 (inline-mutation / tail-call recursive rewrites eliminating intermediate product storage and uncomputation, achieving O(n) space and O(n^lg 3) gates)",
+    "insight": "Demonstrates that restructuring recursive arithmetic into inline mutations targeting slices of the output register eliminates intermediate garbage storage and uncomputation entirely, beating general reversible pebbling (O(n^1.427) space) down to linear space without asymptotic gate inflation.",
+    "transferable_step": "Inspires in-place triangular polynomial mutation (such as S_lo <-> Omega = sigma*S_lo mod z^35 in 0 permanent extra qubits) and reveals why in-place mutations trade away out-of-place HMR zero-cost uncomputation in favor of minimal Q.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Quantum Catalytic Space",
+    "url": "https://arxiv.org/html/2506.16324",
+    "locator": "Section 1.3 (Theorems 1-5: QCL subset EQP, TC^1 subset QCL), Section 4 (Theorem 8 equal runtime), Section 5.1 (Theorem 10 reversible transparent register programs; measurement obstruction to catalytic restoration)",
+    "insight": "Formalizes catalytic borrowing of full arbitrary-state quantum memory (analogous to reusing the 840 syndrome qubits as temporary workspace via reversible transparent register programs), while highlighting that mid-circuit measurements create a severe obstruction to restoring an unknown quantum catalytic state.",
+    "transferable_step": "Explains why borrowing live syndrome/locator qubits as a catalytic tape in DQI is compatible with reversible linear/commutator operations (e.g., in-place CNOT basis folding in our Karatsuba kernel and our 1-ancilla trace collapse) but strictly incompatible with HMR on the borrowed wires themselves.",
+    "depth": "full_text"
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "track": "neon_geometry",
+  "input": {
+    "description": "70 shifted syndromes S_0..S_69 (uint16, 840 persistent qubits), raw_70_moments_sha256 from ../tmp/S.npy; no free D, N, weight, roots, or #76 words enter decoding.",
+    "persistent_qubits": 840,
+    "raw_70_moments_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac"
+  },
+  "output": {
+    "target_DK_interface": "Monic padded deg-35 D (35 words) and unweighted deg<=34 K (35 words, K(x_r)=x_r*e_r, K=0 at padding); public U*P^2 mod D remaps to #76 K76.",
+    "monic_D_K_sha256": "6ab14120529e0ef4a7568f9fbf2299f90385a4297ee078345277e72cbac9a5a3",
+    "restored_K76_sha256": "7087d4bccdcd295a2d1fd57295b33a8cdd309cb537d18a90d7417aead4fd0285",
+    "isolated_gate_outputs": {
+      "F_D_step": "Out-of-place 35-word F_D(U)=sqrt(U_0)A+sqrt(U_1)B XORed into clean 420-qubit target (F_D_step1_sha256: 8cc06652f6ceeea0f23174d65965609a43fd0a7bbccd227324f0ce63e599fe92)",
+      "dual_pivot": "2-word sqrt(diag(M^{-1})) with 1x1 fallback and gap bypass XORed into 24-qubit target inside 840-qubit live frame"
+    }
+  },
+  "compatible_with": [
+    "chair/direct.py S->(D,K) raw moment interface",
+    "#76 Chien scan (43965.040407 T) after public U*P^2 mod D remap"
+  ],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "Scoped negative structural result for single-factorization S->(D,K) via 70-moment geometry, square map, self-adjoint companion, and dual basis, backed by 34 explicit polar-divisor counterexamples (t=2..35), full-sample algebraic verification (102400 weighted + 14 historical + 631 directed), and two isolated reversible gate primitives verified both ways on TestSim (not a complete S->(D,K) circuit).",
+  "verified": {
+    "receipt": "receipt.json",
+    "weighted_cases": 102400,
+    "historical_cases": 14,
+    "directed_special_cases": 631,
+    "historical_full_matrix_Gtr_eq_qT2": 14,
+    "polar_divisor_counterexamples": 34,
+    "zero_algebraic_errors": 0,
+    "padding_rank_lt_35_weighted": 99582,
+    "padding_rank_lt_35_historical": 14,
+    "square_map_direct_rows_available": 18,
+    "square_map_rows_required": 35,
+    "isolated_gate_F_D": {
+      "cases": 102414,
+      "forward_T": 2856,
+      "return_T": 2856,
+      "base_persistent_Q": 840,
+      "target_Q": 420,
+      "extra_ancilla_Q": 0,
+      "peak_Q": 1260,
+      "HMR_total": 0,
+      "value_errors": 0,
+      "phase_errors": 0
+    },
+    "isolated_gate_dual_pivot": {
+      "cases_total": 225308,
+      "key_H012_cases": 102414,
+      "trace_h123_cases": 102414,
+      "directed_cases": 20480,
+      "forward_T": 286,
+      "return_T": 286,
+      "base_live_Q": 840,
+      "aux_Q": 56,
+      "peak_Q": 896,
+      "HMR_forward": 108,
+      "HMR_total": 216,
+      "checked_HMR_coefficients": 48666528,
+      "value_errors": 0,
+      "phase_errors": 0
+    },
+    "peak_RSS_bytes": 263577600
+  },
+  "projected": {
+    "reference_76_Q": 889,
+    "reference_76_DK_T": 281301.8832877604,
+    "reference_76_score_B": 306.231705417759,
+    "DK_budget_300B_at_889": 274682.8180024052,
+    "disqualifying_bounds": {
+      "chien_inversion_of_q_both_ways_T": 540540,
+      "branch_free_TD11_single_pass_T_one_way_lb": 161826,
+      "branch_free_TD11_single_pass_T_both_ways_lb": 323652,
+      "branch_free_TD11_min_pebbled_Q_lb": 2520,
+      "single_step_FD_measured_Q": 1260,
+      "single_RHS_cofactor_P_prev_extra_Q": 420,
+      "single_RHS_cofactor_min_Q": 1260,
+      "lanczos_read_only_S_T_both_ways_lb": 197064,
+      "lanczos_read_only_S_min_Q_lb": 1668
+    },
+    "register_overlap_summary": "Persistent data occupies 840 qubits (35-word D + 35-word payload/N/K). Any non-triangular 35-word out-of-place step (F_D, Sq_D, T_D) or held cofactor P_{s-1} adds >=420 live qubits (Q>=1260 > 1150 cap); read-only S Lanczos adds >=828 qubits (Q>=1668)."
+  },
+  "missing": [
+    "No complete oblivious reversible S->(D,K) circuit exists via a single H(S) factorization (obstructed by Res(A,B) polar divisor)",
+    "Coherent jump/cut schedules for full S->D",
+    "Oblivious variable-degree padding CRT lift for t<35 (97.25% of cases)",
+    "Reversible pebbling/uncomputation of F_D/T_D within Q<=1150 (blocked by +420q per 35-word register)",
+    "Public U*P^2 mod D remap circuit lowering"
+  ],
+  "net_saving": null,
+  "build": false
+}

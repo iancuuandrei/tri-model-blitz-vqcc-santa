@@ -1,0 +1,241 @@
+{
+  "VERIFIED": {
+    "scope": "66-word state encodes padded residual D,R. Top 7 within state. No price for preparing this state or converting to residual moments. Only S66..69 exchanged with b,v,a,u.",
+    "same_weighted_n": 102400,
+    "common_directed": 40,
+    "new_directed": 114,
+    "E2_rescaling_only_extra": 15358,
+    "pair_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "top7_sha256": "f1daf8337c1d7292700f0a17d447dfe0f74122bb8bded760bdb48eb0f763ecda",
+    "input_suffix_sha256": "5e2d6758ad7d69adce98658b5d197ec875f658bc207521b9d38d875d287eb5e5",
+    "norm_bit_verified": 4096,
+    "value_errors": 0,
+    "phase_coefficient_errors": 0,
+    "weighted_HMR_coefficients": 119808000,
+    "joint_both_senses_T": 3754,
+    "forward": {
+      "T": 1877,
+      "peak_Q": 876,
+      "ops": {
+        "CX": 168738,
+        "CCX": 1769,
+        "HMR": 585,
+        "CZ_IF": 6999,
+        "X": 129,
+        "CSWAP": 108,
+        "Z_IF": 564,
+        "SWAP": 168
+      },
+      "pieces": [
+        {
+          "ops": {
+            "CX": 24900,
+            "CCX": 252,
+            "HMR": 24,
+            "CZ_IF": 786
+          },
+          "T": 252,
+          "Q": 864,
+          "stages": [
+            {
+              "stage": "four residual moments XOR",
+              "T": 252,
+              "HMR": 24
+            }
+          ],
+          "HMR_coefficient_errors": 0,
+          "peak_classical_bit_count": 49141,
+          "ledger_sha256": "c99c7f413b96b60d7aba15a88c161935d39d66c324f42a3303a733d09fafb3fa"
+        },
+        {
+          "ops": {
+            "X": 129,
+            "CCX": 1040,
+            "HMR": 393,
+            "CZ_IF": 4171,
+            "CSWAP": 108,
+            "CX": 96098,
+            "Z_IF": 384,
+            "SWAP": 96
+          },
+          "T": 1148,
+          "Q": 876,
+          "stages": [
+            {
+              "stage": "prefix_chart",
+              "T": 23,
+              "HMR": 10
+            },
+            {
+              "stage": "normalize",
+              "T": 249,
+              "HMR": 73
+            },
+            {
+              "stage": "symmetric_pair",
+              "T": 306,
+              "HMR": 98
+            },
+            {
+              "stage": "order",
+              "T": 66,
+              "HMR": 23
+            },
+            {
+              "stage": "payload",
+              "T": 481,
+              "HMR": 179
+            },
+            {
+              "stage": "restore_chart",
+              "T": 23,
+              "HMR": 10
+            }
+          ],
+          "HMR_coefficient_errors": 0,
+          "peak_classical_bit_count": 49141,
+          "ledger_sha256": "36d755b17554785ab44e896e55fbcf955861885cd72841c45f59bfa72785b4f1"
+        },
+        {
+          "ops": {
+            "CX": 47740,
+            "CCX": 477,
+            "HMR": 168,
+            "Z_IF": 180,
+            "CZ_IF": 2042,
+            "SWAP": 72
+          },
+          "T": 477,
+          "Q": 876,
+          "stages": [
+            {
+              "stage": "remove or restore first pair and E1",
+              "T": 159,
+              "HMR": 48
+            },
+            {
+              "stage": "multiply or divide by position^66",
+              "T": 318,
+              "HMR": 120
+            }
+          ],
+          "HMR_coefficient_errors": 0,
+          "peak_classical_bit_count": 49141,
+          "ledger_sha256": "afbcaaaeb3eab5cdfdae9a809b1da08498568cb5315c0fc3650f6cacc76f6125"
+        }
+      ]
+    },
+    "reverse": {
+      "T": 1877,
+      "peak_Q": 876,
+      "ops": {
+        "CX": 168738,
+        "CCX": 1769,
+        "HMR": 585,
+        "Z_IF": 564,
+        "CZ_IF": 6999,
+        "SWAP": 168,
+        "X": 131,
+        "CSWAP": 108
+      },
+      "pieces": [
+        {
+          "ops": {
+            "CX": 47740,
+            "CCX": 477,
+            "HMR": 168,
+            "Z_IF": 180,
+            "CZ_IF": 2042,
+            "SWAP": 72
+          },
+          "T": 477,
+          "Q": 876,
+          "stages": [
+            {
+              "stage": "multiply or divide by position^66",
+              "T": 318,
+              "HMR": 120
+            },
+            {
+              "stage": "remove or restore first pair and E1",
+              "T": 159,
+              "HMR": 48
+            }
+          ],
+          "HMR_coefficient_errors": 0,
+          "peak_classical_bit_count": 49141,
+          "ledger_sha256": "d7bb180b5afa4bf9ee8779f0450ebc5ae1f2db8ac519d84ca98c17d2bf65c19f"
+        },
+        {
+          "ops": {
+            "X": 131,
+            "CCX": 1040,
+            "HMR": 393,
+            "CZ_IF": 4171,
+            "CSWAP": 108,
+            "SWAP": 96,
+            "CX": 96098,
+            "Z_IF": 384
+          },
+          "T": 1148,
+          "Q": 876,
+          "stages": [
+            {
+              "stage": "prefix_chart",
+              "T": 23,
+              "HMR": 10
+            },
+            {
+              "stage": "payload",
+              "T": 481,
+              "HMR": 179
+            },
+            {
+              "stage": "order",
+              "T": 66,
+              "HMR": 23
+            },
+            {
+              "stage": "symmetric_pair",
+              "T": 306,
+              "HMR": 98
+            },
+            {
+              "stage": "normalize",
+              "T": 249,
+              "HMR": 73
+            },
+            {
+              "stage": "restore_chart",
+              "T": 23,
+              "HMR": 10
+            }
+          ],
+          "HMR_coefficient_errors": 0,
+          "peak_classical_bit_count": 49141,
+          "ledger_sha256": "b80f18d0dafcc9887fc797d32735ead1979600946a3df2eba65448296d8c1522"
+        },
+        {
+          "ops": {
+            "CX": 24900,
+            "CCX": 252,
+            "HMR": 24,
+            "CZ_IF": 786
+          },
+          "T": 252,
+          "Q": 864,
+          "stages": [
+            {
+              "stage": "four residual moments XOR",
+              "T": 252,
+              "HMR": 24
+            }
+          ],
+          "HMR_coefficient_errors": 0,
+          "peak_classical_bit_count": 49141,
+          "ledger_sha256": "c99c7f413b96b60d7aba15a88c161935d39d66c324f42a3303a733d09fafb3fa"
+        }
+      ]
+    }
+  }
+}

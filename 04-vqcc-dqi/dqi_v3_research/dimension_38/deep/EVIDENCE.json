@@ -1,0 +1,211 @@
+{
+  "license": "Apache-2.0",
+  "flags": [
+    "g++",
+    "-std=c++20",
+    "-O3",
+    "-march=native",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wl,--no-insert-timestamp",
+    "-DR38_DEEP_TEST"
+  ],
+  "sha256": {
+    "deep.cpp": "25c20577798465dfe621227927e4853d9a564749a836c75a5c0cf01023516484",
+    "check.cpp": "1daf2a8dafbe7c24ad83fe92129274a2d594535ee5612784f918e5c6a60bc818",
+    "check.py": "71afa86c8821623090ced47de902a37a0005d1f4e4279550a9c60b10a0b5b7ee",
+    "../common/abi.hpp": "5627ef67559c1a3d2c41a5121d02300e7810fd1963c95018baf0cfdb332227c8",
+    "../common/profile.hpp": "547f9253d35657f09907c5ddd87db3ffb6460b4b5d8e559bd8b9e054314eb633"
+  },
+  "parents_sha256": "ee4e27486bf4c8bfe3898fc6a1f31ba1b9bfeb28f01d1369f489b819b70cd984",
+  "resources": [
+    {
+      "program": "g++",
+      "sampled_peak_rss_bytes": 257945600,
+      "time_s": 10.502
+    },
+    {
+      "program": "_deep_check.exe",
+      "sampled_peak_rss_bytes": 4767744,
+      "time_s": 1.264
+    }
+  ],
+  "output": [
+    "random valid=240 strict=5 broad=0/185 dep=5 cuts=0,0,0 mean_us=112.96",
+    "planted valid=240 strict=240 broad=179/179 dep=0 cuts=240,0,0 mean_us=16.27",
+    "parent_rng_start=16285833205991487039",
+    "parent row=1690 tag=mul12 step=2 fam=2 n=43 s=29 k=14 after=13 cut=1 d=9 ab=18 old_span=1 small=8",
+    "parent row=2607 tag=mul12 step=9 fam=5 n=43 s=15 k=13 after=12 cut=2 d=7 ab=14 old_span=0 small=3",
+    "rows=4627 contiguous valid=1225 strict=6 broad=6/1005 dep=4 cuts=1,1,0 mean_us=133.60",
+    "regression k=10 d=6 small=4 n=9 cut=2",
+    "regression k=14 d=10 ab=18 small=8 n=13 cut=2",
+    "regression k=10 d=5 small=5 n=9 cut=3",
+    "regression k=10 d=5 small=3 n=9 cut=2",
+    "regression k=14 d=8 ab=16 small=6 n=13 cut=2",
+    "dense valid=300 strict=286 broad=0/0 dep=196 cuts=60,28,2 mean_us=86.89",
+    "planted+7flips valid=300 strict=300 broad=223/223 dep=104 cuts=184,12,0 mean_us=14.43"
+  ],
+  "parent": {
+    "row_one_based": 2607,
+    "window_zero_based": [
+      15,
+      28
+    ],
+    "input": [
+      [
+        3097,
+        1077,
+        2146
+      ],
+      [
+        35,
+        2092,
+        2920
+      ],
+      [
+        3108,
+        1032,
+        2797
+      ],
+      [
+        2063,
+        2098,
+        3155
+      ],
+      [
+        2065,
+        1046,
+        3929
+      ],
+      [
+        2092,
+        30,
+        1851
+      ],
+      [
+        2065,
+        3097,
+        3804
+      ],
+      [
+        3130,
+        2065,
+        3542
+      ],
+      [
+        3108,
+        61,
+        655
+      ],
+      [
+        2454,
+        2454,
+        1282
+      ],
+      [
+        1544,
+        1544,
+        2723
+      ],
+      [
+        3079,
+        1046,
+        3804
+      ],
+      [
+        3299,
+        3299,
+        867
+      ]
+    ],
+    "output": [
+      [
+        3130,
+        2065,
+        778
+      ],
+      [
+        61,
+        1032,
+        1726
+      ],
+      [
+        1067,
+        3079,
+        3804
+      ],
+      [
+        2092,
+        30,
+        2535
+      ],
+      [
+        3097,
+        61,
+        2146
+      ],
+      [
+        35,
+        2092,
+        2920
+      ],
+      [
+        2063,
+        2098,
+        3155
+      ],
+      [
+        2065,
+        1046,
+        3929
+      ],
+      [
+        3108,
+        1077,
+        655
+      ],
+      [
+        2454,
+        2454,
+        1282
+      ],
+      [
+        1544,
+        1544,
+        2723
+      ],
+      [
+        3299,
+        3299,
+        867
+      ]
+    ],
+    "axes": [
+      {
+        "paired_rank": 13,
+        "flattening": 7,
+        "low_rank_span": 3,
+        "product_rays": 15,
+        "best_old_hyperplane_span": 11
+      },
+      {
+        "paired_rank": 13,
+        "flattening": 7,
+        "low_rank_span": 3,
+        "product_rays": 17,
+        "best_old_hyperplane_span": 11
+      },
+      {
+        "paired_rank": 13,
+        "flattening": 7,
+        "low_rank_span": 3,
+        "product_rays": 17,
+        "best_old_hyperplane_span": 11
+      }
+    ],
+    "full_before": 43,
+    "full_after": 42,
+    "note": "Local reduction back to the existing mul12 rank."
+  }
+}

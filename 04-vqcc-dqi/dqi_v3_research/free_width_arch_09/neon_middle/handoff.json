@@ -1,0 +1,164 @@
+{
+  "track": "neon_middle",
+  "source_call": "python -I -B ..\\guard.py check.py",
+  "scope": "Controlul reversibil al marginii dintre blocuri la Q=889 pentru VQCC DQI [4095,4025,71]. (1) Martor negativ reproductibil pentru jump2 decalat pe paritate schimbată. (2) Arhitectura 1 (jump2.py decalat cu snap-back imediat): verificată pe cuvinte 0->35 pe toate 103078 rândurile + selectoare Pass-1 pe porți la Q<=889 (k=9, toate 103078 rândurile). (3) Arhitectura 2 (operator unificat U_t pentru h in {1,2} cu aliniere in-place CSWAP și zero control furnizat): verificată pe cuvinte 0->35 pe toate 103078 rândurile și pe porți ExactGateSim la Q=889 pe 4 tăieturi canonice k in {9, 17, 25, 33} (8 pași, de la intrare până la ieșirea 33->35) pe 100% weighted (102400) + 100% historical (14) + toate rândurile directed fără h>=3 pe [9,35), plus verificarea dedicată pe porți la k=9 pe toate 664 rândurile directed cu h>=3.",
+  "verified": {
+    "script_sha256": "cf68cf7b80b666b861cbfdcdbeedd76d47c933b8b0379580581a8dd4cc759fa2",
+    "tape_sha256": "4287662131e3d3ee235fc92cbe21abce321950db447ee554f4bd4d903ec979f8",
+    "negative_witness_collision_degree": 12,
+    "word_0_to_35_rows": 103078,
+    "word_matched_chain_json": true,
+    "arch1_pass1_selector_T_per_cut": [
+      615,
+      314
+    ],
+    "arch2_4cuts_aggregate": {
+      "verified_cuts": [
+        9,
+        17,
+        25,
+        33
+      ],
+      "cuts_verified": 4,
+      "steps_verified": 8,
+      "rows_per_cut": 102624,
+      "weighted_rows": 102400,
+      "historical_rows": 14,
+      "clean_directed_rows": 210,
+      "verified_4cuts_forward_T": 25280,
+      "verified_4cuts_return_T": 25376,
+      "verified_4cuts_both_senses_T": 50656,
+      "verified_4cuts_selector_both_senses_T": 1328,
+      "verified_4cuts_align_cswap_both_senses_T": 4320,
+      "verified_4cuts_core_both_senses_T": 45008,
+      "formula_per_cut_fwd_and_rev": "fwd: 108*k + 4052, rev: 108*k + 4076, both: 216*k + 8128 (align_cswap both: 48*k + 72, sel both: 332)",
+      "peak_Q": 889,
+      "HMR_both": 7488,
+      "sign_lane_pairs": 768448512,
+      "total_h1_steps_executed": 625304,
+      "total_crossing_h2_executed": 103,
+      "total_aligned_h2_executed": 82,
+      "total_inactive_aligned_step_lanes": 195503,
+      "terminal_z_hashes": {
+        "weighted": "748b5a084439baae984478e9ec5191b074936c9ce943f144b2916fc2657514c4",
+        "historical": "7dd5d92e959d97937293fda11aac72fa6f8b06461f7beca578c859cc044f1d84"
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0
+    },
+    "directed_h3_boundary_k9": {
+      "cut": 9,
+      "directed_rows": 664,
+      "active_h1": 150,
+      "active_h2": 10,
+      "h3_pending_preserved_as_identity": 443,
+      "m8_h3_raw_W0_rev_selector_collisions": 5,
+      "forward_T": 3362,
+      "return_T": 3374,
+      "peak_Q": 889,
+      "sign_lane_pairs": 908352,
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0
+    },
+    "isolated_local_comparisons": {
+      "selectors_per_2deg_cut_both_senses_T": {
+        "arch2_unified_Ut": 332,
+        "routed_round08": 1740,
+        "arch1_jump2_pass1_only": 1858,
+        "units_round08_h1_only": 272,
+        "saving_arch2_vs_routed_per_cut_T": 1408,
+        "saving_arch2_vs_arch1_pass1_per_cut_T": 1526
+      },
+      "linear_slope_per_2deg_cut_per_sense_T": {
+        "units_h1_only": "84*k (fără h=2, fără aliniere)",
+        "arch2_core_without_align": "84*k (h in {1,2} aliniat + încrucișat + opriri)",
+        "arch2_full_with_align": "108*k (include alinierea CSWAP 24*k pe porți)",
+        "arch1_jump2_plus_snapback": "126*k (fără aliniere)",
+        "max_width_h12_subset": "210*k (fără intrare încrucișată k-1)",
+        "max_width_full_h1_to_4": "540*k"
+      },
+      "verified_4cuts_block_totals_both_senses_T": {
+        "arch2_4cuts_verified": 50656,
+        "units_4cuts_h1_only_no_h2_no_align": 26448
+      }
+    }
+  },
+  "projected": {
+    "build": false,
+    "net_saving": null,
+    "full_T": null,
+    "full_Q": null,
+    "new_score": null,
+    "projected_13_cuts_from_verified_affine_law_T": {
+      "arch2_full_Ut_plus_align_plus_sel_both_senses": 164632,
+      "arch2_selectors_both_senses": 4316,
+      "arch2_align_cswap_both_senses": 14040,
+      "arch2_core_both_senses": 146276,
+      "routed_selectors_both_senses": 22620,
+      "arch1_pass1_selectors_both_senses": 24154,
+      "units_h1_only_no_h2_no_align": 85956,
+      "routed_h11_only_no_h2_no_align": 105456
+    },
+    "four_degree_windows_vs_max_width": {
+      "9->13": {
+        "arch2_4deg_both_senses_T_from_verified_affine_law": 20576,
+        "first_half_cut_directly_verified_T": 10072,
+        "max_width_total_both_senses_T": 57516,
+        "max_width_unit_plus_jump2_only_T": 35100,
+        "max_width_unit_plus_jump2_plus_stop_latch_T": 35796,
+        "saving_vs_max_width_total_T": 36940,
+        "saving_vs_max_width_h12_only_T": 14524,
+        "saving_vs_max_width_h12_plus_stop_T": 15220,
+        "note": "arch2 includes coherent selectors, crossing h=2 entry from w0-1, stops, and step-to-step gate alignment; omits h in {3,4} (0 weighted/historical cases) and intermediate projection."
+      },
+      "17->21": {
+        "arch2_4deg_both_senses_T_from_verified_affine_law": 24032,
+        "first_half_cut_directly_verified_T": 11800,
+        "max_width_total_both_senses_T": 66156,
+        "max_width_unit_plus_jump2_only_T": 40956,
+        "max_width_unit_plus_jump2_plus_stop_latch_T": 41652,
+        "saving_vs_max_width_total_T": 42124,
+        "saving_vs_max_width_h12_only_T": 16924,
+        "saving_vs_max_width_h12_plus_stop_T": 17620,
+        "note": "arch2 includes coherent selectors, crossing h=2 entry from w0-1, stops, and step-to-step gate alignment; omits h in {3,4} (0 weighted/historical cases) and intermediate projection."
+      },
+      "25->29": {
+        "arch2_4deg_both_senses_T_from_verified_affine_law": 27488,
+        "first_half_cut_directly_verified_T": 13528,
+        "max_width_total_both_senses_T": 74796,
+        "max_width_unit_plus_jump2_only_T": 46812,
+        "max_width_unit_plus_jump2_plus_stop_latch_T": 47508,
+        "saving_vs_max_width_total_T": 47308,
+        "saving_vs_max_width_h12_only_T": 19324,
+        "saving_vs_max_width_h12_plus_stop_T": 20020,
+        "note": "arch2 includes coherent selectors, crossing h=2 entry from w0-1, stops, and step-to-step gate alignment; omits h in {3,4} (0 weighted/historical cases) and intermediate projection."
+      }
+    },
+    "isolated_local_savings_T": {
+      "selectors_13cuts_vs_routed": 18304,
+      "selectors_13cuts_vs_arch1_pass1": 19838,
+      "window_9_13_vs_max_width_total": 36940,
+      "window_17_21_vs_max_width_total": 42124,
+      "window_25_29_vs_max_width_total": 47308
+    },
+    "unresolved_costs": [
+      "Proiecțiile E dintre tăieturile k=9..33 (38688 T în padded.py, încă pe etichete de grad 6 biți și join/outof pe cuvinte)",
+      "Prefixul 0->9 coerent fără control extern și tranziția exactă în tăietura k=9 (23434 T în padded.py doar cu control furnizat)",
+      "Strat separat pentru salturi rare h>=3 (0 cazuri weighted, 0 historical, 664 directed cu max_jump=35), inclusiv dezambiguizarea m=t-1, h=3 (5 cazuri directed la k=9)",
+      "Conversia reversibilă a hărților B<->R / T<->E pe porți",
+      "Ieșirea terminală (emit/recover), căutarea Chien, programul global de qubiți și scorul integral #76"
+    ],
+    "condition": "Totalul pe 13 tăieturi (164632 T) și ferestrele de 4 grade sunt proiectate din legea afină exactă 216*k+8128 verificată pe porți la k in {9,17,25,33}. Economiile locale izolate NU pot fi scăzute direct din #76 (306231705417.759) până la integrarea proiecțiilor fără etichetă de grad, prefixului 0->9, stratului h>=3 și terminalului."
+  },
+  "missing": [
+    "Proiecțiile E dintre tăieturile k=9..33 (38688 T în padded.py, încă pe etichete de grad 6 biți și join/outof pe cuvinte)",
+    "Prefixul 0->9 coerent fără control extern și tranziția exactă în tăietura k=9 (23434 T în padded.py doar cu control furnizat)",
+    "Strat separat pentru salturi rare h>=3 (0 cazuri weighted, 0 historical, 664 directed cu max_jump=35), inclusiv dezambiguizarea m=t-1, h=3 (5 cazuri directed la k=9)",
+    "Conversia reversibilă a hărților B<->R / T<->E pe porți",
+    "Ieșirea terminală (emit/recover), căutarea Chien, programul global de qubiți și scorul integral #76"
+  ],
+  "build": false,
+  "net_saving": null
+}

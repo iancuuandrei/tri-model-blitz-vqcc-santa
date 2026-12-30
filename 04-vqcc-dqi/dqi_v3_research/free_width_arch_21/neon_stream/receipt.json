@@ -1,0 +1,484 @@
+{
+  "VERIFIED": {
+    "scope": "Original #76 S1 extract derivative-correction blocks and intervening node queries (a=3..16 and terminal PA at x=0, both forward and return passes, Q<=889 vs wider width) at exact archived #76 boundaries. No whole-circuit emission or competition score claim.",
+    "source_sha256": {
+      "dqi_v3_research/source76/METHOD.md": "1fb990c7a15f9cfe5bdc117233b96268dfc9095bf7de3a3c1fdef0d992823e86",
+      "dqi_v3_research/source76/hoist5.py": "636c46a055dd7f124e6c3c38506167786fa98d04471ff650e85457e229692c22",
+      "dqi_v3_research/source76/hoist_pa.py": "509a10295b0db8b94d25945edf1c2d38441fe5f94355493a1099aa134e4b16c8",
+      "dqi_v3_research/source76/r2_early.py": "75add9cda446f398a3d31cc632b7a266d088c7db38c72ac7bb10cdf667e43436",
+      "dqi_v3_research/source76/seam76.py": "3f3cf5e42375b8780d3a29c08bacc24348975ff8d0819d5a69e715457c18d3ff",
+      "dqi_v3_research/source76/stack/code/confluent_ext.py": "787a61395440c3556cdc595b6a1de3e450cdebd81f2c2f9fd3a195e6cb9aa66e",
+      "dqi_v3_research/source76/research/wave10/hoist6_pair.py": "3532da145476126425fc76299dc7e57bd7c80253103dfa5516490514b0d5ace8",
+      "dqi_v3_research/s3_chien_s2_council_01/chair/field_gate.py": "17c694b14b003dbfd80c30ff14406738cb200d19b41a5e796941430b002153f5",
+      "dqi_v3_research/s3_chien_s2_council_01/chair/native76.py": "7ba6ea90995e8d2e2e8e3016edd8cdc3458e3a6fb83eb6f2a63455fe937e3c0a",
+      "dqi_v3_research/s3_chien_s2_council_01/chair/fixtures76.py": "ff39a08ee3806eefb9b4caaeeb96e920560a9e184540740f32cccda1a04c19b7"
+    },
+    "archived_census": {
+      "order": [
+        0,
+        1,
+        2,
+        10,
+        15,
+        11,
+        14,
+        12,
+        13,
+        9,
+        5,
+        3,
+        8,
+        4,
+        16,
+        7,
+        6
+      ],
+      "extract_static_T": 55212,
+      "extract_return_static_T": 59972,
+      "query_loop_per_dir_T": 41280,
+      "query_loop_both_dirs_T": 82560,
+      "buckets": {
+        "extract": {
+          "inverses": 2815,
+          "short_pivot_a1_a2": 2075,
+          "hoist_block5": 2058,
+          "plain_query_a3_a16": 5544,
+          "unaligned_a3_a6": 2958,
+          "carry_flip": 1548,
+          "scale_in": 2574,
+          "chart_enter_84": 840,
+          "aligned_166": 29880,
+          "s1_dual": 3996,
+          "other": 398,
+          "pivot_a16": 526
+        },
+        "extract_return": {
+          "inverses": 2084,
+          "scale_in": 198,
+          "s1_dual": 2938,
+          "seam76": 2170,
+          "other": 213,
+          "aligned_166": 29880,
+          "chart_enter_84": 840,
+          "plain_query_a3_a16": 5544,
+          "carry_flip": 8484,
+          "unaligned_a3_a6": 2958,
+          "hoist_block5": 2058,
+          "short_pivot_a1_a2": 2605
+        }
+      },
+      "budgets": {
+        "L4": {
+          "L": 4,
+          "a0": 3,
+          "nodes": 14,
+          "total_76_e_per_dir": 2058,
+          "pre_nodes_e_per_dir": 0,
+          "block_budget_per_dir": 2058,
+          "block_budget_both_dirs": 4116
+        },
+        "L5": {
+          "L": 5,
+          "a0": 3,
+          "nodes": 14,
+          "total_76_e_per_dir": 3118,
+          "pre_nodes_e_per_dir": 0,
+          "block_budget_per_dir": 3118,
+          "block_budget_both_dirs": 6236
+        },
+        "L6": {
+          "L": 6,
+          "a0": 4,
+          "nodes": 13,
+          "total_76_e_per_dir": 4082,
+          "pre_nodes_e_per_dir": 429,
+          "block_budget_per_dir": 3653,
+          "block_budget_both_dirs": 7306
+        },
+        "L7": {
+          "L": 7,
+          "a0": 4,
+          "nodes": 13,
+          "total_76_e_per_dir": 5055,
+          "pre_nodes_e_per_dir": 429,
+          "block_budget_per_dir": 4626,
+          "block_budget_both_dirs": 9252
+        },
+        "L8": {
+          "L": 8,
+          "a0": 5,
+          "nodes": 12,
+          "total_76_e_per_dir": 5935,
+          "pre_nodes_e_per_dir": 1029,
+          "block_budget_per_dir": 4906,
+          "block_budget_both_dirs": 9812
+        },
+        "L10": {
+          "L": 10,
+          "a0": 6,
+          "nodes": 11,
+          "total_76_e_per_dir": 7617,
+          "pre_nodes_e_per_dir": 1701,
+          "block_budget_per_dir": 5916,
+          "block_budget_both_dirs": 11832
+        },
+        "L12": {
+          "L": 12,
+          "a0": 7,
+          "nodes": 10,
+          "total_76_e_per_dir": 9128,
+          "pre_nodes_e_per_dir": 2400,
+          "block_budget_per_dir": 6728,
+          "block_budget_both_dirs": 13456
+        }
+      },
+      "hoist6_pair_per_dir_T": 5964,
+      "hoist6_pair_both_dirs_T": 11928
+    },
+    "algebra_and_rank": {
+      "weighted": 102400,
+      "historical": 14,
+      "edge_cases": 256,
+      "total_trajectories": 102670,
+      "counts": {
+        "pole_u4_alpha2_verified": 102414,
+        "H5_alpha2_exact_matches": 102414,
+        "H5_alpha2_zero": 0,
+        "U4_zero_at_t0": 30,
+        "U4_zero_at_t1": 21,
+        "U4_zero_at_t2": 30,
+        "U4_zero_at_t3": 27,
+        "U4_zero_at_t4": 28,
+        "U4_zero_at_t5": 17,
+        "H7_alpha3_exact_matches": 102414,
+        "two_block_composition_verified": 819312,
+        "carried_block2_n4d4_verified": 1228968
+      },
+      "noninvertible_2to1_witnesses": 4,
+      "physical_affine_rank": {
+        "weight": 35,
+        "rows": 2818,
+        "base_features": 1561,
+        "rank_base": 1561,
+        "families": {
+          "H5_6pts": {
+            "bits": 72,
+            "rank_plus": 1633,
+            "extra_independent_bits": 72
+          },
+          "H6_6pts": {
+            "bits": 72,
+            "rank_plus": 1633,
+            "extra_independent_bits": 72
+          },
+          "H8_8pts": {
+            "bits": 96,
+            "rank_plus": 1657,
+            "extra_independent_bits": 96
+          },
+          "Block2_HT_7words": {
+            "bits": 84,
+            "rank_plus": 1645,
+            "extra_independent_bits": 84
+          },
+          "M1_query_matrix_16words": {
+            "bits": 192,
+            "rank_plus": 1753,
+            "extra_independent_bits": 192
+          }
+        }
+      },
+      "c_pa_constants": {
+        "L4": 1470,
+        "L5": 3786,
+        "L6": 3786,
+        "L8": 2484
+      },
+      "heads_sha256": "d3fc425f23940d7afb99d6d5265776d0742c4ec218749d137b52e020c00ed548"
+    },
+    "gate_circuits": {
+      "C0_hoist5_L4_ref": {
+        "L": 4,
+        "a_min": 3,
+        "nodes": 14,
+        "forward_T": 2058,
+        "return_T": 2058,
+        "both_passes_T": 4116,
+        "baseline_76_both_passes_T": 4116,
+        "delta_vs_76_both_passes_T": 0,
+        "peak_Q": 888,
+        "fits_Q889": true,
+        "lanes_verified_per_pass": 102670,
+        "measured_HMR_bits_per_pass": 132,
+        "independent_HMR_coefficients_both_passes": 27104880,
+        "omitted_payment_negative_coefficients_per_pass": 6772774,
+        "ops_per_pass": {
+          "X": 2,
+          "CX": 142864,
+          "SWAP": 667,
+          "CCX": 2058,
+          "HMR": 132,
+          "CZ_IF": 2952
+        },
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      },
+      "C1_L5_5plus1_Q888": {
+        "L": 5,
+        "a_min": 3,
+        "nodes": 14,
+        "forward_T": 4410,
+        "return_T": 4410,
+        "both_passes_T": 8820,
+        "baseline_76_both_passes_T": 6236,
+        "delta_vs_76_both_passes_T": 2584,
+        "peak_Q": 888,
+        "fits_Q889": true,
+        "lanes_verified_per_pass": 102670,
+        "measured_HMR_bits_per_pass": 276,
+        "independent_HMR_coefficients_both_passes": 56673840,
+        "omitted_payment_negative_coefficients_per_pass": 14173976,
+        "ops_per_pass": {
+          "X": 2,
+          "CX": 255143,
+          "SWAP": 2428,
+          "CCX": 4410,
+          "HMR": 276,
+          "CZ_IF": 6564
+        },
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      },
+      "C2_L6_3plus3_Q888": {
+        "L": 6,
+        "a_min": 4,
+        "nodes": 13,
+        "forward_T": 5640,
+        "return_T": 5640,
+        "both_passes_T": 11280,
+        "baseline_76_both_passes_T": 7306,
+        "delta_vs_76_both_passes_T": 3974,
+        "peak_Q": 888,
+        "fits_Q889": true,
+        "lanes_verified_per_pass": 102670,
+        "measured_HMR_bits_per_pass": 144,
+        "independent_HMR_coefficients_both_passes": 29568960,
+        "omitted_payment_negative_coefficients_per_pass": 7393721,
+        "ops_per_pass": {
+          "CX": 310095,
+          "SWAP": 1968,
+          "CCX": 5640,
+          "HMR": 144,
+          "CZ_IF": 3924
+        },
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      },
+      "C3_L8_332_Q888": {
+        "L": 8,
+        "a_min": 5,
+        "nodes": 12,
+        "forward_T": 9654,
+        "return_T": 9654,
+        "both_passes_T": 19308,
+        "baseline_76_both_passes_T": 9812,
+        "delta_vs_76_both_passes_T": 9496,
+        "peak_Q": 888,
+        "fits_Q889": true,
+        "lanes_verified_per_pass": 102670,
+        "measured_HMR_bits_per_pass": 192,
+        "independent_HMR_coefficients_both_passes": 39425280,
+        "omitted_payment_negative_coefficients_per_pass": 9853494,
+        "ops_per_pass": {
+          "CX": 484596,
+          "SWAP": 3345,
+          "CCX": 9654,
+          "HMR": 192,
+          "CZ_IF": 5400
+        },
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      },
+      "C4_L5_pole_single_batch_Q936": {
+        "L": 5,
+        "a_min": 3,
+        "nodes": 14,
+        "forward_T": 3675,
+        "return_T": 3675,
+        "both_passes_T": 7350,
+        "baseline_76_both_passes_T": 6236,
+        "delta_vs_76_both_passes_T": 1114,
+        "peak_Q": 936,
+        "fits_Q889": false,
+        "lanes_verified_per_pass": 102670,
+        "measured_HMR_bits_per_pass": 420,
+        "independent_HMR_coefficients_both_passes": 86242800,
+        "omitted_payment_negative_coefficients_per_pass": 21564777,
+        "ops_per_pass": {
+          "X": 14,
+          "CX": 273750,
+          "SWAP": 2198,
+          "CCX": 3675,
+          "HMR": 420,
+          "CZ_IF": 12756
+        },
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      }
+    },
+    "negative_control_unpaid_HMR_caught": true,
+    "edge_case_breakdown": {
+      "total": 256,
+      "all_zero": 1,
+      "all_ones": 1,
+      "single_zero_head": 9,
+      "zero_Y_or_e_or_lo": 3,
+      "forced_U4_zero_at_t0_to_t5": 6,
+      "forced_T4_zero_at_t0_to_t3": 4,
+      "random_dirty_spectators": 232
+    },
+    "hoist6_pair_improvement_both_dirs_T": 3108,
+    "c4_pole_in_place_note": "C4 verifies the exact pole factorization H^(5)(alpha_2)=x_2(B_2,alpha_2)*U_4(alpha_2) and eliminates all repeated node products (14x99=1386 T/dir) at peak Q=936 without dividing by U_4. Even before width penalty, C4 exceeds #76 by +1114 T across both passes."
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "units": "static T across both passes (extract + extract_return) unless marked per_dir",
+    "verdict": "keep_76",
+    "target_2000T_at_Q889_feasible_in_studied_family": false,
+    "landscape": {
+      "prefix_table": [
+        {
+          "L": 4,
+          "a0": 3,
+          "nodes": 14,
+          "deg_H": 3,
+          "samples": 4,
+          "S_max_at_Q889": 5,
+          "budget_76_per_dir_T": 2058,
+          "node_prod_floor_Q889_per_dir_T": 1386,
+          "setup_margin_Q889_per_dir_T": 672,
+          "fwd_only_setup_floor_per_dir_T": 420,
+          "q889_floor_minus_budget_per_dir_T": -252,
+          "unbounded_width_per_dir_T": 1806,
+          "unbounded_saving_both_dirs_T": 504,
+          "unbounded_peak_Q": 948
+        },
+        {
+          "L": 5,
+          "a0": 3,
+          "nodes": 14,
+          "deg_H": 5,
+          "samples": 6,
+          "S_max_at_Q889": 5,
+          "budget_76_per_dir_T": 3118,
+          "node_prod_floor_Q889_per_dir_T": 2562,
+          "setup_margin_Q889_per_dir_T": 556,
+          "fwd_only_setup_floor_per_dir_T": 798,
+          "q889_floor_minus_budget_per_dir_T": 242,
+          "unbounded_width_per_dir_T": 2184,
+          "unbounded_saving_both_dirs_T": 1868,
+          "unbounded_peak_Q": 1020
+        },
+        {
+          "L": 6,
+          "a0": 4,
+          "nodes": 13,
+          "deg_H": 5,
+          "samples": 6,
+          "S_max_at_Q889": 3,
+          "budget_76_per_dir_T": 3653,
+          "node_prod_floor_Q889_per_dir_T": 2574,
+          "setup_margin_Q889_per_dir_T": 1079,
+          "fwd_only_setup_floor_per_dir_T": 882,
+          "q889_floor_minus_budget_per_dir_T": -197,
+          "unbounded_width_per_dir_T": 2169,
+          "unbounded_saving_both_dirs_T": 2968,
+          "unbounded_peak_Q": 1044
+        },
+        {
+          "L": 8,
+          "a0": 5,
+          "nodes": 12,
+          "deg_H": 7,
+          "samples": 8,
+          "S_max_at_Q889": 3,
+          "budget_76_per_dir_T": 4906,
+          "node_prod_floor_Q889_per_dir_T": 3564,
+          "setup_margin_Q889_per_dir_T": 1342,
+          "fwd_only_setup_floor_per_dir_T": 1512,
+          "q889_floor_minus_budget_per_dir_T": 170,
+          "unbounded_width_per_dir_T": 2700,
+          "unbounded_saving_both_dirs_T": 4412,
+          "unbounded_peak_Q": 1116
+        },
+        {
+          "L": 10,
+          "a0": 6,
+          "nodes": 11,
+          "deg_H": 9,
+          "samples": 10,
+          "S_max_at_Q889": 3,
+          "budget_76_per_dir_T": 5916,
+          "node_prod_floor_Q889_per_dir_T": 4191,
+          "setup_margin_Q889_per_dir_T": 1725,
+          "fwd_only_setup_floor_per_dir_T": 2310,
+          "q889_floor_minus_budget_per_dir_T": 585,
+          "unbounded_width_per_dir_T": 3399,
+          "unbounded_saving_both_dirs_T": 5034,
+          "unbounded_peak_Q": 1188
+        },
+        {
+          "L": 12,
+          "a0": 7,
+          "nodes": 10,
+          "deg_H": 11,
+          "samples": 12,
+          "S_max_at_Q889": 3,
+          "budget_76_per_dir_T": 6728,
+          "node_prod_floor_Q889_per_dir_T": 3960,
+          "setup_margin_Q889_per_dir_T": 2768,
+          "fwd_only_setup_floor_per_dir_T": 3276,
+          "q889_floor_minus_budget_per_dir_T": 508,
+          "unbounded_width_per_dir_T": 4266,
+          "unbounded_saving_both_dirs_T": 4924,
+          "unbounded_peak_Q": 1260
+        }
+      ],
+      "carried_block2": {
+        "nodes_5_to_16": 12,
+        "gross_saving_per_dir_T": 1072,
+        "cached_setup_teardown_min_per_dir_T": 546,
+        "cached_hoist5_setup_per_dir_T": 630,
+        "cached_optimistic_saving_both_dirs_T": 1052,
+        "cached_extra_Q": 84,
+        "cached_peak_Q_forward": 960,
+        "cached_peak_Q_return_with_seam76": 973,
+        "recomputed_per_node_extra_both_dirs_T": 10960
+      },
+      "loop_interchange": {
+        "extra_Q_per_extra_node": 24,
+        "all_14_nodes_extra_Q": 336,
+        "return_a10_to_a16_free_Q": 12,
+        "tile_B2_margin_per_pair_T": -14,
+        "min_tile_B_to_break_even": 3,
+        "min_tile_extra_Q": 72
+      }
+    },
+    "assumptions": "Exact #76 S1 archived boundaries, fixed factor order, 864 live qubits at a=3..8 (carry=1 only at a=3; live carry at a>=4; 877 live on extract_return for a=10..16 due to seam76). Forward-only setup floors assume unbounded width and zero teardown cost.",
+    "missing": [
+      "Positive net T saving at Q <= 889",
+      "Whole-circuit integration, lowering, postpass, and official qualification"
+    ]
+  }
+}

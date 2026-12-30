@@ -1,0 +1,418 @@
+{
+  "ranked_public_hashes": 234,
+  "better_than_key13_default": 36,
+  "source": "https://www.kaggle.com/code/atakanaldemir/qcc-carry-paths-and-phase-budgets",
+  "full_reports": {
+    "key13": {
+      "scores": [
+        59869.162083135234,
+        59869.12582821175,
+        59869.14785445868
+      ],
+      "mean": 59869.14525526855
+    },
+    "2f35": {
+      "scores": [
+        58523.21511886439,
+        58523.21729834967
+      ],
+      "mean": 58523.21620860703
+    }
+  },
+  "recheck": {
+    "key13": {
+      "score": 59869.46057047444,
+      "num_qubits": 36,
+      "num_ops": 21966,
+      "reaction_depth": 1325,
+      "min_margin_units": 37825881,
+      "circuit_sha256": "27ff6f0e634fc544fa5d6c06cd45815756f70b02a00781f3ab9c1c85e8045737"
+    },
+    "2f35": {
+      "score": 58523.500561065994,
+      "num_qubits": 36,
+      "num_ops": 33245,
+      "reaction_depth": 2182,
+      "min_margin_units": 44650118,
+      "circuit_sha256": "2f3501ecf914d515b5139d9d0c55754ffa69bb3739bfe6f9d60229119a89dcf2"
+    },
+    "Q37": {
+      "score": 61116.123201509145,
+      "num_qubits": 37,
+      "num_ops": 21511,
+      "reaction_depth": 1302,
+      "min_margin_units": 37825881,
+      "circuit_sha256": "9ae8b86307b0eec97136bafc920e18164ea3ad713b2fb221147aa286b5acb35e"
+    }
+  },
+  "key13": {
+    "static": 1556,
+    "certain": 1335,
+    "expected": 1424.0,
+    "measurements": 1225,
+    "direct_t": 1.0,
+    "fine": 33.0,
+    "guarded": 221,
+    "by_type": {
+      "CCX": 1310.25,
+      "CSWAP": 84.0,
+      "CCZ": 29.75
+    },
+    "charge": 239.03152770202072,
+    "score": 59869.13499727274,
+    "sha256": "27ff6f0e634fc544fa5d6c06cd45815756f70b02a00781f3ab9c1c85e8045737",
+    "probabilities": {
+      "1/8": 10,
+      "1/4": 71,
+      "1/2": 140,
+      "1": 1335
+    }
+  },
+  "2f35": {
+    "static": 1539,
+    "certain": 1297,
+    "expected": 1386.59375,
+    "measurements": 1279,
+    "direct_t": 5.5,
+    "fine": 33.0,
+    "guarded": 247,
+    "by_type": {
+      "CCX": 1373.515625,
+      "CSWAP": 6.0,
+      "CCZ": 7.078125
+    },
+    "charge": 239.05100649976583,
+    "score": 58523.21123399157,
+    "sha256": "2f3501ecf914d515b5139d9d0c55754ffa69bb3739bfe6f9d60229119a89dcf2",
+    "probabilities": {
+      "0": 25,
+      "3/128": 1,
+      "3/64": 4,
+      "1/16": 2,
+      "3/32": 11,
+      "13/128": 1,
+      "1/8": 13,
+      "9/64": 1,
+      "3/16": 9,
+      "13/64": 2,
+      "1/4": 17,
+      "13/32": 15,
+      "1/2": 130,
+      "39/64": 1,
+      "3/4": 1,
+      "13/16": 7,
+      "15/16": 2,
+      "1": 1297
+    }
+  },
+  "expected_delta": 1345.923763281171,
+  "stage_estimates": {
+    "NORM": {
+      "public_intervals": [
+        [
+          0,
+          940
+        ],
+        [
+          32190,
+          33245
+        ]
+      ],
+      "ours": [
+        52.0,
+        42.75
+      ],
+      "public": [
+        46.0,
+        37.625
+      ],
+      "delta": 11.125
+    },
+    "ROOT_CENTRE": {
+      "public_intervals": [
+        [
+          940,
+          2000
+        ],
+        [
+          31200,
+          32190
+        ]
+      ],
+      "ours": [
+        44.0,
+        44.0
+      ],
+      "public": [
+        44.0,
+        44.0
+      ],
+      "delta": 0.0
+    },
+    "DIV1_FOLD": {
+      "public_intervals": [
+        [
+          2000,
+          5542
+        ],
+        [
+          26300,
+          31200
+        ]
+      ],
+      "ours": [
+        150.0,
+        181.5
+      ],
+      "public": [
+        150.0,
+        181.5
+      ],
+      "delta": 0.0
+    },
+    "DIV2": {
+      "public_intervals": [
+        [
+          5542,
+          8280
+        ],
+        [
+          23300,
+          26300
+        ]
+      ],
+      "ours": [
+        122.0,
+        121.0
+      ],
+      "public": [
+        121.0,
+        120.0
+      ],
+      "delta": 2.0
+    },
+    "HO": {
+      "public_intervals": [
+        [
+          8280,
+          9166
+        ],
+        [
+          20900,
+          23300
+        ]
+      ],
+      "ours": [
+        56.0,
+        63.0
+      ],
+      "public": [
+        56.0,
+        63.5
+      ],
+      "delta": -0.5
+    },
+    "MAIN": {
+      "public_intervals": [
+        [
+          9166,
+          11900
+        ],
+        [
+          13955,
+          20900
+        ]
+      ],
+      "ours": [
+        186.0,
+        229.25
+      ],
+      "public": [
+        185.0,
+        211.96875
+      ],
+      "delta": 18.28125
+    },
+    "END": {
+      "public_intervals": [
+        [
+          11900,
+          13955
+        ]
+      ],
+      "ours": [
+        132.5,
+        0
+      ],
+      "public": [
+        126.0
+      ],
+      "delta": 6.5
+    }
+  },
+  "windows": {
+    "key13": [
+      [
+        8880,
+        11411
+      ],
+      [
+        8184,
+        11423
+      ]
+    ],
+    "2f35": [
+      [
+        14612,
+        17086
+      ],
+      [
+        13982,
+        17095
+      ]
+    ]
+  },
+  "window_stats": {
+    "key13": [
+      {
+        "static": 156,
+        "certain": 96,
+        "expected": 123.0,
+        "measurements": 108,
+        "direct_t": 0.0,
+        "fine": 0.0,
+        "guarded": 60,
+        "by_type": {
+          "CCX": 108.0,
+          "CSWAP": 0.0,
+          "CCZ": 15.0
+        }
+      },
+      {
+        "static": 203,
+        "certain": 131,
+        "expected": 163.75,
+        "measurements": 140,
+        "direct_t": 0.0,
+        "fine": 0.0,
+        "guarded": 72,
+        "by_type": {
+          "CCX": 145.0,
+          "CSWAP": 0.0,
+          "CCZ": 18.75
+        }
+      }
+    ],
+    "2f35": [
+      {
+        "static": 132,
+        "certain": 96,
+        "expected": 114.0,
+        "measurements": 120,
+        "direct_t": 0.0,
+        "fine": 0.0,
+        "guarded": 36,
+        "by_type": {
+          "CCX": 114.0,
+          "CSWAP": 0.0,
+          "CCZ": 0.0
+        }
+      },
+      {
+        "static": 171,
+        "certain": 130,
+        "expected": 150.5,
+        "measurements": 153,
+        "direct_t": 0.0,
+        "fine": 0.0,
+        "guarded": 41,
+        "by_type": {
+          "CCX": 150.5,
+          "CSWAP": 0.0,
+          "CCZ": 0.0
+        }
+      }
+    ]
+  },
+  "fixed_measurement_probes": {
+    "0": {
+      "norm_difference_x": [
+        1,
+        2,
+        3
+      ],
+      "public_enter_main_q32_x": [
+        1,
+        15
+      ],
+      "public_end_q20_x": [
+        1,
+        15
+      ],
+      "same_folded_scale_bits": true,
+      "zero_wires_at_row_start": [
+        [
+          32,
+          33,
+          35
+        ],
+        [
+          32,
+          33,
+          34,
+          35
+        ]
+      ]
+    },
+    "1": {
+      "norm_difference_x": [
+        1,
+        2,
+        3
+      ],
+      "public_enter_main_q32_x": [
+        1,
+        15
+      ],
+      "public_end_q20_x": [
+        1,
+        15
+      ],
+      "same_folded_scale_bits": true,
+      "zero_wires_at_row_start": [
+        [
+          32,
+          33,
+          35
+        ],
+        [
+          32,
+          33,
+          34,
+          35
+        ]
+      ]
+    }
+  },
+  "q26_bound": {
+    "dimension": 8,
+    "displacements": 255,
+    "pairs": 510,
+    "min_products_for_separate_restoration": 4
+  },
+  "control37": {
+    "static": 1527,
+    "certain": 1335,
+    "expected": 1412.75,
+    "measurements": 1210,
+    "direct_t": 1.0,
+    "fine": 33.0,
+    "guarded": 192,
+    "by_type": {
+      "CCX": 1302.75,
+      "CSWAP": 84.0,
+      "CCZ": 26.0
+    }
+  },
+  "control37_expected": 61115.91652497476
+}

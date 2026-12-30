@@ -1,0 +1,405 @@
+{
+  "VERIFIED": {
+    "scope": "Exact finite-geometry proofs, algebraic constructions, counterexamples, and exact integer lower bounds over GF(2^12) (0x1053). No gate-level circuit synthesized or verified on 100k HMR shots.",
+    "section1_finite_geometry": {
+      "GF16_elements": [
+        0,
+        1,
+        70,
+        71,
+        1970,
+        1971,
+        2036,
+        2037,
+        2876,
+        2877,
+        2938,
+        2939,
+        3214,
+        3215,
+        3272,
+        3273
+      ],
+      "GF16_basis": [
+        1,
+        70,
+        1970,
+        2876
+      ],
+      "GF16_dual_gamma": [
+        3273,
+        1971,
+        71,
+        1
+      ],
+      "GF16_to_bin_idx": {
+        "0": 0,
+        "1": 1,
+        "70": 2,
+        "71": 3,
+        "1970": 4,
+        "1971": 5,
+        "2036": 6,
+        "2037": 7,
+        "2876": 8,
+        "2877": 9,
+        "2938": 10,
+        "2939": 11,
+        "3214": 12,
+        "3215": 13,
+        "3272": 14,
+        "3273": 15
+      },
+      "W8_tr_bin0_size": 255,
+      "W8_tr_other_bin_size": 256,
+      "zero_T_basis_change_rank": 12,
+      "kneser_product_dim_V8": 12,
+      "kneser_product_dim_W8_tr": 12,
+      "kneser_product_dim_V7": 12,
+      "kneser_random_dim8_checked": 200,
+      "kneser_random_dim7_checked": 200,
+      "kneser_product_dim_GF64": 6,
+      "kneser_product_dim_GF16": 4,
+      "min_R6_to_R11_nonzero_terms_all_4095_1bit_functionals": 6
+    },
+    "section2_positive_constructions": {
+      "B_k_locator_free_cases_verified": 87,
+      "B_k_total_bin_checks": 1392,
+      "B3_failure_counterexamples": {
+        "k=4_generic_all_B0": {
+          "distinct_det_B3_values": 16,
+          "mismatched_bins_out_of_16": 1,
+          "true_occupied_bin_count": 1,
+          "empty_bin_detection_failed": true
+        },
+        "k=4_lagrange": {
+          "distinct_det_B3_values": 16,
+          "mismatched_bins_out_of_16": 3,
+          "true_occupied_bin_count": 3,
+          "empty_bin_detection_failed": true
+        },
+        "k=35_lagrange": {
+          "distinct_det_B3_values": 1,
+          "mismatched_bins_out_of_16": 8,
+          "true_occupied_bin_count": 8,
+          "empty_bin_detection_failed": true
+        }
+      },
+      "chi_h_and_idempotent_cases_verified": 91,
+      "singleton_bin_1ratio_extractions_verified": 20,
+      "pair_bin_E2_moment_extractions_verified": 21,
+      "schur_tail_erasure_k33_verified": 25,
+      "hankel_pencil_k35_deg1_and_k34_deg3_verified": true
+    },
+    "section3_counterexamples_and_degree_bounds": {
+      "equal_amp_bin0_sum": 0,
+      "lagrange_B0_k35_zero_prefix_len": 34,
+      "lagrange_34_B0_zero_prefix_len": 33,
+      "scaling_translate_degree_bounds": {
+        "numeric_B0_k=35": {
+          "bin_size": 255,
+          "Z_covered_zeros": 4061,
+          "max_t_degree_of_S_on_Lagrange_slice": 35,
+          "min_F_poly_or_matrix_degree": 117,
+          "witness_U_first5": [
+            256,
+            332,
+            3769,
+            4085,
+            3829
+          ]
+        },
+        "numeric_B0_k=34": {
+          "bin_size": 255,
+          "Z_covered_zeros": 4045,
+          "max_t_degree_of_S_on_Lagrange_slice": 36,
+          "min_F_poly_or_matrix_degree": 113,
+          "witness_U_first5": [
+            256,
+            332,
+            3769,
+            4085,
+            3829
+          ]
+        },
+        "numeric_B1_k=35": {
+          "bin_size": 256,
+          "Z_covered_zeros": 4022,
+          "max_t_degree_of_S_on_Lagrange_slice": 35,
+          "min_F_poly_or_matrix_degree": 115,
+          "witness_U_first5": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        },
+        "numeric_B1_k=34": {
+          "bin_size": 256,
+          "Z_covered_zeros": 4004,
+          "max_t_degree_of_S_on_Lagrange_slice": 36,
+          "min_F_poly_or_matrix_degree": 112,
+          "witness_U_first5": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        },
+        "trace_B0_k=35": {
+          "bin_size": 255,
+          "Z_covered_zeros": 4080,
+          "max_t_degree_of_S_on_Lagrange_slice": 35,
+          "min_F_poly_or_matrix_degree": 117,
+          "witness_U_first5": [
+            1,
+            2,
+            1171,
+            1289,
+            277
+          ]
+        },
+        "trace_B0_k=34": {
+          "bin_size": 255,
+          "Z_covered_zeros": 4080,
+          "max_t_degree_of_S_on_Lagrange_slice": 36,
+          "min_F_poly_or_matrix_degree": 114,
+          "witness_U_first5": [
+            1,
+            2,
+            1171,
+            1289,
+            277
+          ]
+        },
+        "trace_B1_k=35": {
+          "bin_size": 256,
+          "Z_covered_zeros": 4076,
+          "max_t_degree_of_S_on_Lagrange_slice": 35,
+          "min_F_poly_or_matrix_degree": 117,
+          "witness_U_first5": [
+            2,
+            3942,
+            4074,
+            2383,
+            3940
+          ]
+        },
+        "trace_B1_k=34": {
+          "bin_size": 256,
+          "Z_covered_zeros": 4074,
+          "max_t_degree_of_S_on_Lagrange_slice": 36,
+          "min_F_poly_or_matrix_degree": 114,
+          "witness_U_first5": [
+            2,
+            3942,
+            4074,
+            2383,
+            3940
+          ]
+        },
+        "trace_B0_reverse_vanish_k=35": {
+          "Z_nonempty_count": 720,
+          "empty_zeros_count": 3375,
+          "min_F_poly_or_matrix_degree": 97
+        }
+      }
+    },
+    "section4_generalized_filters": {
+      "b=2": {
+        "c_max": 23,
+        "global_min_selector_bits_over_all_nonconstant_folding": 186,
+        "arg_min_c": 1,
+        "sample_c": {
+          "1": {
+            "dead_d": 66,
+            "frob_span_D": 16,
+            "amp_kernel_h": 15,
+            "minimum_selector_bits": 186
+          },
+          "2": {
+            "dead_d": 63,
+            "frob_span_D": 8,
+            "amp_kernel_h": 7,
+            "minimum_selector_bits": 195
+          },
+          "3": {
+            "dead_d": 60,
+            "frob_span_D": 4,
+            "amp_kernel_h": 3,
+            "minimum_selector_bits": 201
+          },
+          "23": {
+            "dead_d": 0,
+            "frob_span_D": 1,
+            "amp_kernel_h": 0,
+            "minimum_selector_bits": 240
+          }
+        }
+      },
+      "b=3": {
+        "c_max": 13,
+        "global_min_selector_bits_over_all_nonconstant_folding": 185,
+        "arg_min_c": 1,
+        "sample_c": {
+          "1": {
+            "dead_d": 64,
+            "frob_span_D": 8,
+            "amp_kernel_h": 7,
+            "minimum_selector_bits": 185
+          },
+          "2": {
+            "dead_d": 59,
+            "frob_span_D": 4,
+            "amp_kernel_h": 3,
+            "minimum_selector_bits": 192
+          },
+          "3": {
+            "dead_d": 54,
+            "frob_span_D": 4,
+            "amp_kernel_h": 3,
+            "minimum_selector_bits": 195
+          },
+          "13": {
+            "dead_d": 4,
+            "frob_span_D": 1,
+            "amp_kernel_h": 0,
+            "minimum_selector_bits": 238
+          }
+        }
+      },
+      "b=4": {
+        "c_max": 9,
+        "global_min_selector_bits_over_all_nonconstant_folding": 177,
+        "arg_min_c": 1,
+        "sample_c": {
+          "1": {
+            "dead_d": 62,
+            "frob_span_D": 8,
+            "amp_kernel_h": 7,
+            "minimum_selector_bits": 177
+          },
+          "2": {
+            "dead_d": 55,
+            "frob_span_D": 4,
+            "amp_kernel_h": 3,
+            "minimum_selector_bits": 185
+          },
+          "3": {
+            "dead_d": 48,
+            "frob_span_D": 2,
+            "amp_kernel_h": 1,
+            "minimum_selector_bits": 193
+          },
+          "9": {
+            "dead_d": 6,
+            "frob_span_D": 1,
+            "amp_kernel_h": 0,
+            "minimum_selector_bits": 232
+          }
+        }
+      }
+    },
+    "section5_walsh_fourier_bounds": {
+      "lambda_3839": {
+        "z_max": 69,
+        "float_approx": 1.1975093571296266e-62
+      },
+      "lambda_3840": {
+        "z_max": 69,
+        "float_approx": 1.1869469842582349e-62
+      },
+      "lambda_4093": {
+        "z_max": 69,
+        "float_approx": 1.3524481722669552e-63
+      },
+      "canonical_numeric_astra_cross_check": {
+        "Q877_c37": {
+          "c_bits": 37,
+          "d_adaptive": 208,
+          "d_two_groups": 376,
+          "d_nonadaptive": 413,
+          "t_min_nonadaptive": 183
+        },
+        "Q876_c36": {
+          "c_bits": 36,
+          "d_adaptive": 209,
+          "d_two_groups": 379,
+          "d_nonadaptive": 415,
+          "t_min_nonadaptive": 184
+        }
+      },
+      "bin16_relaxed": {
+        "Q877_c37": {
+          "c_bits": 37,
+          "d_adaptive": 208,
+          "d_two_groups": 376,
+          "d_nonadaptive": 413,
+          "t_min_nonadaptive": 183
+        },
+        "Q876_c36": {
+          "c_bits": 36,
+          "d_adaptive": 209,
+          "d_two_groups": 379,
+          "d_nonadaptive": 415,
+          "t_min_nonadaptive": 184
+        }
+      },
+      "order_free_any_pair": {
+        "Q877_c37": {
+          "c_bits": 37,
+          "d_adaptive": 209,
+          "d_two_groups": 370,
+          "d_nonadaptive": 407,
+          "t_min_nonadaptive": 180
+        },
+        "Q876_c36": {
+          "c_bits": 36,
+          "d_adaptive": 211,
+          "d_two_groups": 374,
+          "d_nonadaptive": 410,
+          "t_min_nonadaptive": 181
+        }
+      }
+    },
+    "section6_affine_width_888_and_occupancy": {
+      "affine_dimension_S_plus_two_pairs_bin16": 888,
+      "affine_dimension_DN_plus_two_pairs_bin16": 888,
+      "wk2_102400_sample_k35_fraction": 0.02751953125,
+      "wk2_102400_sample_k34_fraction": 0.0928125,
+      "wk2_102400_sample_k_le33_fraction": 0.87966796875,
+      "exact_k35_first_occupied_bin_count_prob": {
+        "m=1": 0.269958,
+        "m=2": 0.308582,
+        "m=3": 0.227426,
+        "m>=4": 0.194034
+      },
+      "exact_k35_bin0_count_prob": {
+        "0": 0.10435,
+        "1": 0.244698,
+        "2": 0.277543,
+        "3": 0.202837,
+        "4": 0.107356,
+        "ge4": 0.170572
+      }
+    },
+    "elapsed_s": 50.015
+  },
+  "PROJECTED": {
+    "R0": 1.1912604648115832,
+    "partial_T_Q876": 112357,
+    "missing_budget_Q876": 204879.432078,
+    "missing_budget_Q889": 195669.263129,
+    "diagnostic_E35_E34_share_ex_updates_both_ways": 12804.964505,
+    "diagnostic_E35_E34_share_inc_updates_both_ways": 22020.964505,
+    "Tr12_4_V_only_R6_R7_R8_mul12_one_way": 427,
+    "Tr12_4_V_only_T_both_ways": 35868,
+    "Tr12_4_4bit_bin_idempotent_mul12_one_way_excluding_D_and_intrabin": 1388,
+    "Tr12_4_4bit_bin_idempotent_T_both_ways_excluding_D_and_intrabin": 116592,
+    "Tr12_4_min_width_Q_with_active_operator": 1260,
+    "budget_290B_at_Q1260": 153338.14,
+    "build_approved": false
+  }
+}

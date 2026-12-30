@@ -1,0 +1,123 @@
+{
+  "discovery_id": "D-CHEM-0041",
+  "title": "Stiff SHL320 angles resist all one- and two-split local changes at fixed weights",
+  "source_run": "chem_astra_gpu102_doorB_nonshl_quant_r9_and_b95",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "component": "quantizer",
+  "hypothesis": "The extra cost of SHL320 can be recovered by revisiting early stiff angles with one or two integer word changes and alternating block refits.",
+  "mechanism": "Evaluate low-rank residual changes on the exact signed chart. Use a spectral lower bound for pair moves touching the 50000 stiffest positions and compare reopened sweeps against a matched 50-cycle W-only control.",
+  "requires": [
+    "Cold R9 solver state",
+    "SHL320 grid f1e85a2b7dd843fe31866328e135981f99915d28e6990889b00140453e9ce7ec",
+    "Unmodified raw FCIDUMP evaluator"
+  ],
+  "provides": [
+    "Exact conditional rank-C solver",
+    "Sign-safe discrete coordinate sweeps",
+    "Fixed-W sensitivity screens",
+    "Raw integer-table replay"
+  ],
+  "incompatible_with": [
+    "Treating a one-row screen as a global impossibility proof",
+    "Attributing W-only recovery to discrete word changes"
+  ],
+  "relaxes_assumptions": [
+    "Permanent freezing of early words",
+    "Unchanging W across passes"
+  ],
+  "resource_delta": {
+    "score": null,
+    "ccx": null,
+    "qubits": null,
+    "chemistry_pass": false,
+    "word_gain_mHa": 0.00332883906503767,
+    "word_gain_mHa2": 0.1471744097900114,
+    "word_fraction_of_total_squared_gain": 0.0195929681683226,
+    "matched_cycles": 50,
+    "deficit_to_20_mHa2": 88.60017098751973,
+    "deficit_to_19_7_mHa2": 100.51017098751976
+  },
+  "assumptions": [
+    "The initial and refitted W are held separately fixed for the pair screens.",
+    "The stiffness order is computed from the current carrier and split amplitude.",
+    "FP64 eigensolver and sign-safe tree tolerances are numerical."
+  ],
+  "evidence": {
+    "report": "RESULTS.md",
+    "audit": "698eb6758fd47fe122b6566be97e4fa9a8747107b426d5fbc95d6bc642e295fa",
+    "data": "234b25421bac250ace86c1a4398a02174c7576dab52d330e69f91b0fcea619d5",
+    "screens": [
+      {
+        "source": "inputs/shl9.npz",
+        "sha256": "f1e85a2b7dd843fe31866328e135981f99915d28e6990889b00140453e9ce7ec",
+        "stiffest": 50000,
+        "min_stiffness": 1.8647276696338248e-06,
+        "spectral_lower": -0.0017671024989346909,
+        "stiffest_improving_rank": null,
+        "min_bound_mHa2": 0.002761685201993126,
+        "min_top30000_bound_mHa2": 0.09138017048161957,
+        "trials": 40713952,
+        "rows_with_stiff_words": 1143,
+        "eliminated": 40713952,
+        "evaluated": 0,
+        "improving": 0,
+        "top": [],
+        "extra_direct_samples": 3429,
+        "max_chart_error": 8.881784197001252e-16,
+        "min_sample_slack": 0.0,
+        "threshold": 1e-16
+      },
+      {
+        "source": "runs/SHL_match/table.npz",
+        "sha256": "c831d556532a5963aa356a96d3b787120ebe2842034a177450d6a381c2001d24",
+        "stiffest": 50000,
+        "min_stiffness": 1.8644824739681158e-06,
+        "spectral_lower": -0.0017437324753455095,
+        "stiffest_improving_rank": null,
+        "min_bound_mHa2": 0.0030023630166369896,
+        "min_top30000_bound_mHa2": 0.09899155615079532,
+        "trials": 40714640,
+        "rows_with_stiff_words": 1143,
+        "eliminated": 40714640,
+        "evaluated": 0,
+        "improving": 0,
+        "top": [],
+        "extra_direct_samples": 3429,
+        "max_chart_error": 8.604228440844963e-16,
+        "min_sample_slack": 0.0,
+        "threshold": 1e-16
+      }
+    ],
+    "best_r9_e2_mHa": 22.10430209229687,
+    "B95": null,
+    "resources": {
+      "start_MiB": 0,
+      "end_MiB": null,
+      "peak_sampled_MiB": 969,
+      "peak_allocator_MiB": 722.0,
+      "peak_working_set_MiB": 884.0078125,
+      "external_occupied_samples": 140,
+      "overlap_during_STE": true,
+      "external_hold_observed_MiB": 246,
+      "own_processes_only": true
+    }
+  },
+  "counterexamples": [
+    "Lowering the continuous error does not guarantee a lower discrete endpoint.",
+    "Some soft angle changes still lower the loss."
+  ],
+  "implementation_patch": [
+    "refit102.py",
+    "polish102.py",
+    "polishcpu102.py",
+    "screen102.py",
+    "pairs102.py",
+    "audit102.py"
+  ],
+  "reproduction_command": "pwsh -NoProfile -File ./verify102.ps1",
+  "unresolved_questions": [
+    "Can proposals that change the local W block jointly with multiple rows bypass the fixed-weight barriers?",
+    "Can an alternative cold factorization produce a more favorable discrete basin?"
+  ]
+}

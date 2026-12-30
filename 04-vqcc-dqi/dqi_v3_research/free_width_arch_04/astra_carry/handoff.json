@@ -1,0 +1,129 @@
+{
+  "track": "astra_carry",
+  "input": "After high1: d1, d0, H[2:6], T, occupied suffix, c. At m18 d0[0]=1 when enabled.",
+  "output": "Before pivot3: d2, d1, B, Y, unchanged suffix and c. Reverse restores the physical input. Disabled lanes identity.",
+  "compatible_with": [
+    "reciprocal gauge d,q,e",
+    "same left subtree only as one replacement including pivot2 and high2"
+  ],
+  "forward_T": 12816,
+  "return_T": 12816,
+  "peak_Q": 889,
+  "HMR": {
+    "sign_lane_pairs": 583833792,
+    "forward": 2832,
+    "reverse": 2832
+  },
+  "scope": "Sum of two measured local windows, run sequentially. Not an isolated right-boundary transfer.",
+  "verified": {
+    "rows_per_site": 103078,
+    "sites": {
+      "18": {
+        "active": 102492,
+        "local_each_T": 6009,
+        "Y_sha256": "f6cb76f646f1583235bee4aace4bed167ff457be23282d6f33612d8b14c4b92f"
+      },
+      "28": {
+        "active": 64863,
+        "local_each_T": 6807,
+        "Y_sha256": "7a81c57b2c8e031fb07e69f6620b72bf9b3b2fe94556b4daefadfb8872c19dc8"
+      }
+    }
+  },
+  "projected": {
+    "ledger_T": {
+      "18": {
+        "old_first": 963,
+        "old_second": 696,
+        "unchanged_pivot_and_high": 1227,
+        "replaced_baseline_each": 2886,
+        "circuit_each": 6009,
+        "incremental_each": 3123
+      },
+      "28": {
+        "old_first": 1380,
+        "old_second": 696,
+        "unchanged_pivot_and_high": 1647,
+        "replaced_baseline_each": 3723,
+        "circuit_each": 6807,
+        "incremental_each": 3084
+      }
+    },
+    "base_without_transfers_T": 85962,
+    "incremental_both_T": 12414,
+    "room_both_T": 4898.054258915654,
+    "gap_T": 7515.945741084346,
+    "model_replacement_T": 98376,
+    "model_B": 307.07609878058247,
+    "idealized_separate_forward": {
+      "18": [
+        16,
+        3,
+        3,
+        3,
+        3
+      ],
+      "28": [
+        18,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "idealized_separate_reverse": {
+      "18": [
+        16,
+        3,
+        4,
+        3,
+        4
+      ],
+      "28": [
+        18,
+        3,
+        4,
+        3,
+        4
+      ]
+    },
+    "ideal_order": [
+      "first enlargement",
+      "old U injection",
+      "f2 middle product",
+      "old Z injection",
+      "f3 middle product"
+    ],
+    "rank_products_forward": 58,
+    "rank_products_reverse": 62,
+    "rank_both_T": 5040,
+    "rank_gap_T": 141.94574108434608,
+    "rank_model_B": 300.13363881539294,
+    "symmetric_counterfactual_T": 4872,
+    "symmetric_counterfactual_room_T": 26.054258915653918,
+    "original_first_extension_each_T": 1716,
+    "with_original_first_and_only_six_three_product_blocks_both_T": 4944,
+    "plain_cascade_incremental_both_T": 8952,
+    "ideal_scope": "Unimplemented rank tariffs. Simultaneous values, masks, erasure and field inverses granted. No claim of a bound on general circuits.",
+    "complete_Q": null,
+    "charged_T": null,
+    "HMR": null,
+    "new_score": null,
+    "missing": [
+      "coherent production and cleanup of the supplied flag",
+      "other branches, gaps and alignment",
+      "remaining long transfers and omitted stages in the global model",
+      "original high coefficients unavailable beyond the fixture, two consistent completions checked"
+    ],
+    "net_saving": null,
+    "build": false
+  },
+  "missing": [
+    "coherent production and cleanup of the supplied flag",
+    "other branches, gaps and alignment",
+    "remaining long transfers and omitted stages in the global model",
+    "original high coefficients unavailable beyond the fixture, two consistent completions checked"
+  ],
+  "net_saving": null,
+  "build": false
+}

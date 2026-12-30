@@ -1,0 +1,211 @@
+{
+  "VERIFIED": {
+    "scope": "Council 7 neon_tower: Complete in-place reversible gate circuits for m=2, m=3, embedded m=2 dense pass, full 35-slot h6<->leaves<->h9, and full end-to-end h6->leaves->phase16->leaves->h6. Excludes H and h0->h6.",
+    "tower_params": {
+      "alpha": 937,
+      "beta": 70,
+      "gamma": 12,
+      "delta8": 1,
+      "c_beta": 1,
+      "gf64_mul_rank": 15
+    },
+    "reference_hashes": {
+      "sha_h6": "0437e5fdd1f9c1eccca3b4b6a056ba16f4fa252c4bb49a2e1c908210edcd01e8",
+      "sha_h9": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599",
+      "sha_pairs": "cd32bdbe1942e1e9824fbd910f07bfe46e2b7ca79619f171899d5975e8ee36e6"
+    },
+    "suite1_m2": {
+      "standalone": {
+        "fast_43anc": {
+          "T_forward": 168,
+          "T_inverse": 162,
+          "ancillas_forward": 43,
+          "ancillas_inverse": 43,
+          "Q_at_840_boundary": 883,
+          "HMR_forward": 59,
+          "HMR_inverse": 59,
+          "ledger_fwd": "9b7d8444133f1fabf4035214da482db3d3a4e198fa4f59d1579b5bfa42c11876",
+          "ledger_inv": "ecd41ef35a68811d175684936845904432ac939692787bd4e7c2d23a92886ad2"
+        },
+        "compact_34anc": {
+          "T_forward": 174,
+          "T_inverse": 168,
+          "ancillas_forward": 34,
+          "ancillas_inverse": 34,
+          "Q_at_840_boundary": 874,
+          "HMR_forward": 62,
+          "HMR_inverse": 62,
+          "ledger_fwd": "2cbe43e21372acff5f021d98c2bf78686ad47117d36fde2da07f6f2b64602f22",
+          "ledger_inv": "be86772c68533399c51c9ba24edc6436456258148642a46fcd20c1989534a534"
+        }
+      },
+      "exhaustive_pairs": 2017,
+      "exhaustive_cases": 6049,
+      "real_r6_m2_groups": 485026,
+      "dense35_pass": {
+        "T_forward": 7976,
+        "T_inverse": 7772,
+        "Q_forward": 869,
+        "Q_inverse": 869,
+        "HMR_forward": 4306,
+        "HMR_inverse": 4306,
+        "ledger_fwd": "afd9331bd14e28cb568fb879fdf500d117da9f70c0501d15ce50d0d2ed5123ce",
+        "ledger_inv": "d7a2f7fa6423fc73b67c563afc03738b884835c0375e82f1fa41e84d961fa6e4",
+        "segments_fwd": {
+          "pack16_same": 1031,
+          "m2_34_windows": 5948,
+          "unpack16_same": 997
+        },
+        "segments_inv": {
+          "pack16_same": 1031,
+          "m2_34_windows": 5744,
+          "unpack16_same": 997
+        },
+        "rows_verified": 116993
+      }
+    },
+    "suite2_m3": {
+      "standalone": {
+        "fast_51anc": {
+          "T_forward": 665,
+          "T_inverse": 646,
+          "ancillas_forward": 51,
+          "ancillas_inverse": 51,
+          "Q_at_840_boundary": 891,
+          "HMR_forward": 231,
+          "HMR_inverse": 223,
+          "ledger_fwd": "6eb35f9b5994416c8d71ac60d29a705f287aed072c2b41f9d2507dca42fadd3d",
+          "ledger_inv": "bcfa4d905ce17f794070e042bb377772b6fcaf46d93b6f44f2d307ef10d7ef7d"
+        },
+        "compact_36anc": {
+          "T_forward": 698,
+          "T_inverse": 682,
+          "ancillas_forward": 36,
+          "ancillas_inverse": 36,
+          "Q_at_840_boundary": 876,
+          "HMR_forward": 249,
+          "HMR_inverse": 241,
+          "ledger_fwd": "7d45f0cb5260ee337bd41471afd6d39aaa04737dc98307e6632c271829419cc0",
+          "ledger_inv": "38892b19e9a0e3e9b79f53b1d8d08ed88688bad5776dd5561d25c5bfaf0be7bf"
+        }
+      },
+      "adversarial_cases": 134,
+      "exhaustive_triples": 41728,
+      "real_r6_m3_groups": 90542
+    },
+    "suite3_full35": {
+      "rows_verified": 116993,
+      "weighted": 102400,
+      "directed": 14593,
+      "h6_to_leaves": {
+        "T_forward": 125714,
+        "T_inverse": 125714,
+        "Q_forward": 869,
+        "Q_inverse": 869,
+        "HMR_forward": 57325,
+        "HMR_inverse": 57325,
+        "HMR_lanes_weighted_both": 11740160000,
+        "ops_forward": {
+          "CX": 697546,
+          "X": 105167,
+          "CCX": 125714,
+          "HMR": 57325,
+          "CZ_IF": 139758,
+          "Z_IF": 8330
+        },
+        "ops_inverse": {
+          "CX": 697546,
+          "X": 105167,
+          "CCX": 125714,
+          "HMR": 57325,
+          "CZ_IF": 139758,
+          "Z_IF": 8330
+        },
+        "segments_forward": {
+          "pack16_same": {
+            "T": 1031,
+            "HMR": 1032
+          },
+          "locator_h6_to_leaves": {
+            "T": 60089,
+            "HMR": 32685
+          },
+          "mono64": {
+            "T": 21981,
+            "HMR": 4131
+          },
+          "newton64": {
+            "T": 41616,
+            "HMR": 18411
+          },
+          "unpack16_same": {
+            "T": 997,
+            "HMR": 1066
+          }
+        },
+        "segments_inverse": {
+          "pack16_same": {
+            "T": 1031,
+            "HMR": 1032
+          },
+          "newton64": {
+            "T": 41616,
+            "HMR": 18411
+          },
+          "mono64": {
+            "T": 21981,
+            "HMR": 4131
+          },
+          "locator_leaves_to_h6": {
+            "T": 60089,
+            "HMR": 32685
+          },
+          "unpack16_same": {
+            "T": 997,
+            "HMR": 1066
+          }
+        },
+        "ledger_fwd": "c9e817bb632dca4a2f9592b844d8c78b47208e2e7ac71d2c624cc44de0daafe2",
+        "ledger_inv": "38083c090796477dc407eedcd999d945b50d856da579096caeaf0a04c9b3b11a"
+      },
+      "h6_to_h9_composed": {
+        "roll_T_each": 22222,
+        "T_forward": 147936,
+        "T_inverse": 147936,
+        "peak_Q": 876
+      }
+    },
+    "suite4_phase_e2e": {
+      "weighted": 102400,
+      "directed": 40,
+      "negative_phase_shots": 51168,
+      "sha_common": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+      "ledger": {
+        "T_total": 272365,
+        "T_down": 125714,
+        "T_up": 125714,
+        "T_pack_both": 1722,
+        "T_phase": 19215,
+        "peak_Q": 876,
+        "HMR_per_shot": 135077,
+        "down_sha256": "c9e817bb632dca4a2f9592b844d8c78b47208e2e7ac71d2c624cc44de0daafe2",
+        "up_sha256": "38083c090796477dc407eedcd999d945b50d856da579096caeaf0a04c9b3b11a"
+      },
+      "HMR_coefficients_weighted": 13831884800,
+      "phase_errors": 0,
+      "value_errors": 0,
+      "restoration_errors": 0,
+      "unpaid_HMR": 0
+    },
+    "suite5_h_witnesses": {
+      "pi9_separates_512_prefixes": true,
+      "pi9_linear_in_S_up_to_j": 8,
+      "pi9_fails_linear_at_j": 9,
+      "pi6_linear_in_S_up_to_j": 1,
+      "pi6_fails_linear_at_j": 2,
+      "gf16_subfield_verified": true
+    },
+    "elapsed_s": 316.426,
+    "peak_RSS_bytes": 197545984
+  }
+}

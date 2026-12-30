@@ -1,0 +1,55 @@
+{
+  "schema": "free_width_arch_28/neon_places/handoff/1",
+  "build": false,
+  "net_saving": null,
+  "new_score": null,
+  "full_T": null,
+  "full_Q": null,
+  "verdict": "CONDITIONAL_YES_WITH_5_SOURCE_RETARGETS",
+  "extra_13_qubits_identity": "carry[12:] (12 Q) + Tail.gauge_prefix flag (1 Q)",
+  "extra_13_qubits_removable": true,
+  "s3_fits_exact_876Q_same_algebra": true,
+  "s3_fits_exact_876Q_unmodified_source": false,
+  "unmodified_E852_behavior": "Hard-crashes at leaf_schedule.py:12 (assert==865); with assert removed, overflows to 886 Q (-384 T) via hardcoded 889 dispatches in stack_core.py, inverse20.py, return_pass.py.",
+  "s3_min_peak_Q_same_algebra": 876,
+  "unresolved_signs_before_scan": 2484,
+  "unresolved_signs_before_scan_commute_with_chien": true,
+  "unresolved_signs_after_return": 0,
+  "s3_static_T_at_876Q_with_jet": {
+    "converter": 41921,
+    "chien": 44286,
+    "converter_return": 47038,
+    "total": 133245
+  },
+  "s3_static_T_at_876Q_without_jet": {
+    "converter": 42194,
+    "chien": 44286,
+    "converter_return": 47038,
+    "total": 133518
+  },
+  "postpass_s3_delta_T": {
+    "converter": -273,
+    "chien": 0,
+    "converter_return": 0,
+    "source": "apply_jet.py / jet_macros.joint (7 cells * 39 T)"
+  },
+  "converter_return_analytical_charged_T": 47005.74996232947,
+  "s3_chien_charged_T_at_876Q_ref": 132891.7903692305,
+  "s3_chien_charged_T_at_877Q_lift64_ref": 132843.7903692305,
+  "s3_chien_charged_T_at_886Q_wide_ref": 132507.79040499328,
+  "upstream_plus_adapter_room_285B_at_876Q_T": 178875,
+  "upstream_plus_adapter_room_285B_at_880Q_T": 176095,
+  "required_retarget_sites": [
+    "leaf_schedule.py:12,46,56 (assert==865 -> entry E)",
+    "stack_core.py:18,140,146,150 (WIDTH=876, relax assert>=889, +13<=WIDTH for 877..880 Q)",
+    "inverse20.py:59 (literal 889 -> WIDTH)",
+    "return_pass.py:37 (literal 889 -> WIDTH or force_tight=True)",
+    "final_cells_fused0 (inline jet_macros.joint for i=1..7 to preserve -273 T without KMB apply_jet.py)"
+  ],
+  "requires_later_execution": [
+    "Physical value and phase simulation of the retargeted 876-Q S3+Chien circuit on >=100k real w_k^2 inputs in the reversed z=1/x orientation with the R28 squarefree-padded (H_h F, H_h P*) and (H_h F, H_h A*) inputs (owned by chair).",
+    "Empirical measurement of inherited #76 S3 regular-path singularities (16 unguarded GF(2^24) pivot divisions s3_div1_i/s3_div2_i) under reversed orientation and the R28 squarefree padding family across official/native shot counts.",
+    "Realized finite-sample charged T of Chien (dependent on final lowered KMB SHA-256 draw) and converter_return under the new circuit digest, plus classical bit-index ceiling check (highest_index < 699,050).",
+    "Full upstream integration (raw moments -> D*,N* -> R28 adapter -> S3 -> Chien -> return) at global Q<=876 or Q<=880, verifying total T, zero errors, and whether any S3-side postpass (retain/andmerge/rankmerge/cache11) extracts additional savings without exceeding width cap."
+  ]
+}

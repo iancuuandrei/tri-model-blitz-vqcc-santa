@@ -1,0 +1,2122 @@
+{
+  "VERIFIED": {
+    "spdx": "Apache-2.0",
+    "owner": "neon_transport",
+    "script_sha256": "7e99fd0a58bd50248e79351407b115734255957208e8d67ede95796a48420ffb",
+    "scope": "Direct Galois-pair Q(x+1)=Q(x) + zero-CCX multi-term HMR callable drop-in replacement `common_ext` (anc_cap=26/39/48), plus Covariant Parity Routing (rho_m = noflip[m+1], 0 extra persistent qubits). Verified on standalone unit tests (all clocks m=2..17, direct & transposed, self-inverse), 3325 directed exceptional columns (all clocks m=17..3, mult 1..8, bad+stop, Q|B), all 8 previously failing benchmark supports (2768 full-GF(2)-basis rows), and all 103078 actual public VQCC DQI benchmark inputs.",
+    "callable_replacement": {
+      "module": "check.py",
+      "function": "common_ext",
+      "signature": "common_ext(s, m, b_slot, c_slot, f_slot, bad_bit, u, trans, *, anc_cap=39, ledger=None)",
+      "default_anc_cap": 39,
+      "supported_anc_caps": [
+        26,
+        39,
+        48
+      ],
+      "secondary_covariant_solver": "solve_gates_covariant"
+    },
+    "algebraic_obstructions": {
+      "unmasked_overflow": {
+        "clock": 16,
+        "r": 1,
+        "bezout_corrupted": true,
+        "bezout_diff_entries": 196,
+        "equation_residual_nonzero": true,
+        "equation_residual_deg": 27
+      },
+      "skew_bilinear_elimination": {
+        "char2_cancellation_holds": true,
+        "alpha_vanishes_on_regular_Q_div_B": true,
+        "alpha_vanishes_on_all_bad_clocks": true,
+        "min_skew_mults_per_clock_formula": ">= 3m (alpha*F len 2m-1 + gamma*b len m+1+r) vs 2m direct"
+      },
+      "dimension_and_jaja_bounds": {
+        "min_masked_c_slot_words_per_pass": 64,
+        "min_c_slot_mask_CCX_per_pass": 768,
+        "base_single_row_rank_per_pass": 151,
+        "standalone_payload_min_rank_per_pass": 215,
+        "standalone_payload_extra_M_per_pass": 64,
+        "joint_two_row_rank_per_pass": 302,
+        "reason_joint_equals_2x_base": "bad=1 has alpha=0 so all m denom mults are idle while P_hi needs <= m mults"
+      },
+      "packing_and_dirty_ancilla_obstructions": {
+        "tape_zero_parking_m16_CCX": 24,
+        "direct_mask_m16_CCX": 14,
+        "tape_zero_slots_data_dependent_for_m_le_15": true,
+        "low_end_rail_shift_misaligns_Q_power_with_f_slot": true,
+        "dirty_spectator_bilinearity_doubles_xorprod": true
+      }
+    },
+    "neon_regular_common_ext_breakdown": {
+      "base_pass_T": 12684,
+      "pass_T": 19652,
+      "dir_T": 39304,
+      "both_T": 78608,
+      "peak_local_anc": 39,
+      "denom_mult_M": 163,
+      "denom_mult_T": 6846,
+      "denom_mult_overhead_M": 12,
+      "denom_mult_overhead_T": 504,
+      "payload_mult_M": 263,
+      "payload_mult_T": 11046,
+      "payload_mult_overhead_M": 112,
+      "payload_mult_overhead_T": 4704,
+      "c_slot_mask_and_T": 894,
+      "p_hi_mask_and_T": 866,
+      "pure_payload_overhead_T": 5570,
+      "pure_denom_overhead_T": 504,
+      "shared_c_slot_overhead_T": 894,
+      "total_overhead_pass_T": 6968
+    },
+    "unit_common_ext": {
+      "cap_26": {
+        "anc_cap": 26,
+        "pass_direct_T": 19134,
+        "pass_trans_T": 19134,
+        "dir_T": 38268,
+        "both_T": 76536,
+        "delta_vs_nr_pass_T": -518,
+        "delta_vs_nr_dir_T": -1036,
+        "delta_vs_nr_both_T": -2072,
+        "peak_local_anc": 26,
+        "delta_local_anc_vs_nr": -13,
+        "hmr_per_pass": 960,
+        "sign_lane_pairs_verified": 170112,
+        "denom_mult_M": 158,
+        "denom_mult_overhead_M": 7,
+        "payload_mult_M": 238,
+        "payload_mult_overhead_M": 87,
+        "pure_denom_overhead_pass_T": 294,
+        "pure_payload_overhead_pass_T": 4848,
+        "shared_c_slot_overhead_pass_T": 1308,
+        "total_overhead_pass_T": 6450,
+        "exact_breakdown_pass": {
+          "and_bits_c_only": 148,
+          "and_bits_p_hi_only": 150,
+          "and_bits_shared": 8,
+          "c_slot_mask_galois": 1152,
+          "denom_mult": 6636,
+          "p_hi_mask_galois": 1044,
+          "payload_mult": 9996
+        },
+        "per_clock": [
+          {
+            "m": 2,
+            "ccx_direct": 96,
+            "ccx_trans": 96,
+            "peak_local_anc": 12,
+            "chunks": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "m": 3,
+            "ccx_direct": 330,
+            "ccx_trans": 330,
+            "peak_local_anc": 24,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          {
+            "m": 4,
+            "ccx_direct": 506,
+            "ccx_trans": 506,
+            "peak_local_anc": 25,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          {
+            "m": 5,
+            "ccx_direct": 704,
+            "ccx_trans": 704,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "m": 6,
+            "ccx_direct": 890,
+            "ccx_trans": 890,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ]
+            ]
+          },
+          {
+            "m": 7,
+            "ccx_direct": 1122,
+            "ccx_trans": 1122,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                12
+              ]
+            ]
+          },
+          {
+            "m": 8,
+            "ccx_direct": 1308,
+            "ccx_trans": 1308,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                14
+              ]
+            ]
+          },
+          {
+            "m": 9,
+            "ccx_direct": 1512,
+            "ccx_trans": 1512,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                12,
+                16
+              ]
+            ]
+          },
+          {
+            "m": 10,
+            "ccx_direct": 1660,
+            "ccx_trans": 1660,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 11,
+            "ccx_direct": 1656,
+            "ccx_trans": 1656,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 12,
+            "ccx_direct": 1632,
+            "ccx_trans": 1632,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 13,
+            "ccx_direct": 1614,
+            "ccx_trans": 1614,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                10
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 14,
+            "ccx_direct": 1574,
+            "ccx_trans": 1574,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 15,
+            "ccx_direct": 1538,
+            "ccx_trans": 1538,
+            "peak_local_anc": 26,
+            "chunks": [
+              [
+                1,
+                15
+              ],
+              [
+                15,
+                16
+              ],
+              [
+                16,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 16,
+            "ccx_direct": 1510,
+            "ccx_trans": 1510,
+            "peak_local_anc": 25,
+            "chunks": [
+              [
+                1,
+                16
+              ],
+              [
+                16,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 17,
+            "ccx_direct": 1482,
+            "ccx_trans": 1482,
+            "peak_local_anc": 12,
+            "chunks": [
+              [
+                1,
+                18
+              ]
+            ]
+          }
+        ],
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "cap_39": {
+        "anc_cap": 39,
+        "pass_direct_T": 18530,
+        "pass_trans_T": 18530,
+        "dir_T": 37060,
+        "both_T": 74120,
+        "delta_vs_nr_pass_T": -1122,
+        "delta_vs_nr_dir_T": -2244,
+        "delta_vs_nr_both_T": -4488,
+        "peak_local_anc": 39,
+        "delta_local_anc_vs_nr": 0,
+        "hmr_per_pass": 1260,
+        "sign_lane_pairs_verified": 230016,
+        "denom_mult_M": 157,
+        "denom_mult_overhead_M": 6,
+        "payload_mult_M": 235,
+        "payload_mult_overhead_M": 84,
+        "pure_denom_overhead_pass_T": 252,
+        "pure_payload_overhead_pass_T": 4528,
+        "shared_c_slot_overhead_pass_T": 1066,
+        "total_overhead_pass_T": 5846,
+        "exact_breakdown_pass": {
+          "and_bits_c_only": 96,
+          "and_bits_p_hi_only": 112,
+          "and_bits_shared": 10,
+          "c_slot_mask_galois": 960,
+          "denom_mult": 6594,
+          "p_hi_mask_galois": 888,
+          "payload_mult": 9870
+        },
+        "per_clock": [
+          {
+            "m": 2,
+            "ccx_direct": 96,
+            "ccx_trans": 96,
+            "peak_local_anc": 12,
+            "chunks": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "m": 3,
+            "ccx_direct": 330,
+            "ccx_trans": 330,
+            "peak_local_anc": 36,
+            "chunks": [
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          {
+            "m": 4,
+            "ccx_direct": 494,
+            "ccx_trans": 494,
+            "peak_local_anc": 37,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          {
+            "m": 5,
+            "ccx_direct": 692,
+            "ccx_trans": 692,
+            "peak_local_anc": 38,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "m": 6,
+            "ccx_direct": 858,
+            "ccx_trans": 858,
+            "peak_local_anc": 39,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ]
+            ]
+          },
+          {
+            "m": 7,
+            "ccx_direct": 1080,
+            "ccx_trans": 1080,
+            "peak_local_anc": 39,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                8,
+                12
+              ]
+            ]
+          },
+          {
+            "m": 8,
+            "ccx_direct": 1264,
+            "ccx_trans": 1264,
+            "peak_local_anc": 39,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                14
+              ]
+            ]
+          },
+          {
+            "m": 9,
+            "ccx_direct": 1462,
+            "ccx_trans": 1462,
+            "peak_local_anc": 39,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                12,
+                16
+              ]
+            ]
+          },
+          {
+            "m": 10,
+            "ccx_direct": 1596,
+            "ccx_trans": 1596,
+            "peak_local_anc": 39,
+            "chunks": [
+              [
+                1,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 11,
+            "ccx_direct": 1594,
+            "ccx_trans": 1594,
+            "peak_local_anc": 39,
+            "chunks": [
+              [
+                1,
+                8
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 12,
+            "ccx_direct": 1564,
+            "ccx_trans": 1564,
+            "peak_local_anc": 39,
+            "chunks": [
+              [
+                1,
+                10
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 13,
+            "ccx_direct": 1562,
+            "ccx_trans": 1562,
+            "peak_local_anc": 39,
+            "chunks": [
+              [
+                1,
+                12
+              ],
+              [
+                12,
+                16
+              ],
+              [
+                16,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 14,
+            "ccx_direct": 1494,
+            "ccx_trans": 1494,
+            "peak_local_anc": 39,
+            "chunks": [
+              [
+                1,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 15,
+            "ccx_direct": 1496,
+            "ccx_trans": 1496,
+            "peak_local_anc": 38,
+            "chunks": [
+              [
+                1,
+                16
+              ],
+              [
+                16,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 16,
+            "ccx_direct": 1466,
+            "ccx_trans": 1466,
+            "peak_local_anc": 37,
+            "chunks": [
+              [
+                1,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 17,
+            "ccx_direct": 1482,
+            "ccx_trans": 1482,
+            "peak_local_anc": 12,
+            "chunks": [
+              [
+                1,
+                18
+              ]
+            ]
+          }
+        ],
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "cap_48": {
+        "anc_cap": 48,
+        "pass_direct_T": 18424,
+        "pass_trans_T": 18424,
+        "dir_T": 36848,
+        "both_T": 73696,
+        "delta_vs_nr_pass_T": -1228,
+        "delta_vs_nr_dir_T": -2456,
+        "delta_vs_nr_both_T": -4912,
+        "peak_local_anc": 48,
+        "delta_local_anc_vs_nr": 9,
+        "hmr_per_pass": 1416,
+        "sign_lane_pairs_verified": 259584,
+        "denom_mult_M": 157,
+        "denom_mult_overhead_M": 6,
+        "payload_mult_M": 235,
+        "payload_mult_overhead_M": 84,
+        "pure_denom_overhead_pass_T": 252,
+        "pure_payload_overhead_pass_T": 4492,
+        "shared_c_slot_overhead_pass_T": 996,
+        "total_overhead_pass_T": 5740,
+        "exact_breakdown_pass": {
+          "and_bits_c_only": 142,
+          "and_bits_p_hi_only": 124,
+          "and_bits_shared": 2,
+          "c_slot_mask_galois": 852,
+          "denom_mult": 6594,
+          "p_hi_mask_galois": 840,
+          "payload_mult": 9870
+        },
+        "per_clock": [
+          {
+            "m": 2,
+            "ccx_direct": 96,
+            "ccx_trans": 96,
+            "peak_local_anc": 12,
+            "chunks": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "m": 3,
+            "ccx_direct": 330,
+            "ccx_trans": 330,
+            "peak_local_anc": 36,
+            "chunks": [
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          {
+            "m": 4,
+            "ccx_direct": 488,
+            "ccx_trans": 488,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          {
+            "m": 5,
+            "ccx_direct": 684,
+            "ccx_trans": 684,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "m": 6,
+            "ccx_direct": 846,
+            "ccx_trans": 846,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ]
+            ]
+          },
+          {
+            "m": 7,
+            "ccx_direct": 1072,
+            "ccx_trans": 1072,
+            "peak_local_anc": 40,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                8,
+                12
+              ]
+            ]
+          },
+          {
+            "m": 8,
+            "ccx_direct": 1250,
+            "ccx_trans": 1250,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                14
+              ]
+            ]
+          },
+          {
+            "m": 9,
+            "ccx_direct": 1446,
+            "ccx_trans": 1446,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                12,
+                16
+              ]
+            ]
+          },
+          {
+            "m": 10,
+            "ccx_direct": 1582,
+            "ccx_trans": 1582,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                6
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 11,
+            "ccx_direct": 1584,
+            "ccx_trans": 1584,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                8
+              ],
+              [
+                8,
+                12
+              ],
+              [
+                12,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 12,
+            "ccx_direct": 1556,
+            "ccx_trans": 1556,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                10
+              ],
+              [
+                10,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 13,
+            "ccx_direct": 1558,
+            "ccx_trans": 1558,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                12
+              ],
+              [
+                12,
+                16
+              ],
+              [
+                16,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 14,
+            "ccx_direct": 1488,
+            "ccx_trans": 1488,
+            "peak_local_anc": 48,
+            "chunks": [
+              [
+                1,
+                14
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 15,
+            "ccx_direct": 1496,
+            "ccx_trans": 1496,
+            "peak_local_anc": 38,
+            "chunks": [
+              [
+                1,
+                16
+              ],
+              [
+                16,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 16,
+            "ccx_direct": 1466,
+            "ccx_trans": 1466,
+            "peak_local_anc": 37,
+            "chunks": [
+              [
+                1,
+                18
+              ]
+            ]
+          },
+          {
+            "m": 17,
+            "ccx_direct": 1482,
+            "ccx_trans": 1482,
+            "peak_local_anc": 12,
+            "chunks": [
+              [
+                1,
+                18
+              ]
+            ]
+          }
+        ],
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      }
+    },
+    "exceptional_suite_summary": {
+      "total_pairs": 95,
+      "rhs_per_pair": 35,
+      "columns": 3325,
+      "clocks_hit": {
+        "10": 105,
+        "11": 210,
+        "12": 630,
+        "13": 875,
+        "14": 945,
+        "15": 1400,
+        "16": 1820,
+        "17": 2415,
+        "3": 70,
+        "4": 210,
+        "5": 280,
+        "6": 350,
+        "7": 420,
+        "8": 525,
+        "9": 525
+      },
+      "exceptional_count_distribution": {
+        "0": 140,
+        "1": 1015,
+        "2": 315,
+        "3": 350,
+        "4": 490,
+        "5": 350,
+        "6": 315,
+        "7": 315,
+        "8": 35
+      },
+      "all_clocks_3_to_17_covered": true,
+      "max_multiplicity": 8,
+      "word_costs_fixed_geometry": {
+        "unit": "M = variable GF(4096) multiplication; I = base-field inversion. Public linear maps, routing and bit tests excluded.",
+        "forward": {
+          "ledger": {
+            "top_den": 36,
+            "top_rhs": 36,
+            "den_tail": 302,
+            "rhs_tail": 302,
+            "hi_overflow_rhs_tail": 170,
+            "den_digit": 96,
+            "rhs_digit": 96,
+            "norm_reciprocal": 96,
+            "last": 2,
+            "center_full": 88,
+            "center_high": 86,
+            "inverse": 36
+          },
+          "folded_M": 1310,
+          "I": 36,
+          "delta_M_vs_max_place": 170,
+          "delta_I_vs_max_place": 0
+        },
+        "return_": {
+          "ledger": {
+            "top_den": 36,
+            "top_rhs": 36,
+            "den_tail": 302,
+            "rhs_tail": 302,
+            "hi_overflow_rhs_tail": 170,
+            "den_digit": 96,
+            "rhs_digit": 96,
+            "norm_reciprocal": 48,
+            "last": 2,
+            "center_full": 88,
+            "center_high": 86,
+            "inverse": 18
+          },
+          "folded_M": 1262,
+          "I": 18,
+          "delta_M_vs_max_place": 170,
+          "delta_I_vs_max_place": 0
+        },
+        "both": {
+          "folded_M": 2572,
+          "I": 54,
+          "delta_M_vs_max_place": 340,
+          "delta_I_vs_max_place": 0
+        }
+      },
+      "failed": 0
+    },
+    "exceptional_gates_dropin": {
+      "cap_26": {
+        "rows": 3325,
+        "forward_T": 92054,
+        "return_T": 90710,
+        "peak_Q": 939,
+        "HMR_forward": 17688,
+        "HMR_return": 17304,
+        "sign_lane_pairs": 116348400,
+        "forward_ops": {
+          "CX": 7107845,
+          "SWAP": 5424,
+          "CCX": 92054,
+          "X": 17168,
+          "HMR": 17688,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 5986558,
+          "SWAP": 4608,
+          "CCX": 90710,
+          "X": 17168,
+          "HMR": 17304,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 16320,
+          "tails": 38268,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 14976,
+          "tails": 38268,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "d34cfd7a56cad6c9787cab48fb4c1f7cbac603c9970cd627726deb068672ca83",
+        "output_sha": "d6825bbd9b6eff43675a747bcc91d48de1bad01cc431666071801f4f52b97ccd"
+      },
+      "cap_39": {
+        "rows": 3325,
+        "forward_T": 90846,
+        "return_T": 89502,
+        "peak_Q": 939,
+        "HMR_forward": 18288,
+        "HMR_return": 17904,
+        "sign_lane_pairs": 120338400,
+        "forward_ops": {
+          "CX": 7278949,
+          "SWAP": 5424,
+          "CCX": 90846,
+          "X": 16992,
+          "HMR": 18288,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 6157662,
+          "SWAP": 4608,
+          "CCX": 89502,
+          "X": 16992,
+          "HMR": 17904,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 16320,
+          "tails": 37060,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 14976,
+          "tails": 37060,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "d34cfd7a56cad6c9787cab48fb4c1f7cbac603c9970cd627726deb068672ca83",
+        "output_sha": "d6825bbd9b6eff43675a747bcc91d48de1bad01cc431666071801f4f52b97ccd"
+      },
+      "cap_48": {
+        "rows": 3325,
+        "forward_T": 90634,
+        "return_T": 89290,
+        "peak_Q": 939,
+        "HMR_forward": 18600,
+        "HMR_return": 18216,
+        "sign_lane_pairs": 122413200,
+        "forward_ops": {
+          "CX": 7276737,
+          "SWAP": 5424,
+          "CCX": 90634,
+          "X": 17124,
+          "HMR": 18600,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 6155450,
+          "SWAP": 4608,
+          "CCX": 89290,
+          "X": 17124,
+          "HMR": 18216,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 16320,
+          "tails": 36848,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 14976,
+          "tails": 36848,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "d34cfd7a56cad6c9787cab48fb4c1f7cbac603c9970cd627726deb068672ca83",
+        "output_sha": "d6825bbd9b6eff43675a747bcc91d48de1bad01cc431666071801f4f52b97ccd"
+      }
+    },
+    "exceptional_gates_covariant": {
+      "cap_26": {
+        "rows": 3325,
+        "forward_T": 89922,
+        "return_T": 88578,
+        "peak_Q": 939,
+        "HMR_forward": 17688,
+        "HMR_return": 17304,
+        "sign_lane_pairs": 116348400,
+        "forward_ops": {
+          "CX": 7103529,
+          "SWAP": 5424,
+          "CCX": 89922,
+          "X": 17272,
+          "HMR": 17688,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 5982242,
+          "SWAP": 4608,
+          "CCX": 88578,
+          "X": 17272,
+          "HMR": 17304,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 16320,
+          "tails": 38268,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 14976,
+          "tails": 38268,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "d34cfd7a56cad6c9787cab48fb4c1f7cbac603c9970cd627726deb068672ca83",
+        "output_sha": "d6825bbd9b6eff43675a747bcc91d48de1bad01cc431666071801f4f52b97ccd"
+      },
+      "cap_39": {
+        "rows": 3325,
+        "forward_T": 88714,
+        "return_T": 87370,
+        "peak_Q": 939,
+        "HMR_forward": 18288,
+        "HMR_return": 17904,
+        "sign_lane_pairs": 120338400,
+        "forward_ops": {
+          "CX": 7274633,
+          "SWAP": 5424,
+          "CCX": 88714,
+          "X": 17096,
+          "HMR": 18288,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 6153346,
+          "SWAP": 4608,
+          "CCX": 87370,
+          "X": 17096,
+          "HMR": 17904,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 16320,
+          "tails": 37060,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 14976,
+          "tails": 37060,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "d34cfd7a56cad6c9787cab48fb4c1f7cbac603c9970cd627726deb068672ca83",
+        "output_sha": "d6825bbd9b6eff43675a747bcc91d48de1bad01cc431666071801f4f52b97ccd"
+      },
+      "cap_48": {
+        "rows": 3325,
+        "forward_T": 88502,
+        "return_T": 87158,
+        "peak_Q": 939,
+        "HMR_forward": 18600,
+        "HMR_return": 18216,
+        "sign_lane_pairs": 122413200,
+        "forward_ops": {
+          "CX": 7272421,
+          "SWAP": 5424,
+          "CCX": 88502,
+          "X": 17228,
+          "HMR": 18600,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 6151134,
+          "SWAP": 4608,
+          "CCX": 87158,
+          "X": 17228,
+          "HMR": 18216,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 16320,
+          "tails": 36848,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 14976,
+          "tails": 36848,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "d34cfd7a56cad6c9787cab48fb4c1f7cbac603c9970cd627726deb068672ca83",
+        "output_sha": "d6825bbd9b6eff43675a747bcc91d48de1bad01cc431666071801f4f52b97ccd"
+      }
+    },
+    "eight_failing_supports": {
+      "cases": [
+        {
+          "case": 0,
+          "weight": 6,
+          "first_nonunit_m": 17,
+          "rows": 73
+        },
+        {
+          "case": 1,
+          "weight": 29,
+          "first_nonunit_m": 10,
+          "rows": 349
+        },
+        {
+          "case": 2,
+          "weight": 31,
+          "first_nonunit_m": 14,
+          "rows": 373
+        },
+        {
+          "case": 3,
+          "weight": 31,
+          "first_nonunit_m": 15,
+          "rows": 373
+        },
+        {
+          "case": 4,
+          "weight": 32,
+          "first_nonunit_m": 7,
+          "rows": 385
+        },
+        {
+          "case": 5,
+          "weight": 33,
+          "first_nonunit_m": 8,
+          "rows": 397
+        },
+        {
+          "case": 6,
+          "weight": 34,
+          "first_nonunit_m": 17,
+          "rows": 409
+        },
+        {
+          "case": 7,
+          "weight": 34,
+          "first_nonunit_m": 14,
+          "rows": 409
+        }
+      ],
+      "dropin_cap39": {
+        "rows": 2768,
+        "forward_T": 90846,
+        "return_T": 89502,
+        "peak_Q": 939,
+        "HMR_forward": 18288,
+        "HMR_return": 17904,
+        "sign_lane_pairs": 100179456,
+        "forward_ops": {
+          "CX": 7278949,
+          "SWAP": 5424,
+          "CCX": 90846,
+          "X": 16992,
+          "HMR": 18288,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 6157662,
+          "SWAP": 4608,
+          "CCX": 89502,
+          "X": 16992,
+          "HMR": 17904,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 16320,
+          "tails": 37060,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 14976,
+          "tails": 37060,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "ced081054cb6fd99ad1c9bcacc4f21a99a86a73ff612f2484881fae73a1f6e13",
+        "output_sha": "37fe0b0fec05bb8b3412e6607a6ad3f6bf28cbfeef2ece95a1aaebfd3d93551e"
+      },
+      "dropin_cap48": {
+        "rows": 2768,
+        "forward_T": 90634,
+        "return_T": 89290,
+        "peak_Q": 939,
+        "HMR_forward": 18600,
+        "HMR_return": 18216,
+        "sign_lane_pairs": 101906688,
+        "forward_ops": {
+          "CX": 7276737,
+          "SWAP": 5424,
+          "CCX": 90634,
+          "X": 17124,
+          "HMR": 18600,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 6155450,
+          "SWAP": 4608,
+          "CCX": 89290,
+          "X": 17124,
+          "HMR": 18216,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 16320,
+          "tails": 36848,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 14976,
+          "tails": 36848,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "ced081054cb6fd99ad1c9bcacc4f21a99a86a73ff612f2484881fae73a1f6e13",
+        "output_sha": "37fe0b0fec05bb8b3412e6607a6ad3f6bf28cbfeef2ece95a1aaebfd3d93551e"
+      },
+      "covariant_cap39": {
+        "rows": 2768,
+        "forward_T": 88714,
+        "return_T": 87370,
+        "peak_Q": 939,
+        "HMR_forward": 18288,
+        "HMR_return": 17904,
+        "sign_lane_pairs": 100179456,
+        "forward_ops": {
+          "CX": 7274633,
+          "SWAP": 5424,
+          "CCX": 88714,
+          "X": 17096,
+          "HMR": 18288,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 6153346,
+          "SWAP": 4608,
+          "CCX": 87370,
+          "X": 17096,
+          "HMR": 17904,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 16320,
+          "tails": 37060,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 14976,
+          "tails": 37060,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "ced081054cb6fd99ad1c9bcacc4f21a99a86a73ff612f2484881fae73a1f6e13",
+        "output_sha": "37fe0b0fec05bb8b3412e6607a6ad3f6bf28cbfeef2ece95a1aaebfd3d93551e"
+      },
+      "covariant_cap48": {
+        "rows": 2768,
+        "forward_T": 88502,
+        "return_T": 87158,
+        "peak_Q": 939,
+        "HMR_forward": 18600,
+        "HMR_return": 18216,
+        "sign_lane_pairs": 101906688,
+        "forward_ops": {
+          "CX": 7272421,
+          "SWAP": 5424,
+          "CCX": 88502,
+          "X": 17228,
+          "HMR": 18600,
+          "CZ_IF": 160604,
+          "Z_IF": 7296
+        },
+        "return_ops": {
+          "CX": 6151134,
+          "SWAP": 4608,
+          "CCX": 87158,
+          "X": 17228,
+          "HMR": 18216,
+          "CZ_IF": 147036,
+          "Z_IF": 7296
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 16320,
+          "tails": 36848,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7178,
+          "routing": 4680,
+          "digits": 14976,
+          "tails": 36848,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "input_sha": "ced081054cb6fd99ad1c9bcacc4f21a99a86a73ff612f2484881fae73a1f6e13",
+        "output_sha": "37fe0b0fec05bb8b3412e6607a6ad3f6bf28cbfeef2ece95a1aaebfd3d93551e"
+      }
+    },
+    "reference_cohorts": {
+      "historical": {
+        "counts": {
+          "changed_K": 13,
+          "rows": 14
+        },
+        "hashes": {
+          "D_K": "d75d22564ebad39d12af5d47ea4c17daf22ec2aa2f638fa9abfb2c1dc100ac6f",
+          "canonical": "a9e2b37c5d00e78862a06052d40d62b1fa88c92a765167ca9072ffdfaca1dc3a"
+        },
+        "failed": 0
+      },
+      "directed": {
+        "counts": {
+          "changed_K": 556,
+          "rows": 664
+        },
+        "hashes": {
+          "D_K": "fe155df9d85556c297540eb6d5074b502cf9ead2634ddb3a8c8c10f13a82d2d7",
+          "canonical": "41bbe3928a87d13064edeece1e1faccd95328c38d6c12305f4122bf76e62d0c1"
+        },
+        "failed": 0
+      },
+      "weighted": {
+        "counts": {
+          "changed_K": 90078,
+          "rows": 102400
+        },
+        "hashes": {
+          "D_K": "1ced6aff66fdde9136607347c6b76b69434c6d40002fb045a2a011beda647ad5",
+          "canonical": "3364d8c72593bb5d2e157c67af5f0841505d542cc248076e9f61a59f49205a2b"
+        },
+        "failed": 0
+      }
+    },
+    "reference_gates_dropin_cap39": {
+      "rows": 103078,
+      "forward_T": 90846,
+      "return_T": 89502,
+      "peak_Q": 939,
+      "HMR_forward": 18288,
+      "HMR_return": 17904,
+      "sign_lane_pairs": 3730598976,
+      "forward_ops": {
+        "CX": 7278949,
+        "SWAP": 5424,
+        "CCX": 90846,
+        "X": 16992,
+        "HMR": 18288,
+        "CZ_IF": 160604,
+        "Z_IF": 7296
+      },
+      "return_ops": {
+        "CX": 6157662,
+        "SWAP": 4608,
+        "CCX": 89502,
+        "X": 16992,
+        "HMR": 17904,
+        "CZ_IF": 147036,
+        "Z_IF": 7296
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "forward_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7126,
+        "routing": 6864,
+        "digits": 16320,
+        "tails": 37060,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "return_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7126,
+        "routing": 6864,
+        "digits": 14976,
+        "tails": 37060,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "input_sha": "917c0d8664aa8df63d068821a8165189812c23f28ed0c8a96a23386c62fb6f60",
+      "output_sha": "243a0bc5454bc52631029ddf6ea174ff1c8681ce0e116a0838d7235e1c2411d8"
+    },
+    "reference_gates_dropin_cap48": {
+      "rows": 103078,
+      "forward_T": 90634,
+      "return_T": 89290,
+      "peak_Q": 939,
+      "HMR_forward": 18600,
+      "HMR_return": 18216,
+      "sign_lane_pairs": 3794919648,
+      "forward_ops": {
+        "CX": 7276737,
+        "SWAP": 5424,
+        "CCX": 90634,
+        "X": 17124,
+        "HMR": 18600,
+        "CZ_IF": 160604,
+        "Z_IF": 7296
+      },
+      "return_ops": {
+        "CX": 6155450,
+        "SWAP": 4608,
+        "CCX": 89290,
+        "X": 17124,
+        "HMR": 18216,
+        "CZ_IF": 147036,
+        "Z_IF": 7296
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "forward_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7126,
+        "routing": 6864,
+        "digits": 16320,
+        "tails": 36848,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "return_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7126,
+        "routing": 6864,
+        "digits": 14976,
+        "tails": 36848,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "input_sha": "917c0d8664aa8df63d068821a8165189812c23f28ed0c8a96a23386c62fb6f60",
+      "output_sha": "243a0bc5454bc52631029ddf6ea174ff1c8681ce0e116a0838d7235e1c2411d8"
+    },
+    "reference_gates_covariant_cap39": {
+      "rows": 103078,
+      "forward_T": 88714,
+      "return_T": 87370,
+      "peak_Q": 939,
+      "HMR_forward": 18288,
+      "HMR_return": 17904,
+      "sign_lane_pairs": 3730598976,
+      "forward_ops": {
+        "CX": 7274633,
+        "SWAP": 5424,
+        "CCX": 88714,
+        "X": 17096,
+        "HMR": 18288,
+        "CZ_IF": 160604,
+        "Z_IF": 7296
+      },
+      "return_ops": {
+        "CX": 6153346,
+        "SWAP": 4608,
+        "CCX": 87370,
+        "X": 17096,
+        "HMR": 17904,
+        "CZ_IF": 147036,
+        "Z_IF": 7296
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "forward_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7178,
+        "routing": 4680,
+        "digits": 16320,
+        "tails": 37060,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "return_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7178,
+        "routing": 4680,
+        "digits": 14976,
+        "tails": 37060,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "input_sha": "917c0d8664aa8df63d068821a8165189812c23f28ed0c8a96a23386c62fb6f60",
+      "output_sha": "243a0bc5454bc52631029ddf6ea174ff1c8681ce0e116a0838d7235e1c2411d8"
+    },
+    "reference_gates_covariant_cap48": {
+      "rows": 103078,
+      "forward_T": 88502,
+      "return_T": 87158,
+      "peak_Q": 939,
+      "HMR_forward": 18600,
+      "HMR_return": 18216,
+      "sign_lane_pairs": 3794919648,
+      "forward_ops": {
+        "CX": 7272421,
+        "SWAP": 5424,
+        "CCX": 88502,
+        "X": 17228,
+        "HMR": 18600,
+        "CZ_IF": 160604,
+        "Z_IF": 7296
+      },
+      "return_ops": {
+        "CX": 6151134,
+        "SWAP": 4608,
+        "CCX": 87158,
+        "X": 17228,
+        "HMR": 18216,
+        "CZ_IF": 147036,
+        "Z_IF": 7296
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "forward_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7178,
+        "routing": 4680,
+        "digits": 16320,
+        "tails": 36848,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "return_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7178,
+        "routing": 4680,
+        "digits": 14976,
+        "tails": 36848,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "input_sha": "917c0d8664aa8df63d068821a8165189812c23f28ed0c8a96a23386c62fb6f60",
+      "output_sha": "243a0bc5454bc52631029ddf6ea174ff1c8681ce0e116a0838d7235e1c2411d8"
+    },
+    "comparison_vs_neon_regular": {
+      "baseline_neon_regular": {
+        "forward_T": 93090,
+        "return_T": 91746,
+        "both_T": 184836,
+        "peak_Q": 939,
+        "delta_forward_T": 0,
+        "delta_return_T": 0,
+        "delta_both_T": 0,
+        "delta_peak_Q": 0,
+        "delta_HMR_forward": 0,
+        "delta_HMR_return": 0,
+        "tails_dir_T": 39304,
+        "routing_dir_T": 6864
+      },
+      "dropin_common_ext_cap26": {
+        "forward_T": 92054,
+        "return_T": 90710,
+        "both_T": 182764,
+        "peak_Q": 939,
+        "delta_forward_T": -1036,
+        "delta_return_T": -1036,
+        "delta_both_T": -2072,
+        "delta_peak_Q": 0,
+        "delta_HMR_forward": -1152,
+        "delta_HMR_return": -1152,
+        "tails_dir_T": 38268,
+        "routing_dir_T": 6864
+      },
+      "dropin_common_ext_cap39": {
+        "forward_T": 90846,
+        "return_T": 89502,
+        "both_T": 180348,
+        "peak_Q": 939,
+        "delta_forward_T": -2244,
+        "delta_return_T": -2244,
+        "delta_both_T": -4488,
+        "delta_peak_Q": 0,
+        "delta_HMR_forward": -552,
+        "delta_HMR_return": -552,
+        "tails_dir_T": 37060,
+        "routing_dir_T": 6864
+      },
+      "dropin_common_ext_cap48": {
+        "forward_T": 90634,
+        "return_T": 89290,
+        "both_T": 179924,
+        "peak_Q": 939,
+        "delta_forward_T": -2456,
+        "delta_return_T": -2456,
+        "delta_both_T": -4912,
+        "delta_peak_Q": 0,
+        "delta_HMR_forward": -240,
+        "delta_HMR_return": -240,
+        "tails_dir_T": 36848,
+        "routing_dir_T": 6864
+      },
+      "covariant_plus_common_ext_cap26": {
+        "forward_T": 89922,
+        "return_T": 88578,
+        "both_T": 178500,
+        "peak_Q": 939,
+        "delta_forward_T": -3168,
+        "delta_return_T": -3168,
+        "delta_both_T": -6336,
+        "delta_peak_Q": 0,
+        "delta_HMR_forward": -1152,
+        "delta_HMR_return": -1152,
+        "tails_dir_T": 38268,
+        "routing_dir_T": 4680
+      },
+      "covariant_plus_common_ext_cap39": {
+        "forward_T": 88714,
+        "return_T": 87370,
+        "both_T": 176084,
+        "peak_Q": 939,
+        "delta_forward_T": -4376,
+        "delta_return_T": -4376,
+        "delta_both_T": -8752,
+        "delta_peak_Q": 0,
+        "delta_HMR_forward": -552,
+        "delta_HMR_return": -552,
+        "tails_dir_T": 37060,
+        "routing_dir_T": 4680
+      },
+      "covariant_plus_common_ext_cap48": {
+        "forward_T": 88502,
+        "return_T": 87158,
+        "both_T": 175660,
+        "peak_Q": 939,
+        "delta_forward_T": -4588,
+        "delta_return_T": -4588,
+        "delta_both_T": -9176,
+        "delta_peak_Q": 0,
+        "delta_HMR_forward": -240,
+        "delta_HMR_return": -240,
+        "tails_dir_T": 36848,
+        "routing_dir_T": 4680
+      }
+    },
+    "failed_values": 0,
+    "failed_phases": 0,
+    "unclean_scratch": 0
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "missing": [
+      "chair integration with compressed history, stop tests and deferred digit_service",
+      "31 later digits from raw moments and full benchmark scan integration",
+      "full-circuit score qualification"
+    ]
+  }
+}

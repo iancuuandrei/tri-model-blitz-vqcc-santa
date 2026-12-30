@@ -1,0 +1,461 @@
+FeMoCo V10 #129. Apache-2.0. Windows research from #100, #112, #121, #123, #124, #125 and #126.
+Adaptations include signed chart protection, gated device dispatch, Schur relocking, bankwise subspace projection and pricing, raw replay and release packaging.
+The winning KMBs are inherited #100 loaders with B10, B12 and B14 from the Apache-2.0 #125 GL(11) compiler. W and H2_I were refitted here.
+The #126 manifold solver and CPU replay were adapted for this workspace. The official verifier, data and Kickmix are separate external inputs.
+
+FeMoCo V9-TITAN #105, 2026
+SPDX-License-Identifier: Apache-2.0
+
+New solver, projection, instrumentation and replay source in this directory
+is distributed under the Apache License, Version 2.0. See LICENSE.
+
+The packed conventions, dual-density correction and optimization techniques
+draw on the supplied Apache-2.0 APEX research (Astra 90, 91 and 101, including
+the earlier work by Moonshot Research Lab #3). Source written here uses a
+new PyTorch implementation of the coupled matrix-free normal operator,
+new CUDA projector kernels and a new mixed-global/local cold initializer.
+
+Astra 101 supplied the cached official integral arrays and the trained 9/127/48
+control. Astra 91 supplied the trained 15/95/29 control. These are numeric
+inputs. Pins are in inputs.json. The unmodified Google reference loader,
+math, cost module, molecular data and shifts remain external read-only
+dependencies. No public fit archive, circuit or external solver code was
+imported into this directory. The license for these sources does not assert
+rights to any third-party input data.
+V9 TITAN #106. This work extends #105 with progressive angular quantization, 
+projected LM, discrete refitting and table export. Additional Apache-2.0
+dependencies include #104 Schur and one-body routines and native
+numerical kernels and sign recurrence from #101. See NOTICE101. The cached
+packed matrix and context, input checkpoints, topology candidates and official
+reference implementation are separate numerical or read-only dependencies.
+
+V9 TITAN #111 incorporates #106 numerical routines under Apache-2.0. New methods and changes are identified in the companion report.
+
+V10 TITAN #123. SPDX-License-Identifier: Apache-2.0
+Uses the #105 initializer and continuation, #106 locking and #111 trellis,
+and #113 fine4 and StageLM. The #98 stage sizes have been adapted for these
+shapes. New work includes leaf-pair search, a linear-syndrome terminal
+projection for chains, CPU Gram initialization, CPU terminal projection,
+and a separate raw and address-level validation process. Modified files
+are distributed under Apache-2.0. Training inputs and the unmodified
+official evaluator are external, read-only dependencies.
+FeMoCo V7-APEX, 2026
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This work adapts the locally supplied Apache-2.0 cold-start numerical solvers
+and CPU recovery tools from the V1 through V6 APEX contributors, the
+reachable-state loader constructions of #61 and Neon #77, the protected
+topology and circuit work of Astra #79, and the structural and symbolic
+replay tools of Astra #80. Original source notices have been retained.
+
+V7-APEX modifications include the cold shape set, protected-tree screen,
+pure sixteen-address gauge, before-and-after official math checks, joint
+word and weight recovery, paired trellis, structured codes, native trace
+selection, working-set management, and evidence packaging.
+
+The fixed NumPy tree is a topology input supplied by #79. No trained arrays,
+reference molecular data, official verifier implementation, credential,
+compiled library, or binary circuit is part of the source distribution.
+
+
+Astra #91 continuous shape scout, 2026
+Licensed under the Apache License, Version 2.0. Original attribution above.
+This study adapts the #90 local APEX solver, which descends from #83.
+Changes cover disjoint shape support, memory limits, the continuous-only
+schedule, isolated vector readback, raw replay and evidence. The separately
+generated experiment cache and fit states are data, outside the source kit.
+The official package remains an external read-only dependency.
+
+V8-OMEGA #92 FeMoCo pilot, 2026
+SPDX-License-Identifier: Apache-2.0
+New analysis, numerical, experimental and gate-replay code carries the
+Apache License, Version 2.0. See LICENSE. The original source notices for
+#85 are retained as source85_NOTICE* and notices/. Other adaptations are
+the #91 working-set wrapper, symmetric GPU engine, reference cache reader,
+state helpers, CPU verification setup and cost model, the Fable #25 resource
+controls, Astra #26 circuit builder and phase replay, Neon P_LSB basis from
+Council 2 and #87 high-basis and phase replay. See adapt92.py and
+source_pins.json. The two #85 native dependencies hybrid77.dll and planes.dll
+are used locally. Sources are available in the sibling #83 reference.
+The official Google code and molecular inputs remain external. Generated
+checkpoints and the local reference cache are research artifacts.
+
+Astra 93 disjoint transition and unpinned SHL experiments, 2026
+Apache-2.0. Adapts the Astra 92 C++ and Python solver, gate tools and replay
+stack. Changes include split scheduling, joint address matching, independent
+pair masks, progressive relocking, CPU recovery and reporting. Official
+inputs and evaluator remain external. Original notices retained.
+The follower and column operations adapt the Astra 89 Apache-2.0 build kit.
+See notices/NOTICE.89. The original source includes the planes89.cpp solver.
+All gate replays here consume JSON operation lists.
+Astra 94 V8-APEX, 2026
+SPDX-License-Identifier: Apache-2.0
+
+New work includes the streaming affine lock system, conditional sign
+reframing, constrained chart, exhaustive bank-label minimizer, mixed widths,
+new loader schedules, joint fixed-word continuation, measurements and audit.
+The numbers in the evidence identify local research runs.
+The implementation adapts code from the supplied V7-APEX (#83) engine and
+checks, Astra #84 and #89 synthesis, #88 copy rescaling, and #92/#93 replay,
+weights, Windows device limits and source tools. The new label optimizer
+uses the LSB-only cross-lane construction of Council 1. See NOTICE89,
+source85_NOTICE* and the notices directory for original attribution.
+
+leader.py and cache89.py emit symbolic instruction lists in place of
+upstream binary circuit output. groups94.py adapts the simple and staged
+decompositions from #84. guided94.py retains the chart-only #83 schedule.
+lsb94.py uses the local GF(2) nullspace implementation. weights94.py and
+recover94.py adapt #93 to the mixed bank and preserve the common H. The
+read-only upstream Google package and all chemistry inputs remain external.
+
+Astra 95. Licensed under Apache-2.0. Modifications in this directory add
+controlled signed initialization, the beta comparison, a 3-bit Fejer CUDA
+gradient, conditional per-angle and per-cell projection, a nested code,
+commuting edge search, physical-table replay and evidence aggregation.
+The supplied Astra 94 source and its notices are retained where applicable.
+Council 2 Seat 1 (Neon, D-CHEM-0024) supplied v8_plsb_splitL_patch.py.
+Local changes use the local source-built steering libraries, emit symbolic
+operations only, add the zero-input variant and allow per-row prefix lengths.
+The independent symbolic decoders are those shipped by Astra 94.
+
+Astra 96, 2026. All new code and local modifications are Apache-2.0.
+The hash-pinned cold continuation, checkpoint ledger, SHL1280 early schedule,
+short-island assignment, exact paired trellis, fixed-assignment rescue,
+per-table symbolic replay and decision reports are local additions. The
+dense schedule tests Council 3 seat 2 (D-CHEM-0033). The terminal functional,
+prefix ordering and phased low-product schedule in council96.py adapt
+Council 3 seat 1 (D-CHEM-0032) to new physical words and ranks 20 and 22.
+The licensed #83 trellis, row pricing, activation and geometry modules are
+preserved or adapted with attribution. The local, rank and quad kernels and
+symbolic decoders derive from Astra 92, 93, 94 and 95. See NOTICE83, NOTICE92,
+NOTICE93 and the retained source notices. All numerical baselines in this
+directory descend from the pinned #83 and #95 continuous state. The original
+Google reference package and fixed shifts are external inputs.
+
+Astra 98, 2026. All additions and local modifications are Apache-2.0.
+The two state readers, continuation schedule and adaptive probe selection
+build on the #90 and #96 cold-start experiments. The mixed-rank assignment,
+whole-bank updates, row-wise gap retraction, terminal ordering, supplementary
+checks and evidence export are local changes. See import98.json for the
+original licensed source digests and the root source files for the exact
+versions used. No change was made to the original chemistry package.
+
+Astra 101, 2026. All new code and local modifications are Apache-2.0.
+The hash-checked cold solver states are from Astra 90 and 98. Their original
+upstream fitted submissions are not used. Only tree_edges is read from the
+named Astra 90 candidate, and its digest is compared with the aligned tree.
+Tree construction and rank reduction adapt Astra 90 tree90.py, trees.py and
+shrink90.py. The continuation, locking, chemistry replay, matching, angular
+optimization, fixed-word repair, and trace construction adapt Astra 96 and
+98. The D-CHEM-0032 terminal construction includes extra linear constraints
+for legal lows on the last bank. Libraries are built locally from the shipped
+C++ sources, with no binary circuit serializer. import101.json records sources
+copied directly, and derivations.json identifies adapted upstream modules.
+Numerical references and the discovery schema remain external and unchanged.
+See the retained earlier notices. Historical statements above refer only to
+the runs they describe.
+V10 #124. Apache-2.0. New high-space scheduling, compact cut kernel, J=4/5 compiler, proof and experiments. Windows guard adapted from #121. Uses Apache-2.0 #103 GF(2) utilities, #108 emitter and #112 paired-plane solver. Original notices follow.
+
+V9 #121, Apache-2.0. Mixed high-product steering, polynomial flag synthesis, native 10-bit support, cubic terminal and delayed eviction, modified #112 streaming and working-set guard, and native replay. The code uses internal Apache modules #100, #103, #108, #112 and output files from #115. This notice preserves #112's prior attribution below.
+
+V9-TITAN 112 hybrid compiler for FeMoCo
+SPDX-License-Identifier: Apache-2.0
+
+This work adapts the Astra 100 paired-plane and terminal construction, V9 103
+dynamic cuts and KMB codec, and V9 108 high cache and formal prover. Changes
+include legal-tail extension, low subspace scheduling, staged follower plans,
+and hash-linked verification. The physical inputs in families are unchanged
+V9 106 exports. The numerical tests in fixtures are documented separately.
+See REPORT.md for scope and results.json for hashes. Google's external
+verifier and the Kickmix runtime remain separate dependencies.
+
+Original Astra 100 upstream notice follows.
+
+Astra 100 (adapted from Astra 97), 2026
+FeMoCo76o113e N1final CPU compiler and verification harness
+SPDX-License-Identifier: Apache-2.0
+
+New work and adaptations are distributed under the Apache License, Version
+2.0. See LICENSE. The included numerical input is Astra 98's cold-start
+N1final result. The compiler preserves all eight NPY payloads, with no
+angle, sign, weight, tree or shift modifications. The original Google
+verifier, scoring infrastructure, reference data and fixed shifts file
+remain outside both archives.
+
+Changes include new terminal and phase-repair schedules, a linear change
+of low basis for rank-20 loads, a sparse two-block decomposition for
+rank-16 loads, regenerated gates and updated audit and resource checks.
+They build on Astra 97 and the D-CHEM-0032 construction of Council 3 seat 1.
+The notices below apply to the respective upstream projects. Their file
+references and input descriptions belong to those distributions.
+
+-----------------------------------------------------------------------
+
+Astra 98, 2026. All additions and local modifications are Apache-2.0.
+The two state readers, continuation schedule and adaptive probe selection
+build on the #90 and #96 cold-start experiments. The mixed-rank assignment,
+whole-bank updates, row-wise gap retraction, terminal ordering, supplementary
+checks and evidence export are local changes. See import98.json for the
+original licensed source digests and the root source files for the exact
+versions used. No change was made to the original chemistry package.
+
+Astra 97, 2026
+FeMoCo76o113e B2close CPU compiler, release and verifier harness
+SPDX-License-Identifier: Apache-2.0
+
+New work and adaptations are distributed under the Apache License, Version
+2.0. See LICENSE. The input is Astra 96's cold-start B2close numerical
+factorization. We retain all eight arrays and the physical sign convention.
+The compiler adapts the Astra 96 implementation of Council 3 seat 1's
+D-CHEM-0032 terminal construction, paired leader and staged follower
+algorithms, with the Omega two-block engine for the three disjoint loads.
+The Windows driver, binary emitter, independent audit, deterministic ZIP and
+serial Linux verification harness adapt Astra 89. We add schedule replay,
+standalone tree export, pinned inputs, byte equality of the numerical
+payloads, and stricter certification and resource gates.
+
+The official verifier, scoring implementation and molecular reference data
+are supplied separately by Google and are excluded from this distribution.
+The following upstream notices describe the original distributions. References
+to files or other inputs in those notices apply to those upstream packages.
+
+-----------------------------------------------------------------------
+
+FeMoCo V7-APEX, 2026
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This work adapts the locally supplied Apache-2.0 cold-start numerical solvers
+and CPU recovery tools from the V1 through V6 APEX contributors, the
+reachable-state loader constructions of #61 and Neon #77, the protected
+topology and circuit work of Astra #79, and the structural and symbolic
+replay tools of Astra #80. Original source notices have been retained.
+
+V7-APEX modifications include the cold shape set, protected-tree screen,
+pure sixteen-address gauge, before-and-after official math checks, joint
+word and weight recovery, paired trellis, structured codes, native trace
+selection, working-set management, and evidence packaging.
+
+The fixed NumPy tree is a topology input supplied by #79. No trained arrays,
+reference molecular data, official verifier implementation, credential,
+compiled library, or binary circuit is part of the source distribution.
+
+
+Astra #91 continuous shape scout, 2026
+Licensed under the Apache License, Version 2.0. Original attribution above.
+This study adapts the #90 local APEX solver, which descends from #83.
+Changes cover disjoint shape support, memory limits, the continuous-only
+schedule, isolated vector readback, raw replay and evidence. The separately
+generated experiment cache and fit states are data, outside the source kit.
+The official package remains an external read-only dependency.
+
+V8-OMEGA #92 FeMoCo pilot, 2026
+SPDX-License-Identifier: Apache-2.0
+New analysis, numerical, experimental and gate-replay code carries the
+Apache License, Version 2.0. See LICENSE. The original source notices for
+#85 are retained as source85_NOTICE* and notices/. Other adaptations are
+the #91 working-set wrapper, symmetric GPU engine, reference cache reader,
+state helpers, CPU verification setup and cost model, the Fable #25 resource
+controls, Astra #26 circuit builder and phase replay, Neon P_LSB basis from
+Council 2 and #87 high-basis and phase replay. See adapt92.py and
+source_pins.json. The two #85 native dependencies hybrid77.dll and planes.dll
+are used locally. Sources are available in the sibling #83 reference.
+The official Google code and molecular inputs remain external. Generated
+checkpoints and the local reference cache are research artifacts.
+
+Astra 93 disjoint transition and unpinned SHL experiments, 2026
+Apache-2.0. Adapts the Astra 92 C++ and Python solver, gate tools and replay
+stack. Changes include split scheduling, joint address matching, independent
+pair masks, progressive relocking, CPU recovery and reporting. Official
+inputs and evaluator remain external. Original notices retained.
+The follower and column operations adapt the Astra 89 Apache-2.0 build kit.
+See notices/NOTICE.89. The original source includes the planes89.cpp solver.
+All gate replays here consume JSON operation lists.
+Astra 94 V8-APEX, 2026
+SPDX-License-Identifier: Apache-2.0
+
+New work includes the streaming affine lock system, conditional sign
+reframing, constrained chart, exhaustive bank-label minimizer, mixed widths,
+new loader schedules, joint fixed-word continuation, measurements and audit.
+The numbers in the evidence identify local research runs.
+The implementation adapts code from the supplied V7-APEX (#83) engine and
+checks, Astra #84 and #89 synthesis, #88 copy rescaling, and #92/#93 replay,
+weights, Windows device limits and source tools. The new label optimizer
+uses the LSB-only cross-lane construction of Council 1. See NOTICE89,
+source85_NOTICE* and the notices directory for original attribution.
+
+leader.py and cache89.py emit symbolic instruction lists in place of
+upstream binary circuit output. groups94.py adapts the simple and staged
+decompositions from #84. guided94.py retains the chart-only #83 schedule.
+lsb94.py uses the local GF(2) nullspace implementation. weights94.py and
+recover94.py adapt #93 to the mixed bank and preserve the common H. The
+read-only upstream Google package and all chemistry inputs remain external.
+
+Astra 95. Licensed under Apache-2.0. Modifications in this directory add
+controlled signed initialization, the beta comparison, a 3-bit Fejer CUDA
+gradient, conditional per-angle and per-cell projection, a nested code,
+commuting edge search, physical-table replay and evidence aggregation.
+The supplied Astra 94 source and its notices are retained where applicable.
+Council 2 Seat 1 (Neon, D-CHEM-0024) supplied v8_plsb_splitL_patch.py.
+Local changes use the local source-built steering libraries, emit symbolic
+operations only, add the zero-input variant and allow per-row prefix lengths.
+The independent symbolic decoders are those shipped by Astra 94.
+
+Astra 96, 2026. All new code and local modifications are Apache-2.0.
+The hash-pinned cold continuation, checkpoint ledger, SHL1280 early schedule,
+short-island assignment, exact paired trellis, fixed-assignment rescue,
+per-table symbolic replay and decision reports are local additions. The
+dense schedule tests Council 3 seat 2 (D-CHEM-0033). The terminal functional,
+prefix ordering and phased low-product schedule in council96.py adapt
+Council 3 seat 1 (D-CHEM-0032) to new physical words and ranks 20 and 22.
+The licensed #83 trellis, row pricing, activation and geometry modules are
+preserved or adapted with attribution. The local, rank and quad kernels and
+symbolic decoders derive from Astra 92, 93, 94 and 95. See NOTICE83, NOTICE92,
+NOTICE93 and the retained source notices. All numerical baselines in this
+directory descend from the pinned #83 and #95 continuous state. The original
+Google reference package and fixed shifts are external inputs.
+
+-----------------------------------------------------------------------
+
+FeMoCo V7-APEX loader compilation and certification, Astra 89 (2026)
+Apache License, Version 2.0. See the accompanying LICENSE.
+
+This package adapts the Neon 77 paired-plane, in-place fanout and Kickmix
+encoder work, the Astra 84 three-group compiler, and Astra 86's single-threaded
+synthesis, independent audit, deterministic build and certification harness.
+Astra 89 adds direct support for the V7 16-row sign gauge, generalized joined
+writes and unjoined covers, projected repair anchors, replayable steering
+searches and checks for the exact archive contents and source input.
+
+Numerical input attribution follows the V7-APEX project. Its original notice
+applies to the upstream solver distribution. The release includes the derived
+factorization and circuits. The build kit includes pinned cold input data.
+Google supplies its reference data and verifier separately.
+
+FeMoCo V7-APEX, 2026
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This work adapts the locally supplied Apache-2.0 cold-start numerical solvers
+and CPU recovery tools from the V1 through V6 APEX contributors, the
+reachable-state loader constructions of #61 and Neon #77, the protected
+topology and circuit work of Astra #79, and the structural and symbolic
+replay tools of Astra #80. Original source notices have been retained.
+
+V7-APEX modifications include the cold shape set, protected-tree screen,
+pure sixteen-address gauge, before-and-after official math checks, joint
+word and weight recovery, paired trellis, structured codes, native trace
+selection, working-set management, and evidence packaging.
+
+The fixed NumPy tree is a topology input supplied by #79. No trained arrays,
+reference molecular data, official verifier implementation, credential,
+compiled library, or binary circuit is part of the source distribution.
+
+-----------------------------------------------------------------------
+
+FeMoCo V7 CPU bank solver and feasibility measurements, #82.
+New contributions licensed under Apache-2.0. See LICENSE.
+
+bank_solver82.cpp and bank_solver82.py are the standalone CPU solver.
+build82.py builds the local Windows DLL. No GPU runtime is required.
+The research drivers are separate from that library.
+
+Local Apache-2.0 dependencies used in this experiment
+* #77 table_prep77.py and #80 compiler, gate replay and one-body helpers.
+  See NOTICE.80, NOTICE.79, NOTICE.v5 and notices/. common.py has a tighter
+  working-set limit. emit82.py and static82.py adapt #80 compiler ideas.
+* #78 supplies the two frozen archive inputs and adapted numerical excerpts
+  in refit82.py, recover82.py and accept82.py. Copyright 2026 V2-APEX
+  contributors. See NOTICE.78. #80 cartesian.py supplies the exact block
+  update. The tree from #79 was compared only.
+* The official data, resource model and verifier are external dependencies.
+  No rights are asserted over these files or the source checkpoints.
+  All measurements refer to the specific local inputs in cache/prep.json.
+
+-----------------------------------------------------------------------
+
+FeMoCo V6-APEX
+Copyright 2026 V6-APEX contributors.
+Distributed under the Apache License, Version 2.0.
+
+This code adapts the V5-APEX source package, including earlier contributors
+to the trainer, integer recovery, compiler replay, and trellis. See
+notices/NOTICE.v5 and the earlier notices it references. Modified sources
+in this release implement new shape and fit schedules, tree interchanges,
+resource controls, physical sign coordinates, chain optimization, coupled
+error correction, bounded plane enumeration, and verification.
+Official input files, mathematical evaluators, and preparation costs remain
+read-only external dependencies.
+
+-----------------------------------------------------------------------
+
+FeMoCo #79 CPU research lab.
+The new research code and accompanying derived artifacts are provided under
+the included Apache License 2.0. The official raw integrals, fixed shifts,
+checker and competition runtime remain external dependencies.
+
+trellis.cpp is copied unchanged from the local #74 V5-APEX tree.
+v5_skew.py is an excerpt of #74 geometry.py with CPU imports adapted here.
+The sign propagation, cache steering, in-place fanout and paired-plane
+constructions build on the local V5-APEX, Neon #61 and Wave 12 #6 algorithms.
+The numerical fixtures are read-only snapshots and derivatives of the
+#74 and #60 local checkpoints. See source_hashes.json for ancestry.
+See NOTICE.v5 and notices/ for prior attribution and license notices.
+
+-----------------------------------------------------------------------
+
+FeMoCo Cartesian and reversible compiler lab #80, 2026.
+Released under Apache License 2.0. See LICENSE.
+
+New work includes virtual banks, sparse correction, the six-feature circuit,
+M16 to M8 folding, continuous and bounded charts, chemistry interventions,
+CPU replay, reports and a portable NumPy interface.
+
+The following local Apache-2.0 work has been adapted.
+* #79 common.py and synth.py supply CPU setup, the Givens chart helpers,
+  GF(2) primitives and the basis builder. planes.cpp expands H to 127.
+  See NOTICE.79, NOTICE.v5 and notices/ for prior attribution.
+* #77 hybrid77.cpp is unchanged. leaders.py, beam.py and gates77.py adapt
+  compiler38_77.py, compiler47_77.py and kmb77.py to return local gate lists,
+  vary the dimension, bound the search and omit binary serialization.
+* #78 physics.py supplies the one-body and offset routines in one80.py.
+  Copyright 2026 V2-APEX contributors. See NOTICE.v5 and notices/.
+
+Official integrals, shifts, mathematical code and competition runtime remain
+external dependencies. Numerical checkpoints and derived experiments have
+their own provenance in source_hashes.json and results/warm_sources.json.
+No redistribution rights for upstream data are asserted.
+
+-----------------------------------------------------------------------
+
+Omega joint DFTHC lock engine, CPU experiments and audit, #85.
+New contributions licensed under the Apache License, Version 2.0. See LICENSE.
+
+The numerical, sign transport, code representation and emitter interfaces
+build on local Apache-2.0 work by #77 through #82. Original notices and
+their dependency notices accompany this work. The native information-set
+solver generalizes #82's single-delta approach to physical multi-node
+observations. Its forward star and the L6 grid cuts are local search methods.
+The physical adjoint in train85.py adapts #82 structured82 and #78 physics.
+build85.py adapts build82.py. The independent compiler and verifier drivers
+use the copied #80 and #82 modules unmodified. See NOTICE, NOTICE.78,
+NOTICE.79, NOTICE.80, NOTICE.v5 and notices/.
+
+No rights are asserted over reference checkpoints, their source data,
+the official verifier or its formulas. These are external dependencies.
+The engine archive excludes the official inputs and the research tables.
+
+-----------------------------------------------------------------------
+
+FeMoCo V5-APEX
+Copyright 2026 V5-APEX contributors.
+Distributed under the Apache License, Version 2.0.
+
+This code adapts the Apache-2.0 V4-APEX trainer, #72 transition
+co-training and trellis code, and #61 paired-plane counting routines.
+See notices/NOTICE.v4 and the earlier notices it references.
+V5 changes shape selection, raw lineage, tree and flatness experiments,
+locking, CPU recovery, syndrome geometry, and count-only schedule replay.
+Official FeMoCo data, mathematical checker and resource model are separate
+read-only dependencies. No previous trained matrices are required.
+
+
+

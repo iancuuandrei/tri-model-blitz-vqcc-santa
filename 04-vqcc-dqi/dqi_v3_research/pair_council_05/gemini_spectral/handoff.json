@@ -1,0 +1,134 @@
+{
+  "track": "gemini_spectral",
+  "input": {
+    "r4_and_r5_interfaces": "pair_council_04/chair/q2chain.py::oracle(w, lib, d, [first, second], lo, r, n, ab, back), pair_council_04/astra_division/check.py::Fused, and pair_council_05/chair/NUMERATOR.md (N, D) state where N/D = sum g_x w(x)/(X+x) with X^{r-k} | N and X^{r-k} | D.",
+    "state_at_step_r": "Either S_0..S_{r-1} (12r qubits) or N (12r qubits, deg N < r), plus D_r = X^{r-k} prod_{j=1}^k (X+x_j) monic (12r nonleading qubits over GF(2^12) mod 0x1053), packed prior pairs (live(r) = 840 for r>=31 else 855-3*(35-r)), target pair [first, second] (24 qubits: clean 0 forward, holding (s,p) or (a,b) on inverse), clean scratch = 876 - live(r) - 24 (12 qubits at r=35,33,31; 15..87 qubits at r=29..5)."
+  },
+  "output": {
+    "selector_target": "XOR into [first, second] of (s, p) = (a+b, ab) for SP (r=35,33,...,5) or ordered (a, b) for AB (r=35,...,9), restoring D_r and S_0..S_{r-1} (or N) bitwise with zero phase leak.",
+    "surviving_propositions": [
+      "Padding-safe trace idempotent T_tilde_alpha(X) = (Tr(alpha X))^64 mod D_r(X) (and subfield lifts T_tilde_{F16} = (X+X^16+X^256)^256 mod D_r = B_8+B_12+B_16, T_tilde_{F64} = (X+X^64)^64 mod D_r = B_6+B_12): preserves X^{r-k} | T_tilde_alpha for all 0<=k<=r<=35 (matching NUMERATOR.md convention and fixing naive Tr(alpha X) mod D_r failure at m_0>=2), satisfies rank(M_{T_tilde}) = N_alpha vs trace(M_{T_tilde}) = N_alpha mod 2, and extracts (s, p) directly without GCD when N_alpha=2 via 2x2 determinant Delta_2 = (C(a)C(b))^{-1} != 0 (even when C(a)=C(b) <=> t_{r-1}=0) and x* = d_{r-1} + t_{r-2}/t_{r-1} when N_alpha=1 (Delta_2=0, t_{r-1}!=0).",
+      "Witt-Frobenius-Graeffe lift in W_6(GF(2^12)) = GR(64,12): sigma(D_tilde)(X^2) = (-1)^r D_tilde(X) D_tilde(-X), i.e. sigma(E_m) = E_m^2 + 2 sum_{t=1}^{min(m,r-m)} (-1)^t E_{m-t} E_{m+t} (W_2 closed form e_m^(1) = sum_{t>=1} e_{m-t} e_{m+t}); exact hyperplane count mod 64 requires exact min degree 6 polynomial P_6(y) = 48y+20y^2+60y^3+23y^4+52y^5+54y^6 (215 Frobenius orbits, wt<=6) vs 7 orbits for bit_1(N_alpha) = e_2[Tr(alpha X)] and 1 orbit (0 T) for parity N_alpha mod 2.",
+      "Order-independent Boolean degree barriers: (A) all 4095! total orders on GF(2^12)* have deg_{F_2}(a,b,s,p) >= 11 with zero padding and >= 10 zero-free for every odd r=3..35; (B) any completely unordered selector z(s,p) in {a,b} at r=2 satisfies deg_{F_2}(z) >= 5 via choice-invariant exterior wedge z(s,1) ^ s = (s L_AS(1/s^2)) ^ s (exact deg 6, ranks 54,42,30,18,6,0 mod deg 1..6); (C) any GROUP16 selector with arbitrary intra-bin tie-breaking has deg_{F_2} >= 5 on all 8 low bits of a and s directly on D_r (and on (N,D) via affine embedding N=D'); (D) high Boolean degree alone does not forbid low T-count (contrast: on D_t = X^35+t, z(D_t) = d_0^107 has wt=5 but costs 3 mul12 = 126 T).",
+      "New F_16-aligned subfield flag s_8(X) = Tr_{12/4}(X) = X^256+X^16+X (0 T basis change, GROUP16-compatible): dim(W_4*W_4) = 4, F_8 in F_16[Y] occupies 140 bits (50 bits as markers16), max fiber 259.1208 bits -> 400 <= 456 bits (fits Q=876, unlike numeric 668 and F_64 468), though h=2..5 remains blocked by Kneser and single-bin worst case still holds 35 roots."
+    ],
+    "numerator_implication": "Under NUMERATOR.md (N,D), all degree bounds transfer unchanged via affine embedding N=D' (no 0-T Clifford/HMR cleaning of s,p or a,b from (N,D)); padding-safe T_tilde_alpha respects NUMERATOR.md's uncancelled X^{r-k} | N invariant; and even with RESULTS.json's improved numerator subtotals (168,102 T SP / 166,618 T AB / 165,798 T independent -> remaining 149,134 / 150,618 / 151,438 T at Q=876), Q_max = 1,203 / 1,208 / 1,211 remains strictly below 1,260 (extra dense D_35 starts in deficit -14,764 to -12,460 T before H and selectors)."
+  },
+  "identity": "T_tilde_alpha(X) = (Tr(alpha X))^64 mod D_r(X) preserves X^{r-k} | T_tilde_alpha and gives exception-free zero-GCD SP extraction when N_alpha=2 via Delta_2 = t_{r-2}(t_{r-2}+d_{r-1}t_{r-1}) + t_{r-1}(t_{r-3}+d_{r-2}t_{r-1}) = (C(a)C(b))^{-1} != 0; plus Witt-Frobenius-Graeffe sigma(E_m) = E_m^2 + 2 sum_{t>=1} (-1)^t E_{m-t} E_{m+t} in W_6(GF(2^12)) and exterior wedge z(s,1) ^ s = (s L_AS(1/s^2)) ^ s => deg_{F_2}(z) >= 5.",
+  "needs": [
+    "Narrow-space (<=12 scratch qubits at r=35,33,31; <=87 at r=5) reversible algebraic selector or global extraction architecture avoiding a second dense degree-35 polynomial (Q=1,260 > Q_max=1,211 even on RESULTS.json numerator independent).",
+    "Bit-level reversible H and H^{-1} for S -> (N,D) or S -> (S_low,D) fitting jointly with all selectors inside <149,134 T (numerator SP), <150,618 T (numerator AB), <136,786 T (compatible SP), or <132,622 T (anchor SP) at Q=876.",
+    "Gate-level synthesis and >=10,000-case w_k^2 HMR sign verification before any build claim."
+  ],
+  "provides": [
+    "Exact checkable identities (Witt W_6 lift, Newton-Legendre deg-6 parity lift P_6 mod 64, char-2 odd power-sum rational identity and e_2[Tr] plethysm, padding-safe trace idempotent and zero-GCD SP formula).",
+    "Sharp exclusions: all 4095! total orders (deg>=11/10), completely unordered r=2 selector (deg>=5), GROUP16 arbitrary intra-bin tie-breaking on D_r and (N,D) (deg>=5 on all 8 low bits), parity-only z_odd (collapses at even r=34, ambiguous at k=34, breaks GROUP16 on 468/500 odd-k cases), direct SparseFHT/SPRIGHT/Cheraghchi-Indyk peeling (needs integer N_alpha mod 64, 215 Witt orbits), multiplicative Prony subsampling (<=24 < 70 moments), and extra dense polynomial (Q=1,260 > Q_max=1,211 under RESULTS.json).",
+    "Exact Q^2 penalty table for compact auxiliary states (b=50 costs 33,334 T; b=140 costs 81,404 T; b=210 costs 110,826 T) and new F_16-aligned GROUP16 flag geometry (400 <= 456 bits)."
+  ],
+  "evidence": {
+    "status": "VERIFIED (algebraic, Witt-ring, trace-idempotent, Boolean-degree and boundary checks in receipt.json; revised budgets cross-checked arithmetically against ../RESULTS.json; no new run, no gate-level selector circuit, no official verifier)",
+    "command": "python -I -B ..\\guard.py check.py",
+    "shared_cohort": "pair_council_02/chair/check.py::weighted(full=True), 102440 rows, sha256=2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "receipt": "receipt.json",
+    "runtime_s": 26.745,
+    "peak_RSS_bytes": 69492736,
+    "errors": 0
+  },
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "assumptions": [
+    "No gate-level circuit is implemented for H, H^{-1}, or r>=5 selectors; T_forward, T_inverse, and global peak_Q are null.",
+    "PROJECTED remaining budgets at Q=876 (anchor SP 132,622.43 T, compatible SP 136,786.43 T, numerator SP 149,134.43 T, numerator AB 150,618.43 T, numerator independent 151,438.43 T) use R0=1.1912604648115832, zero errors, and verified subtotals from ../RESULTS.json.",
+    "CERTIFIED refers strictly to archive #76 (Q=889, 306.231705418B, 0 errors on 307,200 official shots).",
+    "Boolean degree lower bounds exclude 0-T Clifford/HMR cleaning directly from D_r or (N,D), but do not by themselves prove high T-count (contrast: d_0^107 on X^35+t costs 126 T despite wt=5)."
+  ],
+  "files": [
+    "REPORT.md",
+    "check.py",
+    "receipt.json",
+    "handoff.json"
+  ],
+  "sources": [
+    {
+      "citation": "A. Joyal (1981), Une theorie combinatoire des series formelles, Advances in Mathematics 42(1):1-82",
+      "url": "https://doi.org/10.1016/0001-8708(81)90052-9",
+      "section_theorem": "Sections 1-2 (species, pointing X d/dX, cycle index series Z_F)"
+    },
+    {
+      "citation": "F. Bergeron, G. Labelle, P. Leroux (1998), Combinatorial Species and Tree-like Structures, Cambridge University Press",
+      "url": "https://doi.org/10.1017/CBO9781107325913",
+      "section_theorem": "Section 1.2 (Associated Series), Section 4.3 (Substitution Formulas Z_{F[G]} = Z_F o Z_G)"
+    },
+    {
+      "citation": "I. G. Macdonald (1995), Symmetric Functions and Hall Polynomials (2nd ed.), Oxford University Press",
+      "url": "https://global.oup.com/academic/product/symmetric-functions-and-hall-polynomials-9780198504504",
+      "section_theorem": "Section I.2, Equations (2.10) and (2.10')"
+    },
+    {
+      "citation": "D. Grinberg, V. Reiner (2014/2020), Hopf Algebras in Combinatorics, arXiv:1409.8356",
+      "url": "https://arxiv.org/abs/1409.8356",
+      "section_theorem": "Sections 2.4-2.9 (omega involution, power sums, plethysm/Adams)"
+    },
+    {
+      "citation": "A. Bostan, L. Gonzalez-Vega, H. Perdry, E. Schost (2005), From Newton sums to coefficients: complexity issues in characteristic p, MEGA 2005",
+      "url": "https://mathexp.eu/bostan/publications/BoGoPeSc05.pdf",
+      "section_theorem": "Sections 1-2 (multiplicity < p uniqueness from 2d power sums, Z_p lifting)"
+    },
+    {
+      "citation": "M. Hazewinkel (2009), Witt vectors. Part 1, Handbook of Algebra Vol. 6 / arXiv:0804.3888",
+      "url": "https://arxiv.org/abs/0804.3888",
+      "section_theorem": "Sections 5.1, 5.14, 5.16 (p-adic Witt polynomials & ghost map); Sections 9.1, 9.7, 9.10 (big Witt vectors)"
+    },
+    {
+      "citation": "N. Metropolis, G.-C. Rota (1983), Witt Vectors and the Algebra of Necklaces, Advances in Mathematics 50(2):95-125",
+      "url": "https://doi.org/10.1016/0001-8708(83)90035-X",
+      "section_theorem": "Cyclotomic identity, necklace ring Nr(A) ~= W(A), Verschiebung/Frobenius"
+    },
+    {
+      "citation": "A. W. M. Dress, C. Siebeneicher (1989), The Burnside ring of the infinite cyclic group and its relations to the necklace algebra, lambda-rings, and the universal ring of Witt vectors, Advances in Mathematics 78(1):1-41",
+      "url": "https://doi.org/10.1016/0001-8708(89)90027-3",
+      "section_theorem": "Isomorphism of Burnside ring Omega(Z) with universal Witt vectors and lambda-rings"
+    },
+    {
+      "citation": "R. G. Swan (1962), Factorization of polynomials over finite fields, Pacific Journal of Mathematics 12(3):1099-1106",
+      "url": "https://doi.org/10.2140/pjm.1962.12.1099",
+      "section_theorem": "Theorem 1 (parity of irreducible factors via char-0 lift discriminant), Theorem 2"
+    },
+    {
+      "citation": "E. R. Berlekamp (1970), Factoring polynomials over large finite fields, Mathematics of Computation 24(111):713-735",
+      "url": "https://doi.org/10.1090/S0025-5718-1970-0276200-X",
+      "section_theorem": "Trace-based deterministic splitting in characteristic 2"
+    },
+    {
+      "citation": "E. R. Berlekamp (1976), An analog to the discriminant over fields of characteristic two, Journal of Algebra 38(2):315-317",
+      "url": "https://doi.org/10.1016/0021-8693(76)90222-2",
+      "section_theorem": "Main theorem: G_f <= A_n iff delta^2 + delta = D_Berl(f) solvable in F"
+    },
+    {
+      "citation": "M. Ben-Or, P. Tiwari (1988), A deterministic algorithm for sparse multivariate polynomial interpolation, STOC '88, pp. 301-309",
+      "url": "https://doi.org/10.1145/62212.62241",
+      "section_theorem": "Deterministic 2T-probe power-sum / locator polynomial reconstruction"
+    },
+    {
+      "citation": "R. Scheibler, S. Haghighatshoar, M. Vetterli (2015), A Fast Hadamard Transform for Signals with Sub-linear Sparsity in the Transform Domain, IEEE Trans. Inf. Theory / arXiv:1310.1803",
+      "url": "https://arxiv.org/abs/1310.1803",
+      "section_theorem": "Theorem 1 (SparseFHT aliasing & peeling in O(K log N) samples)"
+    },
+    {
+      "citation": "X. Li, J. K. Bradley, S. Pawar, K. Ramchandran (2015), SPRIGHT: A Fast and Robust Framework for Sparse Walsh-Hadamard Transform, arXiv:1508.06336",
+      "url": "https://arxiv.org/abs/1508.06336",
+      "section_theorem": "Robust sparse WHT via sparse-graph peeling at O(K log N) sample complexity"
+    },
+    {
+      "citation": "M. Cheraghchi, P. Indyk (2016), Nearly Optimal Deterministic Algorithm for Sparse Walsh-Hadamard Transform, SODA 2016 / arXiv:1504.07648",
+      "url": "https://arxiv.org/abs/1504.07648",
+      "section_theorem": "Theorem 1 (deterministic non-adaptive sparse WHT via linear lossless condensers)"
+    },
+    {
+      "citation": "C. Bachoc, O. Serra, G. Zemor (2015), Revisiting Kneser's Theorem for Field Extensions, arXiv:1510.01354",
+      "url": "https://arxiv.org/abs/1510.01354",
+      "section_theorem": "Theorem 1 (linear Kneser theorem for dim(W * W))"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "CERTIFIED": {
+    "scope": "Official archived baseline #76 ONLY (no verifier/KMB run here).",
+    "baseline_score_B": 306.231705418,
+    "baseline_Q": 889,
+    "baseline_official_shots": 307200,
+    "baseline_errors": 0
+  },
+  "VERIFIED": {
+    "scope": "F_5 and F_5^{-1} in-place monic quintic split over GF(4096) (mod 0x1053) at Q<=876, 0 dirty wires. Does not include H or F_3, F_7..F_35.",
+    "quick_mode": false,
+    "sample_seed": 290070631,
+    "weighted_cases": 102400,
+    "shared_directed_cases": 40,
+    "extra_singular_cases": 672,
+    "total_gate_cases": 103112,
+    "cohort_r5_sha256": "bea00c7e57dabce65b0e230adb142afcabb893187e5911cc7b8db5ef2c8ce1b0",
+    "weighted_r5_k_hist": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 102400
+    },
+    "singular_breakdown": {
+      "k0": 1,
+      "k1": 9,
+      "k2": 5,
+      "k3": 34,
+      "k4": 114,
+      "k5_high": 14,
+      "c0_zero": 120,
+      "a3_zero": 120,
+      "c2_zero": 140,
+      "c3_zero": 140,
+      "bj_c2_c3_zero": 68,
+      "pR_zero": 40,
+      "pC_zero": 40,
+      "gf64_coset": 80,
+      "idx63_boundary": 3
+    },
+    "forward": {
+      "T": 9945,
+      "Q": 876,
+      "peak_clean_ancillas": 111,
+      "dirty_wires_used": 0,
+      "ops": {
+        "X": 5257,
+        "CCX": 9825,
+        "HMR": 3785,
+        "CZ_IF": 34929,
+        "CX": 1470369,
+        "Z_IF": 9624,
+        "SWAP": 24,
+        "CSWAP": 120
+      },
+      "stages": [
+        {
+          "stage": "z3 + depress D5 -> P",
+          "T": 191,
+          "HMR": 22,
+          "peak_Q_so_far": 788,
+          "live_ancillas": 1
+        },
+        {
+          "stage": "Stage A: GF(64) 3-step folding -> v*",
+          "T": 2702,
+          "HMR": 1142,
+          "peak_Q_so_far": 868,
+          "live_ancillas": 7
+        },
+        {
+          "stage": "Stage B: shift & scan -> t*",
+          "T": 1334,
+          "HMR": 944,
+          "peak_Q_so_far": 868,
+          "live_ancillas": 13
+        },
+        {
+          "stage": "Stage C: deflate & Ferrari -> (a, b)",
+          "T": 3736,
+          "HMR": 1189,
+          "peak_Q_so_far": 876,
+          "live_ancillas": 25
+        },
+        {
+          "stage": "Stage D: divide D5/(X^2+sX+p) -> [s,p,C]",
+          "T": 611,
+          "HMR": 34,
+          "peak_Q_so_far": 876,
+          "live_ancillas": 24
+        },
+        {
+          "stage": "Stage E: asymmetric uncomp of t* & a",
+          "T": 1371,
+          "HMR": 454,
+          "peak_Q_so_far": 876,
+          "live_ancillas": 0
+        }
+      ],
+      "ledger_sha256": "dbe93bde114093c3cc103883b2028dbe8016bef6d9c40a20114c85ede0aaf3c4"
+    },
+    "inverse": {
+      "T": 9973,
+      "Q": 876,
+      "peak_clean_ancillas": 111,
+      "dirty_wires_used": 0,
+      "ops": {
+        "CX": 1471521,
+        "CCX": 9853,
+        "HMR": 3790,
+        "Z_IF": 9654,
+        "CZ_IF": 34968,
+        "X": 5257,
+        "CSWAP": 120,
+        "SWAP": 24
+      },
+      "stages": [
+        {
+          "stage": "Inv Stage E: recover a & t* from [s,p,C]",
+          "T": 1371,
+          "HMR": 454,
+          "peak_Q_so_far": 871,
+          "live_ancillas": 24
+        },
+        {
+          "stage": "Inv Stage D: multiply (X^2+sX+p)C -> D5 & deflate",
+          "T": 611,
+          "HMR": 34,
+          "peak_Q_so_far": 871,
+          "live_ancillas": 25
+        },
+        {
+          "stage": "Inv Stage C: uncompute (a,b) via Ferrari",
+          "T": 3764,
+          "HMR": 1194,
+          "peak_Q_so_far": 876,
+          "live_ancillas": 13
+        },
+        {
+          "stage": "Inv Stage B: uncompute u*",
+          "T": 1334,
+          "HMR": 944,
+          "peak_Q_so_far": 876,
+          "live_ancillas": 7
+        },
+        {
+          "stage": "Inv Stage A: uncompute v* via GF(64) folding",
+          "T": 2702,
+          "HMR": 1142,
+          "peak_Q_so_far": 876,
+          "live_ancillas": 1
+        },
+        {
+          "stage": "Inv depress P -> D5 + drop z3",
+          "T": 191,
+          "HMR": 22,
+          "peak_Q_so_far": 876,
+          "live_ancillas": 0
+        }
+      ],
+      "ledger_sha256": "78812aa42e423a698c65f44733fc56d019280738c7d66ac1a5e20c47e6ecd0e1"
+    },
+    "total_T_F5_and_inv": 19918,
+    "max_Q": 876,
+    "dirty_wires_used": 0,
+    "data_independent_gate_stream_verified": true,
+    "value_errors": 0,
+    "restoration_errors": 0,
+    "HMR_unpaid_coefficients": 0,
+    "HMR_coefficients_replayed_weighted": 775680000,
+    "HMR_coefficients_replayed_all": 781073400,
+    "algebraic_theorems": {
+      "bring_jerrard_GF4096_root_count_hist": {
+        "0": 1638,
+        "2": 1366,
+        "1": 1024,
+        "5": 68
+      },
+      "bring_jerrard_68_frobenius_orbit_lengths": [
+        1,
+        3,
+        4,
+        6,
+        6,
+        12,
+        12,
+        12,
+        12
+      ],
+      "bring_jerrard_9_raw_separating_bits": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11
+      ],
+      "char2_rational_bring_jerrard": {
+        "tested": 1954,
+        "already_bj": 20,
+        "c2_zero": 71,
+        "c3_zero": 57,
+        "delta2_zero": 0,
+        "trace_fail": 0,
+        "cubic_collapse_fail": 0,
+        "k3_zero": 11,
+        "B_zero_recovered_by_alpha_div_lambda": 11,
+        "A_zero_recovered_by_5th_root": 5,
+        "BJ68_all5_lagrange_exact": 1938
+      },
+      "affine_multiple_msb_rref": {
+        "tested": 500,
+        "strictly_sorted_exact": 500,
+        "c0_zero_3d_subspaces_tested": 1,
+        "width_obstruction_bits": 144,
+        "clean_ancilla_budget_Q876": 111
+      }
+    },
+    "forward_time_s": 19.942,
+    "inverse_time_s": 10.298,
+    "total_time_s": 56.035,
+    "peak_RSS_bytes": 41566208
+  },
+  "PROJECTED": {
+    "assumptions": "Prior verified components = 200,774 T at Q=876 (pair_council_03/RESULTS.md); R0 = 1.1912604648115832; assumes remaining H^{+/-1} and F_3, F_7..F_35^{+/-1} stay within Q=876 (or Q=889) with zero errors.",
+    "missing_components": "H^{+/-1}, F_3^{+/-1}, and F_7..F_35^{+/-1}",
+    "F5_pair_T": 19918,
+    "remaining_budget_for_H_and_other_16_Fr_at_Q876": 96544.432078,
+    "remaining_budget_for_H_and_other_16_Fr_at_Q889": 87334.263129,
+    "F5_share_of_Q876_remaining_budget_pct": 17.103,
+    "total_score_B": null,
+    "build_ready": false
+  }
+}

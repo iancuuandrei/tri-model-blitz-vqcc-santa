@@ -1,0 +1,245 @@
+{
+  "track": "max_source",
+  "source_call": "source76 S1+S2, reciprocal between consecutive twin places, scale into infinity and synthesis",
+  "scope": "Raw 70 moments through scaled D*, N*=U P* mod D*, fixed-place word solver, and full inverse. Fixed public Google DQI benchmark only.",
+  "verified": {
+    "rows": 103078,
+    "weighted": 102400,
+    "weighted_jumps": {
+      "jump_1": 3177503,
+      "jump_2": 731
+    },
+    "weighted_sha256": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+    "emergency_rows_in_main": 0,
+    "synthetic_emergency": 4,
+    "reverse_J_reduction": 16,
+    "failed": 0
+  },
+  "projected": {
+    "target_Q": 889,
+    "target_both_T": [
+      132794,
+      148726
+    ],
+    "prices_T": {
+      "M": 42,
+      "K": 99,
+      "I": 102,
+      "J": 228
+    },
+    "units": "M and I in F. K and J in quadratic extension. J priced as 3 M plus I. Field counts alone do not price a circuit.",
+    "direct": {
+      "forward": {
+        "stages": {
+          "old_pairs": {
+            "M": 272,
+            "K": 408
+          },
+          "normalize": {
+            "K": 32,
+            "J": 0
+          },
+          "own_pairs": {
+            "M": 34,
+            "K": 33,
+            "J": 34
+          },
+          "real_boundary": {
+            "M": 71,
+            "I": 1
+          },
+          "polynomial_tail": {
+            "M": 1258
+          },
+          "peel_residues": {
+            "K": 0,
+            "J": 0
+          }
+        },
+        "counts": {
+          "M": 1635,
+          "K": 473,
+          "J": 34,
+          "I": 1
+        },
+        "base_equivalent": {
+          "M": 3156,
+          "I": 35
+        }
+      },
+      "backward": {
+        "stages": {
+          "old_pairs": {
+            "M": 272,
+            "K": 408
+          },
+          "normalize": {
+            "K": 32,
+            "J": 16
+          },
+          "own_pairs": {
+            "M": 34,
+            "K": 34,
+            "J": 1
+          },
+          "real_boundary": {
+            "M": 71,
+            "I": 1
+          },
+          "polynomial_tail": {
+            "M": 1258
+          },
+          "peel_residues": {
+            "K": 34,
+            "J": 34
+          }
+        },
+        "counts": {
+          "M": 1635,
+          "K": 508,
+          "J": 51,
+          "I": 1
+        },
+        "base_equivalent": {
+          "M": 3312,
+          "I": 52
+        }
+      },
+      "both": {
+        "M": 3270,
+        "K": 981,
+        "J": 85,
+        "I": 2
+      },
+      "base_equivalent": {
+        "M": 6468,
+        "I": 87
+      },
+      "T_products_only": 234459,
+      "T_with_separate_reciprocals": 254043
+    },
+    "short": {
+      "forward": {
+        "stages": {
+          "old_pairs": {
+            "M": 272,
+            "K": 408
+          },
+          "normalize": {
+            "K": 32,
+            "J": 0
+          },
+          "own_pairs": {
+            "M": 34,
+            "K": 33,
+            "J": 34
+          },
+          "real_boundary": {
+            "M": 71,
+            "I": 1
+          },
+          "polynomial_tail": {
+            "M": 663
+          },
+          "peel_residues": {
+            "K": 0,
+            "J": 0
+          }
+        },
+        "counts": {
+          "M": 1040,
+          "K": 473,
+          "J": 34,
+          "I": 1
+        },
+        "base_equivalent": {
+          "M": 2561,
+          "I": 35
+        }
+      },
+      "backward": {
+        "stages": {
+          "old_pairs": {
+            "M": 272,
+            "K": 408
+          },
+          "normalize": {
+            "K": 32,
+            "J": 16
+          },
+          "own_pairs": {
+            "M": 34,
+            "K": 34,
+            "J": 1
+          },
+          "real_boundary": {
+            "M": 71,
+            "I": 1
+          },
+          "polynomial_tail": {
+            "M": 628
+          },
+          "peel_residues": {
+            "K": 34,
+            "J": 34
+          }
+        },
+        "counts": {
+          "M": 1005,
+          "K": 508,
+          "J": 51,
+          "I": 1
+        },
+        "base_equivalent": {
+          "M": 2682,
+          "I": 52
+        }
+      },
+      "both": {
+        "M": 2045,
+        "K": 981,
+        "J": 85,
+        "I": 2
+      },
+      "base_equivalent": {
+        "M": 5243,
+        "I": 87
+      },
+      "T_products_only": 183009,
+      "T_with_separate_reciprocals": 202593
+    },
+    "conditional_lower_bound": {
+      "assumptions": "Generic, isolated cells. Base-linear data with control products inside a query. Arbitrary control-only preprocessing is free. No paid result shared across cells.",
+      "by_stage_T_per_direction": {
+        "old_pairs": 39984,
+        "interior_handoffs": 6300,
+        "infinity_pairs": 2142,
+        "polynomial_cells": 27846
+      },
+      "both_T": 152544,
+      "overshoot_T_by_target": [
+        19750,
+        3818
+      ]
+    },
+    "interface_bits": 865,
+    "spare_bits_at_target": 24,
+    "global_peak": null,
+    "HMR": null,
+    "net_saving": null,
+    "new_score": null,
+    "build": false,
+    "missing": [
+      "coherent stop and exception handling, cost and space of emergency path",
+      "field gates, HMR signs, controls, clearing, width at every cut",
+      "reprice the terminal, public mask map and scan in one integration"
+    ]
+  },
+  "missing": [
+    "coherent stop and exception handling, cost and space of emergency path",
+    "field gates, HMR signs, controls, clearing, width at every cut",
+    "reprice the terminal, public mask map and scan in one integration"
+  ],
+  "build": false,
+  "net_saving": null
+}

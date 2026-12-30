@@ -1,0 +1,272 @@
+{
+  "track": "neon_stream",
+  "source_call": "confluent_ext.Ext.hoist_block / hoist5.hoist_block5 + plain_query + old_double (B2..A4) + SeqEnd.PA",
+  "scope": "Original #76 S1 extract derivative-correction blocks and intervening node queries (a=3..16 and terminal PA at x=0, both forward and return passes, Q<=889 vs wider width) at exact archived #76 boundaries. No whole-circuit emission or competition score claim.",
+  "verified": {
+    "extract_static_T": 55212,
+    "extract_return_static_T": 59972,
+    "query_loop_both_dirs_T": 82560,
+    "weighted": 102400,
+    "historical": 14,
+    "edge_cases": 256,
+    "total_lanes": 102670,
+    "circuits": {
+      "C0_hoist5_L4_ref": {
+        "L": 4,
+        "forward_T": 2058,
+        "both_passes_T": 4116,
+        "baseline_76_both_passes_T": 4116,
+        "delta_vs_76_both_passes_T": 0,
+        "peak_Q": 888,
+        "independent_HMR_coefficients_both_passes": 27104880,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      },
+      "C1_L5_5plus1_Q888": {
+        "L": 5,
+        "forward_T": 4410,
+        "both_passes_T": 8820,
+        "baseline_76_both_passes_T": 6236,
+        "delta_vs_76_both_passes_T": 2584,
+        "peak_Q": 888,
+        "independent_HMR_coefficients_both_passes": 56673840,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      },
+      "C2_L6_3plus3_Q888": {
+        "L": 6,
+        "forward_T": 5640,
+        "both_passes_T": 11280,
+        "baseline_76_both_passes_T": 7306,
+        "delta_vs_76_both_passes_T": 3974,
+        "peak_Q": 888,
+        "independent_HMR_coefficients_both_passes": 29568960,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      },
+      "C3_L8_332_Q888": {
+        "L": 8,
+        "forward_T": 9654,
+        "both_passes_T": 19308,
+        "baseline_76_both_passes_T": 9812,
+        "delta_vs_76_both_passes_T": 9496,
+        "peak_Q": 888,
+        "independent_HMR_coefficients_both_passes": 39425280,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      },
+      "C4_L5_pole_single_batch_Q936": {
+        "L": 5,
+        "forward_T": 3675,
+        "both_passes_T": 7350,
+        "baseline_76_both_passes_T": 6236,
+        "delta_vs_76_both_passes_T": 1114,
+        "peak_Q": 936,
+        "independent_HMR_coefficients_both_passes": 86242800,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "reversal_errors": 0,
+        "scratch_errors": 0
+      }
+    },
+    "hoist6_pair_both_dirs_T": 11928,
+    "hoist6_pair_improvement_both_dirs_T": 3108,
+    "physical_affine_rank": {
+      "weight": 35,
+      "rows": 2818,
+      "base_features": 1561,
+      "rank_base": 1561,
+      "families": {
+        "H5_6pts": {
+          "bits": 72,
+          "rank_plus": 1633,
+          "extra_independent_bits": 72
+        },
+        "H6_6pts": {
+          "bits": 72,
+          "rank_plus": 1633,
+          "extra_independent_bits": 72
+        },
+        "H8_8pts": {
+          "bits": 96,
+          "rank_plus": 1657,
+          "extra_independent_bits": 96
+        },
+        "Block2_HT_7words": {
+          "bits": 84,
+          "rank_plus": 1645,
+          "extra_independent_bits": 84
+        },
+        "M1_query_matrix_16words": {
+          "bits": 192,
+          "rank_plus": 1753,
+          "extra_independent_bits": 192
+        }
+      }
+    },
+    "order": [
+      0,
+      1,
+      2,
+      10,
+      15,
+      11,
+      14,
+      12,
+      13,
+      9,
+      5,
+      3,
+      8,
+      4,
+      16,
+      7,
+      6
+    ]
+  },
+  "projected": {
+    "build": false,
+    "net_saving": null,
+    "units": "static T across both passes (extract + extract_return) unless marked per_dir",
+    "verdict": "keep_76",
+    "target_2000T_at_Q889_feasible_in_studied_family": false,
+    "landscape": {
+      "prefix_table": [
+        {
+          "L": 4,
+          "a0": 3,
+          "nodes": 14,
+          "deg_H": 3,
+          "samples": 4,
+          "S_max_at_Q889": 5,
+          "budget_76_per_dir_T": 2058,
+          "node_prod_floor_Q889_per_dir_T": 1386,
+          "setup_margin_Q889_per_dir_T": 672,
+          "fwd_only_setup_floor_per_dir_T": 420,
+          "q889_floor_minus_budget_per_dir_T": -252,
+          "unbounded_width_per_dir_T": 1806,
+          "unbounded_saving_both_dirs_T": 504,
+          "unbounded_peak_Q": 948
+        },
+        {
+          "L": 5,
+          "a0": 3,
+          "nodes": 14,
+          "deg_H": 5,
+          "samples": 6,
+          "S_max_at_Q889": 5,
+          "budget_76_per_dir_T": 3118,
+          "node_prod_floor_Q889_per_dir_T": 2562,
+          "setup_margin_Q889_per_dir_T": 556,
+          "fwd_only_setup_floor_per_dir_T": 798,
+          "q889_floor_minus_budget_per_dir_T": 242,
+          "unbounded_width_per_dir_T": 2184,
+          "unbounded_saving_both_dirs_T": 1868,
+          "unbounded_peak_Q": 1020
+        },
+        {
+          "L": 6,
+          "a0": 4,
+          "nodes": 13,
+          "deg_H": 5,
+          "samples": 6,
+          "S_max_at_Q889": 3,
+          "budget_76_per_dir_T": 3653,
+          "node_prod_floor_Q889_per_dir_T": 2574,
+          "setup_margin_Q889_per_dir_T": 1079,
+          "fwd_only_setup_floor_per_dir_T": 882,
+          "q889_floor_minus_budget_per_dir_T": -197,
+          "unbounded_width_per_dir_T": 2169,
+          "unbounded_saving_both_dirs_T": 2968,
+          "unbounded_peak_Q": 1044
+        },
+        {
+          "L": 8,
+          "a0": 5,
+          "nodes": 12,
+          "deg_H": 7,
+          "samples": 8,
+          "S_max_at_Q889": 3,
+          "budget_76_per_dir_T": 4906,
+          "node_prod_floor_Q889_per_dir_T": 3564,
+          "setup_margin_Q889_per_dir_T": 1342,
+          "fwd_only_setup_floor_per_dir_T": 1512,
+          "q889_floor_minus_budget_per_dir_T": 170,
+          "unbounded_width_per_dir_T": 2700,
+          "unbounded_saving_both_dirs_T": 4412,
+          "unbounded_peak_Q": 1116
+        },
+        {
+          "L": 10,
+          "a0": 6,
+          "nodes": 11,
+          "deg_H": 9,
+          "samples": 10,
+          "S_max_at_Q889": 3,
+          "budget_76_per_dir_T": 5916,
+          "node_prod_floor_Q889_per_dir_T": 4191,
+          "setup_margin_Q889_per_dir_T": 1725,
+          "fwd_only_setup_floor_per_dir_T": 2310,
+          "q889_floor_minus_budget_per_dir_T": 585,
+          "unbounded_width_per_dir_T": 3399,
+          "unbounded_saving_both_dirs_T": 5034,
+          "unbounded_peak_Q": 1188
+        },
+        {
+          "L": 12,
+          "a0": 7,
+          "nodes": 10,
+          "deg_H": 11,
+          "samples": 12,
+          "S_max_at_Q889": 3,
+          "budget_76_per_dir_T": 6728,
+          "node_prod_floor_Q889_per_dir_T": 3960,
+          "setup_margin_Q889_per_dir_T": 2768,
+          "fwd_only_setup_floor_per_dir_T": 3276,
+          "q889_floor_minus_budget_per_dir_T": 508,
+          "unbounded_width_per_dir_T": 4266,
+          "unbounded_saving_both_dirs_T": 4924,
+          "unbounded_peak_Q": 1260
+        }
+      ],
+      "carried_block2": {
+        "nodes_5_to_16": 12,
+        "gross_saving_per_dir_T": 1072,
+        "cached_setup_teardown_min_per_dir_T": 546,
+        "cached_hoist5_setup_per_dir_T": 630,
+        "cached_optimistic_saving_both_dirs_T": 1052,
+        "cached_extra_Q": 84,
+        "cached_peak_Q_forward": 960,
+        "cached_peak_Q_return_with_seam76": 973,
+        "recomputed_per_node_extra_both_dirs_T": 10960
+      },
+      "loop_interchange": {
+        "extra_Q_per_extra_node": 24,
+        "all_14_nodes_extra_Q": 336,
+        "return_a10_to_a16_free_Q": 12,
+        "tile_B2_margin_per_pair_T": -14,
+        "min_tile_B_to_break_even": 3,
+        "min_tile_extra_Q": 72
+      }
+    },
+    "assumptions": "Exact #76 S1 archived boundaries, fixed factor order, 864 live qubits at a=3..8 (carry=1 only at a=3; live carry at a>=4; 877 live on extract_return for a=10..16 due to seam76). Forward-only setup floors assume unbounded width and zero teardown cost.",
+    "missing": [
+      "Positive net T saving at Q <= 889",
+      "Whole-circuit integration, lowering, postpass, and official qualification"
+    ]
+  },
+  "missing": [
+    "Positive net T saving at Q <= 889",
+    "Whole-circuit integration, lowering, postpass, and official qualification"
+  ],
+  "build": false,
+  "net_saving": null
+}

@@ -1,0 +1,106 @@
+--- a/vendor/norm_root.py
++++ b/vendor/norm_root.py
+@@ -64,7 +64,12 @@
+     f0, f1, f2, f3 = P[1], P[2], P[4], P[8]
+ 
+     # Erase P[9] = f3 & f0 (0 Tof; k <= 9)
+-    c.and_erase(f3, f0, P[9])
++    # Forward only. P[9] now equals [4<=x<=15]. Preserve it through DIV1.
++    c.rare = c.free[0]
++    assert c.rare == 35
++    c.reclaim([c.rare])
++    c.swap(P[9], c.rare)
++    c.free_([P[9]])
+ 
+     # P[6] = f3 ^ (f2 & f1) -> strip f3 so P[6] holds t21 = f2 & f1!
+     c.cx(f3, P[6])
+@@ -195,6 +200,9 @@
+     # Independent inverse networks also record selected switch differences.
+     save_ops = c.ops
+     # Match the incoming generator's free-wire order at the block exit.
++    # Reverse starts with this wire clean. Restore the original reverse bank.
++    c.free_([c.rare])
++    c.free.insert(0, c.free.pop())
+     pool = c.free.copy()
+     c.ops = []
+     f0, f1, f2, f3 = F
+@@ -444,4 +452,6 @@
+     expected = pool[:-6] + [pool[j] for j in (-1, -6, -5, -2, -3, -4)]
+     assert sorted(expected) == sorted(c.free)
+     c.free[:] = expected
++    c.reclaim([c.rare])
++    assert c.rare not in c.free
+     return F
+--- a/vendor/invsqrt_fc_arith.py
++++ b/vendor/invsqrt_fc_arith.py
+@@ -112,12 +112,23 @@
+ def add_gidney(c, src, tgt, cin=None):
+     n = len(tgt)
+     src = list(src) + [None] * (n - len(src))
++    # CENTRE's final addend bit pair is 1,0. Inject carry=OR(b,c)
++    # into the top target without the former ninth temporary AND wire.
++    direct = c.tags[-1][1] == "CENTRE"
++    if direct:
++        assert n==11 and src[-2:]==[ONE,None]
+     carries = [(cin, "in")]
+-    for i in range(n - 1):
++    for i in range(n - 1 - int(direct)):
+         cc = carries[-1][0]
+         t, kind = _maj_compute(c, src[i], tgt[i], cc)
+         carries.append((t, kind))
+-    for i in range(n - 1, -1, -1):
++    if direct:
++        b,d,z=tgt[-2],carries[-1][0],tgt[-1]
++        assert isinstance(d,int)
++        c.cx(b,z)
++        c.cx(d,z)
++        c.ccx(b,d,z)
++    for i in range(n - 1 - int(direct), -1, -1):
+         _sum_into(c, src[i], carries[i][0], tgt[i])
+         if i >= 1:
+             t, kind = carries[i]
+@@ -265,6 +276,8 @@
+     src = list(src) + [None] * (n - len(src))
+     need = gidney_need(src, tgt, cin)
+     cap = getattr(c, "cap", 10 ** 9)
++    if c.tags[-1][1] == "CENTRE":
++        return add_gidney(c,src,tgt,cin)
+     if force == "cuccaro":
+         return add_cuccaro(c, src, tgt, cin)
+     if force == "gidney" or c.live + need <= cap:
+--- a/core.py
++++ b/core.py
+@@ -126,6 +126,8 @@
+         self.end_block(bid)
+         state = self.free, self.live
+         self.ops = []
++        if spares is None and self.tags[-1][1] == "DIV1":
++            spares = [self.rare] + self.free
+         self.free = list(self.free if spares is None else spares)
+         self.live = self.cap - len(self.free)
+         func()
+@@ -324,6 +326,8 @@
+         return
+     L = max(0, n - 2 - NW.free_prefix(src, n, cin))
+     bank = c.free + c.extra + list(extra)
++    if c.tags[-1][1] == "DIV1":
++        bank = [c.rare] + bank
+     assert len(set(bank)) == len(bank) and not set(bank) & (set(tgt) | sources)
+     C = len(bank)
+     start = len(c.ops)
+--- a/scale.py
++++ b/scale.py
+@@ -388,7 +388,12 @@
+     c.scale_debt = c.bit()
+     # k in 0..9: for g == 1 (k in {8, 9}), b == 0, d == 0, a == [k == 9].
+     # i = g & ~a = [k == 8]; g ^ i = [k == 9].
+-    c.x(a); i = c.and_compute(a, g); c.x(a)
++    # g XOR P[9] is i = [k=8]. No product or new debt.
++    i = c.alloc()[0]
++    c.swap(c.rare,i)
++    c.cx(g,i)
++    c.free_([c.rare])
++    c.free.insert(0,c.free.pop())
+     c.cx(i, a); c.cx(g, b); c.cx(g, d)
+     # CODE = (0, 1, 2): k=7->0, k=8->1 (D[0]), k=9->2 (D[1])
+     c.cx(i, D[0]); c.xor(D[1], g, i)

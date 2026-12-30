@@ -1,0 +1,41 @@
+{
+  "discovery_id": "D-CHEM-0004",
+  "title": "5+5+5 Delayed-Monomial & Joined-Singles 4+7 Emitter (#84/#86)",
+  "source_run": "Astra #84 / Astra Certifier #86",
+  "status_tag": "CERTIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Partitioning the 15 M=16 low ANF masks into three groups of 5 with delayed monomial computation minimizes writes.",
+  "mechanism": "Groups {1,2,3,7,11}, {4,8,12,13,14}, {5,6,9,10,15} with joined singles cut #77 follower 253->244 CCX and f10 to 3,996 CCX.",
+  "component": "angle_compiler",
+  "requires": [
+    "J=5_brot=7",
+    "M16_follower"
+  ],
+  "provides": [
+    "555_delayed_monomial_emitter"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "253_ccx_floor_at_m23"
+  ],
+  "resource_delta": {
+    "ccx_per_follower": -9,
+    "qubits": 0,
+    "e2_mHa": 0.0
+  },
+  "assumptions": [
+    "QUBIT_CAP=128",
+    "M=16"
+  ],
+  "evidence": [
+    "3/3 official WSL CERTIFIED in #86: 274,279,553.9219718, 3,996 CCX/pass, 315/315 + 30/30 mutations rejected"
+  ],
+  "counterexamples": [
+    "Does not improve full-rank m=30 leaders (93 <= W <= 96 proven tight on #77 B1)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra86_certify_f10_274m_allgreen/source.zip",
+  "reproduction_command": "See chem_astra86_certify_f10_274m_allgreen/RESULTS.md",
+  "unresolved_questions": [
+    "Exact lossless savings when applied immediately to #83's 3,870-CCX table"
+  ]
+}

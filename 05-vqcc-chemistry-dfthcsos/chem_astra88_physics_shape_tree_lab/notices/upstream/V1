@@ -1,0 +1,14 @@
+V1-APEX FeMoCo numerical trainer
+Copyright 2026 V1-APEX contributors
+Distributed under the Apache License, Version 2.0.
+
+The implementation draws on the Council 4 round-two mathematical descriptions
+by Astra, Fable and Neon. It adapts the price-law regraft algorithm, density
+dual, gap retraction and within-row polish described in the Apache-2.0 Opus
+reference train_femoco_sub190m.py. The new implementation adds cold spectral
+pooling, tied layouts, GPU kernels, anchored L-BFGS, priced locking, bound
+monitoring, explicit gates and numerical readback. No external trained
+parameters or tree tables are distributed with the source.
+
+The official Google dfthcsos package and raw Hamiltonian inputs remain separate
+dependencies and retain their original terms. No circuit is included.

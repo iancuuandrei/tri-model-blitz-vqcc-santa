@@ -1,0 +1,211 @@
+{
+  "VERIFIED": {
+    "scope": "DQI dual port, word algorithm, shared quadratic remainder. No gates.",
+    "spdx": "Apache-2.0",
+    "script_sha256": "629ff41b4bbf2ab1ea02a6a25deec3e5e422c8fd52ca97cbcd838dc07b1c9d83",
+    "input_sha256": {
+      "rows": "c09f0fe7c7f5006bf25f3e02da685b405d7f268abf93c53261d3d308140ec9d3",
+      "P": "1627c4c0d368fe0deac5301c45226e2e1f83184f2ca8e56131d077e68e9afe41",
+      "dual": "54ab869bfc279ab92c3ea4e39a485c3552d8b5c9b4d92fea595a3b705ff48b7c"
+    },
+    "place_ascending": [
+      2048,
+      1,
+      1
+    ],
+    "absolute_trace": 1,
+    "fixed_W": "Q^8",
+    "packing": "W U + (X W+1) V",
+    "implementation": "One Q-adic grid throughout. Shared pivot evaluations for one joint RHS product and a separate denominator product. Both directions compare full and folded congruence.",
+    "cohorts": {
+      "historical": {
+        "rows": 14,
+        "orders_s": {
+          "0": 1,
+          "1": 6,
+          "2": 5,
+          "3": 2
+        },
+        "noncanonical_L": 13,
+        "changed_K": 13,
+        "nonzero_C_divisible_by_Q": 0,
+        "failed": 0,
+        "hashes": {
+          "reference_D_K": "a9e2b37c5d00e78862a06052d40d62b1fa88c92a765167ca9072ffdfaca1dc3a",
+          "reference_L": "674759c82d8791d4c686ab69548511df85b4ec6add45e848512b85290ad500e2",
+          "new_D_K": "d75d22564ebad39d12af5d47ea4c17daf22ec2aa2f638fa9abfb2c1dc100ac6f",
+          "new_L": "a0f39255c74739037d521a7645fe65d5b3928cd3a8e3589a2511dcf9badcdd0a",
+          "restored_D_P": "6470258e426dbac242b0da938aca92c7ca655fd5356b5b8a1dd1e73a1b2936ca",
+          "input_D_P": "6470258e426dbac242b0da938aca92c7ca655fd5356b5b8a1dd1e73a1b2936ca"
+        }
+      },
+      "directed": {
+        "rows": 664,
+        "orders_s": {
+          "0": 80,
+          "1": 65,
+          "2": 61,
+          "3": 57,
+          "4": 53,
+          "5": 49,
+          "6": 45,
+          "7": 42,
+          "8": 40,
+          "9": 35,
+          "10": 31,
+          "11": 27,
+          "12": 23,
+          "13": 19,
+          "14": 15,
+          "15": 11,
+          "16": 7,
+          "17": 4
+        },
+        "noncanonical_L": 556,
+        "changed_K": 556,
+        "nonzero_C_divisible_by_Q": 0,
+        "failed": 0,
+        "hashes": {
+          "reference_D_K": "41bbe3928a87d13064edeece1e1faccd95328c38d6c12305f4122bf76e62d0c1",
+          "reference_L": "188d32cd043fb4d29a2d0afefd231f3fbea6950c408d9e093e4b23e6ade10a7e",
+          "new_D_K": "fe155df9d85556c297540eb6d5074b502cf9ead2634ddb3a8c8c10f13a82d2d7",
+          "new_L": "3860bf42584759f12253c1c3eec785e347041382d96b672487d40a7f0c4eca0e",
+          "restored_D_P": "004aaaee6023b1614358601f993f9587b40fb9718221114d61bfa20035ed01fa",
+          "input_D_P": "004aaaee6023b1614358601f993f9587b40fb9718221114d61bfa20035ed01fa"
+        }
+      },
+      "weighted": {
+        "rows": 102400,
+        "orders_s": {
+          "0": 12322,
+          "1": 34811,
+          "2": 32117,
+          "3": 16502,
+          "4": 5325,
+          "5": 1117,
+          "6": 179,
+          "7": 26,
+          "8": 1
+        },
+        "noncanonical_L": 90078,
+        "changed_K": 90078,
+        "nonzero_C_divisible_by_Q": 0,
+        "failed": 0,
+        "hashes": {
+          "reference_D_K": "3364d8c72593bb5d2e157c67af5f0841505d542cc248076e9f61a59f49205a2b",
+          "reference_L": "712d700bef739e99b3b4e055f08d82f56a5e731decbfe6b927936029863f6c5a",
+          "new_D_K": "1ced6aff66fdde9136607347c6b76b69434c6d40002fb045a2a011beda647ad5",
+          "new_L": "99ddb992ad5abb9653512793a50d8efb88d4b85d01a26e2742152338fa2dfd84",
+          "restored_D_P": "fc7bd84bae1ad0d9c57f7d709d0324447718fed53a68e07c9bc94e6515cf3cc2",
+          "input_D_P": "fc7bd84bae1ad0d9c57f7d709d0324447718fed53a68e07c9bc94e6515cf3cc2"
+        }
+      }
+    },
+    "exceptional_tests": {
+      "locator_without_padding": [
+        1076,
+        2043,
+        3420,
+        690,
+        3376,
+        1388,
+        251,
+        1
+      ],
+      "nonzero_roots": [
+        542,
+        1557,
+        1729,
+        2663,
+        2724,
+        3494,
+        3924
+      ],
+      "padding_power": 28,
+      "first_C_eq_X14_Q": true,
+      "artificial_polynomial_pairs": 64,
+      "columns": 2275,
+      "exceptional_pivots_by_count": {
+        "1": 280,
+        "2": 315,
+        "3": 350,
+        "4": 385,
+        "5": 315,
+        "6": 280,
+        "7": 315,
+        "8": 35
+      },
+      "failed": 0
+    },
+    "costs_on_actual_ports": {
+      "unit": "M = product of two variable GF(4096) words. I = nonzero base-field inversion. Public linear maps, routing and bit tests excluded.",
+      "scope": "A,B,U,V,T to A,B,Y_V,Y_U,T and inverse. T passes through. External frames excluded.",
+      "by_direction": {
+        "forward": {
+          "ledger": {
+            "top_den": 36,
+            "inverse": 36,
+            "top_rhs": 36,
+            "norm_reciprocal": 96,
+            "den_digit": 96,
+            "rhs_digit": 96,
+            "den_tail": 302,
+            "rhs_tail": 302,
+            "last": 2,
+            "center_full": 88,
+            "center_high": 86
+          },
+          "folded_M": 1140,
+          "I": 36,
+          "direct_M": 1270,
+          "folded_center_M": 174,
+          "direct_center_M": 304,
+          "center_delta_M": 130
+        },
+        "return": {
+          "ledger": {
+            "top_den": 36,
+            "inverse": 18,
+            "top_rhs": 36,
+            "norm_reciprocal": 48,
+            "den_digit": 96,
+            "rhs_digit": 96,
+            "den_tail": 302,
+            "rhs_tail": 302,
+            "last": 2,
+            "center_full": 88,
+            "center_high": 86
+          },
+          "folded_M": 1092,
+          "I": 18,
+          "direct_M": 1222,
+          "folded_center_M": 174,
+          "direct_center_M": 304,
+          "center_delta_M": 130
+        }
+      },
+      "both": {
+        "folded_M": 2232,
+        "direct_M": 2492,
+        "I": 54,
+        "center_delta_M": 260
+      }
+    },
+    "failed_values": 0,
+    "failed_inverse": 0,
+    "failed_folded_vs_direct": 0,
+    "physical_phases_tested": false
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "missing": [
+      "coherent tracking of singular and exceptional pivots and their changing register layouts",
+      "in-place extension division, accounting for all ancillas and HMR signs",
+      "tape source, integrated scan and qualification"
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "SPDX": "Apache-2.0",
+  "track": "neon_schur",
+  "input": "(D=D1 cu D(0)=1 implicit, Q=Q1, E) în ordine crescătoare a lui z, dimensiuni (m, m, 2r) cuvinte GF(4096) cu r=35-m (total 70 cuvinte = 840 qubiți). Primitiva verificată pe porți schur2x2_direct citește nemodificat (d1,d2,d3,q0,q1) și operează in-place pe (e0,e1,e2,e3) din cadrul de 840 qubiți.",
+  "output": "Pe cuvinte: perechea normalizată (u=N2, v=D2) cu deg u < r, deg v <= r, v(0)=1 și numitor minimal din Schur generalizat pe (C,G) și/sau extragere din coloana de frontieră a lui S_tilde = H_r(DE)+M12^T B(d,q) M12, plus inversa fără istoric E = u/(Dv+z^2 Qu) mod z^(2r) și restaurarea celor 70 de momente. Pe porți (schur2x2_direct): bijecție totală reversibilă in-place (e0,e1,e2,e3) <-> (u0,u1,v1,v2) pe toate cele 3 ramuri de rang fără biți de control vii la ieșire.",
+  "compatible_with": [
+    "free_width_arch_02/shared.py packets(s) în chart-ul normal z (zero padding înalt)",
+    "free_width_arch_01/chair/lifting.py (amprenta fuzionată N,A pe 102.414 cazuri locale identică: 817bec172c630f385c0192d63c34753dfb8e1d8702eba9dfbc7135d1aff4dbd1)",
+    "Conversia S3 și padding-ul fără rădăcini multiple rămân etape separate în aval"
+  ],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "Familie completă (S1 Schur explicit, S2 Schur generalizat pas-cu-pas, S3 Half-GCD pe (C,G)/(C_orig,E), S4 SolveDQE zero-Möbius) verificată pe cuvinte și prin DP exact pe toate cele 262 lățimi Q=889..1150, pe 102.400 ponderate + 14 istorice + 631 dirijate; doar primitiva locală 2x2 schur2x2_direct este compilată și verificată poartă-cu-poartă (ExactGateSim, ambele sensuri, fază, 74.676.926 benzi HMR). Costul întregului copil drept pe porți este necunoscut (null), iar ipoteza <300 B pe Q=889..1150 este falsificată pentru această familie.",
+  "verified": {
+    "receipt_sha256": "844678973cc5bb151cfafe84eb4e69e13bc07ca0b51229a59591490834e031c8",
+    "check_py_sha256": "653a11f4ad6f0205623871662dc3f097ae3bd2f41b59e256c64fe5a75394c6cb",
+    "input_S_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac",
+    "merged_local_NA_sha256": "817bec172c630f385c0192d63c34753dfb8e1d8702eba9dfbc7135d1aff4dbd1",
+    "words": {
+      "weighted": 102400,
+      "historical": 14,
+      "directed": 631,
+      "directed_m0_uncut": 154,
+      "weighted_rank_deficient": 99582,
+      "weighted_full_rank": 2818,
+      "weighted_deg_v_lt_kronecker_rank": 26,
+      "directed_rank_deficient": 459,
+      "directed_zero_child": 171,
+      "directed_deg_v_lt_kronecker_rank": 31,
+      "explicit_schur_bezoutian_matrix_checks": 1173,
+      "errors": 0
+    },
+    "width_obstructions": {
+      "generic_CG_collision_kernel_bits": 48,
+      "DQGC_full_102w_binary_affine_rank": 1224,
+      "DQGC_half_86w_binary_affine_rank": 1032
+    },
+    "isolated_gate_primitive_schur2x2_direct": {
+      "base_live_Q": 840,
+      "aux_Q": 117,
+      "peak_Q": 957,
+      "forward_T": 1319,
+      "return_T": 1541,
+      "HMR_forward": 349,
+      "HMR_return": 349,
+      "HMR_total": 698,
+      "total_gate_rows": 106987,
+      "weighted_rows": 102400,
+      "historical_rows": 14,
+      "directed_nonempty_rows": 477,
+      "directed_excluded_m0_rows": 154,
+      "synthetic_3branch_rows": 4096,
+      "total_HMR_checked_lanes": 74676926,
+      "F_buffer_words": 0,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "hmr_errors": 0,
+      "dirty_scratch": 0
+    }
+  },
+  "projected": {
+    "verdict": "FALSIFIED_FOR_SUB_300B_IN_Q889_1150",
+    "widths_scanned": 262,
+    "budget_Q889_tail_and_right_300B_T": 79520.054259,
+    "budget_Q889_tail_and_right_290B_T": 68898.458979,
+    "S1_explicit_schur_min_Q": 2880,
+    "S1_explicit_schur_both_T_lb": 207792,
+    "S2_stepwise_gen_schur_min_Q": 1224,
+    "S2_stepwise_CG_both_T": 89520,
+    "S2_stepwise_CorigE_both_T": 88512,
+    "S3_half_gcd_full_min_Q": 1224,
+    "S3_half_gcd_CG_refresh_both_T": 73888,
+    "S3_half_gcd_CorigE_matrix2x2_both_T": 69940,
+    "S3_half_gcd_Q1224_entire_front_cap_T": 35201.994,
+    "S3_half_split_k9_best_Q1032": {
+      "Q": 1032,
+      "right_T": 75652,
+      "budget_300B_T": 12618.805,
+      "excess_300B_T": 63033.195,
+      "whole_B": 379.971537
+    },
+    "S4_unbounded_SolveDQE_m18_T_both": {
+      "opt_free_cof": 72544,
+      "mat_free_elo": 81868,
+      "opt_ref": 88084,
+      "mat_real_elo": 105136,
+      "real_elo_ref": 108664
+    },
+    "S4_bounded_SolveDQE_best_opt_ref": {
+      "Q": 900,
+      "b_words": 5,
+      "right_T": 143944,
+      "budget_300B_T": 72366.485,
+      "excess_300B_T": 71577.515,
+      "whole_B": 369.066646
+    },
+    "S4_bounded_SolveDQE_best_real_elo": {
+      "Q": 948,
+      "b_words": 9,
+      "right_T": 162172,
+      "budget_300B_T": 48483.372,
+      "excess_300B_T": 113688.628,
+      "whole_B": 421.713971
+    }
+  },
+  "missing": [
+    "Circuit cuantic complet pentru întregul copil drept r=17/18 din (D,Q,E) fără materializarea lui F_r",
+    "Rutare coerentă pentru salturi h>=3, rang deficitar arbitrar k<r și tăieturi m<=16 (inclusiv cazul netăiat m=0)",
+    "Stocare sub Q=1150 și decomputare reversibilă pentru bufferul de 32 cuvinte al lui C sau pentru (D',Q') în SolveDQE",
+    "Integrare completă cu copilul stâng, fuziunea părintelui (N,A), interfața nativă S3 și build KMB"
+  ],
+  "net_saving": null,
+  "build": false
+}

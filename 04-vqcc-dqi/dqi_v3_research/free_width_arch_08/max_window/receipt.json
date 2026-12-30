@@ -1,0 +1,533 @@
+{
+  "VERIFIED": {
+    "scope": "DQI, GF(4096), patru trepte unitare cu control furnizat și pachet intern. Ambele sensuri pe cele 71 de cuvinte reale. Adjunctul fixează rândurile și pivoții.",
+    "windows": {
+      "9": {
+        "m": 9,
+        "degree_out": 13,
+        "cases": 103078,
+        "active": 102104,
+        "bypass": 974,
+        "active_by_cohort": {
+          "weighted": 102072,
+          "historical": 14,
+          "directed": 18
+        },
+        "A_last_zero": 22,
+        "B_last_zero": 26,
+        "errors_forward": 0,
+        "errors_reverse": 0,
+        "errors_adjoint": 0,
+        "errors_alternative": 0,
+        "hashes": {
+          "input": "573688df388fcb7957c754d7aa4cc927daadfec9e6ceed600e55c10c17fcc41d",
+          "output": "c1c4e72a7c80064f141cc1a8cdcb4ef5f408d00ba4b73e2ebd79f5422a9bf6f9",
+          "control": "8031b34ff10a7361c4566af22de8ad97292a2618a72ac514f82b8db6e9ee4548",
+          "in_packet": "397e808ee3f78f9a385965f0b0f00b5a5b53292cb0c79d53455ff6d9ff3e6c76",
+          "out_packet": "2bd4ae0625985023dc273814e6da6ef731ff60a96e124bbb3579a5a1d9a887bf",
+          "X_C": "09e3b0f6a65a5e9774d3edf63c8f5f1f308e946752fa50c95325329f38cd0192",
+          "pivots": "40e748bc4373d88dac3500f004644b705555a3999eeafdbefa2f9f90ba2a3a31"
+        },
+        "arithmetic": {
+          "forward": {
+            "M": 260,
+            "I": 13,
+            "products": {
+              "old_descent": 59,
+              "reverse_column": 42,
+              "reciprocal": 48,
+              "tail_V_over_A": 16,
+              "head_B_over_A": 11,
+              "row_head_X": 20,
+              "pivot": 4,
+              "rows": 50,
+              "shared_p": 6,
+              "shared_q": 4
+            },
+            "inverses": {
+              "old_heads": 8,
+              "pivot": 4,
+              "new_heads": 1
+            }
+          },
+          "reverse": {
+            "M": 268,
+            "I": 12,
+            "products": {
+              "rows": 54,
+              "pivot": 8,
+              "old_descent": 59,
+              "reverse_column": 42,
+              "reciprocal": 48,
+              "tail_V_over_A": 16,
+              "head_B_over_A": 11,
+              "row_head_X": 20,
+              "shared_p": 6,
+              "shared_q": 4
+            },
+            "inverses": {
+              "new_heads": 4,
+              "old_heads": 8
+            }
+          },
+          "alternative_K_and_quotients": {
+            "M": 80,
+            "I": 0,
+            "products": {
+              "reciprocal": 27,
+              "AV": 18,
+              "two_parities": 24,
+              "head_B_over_A": 11
+            },
+            "inverses": {}
+          },
+          "adjoint": {
+            "common_M": 30,
+            "one_side_M": 57,
+            "both_sides_M": 84
+          }
+        },
+        "cuts": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          13,
+          26
+        ],
+        "alternative_cuts": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          13
+        ],
+        "descent_and_column_M_each": 101,
+        "K_and_quotients_M_each": 75,
+        "projection_and_adjoint_shared_module_M_each": 57,
+        "rank_certificate": {
+          "weighted_active": 5120,
+          "initial_rank_each": 1057,
+          "final_rank": 3085,
+          "minimum_M_each": 169,
+          "stages": {
+            "port": {
+              "words": 71,
+              "rank": 853,
+              "gain": 852,
+              "sha256": "46f02a4535e28c5dbf4ff3bcea7cd6ab48011d71407400bccadb7f5bfc3f85de"
+            },
+            "grants": {
+              "words": 17,
+              "rank": 1057,
+              "gain": 204,
+              "sha256": "7d60cea150226fdaa42deb4744f6532b6566e2140938094365c5059140a16bca"
+            },
+            "destination": {
+              "words": 27,
+              "rank": 1381,
+              "gain": 324,
+              "sha256": "f5a3e85e45c0d2eaf301b211707193ca155e11a4121b55a4341ed1def582220d"
+            },
+            "old_1_to_m_minus_2": {
+              "words": 35,
+              "rank": 1801,
+              "gain": 420,
+              "sha256": "ef2afa8ada92f50b550e953e842aeeeda80de9fe0f6dcaa42b9a973e57a9e35e"
+            },
+            "new_first_two_rows": {
+              "words": 23,
+              "rank": 2077,
+              "gain": 276,
+              "sha256": "dd335704e6c4c226dd6b260fb60b653cc8251942ee349e2936f2011a26aa1884"
+            },
+            "X_C": {
+              "words": 14,
+              "rank": 2245,
+              "gain": 168,
+              "sha256": "43c876515851ba61280af676c4e9e3a27b0f1c1b08fd652f84c8e70ae800c95a"
+            },
+            "old_f2_to_f9": {
+              "words": 16,
+              "rank": 2437,
+              "gain": 192,
+              "sha256": "9a00b87cf67345b2f73a8739e171ffc78e92ef3a4d948d965629bf46fe6b8e72"
+            },
+            "reverse_continuants_2_to_8": {
+              "words": 42,
+              "rank": 2941,
+              "gain": 504,
+              "sha256": "675fc15778f0ad77a93ee62255bec999d81f19bdf0d67bf406e03d75076ddcaa"
+            },
+            "K1_to_K12": {
+              "words": 12,
+              "rank": 3085,
+              "gain": 144,
+              "sha256": "3953214da7bdd3899466929c43659415059c660ce139c95c678bc2a5de2dd58d"
+            }
+          }
+        }
+      },
+      "17": {
+        "m": 17,
+        "degree_out": 21,
+        "cases": 103078,
+        "active": 101880,
+        "bypass": 1198,
+        "active_by_cohort": {
+          "weighted": 101864,
+          "historical": 14,
+          "directed": 2
+        },
+        "A_last_zero": 28,
+        "B_last_zero": 27,
+        "errors_forward": 0,
+        "errors_reverse": 0,
+        "errors_adjoint": 0,
+        "errors_alternative": 0,
+        "hashes": {
+          "input": "65c58a3be94b7816158246606831b75d4f7738bda5d45ba1da6b86b95bf68d47",
+          "output": "a3797ef04141d9be56c5d23193a165ad1f75e3d172e3fb53b6e8eb8a43151131",
+          "control": "f4d06130c3111b7d12f4ad17e7aa1642062d99950b03a47786e3e9035ebf83a3",
+          "in_packet": "3e6099d9db2130a918c2a28b36a510b208e393d63e1406d23692e6b34f6530f5",
+          "out_packet": "1310c687825bce394a3be4927f1bebea7837e1ad7f6cec24965a0743b4f99c84",
+          "X_C": "aa8ae60598ecf3e8755b03f17b680c69191bd1cd343e75133f26c47691e93173",
+          "pivots": "dd9dae8a79c4f174d9de60a6f07f3d267bd248f20ca16c681f16a811fc970fda"
+        },
+        "arithmetic": {
+          "forward": {
+            "M": 571,
+            "I": 21,
+            "products": {
+              "old_descent": 183,
+              "reverse_column": 150,
+              "reciprocal": 87,
+              "tail_V_over_A": 24,
+              "head_B_over_A": 11,
+              "row_head_X": 20,
+              "pivot": 4,
+              "rows": 82,
+              "shared_p": 6,
+              "shared_q": 4
+            },
+            "inverses": {
+              "old_heads": 16,
+              "pivot": 4,
+              "new_heads": 1
+            }
+          },
+          "reverse": {
+            "M": 579,
+            "I": 20,
+            "products": {
+              "rows": 86,
+              "pivot": 8,
+              "old_descent": 183,
+              "reverse_column": 150,
+              "reciprocal": 87,
+              "tail_V_over_A": 24,
+              "head_B_over_A": 11,
+              "row_head_X": 20,
+              "shared_p": 6,
+              "shared_q": 4
+            },
+            "inverses": {
+              "new_heads": 4,
+              "old_heads": 16
+            }
+          },
+          "alternative_K_and_quotients": {
+            "M": 135,
+            "I": 0,
+            "products": {
+              "reciprocal": 50,
+              "AV": 34,
+              "two_parities": 40,
+              "head_B_over_A": 11
+            },
+            "inverses": {}
+          },
+          "adjoint": {
+            "common_M": 30,
+            "one_side_M": 65,
+            "both_sides_M": 100
+          }
+        },
+        "cuts": [
+          1,
+          2,
+          3,
+          6,
+          11,
+          21,
+          42
+        ],
+        "alternative_cuts": [
+          1,
+          2,
+          3,
+          6,
+          11,
+          21
+        ],
+        "descent_and_column_M_each": 333,
+        "K_and_quotients_M_each": 122,
+        "projection_and_adjoint_shared_module_M_each": 65,
+        "rank_certificate": {
+          "weighted_active": 5120,
+          "initial_rank_each": 1153,
+          "final_rank": 3925,
+          "minimum_M_each": 231,
+          "stages": {
+            "port": {
+              "words": 71,
+              "rank": 853,
+              "gain": 852,
+              "sha256": "44a5abafed8248917f4810bb69458b4807707001a00f59b536887bee59b0db0a"
+            },
+            "grants": {
+              "words": 25,
+              "rank": 1153,
+              "gain": 300,
+              "sha256": "752694059cd511e2e397a3f324b1c758be9ebdf403b6f6f3d460fe6a7200d170"
+            },
+            "destination": {
+              "words": 43,
+              "rank": 1669,
+              "gain": 516,
+              "sha256": "3dd194d67396273cb05d45a0d3bee3d74f42e64a1ff3eca431a9930f4819bf92"
+            },
+            "old_1_to_m_minus_2": {
+              "words": 135,
+              "rank": 3289,
+              "gain": 1620,
+              "sha256": "29f34a7249544e145937d18f0db8705fa382d4d6cbb89943b65db318bbcf8a2f"
+            },
+            "new_first_two_rows": {
+              "words": 39,
+              "rank": 3757,
+              "gain": 468,
+              "sha256": "6c44a98f0cb8cbb307aa6cf274f2d25e14bbcbe3d7088f6c73d6722157925d18"
+            },
+            "X_C": {
+              "words": 14,
+              "rank": 3925,
+              "gain": 168,
+              "sha256": "58e2a53021e5dfeff78927ec0460e10d0b62cf824295fa65aede7c4921c3e1a4"
+            }
+          }
+        }
+      },
+      "25": {
+        "m": 25,
+        "degree_out": 29,
+        "cases": 103078,
+        "active": 88732,
+        "bypass": 14346,
+        "active_by_cohort": {
+          "weighted": 88719,
+          "historical": 13,
+          "directed": 0
+        },
+        "A_last_zero": 15,
+        "B_last_zero": 16,
+        "errors_forward": 0,
+        "errors_reverse": 0,
+        "errors_adjoint": 0,
+        "errors_alternative": 0,
+        "hashes": {
+          "input": "6aef4af42617f4ff258a4d8f8b664ec9db1b0f545449043ecdb56d8af230afa9",
+          "output": "916335a915b92a6db9a78d43212f2c738a6bcae4af1e2b3e5eb54894d66721ba",
+          "control": "020ebd2cc4a147b5f5c953a311fc3cc7f9f2dd6e422f4e76d4585b9c40d42017",
+          "in_packet": "dc6fc1d64583aa41c2e3b561bb91d0266e038415b49882a92013ca07360e31e2",
+          "out_packet": "17f1b66fdf22d0e155516bdf70e0d4619b67f0183989cf3224842b7920bc4c1a",
+          "X_C": "7ad38b79185de97704c20a932462c8ecfe8d1f06115b916aa3a3c3291e4d9afb",
+          "pivots": "ed476eefd090a6f540e2224c2d62055f4af311e736d3a9fd96ed6f6690ab3037"
+        },
+        "arithmetic": {
+          "forward": {
+            "M": 1010,
+            "I": 29,
+            "products": {
+              "old_descent": 371,
+              "reverse_column": 322,
+              "reciprocal": 126,
+              "tail_V_over_A": 32,
+              "head_B_over_A": 11,
+              "row_head_X": 20,
+              "pivot": 4,
+              "rows": 114,
+              "shared_p": 6,
+              "shared_q": 4
+            },
+            "inverses": {
+              "old_heads": 24,
+              "pivot": 4,
+              "new_heads": 1
+            }
+          },
+          "reverse": {
+            "M": 1018,
+            "I": 28,
+            "products": {
+              "rows": 118,
+              "pivot": 8,
+              "old_descent": 371,
+              "reverse_column": 322,
+              "reciprocal": 126,
+              "tail_V_over_A": 32,
+              "head_B_over_A": 11,
+              "row_head_X": 20,
+              "shared_p": 6,
+              "shared_q": 4
+            },
+            "inverses": {
+              "new_heads": 4,
+              "old_heads": 24
+            }
+          },
+          "alternative_K_and_quotients": {
+            "M": 190,
+            "I": 0,
+            "products": {
+              "reciprocal": 73,
+              "AV": 50,
+              "two_parities": 56,
+              "head_B_over_A": 11
+            },
+            "inverses": {}
+          },
+          "adjoint": {
+            "common_M": 30,
+            "one_side_M": 73,
+            "both_sides_M": 116
+          }
+        },
+        "cuts": [
+          1,
+          2,
+          3,
+          4,
+          8,
+          15,
+          29,
+          58
+        ],
+        "alternative_cuts": [
+          1,
+          2,
+          3,
+          4,
+          8,
+          15,
+          29
+        ],
+        "descent_and_column_M_each": 693,
+        "K_and_quotients_M_each": 169,
+        "projection_and_adjoint_shared_module_M_each": 73,
+        "rank_certificate": {
+          "weighted_active": 5120,
+          "initial_rank_each": 1249,
+          "final_rank": 4765,
+          "minimum_M_each": 293,
+          "stages": {
+            "port": {
+              "words": 71,
+              "rank": 853,
+              "gain": 852,
+              "sha256": "b50658bffea946f7b5dbe37df0412a125483d1fa0fec173c35c177d5e9dcc192"
+            },
+            "grants": {
+              "words": 33,
+              "rank": 1249,
+              "gain": 396,
+              "sha256": "893cd031ef97805f29eeb61a109fe2a9e8e376d95f3c15b558a9914b9d154329"
+            },
+            "destination": {
+              "words": 59,
+              "rank": 1957,
+              "gain": 708,
+              "sha256": "93f51fad2eddd320157e443bfc59a6a0443af871ac054bcd7656dc39b527e71a"
+            },
+            "old_1_to_20": {
+              "words": 230,
+              "rank": 4717,
+              "gain": 2760,
+              "sha256": "516b0299c3890c7c18f5f522cdab00c3f8882386d2b80ac9431e780e9e993679"
+            },
+            "D21_head": {
+              "words": 4,
+              "rank": 4765,
+              "gain": 48,
+              "sha256": "e51ff9a219a70ff29f8eb78fcf2e09212f483138035ccb70abd2e7cac6263b85"
+            }
+          }
+        }
+      }
+    },
+    "gates": null,
+    "HMR": null,
+    "phase": null,
+    "scratch": null,
+    "global_Q": null
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "windows": {
+      "9": {
+        "prior_local_T": 13224,
+        "separate_only_minimum_T": 960,
+        "target_exclusive_T": 14184,
+        "forward_M_only_T": 10920,
+        "reverse_M_only_T": 11256,
+        "combined_M_only_T": 22176,
+        "above_threshold_T": 7992,
+        "max_combined_M": 337,
+        "joint_projection_M_only_T": 4788,
+        "rank_family_min_T": 14196,
+        "history_budget_both_M": 11,
+        "remaining_for_history_and_K_both_M": 107
+      },
+      "17": {
+        "prior_local_T": 17640,
+        "separate_only_minimum_T": 1728,
+        "target_exclusive_T": 19368,
+        "forward_M_only_T": 23982,
+        "reverse_M_only_T": 24318,
+        "combined_M_only_T": 48300,
+        "above_threshold_T": 28932,
+        "max_combined_M": 461,
+        "joint_projection_M_only_T": 5460,
+        "rank_family_min_T": 19404,
+        "history_budget_both_M": -23,
+        "remaining_for_history_and_K_both_M": 151
+      },
+      "25": {
+        "prior_local_T": 22056,
+        "separate_only_minimum_T": 2496,
+        "target_exclusive_T": 24552,
+        "forward_M_only_T": 42420,
+        "reverse_M_only_T": 42756,
+        "combined_M_only_T": 85176,
+        "above_threshold_T": 60624,
+        "max_combined_M": 584,
+        "joint_projection_M_only_T": 6132,
+        "rank_family_min_T": 24612,
+        "history_budget_both_M": -58,
+        "remaining_for_history_and_K_both_M": 194
+      }
+    },
+    "physical_T": null,
+    "score": null,
+    "rate": "42 T / produs variabil. Inversările numărate separat, fără preț.",
+    "rank_scope": "Produse de corp și operații afine binare cu inversele precizate, formând cuvintele din certificatul fiecărei ferestre.",
+    "gates": null,
+    "HMR": null,
+    "phase": null,
+    "scratch": null,
+    "global_Q": null
+  }
+}

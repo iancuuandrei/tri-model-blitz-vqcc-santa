@@ -1,0 +1,360 @@
+{
+  "VERIFIED": {
+    "scope": "Two independent XOR oracles on the sorted h9 boundary plus their Newton substeps. No S-to-h9 circuit.",
+    "hashes": {
+      "sha_input": "bbcd60927afd0269292bf612ef37725ada06c8290b0a3a3d00f5b0066260914c",
+      "sha_h9": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599"
+    },
+    "weighted": 102400,
+    "directed": 14593,
+    "extra_valid": 425,
+    "extra_zero_or_arbitrary_numerators": 850,
+    "total": 118268,
+    "raw_rows_checked_all_70_moments": 155,
+    "custom_checked_all_70_moments": 425,
+    "tag_bit_tower": 9,
+    "tag_value_polynomial": 808,
+    "h": 12,
+    "scale": 1199,
+    "tensor_basis_pairs": 108,
+    "product_CCX": 36,
+    "product_CX": 862,
+    "product_trace_sha256": "b5b52782e785613aebae3da7a210f420a6d687d0bf3f80a6e13265ef3727e6fd",
+    "layers": {
+      "G1": {
+        "tagged": 9615,
+        "degree_histogram": [
+          6,
+          669,
+          2259,
+          1047,
+          1047,
+          950,
+          1759,
+          6292,
+          199,
+          23,
+          23,
+          23,
+          23,
+          24,
+          22,
+          23,
+          23,
+          25,
+          66,
+          35,
+          9,
+          32,
+          81,
+          267,
+          688,
+          1549,
+          3289,
+          5916,
+          9676,
+          13794,
+          17040,
+          18304,
+          15743,
+          10437,
+          4621,
+          1009
+        ],
+        "raw_code_sha256": "7c36fb9b02654f8f807635e0519000482d1e6cf263bb5dfa19f1bdc17a169d00",
+        "weighted_degrees": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          8,
+          31,
+          80,
+          265,
+          688,
+          1548,
+          3288,
+          5914,
+          9675,
+          13792,
+          17038,
+          18302,
+          15742,
+          10423,
+          4609,
+          996
+        ],
+        "output_sha256": "b423b283b4796299e11414b84fdb57ed17cc65e809a101aabcef3a628f36ad9c",
+        "restored_h9_sha256": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599",
+        "forward": {
+          "T": 44506,
+          "Q": 875,
+          "ops": {
+            "CX": 1028017,
+            "X": 2202,
+            "CCX": 44506,
+            "projected_products": 1190,
+            "HMR": 1631,
+            "CZ_IF": 1631
+          },
+          "sections": {
+            "divide_linear": {
+              "T": 21998,
+              "operations": {
+                "CX": 513502,
+                "X": 680,
+                "CCX": 21998,
+                "projected_products": 595,
+                "HMR": 578,
+                "CZ_IF": 578
+              }
+            },
+            "multiply_affine": {
+              "T": 21998,
+              "operations": {
+                "CX": 514447,
+                "X": 680,
+                "CCX": 21998,
+                "projected_products": 595,
+                "HMR": 578,
+                "CZ_IF": 578
+              }
+            },
+            "tag_y0": {
+              "T": 510,
+              "operations": {
+                "CX": 68,
+                "X": 842,
+                "CCX": 510,
+                "HMR": 475,
+                "CZ_IF": 475
+              }
+            }
+          },
+          "independent_HMR_lane_checks": 192895108,
+          "HMR_errors": 0
+        },
+        "inverse": {
+          "T": 44506,
+          "Q": 875,
+          "ops": {
+            "X": 2202,
+            "CCX": 44506,
+            "HMR": 1631,
+            "CZ_IF": 1631,
+            "CX": 1028017,
+            "projected_products": 1190
+          },
+          "sections": {
+            "tag_y0": {
+              "T": 510,
+              "operations": {
+                "X": 842,
+                "CCX": 510,
+                "HMR": 475,
+                "CZ_IF": 475,
+                "CX": 68
+              }
+            },
+            "divide_affine": {
+              "T": 21998,
+              "operations": {
+                "X": 680,
+                "CCX": 21998,
+                "HMR": 578,
+                "CZ_IF": 578,
+                "CX": 514447,
+                "projected_products": 595
+              }
+            },
+            "multiply_linear": {
+              "T": 21998,
+              "operations": {
+                "X": 680,
+                "CCX": 21998,
+                "HMR": 578,
+                "CZ_IF": 578,
+                "CX": 513502,
+                "projected_products": 595
+              }
+            }
+          },
+          "independent_HMR_lane_checks": 192895108,
+          "HMR_errors": 0
+        },
+        "middle_match": true,
+        "errors": 0,
+        "restoration_errors": 0
+      },
+      "G2": {
+        "tagged": 3989,
+        "degree_histogram": [
+          46181,
+          39804,
+          15816,
+          4327,
+          1531,
+          1047,
+          3975,
+          4021,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          55,
+          60
+        ],
+        "raw_code_sha256": "6fc39fabf9b012cff3b036f13dd349cd3dfb6b6d752b8c755dbe1ad9358fdbd0",
+        "weighted_degrees": [
+          45338,
+          38663,
+          14580,
+          3281,
+          485,
+          49,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "output_sha256": "39d35b69dbf982a70255cbfb7bee48cdb154e65b6723b35385e8e7c550f3678a",
+        "restored_h9_sha256": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599",
+        "forward": {
+          "T": 11436,
+          "Q": 875,
+          "ops": {
+            "CX": 236754,
+            "X": 2712,
+            "CCX": 11436,
+            "projected_products": 272,
+            "HMR": 1578,
+            "CZ_IF": 1610,
+            "Z_IF": 66
+          },
+          "sections": {
+            "divide_linear": {
+              "T": 5456,
+              "operations": {
+                "CX": 118096,
+                "X": 928,
+                "CCX": 5456,
+                "projected_products": 136,
+                "HMR": 544,
+                "CZ_IF": 560,
+                "Z_IF": 32
+              }
+            },
+            "multiply_affine": {
+              "T": 5482,
+              "operations": {
+                "CX": 118592,
+                "X": 966,
+                "CCX": 5482,
+                "projected_products": 136,
+                "HMR": 570,
+                "CZ_IF": 586,
+                "Z_IF": 34
+              }
+            },
+            "tag_y0": {
+              "T": 498,
+              "operations": {
+                "CX": 66,
+                "X": 818,
+                "CCX": 498,
+                "HMR": 464,
+                "CZ_IF": 464
+              }
+            }
+          },
+          "independent_HMR_lane_checks": 186626904,
+          "HMR_errors": 0
+        },
+        "inverse": {
+          "T": 11436,
+          "Q": 875,
+          "ops": {
+            "X": 2712,
+            "CCX": 11436,
+            "HMR": 1578,
+            "CZ_IF": 1610,
+            "CX": 236754,
+            "projected_products": 272,
+            "Z_IF": 66
+          },
+          "sections": {
+            "tag_y0": {
+              "T": 498,
+              "operations": {
+                "X": 818,
+                "CCX": 498,
+                "HMR": 464,
+                "CZ_IF": 464,
+                "CX": 66
+              }
+            },
+            "divide_affine": {
+              "T": 5482,
+              "operations": {
+                "X": 966,
+                "CCX": 5482,
+                "HMR": 570,
+                "CZ_IF": 586,
+                "CX": 118592,
+                "projected_products": 136,
+                "Z_IF": 34
+              }
+            },
+            "multiply_linear": {
+              "T": 5456,
+              "operations": {
+                "X": 928,
+                "CCX": 5456,
+                "HMR": 544,
+                "CZ_IF": 560,
+                "CX": 118096,
+                "projected_products": 136,
+                "Z_IF": 32
+              }
+            }
+          },
+          "independent_HMR_lane_checks": 186626904,
+          "HMR_errors": 0
+        },
+        "middle_match": true,
+        "errors": 0,
+        "restoration_errors": 0
+      }
+    },
+    "source_sha256": "b708333151d143717aaa5aef9fa507b8c14825808e44e327970cde589d8413cb",
+    "peak_RSS_bytes": 207896576
+  }
+}

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_batshit_sa10_cliff\lower.py", line 11, in <module>
+    if __name__=='__main__':lower()
+                            ~~~~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_batshit_sa10_cliff\lower.py", line 9, in lower
+    polish(src,out,k,iters=24,cycles=4,pen=1.5e-6)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_batshit_sa10_cliff\discrete.py", line 44, in polish
+    df=((dv@tensor(gY[sl]))*plus).sum(-1)
+            ~~~~~~^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_batshit_sa10_cliff\discrete.py", line 22, in tensor
+    return t.index_select(x/Q.fac,-1,Q.ix).reshape(-1,76,76)
+                          ~^~~~~~
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+r3b316c139_s3_fix11_pol_sparse 0 0 before 0.019248899072408676 changes 14

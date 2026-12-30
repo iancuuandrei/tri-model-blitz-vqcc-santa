@@ -203,6 +203,13 @@ def solve_m8_paired_planes_61(D_active: np.ndarray, Z_dead_banks: list[int], d_t
 
     active_rows = [h - 1 for h in range(1, H) if h not in Z_set]
     M_flat = Mix[active_rows].reshape(len(active_rows), 7 * m)
+    # Separable M16 checks make the ordinary unconstrained beam pool
+    # highly degenerate. Factor that subspace explicitly before searching.
+    if A==1473:
+        from scoreboard import mixed,pivots
+        if len(pivots(mixed(D_active,16))[0])<30:
+            from paired import bounded
+            return bounded(D_active)
     phi0 = _gf2_nullspace(M_flat)
     d_phi = phi0.shape[0]
     phi_7 = np.zeros((d_phi, 7), dtype=np.uint64)
@@ -914,6 +921,25 @@ def compile_batch_61(
     # Check if every high_targets_185[b] is already in S_hist185!
     # If bit 184 (a = 1472) is missing from S_hist185, unlock e_{184} in EXACTLY 1 CCX via x in T_k^0, y in q185!
     n_extra_185 = 0
+    # Low-rank structured covers can leave more than a singleton missing.
+    # Complete the full-history span by independent live ANDs. These are
+    # charged to hi, with all witnesses rechecked during schedule replay.
+    if H_sub_184<H_steer and not Z_dead_banks:
+        while any(_solve(S_hist185,ht) is None for ht in high_targets_185):
+            if len(q185)>=cap_emit: release_high(anchors_184)
+            wires=[w for w in q185 if w!=128]
+            for _ in range(2000):
+                a,b=(sum(int(z)<<w for z,w in zip(rng.integers(0,2,len(wires)),wires)) for _ in range(2))
+                prod=_mask_value(q185,a)&_mask_value(q185,b)
+                if _solve(S_hist185,prod) is not None:continue
+                if len(S_hist185)<H_steer and _solve(_span([x&mask184 for x in all_hist_185]),prod&mask184) is not None:
+                    continue
+                create_high(a,b,prod)
+                _add(S_hist185,prod,1<<len(all_hist_185))
+                all_hist_185.append(prod)
+                n_extra_185+=1
+                break
+            else:raise ValueError("unable to extend the high span")
     if any(_solve(S_hist185, ht) is None for ht in high_targets_185):
         assert H_full>H_steer
         release_high(anchors_184)
@@ -1132,7 +1158,10 @@ def price_file(path,seed=6174,limit=15):
 
 if __name__=="__main__":
     import sys
+    from working_set import limit_rss,peak_rss
+    limit_rss(330)
     for fn in sys.argv[1:]:
         assert Path(fn).resolve().is_relative_to(Path(__file__).parent.resolve())
         report=price_file(fn)
+        print('peak RSS',peak_rss(),flush=True)
         Path(fn).with_suffix('.schedule.json').write_text(json.dumps(report,indent=2,default=int)+'\n')

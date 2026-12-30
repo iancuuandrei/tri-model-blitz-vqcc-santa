@@ -1,0 +1,287 @@
+{
+  "schema": "compatibility_graph_v3",
+  "nodes": 39,
+  "audit_note": "Post-Council-4 + #100/#101 complete graph (39 bricks): #100 CERTIFIED 259.43M (3,603 CCX); #101 verified first cold 10/127/43 pass (264.13M) & closed R9 SHL1280 under current lock; Council 4 Seat 1 proved B1>=267 / 2-layer ancilla wall & hit 3,598 CCX (259.24M); Council 4 Seat 2 proved universal Lambda>281.5237 / lambda_eff>46.7862 floor, closed 28/63/24+D-CHEM-0026, identified ONLY two real doors: (A) better quantizer/lock closing 9/127/45's 130-175 mHa^2 SHL deficit and (B) don't-care / incompletely-specified GF(2) matrix-completion compiler on the 54% soft bits (<=170 CCX)!",
+  "edges": [
+    {
+      "a": "D-CHEM-0017",
+      "b": "D-CHEM-0004",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "CERTIFIED 3/3 in #89: applying 5+5+5 to #83's 8 pure-M16 followers + tightened leaders achieved 3,817 CCX/pass = 267,477,822.73 ALL-GREEN (peak WSL RSS 933.41 MiB, 26.59 MiB margin)."
+    },
+    {
+      "a": "D-CHEM-0017",
+      "b": "D-CHEM-0020",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "odd_m20 phase transition (9m<182) hits exact rank floor W=137 -> 228 CCX/follower (-4 CCX vs #83) + dt=18 leaders (-8 CCX) + k=0 n_anc=6 + 1 CCZ_IF (+2.5 T)."
+    },
+    {
+      "a": "D-CHEM-0017",
+      "b": "D-CHEM-0010",
+      "kind": "Independent",
+      "status": "tested",
+      "note": "0-word Variant A copy scaling verified on #83 (lambda_eff 46.9234, e1=19.995, e2=19.756 mHa); -0.085 lambda_eff available with fresh 1-body relock."
+    },
+    {
+      "a": "D-CHEM-0001",
+      "b": "D-CHEM-0002",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "14/14 sign-safe tree guarantees all 15 batches preserve 5 free word controls."
+    },
+    {
+      "a": "D-CHEM-0002",
+      "b": "D-CHEM-0013",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Common leaf swaps on fixed sign-safe topology preserve 14/14 sign safety while cutting reduced-wave quant error -52.5%."
+    },
+    {
+      "a": "D-CHEM-0022",
+      "b": "D-CHEM-0013",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Refined tree + leaf alignment cut R10 first-lock e2 by -1.956 mHa and wave 240->320 rise by -75.3% (#90)."
+    },
+    {
+      "a": "D-CHEM-0003",
+      "b": "D-CHEM-0004",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Pure M16 gauge + 5+5+5 removes 10-CCX conjugation and hits 238 CCX at m=22 (#89) and 228 CCX at m=20 (D-CHEM-0020)."
+    },
+    {
+      "a": "D-CHEM-0004",
+      "b": "D-CHEM-0005",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Planted pure-high controls + 5+5+5 verified at 218 CCX (m=20), 202 CCX (m=18), 186 CCX (m=16, L=15 row-independent!), 171 CCX (L=12), 141 CCX (L=6)."
+    },
+    {
+      "a": "D-CHEM-0006",
+      "b": "D-CHEM-0007",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Commuting terminal reorder + 127! row perm unlocked 149-CCX L=6/7 PASS (#85, C1 Pista C), 132-CCX terminal PASS (#92), and 2x183-CCX disjoint L=12 PASS (#93)."
+    },
+    {
+      "a": "D-CHEM-0019",
+      "b": "D-CHEM-0024",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "COUNCIL 2 VERIFIED (52/52 Kickmix v2 circuits, 153,192 checks, 1,092/1,092 mutations): v8_plsb_splitL_patch.py delivers FIRST CPU-refit P_LSB ALL-GREEN PASSES on 11/127/37 (16.89/19.68 mHa) & 11/127/42 (19.60/18.54 mHa) with surgical fb=2 (+13..+14 CCX patch on pure 1-body banks h=0..1, 92.7% sum ev^2, ZERO 2-body overlap!) plus SL(12,6) shared (188/180 CCX) and SL(7,6) free-7th-mode (149/141 CCX)."
+    },
+    {
+      "a": "D-CHEM-0024",
+      "b": "D-CHEM-0020",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "odd_m20 + planted pure-high r=10 H reaches 218 CCX (Q=120, L=15 row-independent!) with +0 patch; fb=2 adds only +18 CCX (246 CCX) vs +65 CCX naive m->30 blowup (293 CCX)."
+    },
+    {
+      "a": "D-CHEM-0024",
+      "b": "D-CHEM-0015",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Split-L (7,6) delivers a FREE UNCOUPLED 7th MSB mode (mon 5 = l_0*l_2) at 149 CCX (r=8 H, Q=120) / 141 CCX (r=10 H, Q=118), relaxing D-CHEM-0015's coupled-7th-mode assumption."
+    },
+    {
+      "a": "D-CHEM-0019",
+      "b": "D-CHEM-0011",
+      "kind": "Conditional",
+      "status": "tested",
+      "note": "CORRECTED BY DUAL BLIND REVIEW + D-CHEM-0024: bank h=4 (rows 64..79) is MIXED (64..75 1-body + 76..79 2-body). Arbitrary bank 0..4 exception patches cost +40..+57 CCX/follower (Reviewer B) and exact fb=5 costs +20..+33 CCX (D-CHEM-0024). Use fb=0 (co-trained inside code, +0 CCX) or surgical fb=2 (h=0..1, pure 1-body, 92.7% ev^2, +13..+18 CCX) + h1_prime eigenvector-rotation cure!"
+    },
+    {
+      "a": "D-CHEM-0019",
+      "b": "D-CHEM-0008",
+      "kind": "Conditional",
+      "status": "tested",
+      "note": "CORRECTED BY REVIEWER A + D-CHEM-0024: L=15 P_LSB frozen QR=22.65 mHa does NOT transfer to Split-L! Actual measured frozen QR floors (78_42 base 9.13 mHa, L=12): SL(15,6)=102.5 mHa (211/203 CCX), SL(12,6) shared=138.5 mHa (188/180 CCX, 2.4x better than SL 7,6), SL(7,6)=333.1 mHa (149/141 CCX). Requires GPU V8-OMEGA SHL320 angle co-training."
+    },
+    {
+      "a": "D-CHEM-0019",
+      "b": "D-CHEM-0016",
+      "kind": "Synergistic",
+      "status": "hypothesized",
+      "note": "Continuous warmup -> row-independent L=15 P_LSB + planted pure-high + coupled analytical gradients (testing live in GPU #94, 0-CCX patch!)."
+    },
+    {
+      "a": "D-CHEM-0019",
+      "b": "D-CHEM-0021",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Pista D star-with-tails + 2,604/2,926 pair-coverage theorem proves tails cannot be zeroed and must be compressed via LSB bit-planes (P_LSB)."
+    },
+    {
+      "a": "D-CHEM-0026",
+      "b": "D-CHEM-0018",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "NON-SEPARATED COMPILER BREAKTHROUGH (Council 2 Seat 3): (u^q)(v^p) writes 2 independent M=16 banks per CCX -> 247 CCX (d=186, Q=109, 3,705 CCX/pass projected) on 28/63/24 (A=1,840, ALREADY 7-bit chemistry PASS in #60!), breaking F-CHEM-25's 4,875-CCX separated lower bound by -1,170 CCX!"
+    },
+    {
+      "a": "D-CHEM-0026",
+      "b": "D-CHEM-0028",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "WORLD'S FIRST ALL-GREEN 132-CCX FOLLOWER (+0 bank patch, Q=99): D-CHEM-0026 local L16=8 d=80 passed raw-FCIDUMP on 11/127/42 (19.858/19.915 mHa, #92); however 2-lock span floors >=26.09 mHa (#92/#93) restrict it to terminal/hybrid slots unless full-chain co-trained."
+    },
+    {
+      "a": "D-CHEM-0029",
+      "b": "D-CHEM-0006",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "FIRST 2 DISJOINT 183-CCX LOCKS (B12+B14) ALL-GREEN on BOTH 11/127/37 (19.283/19.905 mHa) and 11/127/42 (19.157/18.992 mHa), plus 3,923-CCX hybrid (271.52M) in #93 — while proving 4-even L=12 (25.6 mHa) and unpinned adjacent B0..B12 (26.4-58.6 mHa) fail."
+    },
+    {
+      "a": "D-CHEM-0027",
+      "b": "D-CHEM-0002",
+      "kind": "Independent",
+      "status": "tested",
+      "note": "Disproved fixed-tree impossibility on #78 (18.611/19.836 mHa BOTH PASS on modified tree, lambda_eff +3.76%); delivered J=4 (Q=398, 89 clean ancillas, -40 CCX tail clearing)."
+    },
+    {
+      "a": "D-CHEM-0010",
+      "b": "D-CHEM-0011",
+      "kind": "Independent",
+      "status": "tested",
+      "note": "Copy scaling lowers lambda_eff (-0.085) and fresh 1-body polish frees 8.47 mHa on e1."
+    },
+    {
+      "a": "D-CHEM-0009",
+      "b": "D-CHEM-0004",
+      "kind": "Conflicting",
+      "status": "tested",
+      "note": "Same loader cannot simultaneously execute M=32 CP schedule and M=16 5+5+5 schedule (choose best per batch k!)."
+    },
+    {
+      "a": "D-CHEM-0018",
+      "b": "D-CHEM-0004",
+      "kind": "Conflicting",
+      "status": "tested",
+      "note": "28/63/24 (A=1840, H16=115) under separated 4+7 has exact lower bound 4,875 CCX = 286.16M > 267.48M (C1 Pista B); must use non-separated D-CHEM-0026 compiler (247 CCX = 3,705/pass) instead!"
+    },
+    {
+      "a": "D-CHEM-0025",
+      "b": "D-CHEM-0028",
+      "kind": "Conflicting",
+      "status": "tested",
+      "note": "CLOSED BY #92: D-CHEM-0025 A1 (256/128 magnitude templates x unconstrained orbital signs + exact PSD recovery) hit a hard continuous wall at 124.12 / 206.52 mHa (span floor 54.41 mHa)."
+    },
+    {
+      "a": "D-CHEM-0030",
+      "b": "D-CHEM-0024",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "GPU #94 verified planted pure-high followers at 218/202/186 CCX AND discovered compressed B0 for fully planted chains (247/233/219 CCX -> 2,823 CCX synthetic m=16 chain = 229.72M!), plus P_LSB beat #83's 6-bit parity by -14.4 to -49.2 mHa at m=20/18/16; however 10-14 followers at r=10..14 with fb=0 & BETA=1e-5 missed 20 mHa (best A1C_10 = 24.33 mHa pre-recovery, e1=87.7->32.2 mHa wrecked e2 to 26.31 mHa). Recombine with D-CHEM-0024 surgical fb=2 (+13..18 CCX) and relaxed BETA/r=6..8!"
+    },
+    {
+      "a": "D-CHEM-0030",
+      "b": "D-CHEM-0017",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Improved leader schedules (B0 284->282, B3/6/9 272->271 = -5 CCX -> 3,812 CCX/pass) + fixed-word copy scaling (lambda_eff 46.9295->46.9217) on #89's physical words -> 267,243,118.98 projected ALL-GREEN (-234.7k vs #89, raw-FCIDUMP verified 19.9897/19.9990 mHa)."
+    },
+    {
+      "a": "D-CHEM-0034",
+      "b": "D-CHEM-0033",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "GPU #96 -> CERTIFIED 3/3 #97 (261.82M, 3,668 CCX/pass, -5.66M / -149 CCX vs #89!): Verified Fable's scaling levers — 137k continuous (gamma=0) plunged e_c 12.52->11.055 mHa, SHL1280 cleared 11,182-word gate at 16.881 mHa -> 17.639 mHa postfit (+86.9% headroom = 88.86 mHa^2!), unlocking 4x m=22 (237) + 3x disjoint L=12 (183) + 8 D-CHEM-0032 leaders (281, 7x270) = 3,668 CCX/pass OFFICIAL 3/3 WSL PASS!"
+    },
+    {
+      "a": "D-CHEM-0034",
+      "b": "D-CHEM-0032",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "CERTIFIED 3/3 in #97: D-CHEM-0032 terminal functional T + deferred 3/4/5 low schedule cut #96 B2close from 3,675 -> 3,668 CCX/pass (261,815,013.71 ALL-GREEN, 933.12 MiB WSL peak)."
+    },
+    {
+      "a": "D-CHEM-0035",
+      "b": "D-CHEM-0034",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "GPU #98 (227k gamma=0 + reset probe + SHL1280 + imp8 edge ordering + relax98 L=12 parity reopening) pushed 11/127/37 headroom to 96.54 mHa^2 (e2=17.420 mHa) and delivered N1final = 3,639 CCX (260.80M raw-FCIDUMP PASS: 4x m=20 at 227 + 3x L=12 at 183!), AND reopened 9/127/48 continuous gate at 12.961 mHa (H16=77, -32 CCX/leader!)."
+    },
+    {
+      "a": "D-CHEM-0035",
+      "b": "D-CHEM-0032",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "CERTIFIED 3/3 in #100 (D-CHEM-0036): D-CHEM-0032 tightened #98 N1final's 8 leaders [283, 271x5, 272x2] -> [281, 270x7] (-11 CCX), while follow100.py further cut all 7 followers (-25 CCX) -> 3,603 CCX/pass = 259,432,880.42 OFFICIAL 3/3 PASS!"
+    },
+    {
+      "a": "D-CHEM-0036",
+      "b": "D-CHEM-0035",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "3/3 OFFICIAL WSL CERTIFIED 259.43M (3,603 CCX/pass, -2.38M vs #97, -8.04M vs #89, 933.0 MiB peak WSL RSS): balanced_555 cut m=20 followers 227->225 CCX and priority_66+flip7 cut L=12 followers 183->177 CCX (8 low + 79 high + 90 writes) on byte-identical #98 N1final words!"
+    },
+    {
+      "a": "D-CHEM-0038",
+      "b": "D-CHEM-0036",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Council 4 Seat 1 verified 3,598 CCX/pass (-5 CCX vs #100 -> 259.24M projected: B0=280, B10/12/14=176 via 0-CCX h/G(h)->l shears + rank-89 shared residual), proved B1>=267 fixed-chart and 2-layer ancilla impossibility at 230 CCX on dense tables, and verified generalized prefix costs at A=1,346 (217/166) and A=1,219 (209/158)."
+    },
+    {
+      "a": "D-CHEM-0039",
+      "b": "D-CHEM-0026",
+      "kind": "Conflicting",
+      "status": "tested",
+      "note": "Council 4 Seat 2 (Fable 5.2) CLOSED 28/63/24 + D-CHEM-0026x15 (NO-GO): removes 54.3% of table bits (keeps 201/480 vs m=20's 330/480 at identical 247 CCX), needs 230-760 mHa^2 vs 84 mHa^2 projected headroom; with #100 followers 28/63/24 ties #100 at 259.8-261.2M."
+    },
+    {
+      "a": "D-CHEM-0039",
+      "b": "D-CHEM-0037",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "Together #101 + Fable 5.2 proved universal Lambda>281.5237 / lambda_eff>46.7862 floor, verified 10/127/43 first cold pass (264.13M, 54.8 mHa^2) and R9 SHL ceiling (24.48 mHa probe at 12.76 mHa continuous), isolating the ONLY two open sub-243M / sub-200M doors: (A) better quantizer closing SHL's 130-175 mHa^2 deficit at 1,143 rows (proven possible by public 9/127/45!) and (B) don't-care / incompletely-specified GF(2) compiler exploiting the 54% soft bits (<=170 CCX entry test on CPU)."
+    },
+    {
+      "a": "D-CHEM-0035",
+      "b": "D-CHEM-0022",
+      "kind": "Synergistic",
+      "status": "hypothesized",
+      "note": "Combining #98's gamma=0 + SHL1280 + relax98 engine with #90's refined tree (-1.956 mHa on 10/127/43!) on 10/127/43 (H16=85 -> ~257M / 253M) and 9/127/48 (H16=77 -> ~254M / 250M, continuous 12.961 mHa ALREADY OPEN!) is the #101 GPU strike!"
+    },
+    {
+      "a": "D-CHEM-0033",
+      "b": "D-CHEM-0017",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "COUNCIL 3 SEAT 2 (FABLE 5.2) VERIFIED PHYSICS BLUEPRINT: Closed OBQ/lattice (0.001%), tree search (<=1.9%), PSD/copy-tax (0.85-3.3 mHa^2), and post-hoc polish (-0.06 mHa); proved 86% of extra_quant lives in stiffest 10.7% (11,182 words) while softest 68% carry only 3.1% of priced loss! Projects 2x-4x continuous (-13..-44 mHa^2, #95 already hit 11.95 mHa at 77k!) + SHL1280 4x early waves (-20..-47 mHa^2, kill <17.6 mHa at 11,182 words) -> e2(unconstrained)=16.6-17.8 mHa (2x-2.6x headroom)!"
+    },
+    {
+      "a": "D-CHEM-0033",
+      "b": "D-CHEM-0032",
+      "kind": "Synergistic",
+      "status": "hypothesized",
+      "note": "Combining 2x-2.6x e2 headroom (D-CHEM-0033: 2x continuous + SHL1280 + Fable soft-68% check placement) with disjoint 2-3 follower islands + D-CHEM-0032's sharpened 281/270/237 compiler + 183-CCX L=12 / 227-CCX m=20 followers targets <255M -> <248M ALL-GREEN on 11/127/37!"
+    },
+    {
+      "a": "D-CHEM-0032",
+      "b": "D-CHEM-0017",
+      "kind": "Synergistic",
+      "status": "tested",
+      "note": "COUNCIL 3 SEAT 1 VERIFIED: Constrained terminal high-address interpolation T + deferred 3/4/5 low monomials cut unchanged #89 words from 3,817 -> 3,803 CCX/pass (-14 CCX vs #89, -9 vs #94 -> 266.95M PROJECTED): B0=281, B1=270, 7/8 followers=237! Proved exact restricted lower bounds (B1>=266, B0>=271, B4>=228) and closed J=4 (4,902), J=3 (5,475), CCZ_IF, and B0 clean-word borrowing (985)."
+    },
+    {
+      "a": "D-CHEM-0031",
+      "b": "D-CHEM-0024",
+      "kind": "Conflicting",
+      "status": "tested",
+      "note": "GPU #95 DISCOVERY: Freeing fb=2 (h=0..1) on PLANTED followers destroys invariant pure-high controls, raising patch cost to +20..+29 CCX (vs +14..+18 on free followers) and pushing r8_p1_fb2 to 3,851 CCX (> #89 3,817)! Also contiguous 8-14 link P_LSB chains failed (R8_suffix8=21.48 vs #89's 4 disjoint 2-link islands = 19.93 mHa!), and BETA relaxation yielded only -0.64 mHa on 11/127/37 at lambda_eff=48.97."
+    },
+    {
+      "a": "D-CHEM-0023",
+      "b": "D-CHEM-0001",
+      "kind": "Conflicting",
+      "status": "tested",
+      "note": "CLOSED BY #91 (26 cold raw-FCIDUMP replays, 30k steps): 87/16/5 (126.21 mHa), 60/16/8 (189.12 mHa), 28/47/28 (22.67 mHa), 22/63/26 (17.84 mHa), 22/63/30 (17.01 mHa), 14/95/31 (15.86 mHa), 15/95/29 (14.74 mHa) ALL missed the 13 mHa continuous gate. Only 11/127/37, 11/127/42, and 28/63/24 have proven 7-bit capacity!"
+    }
+  ]
+}

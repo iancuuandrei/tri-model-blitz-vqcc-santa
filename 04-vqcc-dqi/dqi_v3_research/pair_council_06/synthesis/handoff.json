@@ -1,0 +1,97 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0",
+  "track": "synthesis",
+  "input": "(N,D) of degree 35 with original power-basis coefficients and implicit monic term. Also checked separately from the canonical R5 h=1 packet.",
+  "output": "Exact aligned tower h=6 and h=9 local rows and inverse. An unsorted 105-byte intermediate is sufficient at the first cut.",
+  "identity": "x=v+gamma*u, delta=gamma^q+gamma, s=1+delta*t. Fold s^r(D+eps*delta*N)(X/s) by X^q+X, normalize by delta. In J(u+t(Y+gamma*u),t), ordinary order m and dual order m-1 are c*D_u and c*N_u. G_j=gcd(F_{j-1},Z^q+Z); the normalized residues modulo G_j have total length r. Recover the unique largest fiber by exact dual division.",
+  "needs": [
+    "A reversible schedule to replace D with the 6-bit projected F and the missing fiber data while keeping N and the quantum controls in 876 wires.",
+    "Small-space realization of the intermediate degrees, truncated norm columns, quotient-ring operations and their inverse. H and inverse remain separate."
+  ],
+  "provides": [
+    "No per-root search over 2048 labels in the algebraic transfer. Only eight terminal labels tested; repeated projections and padding supported.",
+    "Compact normalized residuals over the nested squarefree moduli with no external degree metadata. Two independent truncation counterexamples at r=35.",
+    "Gate-level local conjugate of N <- N+L*Rprime given the aligned h6 frontier in advance."
+  ],
+  "evidence": {
+    "scope": "VERIFIED finite local algebra; only the separate h6 update is priced as a gate circuit.",
+    "transfer": {
+      "cases": 307,
+      "weighted": 64,
+      "matching_cached_pairs": 290,
+      "phase_window_values": 47384,
+      "wrong": 0,
+      "compact_state_bits": 840,
+      "max_order": 17
+    },
+    "local_h6_mask": {
+      "forward_T": 844,
+      "inverse_T": 844,
+      "CCX_each": 844,
+      "Q": 876,
+      "HMR": 0,
+      "weighted": 102400,
+      "directed": 14593,
+      "extra": 144,
+      "errors": 0,
+      "restored": true,
+      "polynomial_intertwining_checks": 24
+    },
+    "imported": {
+      "root_T_each": 2804710,
+      "phase_from_h9_and_back": 65381,
+      "phase_from_different_h11_port": 25131,
+      "deferred_N_both_without_labels_or_phase": 176190,
+      "mask_on_parent_numerator_each": 34876,
+      "chart_basis_each": 3864
+    },
+    "receipt_sha256": "29b61ae55e7947e0db27190f5f36faab4ccfbd52d955446c596c86069dbabddc"
+  },
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "assumptions": [
+    "GF(4096) 0x1053. Aligned basis with gamma=12, beta=70. The 840-bit packet size is a cut width, not a bound on the workspace.",
+    "The h6 update requires sorted tower prefixes, one repeated six-bit prefix per locator word. The 844 T claim excludes creation of this frontier.",
+    "No official verifier, build or upload. No full score. No claim that generic noninjectivity rules out reversible splitting on promised inputs."
+  ],
+  "files": [
+    "SYNTHESIS.md",
+    "REPORT.md",
+    "transfer.py",
+    "graded.py",
+    "transfer_check.py",
+    "check.py",
+    "transfer_receipt.json",
+    "receipt.json",
+    "handoff.json"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../../pair_council_05/chair/TREE.md",
+    "../astra_split/REPORT.md",
+    "../astra_route/REPORT.md",
+    "../gemini_trace/REPORT.md",
+    "../gemini_phase/REPORT.md",
+    "../gemini_group/REPORT.md",
+    "../chair/root_join.py",
+    "../chair/network.py",
+    "../chair/tower.py",
+    "../chair/roll.py",
+    "../chair/tail8.py",
+    "../chair/labels8.py",
+    "../chair/end_to_end.py",
+    "../chair/restore.py",
+    "../chair/defer.py",
+    "../chair/chart.py",
+    "../chair/mask.py",
+    "../receipts/root_join.json",
+    "../receipts/tower.json",
+    "../receipts/restore.json",
+    "../receipts/roll.json",
+    "../receipts/end_tower.json",
+    "../receipts/deferred.json",
+    "../receipts/mask.json",
+    "../receipts/chart.json"
+  ]
+}

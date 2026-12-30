@@ -1,0 +1,1 @@
+The mix and mix2 drafts failed the isolated a8 phase test because the partial coordinates and one delayed helper tap were wrong. mix3 passed that interface test. All three are superseded by norm9475.patch and should be excluded from a release.

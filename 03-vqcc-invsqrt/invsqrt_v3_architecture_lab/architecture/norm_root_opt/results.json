@@ -1,0 +1,417 @@
+{
+  "architecture": "norm_root_opt",
+  "unit_tests": {
+    "ref_skip_q36": {
+      "width": 36,
+      "audit_expected_T": 182.75,
+      "audit_direct_t_gates": 1,
+      "reduced_ops": 2254,
+      "stages": [
+        {
+          "stage": "NORM",
+          "fwd": 52.0,
+          "rev": 42.75,
+          "total": 94.75
+        },
+        {
+          "stage": "ROOT",
+          "fwd": 35.0,
+          "rev": 35.0,
+          "total": 70.0
+        },
+        {
+          "stage": "CENTRE",
+          "fwd": 9.0,
+          "rev": 9.0,
+          "total": 18.0
+        }
+      ]
+    },
+    "front_start_q36": {
+      "name": "front_start_q36",
+      "width": 36,
+      "peak_q_actual": 36,
+      "fwd_peak": 36,
+      "transport_rare": true,
+      "stages": [
+        {
+          "stage": "NORM",
+          "fwd": 52.0,
+          "rev": 42.75,
+          "total": 94.75
+        },
+        {
+          "stage": "ROOT",
+          "fwd": 35.0,
+          "rev": 35.0,
+          "total": 70.0
+        },
+        {
+          "stage": "CENTRE",
+          "fwd": 9.0,
+          "rev": 9.0,
+          "total": 18.0
+        }
+      ],
+      "audit_expected_T": 182.75,
+      "audit_static": 187,
+      "audit_direct_t_gates": 1,
+      "raw_ops": 2910,
+      "reduced_ops": 2208,
+      "clifford_quad": {
+        "rank_reductions": [],
+        "products_saved": 0,
+        "signs_cancelled": 0
+      },
+      "ksim_seeds": 6,
+      "ksim_inputs": 12540,
+      "fold_e_phase_verified": true,
+      "seconds": 0.18
+    },
+    "front_start_q35_rare": {
+      "name": "front_start_q35 (rare)",
+      "width": 35,
+      "peak_q_actual": 35,
+      "fwd_peak": 35,
+      "transport_rare": true,
+      "stages": [
+        {
+          "stage": "NORM",
+          "fwd": 52.0,
+          "rev": 43.0,
+          "total": 95.0
+        },
+        {
+          "stage": "ROOT",
+          "fwd": 35.0,
+          "rev": 35.0,
+          "total": 70.0
+        },
+        {
+          "stage": "CENTRE",
+          "fwd": 9.0,
+          "rev": 9.0,
+          "total": 18.0
+        }
+      ],
+      "audit_expected_T": 183.0,
+      "audit_static": 188,
+      "audit_direct_t_gates": 1,
+      "raw_ops": 2754,
+      "reduced_ops": 2056,
+      "clifford_quad": {
+        "rank_reductions": [],
+        "products_saved": 0,
+        "signs_cancelled": 0
+      },
+      "ksim_seeds": 6,
+      "ksim_inputs": 12540,
+      "fold_e_phase_verified": true,
+      "seconds": 0.16
+    },
+    "front_start_q35_norare": {
+      "name": "front_start_q35 (norare)",
+      "width": 35,
+      "peak_q_actual": 35,
+      "fwd_peak": 35,
+      "transport_rare": false,
+      "stages": [
+        {
+          "stage": "NORM",
+          "fwd": 52.0,
+          "rev": 43.0,
+          "total": 95.0
+        },
+        {
+          "stage": "ROOT",
+          "fwd": 35.0,
+          "rev": 35.0,
+          "total": 70.0
+        },
+        {
+          "stage": "CENTRE",
+          "fwd": 9.0,
+          "rev": 9.0,
+          "total": 18.0
+        }
+      ],
+      "audit_expected_T": 183.0,
+      "audit_static": 188,
+      "audit_direct_t_gates": 1,
+      "raw_ops": 2753,
+      "reduced_ops": 2055,
+      "clifford_quad": {
+        "rank_reductions": [],
+        "products_saved": 0,
+        "signs_cancelled": 0
+      },
+      "ksim_seeds": 6,
+      "ksim_inputs": 12540,
+      "fold_e_phase_verified": true,
+      "seconds": 0.16
+    }
+  },
+  "q36_integrated": {
+    "qubits": 36,
+    "m": 7,
+    "affine_erase_used": false,
+    "ops": 21830,
+    "clifford_quadratic_reduction": {
+      "rank_reductions": [],
+      "products_saved": 0,
+      "signs_cancelled": 0
+    },
+    "expected_toffolis": 1419.5,
+    "direct_t": 0.25,
+    "direct_t_gates": 1,
+    "arbitrary_rotations": 33,
+    "arbitrary_wires": [
+      18,
+      20,
+      24,
+      28
+    ],
+    "margin": 40032813,
+    "worst_x": 3171,
+    "rotation_equivalents": 238.403569,
+    "total_expected_toffolis": 1658.153569,
+    "expected_score": 59693.5285,
+    "stages": [
+      {
+        "stage": "NORM",
+        "q_in": 22,
+        "q_peak": 36,
+        "fwd": 52.0,
+        "rev": 42.75,
+        "total": 94.75
+      },
+      {
+        "stage": "ROOT",
+        "q_in": 27,
+        "q_peak": 34,
+        "fwd": 35.0,
+        "rev": 35.0,
+        "total": 70.0
+      },
+      {
+        "stage": "CENTRE",
+        "q_in": 27,
+        "q_peak": 35,
+        "fwd": 9.0,
+        "rev": 9.0,
+        "total": 18.0
+      },
+      {
+        "stage": "DIV1",
+        "q_in": 27,
+        "q_peak": 36,
+        "fwd": 149.0,
+        "rev": 171.0,
+        "total": 320.0
+      },
+      {
+        "stage": "DIV1_LOW",
+        "q_in": 30,
+        "q_peak": 30,
+        "fwd": 0.0,
+        "rev": 0.0,
+        "total": 0.0
+      },
+      {
+        "stage": "FOLD_K",
+        "q_in": 30,
+        "q_peak": 36,
+        "fwd": 0.0,
+        "rev": 9.0,
+        "total": 9.0
+      },
+      {
+        "stage": "DIV2",
+        "q_in": 28,
+        "q_peak": 36,
+        "fwd": 122.0,
+        "rev": 121.0,
+        "total": 243.0
+      },
+      {
+        "stage": "DIV2_LOW",
+        "q_in": 29,
+        "q_peak": 29,
+        "fwd": 0.0,
+        "rev": 0.0,
+        "total": 0.0
+      },
+      {
+        "stage": "FIVE",
+        "q_in": 29,
+        "q_peak": 36,
+        "fwd": 43.0,
+        "rev": 41.25,
+        "total": 84.25
+      },
+      {
+        "stage": "LIFT",
+        "q_in": 31,
+        "q_peak": 36,
+        "fwd": 13.0,
+        "rev": 13.75,
+        "total": 26.75
+      },
+      {
+        "stage": "RECOVER",
+        "q_in": 31,
+        "q_peak": 36,
+        "fwd": 0.0,
+        "rev": 8.0,
+        "total": 8.0
+      },
+      {
+        "stage": "BM_HEAD",
+        "q_in": 30,
+        "q_peak": 36,
+        "fwd": 47.0,
+        "rev": 55.25,
+        "total": 102.25
+      },
+      {
+        "stage": "BM",
+        "q_in": 34,
+        "q_peak": 36,
+        "fwd": 104.0,
+        "rev": 133.25,
+        "total": 237.25
+      },
+      {
+        "stage": "BM_TAIL",
+        "q_in": 34,
+        "q_peak": 36,
+        "fwd": 35.0,
+        "rev": 40.75,
+        "total": 75.75
+      },
+      {
+        "stage": "END",
+        "q_in": 34,
+        "q_peak": 36,
+        "fwd": 130.5,
+        "rev": 0,
+        "total": 130.5
+      }
+    ],
+    "endpoint_ledger": {
+      "digits": 7.0,
+      "class": 9.5,
+      "rotations": 100.5,
+      "unclass": 0.0,
+      "undigits": 13.5
+    },
+    "kmb_header": {
+      "bytes": 198751,
+      "version": 2,
+      "qubits": 36,
+      "nbits": 1197,
+      "nregs": 1
+    },
+    "audit_cost": {
+      "measurements": 1197,
+      "products_by_probability": {
+        "1": 1332,
+        "1/2": 137,
+        "1/4": 71,
+        "1/8": 10
+      },
+      "static": 1550,
+      "expected": 1419.5,
+      "products_by_kind": {
+        "CCX": 1298.25,
+        "CSWAP": 82.0,
+        "CCZ": 39.25
+      },
+      "phases": {
+        "direct_t": 1,
+        "clifford": 2,
+        "arbitrary": 33
+      },
+      "arbitrary_wires": [
+        18,
+        20,
+        24,
+        28
+      ]
+    },
+    "ksim_multiseed": {
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "n_per_seed": 6175,
+      "passed": true
+    },
+    "bitsim_full_domain": {
+      "domain": 3133452,
+      "qubits": 36,
+      "failures": 0,
+      "margin": 40032813,
+      "worst_x": 3171,
+      "max_ratio": 0.9990149192491805,
+      "x_restored": true,
+      "scratch_clean": true,
+      "random_hmr_bitsim_seeds": [
+        42,
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "random_hmr_bitsim_passed": true,
+      "kmx_sha256": "6ee035a53a812155a8eef5592edb1607ee5674d05a367ad4d0456490ad7a13ad",
+      "seconds": 5.85
+    },
+    "branches_proof_3m": {
+      "kmx_sha256": "6ee035a53a812155a8eef5592edb1607ee5674d05a367ad4d0456490ad7a13ad",
+      "domain": 3133452,
+      "bit_invert_keys": [
+        288,
+        289,
+        290
+      ],
+      "branches_checked": 8,
+      "residual_signs": 0,
+      "input_restored": true,
+      "scratch_clean": true,
+      "seconds": 62.76
+    }
+  },
+  "deliverable_hashes": {
+    "front_start_q36.py": {
+      "bytes": 5081,
+      "sha256": "fcdacc8c90fadc80dd6a6d3313d2a9a0270bb56ff19188301bf853ac4e6291e7"
+    },
+    "front_start_q35.py": {
+      "bytes": 11474,
+      "sha256": "beea5f821f95fae5d35e56bf9a589168c69f369d1826b8212e1760c038639380"
+    },
+    "test_front_starts.py": {
+      "bytes": 14273,
+      "sha256": "823d055fe4f225db636b6ba8e68f3cbdca22ff34a4e65a46209652699fbc8ce6"
+    },
+    "build_q36_norm_root_opt.py": {
+      "bytes": 9867,
+      "sha256": "c74271a6db1a26598f738976b851afbba35b7f2291e0a2bb77766bc068091761"
+    },
+    "output/invsqrt.kmx": {
+      "bytes": 246980,
+      "sha256": "6ee035a53a812155a8eef5592edb1607ee5674d05a367ad4d0456490ad7a13ad"
+    },
+    "output/invsqrt.kmb": {
+      "bytes": 198751,
+      "sha256": "d39a98f2903bbdb80f460c5adfe1d75123c15171d793490ca1b205d9fa6fcadf"
+    }
+  },
+  "total_seconds": 71.12
+}

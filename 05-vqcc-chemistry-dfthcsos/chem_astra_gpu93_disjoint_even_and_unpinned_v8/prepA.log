@@ -1,0 +1,15 @@
+D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu93_disjoint_even_and_unpinned_v8\prep93.py:42: RuntimeWarning: Unrecognized options detected: {'threads'}. These will be passed to HiGHS verbatim.
+  model=milp(x/x.mean(),integrality=np.ones(len(x)),bounds=Bounds(0,1),
+prep/A_omega_37_2_0/reorder.npz {'error_1': 0.019646618819093672, 'error_2': 0.018967807228625823, 'Lambda': 283.30225358577377, 'E_SOS': -22144.188262, 'E_gap': 3.914912000000186, 'lambda_eff': 46.934851106745164, 'gap_in_domain': True} True {'pid': 6212, 'parent': 5600, 'CUDA_VISIBLE_DEVICES': '-1', 'torch_imported': False, 'peak_host_bytes': 916123648, 'script_sha256': '6b331cc637b62abb9460d3c2a5061d99bd45c483360d7293dc03ab9ae49cd7b7'}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu93_disjoint_even_and_unpinned_v8\prep93.py", line 208, in <module>
+    for name in sys.argv[1:]:prepare(name)
+                             ~~~~~~~^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu93_disjoint_even_and_unpinned_v8\prep93.py", line 195, in prepare
+    words,perm,baseq,code,attempts=projection(q,e,H,n,kind,v)
+                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu93_disjoint_even_and_unpinned_v8\prep93.py", line 164, in projection
+    bill=(h[order]*(bank.signed(inp)-bank.signed(out))**2).sum((2,3,4))
+  File "D:\tri-model-blitz\00-alphaevolve-arena\sota_infra\win_gpu_venv\Lib\site-packages\numpy\_core\_methods.py", line 49, in _sum
+    return umr_sum(a, axis, dtype, out, keepdims, initial, where)
+numpy.exceptions.AxisError: axis 4 is out of bounds for array of dimension 4

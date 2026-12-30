@@ -1,0 +1,41 @@
+{
+  "discovery_id": "D-CHEM-0015",
+  "title": "149-CCX (m=22, L=7) PASS via 7th Rectangle P(l)Q(l) & 148-CCX L=6 Grouping (C1 Pista C)",
+  "source_run": "Council 1 astra_compiler (COMPLETED)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Paired rank-6 writes + 7th rectangle P(l)Q(l) unlock L=7 at the exact same 149 CCX as L=6, and cut L=6 to 148 CCX.",
+  "mechanism": "Rank-6 paired triplet writes (f^b)(g^a) cut #85 L=6 from 149->148 CCX losslessly and add coupled 7th feature P(l)Q(l) at 149 CCX (Q=128) while dropping B13 from 331->296 CCX; also proved all 15 natural deg<=2 invariants across 28 transitions are purely the 5 sign parities + 10 pairwise products.",
+  "component": "angle_compiler",
+  "requires": [
+    "J=5_brot=7"
+  ],
+  "provides": [
+    "149ccx_L7_PASS",
+    "148ccx_L6_emitter",
+    "deg2_invariant_closure_theorem"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "L6_strictly_capped_at_6_features"
+  ],
+  "resource_delta": {
+    "ccx_L7_follower": 149,
+    "ccx_L6_follower": 148,
+    "B13_drop_ccx": -35
+  },
+  "assumptions": [
+    "7th_feature_coupled_to_first_6"
+  ],
+  "evidence": [
+    "Official dfthc_math PASS on (22,7) at 149 CCX, Q=128: e1=17.3944, e2=19.7287 mHa, lambda_eff=46.9315; 82 circuits, 241,572 directed states, 492/492 mutations rejected"
+  ],
+  "counterexamples": [
+    "2-CCX nonlinear conjugation T(z) raised #86 B14 264->266 CCX; M32 early-evict CCZ_IF cost 548.5 vs 273"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/astra_compiler/check.py",
+  "reproduction_command": "python -I -B ../guard.py check.py (in council_01/astra_compiler)",
+  "unresolved_questions": [
+    "Chemistry expressivity gain of 149-CCX L=7 when co-trained natively across 10-14 followers in V8-OMEGA"
+  ]
+}

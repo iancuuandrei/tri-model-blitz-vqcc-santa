@@ -1,0 +1,29 @@
+FeMoCo76o113e fade and shrink experiment, 26 December 2026
+
+New code in this source bundle is released under the Apache License,
+Version 2.0. See LICENSE. The official VQCC files and runtime dependencies
+are separate inputs supplied under their own terms.
+
+This generator adapts the local Apache-2.0 Astra raw FeMoCo project.
+The original reference reader adapter, packed matrix algebra, dual solve,
+balanced Givens chart, CUDA optimizer, one-body solver, sign gauge,
+measurement correction, mutation harness and archive code come from
+chem_astra_blitz_gpu_newbasin. NOTICE.previous and NOTICE.astra preserve
+the historical notices. Changes include a positive-cone optimizer, signed
+fade search, sensitivity-ordered rounding, residual directions, column
+scale optimization, two layouts of low-wire algebraic synthesis and a
+separate C++ AVX-512 traversal check.
+
+The initialization and leave-one-out scoring adapt the Apache-2.0
+fade_shrink_gpu.py by Moonshot Research Lab #3 (Arena FeMoCo #4).
+The mixed-sign price follows the local fade_shrink_turbo.py.
+The annihilator and cross-group projection strategy follows
+chem_neon_fullxor_cotrain/fullxor_compiler.py. Its prior credits include
+Syed Asad Ali, Team ThemBones, Aaron Flouro, James Barlow, Jake D'Amico,
+acceleratorer-vqcc and contributors. The streamed sparse plane schedule
+and code in grouped.py were developed for this run. See input-sources.json
+for hashes of code, reports and inputs consulted during these experiments.
+
+The selected generation path does not use a previous factorization, angle
+table, numerical checkpoint, external netlist, source plan or circuit.
+The optional historical-checkpoint screens are described separately.

@@ -1,0 +1,1270 @@
+{
+  "VERIFIED": {
+    "scope": "Fixed structured DQI RS [4095,4025,71] over GF(4096), right-boundary length-three unit transfer at m=18 (d0[0]=1 fixed) and m=28 (variable d0[0]). Exact forward (T->Y), backward (Y->T), round-trip, and off-branch identity verification across all 103,078 fixture rows (102,400 weighted + 14 historical + 664 directed) for all five algebraic reconstructions, with instrumented disjoint product/reciprocal counts and pinned direct3.json digest checks. Word-level only.",
+    "source_hash": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac",
+    "fixture_rows_per_site": 103078,
+    "sites": {
+      "18": {
+        "m": 18,
+        "total_rows": 103078,
+        "cohorts": {
+          "weighted": {
+            "rows": 102400,
+            "active": 102293,
+            "inactive": 107,
+            "direct3_pinned_sha": "62fa18b5c8ba6925f096931c8284b142fc26a543925f7733348d44ce3d6200d5",
+            "Y_all_sha": "995b5a4daeb5287f3915ff47cc7a67dc7f1d3006d421b2a24963a13a95911f85",
+            "T_rec_all_sha": "2ca80716eddafb850bbe33589d9e194f5d4fa63b3454824d86d52001604d550d"
+          },
+          "historical": {
+            "rows": 14,
+            "active": 14,
+            "inactive": 0,
+            "direct3_pinned_sha": "4091e09820425d785fc33544d8fa746a213f6f6c3681bb45bd84ce90e39fee7e",
+            "Y_all_sha": "a243ca8732e5a58954a604a2e64abe5f266f68c7a42ce9e3b44f1a9710b0e8dc",
+            "T_rec_all_sha": "1d0b3de152f13578fcce5d0e8b9d45ac22088ce8738d8b5245a9e26d8f6d9c88"
+          },
+          "directed": {
+            "rows": 664,
+            "active": 185,
+            "inactive": 479,
+            "direct3_pinned_sha": "81f96eae5065163126c5c645878a85275eecf6731a39c54e99ba0da27dddb40a",
+            "Y_all_sha": "3a4de1dc27466cd27257a61f990a4c173b31cb35afca97d651116ab292dacbfe",
+            "T_rec_all_sha": "bac8ea14080553583eb5311588cac73f691e9503c6054ed229e9b9ac04a046d9"
+          }
+        },
+        "output_hashes_all_algorithms_equal": {
+          "Y_all": "f6cb76f646f1583235bee4aace4bed167ff457be23282d6f33612d8b14c4b92f",
+          "T_rec_all": "34a202da5425cfba6844d93f7be52d61b503a74c90a57db21d1fa5aa0823b8d8",
+          "Y_active": "95a1c5b3a98c71348602df64248164df9fa3dfd0eeac497acae99b488ef3de40",
+          "T_active": "7c53702466d7c4db3a0250232ca738980d5cd9d6311cebfc972670f1dda9cc41"
+        },
+        "invariants": {
+          "inactive_zero_a0": 425,
+          "inactive_zero_b0": 324,
+          "active_rows": 102492,
+          "identity_ub_f2a_verified": 102492,
+          "pade_scale_law_verified": 102492,
+          "sylvester_plucker_verified": 102492
+        },
+        "ledgers": {
+          "baseline_direct3": {
+            "forward": {
+              "products": 43,
+              "reciprocals": 3,
+              "parts": {
+                "ratios": 6,
+                "d1": 8,
+                "d0": 2,
+                "numerator": 3,
+                "initial_reciprocal_coefficients": 6,
+                "two_parities": 10,
+                "final_projection": 4,
+                "multiply": 3,
+                "divide": 1
+              },
+              "inv_parts": {
+                "inv_b0": 1,
+                "inv_d10": 1,
+                "inv_a0": 1
+              }
+            },
+            "backward": {
+              "products": 43,
+              "reciprocals": 3,
+              "parts": {
+                "ratios": 6,
+                "d1": 8,
+                "d0": 2,
+                "numerator": 3,
+                "initial_reciprocal_coefficients": 6,
+                "two_parities": 10,
+                "final_projection": 4,
+                "multiply": 1,
+                "divide": 3
+              },
+              "inv_parts": {
+                "inv_b0": 1,
+                "inv_d10": 1,
+                "inv_a0": 1
+              }
+            }
+          },
+          "monic_direct": {
+            "forward": {
+              "products": 36,
+              "reciprocals": 3,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "f3_hat": 2,
+                "d1_hat": 5,
+                "f2_hat": 3,
+                "d0": 2,
+                "u": 2,
+                "eta_hat": 4,
+                "transfer": 3
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_b0": 1,
+                "inv_d1h0": 1
+              }
+            },
+            "backward": {
+              "products": 36,
+              "reciprocals": 3,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "f3_hat": 2,
+                "d1_hat": 5,
+                "f2_hat": 3,
+                "d0": 2,
+                "u": 2,
+                "eta_hat": 4,
+                "transfer": 3
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_b0": 1,
+                "inv_d1h0": 1
+              }
+            }
+          },
+          "pure_pade": {
+            "forward": {
+              "products": 40,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "g_hat": 9,
+                "hankel_u": 3,
+                "hankel_w": 4,
+                "teta_hat": 4,
+                "transfer": 5
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_lambda_m18": 1
+              }
+            },
+            "backward": {
+              "products": 40,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "g_hat": 9,
+                "hankel_u": 3,
+                "hankel_w": 4,
+                "teta_hat": 4,
+                "transfer": 5
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_lambda_m18": 1
+              }
+            }
+          },
+          "monic_pade": {
+            "forward": {
+              "products": 39,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a_head": 3,
+                "r_hat_head": 1,
+                "r_star_parities": 8,
+                "g_hat_head": 5,
+                "hankel_u": 3,
+                "monic_U": 2,
+                "D0": 6,
+                "eta_U_star": 3,
+                "transfer": 8
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_tu0": 1
+              }
+            },
+            "backward": {
+              "products": 39,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a_head": 3,
+                "r_hat_head": 1,
+                "r_star_parities": 8,
+                "g_hat_head": 5,
+                "hankel_u": 3,
+                "monic_U": 2,
+                "D0": 6,
+                "eta_U_star": 3,
+                "transfer": 8
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_tu0": 1
+              }
+            }
+          },
+          "sylvester_ff": {
+            "forward": {
+              "products": 50,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "plucker": 8,
+                "sylvester_D1": 4,
+                "sylvester_u": 4,
+                "sylvester_f2": 3,
+                "sylvester_d0": 5,
+                "meta_hat": 4,
+                "transfer": 7
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_D10_m18": 1
+              }
+            },
+            "backward": {
+              "products": 50,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "plucker": 8,
+                "sylvester_D1": 4,
+                "sylvester_u": 4,
+                "sylvester_f2": 3,
+                "sylvester_d0": 5,
+                "meta_hat": 4,
+                "transfer": 7
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_D10_m18": 1
+              }
+            }
+          }
+        },
+        "sensitivity": {
+          "sample_rows": 256,
+          "boundary_ab_bits": 168,
+          "boundary_ab_F2_rank": 168,
+          "transfer_params_bits": 48,
+          "transfer_params_F2_rank": 48,
+          "nonzero_perturbation_counts": {
+            "a5": 256,
+            "a6": 256,
+            "a7": 256,
+            "b5": 256
+          }
+        },
+        "errors": 0
+      },
+      "28": {
+        "m": 28,
+        "total_rows": 103078,
+        "cohorts": {
+          "weighted": {
+            "rows": 102400,
+            "active": 64708,
+            "inactive": 37692,
+            "direct3_pinned_sha": "f6ddcf5c609868bf1b911d42f4113e70fcfdabdb1dab22f517ba7f23f065b266",
+            "Y_all_sha": "6e35653f5727396523c0f3695c2f9b998349788fc74ede9f44e9f1ce7fd41f77",
+            "T_rec_all_sha": "e6d531235f0ecbd5d1f3990cdefdd6b0dccfa2b8a53838b2a2308202f60ae799"
+          },
+          "historical": {
+            "rows": 14,
+            "active": 10,
+            "inactive": 4,
+            "direct3_pinned_sha": "ffc91adce0784082106d976bd07d90cd1226db5e972371f80c91777eea0ae390",
+            "Y_all_sha": "9a5da557c6913e02f97485d328d2f098b8c33bdfcf04da7e7ffbe98b5ec159ac",
+            "T_rec_all_sha": "5db6cace363d2cccbcce674a641376c8d05f553703c71b79130178e5abead23f"
+          },
+          "directed": {
+            "rows": 664,
+            "active": 145,
+            "inactive": 519,
+            "direct3_pinned_sha": "2cd2d8381e5467f084938bde8d295444991b0bfa8a6da6b3d32b7b50db615160",
+            "Y_all_sha": "0129858a6fca2754f7f5e329d393a7b2fc6bc351d3a4c3519f3c08993f8d6968",
+            "T_rec_all_sha": "20ce3e8ee8d9c3bca45daf1596419fc01db9ebb11e15f34629fcb5d8e201adfe"
+          }
+        },
+        "output_hashes_all_algorithms_equal": {
+          "Y_all": "7a81c57b2c8e031fb07e69f6620b72bf9b3b2fe94556b4daefadfb8872c19dc8",
+          "T_rec_all": "d380c955f2813b31952efcdbe9d5a12ee9265049a298364dc3a13bc44f28e43d",
+          "Y_active": "54b19da726f4b9c66cf7272355866fd1aa4337e3f83aab32eb17588ef054dfd8",
+          "T_active": "29131e003c0a75858a228c3466394c7b4f9437f37abee543abb2403f639322b7"
+        },
+        "invariants": {
+          "inactive_zero_a0": 475,
+          "inactive_zero_b0": 348,
+          "active_rows": 64863,
+          "identity_ub_f2a_verified": 64863,
+          "pade_scale_law_verified": 64863,
+          "sylvester_plucker_verified": 64863
+        },
+        "ledgers": {
+          "baseline_direct3": {
+            "forward": {
+              "products": 47,
+              "reciprocals": 4,
+              "parts": {
+                "ratios": 6,
+                "d1": 8,
+                "d0": 4,
+                "numerator": 3,
+                "initial_reciprocal_coefficients": 6,
+                "two_parities": 10,
+                "final_projection": 4,
+                "multiply": 3,
+                "divide": 3
+              },
+              "inv_parts": {
+                "inv_b0": 1,
+                "inv_d10": 1,
+                "inv_a0": 1,
+                "inv_d00": 1
+              }
+            },
+            "backward": {
+              "products": 47,
+              "reciprocals": 3,
+              "parts": {
+                "ratios": 6,
+                "d1": 8,
+                "d0": 4,
+                "numerator": 3,
+                "initial_reciprocal_coefficients": 6,
+                "two_parities": 10,
+                "final_projection": 4,
+                "multiply": 3,
+                "divide": 3
+              },
+              "inv_parts": {
+                "inv_b0": 1,
+                "inv_d10": 1,
+                "inv_a0": 1
+              }
+            }
+          },
+          "monic_direct": {
+            "forward": {
+              "products": 40,
+              "reciprocals": 4,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "f3_hat": 2,
+                "d1_hat": 5,
+                "f2_hat": 3,
+                "d0": 3,
+                "u": 2,
+                "eta_hat": 4,
+                "transfer": 6
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_b0": 1,
+                "inv_d1h0": 1,
+                "inv_d00": 1
+              }
+            },
+            "backward": {
+              "products": 40,
+              "reciprocals": 3,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "f3_hat": 2,
+                "d1_hat": 5,
+                "f2_hat": 3,
+                "d0": 3,
+                "u": 2,
+                "eta_hat": 4,
+                "transfer": 6
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_b0": 1,
+                "inv_d1h0": 1
+              }
+            }
+          },
+          "pure_pade": {
+            "forward": {
+              "products": 44,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "g_hat": 9,
+                "hankel_u": 3,
+                "hankel_w": 4,
+                "teta_hat": 4,
+                "transfer": 9
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_D0_m28": 1
+              }
+            },
+            "backward": {
+              "products": 42,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "g_hat": 9,
+                "hankel_u": 3,
+                "hankel_w": 4,
+                "teta_hat": 4,
+                "transfer": 7
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_tu0_m28": 1
+              }
+            }
+          },
+          "monic_pade": {
+            "forward": {
+              "products": 45,
+              "reciprocals": 3,
+              "parts": {
+                "scale_a_head": 3,
+                "r_hat_head": 1,
+                "r_star_parities": 8,
+                "g_hat_head": 5,
+                "hankel_u": 3,
+                "monic_U": 2,
+                "D0": 9,
+                "eta_U_star": 3,
+                "transfer": 11
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_tu0": 1,
+                "inv_d00": 1
+              }
+            },
+            "backward": {
+              "products": 44,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a_head": 3,
+                "r_hat_head": 1,
+                "r_star_parities": 8,
+                "g_hat_head": 5,
+                "hankel_u": 3,
+                "monic_U": 2,
+                "D0": 9,
+                "eta_U_star": 3,
+                "transfer": 10
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_tu0": 1
+              }
+            }
+          },
+          "sylvester_ff": {
+            "forward": {
+              "products": 55,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "plucker": 8,
+                "sylvester_D1": 4,
+                "sylvester_u": 4,
+                "sylvester_f2": 3,
+                "sylvester_d0": 7,
+                "meta_hat": 4,
+                "transfer": 10
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_denom_m28": 1
+              }
+            },
+            "backward": {
+              "products": 53,
+              "reciprocals": 2,
+              "parts": {
+                "scale_a": 7,
+                "r_hat_series": 8,
+                "plucker": 8,
+                "sylvester_D1": 4,
+                "sylvester_u": 4,
+                "sylvester_f2": 3,
+                "sylvester_d0": 7,
+                "meta_hat": 4,
+                "transfer": 8
+              },
+              "inv_parts": {
+                "inv_a0": 1,
+                "inv_D10_m28": 1
+              }
+            }
+          }
+        },
+        "sensitivity": {
+          "sample_rows": 256,
+          "boundary_ab_bits": 168,
+          "boundary_ab_F2_rank": 168,
+          "transfer_params_bits": 48,
+          "transfer_params_F2_rank": 48,
+          "nonzero_perturbation_counts": {
+            "a0": 255,
+            "a1": 256,
+            "a2": 256,
+            "a3": 256,
+            "a4": 256,
+            "a5": 256,
+            "a6": 256,
+            "a7": 256,
+            "b0": 255,
+            "b1": 256,
+            "b2": 256,
+            "b3": 256,
+            "b4": 256,
+            "b5": 256
+          }
+        },
+        "errors": 0
+      }
+    },
+    "algorithms_verified": [
+      "baseline_direct3",
+      "monic_direct",
+      "pure_pade",
+      "monic_pade",
+      "sylvester_ff"
+    ],
+    "script_sha": "5a22ca4d94843e05431f7c725c23b237f90be682fb1229ce896c0be50271def3"
+  },
+  "PROJECTED": {
+    "scope": "Word-level disjoint multiplication and reciprocal ledgers for five right-boundary algebraic reconstructions (baseline_direct3, monic_direct, pure_pade, monic_pade, sylvester_ff). Fixed unroll=2 base 85962 T and reoptimized q=889 tree DP still grant remaining unimplemented long nodes, controls, phase, and 36-qubit ancilla pebbling. Projection only; no gate circuit built.",
+    "reference_base_without_t3_T": 85962,
+    "room_300_both_T": 4898.054258915654,
+    "room_300_each_dir_T": 2449.027129457827,
+    "max_products_per_dir_if_invs_free": 58.31016974899588,
+    "unroll3_verified_family_T": 93030,
+    "unroll3_verified_family_B": 302.04295652754433,
+    "m18_single_site_hurdle_T_each": 1111.027129457827,
+    "tariffs_T": {
+      "field_product": 42,
+      "reciprocal_uncontrolled": 102,
+      "reciprocal_controlled": 114
+    },
+    "algorithms": {
+      "baseline_direct3": {
+        "m18": {
+          "forward": {
+            "products": 43,
+            "reciprocals": 3,
+            "parts": {
+              "ratios": 6,
+              "d1": 8,
+              "d0": 2,
+              "numerator": 3,
+              "initial_reciprocal_coefficients": 6,
+              "two_parities": 10,
+              "final_projection": 4,
+              "multiply": 3,
+              "divide": 1
+            },
+            "inv_parts": {
+              "inv_b0": 1,
+              "inv_d10": 1,
+              "inv_a0": 1
+            }
+          },
+          "backward": {
+            "products": 43,
+            "reciprocals": 3,
+            "parts": {
+              "ratios": 6,
+              "d1": 8,
+              "d0": 2,
+              "numerator": 3,
+              "initial_reciprocal_coefficients": 6,
+              "two_parities": 10,
+              "final_projection": 4,
+              "multiply": 1,
+              "divide": 3
+            },
+            "inv_parts": {
+              "inv_b0": 1,
+              "inv_d10": 1,
+              "inv_a0": 1
+            }
+          }
+        },
+        "m28": {
+          "forward": {
+            "products": 47,
+            "reciprocals": 4,
+            "parts": {
+              "ratios": 6,
+              "d1": 8,
+              "d0": 4,
+              "numerator": 3,
+              "initial_reciprocal_coefficients": 6,
+              "two_parities": 10,
+              "final_projection": 4,
+              "multiply": 3,
+              "divide": 3
+            },
+            "inv_parts": {
+              "inv_b0": 1,
+              "inv_d10": 1,
+              "inv_a0": 1,
+              "inv_d00": 1
+            }
+          },
+          "backward": {
+            "products": 47,
+            "reciprocals": 3,
+            "parts": {
+              "ratios": 6,
+              "d1": 8,
+              "d0": 4,
+              "numerator": 3,
+              "initial_reciprocal_coefficients": 6,
+              "two_parities": 10,
+              "final_projection": 4,
+              "multiply": 3,
+              "divide": 3
+            },
+            "inv_parts": {
+              "inv_b0": 1,
+              "inv_d10": 1,
+              "inv_a0": 1
+            }
+          }
+        },
+        "combined": {
+          "forward_products": 90,
+          "backward_products": 90,
+          "both_products": 180,
+          "eliminated_products_vs_direct3_both": 0,
+          "forward_reciprocals": 7,
+          "backward_reciprocals": 6,
+          "both_reciprocals": 13
+        },
+        "fixed_unroll2_budget": {
+          "products_only": {
+            "T_both": 7560,
+            "B": 302.50616378315505,
+            "gap_to_300_T": 2661.945741084346
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "T_both": 8886,
+            "B": 303.75456382571554,
+            "gap_to_300_T": 3987.945741084346
+          },
+          "with_controlled_reciprocals_114T": {
+            "T_both": 9042,
+            "B": 303.90143441895793,
+            "gap_to_300_T": 4143.945741084346
+          }
+        },
+        "reoptimized_tree_889": {
+          "products_only": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [
+              [
+                18,
+                21,
+                22,
+                1806
+              ]
+            ],
+            "T": 92250,
+            "B": 301.30860356133223,
+            "room_300_T": -1389.945741084346
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [
+              [
+                18,
+                21,
+                22,
+                2112
+              ]
+            ],
+            "T": 92862,
+            "B": 301.88478819636015,
+            "room_300_T": -2001.945741084346
+          }
+        }
+      },
+      "monic_direct": {
+        "m18": {
+          "forward": {
+            "products": 36,
+            "reciprocals": 3,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "f3_hat": 2,
+              "d1_hat": 5,
+              "f2_hat": 3,
+              "d0": 2,
+              "u": 2,
+              "eta_hat": 4,
+              "transfer": 3
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_b0": 1,
+              "inv_d1h0": 1
+            }
+          },
+          "backward": {
+            "products": 36,
+            "reciprocals": 3,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "f3_hat": 2,
+              "d1_hat": 5,
+              "f2_hat": 3,
+              "d0": 2,
+              "u": 2,
+              "eta_hat": 4,
+              "transfer": 3
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_b0": 1,
+              "inv_d1h0": 1
+            }
+          }
+        },
+        "m28": {
+          "forward": {
+            "products": 40,
+            "reciprocals": 4,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "f3_hat": 2,
+              "d1_hat": 5,
+              "f2_hat": 3,
+              "d0": 3,
+              "u": 2,
+              "eta_hat": 4,
+              "transfer": 6
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_b0": 1,
+              "inv_d1h0": 1,
+              "inv_d00": 1
+            }
+          },
+          "backward": {
+            "products": 40,
+            "reciprocals": 3,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "f3_hat": 2,
+              "d1_hat": 5,
+              "f2_hat": 3,
+              "d0": 3,
+              "u": 2,
+              "eta_hat": 4,
+              "transfer": 6
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_b0": 1,
+              "inv_d1h0": 1
+            }
+          }
+        },
+        "combined": {
+          "forward_products": 76,
+          "backward_products": 76,
+          "both_products": 152,
+          "eliminated_products_vs_direct3_both": 28,
+          "forward_reciprocals": 7,
+          "backward_reciprocals": 6,
+          "both_reciprocals": 13
+        },
+        "fixed_unroll2_budget": {
+          "products_only": {
+            "T_both": 6384,
+            "B": 301.39898546486603,
+            "gap_to_300_T": 1485.945741084346
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "T_both": 7710,
+            "B": 302.6473855074266,
+            "gap_to_300_T": 2811.945741084346
+          },
+          "with_controlled_reciprocals_114T": {
+            "T_both": 7866,
+            "B": 302.79425610066903,
+            "gap_to_300_T": 2967.945741084346
+          }
+        },
+        "reoptimized_tree_889": {
+          "products_only": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [
+              [
+                18,
+                21,
+                22,
+                1512
+              ]
+            ],
+            "T": 91662,
+            "B": 300.7550144021877,
+            "room_300_T": -801.9457410843461
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [
+              [
+                18,
+                21,
+                22,
+                1818
+              ]
+            ],
+            "T": 92274,
+            "B": 301.3311990372157,
+            "room_300_T": -1413.945741084346
+          }
+        }
+      },
+      "pure_pade": {
+        "m18": {
+          "forward": {
+            "products": 40,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "g_hat": 9,
+              "hankel_u": 3,
+              "hankel_w": 4,
+              "teta_hat": 4,
+              "transfer": 5
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_lambda_m18": 1
+            }
+          },
+          "backward": {
+            "products": 40,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "g_hat": 9,
+              "hankel_u": 3,
+              "hankel_w": 4,
+              "teta_hat": 4,
+              "transfer": 5
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_lambda_m18": 1
+            }
+          }
+        },
+        "m28": {
+          "forward": {
+            "products": 44,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "g_hat": 9,
+              "hankel_u": 3,
+              "hankel_w": 4,
+              "teta_hat": 4,
+              "transfer": 9
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_D0_m28": 1
+            }
+          },
+          "backward": {
+            "products": 42,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "g_hat": 9,
+              "hankel_u": 3,
+              "hankel_w": 4,
+              "teta_hat": 4,
+              "transfer": 7
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_tu0_m28": 1
+            }
+          }
+        },
+        "combined": {
+          "forward_products": 84,
+          "backward_products": 82,
+          "both_products": 166,
+          "eliminated_products_vs_direct3_both": 14,
+          "forward_reciprocals": 4,
+          "backward_reciprocals": 4,
+          "both_reciprocals": 8
+        },
+        "fixed_unroll2_budget": {
+          "products_only": {
+            "T_both": 6972,
+            "B": 301.9525746240105,
+            "gap_to_300_T": 2073.945741084346
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "T_both": 7788,
+            "B": 302.7208208040478,
+            "gap_to_300_T": 2889.945741084346
+          },
+          "with_controlled_reciprocals_114T": {
+            "T_both": 7884,
+            "B": 302.8112027075815,
+            "gap_to_300_T": 2985.945741084346
+          }
+        },
+        "reoptimized_tree_889": {
+          "products_only": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [
+              [
+                18,
+                21,
+                22,
+                1680
+              ]
+            ],
+            "T": 91998,
+            "B": 301.07135106455604,
+            "room_300_T": -1137.945741084346
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [
+              [
+                18,
+                21,
+                22,
+                1884
+              ]
+            ],
+            "T": 92406,
+            "B": 301.45547415457463,
+            "room_300_T": -1545.945741084346
+          }
+        }
+      },
+      "monic_pade": {
+        "m18": {
+          "forward": {
+            "products": 39,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a_head": 3,
+              "r_hat_head": 1,
+              "r_star_parities": 8,
+              "g_hat_head": 5,
+              "hankel_u": 3,
+              "monic_U": 2,
+              "D0": 6,
+              "eta_U_star": 3,
+              "transfer": 8
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_tu0": 1
+            }
+          },
+          "backward": {
+            "products": 39,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a_head": 3,
+              "r_hat_head": 1,
+              "r_star_parities": 8,
+              "g_hat_head": 5,
+              "hankel_u": 3,
+              "monic_U": 2,
+              "D0": 6,
+              "eta_U_star": 3,
+              "transfer": 8
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_tu0": 1
+            }
+          }
+        },
+        "m28": {
+          "forward": {
+            "products": 45,
+            "reciprocals": 3,
+            "parts": {
+              "scale_a_head": 3,
+              "r_hat_head": 1,
+              "r_star_parities": 8,
+              "g_hat_head": 5,
+              "hankel_u": 3,
+              "monic_U": 2,
+              "D0": 9,
+              "eta_U_star": 3,
+              "transfer": 11
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_tu0": 1,
+              "inv_d00": 1
+            }
+          },
+          "backward": {
+            "products": 44,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a_head": 3,
+              "r_hat_head": 1,
+              "r_star_parities": 8,
+              "g_hat_head": 5,
+              "hankel_u": 3,
+              "monic_U": 2,
+              "D0": 9,
+              "eta_U_star": 3,
+              "transfer": 10
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_tu0": 1
+            }
+          }
+        },
+        "combined": {
+          "forward_products": 84,
+          "backward_products": 83,
+          "both_products": 167,
+          "eliminated_products_vs_direct3_both": 13,
+          "forward_reciprocals": 5,
+          "backward_reciprocals": 4,
+          "both_reciprocals": 9
+        },
+        "fixed_unroll2_budget": {
+          "products_only": {
+            "T_both": 7014,
+            "B": 301.9921167068066,
+            "gap_to_300_T": 2115.945741084346
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "T_both": 7932,
+            "B": 302.85639365934844,
+            "gap_to_300_T": 3033.945741084346
+          },
+          "with_controlled_reciprocals_114T": {
+            "T_both": 8040,
+            "B": 302.95807330082397,
+            "gap_to_300_T": 3141.945741084346
+          }
+        },
+        "reoptimized_tree_889": {
+          "products_only": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [
+              [
+                18,
+                21,
+                22,
+                1638
+              ]
+            ],
+            "T": 91914,
+            "B": 300.992266898964,
+            "room_300_T": -1053.945741084346
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [
+              [
+                18,
+                21,
+                22,
+                1842
+              ]
+            ],
+            "T": 92322,
+            "B": 301.3763899889826,
+            "room_300_T": -1461.945741084346
+          }
+        }
+      },
+      "sylvester_ff": {
+        "m18": {
+          "forward": {
+            "products": 50,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "plucker": 8,
+              "sylvester_D1": 4,
+              "sylvester_u": 4,
+              "sylvester_f2": 3,
+              "sylvester_d0": 5,
+              "meta_hat": 4,
+              "transfer": 7
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_D10_m18": 1
+            }
+          },
+          "backward": {
+            "products": 50,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "plucker": 8,
+              "sylvester_D1": 4,
+              "sylvester_u": 4,
+              "sylvester_f2": 3,
+              "sylvester_d0": 5,
+              "meta_hat": 4,
+              "transfer": 7
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_D10_m18": 1
+            }
+          }
+        },
+        "m28": {
+          "forward": {
+            "products": 55,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "plucker": 8,
+              "sylvester_D1": 4,
+              "sylvester_u": 4,
+              "sylvester_f2": 3,
+              "sylvester_d0": 7,
+              "meta_hat": 4,
+              "transfer": 10
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_denom_m28": 1
+            }
+          },
+          "backward": {
+            "products": 53,
+            "reciprocals": 2,
+            "parts": {
+              "scale_a": 7,
+              "r_hat_series": 8,
+              "plucker": 8,
+              "sylvester_D1": 4,
+              "sylvester_u": 4,
+              "sylvester_f2": 3,
+              "sylvester_d0": 7,
+              "meta_hat": 4,
+              "transfer": 8
+            },
+            "inv_parts": {
+              "inv_a0": 1,
+              "inv_D10_m28": 1
+            }
+          }
+        },
+        "combined": {
+          "forward_products": 105,
+          "backward_products": 103,
+          "both_products": 208,
+          "eliminated_products_vs_direct3_both": -28,
+          "forward_reciprocals": 4,
+          "backward_reciprocals": 4,
+          "both_reciprocals": 8
+        },
+        "fixed_unroll2_budget": {
+          "products_only": {
+            "T_both": 8736,
+            "B": 303.61334210144395,
+            "gap_to_300_T": 3837.945741084346
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "T_both": 9552,
+            "B": 304.38158828148124,
+            "gap_to_300_T": 4653.945741084346
+          },
+          "with_controlled_reciprocals_114T": {
+            "T_both": 9648,
+            "B": 304.47197018501504,
+            "gap_to_300_T": 4749.945741084346
+          }
+        },
+        "reoptimized_tree_889": {
+          "products_only": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [
+              [
+                18,
+                21,
+                22,
+                2100
+              ]
+            ],
+            "T": 92838,
+            "B": 301.86219272047674,
+            "room_300_T": -1977.945741084346
+          },
+          "with_uncontrolled_reciprocals_102T": {
+            "q": 889,
+            "forms": 958760,
+            "t3_sites": [],
+            "T": 93030,
+            "B": 302.04295652754433,
+            "room_300_T": -2169.945741084346
+          }
+        }
+      }
+    },
+    "complete_Q": null,
+    "HMR": null,
+    "charged_T": null,
+    "full_T": null,
+    "new_score": null,
+    "net_saving": null,
+    "build": false
+  }
+}

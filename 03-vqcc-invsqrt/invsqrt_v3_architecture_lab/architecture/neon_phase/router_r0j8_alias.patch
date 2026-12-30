@@ -1,0 +1,103 @@
+--- a/router.py
++++ b/router.py
+@@ -12,7 +12,7 @@
+         p=(k+3-r)>>2
+         for g in (1,2):
+             j=4*g+r
+-            alt=((y>>((r-k)&3))&1) if g==1 else ((y>>23)&1)
++            alt=(y>>((r-k)&3))&1
+             w=np.where(p==3,(w&~(1<<j))|(alt<<j),w)
+     # Complement the lowest cyclic copy when the next low scale bit
+     # is one. This changes a phase feature and requires a fresh LP.
+@@ -20,8 +20,8 @@
+     kc=np.minimum(k,7)
+     a=(y&1)^((kc>>0)&1)^((kc>>1)&1)
+     # In the final scale class, the inverse permutation exposes
+-    # (Y4 XOR Y7) XOR (Y1 XOR Y3). This is a label, not an angle.
+-    extra=((y>>4)^(y>>7)^(y>>1)^(y>>3))&(k==9)
++    # 1 ^ (Y5 ^ Y6) ^ (Y13 ^ Y14) to co-absorb the k=9 j=8 -> d[0] simplification.
++    extra=(1^(y>>5)^(y>>6)^(y>>13)^(y>>14))&(k==9)
+     return ((w&~1)|a)^(extra<<11)
+ 
+ def route(c,F,word,coeff,profile=None):
+@@ -65,25 +65,24 @@
+             u,v,x,y=word[i:i+4]
+             c.cx(u,x);c.cx(v,y)
+             c.ccx(b,x,u)
+-            if i in (4,20):c.cx(v,alias)
+             c.cx(a,b);c.ccx(b,y,v);c.cx(a,b)
+-            if i in (4,20):c.xor(alias,v,y)
+-            if i in (4,16,20):c.cx(u,alias)
++            if i in (4,12):c.cx(u,alias)
+             c.cswap(a,u,v)
+-            if i in (4,16,20):c.cx(u,alias)
++            if i in (4,12):c.cx(u,alias)
+         c.x(b)
+     def unfirst():
+-        # For k=8 both functions vanish. For k=9 the two marked
++        # For k=8 both functions vanish. For k=9 the marked
+         # operations recover the incoming parity on all 12 words.
+         assert late_charge is not None
++        c.cz(h,a,late_charge)
+         for i in range(20,-1,-4):
+             u,v,x,y=word[i:i+4]
+-            if i==4:c.cz(h,u,late_charge)
++            if i in (8,12,16,20):c.cz(h,u,late_charge)
+             c.cswap(a,u,v)
+-            if i==4:c.cz(h,u,late_charge)
+-            if i==0:c.cz(h,v,late_charge)
++            if i in (8,12,16,20):c.cz(h,u,late_charge)
++            if i in (8,16):c.cz(h,v,late_charge)
+             c.cx(a,b);c.ccx(b,y,v);c.cx(a,b)
+-            if i==0:c.cz(h,v,late_charge)
++            if i in (8,16):c.cz(h,v,late_charge)
+             c.ccx(b,x,u)
+             c.cx(u,x);c.cx(v,y)
+     def switch():
+@@ -222,10 +221,8 @@
+                     apply(t,[(h,[a0,c0,alias])])
+                     mark0=c.hmr(alias);c.free_([alias])
+                     c.z(a,mark0)
+-                    for i in (4,16,20):
++                    for i in (4,12):
+                         c.cz(a,word[i],mark0);c.cz(a,word[i+1],mark0)
+-                    for i in (4,20):
+-                        c.cz(a,word[i+3],mark0);c.cz(b,word[i+3],mark0)
+                     c.cx(b0,c0);share=c.and_compute(l,c0);c.cx(b0,c0)
+                     c.xor(t,c0,share)
+                     phase(t,11)
+@@ -343,12 +340,8 @@
+             c.cswap(h,s,t0)
+             phase(s,16)
+             m16=c.hmr(s);c.free_([s])
+-            s=c.alloc()[0]
+-            comp_M(d[0],d[4],s)
+-            c.cswap(h,t0,s)
+-            phase(t0,8)
+-            m8=c.hmr(t0);c.free_([t0])
+-            m_end_bit=c.hmr(s);c.free_([s])
++            mux(8,[(None,[t0]),(h,[t0,d[0]])])
++            m_end_bit=c.hmr(t0);c.free_([t0])
+             # Odd chain (j=4, 12, 20) reusing d[5]=M_5
+             t0=c.alloc()[0]
+             comp_M(d[1],d[0],t0)
+@@ -368,15 +361,11 @@
+             for w_i in (d[4],d[3]):c.cz(l,w_i,m16)
+             for w_i in (d[4],d[2]):c.cz(h,w_i,m16)
+             k9_debts.append(([d[4],d[3],d[2],d[1]],m16))
+-            c.z(d[2],m8)
+-            for w_i in (d[2],d[1]):c.cz(l,w_i,m8)
+-            for w_i in (d[2],d[0]):c.cz(h,w_i,m8)
+-            k9_debts.append(([d[2],d[1],d[0],d[5]],m8))
+-            c.z(d[0],m_end_bit)
+-            for w_i in (d[0],d[5]):c.cz(l,w_i,m_end_bit)
++            c.z(d[2],m_end_bit)
++            for w_i in (d[2],d[1]):c.cz(l,w_i,m_end_bit)
+             c.z(h,m_end_bit)
+-            for w_i in (d[0],a,b):c.cz(h,w_i,m_end_bit)
+-            k9_debts.append(([d[0]],m_end_bit))
++            for w_i in (d[2],a,b):c.cz(h,w_i,m_end_bit)
++            k9_debts.append(([d[2],d[1],d[5]],m_end_bit))
+             c.z(d[1],m_odd)
+             for w_i in (d[1],d[0]):c.cz(l,w_i,m_odd)
+             for w_i in (d[1],d[3]):c.cz(h,w_i,m_odd)

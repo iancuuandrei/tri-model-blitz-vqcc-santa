@@ -1,0 +1,39 @@
+{
+  "discovery_id": "D-CHEM-0003",
+  "title": "Pure M=16 (a>>4) Pre-Lock Gauge Planting (#80/#83)",
+  "source_run": "Astra #80 / Astra GPU #83",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Planting a pure M=16 sign gauge before locking eliminates M8->M16 conjugation overhead.",
+  "mechanism": "Enforces mixed_at_M16 == [0,0,0,0,0] across all 15 batches so 4+7 followers use all 5 sign bits directly.",
+  "component": "table_code",
+  "requires": [
+    "5_free_high_controls"
+  ],
+  "provides": [
+    "pure_M16_gauge"
+  ],
+  "incompatible_with": [
+    "M8_mixed_gauge"
+  ],
+  "relaxes_assumptions": [
+    "10_ccx_M8_to_M16_conjugation_needed"
+  ],
+  "resource_delta": {
+    "ccx_per_follower": -10,
+    "qubits": 0,
+    "e2_mHa": 0.0
+  },
+  "assumptions": [
+    "planted_before_follower_locking"
+  ],
+  "evidence": [
+    "Verified in #83 submission_11_127_37_best_v7.npz (mixed_at_M16=[0,0,0,0,0], 3,870 CCX = 269.47M)"
+  ],
+  "counterexamples": [],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_v7apex_rtx5050_allgreen/submission_11_127_37_best_v7.npz",
+  "reproduction_command": "See chem_astra_v7apex_rtx5050_allgreen/submission_best_v7.official.json",
+  "unresolved_questions": [
+    "Analogous pure M=32 gauge if M=32 compiler is co-trained"
+  ]
+}

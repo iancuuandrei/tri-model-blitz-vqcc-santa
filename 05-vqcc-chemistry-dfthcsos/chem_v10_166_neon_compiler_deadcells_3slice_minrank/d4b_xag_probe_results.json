@@ -1,0 +1,193 @@
+{
+  "deliverable": "4b_nonseparable_xag_slp_probe",
+  "verdict": {
+    "decision": "KILL",
+    "target_circuit": "#148 B1 dense leader (270 CCX in 3|8)",
+    "q128_unrestricted_entropy_lb": 226,
+    "separable_38_achieved": 270,
+    "separable_47_shannon_lb": 260,
+    "surprising_finding_hmr_uncomputation": "Despite C(98,2)=4,656 >> 1,473, Q_2(98 depth-2..4 mixed wires) achieves only 1441/1473 rank (32-dim syzygy deficit from AND associativity (a&b)&c = a&(b&c)!); empirical k_hmr scales as ~0.85*A (55/64, 108/128), NOT sqrt(2*A) \u2014 so generic 0-CCX HMR eviction ALSO hits a syzygy rank obstruction inside Q<=128!",
+    "true_obstruction": "1-step quadratic steering (u & v == t mod S) in GF(2)^1473 requires k >= 492 live wires (5.0x above Q<=128 max k=99; codimension = 1277, 0/1920 steering hits, 0/30 targets in Base+Q_2, ANF degrees {9: 14, 10: 16}). Synthesizing multi-depth non-separable sharing of random 1,473-bit degree-10 Boolean vectors inside k=99 live wires requires solving unstructured multivariate quadratic (MQ) / tensor-rank systems over GF(2) (NP-hard) \u2014 whereas separable 3|8 reduces ambient dimension 1473 -> 184 <= 3*95-2 where steering is 100% linear-time.",
+    "recommendation": "KILL unstructured non-separable XAG/Boyar-Peralta SLP for breaking 270 CCX on dense B1; all real >50 CCX/pass gains come from chemistry-side rank/shape compression (B<=95/79, gentle m=23..24 followers, dead cells, and surgical fb=2), NOT breaking 270 CCX on random dense leaders."
+  },
+  "algebra": {
+    "A": 1473,
+    "n_base": 17,
+    "n_targets": 30,
+    "rk_base": 17,
+    "rk_q2_mixed": 119,
+    "rk_q2_separable_38": 80,
+    "targets_in_base_plus_q2": 0,
+    "anf_max_degree_on_a0_a9": {
+      "9": 14,
+      "10": 16
+    }
+  },
+  "probe": {
+    "k_live_tested": 99,
+    "rk_q2_of_98_mixed_wires_in_GF2_1473": 1441,
+    "q2_spans_all_1473": false,
+    "n_pairs_checked_for_full_1473": 4656,
+    "avg_dim_u_and_live_mod_live": 96.98,
+    "codim_1step_steer_in_1473": 1277,
+    "hits_1step_steer_out_of_1920": 0,
+    "phase_transition_k_steer_1473": 492,
+    "max_live_Q128": 99,
+    "steer_deficit_wires": 393,
+    "splits_2factor_on_real_B1": [
+      {
+        "split": "1|10",
+        "M_l": 2,
+        "H_eff": 736,
+        "low_ands": 0,
+        "hi_ands": 720,
+        "mix_rank": 30,
+        "N_cols": 30,
+        "d_phi": 0,
+        "shannon_writes_lb": 15,
+        "total_shannon_lb": 735,
+        "fits_82_scratch": false
+      },
+      {
+        "split": "2|9",
+        "M_l": 4,
+        "H_eff": 368,
+        "low_ands": 1,
+        "hi_ands": 353,
+        "mix_rank": 90,
+        "N_cols": 90,
+        "d_phi": 0,
+        "shannon_writes_lb": 43,
+        "total_shannon_lb": 397,
+        "fits_82_scratch": false
+      },
+      {
+        "split": "3|8",
+        "M_l": 8,
+        "H_eff": 184,
+        "low_ands": 4,
+        "hi_ands": 170,
+        "mix_rank": 184,
+        "N_cols": 210,
+        "d_phi": 26,
+        "shannon_writes_lb": 94,
+        "total_shannon_lb": 268,
+        "fits_82_scratch": false
+      },
+      {
+        "split": "4|7",
+        "M_l": 16,
+        "H_eff": 92,
+        "low_ands": 11,
+        "hi_ands": 79,
+        "mix_rank": 92,
+        "N_cols": 450,
+        "d_phi": 358,
+        "shannon_writes_lb": 170,
+        "total_shannon_lb": 260,
+        "fits_82_scratch": false
+      },
+      {
+        "split": "5|6",
+        "M_l": 32,
+        "H_eff": 46,
+        "low_ands": 26,
+        "hi_ands": 39,
+        "mix_rank": 46,
+        "N_cols": 930,
+        "d_phi": 884,
+        "shannon_writes_lb": 232,
+        "total_shannon_lb": 297,
+        "fits_82_scratch": true
+      }
+    ],
+    "splits_3factor_on_real_B1": [
+      {
+        "split": "1|2|8",
+        "H_eff": 184,
+        "l1_ands": 0,
+        "l2_ands": 1,
+        "hi_ands": 170,
+        "r_H_3way": 90,
+        "total_3way_bits": 16560,
+        "reduces_to_2f": "precomputing L1xL2 -> 3|8; precomputing L2xH -> 1|10"
+      },
+      {
+        "split": "2|2|7",
+        "H_eff": 92,
+        "l1_ands": 1,
+        "l2_ands": 1,
+        "hi_ands": 79,
+        "r_H_3way": 92,
+        "total_3way_bits": 24840,
+        "reduces_to_2f": "precomputing L1xL2 -> 4|7; precomputing L2xH -> 2|9"
+      },
+      {
+        "split": "1|3|7",
+        "H_eff": 92,
+        "l1_ands": 0,
+        "l2_ands": 4,
+        "hi_ands": 79,
+        "r_H_3way": 92,
+        "total_3way_bits": 19320,
+        "reduces_to_2f": "precomputing L1xL2 -> 4|7; precomputing L2xH -> 1|10"
+      },
+      {
+        "split": "2|3|6",
+        "H_eff": 46,
+        "l1_ands": 1,
+        "l2_ands": 4,
+        "hi_ands": 39,
+        "r_H_3way": 46,
+        "total_3way_bits": 28980,
+        "reduces_to_2f": "precomputing L1xL2 -> 5|6; precomputing L2xH -> 2|9"
+      },
+      {
+        "split": "3|2|6",
+        "H_eff": 46,
+        "l1_ands": 4,
+        "l2_ands": 1,
+        "hi_ands": 39,
+        "r_H_3way": 46,
+        "total_3way_bits": 28980,
+        "reduces_to_2f": "precomputing L1xL2 -> 5|6; precomputing L2xH -> 3|8"
+      },
+      {
+        "split": "2|4|5",
+        "H_eff": 23,
+        "l1_ands": 1,
+        "l2_ands": 11,
+        "hi_ands": 17,
+        "r_H_3way": 23,
+        "total_3way_bits": 31050,
+        "reduces_to_2f": "precomputing L1xL2 -> 6|5; precomputing L2xH -> 2|9"
+      }
+    ],
+    "slp_scaling": [
+      {
+        "A_sub": 64,
+        "n_base_sub": 7,
+        "k_hmr_q2_full_empirical": 55,
+        "k_hmr_theory_sqrt2A": 11.3,
+        "k_1step_steer_theory": 22
+      },
+      {
+        "A_sub": 128,
+        "n_base_sub": 8,
+        "k_hmr_q2_full_empirical": 108,
+        "k_hmr_theory_sqrt2A": 16.0,
+        "k_1step_steer_theory": 44
+      },
+      {
+        "A_sub": 256,
+        "n_base_sub": 9,
+        "k_hmr_q2_full_empirical": null,
+        "k_hmr_theory_sqrt2A": 22.6,
+        "k_1step_steer_theory": 86
+      }
+    ],
+    "elapsed_s": 12.85
+  },
+  "elapsed_s": 13.63,
+  "peak_rss_mb": 92.82
+}

@@ -1,0 +1,83 @@
+{
+  "build": false,
+  "net_saving": null,
+  "new_score": null,
+  "full_T": null,
+  "full_Q": null,
+  "scope": "Extracție pe cuvinte cu tăieturi în salturi și proiecție izolată pe porți.",
+  "word_rows": 103730,
+  "weighted": {
+    "rows": 102400,
+    "jumping": 0,
+    "stops": 99582,
+    "block_lengths": {
+      "1": 3178965
+    },
+    "splits": {
+      "partial_right_edge": 0,
+      "zeros_at_edge": 305453
+    },
+    "hashes": {
+      "raw": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+      "jets": "4cf2d5897966b901158abcdda58e48f846cd77b3e7992e36c4428200ea1c1be8",
+      "tape": "dc3dfded9fe185d97e114043177c0cb74647dee0cd11771124a550d7716e2d4f",
+      "mixed": "f226f82b2df16d30128489fabf4c723c96b0d9c6e8f8b87a148e4e64d937426a",
+      "back": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7"
+    },
+    "failed_values": 0,
+    "failed_return": 0
+  },
+  "isolated_gate": {
+    "scope": "Isolated XOR of [t^9..16] M*z^2 with 17 M words, 9 z words, 8 targets and a spectator. Forming M,z and retaining the prefix excluded.",
+    "interval": [
+      18,
+      27,
+      35
+    ],
+    "verified_rows": {
+      "historical": 14,
+      "directed": 664,
+      "forced_odd": 648,
+      "fresh_R28": 3,
+      "zero": 1,
+      "weighted": 102400
+    },
+    "rows": 103730,
+    "peak_Q": 840,
+    "active_Q": 816,
+    "HMR": 0,
+    "sign_lane_pairs": 0,
+    "CX_each_way": 1037258,
+    "forward_T": 2277,
+    "return_T": 2277,
+    "total_T": 4554,
+    "direct_products_in_E": 56,
+    "direct_arithmetic_both_T": 11088,
+    "tensor_products": 23,
+    "gf24_basis_checks": 576,
+    "omitted_live_term_detected": true,
+    "input_sha": "971f1cd7b4a74dbbe9d37b0aaf8d2e713aa54536254c860b7ea2604158055335",
+    "target_sha": "12e69a79af649084efbb27a0afd704686790d3326f766faa1a4a2b611589cdf1",
+    "phase_sha": "45a50bbe659591a082a281bbb38e5680a43f29280ea0eb15f8cb05174ff21ef8",
+    "failed_values": 0,
+    "failed_return": 0,
+    "failed_phases": 0,
+    "unclean_scratch": 0
+  },
+  "budget_T": 100345,
+  "projected_regular_arithmetic_T": 222258,
+  "assumptions": "All 35 digits active and simple. Counts only arithmetic under retained endpoints. Not a complete reversible circuit or lower bound.",
+  "missing": [
+    "Reversible preparation of F,C,D,M,z within the wire budget and cleanup",
+    "Coherent zero-run and continuation counter, polynomial dilation and choices",
+    "Register schedule, HMR signs beyond the isolated shear and integration with R28",
+    "General odd-jump column and S3 singular handling"
+  ],
+  "functions": [
+    "mixed(jets)",
+    "restore(port)",
+    "apply_row",
+    "transpose(n, k)",
+    "network(17, 9)"
+  ]
+}

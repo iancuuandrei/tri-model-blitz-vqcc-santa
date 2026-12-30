@@ -1,0 +1,59 @@
+{
+  "member": "max_direct",
+  "build": false,
+  "net_saving": null,
+  "full_T": null,
+  "peak_Q": null,
+  "verified": 103078,
+  "weighted": 102400,
+  "directed": 664,
+  "historical": 14,
+  "receipt_sha256": "48928b08c6630cb07763727affea8640c89b7c1c1b8d82522e885b97fc12ddc5",
+  "scope": "Direct reversible field-word map S -> (D*,P*) -> S, fixed public DQI benchmark only.",
+  "weighted_hashes": {
+    "moments": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+    "all_padded_DP": "fc7bd84bae1ad0d9c57f7d709d0324447718fed53a68e07c9bc94e6515cf3cc2",
+    "recovered": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7"
+  },
+  "regular_weighted_index": 99582,
+  "regular_forward": {
+    "madd": 9531,
+    "scale": 1724,
+    "inv": 353,
+    "square": 1172,
+    "extra_xor": 213,
+    "fast_madd": 5405,
+    "direct_products_and_scales": 11255,
+    "fast_products_and_scales": 7129,
+    "direct_xor_including_madd": 9744
+  },
+  "regular_backward": {
+    "madd": 9531,
+    "scale": 1724,
+    "inv": 457,
+    "square": 1172,
+    "extra_xor": 213,
+    "fast_madd": 5405,
+    "direct_products_and_scales": 11255,
+    "fast_products_and_scales": 7129,
+    "direct_xor_including_madd": 9744
+  },
+  "logical_word_peak": 74,
+  "regular_fast_products_scales_both": 14258,
+  "weighted_gap_2": 731,
+  "weighted_crossed": 191,
+  "conditional_42T": {
+    "lower_bound_both": 279594,
+    "target_both": 120000,
+    "assumptions": "Fixed locally isolated transitions of this implementation. Each transition can read only its listed controls and current segment; no nonlinear result carried across boundaries. At most 12 new affine dimensions per nonlinear primitive at >=42 T per primitive."
+  },
+  "missing": [
+    "Coherent routing, occupancy and degree tests including long jumps",
+    "Physical field kernels, scratch and cleanup, HMR signs and global phase",
+    "Connection to the terminal, scan, full gate count and score"
+  ],
+  "generic_split_lower_42T_both": 134484,
+  "narrow_witness_products_scales_per_direction": 7914,
+  "narrow_witness_words": 73,
+  "next": "Bypass the pop/append transfer at merges, or combine both F actions with it. Free projection alone does not close the generic split bound."
+}

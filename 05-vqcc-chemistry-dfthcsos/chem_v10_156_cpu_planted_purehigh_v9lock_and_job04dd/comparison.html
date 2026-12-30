@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Estimated rounding cost</title>
+<style>
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,inherit)}
+h3{margin:2px 0 6px;font-size:16px}p{margin:4px 0 8px;font-size:12px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+select{font:inherit;background:var(--card,transparent);color:inherit;border:1px solid var(--border,#888);border-radius:5px;padding:4px}
+.keys{display:flex;gap:18px;font-size:12px;margin:6px 0 14px}
+i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.group{display:grid;grid-template-columns:37px 1fr;align-items:center;height:56px}
+.row{height:20px;display:flex;align-items:center;gap:6px;font:12px var(--font-mono,monospace)}
+.bar{height:11px;width:calc(var(--n) * 11%);border-radius:2px}
+.blue{background:var(--chart-1,#3776bd)}.orange{background:var(--chart-2,#de8634)}
+#graph{position:relative}#graph:after{content:"";position:absolute;left:calc(37px + (100% - 37px)*.11);border-left:1px dashed var(--foreground,#777);opacity:.55;inset-block:0;pointer-events:none}
+</style></head>
+<body><header><h3>Rounding cost relative to the seven-bit grid</h3><select id="shape" aria-label="Shape"><option>11/127/35</option><option>11/127/37</option><option>12/111/35</option></select></header>
+<div class="keys"><span><i class="blue"></i>Independent dithers</span><span><i class="orange"></i>Shared dithers</span></div>
+<div id="graph"></div>
+<p>The dashed line marks 1×. Each estimate combines the full prefix’s Bennett variance with the optimized suffix’s Schur-weighted error on a CPU-relaxed base. These values do not predict final chemistry.</p>
+<script>
+const data=[[[1.7479,2.5780],[2.0381,3.4396],[3.4556,6.3760]],[[1.8317,2.7352],[2.0823,3.4686],[3.4997,7.1364]],[[1.3987,1.9258],[1.6938,2.4973],[2.4799,4.6910]]];
+const pick=document.getElementById('shape');
+function paint(){document.getElementById('graph').innerHTML=data[pick.selectedIndex].map((pair,j)=>'<div class="group"><b>P'+(7+j*2)+'</b><div>'+pair.map((v,i)=>'<div class="row"><div class="bar '+(i?'orange':'blue')+'" style="--n:'+v+'"></div>'+v.toFixed(2)+'×</div>').join('')+'</div></div>').join('')}
+pick.onchange=paint;paint();
+</script></body></html>

@@ -1,0 +1,14 @@
+{"time": 1798483023.1397884, "pid": 4588, "kind": "start", "rss_peak": 548179968, "free_MiB": 7665, "used_MiB": 246, "torch": "2.11.0+cu128", "cuda": "12.8", "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU", "engine": "aa7a72047c6a229e19ca9848235ab37f02ef3229f84f98eca1835133be9a3e50"}
+{"time": 1798483023.6849067, "pid": 4588, "kind": "release", "rss_peak": 643829760, "allocated": 0, "reserved": 0, "max_reserved": 0, "max_allocated": 0}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_111_gpu_15x95_deepfollowers_and_24x63\test111.py", line 33, in <module>
+    compiled();test()
+    ~~~~~~~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_111_gpu_15x95_deepfollowers_and_24x63\codec.py", line 9, in compiled
+    lib=Native(Path('project.cu').read_text(encoding='utf-8-sig'),['pairprice','trellis','minxor','coset','triples'])
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_111_gpu_15x95_deepfollowers_and_24x63\native.py", line 133, in __init__
+    assert_ok(self.drv.cuModuleLoadData(ct.byref(self.module),binary))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_111_gpu_15x95_deepfollowers_and_24x63\native.py", line 148, in assert_ok
+    raise RuntimeError(f"CUDA error {code}")
+RuntimeError: CUDA error 201

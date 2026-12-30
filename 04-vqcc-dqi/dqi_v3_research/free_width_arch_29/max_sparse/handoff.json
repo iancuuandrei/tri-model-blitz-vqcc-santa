@@ -1,0 +1,168 @@
+{
+  "build": false,
+  "net_saving": null,
+  "new_score": null,
+  "full_Q": null,
+  "full_T": null,
+  "official_run": false,
+  "upload": false,
+  "missing": [
+    "Physical extraction of the natural tape and inverse",
+    "Jumps of length at least five and pivot exceptions downstream",
+    "Connected converter, scan and end-to-end resource accounting"
+  ],
+  "scope": "Only the supplied natural 35-digit R13 tape of the squared reversed moments, with jump lengths 1 and 3. Output is the R28 conjugate squarefree (H_h D,H_h A_2464) at 852 live qubits. Phase probe, then undo.",
+  "profile": {
+    "rows": 106348,
+    "forward": {
+      "parse": 1717,
+      "stops": 118,
+      "interpolate": 24990,
+      "remainder": 3366,
+      "is_shift": 759,
+      "mask": 792,
+      "shear": 1560,
+      "window": 35
+    },
+    "reverse": {
+      "stops": 118,
+      "interpolate": 24990,
+      "remainder": 12648,
+      "is_shift": 759,
+      "mask": 792,
+      "shear": 1560,
+      "signatures": 1820,
+      "unzip": 3574
+    },
+    "forward_T": 33337,
+    "return_T": 46261,
+    "total_T": 79598,
+    "peak_Q": 880,
+    "forward_Q": 880,
+    "return_Q": 880,
+    "midpoint_Q": 852,
+    "hmr_forward": 3377,
+    "hmr_return": 9835,
+    "hmr_pending_at_probe": 972,
+    "sign_lane_pairs": 1405069776,
+    "phase_one": 53375,
+    "input_sha": "3b72f7e0aa3dc1c6a473bc5d7280412e3ccaa6ec8c9695208748564431652e5d",
+    "output_sha": "d9399cd347b02fedfd8ef1a0609b372ca06ff1317f2142be324335ee7bac4946",
+    "failed_value": 0,
+    "failed_return": 0,
+    "failed_phase": 0,
+    "unpaid": 0
+  },
+  "comparison": {
+    "R28_jump_replay_T": 111380,
+    "R28_jump_replay_Q": 880,
+    "R28_simple_T": 68680,
+    "over_simple_T": 10918,
+    "below_R28_jump_replay_T": 31782,
+    "caveat": "R28 jump replay stops before squarefree padding. R28 simple omits triple jumps."
+  },
+  "interface": "No input flags. Original R13 order. Output after coefficientwise root. No spare live quantum tags at phase.",
+  "arithmetic": "For z=[q divides F], form M=z*d once. Use d(x)+(1+1/q(x))*M(x) with F(x), and F0+z F1 at the q residue.",
+  "restoration": "Pair signatures at six-clock cuts. Reverse z measured and paid by two parser marks and the existing raw zero test.",
+  "weighted_rows": 102400,
+  "fresh": [
+    {
+      "row": 652286,
+      "weight": 32,
+      "zero_based_triple_starts": [
+        20
+      ],
+      "tape_sha": "530c624c832aa0dfedf78ae154fb12072a6e34067e58ea3a620563091a22d1c6",
+      "padded_sha": "0d1c01ec8dd51853ac1c76e8ae8c6cab9d375fe2b001dcf0da191a757a1373f0"
+    },
+    {
+      "row": 819153,
+      "weight": 33,
+      "zero_based_triple_starts": [
+        5
+      ],
+      "tape_sha": "40986b41e2933827507589edba36d94673fc762f267c1e12a183f650b90f91da",
+      "padded_sha": "894006f81a334dcb499e23a8e713c0b51cbe67205c2ede4960b1c0d95adc1af3"
+    },
+    {
+      "row": 932885,
+      "weight": 34,
+      "zero_based_triple_starts": [],
+      "tape_sha": "641a2be1bcf39037eb892ec8e865a85f339fa9d705fa1536ef34cb7ec05364fb",
+      "padded_sha": "c2661d939d0f746be9fa16a346bebabeabfedd5d63bfd63971996e8ef4d3bac4"
+    }
+  ],
+  "collision": {
+    "d0": 1,
+    "A": [
+      10,
+      6
+    ],
+    "common_interleaved_sha": "cd5fe8ffac40b4109b58cbb6d110875b3d7dd6e0ab702150ecee7cf83df18c86",
+    "raw_tape_sha": [
+      "cd5fe8ffac40b4109b58cbb6d110875b3d7dd6e0ab702150ecee7cf83df18c86",
+      "04a0e8cab2e1d70a7556aa3c8e71839208db968e49d6712333d55fa254f20701"
+    ],
+    "examples": [
+      {
+        "length": 2,
+        "z": [
+          3312,
+          3319
+        ],
+        "reversed_amplitudes": [
+          546,
+          3171
+        ],
+        "original_points": [
+          841,
+          1239
+        ],
+        "original_amplitudes": [
+          1189,
+          518
+        ]
+      },
+      {
+        "length": 4,
+        "z": [
+          977,
+          1217,
+          2912,
+          3184
+        ],
+        "reversed_amplitudes": [
+          129,
+          422,
+          2274,
+          325
+        ],
+        "original_points": [
+          3511,
+          3965,
+          2532,
+          711
+        ],
+        "original_amplitudes": [
+          1496,
+          3407,
+          245,
+          3574
+        ]
+      }
+    ],
+    "padded_sha": [
+      "4bc93cb273346df7b5f8cfdc53e249435f364c89fbd67aab3fc247cc5610d5f0",
+      "8a54aa3a765803ed2aaa6ee08e57e4a140a735f10981f88f6a221f2e2f3ae33d"
+    ]
+  },
+  "structural": {
+    "rows": 3943,
+    "idle_lengths": 36,
+    "consecutive_triples": 1095,
+    "triple_starts": 33,
+    "triples": 8865,
+    "zero_high": 4849
+  },
+  "script_sha256": "7fd1c1579e2f2de2dc0459e83d5be37a74f9981b228f8e0f7d09ca2d0d5d9715"
+}

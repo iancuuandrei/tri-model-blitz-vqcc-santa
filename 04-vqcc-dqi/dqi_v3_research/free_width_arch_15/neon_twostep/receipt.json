@@ -1,0 +1,1329 @@
+{
+  "VERIFIED": {
+    "scope": "Simultaneous det=Q^2 / Q^(2e) block theory, sharp Q^k-lattice obstruction, Pure-Tent boundary fusion, and exact reversible gate solvers (both full e=1..8 and sliding det=Q^2 e<=1) on the 71-word DQI quadratic-place core.",
+    "spdx": "Apache-2.0",
+    "script_sha256": "c098fe16d6d5079c3e0d60fcdc38e8fdd6e27b8bd2d5a6ccc86173a6da93b6f1",
+    "baselines": {
+      "deferred_incomplete": {
+        "forward_T": 51590,
+        "return_T": 52886,
+        "both_T": 104476,
+        "peak_Q": 877,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop": 1574,
+          "digits": 13824,
+          "tails": 25368,
+          "scalar": 288,
+          "fold": 7308
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop": 1574,
+          "digits": 15120,
+          "tails": 25368,
+          "scalar": 288,
+          "fold": 7308
+        }
+      },
+      "neon_regular_complete": {
+        "forward_T": 93090,
+        "return_T": 91746,
+        "both_T": 184836,
+        "peak_Q": 939,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 16320,
+          "tails": 39304,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 7126,
+          "routing": 6864,
+          "digits": 14976,
+          "tails": 39304,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 19736
+        }
+      }
+    },
+    "algebraic_theory_and_falsification": {
+      "neg8_lattice_and_static_pairs": [
+        {
+          "case": 0,
+          "weight": 6,
+          "m": 17,
+          "single_step_minima": [
+            0,
+            3
+          ],
+          "aligned_twostep_minima": [
+            2,
+            3
+          ],
+          "static_odd_pair": {
+            "aligned": true,
+            "block": [
+              17,
+              16
+            ],
+            "r_exit": 0,
+            "minima": [
+              2,
+              3
+            ],
+            "balanced_exists": true
+          },
+          "static_even_pair": {
+            "aligned": false,
+            "block": [
+              17
+            ],
+            "r_exit": 1,
+            "minima": [
+              0,
+              3
+            ],
+            "balanced_exists": false
+          }
+        },
+        {
+          "case": 1,
+          "weight": 29,
+          "m": 10,
+          "single_step_minima": [
+            0,
+            3
+          ],
+          "aligned_twostep_minima": [
+            2,
+            3
+          ],
+          "static_odd_pair": {
+            "aligned": false,
+            "block": [
+              11,
+              10
+            ],
+            "r_exit": 1,
+            "minima": [
+              1,
+              4
+            ],
+            "balanced_exists": false
+          },
+          "static_even_pair": {
+            "aligned": true,
+            "block": [
+              10,
+              9
+            ],
+            "r_exit": 0,
+            "minima": [
+              2,
+              3
+            ],
+            "balanced_exists": true
+          }
+        },
+        {
+          "case": 2,
+          "weight": 31,
+          "m": 14,
+          "single_step_minima": [
+            0,
+            3
+          ],
+          "aligned_twostep_minima": [
+            2,
+            3
+          ],
+          "static_odd_pair": {
+            "aligned": false,
+            "block": [
+              15,
+              14
+            ],
+            "r_exit": 1,
+            "minima": [
+              1,
+              4
+            ],
+            "balanced_exists": false
+          },
+          "static_even_pair": {
+            "aligned": true,
+            "block": [
+              14,
+              13
+            ],
+            "r_exit": 0,
+            "minima": [
+              2,
+              3
+            ],
+            "balanced_exists": true
+          }
+        },
+        {
+          "case": 3,
+          "weight": 31,
+          "m": 15,
+          "single_step_minima": [
+            0,
+            3
+          ],
+          "aligned_twostep_minima": [
+            2,
+            3
+          ],
+          "static_odd_pair": {
+            "aligned": true,
+            "block": [
+              15,
+              14
+            ],
+            "r_exit": 0,
+            "minima": [
+              2,
+              3
+            ],
+            "balanced_exists": true
+          },
+          "static_even_pair": {
+            "aligned": false,
+            "block": [
+              16,
+              15
+            ],
+            "r_exit": 1,
+            "minima": [
+              1,
+              4
+            ],
+            "balanced_exists": false
+          }
+        },
+        {
+          "case": 4,
+          "weight": 32,
+          "m": 7,
+          "single_step_minima": [
+            0,
+            3
+          ],
+          "aligned_twostep_minima": [
+            2,
+            3
+          ],
+          "static_odd_pair": {
+            "aligned": true,
+            "block": [
+              7,
+              6
+            ],
+            "r_exit": 0,
+            "minima": [
+              2,
+              3
+            ],
+            "balanced_exists": true
+          },
+          "static_even_pair": {
+            "aligned": false,
+            "block": [
+              8,
+              7
+            ],
+            "r_exit": 1,
+            "minima": [
+              1,
+              4
+            ],
+            "balanced_exists": false
+          }
+        },
+        {
+          "case": 5,
+          "weight": 33,
+          "m": 8,
+          "single_step_minima": [
+            0,
+            3
+          ],
+          "aligned_twostep_minima": [
+            2,
+            3
+          ],
+          "static_odd_pair": {
+            "aligned": false,
+            "block": [
+              9,
+              8
+            ],
+            "r_exit": 1,
+            "minima": [
+              1,
+              4
+            ],
+            "balanced_exists": false
+          },
+          "static_even_pair": {
+            "aligned": true,
+            "block": [
+              8,
+              7
+            ],
+            "r_exit": 0,
+            "minima": [
+              2,
+              3
+            ],
+            "balanced_exists": true
+          }
+        },
+        {
+          "case": 6,
+          "weight": 34,
+          "m": 17,
+          "single_step_minima": [
+            0,
+            3
+          ],
+          "aligned_twostep_minima": [
+            2,
+            3
+          ],
+          "static_odd_pair": {
+            "aligned": true,
+            "block": [
+              17,
+              16
+            ],
+            "r_exit": 0,
+            "minima": [
+              2,
+              3
+            ],
+            "balanced_exists": true
+          },
+          "static_even_pair": {
+            "aligned": false,
+            "block": [
+              17
+            ],
+            "r_exit": 1,
+            "minima": [
+              0,
+              3
+            ],
+            "balanced_exists": false
+          }
+        },
+        {
+          "case": 7,
+          "weight": 34,
+          "m": 14,
+          "single_step_minima": [
+            0,
+            3
+          ],
+          "aligned_twostep_minima": [
+            2,
+            3
+          ],
+          "static_odd_pair": {
+            "aligned": false,
+            "block": [
+              15,
+              14
+            ],
+            "r_exit": 1,
+            "minima": [
+              1,
+              4
+            ],
+            "balanced_exists": false
+          },
+          "static_even_pair": {
+            "aligned": true,
+            "block": [
+              14,
+              13
+            ],
+            "r_exit": 0,
+            "minima": [
+              2,
+              3
+            ],
+            "balanced_exists": true
+          }
+        }
+      ],
+      "static_odd_pairs_passed_of_8": 4,
+      "static_odd_pairs_falsified_of_8": 4,
+      "static_even_pairs_passed_of_8": 4,
+      "static_even_pairs_falsified_of_8": 4,
+      "longer_multiplicities_e1_to_e8": [
+        {
+          "multiplicity_e": 1,
+          "min_balanced_block_k": 2,
+          "k_2_minima": [
+            2,
+            3
+          ],
+          "k_2_balanced": true,
+          "k_2e_minima": [
+            2,
+            3
+          ],
+          "k_2e_balanced": true
+        },
+        {
+          "multiplicity_e": 2,
+          "min_balanced_block_k": 4,
+          "k_2_minima": [
+            0,
+            5
+          ],
+          "k_2_balanced": false,
+          "k_2e_minima": [
+            4,
+            5
+          ],
+          "k_2e_balanced": true
+        },
+        {
+          "multiplicity_e": 3,
+          "min_balanced_block_k": 6,
+          "k_2_minima": [
+            0,
+            5
+          ],
+          "k_2_balanced": false,
+          "k_2e_minima": [
+            6,
+            7
+          ],
+          "k_2e_balanced": true
+        },
+        {
+          "multiplicity_e": 4,
+          "min_balanced_block_k": 8,
+          "k_2_minima": [
+            0,
+            5
+          ],
+          "k_2_balanced": false,
+          "k_2e_minima": [
+            8,
+            9
+          ],
+          "k_2e_balanced": true
+        },
+        {
+          "multiplicity_e": 5,
+          "min_balanced_block_k": 10,
+          "k_2_minima": [
+            0,
+            5
+          ],
+          "k_2_balanced": false,
+          "k_2e_minima": [
+            10,
+            11
+          ],
+          "k_2e_balanced": true
+        },
+        {
+          "multiplicity_e": 6,
+          "min_balanced_block_k": 12,
+          "k_2_minima": [
+            0,
+            5
+          ],
+          "k_2_balanced": false,
+          "k_2e_minima": [
+            12,
+            13
+          ],
+          "k_2e_balanced": true
+        },
+        {
+          "multiplicity_e": 7,
+          "min_balanced_block_k": 14,
+          "k_2_minima": [
+            0,
+            5
+          ],
+          "k_2_balanced": false,
+          "k_2e_minima": [
+            14,
+            15
+          ],
+          "k_2e_balanced": true
+        },
+        {
+          "multiplicity_e": 8,
+          "min_balanced_block_k": 16,
+          "k_2_minima": [
+            0,
+            5
+          ],
+          "k_2_balanced": false,
+          "k_2e_minima": [
+            16,
+            17
+          ],
+          "k_2e_balanced": true
+        }
+      ],
+      "all_15_interior_boundaries_obstructed": true,
+      "boundary_witnesses": [
+        {
+          "boundary_m": 2,
+          "straddle_clock": 3,
+          "r_at_boundary": 1,
+          "top_block_k": 15,
+          "minima": [
+            14,
+            17
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 3,
+          "straddle_clock": 4,
+          "r_at_boundary": 1,
+          "top_block_k": 14,
+          "minima": [
+            13,
+            16
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 4,
+          "straddle_clock": 5,
+          "r_at_boundary": 1,
+          "top_block_k": 13,
+          "minima": [
+            12,
+            15
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 5,
+          "straddle_clock": 6,
+          "r_at_boundary": 1,
+          "top_block_k": 12,
+          "minima": [
+            11,
+            14
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 6,
+          "straddle_clock": 7,
+          "r_at_boundary": 1,
+          "top_block_k": 11,
+          "minima": [
+            10,
+            13
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 7,
+          "straddle_clock": 8,
+          "r_at_boundary": 1,
+          "top_block_k": 10,
+          "minima": [
+            9,
+            12
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 8,
+          "straddle_clock": 9,
+          "r_at_boundary": 1,
+          "top_block_k": 9,
+          "minima": [
+            8,
+            11
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 9,
+          "straddle_clock": 10,
+          "r_at_boundary": 1,
+          "top_block_k": 8,
+          "minima": [
+            7,
+            10
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 10,
+          "straddle_clock": 11,
+          "r_at_boundary": 1,
+          "top_block_k": 7,
+          "minima": [
+            6,
+            9
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 11,
+          "straddle_clock": 12,
+          "r_at_boundary": 1,
+          "top_block_k": 6,
+          "minima": [
+            5,
+            8
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 12,
+          "straddle_clock": 13,
+          "r_at_boundary": 1,
+          "top_block_k": 5,
+          "minima": [
+            4,
+            7
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 13,
+          "straddle_clock": 14,
+          "r_at_boundary": 1,
+          "top_block_k": 4,
+          "minima": [
+            3,
+            6
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 14,
+          "straddle_clock": 15,
+          "r_at_boundary": 1,
+          "top_block_k": 3,
+          "minima": [
+            2,
+            5
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 15,
+          "straddle_clock": 16,
+          "r_at_boundary": 1,
+          "top_block_k": 2,
+          "minima": [
+            1,
+            4
+          ],
+          "balanced_exists": false
+        },
+        {
+          "boundary_m": 16,
+          "straddle_clock": 17,
+          "r_at_boundary": 1,
+          "top_block_k": 1,
+          "minima": [
+            0,
+            3
+          ],
+          "balanced_exists": false
+        }
+      ]
+    },
+    "structured_suite_coverage": {
+      "total_pairs": 74,
+      "total_columns": 1184,
+      "clocks_covered": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "multiplicities_covered": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "all_tents_verified_by_word_tent_block": true
+    },
+    "pareto_by_multiplicity_cap": [
+      {
+        "e_max": 1,
+        "verified_rows": 544,
+        "peak_Q": 904,
+        "forward_T": 62563,
+        "return_T": 66966,
+        "both_T": 129529,
+        "overhead_vs_deferred_T": 25053,
+        "saving_vs_neon_regular_T": 55307,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2683,
+          "routing": 3720,
+          "digits": 13824,
+          "tails": 28608,
+          "scalar": 288,
+          "fold": 10212
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5790,
+          "routing": 3720,
+          "digits": 15120,
+          "tails": 28608,
+          "scalar": 288,
+          "fold": 10212
+        },
+        "falsified_at_e_plus_1": {
+          "falsified": true,
+          "rows": 16,
+          "forward_output_match": false,
+          "unclean_spare_bits": null,
+          "exception": "AssertionError"
+        }
+      },
+      {
+        "e_max": 2,
+        "verified_rows": 688,
+        "peak_Q": 920,
+        "forward_T": 66204,
+        "return_T": 70620,
+        "both_T": 136824,
+        "overhead_vs_deferred_T": 32348,
+        "saving_vs_neon_regular_T": 48012,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2696,
+          "routing": 3768,
+          "digits": 13824,
+          "tails": 30880,
+          "control_u": 80,
+          "scalar": 288,
+          "fold": 11440
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5816,
+          "routing": 3768,
+          "digits": 15120,
+          "tails": 30880,
+          "control_u": 80,
+          "scalar": 288,
+          "fold": 11440
+        },
+        "falsified_at_e_plus_1": {
+          "falsified": true,
+          "rows": 16,
+          "forward_output_match": false,
+          "unclean_spare_bits": null,
+          "exception": "AssertionError"
+        }
+      },
+      {
+        "e_max": 3,
+        "verified_rows": 816,
+        "peak_Q": 924,
+        "forward_T": 68842,
+        "return_T": 73258,
+        "both_T": 142100,
+        "overhead_vs_deferred_T": 37624,
+        "saving_vs_neon_regular_T": 42736,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2696,
+          "routing": 3816,
+          "digits": 13824,
+          "tails": 32376,
+          "control_u": 124,
+          "scalar": 288,
+          "fold": 12490
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5816,
+          "routing": 3816,
+          "digits": 15120,
+          "tails": 32376,
+          "control_u": 124,
+          "scalar": 288,
+          "fold": 12490
+        },
+        "falsified_at_e_plus_1": {
+          "falsified": true,
+          "rows": 16,
+          "forward_output_match": false,
+          "unclean_spare_bits": null,
+          "exception": "AssertionError"
+        }
+      },
+      {
+        "e_max": 4,
+        "verified_rows": 928,
+        "peak_Q": 931,
+        "forward_T": 71944,
+        "return_T": 76360,
+        "both_T": 148304,
+        "overhead_vs_deferred_T": 43828,
+        "saving_vs_neon_regular_T": 36532,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2696,
+          "routing": 3864,
+          "digits": 13824,
+          "tails": 33768,
+          "control_u": 160,
+          "scalar": 288,
+          "fold": 14116
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5816,
+          "routing": 3864,
+          "digits": 15120,
+          "tails": 33768,
+          "control_u": 160,
+          "scalar": 288,
+          "fold": 14116
+        },
+        "falsified_at_e_plus_1": {
+          "falsified": true,
+          "rows": 16,
+          "forward_output_match": false,
+          "unclean_spare_bits": null,
+          "exception": "AssertionError"
+        }
+      },
+      {
+        "e_max": 8,
+        "verified_rows": 1184,
+        "peak_Q": 937,
+        "forward_T": 77568,
+        "return_T": 81984,
+        "both_T": 159552,
+        "overhead_vs_deferred_T": 55076,
+        "saving_vs_neon_regular_T": 25284,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2696,
+          "routing": 4056,
+          "digits": 13824,
+          "tails": 37456,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 15796
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5816,
+          "routing": 4056,
+          "digits": 15120,
+          "tails": 37456,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 15796
+        },
+        "falsified_at_e_plus_1": null
+      }
+    ],
+    "complete_solver_e8_narrow_920Q": {
+      "domain": "All 15 clocks m=17..3, all multiplicities e=1..8 (narrow width target_q=920)",
+      "structured_suite_gates": {
+        "rows": 1184,
+        "forward_T": 80340,
+        "return_T": 84756,
+        "peak_Q": 920,
+        "HMR_forward": 13462,
+        "HMR_return": 16882,
+        "sign_lane_pairs": 35927296,
+        "forward_ops": {
+          "CX": 5021160,
+          "SWAP": 5424,
+          "CCX": 80340,
+          "X": 6330,
+          "HMR": 13462,
+          "CZ_IF": 119858,
+          "Z_IF": 2208
+        },
+        "return_ops": {
+          "CX": 6695057,
+          "SWAP": 4608,
+          "CCX": 84756,
+          "X": 13052,
+          "HMR": 16882,
+          "CZ_IF": 199964,
+          "Z_IF": 5718
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2696,
+          "routing": 4056,
+          "digits": 13824,
+          "tails": 38800,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 17224
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5816,
+          "routing": 4056,
+          "digits": 15120,
+          "tails": 38800,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 17224
+        },
+        "input_sha": "dfb7f389e7d83cfd445afdabf758f6b9cb912a9a7b2f2050288b4f47bce38af8",
+        "output_sha": "8479369529db80091b71741549af83399aefb3efd529ff798fe7f5648d8f3464",
+        "pending_at_phase": 1722
+      },
+      "both_T": 165096,
+      "saving_vs_neon_regular_T": 19740,
+      "peak_Q_delta_vs_neon_regular": -19
+    },
+    "complete_solver_e8": {
+      "domain": "All 15 clocks m=17..3, all multiplicities e=1..8, all authentic stops C=0, zero oracle input, zero free routing",
+      "neg8_gates": {
+        "rows": 2768,
+        "forward_T": 77568,
+        "return_T": 81984,
+        "peak_Q": 937,
+        "HMR_forward": 13462,
+        "HMR_return": 16882,
+        "sign_lane_pairs": 83992192,
+        "forward_ops": {
+          "CX": 5390709,
+          "SWAP": 5424,
+          "CCX": 77568,
+          "X": 6330,
+          "HMR": 13462,
+          "CZ_IF": 134134,
+          "Z_IF": 2208
+        },
+        "return_ops": {
+          "CX": 7064606,
+          "SWAP": 4608,
+          "CCX": 81984,
+          "X": 13052,
+          "HMR": 16882,
+          "CZ_IF": 214240,
+          "Z_IF": 5718
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2696,
+          "routing": 4056,
+          "digits": 13824,
+          "tails": 37456,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 15796
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5816,
+          "routing": 4056,
+          "digits": 15120,
+          "tails": 37456,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 15796
+        },
+        "input_sha": "d9044aaba74836c2864b0e03ffe0960c2e71a316c86418d4e0dd72bf24de044f",
+        "output_sha": "632e0b8718081d6b4423eed051df0e8b35828bd45896461afcb573f4a87d720b",
+        "pending_at_phase": 1722
+      },
+      "structured_suite_gates": {
+        "rows": 1184,
+        "forward_T": 77568,
+        "return_T": 81984,
+        "peak_Q": 937,
+        "HMR_forward": 13462,
+        "HMR_return": 16882,
+        "sign_lane_pairs": 35927296,
+        "forward_ops": {
+          "CX": 5390709,
+          "SWAP": 5424,
+          "CCX": 77568,
+          "X": 6330,
+          "HMR": 13462,
+          "CZ_IF": 134134,
+          "Z_IF": 2208
+        },
+        "return_ops": {
+          "CX": 7064606,
+          "SWAP": 4608,
+          "CCX": 81984,
+          "X": 13052,
+          "HMR": 16882,
+          "CZ_IF": 214240,
+          "Z_IF": 5718
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2696,
+          "routing": 4056,
+          "digits": 13824,
+          "tails": 37456,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 15796
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5816,
+          "routing": 4056,
+          "digits": 15120,
+          "tails": 37456,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 15796
+        },
+        "input_sha": "dfb7f389e7d83cfd445afdabf758f6b9cb912a9a7b2f2050288b4f47bce38af8",
+        "output_sha": "8479369529db80091b71741549af83399aefb3efd529ff798fe7f5648d8f3464",
+        "pending_at_phase": 1722
+      },
+      "reference_cohorts": {
+        "historical": {
+          "counts": {
+            "changed_K": 13,
+            "rows": 14
+          },
+          "hashes": {
+            "D_K": "d75d22564ebad39d12af5d47ea4c17daf22ec2aa2f638fa9abfb2c1dc100ac6f",
+            "canonical": "a9e2b37c5d00e78862a06052d40d62b1fa88c92a765167ca9072ffdfaca1dc3a"
+          },
+          "failed": 0
+        },
+        "directed": {
+          "counts": {
+            "changed_K": 556,
+            "rows": 664
+          },
+          "hashes": {
+            "D_K": "fe155df9d85556c297540eb6d5074b502cf9ead2634ddb3a8c8c10f13a82d2d7",
+            "canonical": "41bbe3928a87d13064edeece1e1faccd95328c38d6c12305f4122bf76e62d0c1"
+          },
+          "failed": 0
+        },
+        "weighted": {
+          "counts": {
+            "changed_K": 90078,
+            "rows": 102400
+          },
+          "hashes": {
+            "D_K": "1ced6aff66fdde9136607347c6b76b69434c6d40002fb045a2a011beda647ad5",
+            "canonical": "3364d8c72593bb5d2e157c67af5f0841505d542cc248076e9f61a59f49205a2b"
+          },
+          "failed": 0
+        }
+      },
+      "reference_gates": {
+        "rows": 103078,
+        "forward_T": 77568,
+        "return_T": 81984,
+        "peak_Q": 937,
+        "HMR_forward": 13462,
+        "HMR_return": 16882,
+        "sign_lane_pairs": 3127798832,
+        "forward_ops": {
+          "CX": 5390709,
+          "SWAP": 5424,
+          "CCX": 77568,
+          "X": 6330,
+          "HMR": 13462,
+          "CZ_IF": 134134,
+          "Z_IF": 2208
+        },
+        "return_ops": {
+          "CX": 7064606,
+          "SWAP": 4608,
+          "CCX": 81984,
+          "X": 13052,
+          "HMR": 16882,
+          "CZ_IF": 214240,
+          "Z_IF": 5718
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2696,
+          "routing": 4056,
+          "digits": 13824,
+          "tails": 37456,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 15796
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5816,
+          "routing": 4056,
+          "digits": 15120,
+          "tails": 37456,
+          "control_u": 224,
+          "scalar": 288,
+          "fold": 15796
+        },
+        "input_sha": "917c0d8664aa8df63d068821a8165189812c23f28ed0c8a96a23386c62fb6f60",
+        "output_sha": "243a0bc5454bc52631029ddf6ea174ff1c8681ce0e116a0838d7235e1c2411d8",
+        "pending_at_phase": 1722
+      },
+      "vs_deferred": {
+        "both_T_delta": 55076,
+        "peak_Q_delta": 60
+      },
+      "vs_neon_regular": {
+        "both_T_delta": -25284,
+        "peak_Q_delta": -2
+      }
+    },
+    "sliding_twostep_solver_e1": {
+      "domain": "All 15 clocks m=17..3 with multiplicity e<=1 (all 8 old negative supports + all 103078 reference inputs); explicitly falsified at e=2",
+      "neg8_gates": {
+        "rows": 2768,
+        "forward_T": 62563,
+        "return_T": 66966,
+        "peak_Q": 904,
+        "HMR_forward": 8045,
+        "HMR_return": 11452,
+        "sign_lane_pairs": 53967696,
+        "forward_ops": {
+          "CX": 4604286,
+          "SWAP": 5424,
+          "CCX": 62563,
+          "X": 5282,
+          "HMR": 8045,
+          "CZ_IF": 93807,
+          "Z_IF": 2208
+        },
+        "return_ops": {
+          "CX": 6278183,
+          "SWAP": 4608,
+          "CCX": 66966,
+          "X": 11950,
+          "HMR": 11452,
+          "CZ_IF": 173900,
+          "Z_IF": 5718
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2683,
+          "routing": 3720,
+          "digits": 13824,
+          "tails": 28608,
+          "scalar": 288,
+          "fold": 10212
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5790,
+          "routing": 3720,
+          "digits": 15120,
+          "tails": 28608,
+          "scalar": 288,
+          "fold": 10212
+        },
+        "input_sha": "d9044aaba74836c2864b0e03ffe0960c2e71a316c86418d4e0dd72bf24de044f",
+        "output_sha": "632e0b8718081d6b4423eed051df0e8b35828bd45896461afcb573f4a87d720b",
+        "pending_at_phase": 1722
+      },
+      "structured_suite_e1_gates": {
+        "rows": 544,
+        "forward_T": 62563,
+        "return_T": 66966,
+        "peak_Q": 904,
+        "HMR_forward": 8045,
+        "HMR_return": 11452,
+        "sign_lane_pairs": 10606368,
+        "forward_ops": {
+          "CX": 4604286,
+          "SWAP": 5424,
+          "CCX": 62563,
+          "X": 5282,
+          "HMR": 8045,
+          "CZ_IF": 93807,
+          "Z_IF": 2208
+        },
+        "return_ops": {
+          "CX": 6278183,
+          "SWAP": 4608,
+          "CCX": 66966,
+          "X": 11950,
+          "HMR": 11452,
+          "CZ_IF": 173900,
+          "Z_IF": 5718
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2683,
+          "routing": 3720,
+          "digits": 13824,
+          "tails": 28608,
+          "scalar": 288,
+          "fold": 10212
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5790,
+          "routing": 3720,
+          "digits": 15120,
+          "tails": 28608,
+          "scalar": 288,
+          "fold": 10212
+        },
+        "input_sha": "c26ae02e3928effce1a9202c8ac57707f0dd733b215987643db61cae5ae8edfe",
+        "output_sha": "b1c62dfc97363450253bae41279aef0c107ab496eec7ec06997e29218b850b4f",
+        "pending_at_phase": 1722
+      },
+      "reference_gates": {
+        "rows": 103078,
+        "forward_T": 62563,
+        "return_T": 66966,
+        "peak_Q": 904,
+        "HMR_forward": 8045,
+        "HMR_return": 11452,
+        "sign_lane_pairs": 2009711766,
+        "forward_ops": {
+          "CX": 4604286,
+          "SWAP": 5424,
+          "CCX": 62563,
+          "X": 5282,
+          "HMR": 8045,
+          "CZ_IF": 93807,
+          "Z_IF": 2208
+        },
+        "return_ops": {
+          "CX": 6278183,
+          "SWAP": 4608,
+          "CCX": 66966,
+          "X": 11950,
+          "HMR": 11452,
+          "CZ_IF": 173900,
+          "Z_IF": 5718
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "forward_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 2683,
+          "routing": 3720,
+          "digits": 13824,
+          "tails": 28608,
+          "scalar": 288,
+          "fold": 10212
+        },
+        "return_ledger": {
+          "endpoint": 3228,
+          "stop_detect": 5790,
+          "routing": 3720,
+          "digits": 15120,
+          "tails": 28608,
+          "scalar": 288,
+          "fold": 10212
+        },
+        "input_sha": "917c0d8664aa8df63d068821a8165189812c23f28ed0c8a96a23386c62fb6f60",
+        "output_sha": "243a0bc5454bc52631029ddf6ea174ff1c8681ce0e116a0838d7235e1c2411d8",
+        "pending_at_phase": 1722
+      },
+      "falsification_at_e2": {
+        "falsified": true,
+        "rows": 16,
+        "forward_output_match": false,
+        "unclean_spare_bits": null,
+        "exception": "AssertionError"
+      },
+      "vs_deferred": {
+        "both_T_delta": 25053,
+        "peak_Q_delta": 27
+      },
+      "vs_neon_regular": {
+        "both_T_delta": -55307,
+        "peak_Q_delta": -35
+      }
+    },
+    "word_level_vs_gate_level": {
+      "word_level_only": [
+        "algebraic_theory_and_falsification"
+      ],
+      "gate_level_exact": [
+        "pareto_by_multiplicity_cap",
+        "complete_solver_e8",
+        "sliding_twostep_solver_e1"
+      ]
+    },
+    "failed_values": 0,
+    "failed_phases": 0,
+    "unclean_scratch": 0
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "missing": [
+      "direct conversion of all 35 digits from the 70 original moments",
+      "coherent jump handling during extraction",
+      "global full-circuit integration and qualification"
+    ]
+  }
+}

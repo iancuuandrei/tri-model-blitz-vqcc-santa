@@ -1,0 +1,796 @@
+# SPDX-License-Identifier: Apache-2.0
+"""V10-TITAN A100-80GB Lane 1 Deep SOTA-Smasher (job_04c):
+20-25 min Deep Warm-Push + v9_lock (300x200) + INCREMENTAL Non-Colliding Follower Ladder!
+
+Targets our highest-probability <244M B=95 / B=111 / B=127 shapes (A <= 1,501):
+  1) 15_95_27 (T_nl=5,548, -17.0M vs #134! Warm-push from job_04b 13.65 mHa -> <=12.6 mHa!)
+  2) 12_111_35 (A=1,408, H16=88, B=111! Warm-push from job_04b -> <=12.0 mHa!)
+  3) 12_111_33 (A=1,408, H16=88, B=111, T_nl=5,913! Warm-push from job_04b -> <=12.4 mHa!)
+  4) 11_127_35 (A=1,473, B=127 PROVEN extra_quant^2=173 mHa^2, -3.7M vs #134! Shrink from 100.npz!)
+  5) 14_95_31 (A=1,406, H16=88! Warm-push from job_04b 15.29 mHa -> <=12.8 mHa!)
+  6) 11_127_37 (A=1,473, B=127! Deep warm-push from 100.npz -> <=10.6 mHa -> 10+ followers <244M!)
+
+Phase 3 uses STRICT INCREMENTAL NON-COLLIDING FOLLOWER PROMOTION (one batch per wave with full
+GPU Grid + coupled W/H2_I/1-body refit between waves, promoting ONLY on raw pass <= 20.05 mHa!):
+  Wave 1: B14 (16,12) -> Wave 2: +B12 (16,12) -> Wave 3: +B10 (16,12) -> Wave 4: +B8 (20,15)
+  -> Wave 5: +B7 (20,15) -> Wave 6: +B5 (20,15) -> Wave 7: +B4 (20,15) -> Wave 8: +B13 (20,15)
+  -> Wave 9: +B11 (20,15) -> Wave 10: +B9 (20,15) -> Wave 11: +B6 (20,15)!
+"""
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LOCK = threading.Lock()
+
+TASKS = [
+    # (name, seed_kind, budget_s, v9_stages, v9_steps)
+    ("15_95_27",  "job04b",   1200, 300, 200),
+    ("12_111_35", "job04b",   1500, 300, 200),
+    ("11_127_35", "shrink11", 1200, 300, 200),
+    ("12_111_33", "job04b",   1500, 300, 200),
+    ("14_95_31",  "job04b",   1500, 300, 200),
+    ("11_127_37", "warm11",   1200, 300, 200),
+]
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sync_dir(src: Path, dst: Path | None) -> None:
+    if dst is None or not src.exists():
+        return
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in sorted(src.rglob("*")):
+        if f.is_symlink() or not f.is_file():
+            continue
+        if f.suffix not in {".npz", ".npy", ".json", ".jsonl", ".log"} or ".partial." in f.name:
+            continue
+        rel = f.relative_to(src)
+        target = dst / rel
+        try:
+            if target.is_file() and sha256_file(f) == sha256_file(target):
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            tmp = target.with_suffix(target.suffix + ".syncing")
+            shutil.copyfile(f, tmp)
+            tmp.replace(target)
+        except OSError:
+            pass
+
+
+def _dp_xor_group_04c(costs, goal=0):
+    import numpy as np
+    k, S = costs.shape
+    dp = np.full((k + 1, S), np.inf)
+    par = np.zeros((k, S), dtype=np.int32)
+    dp[0, 0] = 0.0
+    xor_idx = np.arange(S)[:, None] ^ np.arange(S)[None, :]
+    for t_i in range(k):
+        cand = dp[t_i][xor_idx] + costs[t_i][None, :]
+        best_c = cand.argmin(axis=1)
+        dp[t_i + 1] = cand[np.arange(S), best_c]
+        par[t_i] = best_c
+    ix = np.zeros(k, dtype=np.int32)
+    cur = int(goal)
+    for t_i in range(k - 1, -1, -1):
+        c = int(par[t_i, cur])
+        ix[t_i] = c
+        cur ^= c
+    return ix
+
+
+def _build_balanced_lut_04c(kl):
+    import numpy as np
+    if kl == 2:
+        P = np.array([[1, 0, 1, 0, 1, 0], [0, 1, 0, 1, 0, 1]], dtype=np.uint8)
+        F = np.array([[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0]], dtype=np.uint8)
+    else:
+        P = np.array([[1, 0, 0, 1, 0, 0], [0, 1, 0, 0, 1, 0], [0, 0, 1, 0, 0, 1]], dtype=np.uint8)
+        F = np.array([[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0]], dtype=np.uint8)
+    bits = ((np.arange(64)[:, None] >> np.arange(6)) & 1).astype(np.uint8)
+    s_val = (((bits @ P.T) & 1) * (1 << np.arange(kl))[None, :]).sum(1)
+    f_val = (((bits @ F.T) & 1) * (1 << np.arange(6 - kl))[None, :]).sum(1)
+    inv = np.full((1 << kl, 1 << (6 - kl)), -1, dtype=np.int32)
+    for d_v in range(64):
+        inv[s_val[d_v], f_val[d_v]] = d_v
+    return inv
+
+
+def project_balanced_lane_04c(qp, gp, hp, qc, gc_arr, hc, kl, L, joint_prev=True):
+    """Exact #140 Balanced GF(2) Coset DP (with optimal per-bank syndrome hs[h]!)."""
+    import numpy as np
+    from shared_residue import parity
+    n = len(qc)
+    H = (n + 15) // 16
+    n_full = n // 16
+    QUADS = np.array([[0, 1, 8, 9], [2, 3, 10, 11], [4, 5, 12, 13]])
+    car_p = parity(qp, 7).astype(np.uint8)
+    car_c = parity(qc, 7).astype(np.uint8)
+    xp = (((qp ^ (car_p << 6)).astype(int) & 63) ^ 32) - 32
+    xc = (((qc ^ (car_c << 6)).astype(int) & 63) ^ 32) - 32
+    y_grid = np.arange(-32, 32, dtype=np.int32)
+    ord_u = np.argsort(y_grid & 63)
+    y_by_u = y_grid[ord_u]
+    w7_by_u = (y_by_u & 127).astype(np.uint8)
+    dxc = y_by_u[None, :] - xc[:, None]
+    bc = hc[:, None] * (dxc ** 2)
+    cc_arr = np.maximum(bc + gc_arr[:, None] * dxc, 0.08 * bc)
+    xor_tbl = np.arange(64)[:, None] ^ np.arange(64)[None, :]
+    cost_d = np.empty((n, 64), dtype=np.float64)
+    if joint_prev:
+        dxp = y_by_u[None, :] - xp[:, None]
+        bp = hp[:, None] * (dxp ** 2)
+        cp = np.maximum(bp + gp[:, None] * dxp, 0.08 * bp)
+        best_u = np.empty((n, 64), dtype=np.int32)
+        for d_v in range(64):
+            tot = cp + cc_arr[:, xor_tbl[d_v]]
+            bu = tot.argmin(axis=1)
+            best_u[:, d_v] = bu
+            cost_d[:, d_v] = tot[np.arange(n), bu]
+        bwp = (w7_by_u[best_u] ^ (car_p[:, None] << 6)).astype(np.uint8)
+        bwc = (w7_by_u[best_u ^ np.arange(64)[None, :]] ^ (car_c[:, None] << 6)).astype(np.uint8)
+    else:
+        up = (xp & 63).astype(np.int32)
+        for d_v in range(64):
+            cost_d[:, d_v] = cc_arr[np.arange(n), up ^ d_v]
+        bwp = np.repeat(qp[:, None], 64, axis=1).astype(np.uint8)
+        bwc = (w7_by_u[up[:, None] ^ np.arange(64)[None, :]] ^ (car_c[:, None] << 6)).astype(np.uint8)
+
+    inv_lut = _build_balanced_lut_04c(kl)
+    c_sf = cost_d[:, inv_lut]
+    chosen_d = np.empty(n, dtype=np.int32)
+    for h_i in range(H):
+        lo, hi = 16 * h_i, min(n, 16 * (h_i + 1))
+        s_h = int(c_sf[lo:hi].min(axis=2).sum(axis=0).argmin())
+        blk_c = c_sf[lo:hi, s_h, :]
+        if L == 15:
+            f_ix = blk_c.argmin(axis=1)
+        elif L == 14:
+            f_ix = blk_c.argmin(axis=1) if h_i >= n_full else _dp_xor_group_04c(blk_c, goal=0)
+        elif L == 13:
+            if h_i >= n_full:
+                f_ix = blk_c.argmin(axis=1)
+            else:
+                f_ix = np.empty(16, dtype=np.int32)
+                f_ix[0::2] = _dp_xor_group_04c(blk_c[0::2], goal=0)
+                f_ix[1::2] = _dp_xor_group_04c(blk_c[1::2], goal=0)
+        else:
+            f_ix = blk_c.argmin(axis=1)
+            for q_rows in QUADS:
+                if int(q_rows.max()) < len(blk_c):
+                    f_ix[q_rows] = _dp_xor_group_04c(blk_c[q_rows], goal=0)
+        chosen_d[lo:hi] = inv_lut[s_h, f_ix]
+    ar = np.arange(n)
+    return bwp[ar, chosen_d], bwc[ar, chosen_d]
+
+
+def add_one_follower_wave(p, src_path, dest, active_layout, new_batch, new_spec, cycles=3):
+    """Add ONE follower batch incrementally using #140's Balanced GF(2) Coset DP!"""
+    import numpy as np
+    from followers import Grid, costs, cpu
+    import recover as re
+    import coupled as co
+    from fine4 import write_state
+    from lambda_floor_polish import read
+    from common import save, sha, log
+
+    data, u, w, o, one = read(src_path)
+    e = data["tree_edges"]
+    q = data["angle_words"].astype("u1")
+    raw = re.rawmodel(e)
+    grid = Grid(p, q[76:], w, e)
+    g_arr, h = costs(grid, q[:76], o)
+    del grid
+
+    prev_frozen = set()
+    for j in active_layout:
+        prev_frozen.add(j)
+        prev_frozen.add(j - 1)
+    can_move_prev = (new_batch - 1) not in prev_frozen
+
+    m, L = new_spec
+    lane_w = [float(h[:, 5 * new_batch + l].sum() + h[:, 5 * (new_batch - 1) + l].sum()) for l in range(5)]
+    heaviest = int(np.argmax(lane_w))
+    kl_list = [2, 2, 2, 2, 2] if m == 20 else [2 if l == heaviest else 3 for l in range(5)]
+    for lane in range(5):
+        ci = new_batch * 5 + lane
+        pi = ci - 5
+        qp_new, qc_new = project_balanced_lane_04c(
+            q[:, pi], g_arr[:, pi], h[:, pi], q[:, ci], g_arr[:, ci], h[:, ci],
+            kl_list[lane], L, joint_prev=can_move_prev
+        )
+        if can_move_prev:
+            q[:, pi] = qp_new
+        q[:, ci] = qc_new
+
+    new_layout = dict(active_layout)
+    new_layout[new_batch] = new_spec
+
+    frozen_batches = set()
+    for j in new_layout:
+        frozen_batches.add(j)
+        frozen_batches.add(j - 1)
+    forbid_cols = np.zeros(75, dtype=bool)
+    for b in frozen_batches:
+        forbid_cols[5 * b : 5 * b + 5] = True
+    original_frozen = q[:, forbid_cols].copy()
+
+    grid = Grid(p, q[76:], w, e)
+    grid.canonical = True
+    grid.mid = (((grid.q.long() >> 5) ^ (grid.q.long() >> 6)) & 1) * 64
+    grid.forbid[:, forbid_cols] = True
+    if not forbid_cols.all():
+        for j in range(cycles):
+            grid.refit(6)
+            for k in range(8 if j == 0 else 5):
+                grid.sweep(k % 2 == 1)
+        grid.refit(8)
+    q[76:] = (np.rint(cpu(grid.q)) % 128).astype("u1")
+    w = cpu(grid.w)
+    del grid
+
+    u = co.decode(q[76:], e).reshape(*w.shape[:2], 76)
+    p.chem.prev = None
+    w, o, _ = p.chem.correct(u, w)
+    os.environ["COUPLED_GPU"] = "1"
+    dest = Path(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    records = []
+
+    def record(label):
+        assert np.array_equal(q[:, forbid_cols], original_frozen)
+        metrics = re.screen(raw, q, e, w, o)
+        if not all(math.isfinite(float(v)) for v in metrics.values()):
+            raise ArithmeticError(metrics)
+        out = dest / (label + ".npz")
+        write_state(out, U=u, W=w, H2_I=o + w.sum(1), tree_edges=e, angle_words=q, brot=7, **p.chem.fixed)
+        records.append(dict(path=out.name, sha256=sha(out), layout={str(k): list(v) for k, v in new_layout.items()}, metrics=metrics))
+        log("inc_follow_04c", label=label, new_batch=new_batch, new_spec=list(new_spec), **metrics)
+
+    record("block")
+    for j, eta in enumerate((1.2e-6, 3e-7, 1e-7)):
+        y = co.tensor(u, w)
+        H = raw.base - co.unpack(o.ravel() @ y)
+        q[:76], _, _ = co.polish_one(H, q[:76], e, rounds=12, protected=forbid_cols)
+        w, o = co.gap_retract(raw, y, w, o)
+        w, o, _ = co.fit(raw, q, w, o, 320, 12.0, eta, 0.01982)
+        record(f"joint{j}")
+
+    def order(row):
+        m_ = row["metrics"]
+        return (
+            max(m_["e1_mHa"], m_["e2_mHa"]) > 20.0 or m_["E_gap"] <= 3.914898 or m_["Lambda"] <= 49.0,
+            max(m_["e1_mHa"], m_["e2_mHa"]),
+            m_["lambda_eff"],
+        )
+
+    best = min(records, key=order)
+    save(dest / "follower.json", dict(records=records, best=best, source=sha(src_path)))
+    return dest / best["path"], best["metrics"], new_layout
+
+
+def run_worker(name: str, seed_kind: str, budget_s: int, stages: int, steps: int, out_dir: Path, backup_base: Path | None) -> None:
+    os.environ["TITAN_OUTPUT"] = str(out_dir)
+    os.environ["TITAN_TF32"] = "1"
+    sys.path.insert(0, str(ROOT))
+    os.chdir(ROOT)
+    (ROOT / "runs").mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    import numpy as np
+    import torch as t
+    from chemistry import covariance
+    from common import save, sha, log
+    from continuation import History
+    from lm_engine import LM, Problem, clock, cpu, finish, flush, gpu, start, tangent, unit, N, D
+    from seeds import initialize
+    from topology import select, STEP, validate
+    from v9_lock import Lock
+    from lambda_floor_polish import context, hprime, polish, factors, decode, read as lfp_read
+    from joint_tree_1body import solve_one
+    from shared_residue import plan
+    from fine4 import write_state
+    from raw_check import run as raw_run
+
+    t.backends.cuda.matmul.allow_tf32 = True
+
+    class DirectContinuation:
+        def __init__(self, p, u, w, cone=False, beta=1e-6, eps=1e-4, mem=18):
+            self.p = p
+            self.cone = cone
+            self.beta, self.eps = gpu(0.0 if cone else beta), eps
+            self.r, self.b, self.c = r, b, c = w.shape
+            self.nu = r * b * N
+            self.x = self.join(gpu(u), gpu(np.sqrt(np.maximum(np.abs(w), 1e-12))) if cone else gpu(w))
+            self.z = self.x.clone()
+            self.g, self.step, self.origin = [t.zeros_like(self.x) for _ in range(3)]
+            self.hist = History(len(self.x), mem)
+            self.u_metric = t.empty((r * b, r * b) if not cone else (r, b, 1), device="cuda", dtype=t.float32)
+            self.w_metric = t.empty((r, b, c), device="cuda", dtype=t.float64)
+            self.l = gpu(np.zeros((r, b, b)))
+            self.h = gpu(np.zeros((r, c, c)))
+            self.e0 = t.empty_like(p.M, dtype=t.float32)
+            self.y0 = t.empty((r, c, D), device="cuda", dtype=t.float32)
+            self.p0 = t.empty((r, b, D), device="cuda", dtype=t.float32)
+            self.target = p.M if cone else p.target
+            self.it = self.calls = self.back = self.anchors = 0
+
+        def split(self, v):
+            return v[:self.nu].view(self.r, self.b, N), v[self.nu:].view(self.r, self.b, self.c)
+
+        def join(self, a, b):
+            return t.cat((a.flatten(), b.flatten()))
+
+        def weights(self, q):
+            return q.square() if self.cone else q
+
+        def state(self):
+            u, q = self.split(self.x)
+            return cpu(u), cpu(self.weights(q))
+
+        def anchor(self):
+            u, q = self.split(self.x)
+            p = self.p.project(u)
+            W = self.weights(q)
+            y = W.mT @ p
+            flat = y.view(-1, D)
+            e = t.addmm(self.target, flat.T, flat, beta=-1.0)
+            self.p0.copy_(p)
+            self.y0.copy_(y)
+            self.e0.copy_(e)
+            self.origin.copy_(self.x)
+            self.anchors += 1
+            return float(t.linalg.norm(e)) * 1000.0
+
+        def metric(self):
+            u, q = self.split(self.x)
+            w = self.weights(q)
+            k = (u @ u.mT).square()
+            h = w.mT @ k @ w
+            if self.cone:
+                a = 2 * ((w @ h) * w).sum(-1, True)
+                b = 4 * w * h.diagonal(dim1=-2, dim2=-1)[:, None, :]
+                self.u_metric.copy_(1.0 / (a + 0.006 * a.mean().clamp_min(1e-14)))
+                self.w_metric.copy_(1.0 / (b + 0.006 * b.mean().clamp_min(1e-14)))
+            else:
+                y = w.float().mT @ self.p.project(u.float()).float()
+                g = (w.float() @ y).flatten(0, 1)
+                v = u.float().flatten(0, 1)
+                m = 2 * (v @ v.T) * (g @ g.T)
+                d = m.diagonal()
+                d.add_(0.008 * d + 0.00012 * d.mean().clamp_min(1e-12))
+                self.u_metric.copy_(t.linalg.inv_ex(m)[0])
+                dk, uk = np.linalg.eigh(cpu(k))
+                dh, uh = np.linalg.eigh(cpu(h))
+                self.l.copy_(gpu(uk))
+                self.h.copy_(gpu(uh))
+                lift = 0.002 if self.it < 900 else 0.00065
+                self.w_metric.copy_(gpu(1.0 / (np.maximum(dk, 0)[:, :, None] * np.maximum(dh, 0)[:, None, :] + lift)))
+
+        def pre(self, x):
+            a, b = self.split(x)
+            if self.cone:
+                return self.join(a * self.u_metric, b * self.w_metric)
+            l, h = self.l, self.h
+            ap = (self.u_metric @ a.float().reshape(-1, N)).view_as(a).double()
+            bp = l @ ((l.mT @ b @ h) * self.w_metric) @ h.mT
+            return self.join(ap, bp)
+
+        def fg(self):
+            p = self.p
+            u, q = self.split(self.z)
+            u0, q0 = self.split(self.origin)
+            w, w0 = self.weights(q), self.weights(q0)
+            dp = p.k("diff", ((u + u0) * 0.5).float(), (u - u0).float(), p.ij, t.empty_like(self.p0))
+            proj = self.p0 + dp
+            dy = t.baddbmm((w - w0).float().mT @ proj, w0.float().mT, dp)
+            delta = dy.view(-1, D).T @ (self.y0 + 0.5 * dy).view(-1, D)
+            e = (delta + delta.T) + self.e0
+            err = t.sum(e.square(), dtype=t.float64)
+            y = self.y0 + dy
+            g = (y.view(-1, D) @ e).view_as(y)
+            gw = (proj @ g.mT).double()
+            gu = p.k("adj", u.float(), (w.float() @ g).contiguous(), p.sym, t.empty_like(u, dtype=t.float32))
+            if self.cone:
+                gw *= 2 * q
+                tax = t.zeros_like(err)
+            else:
+                soft = t.sqrt(w * w + self.eps ** 2)
+                norm = soft.sum(1)
+                mass = w.sum(1)
+                tax = 0.5 * ((norm + mass) * (norm - mass)).sum()
+                gw += self.beta * (norm[:, None, :] * w / soft - mass[:, None, :])
+            return t.stack((0.25 * err + self.beta * tax, 1000 * err.sqrt(), (dy * dy).sum(), tax)), self.join(tangent(u, gu.double()), gw)
+
+        def refresh(self):
+            exact = self.anchor()
+            self.z.copy_(self.x)
+            info, g = self.fg()
+            self.g.copy_(g)
+            self.info = cpu(info)
+            return exact
+
+        def solve(self, seconds, tag, limit=500000):
+            zero = nextlog = clock()
+            self.metric()
+            self.refresh()
+            self.ng = t.zeros_like(self.g)
+            last = 0
+            while self.it < limit and clock() - zero < seconds:
+                if self.it and self.it % 140 == 0:
+                    self.metric()
+                a, b = self.split(self.hist.apply(self.g, self.pre))
+                self.step.copy_(self.join(tangent(self.split(self.x)[0], a), b))
+                slope = float(self.step @ self.g)
+                if not math.isfinite(slope) or slope <= 0:
+                    self.hist.clear()
+                    a, b = self.split(self.hist.apply(self.g, self.pre))
+                    self.step.copy_(self.join(tangent(self.split(self.x)[0], a), b))
+                    slope = float(self.step @ self.g)
+                    if not (math.isfinite(slope) and slope > 0):
+                        break
+                step = 1.0
+                for _ in range(18):
+                    u_tr, w_tr = self.split(self.x - step * self.step)
+                    self.z.copy_(self.join(unit(u_tr), w_tr))
+                    info, g = self.fg()
+                    trial = cpu(info)
+                    self.calls += 1
+                    if math.isfinite(trial[0]) and trial[0] <= self.info[0] - 1e-4 * step * slope:
+                        break
+                    step *= 0.5
+                    self.back += 1
+                else:
+                    self.hist.clear()
+                    self.refresh()
+                    if self.it == last:
+                        break
+                    last = self.it
+                    continue
+                self.ng.copy_(g)
+                if float(self.hist.insert(self.z - self.x, self.ng - self.g, self.pre)) <= 0:
+                    self.hist.clear()
+                self.x.copy_(self.z)
+                self.g.copy_(self.ng)
+                self.it += 1
+                self.info = trial
+                if self.info[2] > 0.0006 or self.it % 200 == 0:
+                    self.refresh()
+                if clock() > nextlog:
+                    log("bfgs", tag=tag, i=self.it, elapsed=round(clock() - zero, 1), fit=float(self.info[1]))
+                    nextlog = clock() + 30
+            log("bfgs_end", tag=tag, i=self.it, elapsed=round(clock() - zero, 1), fit=float(self.anchor()))
+            return self.state()
+
+    def run_cont(p, u, w, secs, tag, cone=False, beta=1e-6, eps=1e-4, limit=500000):
+        job = DirectContinuation(p, u, w, cone=cone, beta=beta, eps=eps)
+        u, w = job.solve(secs, tag, limit=limit)
+        del job
+        flush()
+        return u, w
+
+    def run_lm(p, u, w, stage, secs, schedule, mu=3e-4):
+        solver = LM(p, u, w, mu=mu)
+        zero = clock()
+        nextlog = zero
+        for end, beta, eps, cg in schedule:
+            solver.beta, solver.eps, solver.cg = beta, eps, cg
+            solver.ready = False
+            while clock() - zero < secs * end:
+                try:
+                    solver.step()
+                except RuntimeError as exc:
+                    log("lm_recover", stage=stage, err=str(exc), mu=solver.mu)
+                    solver.mu = min(max(solver.mu * 10.0, 1e-2), 10.0)
+                    solver.ready = False
+                    if solver.mu >= 10.0:
+                        break
+                    continue
+                now = clock()
+                if now >= nextlog:
+                    log("lm", stage=stage, elapsed=round(now - zero, 1), fit=solver.err, mu=solver.mu)
+                    nextlog = now + 30
+            p.snap(*solver.state(), stage, elapsed=round(clock() - zero, 1), beta=beta)
+        res = solver.state()
+        del solver
+        flush()
+        return res
+
+    r, b, c = map(int, name.split("_"))
+    start()
+    try:
+        p = Problem()
+        begin = clock()
+        def left(frac):
+            return max(5.0, budget_s * frac - (clock() - begin))
+
+        cdir = out_dir / "continuous"
+        seed_npz = cdir / f"{name}.npz"
+        high_npz = cdir / f"{name}_high.npz"
+        if not (seed_npz.is_file() or high_npz.is_file()):
+            # Find warm starting point
+            u = w = None
+            if seed_kind == "job04b":
+                cands = []
+                if backup_base is not None:
+                    cands += [
+                        backup_base / "V10_job04b_b95_b111_sota_killer" / name / "continuous" / f"{name}.npz",
+                        backup_base / "V10_job04b_b95_b111_sota_killer" / name / "continuous" / f"{name}_high.npz",
+                    ]
+                cands += [
+                    ROOT / "runs" / "V10_job04b_b95_b111_sota_killer" / name / "continuous" / f"{name}.npz",
+                    ROOT / "runs" / "V10_job04b_b95_b111_sota_killer" / name / "continuous" / f"{name}_high.npz",
+                ]
+                for sp in cands:
+                    if sp.is_file():
+                        with np.load(sp, allow_pickle=False) as z:
+                            u, w = z["U"].astype(float), z["W"].astype(float)
+                        print(f"[{name}] Loaded job04b warm seed {sp}: e_c={p.error(gpu(u), gpu(w)):.4f} mHa", flush=True)
+                        break
+                if u is None:
+                    u, w = initialize(p, r, b, c + 4, seed=501)
+                    u, w = run_cont(p, u, w, left(0.15), f"{name}_pos", cone=True, limit=9000)
+                    u, w = run_cont(p, u, w, left(0.28), f"{name}_over", beta=6e-6, eps=1e-4)
+                    w = covariance(u, w, c, p.target, 10)
+            elif seed_kind in ("shrink11", "warm11"):
+                _, u, w, _, _ = lfp_read(ROOT / "checkpoints" / "100.npz")
+                if seed_kind == "shrink11":
+                    w = covariance(u, w, c, p.target, 10)
+                    p.snap(u, w, f"{name}_trunc")
+                print(f"[{name}] Loaded 100.npz seed ({seed_kind}): e_c={p.error(gpu(u), gpu(w)):.4f} mHa", flush=True)
+
+            # Deep alternating L-BFGS + Global LM push
+            u, w = run_cont(p, u, w, left(0.28), f"{name}_bfgs1", beta=1.5e-6, eps=8e-5)
+            p.snap(u, w, f"{name}_bfgs1")
+            u, w = run_lm(p, u, w, f"{name}_lm1", left(0.58), [(0.4, 1.0e-6, 8e-5, 160), (1.0, 6e-7, 6e-5, 200)], mu=3e-4)
+            u, w = run_cont(p, u, w, left(0.76), f"{name}_bfgs2", beta=5e-7, eps=6e-5)
+            p.snap(u, w, f"{name}_bfgs2")
+            u, w = run_lm(p, u, w, f"{name}_polish", left(1.0), [(1.0, 3.5e-7, 5e-5, 220)], mu=1e-4)
+
+        chosen_cont = seed_npz if seed_npz.is_file() else high_npz
+        with np.load(chosen_cont, allow_pickle=False) as z:
+            u_c, w_c = z["U"].astype(float), z["W"].astype(float)
+            o_c = z["H2_I"].astype(float) if "H2_I" in z else None
+        e_cont = p.error(gpu(u_c), gpu(w_c))
+        print(f"[{name}] Deep continuous done: e_c={e_cont:.4f} mHa", flush=True)
+
+        summary_rec = {"shape": name, "seed_kind": seed_kind, "e_c_mHa": float(e_cont)}
+        if e_cont > 14.8:
+            print(f"[{name}] Skipping 7-bit lock (e_c={e_cont:.4f} > 14.8 mHa)", flush=True)
+            (out_dir / "result.json").write_text(json.dumps(summary_rec, indent=2), encoding="utf-8")
+            return
+
+        if o_c is None:
+            p.chem.prev = None
+            w_c, o_c, _ = p.chem.correct(u_c, w_c)
+        t_file = out_dir / "tree.npy"
+        if t_file.is_file():
+            ed = validate(np.load(t_file))
+        else:
+            ed = select(u_c, w_c, o_c, p, f"{name}_04c")
+            np.save(t_file, ed)
+
+        job = Lock(p, ed, u_c, w_c, beta=1.4e-6)
+        counts = np.rint(np.geomspace(15, job.nu, stages)).astype(int)
+        for i in range(1, len(counts)):
+            counts[i] = max(counts[i - 1] + 1, counts[i])
+        counts[-1] = job.nu
+
+        t_lock = time.time()
+        for j in range(1, stages + 1):
+            target = int(counts[j - 1])
+            job.lock(target, j)
+            budget = steps if target < job.nu * 0.12 else int(0.85 * steps)
+            job.solve(budget if j < stages else 520)
+            if j in (1, stages // 6, stages // 3, stages // 2, 2 * stages // 3, 4 * stages // 5, 9 * stages // 10, stages - 1):
+                job.polish(5, 80)
+            if j % 25 == 0 or j in (1, stages):
+                rec = job.measure()
+                print(
+                    f"[{name}] v9_lock {j:3d}/{stages} locked={target}/{job.nu} "
+                    f"e2={rec['e2']:.4f} lam={rec['lambda_eff']:.5f} dt={time.time()-t_lock:.0f}s",
+                    flush=True,
+                )
+                log("v9_lock_04c", shape=name, stage=j, locked=target, total=job.nu, **rec)
+
+        th, w_fin = job.state()
+        words_raw = np.rint(th / STEP).astype(int) % 128
+        v_raw = decode(words_raw, ed, 7).reshape(-1, 76)
+        vv = v_raw.copy()
+        w_can = np.empty((len(vv), 75), dtype=int)
+        for kk in reversed(range(75)):
+            pa, ch = int(ed[kk, 0]), int(ed[kk, 1])
+            aa, bb = vv[:, pa], vv[:, ch]
+            ln = np.hypot(aa, bb)
+            sgn = np.where((aa < 0.0) | ((aa == 0.0) & (bb > 0.0)), -1.0, 1.0)
+            ang = np.arctan2(sgn * bb, np.abs(aa))
+            q_k = np.rint(ang / STEP).astype(int)
+            is_p32 = (q_k == 32)
+            if np.any(is_p32):
+                q_k = np.where(is_p32, -32, q_k)
+                sgn = np.where(is_p32, -sgn, sgn)
+            w_can[:, kk] = q_k % 128
+            vv[:, pa] = ln * sgn
+        words = w_can.astype(int)
+        v = decode(words, ed, 7).reshape(w_fin.shape[0], w_fin.shape[1], 76)
+
+        p.chem.prev = None
+        g, offset, _ = p.chem.correct(v, w_fin)
+        g, offset, _ = polish(v, g, offset, n=140)
+        base, g0 = context()
+        car = np.zeros((76 + int(np.prod(g.shape[:2])), 5), dtype=int)
+        levels = plan(0, levels=[])
+        Y = factors(v, g)
+        H = hprime(Y, offset, base)
+        one, offset, info = solve_one(
+            H, ed, car[:76], levels, g, offset, Y, g0,
+            bits=7, seed=401, rounds=220, limit=46.99998
+        )
+        code = np.vstack((one, words)).astype("uint8")
+        info["e2_mHa"] = p.error(gpu(v), gpu(g))
+
+        cand = out_dir / "candidate.npz"
+        write_state(
+            cand, U=v, W=g, H2_I=offset + g.sum(1),
+            tree_edges=ed, angle_words=code, brot=7, **p.chem.fixed
+        )
+        info.update(path=str(cand), sha256=sha(cand), shape=name)
+        save(out_dir / "base_metrics.json", info)
+        summary_rec["base"] = {k: info[k] for k in ("e1_mHa", "e2_mHa", "E_gap", "Lambda", "lambda_eff") if k in info}
+        print(f"[{name}] BASE 7-BIT: e1={info['e1_mHa']:.4f} e2={info['e2_mHa']:.4f} lam={info['lambda_eff']:.5f}", flush=True)
+
+        # PHASE 3: STRICT INCREMENTAL NON-COLLIDING FOLLOWER PROMOTION!
+        raw_targets = [cand]
+        summary_rec["waves"] = []
+        if info["e2_mHa"] <= 20.0 and info["e1_mHa"] <= 20.0:
+            wave_plan = [
+                (14, (16, 13)),
+                (12, (16, 13)),
+                (10, (16, 13)),
+                (8,  (16, 14)),
+                (6,  (20, 14)),
+                (4,  (20, 14)),
+                (13, (20, 14)),
+                (11, (20, 14)),
+                (9,  (20, 14)),
+                (7,  (20, 14)),
+                (5,  (20, 14)),
+            ]
+            cur_path = cand
+            cur_layout = {}
+            for w_idx, (nb, nspec) in enumerate(wave_plan, 1):
+                wdir = out_dir / f"wave{w_idx:02d}_b{nb}_m{nspec[0]}_L{nspec[1]}"
+                try:
+                    best_p, bm, new_lay = add_one_follower_wave(p, cur_path, wdir, cur_layout, nb, nspec, cycles=3)
+                    raw_targets.append(best_p)
+                    passed = bool(max(bm["e1_mHa"], bm["e2_mHa"]) <= 20.0 and bm["E_gap"] > 3.914898 and bm["Lambda"] > 49.0)
+                    summary_rec["waves"].append(dict(wave=w_idx, batch=nb, spec=list(nspec), passed=passed, metrics=bm))
+                    print(f"[{name}] wave {w_idx:02d} (+B{nb} {nspec}): pass={passed} e1={bm['e1_mHa']:.4f} e2={bm['e2_mHa']:.4f} lam={bm['lambda_eff']:.5f}", flush=True)
+                    if passed:
+                        cur_path = best_p
+                        cur_layout = new_lay
+                    elif nspec[0] == 16 or nspec[1] < 14:
+                        fb_spec = (20, 14) if nspec != (20, 14) else (20, 15)
+                        wdir2 = out_dir / f"wave{w_idx:02d}_b{nb}_m{fb_spec[0]}_L{fb_spec[1]}_fb"
+                        best_p2, bm2, new_lay2 = add_one_follower_wave(p, cur_path, wdir2, cur_layout, nb, fb_spec, cycles=3)
+                        raw_targets.append(best_p2)
+                        passed2 = bool(max(bm2["e1_mHa"], bm2["e2_mHa"]) <= 20.0 and bm2["E_gap"] > 3.914898 and bm2["Lambda"] > 49.0)
+                        summary_rec["waves"].append(dict(wave=w_idx, batch=nb, spec=list(fb_spec), passed=passed2, metrics=bm2))
+                        print(f"[{name}] wave {w_idx:02d} FB (+B{nb} {fb_spec}): pass={passed2} e1={bm2['e1_mHa']:.4f} e2={bm2['e2_mHa']:.4f}", flush=True)
+                        if passed2:
+                            cur_path = best_p2
+                            cur_layout = new_lay2
+                except Exception as exc:
+                    print(f"[{name}] wave {w_idx:02d} failed: {exc!r}", flush=True)
+
+        raw_run(raw_targets)
+        (out_dir / "result.json").write_text(json.dumps(summary_rec, indent=2), encoding="utf-8")
+        flush()
+        print(f"[{name}] ALL DONE!", flush=True)
+    finally:
+        finish()
+
+
+def launch_one(task, out_root: Path, backup_root: Path | None, backup_base: Path | None, summary: dict):
+    name, seed_kind, budget_s, stages, steps = task
+    work_dir = out_root / name
+    work_dir.mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    env.update(
+        OPENBLAS_NUM_THREADS="1",
+        MKL_NUM_THREADS="1",
+        OMP_NUM_THREADS="1",
+        NUMEXPR_NUM_THREADS="1",
+        TITAN_TF32="1",
+        TITAN_OUTPUT=str(work_dir),
+    )
+    cmd = [
+        sys.executable, "-B", "-u", str(Path(__file__).resolve()),
+        "--worker", name, "--seed-kind", seed_kind, "--budget", str(budget_s),
+        "--stages", str(stages), "--steps", str(steps), "--out", str(work_dir),
+    ]
+    if backup_base is not None:
+        cmd += ["--backup", str(backup_base)]
+    print(f"[START] {name} ({seed_kind}, cont={budget_s}s, v9={stages}x{steps})", flush=True)
+    t0 = time.time()
+    with (work_dir / "worker.log").open("a", encoding="utf-8") as lf:
+        rc = subprocess.run(cmd, cwd=ROOT, env=env, stdout=lf, stderr=subprocess.STDOUT).returncode
+    dt = round(time.time() - t0, 1)
+    rec = {"shape": name, "seed_kind": seed_kind, "rc": rc, "elapsed_s": dt}
+    rj = work_dir / "result.json"
+    if rj.is_file():
+        rec.update(json.loads(rj.read_text(encoding="utf-8")))
+    print(f"[DONE]  {name:9s} rc={rc} dt={dt:5.1f}s | e_c={rec.get('e_c_mHa')} | base={rec.get('base')}", flush=True)
+    with LOCK:
+        summary["tasks"][name] = rec
+        summary["updated_utc"] = time.ctime()
+        (out_root / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        if backup_root is not None:
+            sync_dir(work_dir, backup_root / name)
+            shutil.copyfile(out_root / "summary.json", backup_root / "summary.json")
+    return rec
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--backup", type=Path, default=None)
+    cli.add_argument("--workers", type=int, default=3)
+    cli.add_argument("--worker", type=str, default=None)
+    cli.add_argument("--seed-kind", type=str, default="job04b")
+    cli.add_argument("--budget", type=int, default=1200)
+    cli.add_argument("--stages", type=int, default=300)
+    cli.add_argument("--steps", type=int, default=200)
+    cli.add_argument("--out", type=Path, default=None)
+    args, _ = cli.parse_known_args()
+
+    drive_root = Path("/content/drive/MyDrive/vqcc_chem_colab_v9_sub200m")
+    backup_base = args.backup if args.backup is not None else (drive_root / "checkpoints" / "7bbe6381f300" if drive_root.exists() else None)
+
+    if args.worker is not None:
+        run_worker(args.worker, args.seed_kind, args.budget, args.stages, args.steps, args.out, backup_base)
+        return
+
+    out_root = ROOT / "runs" / "V10_job04c_deep_b111_b127_b95"
+    out_root.mkdir(parents=True, exist_ok=True)
+    backup_root = (backup_base / "V10_job04c_deep_b111_b127_b95") if backup_base is not None else None
+    if backup_root is not None:
+        backup_root.mkdir(parents=True, exist_ok=True)
+
+    stop_sync = threading.Event()
+    def sync_loop():
+        while not stop_sync.wait(300):
+            sync_dir(out_root, backup_root)
+    syncer = threading.Thread(target=sync_loop, daemon=True)
+    syncer.start()
+
+    summary = {"job": "job_04c_v10_a100_deep_b111_b127_b95_sub244m", "workers": args.workers, "tasks": {}}
+    print(f"Launching V10 job_04c Deep Incremental SOTA-Smasher: {[t[0] for t in TASKS]}, workers={args.workers}", flush=True)
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futs = [pool.submit(launch_one, task, out_root, backup_root, backup_base, summary) for task in TASKS]
+            for fut in concurrent.futures.as_completed(futs):
+                fut.result()
+    finally:
+        stop_sync.set()
+        syncer.join(timeout=30)
+        sync_dir(out_root, backup_root)
+    print("=== V10 job_04c COMPLETE ===", flush=True)
+
+
+if __name__ == "__main__":
+    main()

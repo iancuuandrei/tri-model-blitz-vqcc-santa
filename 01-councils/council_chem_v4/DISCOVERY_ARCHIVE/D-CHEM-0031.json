@@ -1,0 +1,124 @@
+{
+  "discovery_id": "D-CHEM-0031",
+  "title": "Two-bank residual writes can consume the planted high controls",
+  "source_run": "chem_astra_gpu95_beta_cliff_and_plsb_sweetspot",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "component": "angle_compiler",
+  "hypothesis": "Making the first two banks free costs 13 to 18 CCX per follower with either a free or a planted code.",
+  "mechanism": "Two high-bank indicators and paired low-mode writes repair the released syndromes. A planted check bit is reusable as a high control only while it is invariant on all reachable cells. Freely varying one-body rows can remove this saving. Emit from the actual words and count the surviving high controls.",
+  "requires": [
+    "N=76, 11/127/37, brot=7, 1473 valid addresses",
+    "Bank size 16, five angles per packet and legal high-only sign gauge",
+    "Cross-lane rank checks supported on the three low bits per angle"
+  ],
+  "provides": [
+    "Five-rank compiler sweep, including fb=0 and fb=2",
+    "Full planted chains at ranks 6 and 8 with and without two-bank release",
+    "Independent sign and parity gradient comparisons",
+    "CPU replay of shared two-body words under different one-body releases"
+  ],
+  "incompatible_with": [
+    "Reusing a no-patch cost for a trace with varying planted check controls",
+    "Treating synthetic compiler counts as verified chemical scores"
+  ],
+  "relaxes_assumptions": [
+    "A mixed-difference rank need not hold on rows 0 through 31 when the residual is explicitly emitted."
+  ],
+  "resource_delta": {
+    "unit": "CCX",
+    "free_r8": [
+      238,
+      255
+    ],
+    "planted_r8": [
+      230,
+      255
+    ],
+    "free_deltas_r6_to_r10": [
+      16,
+      14,
+      17,
+      17,
+      18
+    ],
+    "planted_deltas_r6_to_r10": [
+      20,
+      23,
+      25,
+      26,
+      29
+    ],
+    "r8_chain": [
+      3486,
+      3851
+    ],
+    "r6_chain": [
+      3745,
+      4053
+    ],
+    "max_trace_width": 128,
+    "z_pow": 0,
+    "hmr_residual": 0
+  },
+  "assumptions": [
+    "The sweep uses synthetic gauge-compatible words. Physical counts require per-table replay.",
+    "The first 32 addresses are entirely one-body. The mixed bank h=4 begins at row 64."
+  ],
+  "evidence": [
+    {
+      "file": "synthetic/sweep.json",
+      "result": "20 follower cases and four B0 fixtures with free and planted conditions across r=6 to 10. Symbolic dual replay."
+    },
+    {
+      "file": "gate95.json",
+      "result": "15 signed endpoints with CPU vector evaluation. Matched 22-group improvements failed their 7-bit checks."
+    },
+    {
+      "file": "runs/S1_r8_12_fb2/recovery.json",
+      "result": "The four releases isolate one-body changes on a fixed two-body grid.",
+      "one_body_mHa": {
+        "0": 63.49470212053865,
+        "2": 58.41968552479173,
+        "4": 52.851166644634695,
+        "12": 28.95539885497795
+      },
+      "two_body_mHa": 23.02706261559915
+    },
+    {
+      "file": "independent_control.json",
+      "result": "Matching fresh CPU metrics from the raw molecular input."
+    },
+    {
+      "file": "proof_control.json",
+      "result": "44190 directed checks and 90/90 rejected mutations, no residual phase."
+    },
+    {
+      "file": "runs/R3_suffix3/patchall/initial_scale/scale2.cpu.json",
+      "result": "Locally passing three-link continuation, above the incumbent projected score.",
+      "ccx": 4036,
+      "projected_score": 275722555.90047693,
+      "e1_mHa": 19.979092054089843,
+      "e2_mHa": 19.98403938073873,
+      "lambda_eff": 46.915886866664266
+    }
+  ],
+  "counterexamples": [
+    "In the planted r=8 fixture the bank release adds 25 CCX, including lost invariant controls.",
+    "The S1 all-follower patch leaves both errors above 20 mHa."
+  ],
+  "implementation_patch": [
+    "compile95.py",
+    "v8_plsb_splitL_patch.py",
+    "parity95.py",
+    "lattice95.py",
+    "recovery95.py",
+    "proof95.py",
+    "verify95.py"
+  ],
+  "reproduction_command": "pwsh -NoProfile -File .\\audit95.ps1",
+  "unresolved_questions": [
+    "Can partial-bank constraints retain high controls while keeping the one-body error below 20 mHa?",
+    "Can the last 20 waves be optimized jointly over neighboring packets?"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "HMR": null,
+  "SPDX": "Apache-2.0",
+  "build": false,
+  "compatible_with": "shared.packets and right_reference, z order. Replaces conversion plus right child only when exported.",
+  "forward_T": null,
+  "input": "D[1:m+1], Q[:m], E[:2r]. D0=1 implicit.",
+  "missing": [
+    "coherent cut, nonzero search, stop, jump and degree routing",
+    "coherent composition and gate export",
+    "projective scale erasure",
+    "complete width, signed phase, T and downstream interface"
+  ],
+  "net_saving": null,
+  "output": "D,Q,u,v with zero high padding, or a full terminal D,Q from which the cut and E are recovered",
+  "peak_Q": null,
+  "projected": {
+    "best_width": {
+      "Q": 889,
+      "all_B": 579.7276791350847,
+      "cap290": 68898.4589786054,
+      "cap300": 79520.05425891565,
+      "front_T": 482871.47390625,
+      "only_access_B": 367.7564348397555,
+      "over300_access": 71968.14285045935,
+      "over300_combined": 297115.4196473343,
+      "over_whole_front_access": -34267.85714954065
+    },
+    "weighted": {
+      "cases": 102400,
+      "counts_one_way": {
+        "export": 6073684866,
+        "old_prefix": 1060361862,
+        "other_step": 4393493844,
+        "read_old_D": 3878097846,
+        "suffix_words_each_pass": 26164096,
+        "transitions": 1335501,
+        "write_suffix": 3878097846
+      },
+      "mean_T_both_advance_only": 258008.8163671875,
+      "mean_T_both_export_only": 118626.6575390625,
+      "mean_T_both_two_triangular_only": 151488.197109375,
+      "mean_T_both_with_export": 376635.47390625,
+      "mean_transitions": 13.042001953125
+    }
+  },
+  "return_T": null,
+  "scope": "Word sweep and two independent inverses. Gate figures only for isolated prealigned first steps and terminal degree cleanup.",
+  "track": "astra_carry",
+  "verified": {
+    "HMR_checks": 1191475760,
+    "degree": {
+      "HMR_checks": 473182640,
+      "dirty": 0,
+      "kernel": {
+        "HMR_each": 2296,
+        "base_live": 846,
+        "forward_T": 2396,
+        "ops_each": {
+          "CCX": 2396,
+          "CX": 67,
+          "CZ_IF": 2296,
+          "HMR": 2296,
+          "X": 4803
+        },
+        "peak_Q": 889,
+        "return_T": 2396
+      },
+      "rows": 103045,
+      "wrong_phase": 0,
+      "wrong_value": 0
+    },
+    "first_18_1": {
+      "HMR_each": 3498,
+      "forward_T": 14226,
+      "peak_Q": 888,
+      "return_T": 14226
+    },
+    "gate_rows": {
+      "directed": 256,
+      "historical": 14,
+      "weighted": 102400
+    },
+    "receipt_sha256": "de18e4e8beb41c628ac5c76974b5ce17da257162bc07a5f20313ef7f3924604c",
+    "simultaneous_affine_rank": 1236,
+    "word_rows": 103045
+  }
+}

@@ -1,0 +1,154 @@
+=== QHDL OPEN ===
+{"claim": "opened 40ccd3e1a369 (invsqrt): 39 qubits declared, 24,587 ops; live-width peak 39 over 5,105 ops in 280 runs; 10 stages (equal slices)",
+ "tier": "static",
+ "domain": "circuit file (static structure)",
+ "evidence": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/meta.json",
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py open -c 40ccd3e1a369",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5",
+ "claim_id": "3402710f6e68",
+ "provenance": "computed",
+ "basis": "workspace built from the circuit file (hash-checked)",
+ "facts": {"moved": "facts exceed the 2 KB stdout budget; see evidence"},
+ "next": ["QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py profile -c 40ccd3e1a369", "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py runs -c 40ccd3e1a369", "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py idle -c 40ccd3e1a369"]}
+
+=== QHDL PEAK ===
+{"claim": "40ccd3e1a369: peak 39 live wires (22 registers + 17 scratch); 5,755 of 24,587 ops in 256 runs at the peak width 39, by tag path: (untagged) 256. Under reset liveness: peak 39, 280 runs, 5,105 ops (run numbers differ between models). 256 of 256 runs have an idle scratch wire (longest q33, 187 runs R28..R214); 22 register wires idle too. Idle is necessary, not sufficient (value must be recomputable)",
+ "tier": "static",
+ "domain": "op stream of the .kmb (static; allocator interval model)",
+ "evidence": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/peak/peak_peak.json",
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py peak -c 40ccd3e1a369",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5",
+ "claim_id": "b753f8f9ac18",
+ "provenance": "computed",
+ "basis": "live intervals as in qhdl_lifetime_allocator (registers always live; scratch ends at an unconditional R/HMR or last touch); INFO_TAG regions",
+ "facts": {"moved": "facts exceed the 2 KB stdout budget; see evidence"},
+ "rows": [
+  {"region": "seg0", "ops": "0..2457", "max_live": 36, "ops_at_level": 0, "runs": 0},
+  {"region": "seg1", "ops": "2458..4916", "max_live": 39, "ops_at_level": 21, "runs": 3},
+  {"region": "seg2", "ops": "4917..7375", "max_live": 39, "ops_at_level": 730, "runs": 57}
+ ],
+ "rows_shown": 3,
+ "rows_total": 10,
+ "table": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/peak/peak_peak_regions.tsv"}
+
+=== QHDL SCHEDULE PLATEAUS ===
+{"claim": "40ccd3e1a369: 280 plateau runs at live width 39 (peak 39) in ops [0,24587), 5105 ops in all",
+ "tier": "static",
+ "domain": "op stream, static",
+ "evidence": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/schedule/plateaus.json",
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py schedule plateaus -c 40ccd3e1a369",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5",
+ "claim_id": "6d1153660f29",
+ "provenance": "computed",
+ "basis": "maximal runs of ops at a given live width, from the live-interval profile (ops.tsv/profile.npy)",
+ "facts": {"level": 39, "peak": 39, "range": [0, 24587], "runs": 280, "ops": 5105},
+ "rows": [
+  {"start": 2868, "end": 2874, "ops": 7},
+  {"start": 3001, "end": 3007, "ops": 7},
+  {"start": 4782, "end": 4788, "ops": 7},
+  {"start": 5343, "end": 5358, "ops": 16},
+  {"start": 5368, "end": 5376, "ops": 9},
+  {"start": 5382, "end": 5390, "ops": 9},
+  {"start": 5412, "end": 5457, "ops": 46},
+  {"start": 5460, "end": 5466, "ops": 7},
+  {"start": 5640, "end": 5646, "ops": 7},
+  {"start": 5651, "end": 5659, "ops": 9},
+  {"start": 5679, "end": 5702, "ops": 24},
+  {"start": 5705, "end": 5711, "ops": 7},
+  {"start": 5716, "end": 5724, "ops": 9},
+  {"start": 5744, "end": 5767, "ops": 24},
+  {"start": 5770, "end": 5776, "ops": 7},
+  {"start": 5781, "end": 5789, "ops": 9},
+  {"start": 5809, "end": 5832, "ops": 24},
+  {"start": 5835, "end": 5841, "ops": 7},
+  {"start": 5846, "end": 5854, "ops": 9},
+  {"start": 5874, "end": 5897, "ops": 24}
+ ],
+ "rows_shown": 20,
+ "rows_total": 40,
+ "table": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/schedule/plateaus.json"}
+
+=== QHDL SCHEDULE REPAIRS ===
+{"claim": "40ccd3e1a369: 0 repair blocks in ops [0,24587) with 0 static Toffolis; phase degrees {} (0 computable)",
+ "tier": "static",
+ "domain": "op stream, static",
+ "evidence": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/schedule/repairs.json",
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py schedule repairs -c 40ccd3e1a369 --no-exec",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5",
+ "claim_id": "ec12645e846a",
+ "provenance": "computed",
+ "basis": "repair blocks from the op stream; phase polynomial by exact GF(2) symbolic execution of the block",
+ "facts": {"range": [0, 24587], "blocks": 0, "toffolis": 0, "mean_executed": null, "degrees_computed": 0, "degree_counts": {}, "recompute_holds_checked": 0, "recompute_holds_feasible": 0}}
+
+=== QHDL MEASURE-FIRST ===
+{"claim": "40ccd3e1a369: 538 write-only runs ending in an HMR, 0 with Toffolis; measure-first saves 0 static Toffolis (612 CX become conditioned Z). Live-width peak 39 -> 39 if every run's wire is freed at its first write (92 runs touch a peak op). Static model",
+ "tier": "static",
+ "domain": "whole circuit, static",
+ "evidence": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/measure_first/measure_first.json",
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py measure-first -c 40ccd3e1a369",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5",
+ "claim_id": "6073e1f70b79",
+ "provenance": "computed",
+ "basis": "exact pattern match on the op stream (write-only wire runs ending in an unconditioned HMR); the rewrite is an identity for every input and outcome; width is a static interval model",
+ "facts": {"moved": "facts exceed the 2 KB stdout budget; see evidence"},
+ "rows": [
+  {"wire": 11, "first_write": 18024, "hmr": 18027, "ccx": 0, "ccx_conditioned": 0, "cx": 1, "x": 0},
+  {"wire": 11, "first_write": 18049, "hmr": 18052, "ccx": 0, "ccx_conditioned": 0, "cx": 1, "x": 0},
+  {"wire": 11, "first_write": 18074, "hmr": 18077, "ccx": 0, "ccx_conditioned": 0, "cx": 1, "x": 0},
+  {"wire": 18, "first_write": 9557, "hmr": 9558, "ccx": 0, "ccx_conditioned": 0, "cx": 0, "x": 1},
+  {"wire": 22, "first_write": 576, "hmr": 578, "ccx": 0, "ccx_conditioned": 0, "cx": 2, "x": 0},
+  {"wire": 24, "first_write": 30, "hmr": 33, "ccx": 0, "ccx_conditioned": 0, "cx": 1, "x": 0}
+ ],
+ "rows_shown": 6,
+ "rows_total": 20,
+ "table": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/measure_first/measure_first.json"}
+
+=== QHDL MEASURE-OUT DRY-RUN ===
+{"claim": "40ccd3e1a369: 0 measure-out site(s) planned (dry run); nothing written; unverified",
+ "tier": "static",
+ "domain": "netlist rewrite, static",
+ "evidence": "",
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py measure-out -c 40ccd3e1a369",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5",
+ "claim_id": "82bacf53d34f",
+ "provenance": "computed",
+ "basis": "netlist rewrite; no verifier run",
+ "facts": {"schema": "vqcc-qhdl-measure-out/1", "tier": "static", "circuit": "40ccd3e1a369", "circuit_sha256": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5", "sites_applied": 0, "pure": 0, "spare": 0, "skipped": {"no_free_spare": 45}, "per_region": [{"region": "whole", "ops": [0, 24587], "measure_out_sites": 45, "chosen": 0, "skipped": {"no_free_spare": 45}}], "before": {"ops": 24587, "toffoli_plain": 1338, "toffoli_conditional": 165, "hmr": 1257, "ccz": 13, "cz": 989, "num_qubits": 39, "num_bits": 1355}, "new_bits": 0, "seconds": 0.8}}
+
+=== QHDL RETAIN ===
+{"claim": "unknown 40ccd3e1a369: 0 static Toffolis flagged on free-width sites (0 after spare-wire packing); measure-out 0, retain 0, copy 0; candidates, unverified",
+ "tier": "static",
+ "domain": "unknown netlist, static counts",
+ "evidence": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/_retain/40ccd3e1a369/retain.json",
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py retain -c 40ccd3e1a369",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5",
+ "claim_id": "8db0f7f49337",
+ "provenance": "computed",
+ "basis": "netlist scan; no per-shot means, no verifier run",
+ "facts": {"free_total": 0, "packed_total": 0, "free_by_kind": {}, "regions": 1, "flagged_sites": 0, "top_sites": []},
+ "rows": [
+  {"region": "whole", "free_total": 0, "packed": 0, "measure_out": 0, "retain": 0, "copy": 0, "blocked": 52}
+ ],
+ "rows_shown": 1,
+ "rows_total": 1}
+
+=== QHDL RECOLOUR ===
+{"claim": "40ccd3e1a369 recolours 39 -> 39 qubits (lower bound 39, optimal), gate sequence unchanged; candidate 40ccd3e1a369. Not official-verified yet (no recorded report); run verify",
+ "tier": "static",
+ "domain": "circuit structure (renaming proof); verifier tier from recorded reports for the candidate sha",
+ "evidence": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/cand/recolour/allocator_report.json",
+ "rerun": "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py recolour -c 40ccd3e1a369",
+ "tool_sha": "c66693d02dfa",
+ "circuit_sha": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5",
+ "claim_id": "a378acf1a025",
+ "provenance": "computed",
+ "basis": "lifetime allocator recolouring; qhdl_lifetime_allocator.check_equivalence: output = input under a lifetime-respecting qubit renaming (gate sequence unchanged)",
+ "facts": {"candidate": "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work/40ccd3e1a369/cand/recolour/circuit.kmb", "candidate_sha": "40ccd3e1a36977af7513e0bfcd5ddcb58b074b68d8c6431a988b818c7ff6f9f5", "wire_switches": 0, "renaming_check": "EQUIVALENT"},
+ "next": ["QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py evidence -c 40ccd3e1a369", "QHDL_WORK=/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_neon_v155_q35_tools/qhdl_work /mnt/d/tri-model-blitz/04-google-quantum-vqcc/.venv/bin/python /mnt/d/tri-model-blitz/00-alphaevolve-arena/research/sota_repos/manwithacat-tools/scripts/qhdl.py verify -c 40ccd3e1a369"]}

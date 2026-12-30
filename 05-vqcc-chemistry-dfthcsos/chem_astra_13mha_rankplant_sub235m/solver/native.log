@@ -1,0 +1,21 @@
+Compiling relation.cc
+Compiling inherited/cuts.cc
+Compiling subalgebra.cc
+Compiling pad.cc
+Compiling narrow.cc
+Compiling finish.cc
+finish.cc:2:10: fatal error: inherited/exacttail.cc: No such file or directory
+    2 | #include "inherited/exacttail.cc"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_13mha_rankplant_sub235m\solver\native.py", line 16, in <module>
+    if __name__=='__main__':compile_native(sys.argv[1:] or ['relation','cuts','subalgebra','libpad','libnarrow','libfinish'])
+                            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_13mha_rankplant_sub235m\solver\native.py", line 15, in compile_native
+    subprocess.run(cmd+[src,'-o',dest+('.dll' if dll else '.exe')],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['g++', '-std=c++20', '-O3', '-march=native', '-static', '-static-libgcc', '-static-libstdc++', '-shared', '-Wl,--export-all-symbols', 'finish.cc', '-o', 'libfinish.dll']' returned non-zero exit status 1.

@@ -1,0 +1,208 @@
+{
+  "member": "neon_scale",
+  "council": "council_01",
+  "round": 1,
+  "focus": "F-INV-12 (#65 2^-3 ride at DIV1 j=6 on key12, witnesses x=17,18,19,30,49 and collisions (4,16),(10,40),(14,56), coupled codes, and cross-check of chair FIVE row-1/3 swap for P=261119)",
+  "baseline": {
+    "name": "key12",
+    "source_zip_sha256": "ef568bc68086e8a7414d79669e55501b0e6c744f142db3d30cc4b9d3edd115c5",
+    "kmb_sha256": "a8394e92e2b78133aa2b82d186471c7ab2873d9180276655837221f8a0ea5bd4",
+    "Q": 36,
+    "expected_toffolis": 1426.0,
+    "direct_t": 1,
+    "rotations": 33,
+    "margin": 37825881,
+    "worst_x": 183,
+    "expected_score": 59941.13499727274,
+    "stage_costs": {
+      "DIV1": 321.5,
+      "FOLD_K": 12.0,
+      "FIVE": 84.25,
+      "END": 132.5,
+      "END_class": 9.5,
+      "END_settle_seven": 0.5
+    },
+    "chair_natural_x4_FOLD_K": 10.0
+  },
+  "verdict": {
+    "f_inv_12_status": "SCOPED_CLOSURE_NO_NET_WIN_OVER_CHAIR_NATURAL_X4",
+    "k9_alone_numeric_status": "FEASIBLE_FULL_DOMAIN_ZERO_MARGIN_LOSS",
+    "chair_five_swap_status": "INDEPENDENTLY_VERIFIED_BIT_EXACT_AND_FULL_PIPELINE",
+    "summary": "On frozen key12, all 3 collision witnesses (4,16),(10,40),(14,56) survive identically; among the five #65 k=8 failure witnesses, x=19 is cured by key12's j=16 direct step (ratio 0.7904), x=17 is cured by a single u0 flip (0.9936), while x=18, 30, 49 survive as exact rational LP-infeasible witnesses alongside newly surfaced x=32=4*8 (from cube3's linear_low=True). For k=9 alone, newly surfaced x=8 (1.0944 locked) is absorbed by the 33-rotation LP and x=9 by a single u0 flip, yielding 0 failures across all 3,133,452 inputs at full margin 37,825,882 ticks (exact optimal face 390291131920651/10318097) with x=4 landing naturally on D=131070, P=261121. However, neither Branch 1 (k=9 rides r[-3], min(k,7): 0 T DIV1 saving, >=10.0 T FOLD_K + exact (4,16,64) pigeonhole) nor Branch 2 (g=[k>=8] rides r[-3], k->k-2g: -3.50 T emitted DIV1, -10.0 T FOLD_K vs chair, but >=+6.5 T END 819-row classifier and >=+8..12 T {18,30,32,49} cure) yields net savings over chair's 10.0 T natural-x4 FOLD_K. Chair's FIVE row-1/3 swap (fold_maj_a <-> fold_maj_abz) is independently verified on all 447,308 unique P values and on the complete 3,133,452-input x 8-scenario emitted key12 circuit with 0 extra Toffolis and -6 Clifford ops."
+  },
+  "witness_audit_key12": {
+    "collisions_k9_g3_vs_k8_d1": [[4, 16], [10, 40], [14, 56]],
+    "k9_xor_differences_D0_xor_Dr3": [1, 2, 3, 7, 15],
+    "constant_mask_collision_free_mod4": false,
+    "k8_failures_locked_tap": [17, 18, 21, 30, 32, 36, 49],
+    "k8_failures_free_u0": [18, 30, 32, 49],
+    "k8_lp_infeasible_core": [18, 30, 32, 49],
+    "k9_failures_locked_tap": [8, 9],
+    "k9_failures_free_u0": [8],
+    "k9_lp_infeasible_core": [],
+    "witness_ratios_key12_best_u0": {
+      "4": 0.4747,
+      "8": 1.0944,
+      "9": 0.7317,
+      "16": 0.4475,
+      "17": 0.9936,
+      "18": 1.1165,
+      "19": 0.7904,
+      "21": 0.949,
+      "30": 1.1049,
+      "32": 1.1003,
+      "36": 0.715,
+      "49": 2.0573
+    },
+    "blame_attribution": {
+      "x19_cured_by": "key12 direct DIV1 j=16 (Dr3: 3995 -> 3994, ratio 1.06 -> 0.7904)",
+      "x8_x32_broken_by": "cube3 linear_low=True in FIVE (already 1.094/1.100 on cube3 and key11)",
+      "x21_degraded_by": "key12 direct DIV1 j=16 (Dr3: -37334 -> -37333, best ratio 0.37 -> 0.95, tap 1.24)",
+      "x49_cause": "exact square 7^2 (D0=131071, U6=-14340 with 9 trailing 1s above bit 2 -> dD=-7, Dr3=131064)"
+    },
+    "non_injective_lower_weights_key12": {
+      "r_m4_weight_2m4": {"k8_fails": 0, "k9_fails": 0, "D_collisions_k8_vs_k7": 21, "D_collisions_k9_vs_k7": 6},
+      "r_m5_weight_2m5": {"k8_fails": 0, "k9_fails": 0, "D_collisions_k8_vs_k7": 33, "D_collisions_k9_vs_k7": 9}
+    }
+  },
+  "exact_rational_lp_certificates": {
+    "source_file": "s09_certificates.json",
+    "x49_u0_0": {"exact_ub": "-3906900221782746215/123057366", "ub_ticks": -31748609195.67, "dual_size": 33},
+    "x49_u0_1": {"exact_ub": "-3906900221782746215/123057366", "ub_ticks": -31748609195.67, "dual_size": 33},
+    "k8_minus_49": {"exact_ub": "-90817959727747486/56238995", "ub_ticks": -1614857444.16, "dual_size": 33},
+    "k8_minus_18_49": {"exact_ub": "-5709194466169899/83280316", "ub_ticks": -68553948.16, "dual_size": 32},
+    "k8_minus_18_30_49": {"exact_ub": "-5709194466169899/83280316", "ub_ticks": -68553948.16, "dual_size": 32},
+    "k8_minus_18_32_49": {"exact_ub": "-1328371019249586/41672257", "ub_ticks": -31876627.64, "dual_size": 33},
+    "pigeonhole_x16_D131069": {"exact_ub": "-6718545947093488825/293416658", "ub_ticks": -22897629578.66, "dual_size": 32},
+    "pigeonhole_x4_D131069": {"exact_ub": "-5330702678142493343/104153165", "ub_ticks": -51181379635.87, "dual_size": 33},
+    "k9_ride_all_3133452_feasible": {
+      "exact_ub": "390291131920651/10318097",
+      "min_slack": 37825882,
+      "worst_x": 310720,
+      "failures": 0,
+      "domain": 3133452,
+      "condition": "x=9 uses u0=0 (locked key12 tap on all other x=1..3133452); x=4 at natural D=131070, P=261121, oct=0"
+    }
+  },
+  "coupled_code_architectures": {
+    "branch_1_k9_rides_r_m3_min_k_7": {
+      "div1_delta_toffolis": 0.0,
+      "fold_k_fwd_k9_and": 1.0,
+      "collision_breaker_40_56": {
+        "D0_xor_2_fails_x56": 1.0343,
+        "D0_xor_3_passes_40_56": {"x40": 0.8839, "x56": 0.5645},
+        "self_inverse_affine_mask_D2_17_v": 1037,
+        "round_trip_cost": 2.0
+      },
+      "collision_4_16_pigeonhole": "requires W10/W11 routing, q-patch, or NORM alias x=4->N=4194303 (k=8,oct=3)",
+      "k8_pre_div2_gf2_rank_with_7_carries": "33/33 (nullity 0)",
+      "best_1x_rank1_q1_surviving_negs": "55/204 (106 total rows)",
+      "fold_k_rev_min_cost_split_family": 7.0,
+      "total_fold_k_min_cost": 10.0,
+      "net_vs_chair_natural_x4": ">= 0.0 T"
+    },
+    "branch_2_g_rides_r_m3_k_minus_2g": {
+      "collisions_1_to_1023": {"D": 0, "P": 0, "post_MAIN": 0},
+      "div1_emitted_measurement": {
+        "patch": "div1_recycled_g_proto.patch",
+        "baseline_raw": 326.5,
+        "baseline_affine_rewrites": 5,
+        "baseline_net": 321.5,
+        "recycled_6wire_raw": 322.0,
+        "recycled_6wire_affine_rewrites": 4,
+        "recycled_6wire_net": 318.0,
+        "recycled_5wire_raw": 323.0,
+        "recycled_5wire_affine_rewrites": 4,
+        "recycled_5wire_net": 319.0,
+        "net_saving": -3.5,
+        "k_sim_restore_mismatches": 0
+      },
+      "fold_k_cost": 0.0,
+      "upstream_saving_vs_key12": -15.5,
+      "upstream_saving_vs_chair": -13.5,
+      "end_classifier_1023": {
+        "a1_204_rows_3affine_exact": [1172345166, 1386628427, 63823710],
+        "a1_cost_approx": 3.0,
+        "a0_819_rows_rank": "31/31 (nullity 0)",
+        "a0_rank1_filter_negs_1_2_3_stages": [335, 132, 49],
+        "end_class_lower_estimate": 16.5,
+        "end_delta_vs_key12": ">= +6.5 T"
+      },
+      "cure_18_30_32_49": {
+        "u6_trailing_1s_above_bit2": {"18": 2, "30": 2, "32": 4, "49": 9},
+        "j6_xor_masks_fixing_ge3_of_5": 0,
+        "post_div1_dontcare_must0": {"D_xor_3": 192, "D_xor_6": 475},
+        "estimated_cure_cost": ">= 8..12 T"
+      },
+      "net_vs_chair_natural_x4": ">= +1.0 to +5.0 T (loss)"
+    }
+  },
+  "chair_five_row1_row3_swap_verification": {
+    "patch": "five_row1_row3_swap.patch",
+    "patch_sha256": "bd370139bd257eefb3d95f6a0b7f310e9aeb49cadd9e480a206f2859e0a5c2a1",
+    "bit_exact_P_check": {
+      "unique_P_tested": 447308,
+      "includes_P_261119": true,
+      "orig_overflows": [[261119, 0, 1, 193, 256]],
+      "orig_val_mismatches": 1,
+      "swapped_overflows": [],
+      "swapped_val_mismatches": 0
+    },
+    "full_emitted_key12_checks": {
+      "kmx_sha256": "954923e9b2c2cfab78816ec0f7804abef5f4c77d001cdf42ac1b752719e9af67",
+      "kmb_sha256": "d742632538072f49361215e9f9ab3424968698f05536179513f85e6846303cd8",
+      "operations": 22095,
+      "operations_delta_vs_key12": -6,
+      "expected_toffolis": 1426.0,
+      "five_stage_toffolis": 84.25,
+      "direct_t": 1,
+      "rotations": 33,
+      "margin": 37825881,
+      "worst_x": 183,
+      "analytical_score": 59941.13499727274,
+      "affine_rewrites_verified": 6,
+      "domain_rows_verified": 3133452,
+      "domain_mask_mismatches": 0,
+      "domain_phase_mismatches": 0,
+      "branches_scenarios_verified": 8,
+      "branches_measurements": 1226,
+      "branches_residual_signs": 0,
+      "input_restored": true,
+      "scratch_clean": true
+    }
+  },
+  "front_end_norm_aliases_key12": {
+    "x4": {"k_new": 8, "oct": 3, "N": 4194303, "ratio_D0_xor_1": 0.251, "ratio_Dr3": 0.3764},
+    "x18": {"k_new": 7, "oct": 1, "N": 1336925, "ratio_D0": 0.6224},
+    "x30": {"k_new": 6, "oct": 1, "N": 1235675, "ratio_D0": 0.495},
+    "x32": {"k_new": 6, "oct": 1, "N": 1527887, "ratio_D0": 0.2965, "note": "matches SMALL_N[1]"},
+    "x49": {"k_new": 5, "oct": 1, "N": 3211265, "ratio_D0": 0.2864}
+  },
+  "unresolved_interfaces_for_adversarial_review": [
+    "Branch 1 k=8 pre-DIV2 classifier (51 pos / 204 neg on 32 bits D+v+c2..c8): whether an exhaustive non-split 4-product Boolean circuit beats 7.0 T (e + 5.0 T).",
+    "Branch 2 END a=0 classifier (51 pos / 768 neg on 30 bits): whether a non-cascaded low-rank circuit beats 11.5 T without degree-4 HMR repayment.",
+    "Actual 0-T idle.py tap adjustment flipping u0(9) while preserving the 34-witness key12 margin for Branch 1.",
+    "Joint interface with Astra's Round 1 NORM output encoding (if k representation or SMALL_N changes in Round 2)."
+  ],
+  "deliverables_sha256": {
+    "five_row1_row3_swap.patch": "bd370139bd257eefb3d95f6a0b7f310e9aeb49cadd9e480a206f2859e0a5c2a1",
+    "div1_recycled_g_proto.patch": "68e6f4bf2ddcd4609b1b57e1936b480f601bed8e73a2c0ea631b4694e200d172",
+    "s09_certificates.json": "be17a9f2bb2558d9b794d209d5d04c68181c90dcdfb7b52f1428a364159457d7",
+    "s10_results.json": "252efbb068f47fd3cec2270414c5fcff618963d278f3da975825dfcd14dd5b53",
+    "receipts/five_swap_affine_proof.json": "0640295c819cb8e6d62823cab70a14417be3201f55d0d8b5c0f0fc71a716d0ab",
+    "receipts/five_swap_build.json": "fafc33e0ea0c7ba9f053633d23dfd38d0259ffff0dfb7f0148f4378bd22c976e",
+    "receipts/five_swap_cost_proof.json": "2aaf41aa618e2f68ca0b3334a5a22e18fabf89da963ec9621e164a17984c492e",
+    "receipts/five_swap_domain.json": "74b3235f64694268d6c8c23a028c466e0d31f65f6525439d1588dea9b172adec",
+    "receipts/five_swap_measurement_proof.json": "d4532a7f26a0857f7c70b8e9cec0402ac37fa43af7f7e9f65247449d4dd58024",
+    "receipts/five_swap_stages.json": "4b6fb88a92f78239405b457621819ece4dabc8d4bd75c188e6fdf5c0d5cd0f23"
+  },
+  "resource_compliance": {
+    "cuda_visible_devices": "",
+    "threads": 1,
+    "windows_guard_imported_before_numpy": true,
+    "rss_cap_bytes": 444596224,
+    "official_salt_runs": 0,
+    "retained_kmb_kmx_count": 0,
+    "writes_outside_neon_scale": 0
+  }
+}

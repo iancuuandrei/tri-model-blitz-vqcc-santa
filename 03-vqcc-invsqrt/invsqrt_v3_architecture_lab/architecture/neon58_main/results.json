@@ -1,0 +1,166 @@
+{
+  "lane": "neon58_main",
+  "date": "2026-12-29",
+  "control": {
+    "path": "architecture/chair/fusion36",
+    "kmb_sha256": "117e7a3cf778656e5daae008d2d74ba8dad7240b1767e4f47cc52e5254efbbf2",
+    "peak_qubits": 36,
+    "expected_toffolis": 1422.0,
+    "rotation_equivalents": 238.634442596504,
+    "direct_t": 1,
+    "phase_charge": 238.884442596504,
+    "expected_score": 59791.83993347414,
+    "main_stages": {
+      "BM_HEAD": {"forward": 47.0, "reverse": 55.25, "total": 102.25},
+      "BM": {"forward": 104.0, "reverse": 133.25, "total": 237.25},
+      "BM_TAIL": {"forward": 35.0, "reverse": 40.75, "total": 75.75},
+      "MAIN_total": {"forward": 186.0, "reverse": 229.25, "total": 415.25}
+    },
+    "target_below_58000_net_toffolis_needed_q36": 49.77333148539278
+  },
+  "implemented_candidate": {
+    "description": "Drop-in 4th clean carry line via HMR retirement of reg[22] (q26=~w21) in endpoint.py, C=4 across BM_TAIL (7 rows) and BM reverse rows t=0..11 (12 rows), and exact 5-leaf rank-1 restoration + HMR sign repayment before row t=12 via borrow_w21.py.",
+    "changed_files_relative_to_fusion36": [
+      "borrow_w21.py",
+      "bm.py",
+      "endpoint.py"
+    ],
+    "patch_file": "architecture/neon58_main/fusion36_borrow_w21.patch",
+    "kmb_path": "architecture/neon58_main/output/invsqrt.kmb",
+    "kmb_bytes": 198604,
+    "kmb_sha256": "e8f7ace41d676b390858c01bd38976d99e66a1b7d38c34a49684c0f3111e74d3",
+    "kmx_sha256": "02136c252dc9d07995e8a21bfaa98c83b034880d85a8ed64f1c4dd12170c196b",
+    "operations": 21743,
+    "peak_qubits": 36,
+    "expected_toffolis": 1428.75,
+    "static_products": 1544,
+    "products_by_probability": {"1": 1350, "1/2": 126, "1/4": 58, "1/8": 10},
+    "products_by_kind": {"CCX": 1319.75, "CSWAP": 83.0, "CCZ": 26.0},
+    "measurements": 1222,
+    "rotation_equivalents": 238.634442596504,
+    "direct_t": 1,
+    "phase_charge": 238.884442596504,
+    "expected_score": 60034.83993347414,
+    "delta_expected_toffolis_vs_fusion36": 6.75,
+    "delta_score_vs_fusion36": 243.0,
+    "main_accounting": {
+      "BM_TAIL_rev_before": 40.75,
+      "BM_TAIL_rev_after": 38.5,
+      "BM_TAIL_rev_delta": -2.25,
+      "BM_t0_to_t11_rev_before": 123.0,
+      "BM_t0_to_t11_rev_after": 114.0,
+      "BM_t0_to_t11_rev_delta": -9.0,
+      "BM_t12_rev_unchanged": 10.25,
+      "gross_arithmetic_saved": 11.25,
+      "borrow_hmr_cost": 0.0,
+      "borrow_sign_repay_cost": 0.0,
+      "restore_w21_cost": 18.0,
+      "restore_w21_breakdown": {
+        "Q10_masked_by_v6_xor_v5": 2.0,
+        "shared_s00_and": 1.0,
+        "Q01_xor_Q10_masked_by_s01": 3.0,
+        "Q11_masked_by_s11": 3.0,
+        "O000_masked_by_s00_and_not_v4_hmr_candc": 4.5,
+        "O001_masked_by_s00_and_v4_hmr_candc": 4.5
+      },
+      "BM_HEAD_rev_unchanged": 55.25,
+      "MAIN_total_after": 422.0,
+      "net_main_delta": 6.75
+    },
+    "verification": {
+      "borrow_w21_isolated_unit_test": "PASS (191 care states x 4 HMR modes, 0 sign, clean ancillas, 18.0 T)",
+      "build_sample_25k": "PASS (0 qubit diff, 0 scratch, 0 phase mismatches)",
+      "verify_logic": "PASS (22853 prefix bins, 523267 lift words, 255 scale rows)",
+      "edges": "PASS (x=1,2,3)",
+      "domain_full_3133452": {
+        "status": "PASS",
+        "rows": 3133452,
+        "qubits": 36,
+        "mask_mismatches": 0,
+        "phase_mismatches": 0,
+        "margin_ticks": 38669880,
+        "worst_margin_x": 346169,
+        "max_ratio": 0.9990484566886889,
+        "input_restored": true,
+        "scratch_clean": true,
+        "seconds": 16.02
+      },
+      "audit_cost_exact_rational": {
+        "status": "PASS",
+        "expected": 1428.75,
+        "analytical_score": 60034.83993347414
+      },
+      "proof_rewrites_full_3133452": {
+        "status": "PASS",
+        "verified_affine_equalities": 6,
+        "quadratic_products_saved": 0
+      },
+      "branches_full_3133452_8_scenarios": {
+        "status": "PASS",
+        "rows": 3133452,
+        "scenarios": 8,
+        "measurements": 1222,
+        "residual_signs": 0,
+        "input_restored": true,
+        "scratch_clean": true,
+        "seconds": 41.63
+      },
+      "official_verifier_or_wsl_vqk": "NOT_RUN (left to orchestrator per instructions)"
+    }
+  },
+  "proved_bounds_and_refutations": {
+    "adaptive_carry_dp_optimal_single_adder": {
+      "script": "architecture/neon58_main/exp/opt_carry_dp.py",
+      "L3": {"C3": 4.0, "C4": 4.0, "C5": 4.0},
+      "L4": {"C3": 5.5, "C4": 5.0, "C5": 5.0},
+      "L5": {"C3": 7.0, "C4": 6.5, "C5": 6.0},
+      "L6": {"C3": 8.5, "C4": 8.0, "C5": 7.5},
+      "L7": {"C3": 10.25, "C4": 9.5, "C5": 9.0}
+    },
+    "one_borrowed_qubit_vs_public_main_claim": {
+      "fusion36_main": 415.25,
+      "public_2f35_main": 396.96875,
+      "gap": 18.28125,
+      "max_gross_saving_16_adders_BM_TAIL_plus_BM_t0_11": 11.25,
+      "max_gross_saving_17_adders_BM_TAIL_plus_BM_t0_12": 12.0,
+      "max_gross_saving_all_21_main_adders": 14.25,
+      "min_unexplained_gap_even_with_0T_borrow_all_21_adders": 4.03125,
+      "min_unexplained_gap_with_4T_q26_restore_lower_bound": 11.03125,
+      "public_gap_exact_decomposition": {
+        "forward_main": 1.0,
+        "reverse_BM_t0_to_t11_C3_to_C4": 9.0,
+        "reverse_BM_TAIL_C3_to_C4": 2.25,
+        "reverse_BM_TAIL_narrower_arithmetic": 2.0,
+        "reverse_BM_t12_plus_BM_HEAD_prefix_and_zero_restore_tax": 4.03125
+      },
+      "verdict": "REFUTED: One borrowed qubit cannot explain public MAIN 396.96875 vs our 415.25."
+    },
+    "dirty_carry_analysis": {
+      "untouched_dirty_wires_per_BM_row": 15,
+      "untouched_across_all_21_main_adders": [22, 23, 25],
+      "L7_C3_clean_checkpoint": 10.25,
+      "L7_C3_plus_1_cuccaro_source_carry": 10.5,
+      "L7_C3_plus_2_cuccaro_source_carries": 11.0,
+      "verdict": "NEGATIVE: Dirty/source carries pay +1.0 T/bit vs +0.50..0.75 T/bit for C=3 clean checkpointing."
+    },
+    "reduced_adjoint_23bit_vs_22bit": {
+      "uniqueness_threshold": "d*2^12 >= 257*4096 = 1052672 > 2^20 = 1048576 => s12 (w21) unique from (v, s11) with 0 conflicts (191 keys); d*2^11 = 526336 < 2^20 => s11 (w20) has 21 conflicts from (v, s10).",
+      "existing_23bit_flip_care_sizes": {"w22": 95, "t13": 56, "t14": 54, "t15": 54, "t16": 32},
+      "existing_23bit_flip_cost": 23.0,
+      "new_22bit_gross_adder_saving": 19.75,
+      "new_22bit_flip_care_sizes": {"w21": 191, "t12": 114, "t13": 111, "t14": 109, "t15": 109, "t16": 107},
+      "new_22bit_obstructions": [
+        "s12 at t=12->13 exit has 9 conflicts from (v, R[12]>>21, R[12]>>20), blocking free unframing of reg[12]",
+        "idle.TAPS wire 22 tapped in post13 (9 conflicts), post16 (min_deg=6), init (min_deg=2)",
+        "c.join_sign owes cz(pivot, reg[22])",
+        "Every flip care set doubles (32..56 -> 107..114, 95 -> 191), exceeding the 19.75 T adder saving"
+      ],
+      "verdict": "NEGATIVE net vs existing 23-bit reduced adjoint."
+    },
+    "below_58000_ceiling_check": {
+      "total_main_reverse_excess_over_forward": 43.25,
+      "needed_net_toffolis_q36_for_58000": 49.77333148539278,
+      "verdict": "Even eliminating 100% of MAIN reverse excess over forward (43.25 T) cannot clear <58,000 at Q36."
+    }
+  }
+}

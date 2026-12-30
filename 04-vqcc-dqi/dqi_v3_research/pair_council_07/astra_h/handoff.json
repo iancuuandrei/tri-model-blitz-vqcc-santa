@@ -1,0 +1,101 @@
+{
+  "SPDX_License_Identifier": "Apache-2.0",
+  "track": "astra_h",
+  "status": "VERIFIED",
+  "scope": "Circuitul H local, atât către portul direct pentru turn din R6, cât și către portul cu momente mici.",
+  "input": "840 bits, GF(4096) 0x1053, S[0..69] in sequence",
+  "output": "840 bits for tower input N[0..34],D[0..34], ascending powers after reversing first 35 words by static wiring, monic X^35 implicit",
+  "identity": "r is the sum of degrees of started blocks. C=p^2 g/f, p=f(0), w=p g(0). Pivot iff 2r<=t and w!=0. At pivot C'=(w^2/C+w)/z and r'=t+1-r, otherwise C'=(C+w)/z and r'=r. Each degree-h block is packed as (w,q1),(0,q2),...,(0,qh).",
+  "needs": [
+    "70 moment words",
+    "36 clean qubits, reusable",
+    "no external pivot history, no roots or prefix cuts"
+  ],
+  "provides": [
+    "reversible H with all controls",
+    "optional S[0..34],D port",
+    "common projective junction B on 858 bits, with 18 additional bits available"
+  ],
+  "T_forward": 780350,
+  "T_inverse": 780350,
+  "peak_Q": 876,
+  "port_lowD": {
+    "output": "S[0..34],D[0..34]",
+    "T_forward": 786524,
+    "T_inverse": 786524,
+    "peak_Q": 876,
+    "includes_adapter_per_direction": 6174
+  },
+  "assumptions": [
+    "Bounded-distance public VQCC inputs, at most 35 distinct real nonzero positions with nonzero g, padding (0,0)",
+    "Free invertible binary linear basis changes and Clifford HMR sign corrections. CCX, CCZ, CSWAP cost one each."
+  ],
+  "evidence": {
+    "receipt": "receipt.json",
+    "weighted": 102400,
+    "directed_shared": 40,
+    "directed_extra": 217,
+    "scope": "Binary planes with grouped Clifford linear maps. Every live temporary and independent HMR sign checked. No full-tower simulation.",
+    "receipt_sha256": "35a7ce1b5bd3619b5511c02275aec5c99fb7958365450458cb67a08a57fb0d3f",
+    "shared_sha256": {
+      "pair_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+      "initial_sha256": "13bb8968e8252b5ce08e2edc276bed7853776a029440711b54363017c961e75d",
+      "numerator_sha256": "d6af49f39e7742bd2b0dfd384973054fdc76f2e2da0dd02797ccf17da3c4d938",
+      "locator_sha256": "85978249d06d3c2ab72f16928ca92e6385a5a54aa4e5e8187592c599ee447715"
+    },
+    "total": 102657,
+    "value_errors": 0,
+    "restoration_errors": 0,
+    "phase_errors": 0,
+    "dirty_output_ancillas": 0,
+    "HMR_each_direction": 57008,
+    "HMR_coefficients_all_both_directions": 11704540512,
+    "peak_RSS_bytes": 157765632,
+    "CCX_each_direction": 721166,
+    "CSWAP_each_direction": 59184
+  },
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "field.py",
+    "gates.py",
+    "program.py",
+    "receipt.json"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../../pair_council_02/chair/retain.py",
+    "../../pair_council_02/chair/check.py",
+    "../../pair_council_03/chair/dual.py",
+    "../../pair_council_05/astra_link/MATH.md",
+    "../../pair_council_05/astra_link/bridge.py",
+    "../../pair_council_05/receipts/linked_H.json",
+    "../../pair_council_05/gemini_hankel/check.py",
+    "../../pair_council_06/RESULTS.md",
+    "../../pair_council_06/synthesis/SYNTHESIS.md",
+    "../../pair_council_06/chair/TAIL.md",
+    "../../pair_council_06/chair/OBSTRUCTION.md"
+  ],
+  "unresolved": [
+    "The tower transformations after the normalized pair (N,D) are not implemented here",
+    "No competitive circuit within the prescribed budget"
+  ],
+  "score": null,
+  "full_T": null,
+  "full_Q": null,
+  "build": false,
+  "PROJECTED": {
+    "historical_R5_ND_per_direction": 3215440,
+    "historical_R5_lowD_per_direction": 3221614,
+    "same_interface_ND_difference_per_direction": 2435090,
+    "same_interface_ND_factor": 4.12051002755174,
+    "H_and_transfers_limit_strict": 251855.432078,
+    "ND_H_alone_both": 1560700,
+    "full_T": null,
+    "full_Q": null,
+    "score": null,
+    "build": false
+  },
+  "access_note": "Initial read-only Codex memory registry lookup outside project tree before reading BRIEF. No memory data used for research. All writes in astra_h."
+}

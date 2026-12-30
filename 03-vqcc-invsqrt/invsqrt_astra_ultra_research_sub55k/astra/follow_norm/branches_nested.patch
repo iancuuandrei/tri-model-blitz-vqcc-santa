@@ -1,0 +1,80 @@
+--- a/branches.py
++++ b/branches.py
+@@ -155,8 +155,18 @@
+         partial=any(uses[p][-1]>=end for p in parents)
+         if partial:
+             assert len(parents)==1 and not any(op.code==B.C_BST0 for op in ops[begin:end])
+-        assert all(p in pending and created[p]<begin for p in parents)
+-        local={o.bit for o in ops[begin:end] if o.code==B.C_HMR}
++        # NORM can first measure a control within a merged repair interval.
++        # Enumerate it too. Inject its outcome at the actual HMR, including
++        # its intrinsic sign, without treating it as an earlier sign debt.
++        draw_order=[o.bit for o in ops[begin:end] if o.code==B.C_HMR]
++        born=set(draw_order) & set(parents)
++        assert not born or not partial
++        assert all(begin<=created[p]<end for p in born)
++        assert all(p in pending and created[p]<begin for p in parents if p not in born)
++        local=set(draw_order)-born
++        if born:
++            stats['nested_controls']+=len(born)
++            stats['nested_assignments']+=1<<len(parents)
+         assert not local & repairs
+         assert all(not uses[k] or max(uses[k])<end for k in local)
+         for mask in range(1<<len(parents)):
+@@ -164,7 +174,14 @@
+             s.q=sim.q.copy()
+             s.bits={}
+             expected=np.zeros_like(s.sign)
++            assigned={par:(mask>>i)&1 for i,par in enumerate(parents)}
++            if born:
++                # The engine actually measures each selected bit at its site.
++                # Phase-only local outcomes stay symbolic via inner below.
++                draws=iter(draw_order)
++                s._outcome=lambda: s.valid.copy() if assigned.get(next(draws),0) else np.zeros_like(s.valid)
+             for i,par in enumerate(parents):
++                if par in born:continue
+                 yes=mask>>i&1
+                 s.bits[par]=s.valid.copy() if yes else np.zeros_like(s.valid)
+                 if yes:expected^=pending[par]
+@@ -175,6 +192,9 @@
+                 o=ops[i]
+                 if o.code==B.C_HMR:
+                     assert not z.stack and o.cond<0
++                    if o.bit in born:
++                        assert i==created[o.bit] and o.bit not in z.bits
++                        return
+                     inner[o.bit]=z.q[o.q[0]].copy()
+                     settle(inner,i,o.bit)
+                 elif o.code in phase:
+@@ -184,6 +204,9 @@
+                         if z.act is not None:vec=vec & z.act
+                         inner[o.cond]^=vec
+                         settle(inner,i,o.cond)
++                    elif o.cond<0:
++                        # Its PUSH mask participates in the enumerated sign.
++                        assert z.stack and z.act is not None
+                     else:
+                         assert o.cond in parents
+                 elif o.code==B.C_PUSH:
+@@ -196,6 +219,7 @@
+                     assert o.code in data and (o.cond<0 or o.cond in parents)
+             s.run(stop=end,snaps=list(range(begin,end)),on_snap=inspect)
+             assert not s.stack and not inner
++            if born:assert next(draws,None) is None
+             if mask==0:disabled=s.q
+             else:assert np.array_equal(s.q,disabled),(begin,end,mask)
+             if partial and mask==1:
+@@ -204,10 +228,11 @@
+             else:
+                 assert np.array_equal(expected,s.sign),(begin,end,mask,int(np.bitwise_count(expected^s.sign).sum()))
+         if not partial:
+-            for par in parents:del pending[par]
++            for par in parents:
++                if par not in born:del pending[par]
+         sim.q=disabled
+         sim.pos=end
+-        stats["local_measurements"]+=len(local)
++        stats["local_measurements"]+=len(local)+len(born)
+         stats["conditional_intervals"]+=1
+         stats["assignments_checked"]+=1<<len(parents)
+         stats["largest_group"]=max(stats["largest_group"],len(parents))

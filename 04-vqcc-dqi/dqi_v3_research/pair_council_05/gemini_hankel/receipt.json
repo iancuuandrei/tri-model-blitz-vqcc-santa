@@ -1,0 +1,430 @@
+{
+  "VERIFIED": {
+    "scope": "Gate-level literal bit-plane verification for T_Tel (S_0..34,D)<->(Omega_0..34,D) at Q=840 on 102,480 cases; algebraic/bijective verification of fused O(N^2) Non-Normal Discrete Toda, Pal-Kailath block-LDL^T, Double-Ended Mirror-Divstep, w_k^2 singular-minor census, and Boolean degree-12 certificate (420/420). No official verifier or KMB.",
+    "cohort_pair_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "suite1_tellegen_gate": {
+      "cases_verified": 102480,
+      "weighted_cases": 102400,
+      "official_directed": 40,
+      "adversarial_edge": 40,
+      "dp_optimal_mul12": 147,
+      "naive_mul12": 595,
+      "savings_T_per_dir": 18816,
+      "forward": {
+        "CX": 1926754,
+        "CCX": 6174,
+        "HMR": 0,
+        "T": 6174,
+        "Q": 840,
+        "ancilla": 0
+      },
+      "inverse": {
+        "CX": 1926754,
+        "CCX": 6174,
+        "HMR": 0,
+        "T": 6174,
+        "Q": 840,
+        "ancilla": 0
+      },
+      "value_and_restoration_errors": 0,
+      "unpaid_HMR": 0
+    },
+    "suite2_3_charts": {
+      "non_promise_bijection_cases": 150,
+      "edge_cases_end_to_end": 40,
+      "weighted_cases_end_to_end": 1000,
+      "pal_kailath_block_ldl_verified": 60,
+      "mirror_pairs_fixed": 1190,
+      "max_jump_in_weighted_sample": 2,
+      "toda_S2P_weighted_mul_min_mean_max": [
+        7397,
+        8114.64,
+        8195
+      ],
+      "toda_S2P_weighted_inv_min_mean_max": [
+        3310,
+        3636.38,
+        3675
+      ],
+      "mirror_DN2A_weighted_mul_min_mean_max": [
+        1080,
+        1180.2,
+        1190
+      ],
+      "mirror_DN2A_weighted_inv_min_mean_max": [
+        24,
+        32.46,
+        35
+      ],
+      "edge_highlights": {
+        "Lagrange_k=0": {
+          "jumps": [],
+          "toda_S2P": {
+            "mul": 0,
+            "inv": 0
+          },
+          "toda_P2S": {
+            "mul": 0,
+            "inv": 0
+          },
+          "mirror_DN2A": {
+            "mirror_pairs": 1190,
+            "active_muls": 0,
+            "invs": 0,
+            "swaps": 0
+          },
+          "mirror_A2DN": {
+            "mirror_pairs": 1190,
+            "active_muls": 0,
+            "invs": 0
+          }
+        },
+        "Lagrange_k=17": {
+          "jumps": [
+            17
+          ],
+          "toda_S2P": {
+            "mul": 4851,
+            "inv": 2263
+          },
+          "toda_P2S": {
+            "mul": 4324,
+            "inv": 2263
+          },
+          "mirror_DN2A": {
+            "mirror_pairs": 1190,
+            "active_muls": 324,
+            "invs": 1,
+            "swaps": 1
+          },
+          "mirror_A2DN": {
+            "mirror_pairs": 1190,
+            "active_muls": 324,
+            "invs": 0
+          }
+        },
+        "Lagrange_k=34": {
+          "jumps": [
+            34
+          ],
+          "toda_S2P": {
+            "mul": 3861,
+            "inv": 1939
+          },
+          "toda_P2S": {
+            "mul": 3824,
+            "inv": 1939
+          },
+          "mirror_DN2A": {
+            "mirror_pairs": 1190,
+            "active_muls": 35,
+            "invs": 1,
+            "swaps": 1
+          },
+          "mirror_A2DN": {
+            "mirror_pairs": 1190,
+            "active_muls": 35,
+            "invs": 0
+          }
+        },
+        "Lagrange_k=35": {
+          "jumps": [
+            35
+          ],
+          "toda_S2P": {
+            "mul": 3644,
+            "inv": 1839
+          },
+          "toda_P2S": {
+            "mul": 3610,
+            "inv": 1839
+          },
+          "mirror_DN2A": {
+            "mirror_pairs": 1190,
+            "active_muls": 0,
+            "invs": 1,
+            "swaps": 1
+          },
+          "mirror_A2DN": {
+            "mirror_pairs": 1190,
+            "active_muls": 0,
+            "invs": 0
+          }
+        },
+        "Witness_R_k=35": {
+          "jumps": [
+            1,
+            34
+          ],
+          "toda_S2P": {
+            "mul": 3466,
+            "inv": 1737
+          },
+          "toda_P2S": {
+            "mul": 3433,
+            "inv": 1737
+          },
+          "mirror_DN2A": {
+            "mirror_pairs": 1190,
+            "active_muls": 34,
+            "invs": 2,
+            "swaps": 2
+          },
+          "mirror_A2DN": {
+            "mirror_pairs": 1190,
+            "active_muls": 34,
+            "invs": 0
+          }
+        },
+        "AllHigh_Lagrange_k=35": {
+          "jumps": [
+            35
+          ],
+          "toda_S2P": {
+            "mul": 2370,
+            "inv": 1187
+          },
+          "toda_P2S": {
+            "mul": 2270,
+            "inv": 1187
+          },
+          "mirror_DN2A": {
+            "mirror_pairs": 1190,
+            "active_muls": 0,
+            "invs": 1,
+            "swaps": 1
+          },
+          "mirror_A2DN": {
+            "mirror_pairs": 1190,
+            "active_muls": 0,
+            "invs": 0
+          }
+        },
+        "Adjacent_k=35": {
+          "jumps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "toda_S2P": {
+            "mul": 8192,
+            "inv": 3674
+          },
+          "toda_P2S": {
+            "mul": 7001,
+            "inv": 3674
+          },
+          "mirror_DN2A": {
+            "mirror_pairs": 1190,
+            "active_muls": 1190,
+            "invs": 35,
+            "swaps": 35
+          },
+          "mirror_A2DN": {
+            "mirror_pairs": 1190,
+            "active_muls": 1190,
+            "invs": 0
+          }
+        },
+        "Mix_NullMinors_k=35": {
+          "jumps": [
+            1,
+            1,
+            29,
+            1,
+            1,
+            1,
+            1
+          ],
+          "toda_S2P": {
+            "mul": 5201,
+            "inv": 2346
+          },
+          "toda_P2S": {
+            "mul": 5063,
+            "inv": 2346
+          },
+          "mirror_DN2A": {
+            "mirror_pairs": 1190,
+            "active_muls": 266,
+            "invs": 7,
+            "swaps": 7
+          },
+          "mirror_A2DN": {
+            "mirror_pairs": 1190,
+            "active_muls": 266,
+            "invs": 0
+          }
+        }
+      },
+      "delta_2to1_collision_witness": {
+        "jump_d1_2": [
+          {
+            "t": 0,
+            "delta_in": 1,
+            "alpha": 0,
+            "sw": false,
+            "delta_out": 2
+          },
+          {
+            "t": 1,
+            "delta_in": 2,
+            "alpha": 1,
+            "sw": true,
+            "delta_out": -1
+          },
+          {
+            "t": 2,
+            "delta_in": -1,
+            "alpha": 3,
+            "sw": false,
+            "delta_out": 0
+          },
+          {
+            "t": 3,
+            "delta_in": 0,
+            "alpha": 2,
+            "sw": false,
+            "delta_out": 1
+          }
+        ],
+        "normal_k2": [
+          {
+            "t": 0,
+            "delta_in": 1,
+            "alpha": 3,
+            "sw": true,
+            "delta_out": 0
+          },
+          {
+            "t": 1,
+            "delta_in": 0,
+            "alpha": 3,
+            "sw": false,
+            "delta_out": 1
+          },
+          {
+            "t": 2,
+            "delta_in": 1,
+            "alpha": 2,
+            "sw": true,
+            "delta_out": 0
+          },
+          {
+            "t": 3,
+            "delta_in": 0,
+            "alpha": 0,
+            "sw": false,
+            "delta_out": 1
+          }
+        ]
+      },
+      "errors": 0
+    },
+    "suite4_singular_minor_census": {
+      "weighted_n": 102400,
+      "k_le_33": 90193,
+      "k_eq_34": 9351,
+      "k_eq_35": 2856,
+      "k35_null_leading_principal_minor": 20,
+      "k35_qd_triangle_breakdown": 747,
+      "k35_qd_breakdown_pct": 26.155,
+      "total_qd_breakdown": 100291,
+      "total_qd_breakdown_pct": 97.9404,
+      "top_qd_fail_reasons_k35": {
+        "S_m_zero": 55,
+        "e_3_zero": 48,
+        "e_2_zero": 48,
+        "e_4_zero": 44,
+        "e_1_zero": 41,
+        "e_5_zero": 38,
+        "e_12_zero": 36,
+        "e_6_zero": 35,
+        "e_8_zero": 32,
+        "e_7_zero": 31
+      },
+      "example_nonnormal_k35": {
+        "cohort_idx": 4301,
+        "first_null_leading_minor": 27,
+        "qd_fail": "e_26_zero"
+      }
+    },
+    "suite5_degree12_obstruction": {
+      "full_rank_mod_deg11": 420,
+      "total_locator_bits": 420,
+      "witness_lines_sampled": 423,
+      "exhaustive_4096_lines_verified": 3,
+      "basis_sha256": "5d6668edab838a162e6125d90ba193ec4499d3ff6c6e5e9a2cedc5256c9c487c"
+    },
+    "peak_RSS_bytes": 160116736,
+    "time_s": 199.945
+  },
+  "PROJECTED": {
+    "R0": 1.1912604648115832,
+    "partial_verified_T_Q876": {
+      "SP": 184614,
+      "AB": 182794
+    },
+    "global_Q_max_for_sub290B_even_at_zero_H_and_selectors": {
+      "SP": 1148,
+      "AB": 1154
+    },
+    "remaining_T_budget_Q876": {
+      "SP": 132622.432078,
+      "AB": 134442.432078
+    },
+    "remaining_T_budget_Q889": {
+      "SP": 123412.263129,
+      "AB": 125232.263129
+    },
+    "space_width_exclusion_2state_methods_Q": {
+      "BM_or_RiBM_or_EEA_or_PMBasis_min_Q": 1680,
+      "HalfGCD_or_BostanJeannerodSchost_min_Q": 1704,
+      "deficit_T_at_Q1680_SP": -98361.3
+    },
+    "oblivious_70word_floors_T": {
+      "T_Tel_verified_gate_both_ways": 12348,
+      "Mirror_Divstep_oblivious_est_one_way": 105210,
+      "Mirror_Divstep_oblivious_est_both_ways": 210420,
+      "Normal_qd_Toda_S_to_A69_floor_one_way": 197283,
+      "Full_70word_H_plus_Hinv_lower_bound_est": 617334
+    },
+    "verdict": "CONSTRUCTIVE_BRIDGE_VERIFIED_PLUS_OBSTRUCTION_FOR_FULL_H_UNDER_290B",
+    "build_allowed": false
+  },
+  "CERTIFIED": {
+    "official_archive_only": "#76 (Q=889, 306.231705418B, 0 errors on 307,200 official tests). Not re-run here."
+  }
+}

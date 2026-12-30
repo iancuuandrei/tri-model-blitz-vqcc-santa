@@ -1,0 +1,41 @@
+{
+  "discovery_id": "D-CHEM-0012",
+  "title": "Continuous Shape Frontier: 9/127/48 (17.57 mHa) & 11/127/35-36 (15.43 mHa) (#88 + C1 Pista B)",
+  "source_run": "Astra #88 + Council 1 astra_b28_smallr",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "9/127/48 (A=1,219, H16=77) and 11/127/35-36 (T_nl=6,245-6,341) exist below 20 mHa continuously and expand CCX budgets.",
+  "mechanism": "4 PSD sweeps on CPU dropped 9/127/48 from 19.33 -> 17.570 mHa continuously; 11/127/36 sits at 15.430 mHa.",
+  "component": "shape",
+  "requires": [
+    "extra_quant_reduction_for_R9"
+  ],
+  "provides": [
+    "shape_9_127_48_H16_77",
+    "shape_11_127_36_bridge"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "R_must_be_ge_11",
+    "C_must_be_ge_37"
+  ],
+  "resource_delta": {
+    "H16_9_127_48": 77,
+    "Tnl_11_127_35": 6245,
+    "ccx_budget_243M_11_35": 3288
+  },
+  "assumptions": [
+    "9/127/48 needs GPU continuous training to reach e_c <= 13 mHa"
+  ],
+  "evidence": [
+    "Verified continuous upper bounds in #88 (276,821 shapes audited) and Council 1 astra_b28_smallr (9/127/48 = 17.570 mHa)"
+  ],
+  "counterexamples": [
+    "Naive R=3..8 cold Nystrom init stayed at 1,085-1,192 mHa (short CPU init insufficient); 10/127/43 missed in #83 at 22.39 mHa"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/astra_b28_smallr/check.py",
+  "reproduction_command": "python -I -B ../guard.py check.py (in council_01/astra_b28_smallr)",
+  "unresolved_questions": [
+    "True GPU continuous floor e_c of 9/127/48 and 11/127/36"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "discovery_id": "D-CHEM-0014",
+  "title": "Modular Arithmetic Residual Involution z -> s - z mod 128 — CLOSED Frozen (24/24 FAIL, 256-481 CCX) (C1 Pista C)",
+  "source_run": "Council 1 astra_compiler (COMPLETED)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Replacing GF(2) XOR differences with modular integer involution z -> ~z + (B+1) + r = (x+y) - z mod 128 eliminates 63->64 binary wraparound.",
+  "mechanism": "Algebraically exact 6-carry adder involution, BUT 5-axis circular dispersion forces clique bound Sum(1/d_i)<=1 -> 1,163-1,407 forced row edits, 256-481 CCX, and 285-821 mHa across all 24 frozen projections.",
+  "component": "angle_compiler",
+  "requires": [
+    "within_rho_bank_clustering",
+    "5D_circular_diameter_cotraining"
+  ],
+  "provides": [
+    "modular_involution_negative_clique_bound"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "xor_only_transitions"
+  ],
+  "resource_delta": {
+    "verified_ccx_range": [256, 481],
+    "frozen_e2_mHa_range": [285.2, 820.7]
+  },
+  "assumptions": [
+    "frozen_5D_angle_dispersion"
+  ],
+  "evidence": [
+    "82 circuits verified, 241,572 directed states, 492/492 mutations rejected in council_01/astra_compiler/receipt.json"
+  ],
+  "counterexamples": [
+    "24/24 frozen modular projections failed chemistry (285-821 mHa); 18/18 frozen sparse-bank projections failed (2,276-6,933 mHa)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/astra_compiler/check.py",
+  "reproduction_command": "python -I -B ../guard.py check.py (in council_01/astra_compiler)",
+  "unresolved_questions": [
+    "Can 5D circular diameter co-training rescue modular residuals or is GF(2) L=7 strictly superior?"
+  ]
+}

@@ -1,0 +1,21 @@
+FeMoCo Cartesian and reversible compiler lab #80, 2026.
+Released under Apache License 2.0. See LICENSE.
+
+New work includes virtual banks, sparse correction, the six-feature circuit,
+M16 to M8 folding, continuous and bounded charts, chemistry interventions,
+CPU replay, reports and a portable NumPy interface.
+
+The following local Apache-2.0 work has been adapted.
+* #79 common.py and synth.py supply CPU setup, the Givens chart helpers,
+  GF(2) primitives and the basis builder. planes.cpp expands H to 127.
+  See NOTICE.79, NOTICE.v5 and notices/ for prior attribution.
+* #77 hybrid77.cpp is unchanged. leaders.py, beam.py and gates77.py adapt
+  compiler38_77.py, compiler47_77.py and kmb77.py to return local gate lists,
+  vary the dimension, bound the search and omit binary serialization.
+* #78 physics.py supplies the one-body and offset routines in one80.py.
+  Copyright 2026 V2-APEX contributors. See NOTICE.v5 and notices/.
+
+Official integrals, shifts, mathematical code and competition runtime remain
+external dependencies. Numerical checkpoints and derived experiments have
+their own provenance in source_hashes.json and results/warm_sources.json.
+No redistribution rights for upstream data are asserted.

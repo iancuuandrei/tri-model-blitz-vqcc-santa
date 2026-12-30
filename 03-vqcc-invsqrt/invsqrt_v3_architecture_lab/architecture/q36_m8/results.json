@@ -1,0 +1,136 @@
+{
+  "study": "Q36 m=8 (and m=9) Breakthrough Feasibility & Exact Obstruction Analysis",
+  "verdict": "STRUCTURAL_OBSTRUCTION_AT_M8_AND_M9",
+  "target_score": 58000.0,
+  "target_total_T_at_Q36": 1611.111111,
+  "baseline_m7_council58_skip": {
+    "Q": 36,
+    "expected_toffolis": 1421.0,
+    "rotation_equivalents_33rot": 238.634442596504,
+    "direct_t": 1,
+    "expected_score": 59755.83993347414,
+    "margin_33rot": 38670000,
+    "unmodified_32rot_margin": 21950000,
+    "unmodified_32rot_charge_T": 234.87,
+    "unmodified_32rot_worst_x": 3171
+  },
+  "exact_tape36_stage_comparison": {
+    "m7": {
+      "NORM": 94.75,
+      "ROOT": 70.0,
+      "CENTRE": 18.0,
+      "DIV1_F1_5": 320.5,
+      "FOLD_K": 9.0,
+      "DIV2_F2_1_full_mux": 243.0,
+      "P_to_U": 119.0,
+      "BM_HEAD_adders": 75.0,
+      "BM_HEAD_bool": 27.25,
+      "BM": 237.25,
+      "BM_rows": 13,
+      "BM_per_row": 18.25,
+      "BM_TAIL_ms3": 75.75,
+      "BM_TAIL_ms2": 73.25,
+      "END": 131.5,
+      "total_arithmetic_ms3": 1421.0
+    },
+    "m8": {
+      "NORM": 94.75,
+      "ROOT": 88.0,
+      "CENTRE": 20.0,
+      "CENTRE_no_direct_opt": 20.5,
+      "DIV1_F1_5": 300.5,
+      "FOLD_K": 9.0,
+      "DIV2_F2_1_full_mux": 252.5,
+      "DIV2_F2_1_mux15": 248.5,
+      "P_to_U_4row_ksim_verified": 81.0,
+      "P_to_U_4row_breakdown": {"FIVE": 64.5, "LIFT": 16.5, "RECOVER": 0.0, "peak_Q": 36, "ksim_roundtrip_errors": 0, "ksim_residual_signs": 0},
+      "P_to_U_3row_carrysave_est": 70.5,
+      "BM_HEAD_adders": 98.75,
+      "BM_HEAD_bool_est_range": [55.0, 75.0],
+      "BM": 231.0,
+      "BM_rows": 11,
+      "BM_per_row": 21.0,
+      "BM_TAIL_ms3": 97.0,
+      "BM_TAIL_ms2": 94.25,
+      "END_est_range": [147.0, 152.0],
+      "total_arithmetic_optimistic_range": [1464.0, 1500.0],
+      "projected_score_32rot_range": [60950.0, 62300.0]
+    },
+    "m9": {
+      "NORM": 94.75,
+      "ROOT": 108.5,
+      "CENTRE": 22.0,
+      "DIV1_F1_5": 278.0,
+      "FOLD_K": 9.0,
+      "DIV2_F2_1_full_mux": 255.0,
+      "P_to_U_est_range": [35.0, 45.0],
+      "BM_HEAD_adders": 126.25,
+      "BM_HEAD_bool_est_min": 90.0,
+      "BM": 218.25,
+      "BM_rows": 9,
+      "BM_per_row": 24.25,
+      "BM_TAIL_ms3": 121.25,
+      "BM_TAIL_ms2": 118.5,
+      "END_est_min": 175.0,
+      "total_arithmetic_min": 1531.0,
+      "projected_score_min": 63200.0
+    }
+  },
+  "exact_3133452_domain_accuracy": {
+    "norm_root_ranges": {
+      "m7": {"q_range": [128, 255], "v_bits": 7, "delta_range": [-16336, 16364], "delta_bits": 15, "max_abs_r": 0.003891051, "max_quad_U": 2032.09, "max_cubic_U": 7.907},
+      "m8": {"q_range": [256, 511], "v_bits": 8, "delta_range": [-8180, 8184], "delta_bits": 14, "max_abs_r": 0.001949318, "max_quad_U": 510.01, "max_cubic_U": 0.9942},
+      "m9": {"q_range": [512, 1023], "v_bits": 9, "delta_range": [-4093, 4091], "delta_bits": 13, "max_abs_r": 0.0009756098, "max_quad_U": 127.75, "max_cubic_U": 0.1246}
+    },
+    "m8_continued_root_lp_all_x_ge_4": [
+      {"cfg": "F1=5_au14+F2=1_mux17 L=8 d=11 sh=-3 none ms=3", "raw33_M": 19.3, "ch33": 243.28, "raw32_M": 15.1, "ch32": 237.29, "rel33_M": 54.9, "ch33r": 236.29, "rel32_M": 52.1, "ch32r": 229.28},
+      {"cfg": "F1=5_au14+F2=1_mux17 L=8 d=11 sh=-2 none ms=3", "raw33_M": 25.0, "ch33": 241.54, "raw32_M": 10.4, "ch32": 239.71, "rel33_M": 65.9, "ch33r": 235.08, "rel32_M": 56.7, "ch32r": 228.73},
+      {"cfg": "F1=5_au14+F2=1_mux17 L=8 d=11 sh=-3 none ms=2", "raw33_M": 5.9, "ch33": 251.13, "raw32_M": -0.2, "ch32": 999.0, "rel33_M": 54.1, "ch33r": 236.40, "rel32_M": 50.8, "ch32r": 229.44},
+      {"cfg": "F1=5_au14+F2=1_mux15 L=8 d=11 sh=-3 none ms=3", "raw33_M": -37.8, "ch33": 999.0, "rel33_M": 30.7, "ch33r": 240.18, "rel32_M": 23.7, "ch32r": 234.37},
+      {"cfg": "F1=5_au14+F2=1_mux17 L=8 h_ex (ceiling)", "raw33_M": 49.6, "ch33": 236.97, "rel33_M": 110.0, "ch33r": 231.67, "rel32_M": 98.1, "ch32r": 225.19},
+      {"cfg": "F1=5_au14+F2=1_dm1 L=8 h_ex (ceiling)", "raw33_M": -355.9, "rel33_M": -180.1, "verdict": "OBSTRUCTED"},
+      {"cfg": "F1=5_au14+F2=0_mux17 L=8 h_ex (ceiling)", "raw33_M": -428.7, "rel33_M": -200.4, "verdict": "OBSTRUCTED"},
+      {"cfg": "F1=4_au14+F2=1_mux17 L=8 h_ex (ceiling)", "raw33_M": -284.1, "rel33_M": -102.7, "verdict": "OBSTRUCTED"}
+    ],
+    "m9_continued_root_ceiling_lp": [
+      {"cfg": "m9 F1=5_au13+F2=1_mux16 L=8 h_ex", "raw33_M": -1.5, "rel33_M": 105.3, "ch33r": 231.96, "rel32_M": 98.4, "ch32r": 225.16},
+      {"cfg": "m9 F1=5_au13+F2=1_dm1 L=8 h_ex", "raw33_M": -340.0, "rel33_M": -163.8, "verdict": "OBSTRUCTED"},
+      {"cfg": "m9 F1=5_au13+F2=0_mux16 L=8 h_ex", "raw33_M": -620.4, "rel33_M": -319.2, "verdict": "OBSTRUCTED"},
+      {"cfg": "m9 F1=4_au13+F2=1_mux16 L=8 h_ex", "raw33_M": -671.3, "rel33_M": -267.5, "verdict": "OBSTRUCTED"}
+    ],
+    "m8_true_bm_head_and_end_care_sets": {
+      "frame_t15_top4v_rem22": {"inputs": 5, "care_states": 32, "conflicts": 0},
+      "frame_t14_top6v_rem22": {"inputs": 7, "care_states": 87, "conflicts": 0},
+      "frame_t13_top7v_rem22": {"inputs": 8, "care_states": 153, "conflicts": 0},
+      "frame_t12_top8v_rem22": {"inputs": 9, "care_states": 286, "conflicts": 1, "note": "REQUIRES >=10 inputs (all 8 v bits + rem[22] STILL has 1 conflict!)"},
+      "END_w22": {"inputs": 7, "care_states": 95, "conflicts": 0},
+      "END_w23": {"inputs": 6, "care_states": 47, "conflicts": 0},
+      "END_w24": {"inputs": 5, "care_states": 23, "conflicts": 0},
+      "END_w25": {"inputs": 3, "care_states": 7, "conflicts": 0},
+      "END_q17": {"inputs": 8, "care_states": 191, "conflicts": 0},
+      "END_q18": {"inputs": 7, "care_states": 95, "conflicts": 0},
+      "END_q19": {"inputs": 6, "care_states": 47, "conflicts": 0},
+      "END_q20": {"inputs": 5, "care_states": 23, "conflicts": 0},
+      "END_q21": {"inputs": 3, "care_states": 7, "conflicts": 0}
+    }
+  },
+  "bonus_discoveries_for_m7_Q36": {
+    "discovery_1_32_rotations_on_m7": {
+      "mechanism": "Bit 0 of w=y<<k only affects k=0 (x in [2^20, 3133452]), where n < 0.75*2^22 so tol(x) >= 310.6M > 268.4M = 2^28.",
+      "unmodified_council58_skip_32rot_margin": 21950000,
+      "unmodified_council58_skip_32rot_charge_T": 234.87,
+      "immediate_saving_without_retap_T": 3.76,
+      "projected_saving_with_retap_T": [8.0, 10.0]
+    },
+    "discovery_2_linear_DIV1_lin_on_m7": {
+      "mechanism": "Replace continued-root DIV1 (320.50 T) with exact DIV2-style linear division delta/d (rows=18, D=19b, F1=5, zero wraps on all 3,133,452 inputs, in-place into DIV2 with zero extra sign wire -> 29 live wires, C=7 unchanged!).",
+      "m7_DIV1_lin_est_T": 263.0,
+      "saving_vs_cont_root_DIV1_T": 57.5,
+      "taylor_f_of_p": "(3/2)*p^2 + (5/2)*p^3 (hP in [0, 1528])",
+      "m7_DIV1_lin_F2_1_mux18_L7_h_ex": {"raw33_M": 128.5, "ch33": 230.63, "rel33_M": 165.4, "ch33r": 228.95, "rel32_M": 143.3, "ch32r": 222.74},
+      "m7_DIV1_lin_F2_1_mux18_L8_h_ex": {"raw33_M": -62.9, "rel33_M": 91.9, "ch33r": 232.87, "rel32_M": 81.7, "ch32r": 226.37},
+      "m7_DIV1_lin_F2_1_dm1_L7_h_ex": {"raw33_M": -27.1, "rel33_M": 82.4, "ch33r": 233.60, "rel32_M": 60.0, "ch32r": 228.36},
+      "m7_DIV1_lin_F2_1_dm1_L8_h_ex": {"raw33_M": -88.2, "rel33_M": 7.2, "ch33r": 249.79}
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "SPDX_License_Identifier": "Apache-2.0",
+  "track": "astra_crt",
+  "status": "VERIFIED",
+  "scope": "Word identities, finite counterexamples and 117 deterministic local inputs. Gate costs are separate projections.",
+  "input": "GF(4096), modulus 0x1053. S[0..69], or h[0..61] and E[0..7] from chair/close.cpp for the hybrid join",
+  "output": "N_M[0..34],D[0..34] ascending with D monic degree 35 implicit, M=X^8+X+3331",
+  "identity": "C=(A_d T+A_n)/(B_d T+B_n), so natural projective w_t=h_t. At a pivot C'=(w_t^2/C+w_t)/z, else C'=(C+w_t)/z. For 35 quadratics maintain the longer-over-shorter projective ratio. Finite pivot divides the longer after a linear shear, a pole divides the shorter. The surviving bound equals 35-k.",
+  "needs": ["No roots, degree, history or prefix cuts as circuit input", "Explicit flags or a reversible chart for projective poles", "Coherent selection of variable degrees, scale recovery, packed-state access and arithmetic scratch are unpriced"],
+  "provides": ["Direct hybrid h,E <-> N_M,D without building two large Pade rows", "All-35 alternative S <-> N_P,D without the series recurrence", "N_P,D <-> N_M,D via groups of 15 and 16 quadratic units", "Collision for interleaved markers with unchanged E and k", "Counterexample to affine conversion with fixed pivot profile"],
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "assumptions": ["Structured public [4095,4025,71] bounded-distance input, 0 to 35 distinct nonzero real positions with nonzero g, padding (0,0)", "Bit-price projections use CCX, CCZ and CSWAP at one charged T. Invertible binary linear operations are free in T."],
+  "evidence": {
+    "receipt": "receipt.json",
+    "rows": 117,
+    "all_k_and_all_a62": true,
+    "basis_over_K": 70,
+    "all_word_test_errors": 0,
+    "raw_h_is_safe": true,
+    "collision": {"D": "(X+208)^35+c", "N": "X+1", "c": [3391,2528], "E": 0, "k": 35, "last_h": [[1247,0],[0,1247]], "a62": [31,32], "all_interleaved_words_equal": true},
+    "affine_xor_h2": 1045,
+    "pole_witness": {"x": [294,295,1416,1417], "g": [3132,3132,1239,1239], "pivots": [3324,"infinity"]},
+    "bit_replay": false
+  },
+  "representation_bits_only": {"natural_h_E":840,"marked_A_E_a":846,"hybrid_before_arithmetic":862,"all35_explicit_poles":875,"all35_packed_at_rest":842},
+  "PROJECTED": {
+    "per_direction_only": true,
+    "series62_old_rank_and_top":409374,
+    "hybrid_point_operations_only":176824,
+    "all35_point_operations_only":467390,
+    "weight_removal_31_quadratics_only":32926,
+    "no_competitive_build":true
+  },
+  "files": ["REPORT.md","handoff.json","receipt.json","check.py","localfield.py","anchors.py","hybrid.py"],
+  "sources": ["../BRIEF.md","../chair/close.cpp","../chair/close.py","../chair/unit.py","../chair/fused.py","../receipts/close.json","../receipts/unit.json","../receipts/series7.json","../astra_h/REPORT.md","../astra_h/program.py","../astra_h/field.py","../astra_h/gates.py","../astra_h/receipt.json"],
+  "score": null
+}

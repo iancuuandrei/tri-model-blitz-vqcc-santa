@@ -1,0 +1,1658 @@
+{
+  "A1588_r16_L12": {
+    "strict": {
+      "baseline": 207,
+      "kmb": "A1588_r16_L12_47stg_strict_exp205.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1588,
+        "J": 5,
+        "H": 100,
+        "rank": 16,
+        "L": 12,
+        "mode": "strict",
+        "stage_sizes": [
+          4,
+          8
+        ],
+        "stage_writes": [
+          32,
+          58
+        ],
+        "components": {
+          "low": 8,
+          "high": 107,
+          "writes": 90
+        },
+        "ccx": 205,
+        "ccz_if": 0,
+        "expected_one_way": 205.0,
+        "evictions": 30,
+        "cuts": [
+          {
+            "start": 8,
+            "end": 79,
+            "cap": 87,
+            "evictions": 0,
+            "goals": 64
+          },
+          {
+            "start": 79,
+            "end": 85,
+            "cap": 85,
+            "evictions": 15,
+            "goals": 76
+          },
+          {
+            "start": 85,
+            "end": 85,
+            "cap": 85,
+            "evictions": 15,
+            "goals": 40
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "4+8_closed",
+        "dts": [
+          0,
+          12
+        ],
+        "use_ccz_low": false,
+        "gl11_idx": 0,
+        "seconds": 2.56
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1588,
+        "J": 5,
+        "mode": "strict",
+        "ccx": 205,
+        "ccz_if": 0,
+        "expected_one_way": 205.0,
+        "observed_mean_one_way": 205.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 30878,
+        "hmr": 115,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "55915da94753ecdb9c007f2f6fa3d64a48b5926a1efdbee69c302f16b2b206a7",
+        "delta_sha256": "449135cf105a123d783fe515d8e3cbff3fdc227d20f657a3dc6b7ff67f8bef4b",
+        "batches": [
+          {
+            "salt": "131-stg-A1588_r16_L12-strict-0",
+            "seed": "41393832908917430597424203117296875058398668284807418354864494354760029612822",
+            "repeats": 16,
+            "both": 410.0,
+            "one_way": 205.0,
+            "executed": 10417280
+          },
+          {
+            "salt": "131-stg-A1588_r16_L12-strict-1",
+            "seed": "45110836475742854206360722351108984221567868505478221265850861743632984521892",
+            "repeats": 16,
+            "both": 410.0,
+            "one_way": 205.0,
+            "executed": 10417280
+          },
+          {
+            "salt": "131-stg-A1588_r16_L12-strict-2",
+            "seed": "48897648508247051414811930802445126461427300400843349418674935291628305146265",
+            "repeats": 16,
+            "both": 410.0,
+            "one_way": 205.0,
+            "executed": 10417280
+          },
+          {
+            "salt": "131-stg-A1588_r16_L12-strict-3",
+            "seed": "29508798431035394943722284892854469257930623864514829645775812647814709352895",
+            "repeats": 16,
+            "both": 410.0,
+            "one_way": 205.0,
+            "executed": 10417280
+          }
+        ],
+        "seconds": 3.51,
+        "peak_rss_mb": 165.2
+      }
+    },
+    "sign": {
+      "baseline": 202,
+      "kmb": "A1588_r16_L12_47stg_sign_exp200.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1588,
+        "J": 5,
+        "H": 100,
+        "rank": 16,
+        "L": 12,
+        "mode": "sign",
+        "stage_sizes": [
+          8,
+          4
+        ],
+        "stage_writes": [
+          58,
+          32
+        ],
+        "components": {
+          "high": 102,
+          "low": 8,
+          "writes": 90
+        },
+        "ccx": 200,
+        "ccz_if": 0,
+        "expected_one_way": 200.0,
+        "evictions": 18,
+        "cuts": [
+          {
+            "start": 13,
+            "end": 89,
+            "cap": 90,
+            "evictions": 0,
+            "goals": 76
+          },
+          {
+            "start": 89,
+            "end": 90,
+            "cap": 90,
+            "evictions": 10,
+            "goals": 40
+          },
+          {
+            "start": 90,
+            "end": 92,
+            "cap": 92,
+            "evictions": 8,
+            "goals": 28
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "8+4_closed",
+        "dts": [
+          12,
+          0
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 0.56
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1588,
+        "J": 5,
+        "mode": "sign",
+        "ccx": 200,
+        "ccz_if": 0,
+        "expected_one_way": 200.0,
+        "observed_mean_one_way": 200.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 29979,
+        "hmr": 110,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "df0cc18d78c0ca1cc9dc0a823937c155158e3488a46d493d8bc8a2c4bc70b90c",
+        "delta_sha256": "449135cf105a123d783fe515d8e3cbff3fdc227d20f657a3dc6b7ff67f8bef4b",
+        "batches": [
+          {
+            "salt": "131-stg-A1588_r16_L12-sign-0",
+            "seed": "33329615625639722290629057330573664170738831920167133997178485149343857539492",
+            "repeats": 16,
+            "both": 400.0,
+            "one_way": 200.0,
+            "executed": 10163200
+          },
+          {
+            "salt": "131-stg-A1588_r16_L12-sign-1",
+            "seed": "60037103156439811856327705108068290266411199069638746675289285575627693005205",
+            "repeats": 16,
+            "both": 400.0,
+            "one_way": 200.0,
+            "executed": 10163200
+          },
+          {
+            "salt": "131-stg-A1588_r16_L12-sign-2",
+            "seed": "6205179814233029151830877475602261899632816283746214387821990841227670918372",
+            "repeats": 16,
+            "both": 400.0,
+            "one_way": 200.0,
+            "executed": 10163200
+          },
+          {
+            "salt": "131-stg-A1588_r16_L12-sign-3",
+            "seed": "97649346718699081638820856456100421319750507940571117729854642702707144540616",
+            "repeats": 16,
+            "both": 400.0,
+            "one_way": 200.0,
+            "executed": 10163200
+          }
+        ],
+        "seconds": 3.44,
+        "peak_rss_mb": 172.17
+      }
+    }
+  },
+  "A1588_r16_L10": {
+    "strict": {
+      "baseline": 175,
+      "kmb": "A1588_r16_L10_47stg_strict_exp175.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1588,
+        "J": 5,
+        "H": 100,
+        "rank": 16,
+        "L": 10,
+        "mode": "strict",
+        "stage_sizes": [
+          10
+        ],
+        "stage_writes": [
+          74
+        ],
+        "components": {
+          "low": 6,
+          "high": 95,
+          "writes": 74
+        },
+        "ccx": 175,
+        "ccz_if": 0,
+        "expected_one_way": 175.0,
+        "evictions": 19,
+        "cuts": [
+          {
+            "start": 8,
+            "end": 84,
+            "cap": 84,
+            "evictions": 3,
+            "goals": 76
+          },
+          {
+            "start": 84,
+            "end": 84,
+            "cap": 84,
+            "evictions": 16,
+            "goals": 72
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "10_global",
+        "dts": [
+          12
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 2.84
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1588,
+        "J": 5,
+        "mode": "strict",
+        "ccx": 175,
+        "ccz_if": 0,
+        "expected_one_way": 175.0,
+        "observed_mean_one_way": 175.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 28310,
+        "hmr": 101,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "a6f8f73b943202d88687e1ad8bbe9621551bdc3965108721a05d11edc20a6aec",
+        "delta_sha256": "13bcdf102997f64eed29f54e3e742984aa81e0e71a686ebf86ce6703664e91ff",
+        "batches": [
+          {
+            "salt": "131-stg-A1588_r16_L10-strict-0",
+            "seed": "97657177815178809714615399049040286413551898368648239817797205259417154766919",
+            "repeats": 16,
+            "both": 350.0,
+            "one_way": 175.0,
+            "executed": 8892800
+          },
+          {
+            "salt": "131-stg-A1588_r16_L10-strict-1",
+            "seed": "27584537002512230960010524911311950795261858864560206058712175185029339902272",
+            "repeats": 16,
+            "both": 350.0,
+            "one_way": 175.0,
+            "executed": 8892800
+          },
+          {
+            "salt": "131-stg-A1588_r16_L10-strict-2",
+            "seed": "104005592537137186262669980621291977969671423929343683694653703134237217485908",
+            "repeats": 16,
+            "both": 350.0,
+            "one_way": 175.0,
+            "executed": 8892800
+          },
+          {
+            "salt": "131-stg-A1588_r16_L10-strict-3",
+            "seed": "65117049039647263425243627263635948563654145425774368561323812083208725549456",
+            "repeats": 16,
+            "both": 350.0,
+            "one_way": 175.0,
+            "executed": 8892800
+          }
+        ],
+        "seconds": 3.16,
+        "peak_rss_mb": 172.17
+      }
+    },
+    "sign": {
+      "baseline": 173,
+      "kmb": "A1588_r16_L10_47stg_sign_exp172.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1588,
+        "J": 5,
+        "H": 100,
+        "rank": 16,
+        "L": 10,
+        "mode": "sign",
+        "stage_sizes": [
+          10
+        ],
+        "stage_writes": [
+          74
+        ],
+        "components": {
+          "high": 92,
+          "low": 6,
+          "writes": 74
+        },
+        "ccx": 172,
+        "ccz_if": 0,
+        "expected_one_way": 172.0,
+        "evictions": 11,
+        "cuts": [
+          {
+            "start": 13,
+            "end": 89,
+            "cap": 89,
+            "evictions": 0,
+            "goals": 76
+          },
+          {
+            "start": 89,
+            "end": 89,
+            "cap": 89,
+            "evictions": 11,
+            "goals": 72
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "10_global",
+        "dts": [
+          12
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 3.85
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1588,
+        "J": 5,
+        "mode": "sign",
+        "ccx": 172,
+        "ccz_if": 0,
+        "expected_one_way": 172.0,
+        "observed_mean_one_way": 172.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 27524,
+        "hmr": 98,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "167d55c79b6a847c9f65d11e5d589b2b6e6859a5cdfab4c7d74e633701e74f56",
+        "delta_sha256": "13bcdf102997f64eed29f54e3e742984aa81e0e71a686ebf86ce6703664e91ff",
+        "batches": [
+          {
+            "salt": "131-stg-A1588_r16_L10-sign-0",
+            "seed": "7221065384405749336695483350950897435564210657706795252072828407024790976356",
+            "repeats": 16,
+            "both": 344.0,
+            "one_way": 172.0,
+            "executed": 8740352
+          },
+          {
+            "salt": "131-stg-A1588_r16_L10-sign-1",
+            "seed": "61498896148537151295114986889339488174665919925282104848207357912564397573163",
+            "repeats": 16,
+            "both": 344.0,
+            "one_way": 172.0,
+            "executed": 8740352
+          },
+          {
+            "salt": "131-stg-A1588_r16_L10-sign-2",
+            "seed": "60013830050896875834778395045709884454234929778901696263276674556790112079740",
+            "repeats": 16,
+            "both": 344.0,
+            "one_way": 172.0,
+            "executed": 8740352
+          },
+          {
+            "salt": "131-stg-A1588_r16_L10-sign-3",
+            "seed": "106805730221305826258176778992403749542444797611163207883743230109947241598565",
+            "repeats": 16,
+            "both": 344.0,
+            "one_way": 172.0,
+            "executed": 8740352
+          }
+        ],
+        "seconds": 3.05,
+        "peak_rss_mb": 172.17
+      }
+    }
+  },
+  "A1588_r12_L12": {
+    "strict": {
+      "baseline": 166,
+      "kmb": "A1588_r12_L12_47stg_strict_exp168.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1588,
+        "J": 5,
+        "H": 100,
+        "rank": 12,
+        "L": 12,
+        "mode": "strict",
+        "stage_sizes": [
+          12
+        ],
+        "stage_writes": [
+          66
+        ],
+        "components": {
+          "low": 8,
+          "high": 94,
+          "writes": 66
+        },
+        "ccx": 168,
+        "ccz_if": 0,
+        "expected_one_way": 168.0,
+        "evictions": 20,
+        "cuts": [
+          {
+            "start": 8,
+            "end": 82,
+            "cap": 82,
+            "evictions": 2,
+            "goals": 74
+          },
+          {
+            "start": 82,
+            "end": 82,
+            "cap": 82,
+            "evictions": 18,
+            "goals": 58
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "12_global",
+        "dts": [
+          12
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 2.13
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1588,
+        "J": 5,
+        "mode": "strict",
+        "ccx": 168,
+        "ccz_if": 0,
+        "expected_one_way": 168.0,
+        "observed_mean_one_way": 168.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 27400,
+        "hmr": 102,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "1cc5da5516fa868c9ff230d7fe74f9b1dcc18bd268c9e33ecca3034e0aa7a90c",
+        "delta_sha256": "5a3b5072737007cbb2c9a348230c6e5f50589aa1968e3e0b740c2343fbbe2717",
+        "batches": [
+          {
+            "salt": "131-stg-A1588_r12_L12-strict-0",
+            "seed": "51180593093503326821701176694121770245329348647567639754286726897903785170627",
+            "repeats": 16,
+            "both": 336.0,
+            "one_way": 168.0,
+            "executed": 8537088
+          },
+          {
+            "salt": "131-stg-A1588_r12_L12-strict-1",
+            "seed": "52420791170745277520520380533108198886462154319337421184429651913586501638947",
+            "repeats": 16,
+            "both": 336.0,
+            "one_way": 168.0,
+            "executed": 8537088
+          },
+          {
+            "salt": "131-stg-A1588_r12_L12-strict-2",
+            "seed": "91165345194402497256033308868180942128875248216835390033490094796705633420622",
+            "repeats": 16,
+            "both": 336.0,
+            "one_way": 168.0,
+            "executed": 8537088
+          },
+          {
+            "salt": "131-stg-A1588_r12_L12-strict-3",
+            "seed": "30276204899929527558964304831146265020783138763405399751323007964420754448552",
+            "repeats": 16,
+            "both": 336.0,
+            "one_way": 168.0,
+            "executed": 8537088
+          }
+        ],
+        "seconds": 3.02,
+        "peak_rss_mb": 175.23
+      }
+    },
+    "sign": {
+      "baseline": 166,
+      "kmb": "A1588_r12_L12_47stg_sign_exp166.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1588,
+        "J": 5,
+        "H": 100,
+        "rank": 12,
+        "L": 12,
+        "mode": "sign",
+        "stage_sizes": [
+          12
+        ],
+        "stage_writes": [
+          66
+        ],
+        "components": {
+          "high": 92,
+          "low": 8,
+          "writes": 66
+        },
+        "ccx": 166,
+        "ccz_if": 0,
+        "expected_one_way": 166.0,
+        "evictions": 13,
+        "cuts": [
+          {
+            "start": 13,
+            "end": 87,
+            "cap": 87,
+            "evictions": 0,
+            "goals": 74
+          },
+          {
+            "start": 87,
+            "end": 87,
+            "cap": 87,
+            "evictions": 13,
+            "goals": 58
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "12_global",
+        "dts": [
+          12
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 1.92
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1588,
+        "J": 5,
+        "mode": "sign",
+        "ccx": 166,
+        "ccz_if": 0,
+        "expected_one_way": 166.0,
+        "observed_mean_one_way": 166.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 26528,
+        "hmr": 100,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "25211dafc240775f1a75d4b6ff8b4e80489e0cdd6116298230fcea4739d5b5a9",
+        "delta_sha256": "5a3b5072737007cbb2c9a348230c6e5f50589aa1968e3e0b740c2343fbbe2717",
+        "batches": [
+          {
+            "salt": "131-stg-A1588_r12_L12-sign-0",
+            "seed": "56230802656869336899267973285414253451620304201465190065299294739665047266242",
+            "repeats": 16,
+            "both": 332.0,
+            "one_way": 166.0,
+            "executed": 8435456
+          },
+          {
+            "salt": "131-stg-A1588_r12_L12-sign-1",
+            "seed": "96149945779491647676160893593645660322080632104218631669395949798547087695174",
+            "repeats": 16,
+            "both": 332.0,
+            "one_way": 166.0,
+            "executed": 8435456
+          },
+          {
+            "salt": "131-stg-A1588_r12_L12-sign-2",
+            "seed": "54745180052529824224041420435716612996889006728168059812632652514598202063023",
+            "repeats": 16,
+            "both": 332.0,
+            "one_way": 166.0,
+            "executed": 8435456
+          },
+          {
+            "salt": "131-stg-A1588_r12_L12-sign-3",
+            "seed": "45814821232747565343448605571524587813320091316613604268962635734455880819380",
+            "repeats": 16,
+            "both": 332.0,
+            "one_way": 166.0,
+            "executed": 8435456
+          }
+        ],
+        "seconds": 2.97,
+        "peak_rss_mb": 178.18
+      }
+    }
+  },
+  "A1588_r20_L12": {
+    "strict": {
+      "baseline": 223,
+      "kmb": "A1588_r20_L12_47stg_strict_exp228.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1588,
+        "J": 5,
+        "H": 100,
+        "rank": 20,
+        "L": 12,
+        "mode": "strict",
+        "stage_sizes": [
+          8,
+          4
+        ],
+        "stage_writes": [
+          73,
+          40
+        ],
+        "components": {
+          "low": 8,
+          "high": 107,
+          "writes": 113
+        },
+        "ccx": 228,
+        "ccz_if": 0,
+        "expected_one_way": 228.0,
+        "evictions": 28,
+        "cuts": [
+          {
+            "start": 8,
+            "end": 85,
+            "cap": 85,
+            "evictions": 0,
+            "goals": 76
+          },
+          {
+            "start": 85,
+            "end": 85,
+            "cap": 85,
+            "evictions": 15,
+            "goals": 70
+          },
+          {
+            "start": 85,
+            "end": 87,
+            "cap": 87,
+            "evictions": 13,
+            "goals": 74
+          }
+        ],
+        "bracket_cx_x": 5,
+        "plan_name": "8+4_closed",
+        "dts": [
+          14,
+          0
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 1,
+        "seconds": 8.0
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1588,
+        "J": 5,
+        "mode": "strict",
+        "ccx": 228,
+        "ccz_if": 0,
+        "expected_one_way": 228.0,
+        "observed_mean_one_way": 228.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 36285,
+        "hmr": 115,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "b1aa0bb3b829a3ebf7c9eed3da88bcc1c0042eebdef08376936579facbb77085",
+        "delta_sha256": "7423e804452008a66acc0c183f34e3754c62c3bc6cdcf357b46a772c21dcb5cb",
+        "batches": [
+          {
+            "salt": "131-stg-A1588_r20_L12-strict-0",
+            "seed": "111755258984679072292211349049639397379947179412614934540329010307168138835443",
+            "repeats": 16,
+            "both": 456.0,
+            "one_way": 228.0,
+            "executed": 11586048
+          },
+          {
+            "salt": "131-stg-A1588_r20_L12-strict-1",
+            "seed": "36867939031412425940422229453233155683539121228623943506650747599386062569061",
+            "repeats": 16,
+            "both": 456.0,
+            "one_way": 228.0,
+            "executed": 11586048
+          },
+          {
+            "salt": "131-stg-A1588_r20_L12-strict-2",
+            "seed": "111943389178667062958864676943201748704994274057291822467537845527522780464570",
+            "repeats": 16,
+            "both": 456.0,
+            "one_way": 228.0,
+            "executed": 11586048
+          },
+          {
+            "salt": "131-stg-A1588_r20_L12-strict-3",
+            "seed": "44319464695873180198917041328843842055620391179666148103460196836320622229944",
+            "repeats": 16,
+            "both": 456.0,
+            "one_way": 228.0,
+            "executed": 11586048
+          }
+        ],
+        "seconds": 3.84,
+        "peak_rss_mb": 190.64
+      }
+    },
+    "sign": {
+      "baseline": 218,
+      "kmb": "A1588_r20_L12_47stg_sign_exp223.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1588,
+        "J": 5,
+        "H": 100,
+        "rank": 20,
+        "L": 12,
+        "mode": "sign",
+        "stage_sizes": [
+          8,
+          4
+        ],
+        "stage_writes": [
+          73,
+          40
+        ],
+        "components": {
+          "high": 102,
+          "low": 8,
+          "writes": 113
+        },
+        "ccx": 223,
+        "ccz_if": 0,
+        "expected_one_way": 223.0,
+        "evictions": 18,
+        "cuts": [
+          {
+            "start": 13,
+            "end": 90,
+            "cap": 90,
+            "evictions": 0,
+            "goals": 77
+          },
+          {
+            "start": 90,
+            "end": 90,
+            "cap": 90,
+            "evictions": 10,
+            "goals": 68
+          },
+          {
+            "start": 90,
+            "end": 92,
+            "cap": 92,
+            "evictions": 8,
+            "goals": 72
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "8+4_closed",
+        "dts": [
+          14,
+          0
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 0.79
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1588,
+        "J": 5,
+        "mode": "sign",
+        "ccx": 223,
+        "ccz_if": 0,
+        "expected_one_way": 223.0,
+        "observed_mean_one_way": 223.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 35522,
+        "hmr": 110,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "8c03fefa6bea059583c72936d54f8d6acbd17dec9fcf54520f679a25678b20b5",
+        "delta_sha256": "7423e804452008a66acc0c183f34e3754c62c3bc6cdcf357b46a772c21dcb5cb",
+        "batches": [
+          {
+            "salt": "131-stg-A1588_r20_L12-sign-0",
+            "seed": "27625829194581206208219909157495767467252154993701182958965398270951118198431",
+            "repeats": 16,
+            "both": 446.0,
+            "one_way": 223.0,
+            "executed": 11331968
+          },
+          {
+            "salt": "131-stg-A1588_r20_L12-sign-1",
+            "seed": "26511110538845881821231518346455925728285753118355314155985795235147069674849",
+            "repeats": 16,
+            "both": 446.0,
+            "one_way": 223.0,
+            "executed": 11331968
+          },
+          {
+            "salt": "131-stg-A1588_r20_L12-sign-2",
+            "seed": "96522490965780749202928494192670858585972401459409006365117683123183488375231",
+            "repeats": 16,
+            "both": 446.0,
+            "one_way": 223.0,
+            "executed": 11331968
+          },
+          {
+            "salt": "131-stg-A1588_r20_L12-sign-3",
+            "seed": "101423863126750237769240379482467674004065196599598639402395652094622327698754",
+            "repeats": 16,
+            "both": 446.0,
+            "one_way": 223.0,
+            "executed": 11331968
+          }
+        ],
+        "seconds": 3.78,
+        "peak_rss_mb": 195.71
+      }
+    }
+  },
+  "A1714_r16_L12": {
+    "strict": {
+      "baseline": 225,
+      "kmb": "A1714_r16_L12_47stg_strict_exp222.5.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1714,
+        "J": 5,
+        "H": 108,
+        "rank": 16,
+        "L": 12,
+        "mode": "strict",
+        "stage_sizes": [
+          4,
+          8
+        ],
+        "stage_writes": [
+          32,
+          58
+        ],
+        "components": {
+          "low": 8,
+          "high": 124,
+          "writes": 90
+        },
+        "ccx": 222,
+        "ccz_if": 1,
+        "expected_one_way": 222.5,
+        "evictions": 47,
+        "cuts": [
+          {
+            "start": 8,
+            "end": 84,
+            "cap": 87,
+            "evictions": 0,
+            "goals": 64
+          },
+          {
+            "start": 83,
+            "end": 85,
+            "cap": 85,
+            "evictions": 23,
+            "goals": 76
+          },
+          {
+            "start": 85,
+            "end": 85,
+            "cap": 85,
+            "evictions": 23,
+            "goals": 40
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "4+8_closed",
+        "dts": [
+          0,
+          12
+        ],
+        "use_ccz_low": false,
+        "gl11_idx": 0,
+        "seconds": 1.82
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1714,
+        "J": 5,
+        "mode": "strict",
+        "ccx": 222,
+        "ccz_if": 1,
+        "expected_one_way": 222.5,
+        "observed_mean_one_way": 222.49981767794634,
+        "salt_std_one_way": 0.002168674653516817,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 37533,
+        "hmr": 132,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 12,
+        "sha256": "162e537462e6e45268005a0f2b86c9068f02d25ec7f60348b8e90f92856fa9c7",
+        "delta_sha256": "fdc1dcd1dd0fc54aeaa6a0bb5ac00cdcb0eaee9fbf3bf5ab4fd6c25fd123eb91",
+        "batches": [
+          {
+            "salt": "131-stg-A1714_r16_L12-strict-0",
+            "seed": "109761278185907869827311662328081372090150845686730235257113395139456280012864",
+            "repeats": 16,
+            "both": 445.0032453325554,
+            "one_way": 222.5016226662777,
+            "executed": 12203769
+          },
+          {
+            "salt": "131-stg-A1714_r16_L12-strict-1",
+            "seed": "44037452342822009335924010592576659811048741777675019535125485345981596329831",
+            "repeats": 16,
+            "both": 444.9985414235706,
+            "one_way": 222.4992707117853,
+            "executed": 12203640
+          },
+          {
+            "salt": "131-stg-A1714_r16_L12-strict-2",
+            "seed": "43095363118278109550796052605863218043029648988565901783851620346904449248044",
+            "repeats": 16,
+            "both": 445.0037558343057,
+            "one_way": 222.50187791715285,
+            "executed": 12203783
+          },
+          {
+            "salt": "131-stg-A1714_r16_L12-strict-3",
+            "seed": "4115665853648951050508981798540731329408028869269951585115896548549532121974",
+            "repeats": 16,
+            "both": 444.99299883313887,
+            "one_way": 222.49649941656943,
+            "executed": 12203488
+          }
+        ],
+        "seconds": 4.27,
+        "peak_rss_mb": 195.71
+      }
+    },
+    "sign": {
+      "baseline": 218,
+      "kmb": "A1714_r16_L12_47stg_sign_exp216.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1714,
+        "J": 5,
+        "H": 108,
+        "rank": 16,
+        "L": 12,
+        "mode": "sign",
+        "stage_sizes": [
+          8,
+          4
+        ],
+        "stage_writes": [
+          58,
+          32
+        ],
+        "components": {
+          "high": 118,
+          "low": 8,
+          "writes": 90
+        },
+        "ccx": 216,
+        "ccz_if": 0,
+        "expected_one_way": 216.0,
+        "evictions": 34,
+        "cuts": [
+          {
+            "start": 13,
+            "end": 89,
+            "cap": 90,
+            "evictions": 0,
+            "goals": 76
+          },
+          {
+            "start": 89,
+            "end": 90,
+            "cap": 90,
+            "evictions": 18,
+            "goals": 40
+          },
+          {
+            "start": 90,
+            "end": 92,
+            "cap": 92,
+            "evictions": 16,
+            "goals": 28
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "8+4_closed",
+        "dts": [
+          12,
+          0
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 0.56
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1714,
+        "J": 5,
+        "mode": "sign",
+        "ccx": 216,
+        "ccz_if": 0,
+        "expected_one_way": 216.0,
+        "observed_mean_one_way": 216.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 36133,
+        "hmr": 126,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "354ce157779c44170c8bd1300e0dbe1f34de7752099be674dde69f1cbae1ed20",
+        "delta_sha256": "fdc1dcd1dd0fc54aeaa6a0bb5ac00cdcb0eaee9fbf3bf5ab4fd6c25fd123eb91",
+        "batches": [
+          {
+            "salt": "131-stg-A1714_r16_L12-sign-0",
+            "seed": "30428353857834471056166378523031048059007118210961675951477861720070571113443",
+            "repeats": 16,
+            "both": 432.0,
+            "one_way": 216.0,
+            "executed": 11847168
+          },
+          {
+            "salt": "131-stg-A1714_r16_L12-sign-1",
+            "seed": "11289876222786435580195818621484121503118535937354952550534048220620509878169",
+            "repeats": 16,
+            "both": 432.0,
+            "one_way": 216.0,
+            "executed": 11847168
+          },
+          {
+            "salt": "131-stg-A1714_r16_L12-sign-2",
+            "seed": "19965826076597824680472310983157673280333024562286837715763240415323152206788",
+            "repeats": 16,
+            "both": 432.0,
+            "one_way": 216.0,
+            "executed": 11847168
+          },
+          {
+            "salt": "131-stg-A1714_r16_L12-sign-3",
+            "seed": "111332963090665899177404942261342042048746490639127814501776641407292934305571",
+            "repeats": 16,
+            "both": 432.0,
+            "one_way": 216.0,
+            "executed": 11847168
+          }
+        ],
+        "seconds": 4.12,
+        "peak_rss_mb": 203.7
+      }
+    }
+  },
+  "A1714_r16_L10": {
+    "strict": {
+      "baseline": 191,
+      "kmb": "A1714_r16_L10_47stg_strict_exp186.5.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1714,
+        "J": 5,
+        "H": 108,
+        "rank": 16,
+        "L": 10,
+        "mode": "strict",
+        "stage_sizes": [
+          10
+        ],
+        "stage_writes": [
+          74
+        ],
+        "components": {
+          "low": 6,
+          "high": 106,
+          "writes": 74
+        },
+        "ccx": 186,
+        "ccz_if": 1,
+        "expected_one_way": 186.5,
+        "evictions": 30,
+        "cuts": [
+          {
+            "start": 8,
+            "end": 84,
+            "cap": 84,
+            "evictions": 6,
+            "goals": 76
+          },
+          {
+            "start": 84,
+            "end": 84,
+            "cap": 84,
+            "evictions": 24,
+            "goals": 72
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "10_global",
+        "dts": [
+          12
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 7.77
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1714,
+        "J": 5,
+        "mode": "strict",
+        "ccx": 186,
+        "ccz_if": 1,
+        "expected_one_way": 186.5,
+        "observed_mean_one_way": 186.50003646441075,
+        "salt_std_one_way": 0.002070619932646947,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 31408,
+        "hmr": 112,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 12,
+        "sha256": "a87661159f3291733f03d77e27201bd2879cecab144283123ce0a5e721fb0093",
+        "delta_sha256": "c0b82b0900fd97821678a9960877bbc2314921c9ce58f981e3e713d63d2c4e4b",
+        "batches": [
+          {
+            "salt": "131-stg-A1714_r16_L10-strict-0",
+            "seed": "84290497118000789464328558192775396618808336393454613604797220842463036317315",
+            "repeats": 16,
+            "both": 373.00262543757293,
+            "one_way": 186.50131271878647,
+            "executed": 10229224
+          },
+          {
+            "salt": "131-stg-A1714_r16_L10-strict-1",
+            "seed": "45488937522058029487714656883806951950858476610555763914993465578225881085890",
+            "repeats": 16,
+            "both": 372.99496791131855,
+            "one_way": 186.49748395565928,
+            "executed": 10229014
+          },
+          {
+            "salt": "131-stg-A1714_r16_L10-strict-2",
+            "seed": "47918083349989963061881967477468333208870628267521933605562459494682731601131",
+            "repeats": 16,
+            "both": 373.0053967327888,
+            "one_way": 186.5026983663944,
+            "executed": 10229300
+          },
+          {
+            "salt": "131-stg-A1714_r16_L10-strict-3",
+            "seed": "57887363155867335833023282498370255800575383351031595742583917512406067983740",
+            "repeats": 16,
+            "both": 372.9973016336056,
+            "one_way": 186.4986508168028,
+            "executed": 10229078
+          }
+        ],
+        "seconds": 3.63,
+        "peak_rss_mb": 203.7
+      }
+    },
+    "sign": {
+      "baseline": 181,
+      "kmb": "A1714_r16_L10_47stg_sign_exp180.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1714,
+        "J": 5,
+        "H": 108,
+        "rank": 16,
+        "L": 10,
+        "mode": "sign",
+        "stage_sizes": [
+          10
+        ],
+        "stage_writes": [
+          74
+        ],
+        "components": {
+          "high": 100,
+          "low": 6,
+          "writes": 74
+        },
+        "ccx": 180,
+        "ccz_if": 0,
+        "expected_one_way": 180.0,
+        "evictions": 19,
+        "cuts": [
+          {
+            "start": 13,
+            "end": 89,
+            "cap": 89,
+            "evictions": 0,
+            "goals": 76
+          },
+          {
+            "start": 89,
+            "end": 89,
+            "cap": 89,
+            "evictions": 19,
+            "goals": 72
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "10_global",
+        "dts": [
+          12
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 7.17
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1714,
+        "J": 5,
+        "mode": "sign",
+        "ccx": 180,
+        "ccz_if": 0,
+        "expected_one_way": 180.0,
+        "observed_mean_one_way": 180.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 30020,
+        "hmr": 106,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "d31f5dd44d2ac8869b1b54e1bfc7cee4c9f72c8bb1f97ebe059d3e83242701e9",
+        "delta_sha256": "c0b82b0900fd97821678a9960877bbc2314921c9ce58f981e3e713d63d2c4e4b",
+        "batches": [
+          {
+            "salt": "131-stg-A1714_r16_L10-sign-0",
+            "seed": "100481367752178300675914827042034076118488690893824279576799670928916665637551",
+            "repeats": 16,
+            "both": 360.0,
+            "one_way": 180.0,
+            "executed": 9872640
+          },
+          {
+            "salt": "131-stg-A1714_r16_L10-sign-1",
+            "seed": "28202714777067930100097204897371566268281191497139600776282227329952329406011",
+            "repeats": 16,
+            "both": 360.0,
+            "one_way": 180.0,
+            "executed": 9872640
+          },
+          {
+            "salt": "131-stg-A1714_r16_L10-sign-2",
+            "seed": "96455508202460847633318749241284081131818855546162304848154241848159685550717",
+            "repeats": 16,
+            "both": 360.0,
+            "one_way": 180.0,
+            "executed": 9872640
+          },
+          {
+            "salt": "131-stg-A1714_r16_L10-sign-3",
+            "seed": "96255657957058776301088587661785825370695319634899953931509131382158412488599",
+            "repeats": 16,
+            "both": 360.0,
+            "one_way": 180.0,
+            "executed": 9872640
+          }
+        ],
+        "seconds": 3.5,
+        "peak_rss_mb": 203.7
+      }
+    }
+  },
+  "A1714_r12_L12": {
+    "strict": {
+      "baseline": 175,
+      "kmb": "A1714_r12_L12_47stg_strict_exp180.5.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1714,
+        "J": 5,
+        "H": 108,
+        "rank": 12,
+        "L": 12,
+        "mode": "strict",
+        "stage_sizes": [
+          12
+        ],
+        "stage_writes": [
+          66
+        ],
+        "components": {
+          "low": 8,
+          "high": 106,
+          "writes": 66
+        },
+        "ccx": 180,
+        "ccz_if": 1,
+        "expected_one_way": 180.5,
+        "evictions": 32,
+        "cuts": [
+          {
+            "start": 8,
+            "end": 82,
+            "cap": 82,
+            "evictions": 6,
+            "goals": 74
+          },
+          {
+            "start": 82,
+            "end": 82,
+            "cap": 82,
+            "evictions": 26,
+            "goals": 58
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "12_global",
+        "dts": [
+          12
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 2.81
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1714,
+        "J": 5,
+        "mode": "strict",
+        "ccx": 180,
+        "ccz_if": 1,
+        "expected_one_way": 180.5,
+        "observed_mean_one_way": 180.499639913944,
+        "salt_std_one_way": 0.0007263623438280429,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 30422,
+        "hmr": 114,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 12,
+        "sha256": "0d38bea4eda133f14bca74ed626726df0c5ca4ae8a08aae9de0d24f34b733562",
+        "delta_sha256": "0507067ab7d226eebd5f3838096ce9cc582a5da2f6cf357f11276495d80930c2",
+        "batches": [
+          {
+            "salt": "131-stg-A1714_r12_L12-strict-0",
+            "seed": "103992638301593301449931147636060332127342388610676966966601921433727549279552",
+            "repeats": 16,
+            "both": 361.0011303967328,
+            "one_way": 180.5005651983664,
+            "executed": 9900095
+          },
+          {
+            "salt": "131-stg-A1714_r12_L12-strict-1",
+            "seed": "86700279691232912981983067666119880958581288672265355514798321773257022700536",
+            "repeats": 16,
+            "both": 360.99919778296385,
+            "one_way": 180.49959889148192,
+            "executed": 9900042
+          },
+          {
+            "salt": "131-stg-A1714_r12_L12-strict-2",
+            "seed": "22629663358668668735483487825225164290357013686070625449411568337404364489723",
+            "repeats": 16,
+            "both": 360.99970828471413,
+            "one_way": 180.49985414235707,
+            "executed": 9900056
+          },
+          {
+            "salt": "131-stg-A1714_r12_L12-strict-3",
+            "seed": "57707866730810681685443929052153177887140403634423636453649961247514638960317",
+            "repeats": 16,
+            "both": 360.9970828471412,
+            "one_way": 180.4985414235706,
+            "executed": 9899984
+          }
+        ],
+        "seconds": 3.58,
+        "peak_rss_mb": 203.7
+      }
+    },
+    "sign": {
+      "baseline": 175,
+      "kmb": "A1714_r12_L12_47stg_sign_exp175.0.kmb",
+      "meta": {
+        "engine": "stream47_staged_cczif",
+        "A": 1714,
+        "J": 5,
+        "H": 108,
+        "rank": 12,
+        "L": 12,
+        "mode": "sign",
+        "stage_sizes": [
+          12
+        ],
+        "stage_writes": [
+          66
+        ],
+        "components": {
+          "high": 101,
+          "low": 8,
+          "writes": 66
+        },
+        "ccx": 175,
+        "ccz_if": 0,
+        "expected_one_way": 175.0,
+        "evictions": 22,
+        "cuts": [
+          {
+            "start": 13,
+            "end": 87,
+            "cap": 87,
+            "evictions": 1,
+            "goals": 74
+          },
+          {
+            "start": 87,
+            "end": 87,
+            "cap": 87,
+            "evictions": 21,
+            "goals": 58
+          }
+        ],
+        "bracket_cx_x": 0,
+        "plan_name": "12_global",
+        "dts": [
+          12
+        ],
+        "use_ccz_low": true,
+        "gl11_idx": 0,
+        "seconds": 2.43
+      },
+      "verify": {
+        "verified": true,
+        "official_recover_checked": true,
+        "A": 1714,
+        "J": 5,
+        "mode": "sign",
+        "ccx": 175,
+        "ccz_if": 0,
+        "expected_one_way": 175.0,
+        "observed_mean_one_way": 175.0,
+        "salt_std_one_way": 0.0,
+        "direct_pair_one_way": null,
+        "qubits": 128,
+        "instructions": 28890,
+        "hmr": 109,
+        "z_pow": 0,
+        "shots_per_addr_per_dir": 64,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "scratch_errors": 0,
+        "mutations_rejected": 11,
+        "sha256": "fd28bbc03bfdc8fa3eddcb91dc00b6223c13ed70c62e2ebe90afbd4431c9cac9",
+        "delta_sha256": "0507067ab7d226eebd5f3838096ce9cc582a5da2f6cf357f11276495d80930c2",
+        "batches": [
+          {
+            "salt": "131-stg-A1714_r12_L12-sign-0",
+            "seed": "107334616709340189187434554939995645816303080378415700717548852702072373230412",
+            "repeats": 16,
+            "both": 350.0,
+            "one_way": 175.0,
+            "executed": 9598400
+          },
+          {
+            "salt": "131-stg-A1714_r12_L12-sign-1",
+            "seed": "97669618932020898212439549261753662057672282848273471282949801164974797339910",
+            "repeats": 16,
+            "both": 350.0,
+            "one_way": 175.0,
+            "executed": 9598400
+          },
+          {
+            "salt": "131-stg-A1714_r12_L12-sign-2",
+            "seed": "26405740111073758627822500155390392725985339895502974168609531625065298426623",
+            "repeats": 16,
+            "both": 350.0,
+            "one_way": 175.0,
+            "executed": 9598400
+          },
+          {
+            "salt": "131-stg-A1714_r12_L12-sign-3",
+            "seed": "2923899430466749435596255050618848089986329094878483344200251585190962406636",
+            "repeats": 16,
+            "both": 350.0,
+            "one_way": 175.0,
+            "executed": 9598400
+          }
+        ],
+        "seconds": 3.4,
+        "peak_rss_mb": 203.7
+      }
+    }
+  }
+}

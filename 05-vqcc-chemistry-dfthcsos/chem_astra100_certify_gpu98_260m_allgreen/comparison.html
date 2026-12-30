@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra 100 · FeMoCo CCX comparison</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#142832,#e8f0f3));--dim:var(--muted-foreground,light-dark(#536673,#adbdc5));--line:var(--border,light-dark(#dce4e8,#3c464c));--win:color-mix(in srgb,var(--success,light-dark(#007256,#6bddb1)) 59%,var(--ink));--fill:var(--chart-2,light-dark(#008a71,#55c9aa));--rail:var(--secondary,light-dark(#eaf1f2,#283438));--mono:var(--font-mono,ui-monospace,Consolas,monospace)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{max-width:900px;margin:0 auto}header,.ctrl,.flex{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{margin-bottom:10px;font-size:12px;color:var(--dim)}.pass{color:var(--win);font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.043em;font-weight:650;line-height:1.2}
+h2{font-size:16px;letter-spacing:-.02em;font-weight:650}p,small{font-size:12px;color:var(--dim)}.measure{margin-bottom:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:6px 0}
+th{font-size:11px;color:var(--dim);font-weight:500}th:first-child,td:first-child{text-align:left}.s{color:var(--win);font-weight:620}.ctrl{margin:20px 0 6px}
+button{color:var(--dim);font:600 12px var(--font-sans,system-ui,sans-serif);border:1px solid var(--line);background:transparent;cursor:pointer;padding:6px 11px;border-radius:var(--radius,6px)}
+button[aria-pressed=true]{color:var(--ink);border-color:var(--fill);background:var(--rail)}button:focus-visible{outline:2px solid var(--ring,var(--win));outline-offset:2px}
+.line{display:grid;align-items:center;grid-template-columns:37px 54px 56px minmax(45px,1fr) 42px;gap:9px;min-height:23px;font:12px var(--mono);text-align:right}
+.line>span:first-child{text-align:left}.line>span:nth-child(2){color:var(--dim)}
+.labels{color:var(--dim);font:11px var(--font-sans,system-ui,sans-serif);margin:7px 0 3px}.rail{width:100%;height:8px;border-radius:2px;background:var(--rail);overflow:hidden}
+.bar{height:100%;background:var(--fill);border-radius:2px}.loss{color:var(--destructive,light-dark(#a94126,#ff9478))}.bar.loss{background:currentColor}.sum{border-top:1px solid var(--line);padding:8px 0;margin-top:3px;font-weight:650}
+aside{border-top:1px solid var(--line);margin-top:7px;padding-top:10px}#sub{min-height:18px}#rows .line:hover{background:var(--rail)}
+@media(max-width:440px){table{font-size:11px}th{font-size:10px}.line{grid-template-columns:30px 39px 42px minmax(35px,1fr) 37px;gap:6px}.ctrl{margin-top:15px}header{font-size:11px}.measure p{margin-top:4px}button{padding:5px 9px}#sub{font-size:11px}}
+</style></head>
+<body><main>
+<header><span>FeMoCo76o113e · N1final · Astra 100</span><span class="pass" id="status"></span></header>
+<div class="measure"><h1 id="score"></h1><p id="subtitle"></p></div>
+<table aria-label="Score improvements over locally certified runs">
+<thead><tr><th>Reference</th><th>Score</th><th>Points saved</th><th>CCX saved</th></tr></thead><tbody id="results"></tbody></table>
+<div class="ctrl"><h2>CCX saved per loader</h2><div id="options" role="group" aria-label="Compare Astra 100 against">
+<button data-key="input98" aria-pressed="true">vs #98</button>
+<button data-key="reference97" aria-pressed="false">vs #97</button>
+<button data-key="reference89" aria-pressed="false">vs #89</button>
+</div></div>
+<p id="sub" aria-live="polite"></p>
+<div class="line labels"><span>Batch</span><span id="label"></span><span>#100</span><span>Reduction in CCX</span><span>Saved</span></div>
+<div id="rows"></div><div class="line sum" id="sum"></div>
+<aside><p>Each walk uses two passes. The #98 projection uses the same eight NPY files as #100. The #89 and #97 tables have different normalization factors.</p></aside>
+</main><script>
+const data={"input98":{"ccx_per_pass":3639,"per_loader":[283,271,271,271,227,227,271,227,227,272,183,271,183,272,183],"projected_score":260801819.03708598},"reference89":{"ccx_per_pass":3817,"per_loader":[284,271,271,272,238,238,272,238,238,272,238,238,271,238,238],"score":267477822.73494348},"reference97":{"ccx_per_pass":3668,"per_loader":[281,270,270,270,237,237,270,237,237,270,183,270,183,270,183],"score":261815013.71273735},"savings":{"input98":{"points":"1368938.61417728","ccx":36,"percent":0.524896114310697,"per_loader":[2,1,1,1,2,2,1,2,2,2,5,1,6,2,6],"delta_score":"-1368938.61417728","delta_ccx":-36},"reference89":{"points":"8044942.31203478","ccx":214,"percent":3.0077044256513545,"per_loader":[3,1,1,2,13,13,2,13,13,2,60,-32,94,-32,61],"delta_score":"-8044942.31203478","delta_ccx":-214},"reference97":{"points":"2382133.28982865","ccx":65,"percent":0.9098535855710397,"per_loader":[0,0,0,0,12,12,0,12,12,0,5,0,6,0,6],"delta_score":"-2382133.28982865","delta_ccx":-65}},"release100":{"score":259432880.4229087,"per_loader":[281,270,270,270,225,225,270,225,225,270,178,270,177,270,177],"ccx_per_pass":3603,"walk_toffoli":13645,"status":"3/3 PASS · Google verifier in WSL","verified_shots":282816,"peak_rss_kib":955388,"best_zip_sha256":"3b7c24cf1a81085d7dfa82492a79f1f32c934dd0273824003895ce6596957aa1"},"sources":{"reference89":"Astra 89 local official verifier summary","reference97":"Astra 97 local official verifier summary","input98":"Astra 98 proof_best.json, symbolic projection","release100":"Astra 100 local official verifier summary"},"comparison":"Positive savings equal the reference minus the verified release. Negative deltas equal the release minus the reference."},cur=data.release100,get=id=>document.getElementById(id);
+const fmt=(x,n=0)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+get('score').textContent=fmt(cur.score,2);
+get('status').textContent=cur.status;
+get('subtitle').textContent=fmt(cur.ccx_per_pass)+' CCX per pass  ·  '+fmt(cur.walk_toffoli)+' Toffolis per walk  ·  405 qubits';
+for (const n of [97,89]){
+ const r=data['reference'+n],s=data.savings['reference'+n];
+ get('results').insertAdjacentHTML('beforeend','<tr><td>Astra '+n+'</td><td>'+fmt(r.score,2)+'</td><td class="s">'+fmt(s.points,2)+'</td><td>'+s.ccx+'</td></tr>');
+}
+function show(key){
+ const r=data[key],s=data.savings[key],neg=-Math.min(0,...s.per_loader),scale=neg+Math.max(...s.per_loader),name='#'+key.match(/\d+/)[0];
+ get('sub').textContent=(key==='input98'?'Fixed input · symbolic baseline':'Local verifier baseline')+' · '+s.ccx+' fewer CCX per pass than '+name;
+ get('label').textContent=name;
+ get('rows').innerHTML=s.per_loader.map((d,i)=>'<div class="line"><span>B'+i+'</span><span>'+r.per_loader[i]+'</span><span>'+cur.per_loader[i]+'</span><div class="rail" aria-hidden="true"><div class="bar '+(d<0?'loss':'')+'" style="margin-left:'+(100*(neg+Math.min(0,d))/scale)+'%;width:'+(100*Math.abs(d)/scale)+'%"></div></div><span class="'+(d<0?'loss':d?'s':'')+'">'+d+'</span></div>').join('');
+ get('sum').innerHTML='<span>Total</span><span>'+fmt(r.ccx_per_pass)+'</span><span>'+fmt(cur.ccx_per_pass)+'</span><span></span><span class="s">'+s.ccx+'</span>';
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
+}
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.key)));
+show('input98');
+</script></body></html>

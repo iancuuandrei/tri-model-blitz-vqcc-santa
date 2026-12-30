@@ -1,0 +1,150 @@
+{
+  "track": "astra_route",
+  "status": "VERIFIED local reversible registers at depth 1 only",
+  "input": "Primary composition: wires 0..419 F=U||R^-, 420..839 G=L^-||V, ascending 12-bit coefficients. Wires 840..845 m, 846..851 n, LE, m+n=35. Children already produced. Remaining used wires start clean.",
+  "output": "Primary composition: R5 h=1 packet on 0..850 with each polynomial transformed by synthetic division at X+1, 851..874 hold V(1),R(1). Inverse restores both input banks and both degrees.",
+  "identity": "Rotate G right by m words and swap suffixes from m to obtain U||L^-||V||R^-. For canonical h=1, q_i = p_i XOR A_i(m) q_{i+12} XOR B_i(m). The source is present only within the same polynomial. Reverse in increasing i.",
+  "needs": [
+    "In-place production of U,L,V,R and the degree from parent N,D, including release of any scratch and its inverse",
+    "Level 2 and later coherent header transitions",
+    "Global integration, H and inverse, phase"
+  ],
+  "provides": [
+    "Two fixed banks with a common quantum cut, bidirectional degree erasure and packet conversion",
+    "Exact R5 h=1 access and simultaneous synthetic division at X+1 without shifting the packet",
+    "Synthetic division at X+2 and fused evaluation read on both banks",
+    "Quantum-index pair read with no clean scratch beyond 876, including empty and out-of-range",
+    "828 T local lower bound for exact canonical X+1 transform on independent payloads in the Boolean permutation model"
+  ],
+  "evidence": {
+    "receipt": "receipt.json",
+    "receipt_sha256": "ec7da1d89a8da4802dfe30855d5a6f2ddcd15ff758eb1843bbf9d5f131fbf590",
+    "weighted": 102400,
+    "directed": [
+      40,
+      114
+    ],
+    "common_102440_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "independent_payload_basis": 30206,
+    "additional_quantum_address_grid": 1296,
+    "checked_HMR_coefficients": 185067440,
+    "errors": 0,
+    "peak_RSS_bytes": 110747648
+  },
+  "T_forward": 4386,
+  "T_inverse": 4386,
+  "peak_Q": 875,
+  "HMR_per_direction": 172,
+  "assumptions": [
+    "The primary price includes the exact h=1 conversion, four polynomial transforms and one right pair read. It excludes producing the children from N,D.",
+    "Empty child is (0,1). All padding goes left. Omitted high bits are 0 for L and n mod 2 for R.",
+    "Independent alternatives below are not cumulative. For the quantum address variant m,t are supplied without n and 0<=t<=35. It uses Q=876.",
+    "Local lower bound only on the enlarged unconstrained payload domain, not the structured RS promise."
+  ],
+  "alternatives": {
+    "degree_only": {
+      "T_forward": 2,
+      "T_inverse": 2,
+      "peak_Q": 853,
+      "HMR_per_direction": 1
+    },
+    "raw_mn_to_R5": {
+      "T_forward": 2656,
+      "T_inverse": 2656,
+      "peak_Q": 862,
+      "HMR_per_direction": 108
+    },
+    "raw_m_to_R5": {
+      "T_forward": 2654,
+      "T_inverse": 2654,
+      "peak_Q": 862,
+      "HMR_per_direction": 107
+    },
+    "consecutive_mn_to_R5": {
+      "T_forward": 860,
+      "T_inverse": 860,
+      "peak_Q": 853,
+      "HMR_per_direction": 40
+    },
+    "raw_X2": {
+      "T_forward": 850,
+      "T_inverse": 850,
+      "peak_Q": 851,
+      "HMR_per_direction": 34
+    },
+    "raw_X2_and_read_VR": {
+      "T_forward": 1690,
+      "T_inverse": 1690,
+      "peak_Q": 875,
+      "HMR_per_direction": 34
+    },
+    "working_composed_read": {
+      "T_forward": 1692,
+      "T_inverse": 1692,
+      "peak_Q": 875,
+      "HMR_per_direction": 35
+    },
+    "quantum_right": {
+      "T_forward": 1404,
+      "T_inverse": 1404,
+      "peak_Q": 876,
+      "HMR_per_direction": 0
+    },
+    "R5_X1": {
+      "T_forward": 857,
+      "T_inverse": 857,
+      "peak_Q": 874,
+      "HMR_per_direction": 30
+    },
+    "read_right_0": {
+      "T_forward": 873,
+      "T_inverse": 873,
+      "peak_Q": 875,
+      "HMR_per_direction": 34
+    },
+    "read_left_0": {
+      "T_forward": 873,
+      "T_inverse": 873,
+      "peak_Q": 875,
+      "HMR_per_direction": 34
+    },
+    "read_right_17": {
+      "T_forward": 465,
+      "T_inverse": 465,
+      "peak_Q": 875,
+      "HMR_per_direction": 34
+    },
+    "read_left_34": {
+      "T_forward": 57,
+      "T_inverse": 57,
+      "peak_Q": 875,
+      "HMR_per_direction": 34
+    }
+  },
+  "unknown": {
+    "T_split": null,
+    "T_join": null,
+    "T_all_layers": null,
+    "T_total": null,
+    "Q_total": null,
+    "score": null
+  },
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "gates.py",
+    "route.py",
+    "native.py",
+    "receipt.json"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../../pair_council_05/chair/TREE.md",
+    "../../pair_council_05/chair/PROJECTOR.md",
+    "../../pair_council_05/chair/tree.cpp",
+    "../../pair_council_05/synthesis/SYNTHESIS_1.md",
+    "../../pair_council_05/RESULTS.md",
+    "../../pair_council_03/chair/dual.py"
+  ]
+}

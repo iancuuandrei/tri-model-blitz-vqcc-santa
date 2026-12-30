@@ -1,0 +1,163 @@
+{
+  "A": 1501,
+  "J": 5,
+  "mode": "sign",
+  "angles": 5,
+  "words_sha256": "2ca2729d9a60a045b7f688e2de077401b801f359ca94a11e9c0d088f756fb124",
+  "digest_kmb": "8404896c5cc8211fdddbad086715f08b874ad80152de25aa1d1c16adb952ab36",
+  "expected_one_way": 197.0,
+  "observed_mean_one_way": 197.0,
+  "official": "dfthcsos.scoreinfra.circuits.recover_words_from_circuits",
+  "repeats_each_direction": 64,
+  "shots_per_circuit_per_direction": 96064,
+  "recovery": [
+    {
+      "salt": "V10-124-0",
+      "seed": "42501622140371208655061871658869510568290851810066941581370910184226615271883",
+      "repeats": 16,
+      "both": 394.0,
+      "executed": 9462304,
+      "recovered_u8_sha256": "2ca2729d9a60a045b7f688e2de077401b801f359ca94a11e9c0d088f756fb124",
+      "peak_rss": 156995584
+    },
+    {
+      "salt": "V10-124-1",
+      "seed": "2157674680559262106080558257957944251066778214579672934553345331071930088374",
+      "repeats": 16,
+      "both": 394.0,
+      "executed": 9462304,
+      "recovered_u8_sha256": "2ca2729d9a60a045b7f688e2de077401b801f359ca94a11e9c0d088f756fb124",
+      "peak_rss": 156995584
+    },
+    {
+      "salt": "V10-124-2",
+      "seed": "24988679139675890773434457411130204035392032945502630018615447023253911302838",
+      "repeats": 16,
+      "both": 394.0,
+      "executed": 9462304,
+      "recovered_u8_sha256": "2ca2729d9a60a045b7f688e2de077401b801f359ca94a11e9c0d088f756fb124",
+      "peak_rss": 156995584
+    },
+    {
+      "salt": "V10-124-3",
+      "seed": "100116602579590893358933551284009465938397021611456891137136653976451622593548",
+      "repeats": 16,
+      "both": 394.0,
+      "executed": 9462304,
+      "recovered_u8_sha256": "2ca2729d9a60a045b7f688e2de077401b801f359ca94a11e9c0d088f756fb124",
+      "peak_rss": 156995584
+    }
+  ],
+  "phase_errors": 0,
+  "selection_errors": 0,
+  "scratch_errors": 0,
+  "word_errors": 0,
+  "z_pow": 0,
+  "records": [
+    {
+      "path": "cases/A1501_J5_r12_L15_sign/angle_k_0.kmb",
+      "sha256": "8404896c5cc8211fdddbad086715f08b874ad80152de25aa1d1c16adb952ab36",
+      "delta_sha256": "2ca2729d9a60a045b7f688e2de077401b801f359ca94a11e9c0d088f756fb124",
+      "mode": "sign",
+      "ccx": 197,
+      "ccz_if": 0,
+      "expected": 197.0,
+      "qubits": 128,
+      "instructions": 28507,
+      "hmr": 101,
+      "mutations_rejected": [
+        "('X', 0)",
+        "('X', 11)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "scratch left set",
+        "phase error",
+        "delete CCX at 127",
+        "delete HMR at 12610",
+        "delete CZ at 12611",
+        "last row reference"
+      ],
+      "symbolic": "U^2=I, independent outcomes, all z with bit6=bit5 per word",
+      "plan": {
+        "plan": "555",
+        "seed": 124,
+        "components": {
+          "high": 88,
+          "low": 13,
+          "writes": 96
+        },
+        "expected": 197.0,
+        "rank": 12,
+        "L": 15,
+        "bank_count": 94,
+        "work": 87,
+        "evictions": 6,
+        "span_high": 86,
+        "repairs": 0,
+        "stages": [
+          {
+            "stage_pairs": 36,
+            "writes_per_cut": [
+              36
+            ],
+            "low": 5,
+            "early": 0
+          },
+          {
+            "stage_pairs": 24,
+            "writes_per_cut": [
+              3,
+              21
+            ],
+            "low": 3,
+            "early": 0
+          },
+          {
+            "stage_pairs": 36,
+            "writes_per_cut": [
+              36
+            ],
+            "low": 5,
+            "early": 0
+          }
+        ],
+        "cuts": [
+          {
+            "start": 13,
+            "end": 90,
+            "cap": 90,
+            "evictions": 0,
+            "goals": 77
+          },
+          {
+            "start": 90,
+            "end": 92,
+            "cap": 92,
+            "evictions": 2,
+            "goals": 79
+          },
+          {
+            "start": 92,
+            "end": 90,
+            "cap": 90,
+            "evictions": 4,
+            "goals": 60
+          }
+        ],
+        "steer_attempts": 83
+      }
+    }
+  ],
+  "identity": {
+    "kind": "synthetic",
+    "seed": 12550112,
+    "offset": 0,
+    "prev_sha256": "831798c45876b727055693c0a237123f00cfbee69d2d4f40a30a6c14c26cdfe6",
+    "nxt_sha256": "2ca2729d9a60a045b7f688e2de077401b801f359ca94a11e9c0d088f756fb124",
+    "recovery_basis": "zero to XOR delta and back"
+  },
+  "seconds": 9.26283059999696,
+  "peak_rss": 156995584,
+  "peak_commit": 164593664
+}

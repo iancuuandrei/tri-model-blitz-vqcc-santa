@@ -1,0 +1,48 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0",
+  "track": "astra_trace",
+  "input": "chart.test after mu_to_dual. A16..A0 (A17 implicit 1), gamma,h1..h17, dual0, dual1..dual34. The 2 RHS are dual[1::2] and dual[2::2]. All 70 words live.",
+  "output": "A, gamma, h1..17 and dual0 unchanged. Replace the two RHS in place by H^-1 dual[2::2] and H^-1 dual[1::2], H_ij=h_(1+i+j). Return restores both inputs. No jump data retained.",
+  "compatible_with": [
+    "chair/chart.py:raw via check.reduced(a,b,dual)",
+    "chair/chart.py:test before to_scan via check.gate_reduced(sim,a,b[1:],[rhs[1::2],rhs[2::2]],back=False)",
+    "monic S to (D,Kraw)"
+  ],
+  "forward_T": 2029398,
+  "return_T": 2029398,
+  "peak_Q": 936,
+  "HMR": 243408,
+  "HMR_each": 121704,
+  "scope": "Fixed middle circuit only, including h-to-b and its uncomputation, RHS conversions, coherent degree selection, exchange of RHS and all cleanup. Add unchanged 15792 T of chart per direction. No separate pivot probe. No S-to-D or scan credit.",
+  "verified": {
+    "gate_level": true,
+    "weighted": 102400,
+    "historical": 14,
+    "directed": 5508,
+    "directed_edges": 153,
+    "weighted_d2_steps": 409,
+    "HMR_checks_local": 24928386912,
+    "HMR_checks_directed": 1340691264,
+    "errors": 0,
+    "max_pending_HMR": 12,
+    "base_Q": 840,
+    "aux_Q": 96,
+    "middle_both_T": 4058796,
+    "receipt": "receipt.json",
+    "check_sha256": "ed38341b0beada9e0268229215d88fff8a6965e2f0cf1e1ca2188615776f9fd8"
+  },
+  "projected": {
+    "chart_both_T": 31584,
+    "middle_and_chart_both_T": 4090380,
+    "screen_middle_exclusive_T_at_936": 38833.300772,
+    "separate_generic_low_both_T": 88704,
+    "whole_score_B": null,
+    "decision": "reject for cost"
+  },
+  "missing": [
+    "S to (D,low moments) gate circuit, scan and full integration",
+    "No universal lower bound. The generic low-update rank count assumes disjoint stages."
+  ],
+  "net_saving": null,
+  "build": false
+}

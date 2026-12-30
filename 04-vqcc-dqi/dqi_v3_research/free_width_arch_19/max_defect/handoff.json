@@ -1,0 +1,94 @@
+{
+  "budget_met": false,
+  "build": false,
+  "cohorts": {
+    "directed": {
+      "direct4": 3325,
+      "edge16_20": 440,
+      "matches": 4890,
+      "rows": 664,
+      "sha256": {
+        "composed": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+        "pair": "7ab820e0b0faec7b0811de31fb009313313a5789d6a56408b3c41f27b14ccf06",
+        "raw": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+        "reverse": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b"
+      }
+    },
+    "historical": {
+      "direct4": 105,
+      "edge16_20": 14,
+      "matches": 130,
+      "rows": 14,
+      "sha256": {
+        "composed": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+        "pair": "e382ea6cca3246c802c2e653fc9afbacdfd29b15a82577ecf3f99c8aa653f1cc",
+        "raw": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+        "reverse": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518"
+      }
+    },
+    "synthetic": {
+      "direct4": 966,
+      "edge16_20": 117,
+      "matches": 3406,
+      "rows": 648,
+      "sha256": {
+        "composed": "1551c50bd68c8391bd0cb88b0e42d11c0a95d2c9715865d0e5b9fe3a8ff9abbc",
+        "pair": "ff9b6c658e55c3c6a6535128929caa1e88349ec29a1ac84d4f6ed53cde256eda",
+        "raw": "1551c50bd68c8391bd0cb88b0e42d11c0a95d2c9715865d0e5b9fe3a8ff9abbc",
+        "reverse": "1551c50bd68c8391bd0cb88b0e42d11c0a95d2c9715865d0e5b9fe3a8ff9abbc"
+      }
+    },
+    "weighted": {
+      "direct4": 757078,
+      "edge16_20": 102399,
+      "matches": 936115,
+      "rows": 102400,
+      "sha256": {
+        "composed": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+        "pair": "457f049881f21894335f0f831811988ae07ac8c1b9933c355318e536be8bc40d",
+        "raw": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+        "reverse": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7"
+      }
+    }
+  },
+  "edge_16_20_example": {
+    "both_T": 67704,
+    "forward": {
+      "E": 127,
+      "F": 458,
+      "IE": 20,
+      "IF": 2,
+      "T": 36573
+    },
+    "reverse": {
+      "E": 105,
+      "F": 399,
+      "IE": 17,
+      "IF": 1,
+      "T": 31131
+    }
+  },
+  "entry": "70 moments, no auxiliary input",
+  "exit": "monic D*,A* with X padding. A=q^35 P+H D.",
+  "full_Q": null,
+  "full_T": null,
+  "license": "Apache-2.0",
+  "missing": [
+    "No coherent control, physical erasure, sign accounting, routing or gate simulation.",
+    "The cut fits. No in-place realization of the prediction or the local scratch at 889 Q.",
+    "No integration with K recovery, terminal phase or external verifier."
+  ],
+  "name": "max_defect",
+  "net_saving": null,
+  "new_score": null,
+  "projected_example_T": {
+    "forward": 363864,
+    "inverse_cuts": 321714,
+    "products_only": 178080,
+    "roundtrip_composed": 382110,
+    "roundtrip_cuts": 685578
+  },
+  "result": "Direct 4x4 Hankel pencil, three local reciprocal terms, exact two-way interpolation cuts.",
+  "runner": "python -I -B ..\\guard.py check.py",
+  "scope": "Fixed public DQI. Arithmetic, not gates."
+}

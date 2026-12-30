@@ -1,0 +1,55 @@
+{
+  "track": "astra_gauge",
+  "input": "m, normalized D[1:], Q, E. For the gate chain one pre-existing control bit.",
+  "output": "normalized parent D[1:], Q plus live t, cleared after return. Internal d=tD, q=Q/t, e=tE.",
+  "compatible_with": [
+    "normalized D,Q,E after explicit rescaling",
+    "joint.push / joint.pop_step convention"
+  ],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "All promised paths on words. Gate-tested full residual through 18->23->27 for nine unit jumps; identity otherwise. Separate terminal normalization.",
+  "verified": {
+    "all_word_rows": 103078,
+    "frame_hash": "dcb2b5fad77ec69803894c5bcca27f83be273d53ed5655215f064db58b671ee7",
+    "final_DQ_sha": "4f9980d838afc145d07a07a576c3d5a98997212bf551c92b7cbb5ca99ed94174",
+    "anchor_active": 99107,
+    "anchor_T_each": 127470,
+    "anchor_Q": 889,
+    "anchor_pivots_and_high_each": 12192,
+    "endpoint_T_each": 3042,
+    "endpoint_Q": 882,
+    "HMR_sign_pairs": 5759174016
+  },
+  "projected": {
+    "normal_rows_with_scales_T_each": 29082,
+    "joined_tariff_889": {
+      "q": 889,
+      "total_replacement_T": 92016,
+      "whole_B": 301.08829767146864,
+      "margin_300_T": -1155.945741084346,
+      "margin_290_T": -11777.541021394602
+    },
+    "joined_tariff_901": {
+      "q": 901,
+      "total_replacement_T": 92016,
+      "whole_B": 308.7028902243686,
+      "margin_300_T": -8999.26819404005,
+      "margin_290_T": -19339.81939258508
+    },
+    "build": false,
+    "net_saving": null
+  },
+  "missing": [
+    "coherent labels and routing",
+    "long jump gates",
+    "joint blocked in-place schedule",
+    "normalized Q to N",
+    "live scale through S3 and return",
+    "global width and phases"
+  ],
+  "net_saving": null,
+  "build": false
+}

@@ -1,0 +1,355 @@
+{
+  "license": "Apache-2.0",
+  "build": false,
+  "net_saving": null,
+  "new_score": null,
+  "exact_T": null,
+  "exact_Q": null,
+  "target_achieved": false,
+  "technique": "Direct Frobenius numerator and descending Euler factors with one overlap at twice the lowest index",
+  "interface": "S0 S1 in t then positions 2..34 of R13 q tape",
+  "input": "70 moments only",
+  "samples": {
+    "historical": 14,
+    "directed": 664,
+    "missed_draws": 6,
+    "synthetic": 648,
+    "weighted": 102400
+  },
+  "q_tape_hash_matches_R13": true,
+  "mixed_ports": {
+    "mixed": {
+      "rows": 102944,
+      "input_sha256": "e13235a109f4955c0a131d55391b466cfc6e255672f8cf90c8b85a005537e80e",
+      "exact_r13_input_match": true
+    },
+    "mixed_dense": {
+      "rows": 102400,
+      "input_sha256": "c3bc83efed32a76326234c116423cf5d1cd8c96f516bffd4f4e0fb2cf04f94f6",
+      "exact_r13_input_match": true
+    }
+  },
+  "weighted": {
+    "rows": 102400,
+    "sha256": {
+      "raw": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+      "mixed": "c3bc83efed32a76326234c116423cf5d1cd8c96f516bffd4f4e0fb2cf04f94f6",
+      "tape": "a1c1ebf90c98b5db2072bad45e6e80c3c818cc4886a4b7d130e4ee08b42eeade",
+      "restored": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7"
+    },
+    "schedule": {
+      "quad": 757078,
+      "single": 78437,
+      "stop_after_three": 24072
+    },
+    "spans": {
+      "1": 3178965
+    },
+    "degrees": {
+      "19": 1,
+      "20": 9,
+      "21": 17,
+      "22": 50,
+      "23": 129,
+      "24": 314,
+      "25": 803,
+      "26": 1821,
+      "27": 3504,
+      "28": 6416,
+      "29": 10086,
+      "30": 14497,
+      "31": 17620,
+      "32": 19024,
+      "33": 15787,
+      "34": 9504,
+      "35": 2818
+    },
+    "r13_mixed_rows": 102400,
+    "mode": "batched prefix evaluation",
+    "r13_raw_tape_restored_sha_match": true,
+    "head_mismatches": 0,
+    "inverse_mismatches": 0,
+    "reverse_histogram_mismatches": 0,
+    "full_simple": 2818
+  },
+  "rank_witness": 1856,
+  "reverse_cuts": 338,
+  "literal_factor_ledger": {
+    "factors": 64,
+    "taps_E": 744,
+    "prefix_c_E": 5216,
+    "prefix_a_E": 1372,
+    "prefix_product_E": 2352,
+    "self_squares": 672,
+    "undo_inverses_E": 0,
+    "subtotal_E": 9684
+  },
+  "grouped_ledger": {
+    "blocks": 21,
+    "taps_E": 731,
+    "linear_edge": 13,
+    "pin_copies": 43,
+    "prefix_c_E": 3012,
+    "prefix_a_E": 750,
+    "prefix_product_E": 1262,
+    "self_squares": 400,
+    "undo_inverses_E": 0,
+    "subtotal_E": 5755,
+    "optimistic_payload_words": 493
+  },
+  "grouped_reverse_cuts": 337,
+  "projected": {
+    "build": false,
+    "new_score": null,
+    "net_saving": null,
+    "exact_T": null,
+    "exact_Q": null,
+    "target_achieved": false,
+    "remaining_strict_targets_T": [
+      73593,
+      89964
+    ],
+    "baseline_R13_T": 237463,
+    "ceiling_Q": 877,
+    "data_bits": 840,
+    "extra_bits_granted": 37,
+    "interpretation": "The touch_bands and retain_prefix paths hide intermediate states. Only detailed includes all listed grouped updates. These are lower bounds at specified cuts, not gate prices or a score.",
+    "price_columns": [
+      "forward",
+      "reverse",
+      "sum"
+    ],
+    "lower_bounds_T": {
+      "literal": {
+        "rank_T_spare0": [
+          57624,
+          57624,
+          115248
+        ],
+        "rank_T_spare37": [
+          45867,
+          45867,
+          91734
+        ],
+        "word_T_spare0": [
+          201684,
+          201684,
+          403368
+        ],
+        "word_T_spare37": [
+          161574,
+          161574,
+          323148
+        ]
+      },
+      "one_lookup": {
+        "rank_T_spare0": [
+          39768,
+          39768,
+          79536
+        ],
+        "rank_T_spare37": [
+          32539,
+          32539,
+          65078
+        ],
+        "word_T_spare0": [
+          139188,
+          139188,
+          278376
+        ],
+        "word_T_spare37": [
+          114534,
+          114534,
+          229068
+        ]
+      },
+      "shifts": {
+        "rank_T_spare0": [
+          21912,
+          21912,
+          43824
+        ],
+        "rank_T_spare37": [
+          19211,
+          19211,
+          38422
+        ],
+        "word_T_spare0": [
+          76692,
+          76692,
+          153384
+        ],
+        "word_T_spare37": [
+          67494,
+          67494,
+          134988
+        ]
+      },
+      "dyadic": {
+        "rank_T_spare0": [
+          12792,
+          12792,
+          25584
+        ],
+        "rank_T_spare37": [
+          11534,
+          11534,
+          23068
+        ],
+        "word_T_spare0": [
+          44772,
+          44772,
+          89544
+        ],
+        "word_T_spare37": [
+          40488,
+          40488,
+          80976
+        ]
+      },
+      "seed": {
+        "rank_T_spare0": [
+          7128,
+          7128,
+          14256
+        ],
+        "rank_T_spare37": [
+          6499,
+          6499,
+          12998
+        ],
+        "word_T_spare0": [
+          24948,
+          24948,
+          49896
+        ],
+        "word_T_spare37": [
+          22806,
+          22806,
+          45612
+        ]
+      },
+      "groups": {
+        "rank_T_spare0": [
+          4056,
+          4056,
+          8112
+        ],
+        "rank_T_spare37": [
+          3723,
+          3723,
+          7446
+        ],
+        "word_T_spare0": [
+          14196,
+          14196,
+          28392
+        ],
+        "word_T_spare37": [
+          13062,
+          13062,
+          26124
+        ]
+      },
+      "detailed": {
+        "rank_T_spare0": [
+          42624,
+          42624,
+          85248
+        ],
+        "rank_T_spare37": [
+          32661,
+          32661,
+          65322
+        ],
+        "word_T_spare0": [
+          149184,
+          149184,
+          298368
+        ],
+        "word_T_spare37": [
+          115206,
+          115206,
+          230412
+        ]
+      },
+      "unpack_each_band": {
+        "rank_T_spare0": [
+          16272,
+          16272,
+          32544
+        ],
+        "rank_T_spare37": [
+          13634,
+          13634,
+          27268
+        ],
+        "word_T_spare0": [
+          56952,
+          56952,
+          113904
+        ],
+        "word_T_spare37": [
+          47964,
+          47964,
+          95928
+        ]
+      },
+      "retain_prefix": {
+        "rank_T_spare0": [
+          11952,
+          11952,
+          23904
+        ],
+        "rank_T_spare37": [
+          10842,
+          10842,
+          21684
+        ],
+        "word_T_spare0": [
+          41832,
+          41832,
+          83664
+        ],
+        "word_T_spare37": [
+          38052,
+          38052,
+          76104
+        ]
+      },
+      "touch_bands": {
+        "rank_T_spare0": [
+          10728,
+          10728,
+          21456
+        ],
+        "rank_T_spare37": [
+          9618,
+          9618,
+          19236
+        ],
+        "word_T_spare0": [
+          37548,
+          37548,
+          75096
+        ],
+        "word_T_spare37": [
+          33768,
+          33768,
+          67536
+        ]
+      }
+    },
+    "rank_model": "One new independent Boolean function per CCX, affine gates free. Deterministic values, no extra input-dependent classical storage. At every selected cut all unoccupied wires can carry arbitrary nonlinear functions.",
+    "word_model": "Conditional R12 estimate allowing at most twelve new functions per operation priced at least 42 T.",
+    "not_included": [
+      "coherent branches, stopping and routing",
+      "live synthesis and cleanup of short matrix controls",
+      "physical gates, HMR signs and scratch",
+      "R13 terminal exceptions",
+      "contest qualification"
+    ]
+  },
+  "runner": "python -I -B ..\\guard.py check.py"
+}

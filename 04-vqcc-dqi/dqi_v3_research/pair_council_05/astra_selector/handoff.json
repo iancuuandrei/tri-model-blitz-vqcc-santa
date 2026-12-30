@@ -1,0 +1,66 @@
+{
+  "track": "Council 5 / astra_selector / R4 AB",
+  "input": "Monic split D_r over GF(4096), powers ascending, r=35,33,...,5. 24 arbitrary target bits. At r=35 only 12 other clean bits. All spectator wires untouched.",
+  "output": "D unchanged. XOR (a,b) at r>=9, (a+b,ab) at r=7,5 for two smallest numeric labels counting left zero padding. Same operator on return.",
+  "identity": "Descending nonzero labels, initial rank z=2^m-(r-1), m=ceil(log2(r-1)). Top carry tags b. Hit AND previous top bit tags a. Recover k from the first nonzero low D coefficient by reversible rank transpositions.",
+  "needs": [
+    "H and H inverse (cost unknown)",
+    "Separate R4 arithmetic and packing once",
+    "A different selector architecture to reach 290B"
+  ],
+  "provides": [
+    "op_pair() exact AB/SP XOR and per-level ledgers",
+    "R4 bridge callbacks, integration untested",
+    "Fixed A=B=0 C rank modulo degree 5 via quintic certificates plus degree-13 proof",
+    "Projected in-place mixed transformation with one joint pulse for the last two hits"
+  ],
+  "evidence": {
+    "scope": "VERIFIED local selector core only. Same control traces reused for identical target-independent HMR coefficients. No H or integrated R4 run.",
+    "weighted": 102400,
+    "directed": 154,
+    "levels": 16,
+    "weighted_HMR_coefficients_unique": 112568524800,
+    "errors": 0,
+    "r35_T_each": 127995,
+    "r35_full_level_projected_forward": 136302,
+    "r35_full_level_projected_inverse": 136848,
+    "AB_28_calls_lower_bound_direct_blocks_at_most_five": 136186,
+    "C_rank_mod_degree_five_r35": 396,
+    "H_forward": null,
+    "H_inverse": null,
+    "projected_subtotal_excluding_H": 2882122,
+    "global_Q": null,
+    "score": null,
+    "build": false
+  },
+  "T_forward": 1349664,
+  "T_inverse": 1349664,
+  "peak_Q": 876,
+  "assumptions": [
+    "Counts cover all 16 selectors once per direction at R4 AB widths. H excluded.",
+    "Literal CCX costs 1. X, CX, HMR and their classically conditioned CZ corrections are untaxed.",
+    "Block bound assumes separate R4 calls adding per-block AB contributions without extra nonlinear inputs.",
+    "Mixed circuit costs are projected, separate from the verified AB chain."
+  ],
+  "files": [
+    "REPORT.md",
+    "check.py",
+    "run_checks.py",
+    "witness.py",
+    "receipt.json",
+    "bridge.py",
+    "handoff.json"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../../pair_council_04/RESULTS.md",
+    "../../pair_council_04/chair/SQUARE.md",
+    "../../pair_council_04/chair/q2chain.py",
+    "../../pair_council_04/astra_domain/REPORT.md",
+    "../../pair_council_03/chair/LOCATOR.md",
+    "../../pair_council_03/chair/dual.py",
+    "../../pair_council_03/receipts/locator.json",
+    "../../pair_council_02/chair/boolean.py",
+    "../../pair_council_02/chair/check.py"
+  ]
+}

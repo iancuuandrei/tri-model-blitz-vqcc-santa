@@ -1,0 +1,77 @@
+{
+  "discovery_id": "D-CHEM-0028",
+  "title": "Verified 132-CCX FeMoCo terminal lock and fixed-projector limits on adjacent locks",
+  "source_run": "sota_strike/chem_astra_gpu92_v8omega_pilot/RESULTS.json",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Low cost at one terminal transition will survive joint coupling of two adjacent transitions at the same bank width.",
+  "mechanism": "Warm continuous U,W with joint signed endpoint projection, legal row swaps, packed residuals, repeated W and offset refits and independent bit-sliced replay. Orthogonal projection tests whether a fixed set of orbital projectors could be rescued by any weighting.",
+  "component": "unified_solver",
+  "requires": [
+    "cold #78 or #60 factors and matching grid",
+    "full 7-bit fixed-shift check",
+    "M16 gauge",
+    "unmodified CPU vector and angle evaluator"
+  ],
+  "provides": [
+    "fixed_dictionary_span_screen",
+    "costed_conditional_joint_projection",
+    "no_patch_mixed_bank",
+    "matched_frozen_B14",
+    "joint_gate_pass_for_d80_terminal_on_11_127_42"
+  ],
+  "incompatible_with": [
+    "claiming isolated terminal cost for every loader",
+    "automatic promotion to 12-14 locks",
+    "infeasibility claims from local optimization"
+  ],
+  "relaxes_assumptions": [
+    "independent sign oracle in the continuous A1 screen",
+    "joint low-bit and terminal endpoint decisions"
+  ],
+  "resource_delta": {
+    "best_new_passCCX": 4056,
+    "certified_reference_passCCX": 3817,
+    "delta": 239,
+    "min_local_two_lock_span_mHa": 26.094075160768412,
+    "adjacent_best": "20.095688 / 20.338658 / 46.931079418",
+    "terminal_local_best": "19.857861 / 19.915242 / 46.930608828",
+    "patch_CCX": 0,
+    "terminal_CCX": 132,
+    "terminal_width": 99,
+    "local_42_full_pass": 3998,
+    "local_42_table_sha256": "0430c49900adc90391b266f829138bc420a09e7d512265a5170233edc88b70d4",
+    "local_42_mixed_ccx": [
+      183,
+      132
+    ],
+    "mixed_values": "28.843432 / 29.364576 / 46.927136473"
+  },
+  "assumptions": [
+    "fixed cold bases and specified guide continuation",
+    "float64 numerical lower bounds only for fixed U",
+    "same stopping budget for the matched comparison"
+  ],
+  "evidence": [
+    "RESULTS.json",
+    "audit.json",
+    "trials.csv",
+    "span.json",
+    "independent_best.json",
+    "control85/cpu.json",
+    "raw_replays.json",
+    "mixed/recovery.json",
+    "runs/local_42_80_8_1_swap/reopen5_pairs_gauge/recovery.json",
+    "runs/local_42_80_8_1_swap/reopen5_pairs_gauge/full/proof.json"
+  ],
+  "counterexamples": [
+    "Imported #85 passes both locks on 42 copies but e2 exceeds 19.6 mHa.",
+    "12 local two-lock measured dictionaries have span residuals at least 26.094075 mHa."
+  ],
+  "implementation_patch": "codes92.py, train92.py, recover92.py, reopen92.py and sequential92.py",
+  "reproduction_command": "powershell -NoProfile -File replay92.ps1 in a fresh source-only directory as documented in REPRODUCE.md",
+  "unresolved_questions": [
+    "Can a new 37-copy two-lock code reach 19.6 mHa below 182 CCX per follower?",
+    "Can the class assignment and affine twists reach the 15 mHa continuous threshold with a different search?"
+  ]
+}

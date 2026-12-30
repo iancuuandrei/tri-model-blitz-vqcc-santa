@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-param([Parameter(Mandatory=$true)][string]$Name,[switch]$Proof,[switch]$Native,[switch]$Extras)
+param([Parameter(Mandatory=$true)][string]$Name,[switch]$Proof,[switch]$Native,[switch]$Extras,[switch]$Existing)
 $ErrorActionPreference='Stop'
 $root=(Get-Item -LiteralPath $PSScriptRoot).Parent.FullName
 $experiment=Join-Path $root "work\$Name"
@@ -22,8 +22,12 @@ function Invoke-VerifiedCode([string[]]$arguments) {
 }
 Push-Location -LiteralPath $experiment
 try{
-  Invoke-VerifiedCode @('build.py')
-  Invoke-VerifiedCode @('ledger.py','output')
+  if ($Existing) {
+    if(-not (Test-Path -LiteralPath 'output/stages.json')){throw 'No existing ledger'}
+  } else {
+    Invoke-VerifiedCode @('build.py')
+    Invoke-VerifiedCode @('ledger.py','output')
+  }
   if($Proof){Invoke-VerifiedCode @('branches.py','output/invsqrt.kmx')}
   if($Native){Invoke-VerifiedCode @("$root\research\check_candidate.py",$Name)}
   if($Extras){

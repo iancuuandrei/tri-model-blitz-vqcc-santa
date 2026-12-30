@@ -1,0 +1,105 @@
+{
+  "discovery_id": "D-CHEM-0039",
+  "title": "Lambda is locked: 2*Lambda - E_gap >= 559.1325 for every table, so Lambda > 281.5237 and lambda_eff > 46.78618 at any shape, brot and error; the 15 x 247-CCX D-CHEM-0026 route on 28/63/24 removes 54 percent of the table bits against a measured 16.7 percent frontier; every measured shape and follower route stays at 252-266M, so sub-243.73M needs a 12-19 percent leader cut and sub-200M needs loaders at 0.74-0.85 of the XOR counting floor of an unconstrained table",
+  "source_run": "sota_strike/chem_v4_council/council_04/c4_sub200m_physics_fable (Chem Council 4, Seat 2, Fable 5.2, CPU only, one core, 2026-12-28); inputs read-only: official dfthcsos verifier kernels and raw FCIDUMP, certified #100 release, #60 tables and cold states, receipts and cold states of #81, #83, #91, #96, #98, #101",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "A clean-sheet route to sub-200M exists in one of three places: (1) Lambda / lambda_eff can fall by 5 to 25 percent (Lambda 250, 220 or 180) under the fixed (S, beta_1) of verify.py; (2) the 28/63/24 shape (Q = 390, T_nl = 5,885) with the non-separated 247-CCX loader of D-CHEM-0026 on all 15 batches beats guarded.npz (243.73M); (3) an overlooked SpinFreeData_V1 corner (J 6-15, brot 6, B 63-127, R 6-15) opens a path below 200M.",
+  "mechanism": "(1) Exact verifier algebra: with h1' = h0 - sum_j W_j X_j and h0 = H1_THC - (eta/2) S + beta_1 I, E_gap = c + 2 neg(h1') + |W|^2/2 and Lambda = neg + pos + (1/4) sum_j (|W_j + tr X_j| + sum_b |w_jb|)^2 with c = E_upper - ecore + eta*beta_1 = -559.1324731485 Ha. Because tr X_j = sum_b w_jb, the triangle inequality gives |W_j + tr X_j| + sum_b |w_jb| >= |W_j|, hence 2 Lambda - E_gap = -c + D with slack D = 2 pos(h1') + (1/2) sum_j [(|W_j + tr X_j| + sum_b |w_jb|)^2 - W_j^2] >= 0. The floor is independent of rows, weights, offsets, shape, brot and of both error gates. (2) A convex dual certificate bounds the slack from below for every set of offsets and every copy rotation of a two-body tensor G: with Y = -sum_j W_j X_j, |W|^2 >= <Y, G^+ Y> and pos(h0+Y) >= d(mu) - mu E_gap for all mu > 0, where d(mu) is the minimum of a mu-strongly convex function, bounded by a Huber-smoothed value minus |grad|^2/(2 mu); error_2 <= eps implies G <= M + eps I and gives a certified error-versus-lambda_eff law. (3) The quantization tax of a table is not a property of the continuous state: Astra's price law is nearly shape-independent (317 to 386 mHa^2 on 20 cold states) while the measured tax runs from 187 to 328 mHa^2; the tax is set by the rows available for compensation, and a 63-row block needs about 1.4 times the rows of a 127-row block for the same tax. (4) Follower families pay for removed table bits: the best passing maps on (11,127,37) remove at most 16.7 percent of the 15 x 480 bits per bank and use 39 to 95 mHa^2 of headroom; D-CHEM-0026 with d = 186 keeps 201 of 480 bits per transition at the same 247 CCX at which the m = 20 family keeps 330.",
+  "component": "normalization",
+  "requires": [
+    "official dfthcsos kernels (dfthc_math.py, costs_prepare.py, reference.py) unmodified, raw FCIDUMP with the official SHA-256, fixed shifts (S, beta_1)",
+    "certified #100 release (11,127,37) and the #60 tables and cold states of 28/63/24, 26/63/25 and 10/127/41",
+    "receipts and cold states of #83, #91, #96, #98 and #101; the J = 6 ledger of #81",
+    "CPU only, one core, guard.py (850 MB job cap); measured peak RSS 693.9 MB, 800 s wall"
+  ],
+  "provides": [
+    "universal floor: Lambda > 281.5236855742519 and lambda_eff > 46.78617959252637 for every (U, w, W), every shape, brot and error level; exact slack ledger D = 2 pos + two-body part on eight tables and states",
+    "certified error-versus-lambda_eff law (all offsets, all copy rotations): 47.9022 at the exact tensor, 47.5723 / 47.2399 / 46.8805 / 46.8460 / 46.8200 at error_2 <= 0.5 / 1 / 2 / 4 / 8 mHa, trivial at 20 mHa",
+    "certified fixed-tensor bounds: #100 two-body tensor lambda_eff >= 46.8729 (offset-only optimum found 46.8914), #60 tight tensor >= 46.8965 (found 46.9222)",
+    "exact evaluator in packed isometric form validated on certified #100 to 13 digits (score deviation 0.0) and on both #60 tables",
+    "tax calibration table: 20 cold states with their lock trees against every lock and 64-wave probe on record; tax-versus-rows law for B = 127 and B = 63",
+    "menu of the 15 follower maps that passed all gates on (11,127,37) with their measured headroom use, and a feasibility table of 15 shapes built on it",
+    "bit ledger and projection audit of the D-CHEM-0026 family on the real #60 table; rate-distortion yardstick of the cold 28/63/24 state",
+    "official SpinFreeData_V1 scan of 26,090 shapes per brot (6, 7, 8) with counting floors"
+  ],
+  "incompatible_with": [
+    "any plan that books a Lambda or lambda_eff gain above 0.34 percent (0.88M on #100)",
+    "D-CHEM-0026 at 247 CCX on all 15 loaders of 28/63/24 (chemistry), and D-CHEM-0026 with d = 186 as a substitute for the m = 20 family at equal CCX",
+    "9/127/45, 9/127/48 and 8/127/51 with the clean-room lock recipe (unconstrained error_2 21.4 to 24.3 mHa projected)",
+    "J = 6 (#81: 0 wins in 32 equal-budget comparisons), brot 6 (tax times 4) and brot 8 (Q 666 to 697)"
+  ],
+  "relaxes_assumptions": [
+    "that Lambda could be reduced toward 250, 220 or 180 by a better factorization",
+    "that the price law of a cold state predicts its tax across shapes or ranks trees (it ranks the three trees of #101 in the wrong order)",
+    "that 28/63/24 is headroom-starved by construction: with the #98 recipe its headroom is projected at 84 mHa^2 (70 to 90), close to the 96.5 of (11,127,37)"
+  ],
+  "resource_delta": {
+    "lambda_eff_floor": 46.78617959252637,
+    "Lambda_floor": 281.5236855742519,
+    "lambda_eff_max_gain_pct_on_100": 0.34,
+    "lambda_eff_max_score_gain_on_100": 881925,
+    "lambda_eff_offset_only_witness_on_100": 46.8914,
+    "headroom_28_63_24_projected_mHa2": 84.3,
+    "score_28_63_24_projected_M": [
+      259.8,
+      261.2
+    ],
+    "score_15_95_29_projected_M": [
+      251.8,
+      260.0
+    ],
+    "leader_cut_needed_for_243.73M_pct": {
+      "11/127/37": 19.1,
+      "28/63/24": 15.9,
+      "15/95/29_with_projected_chemistry": 11.7
+    },
+    "ccx": 0,
+    "qubits": 0,
+    "ccx_per_pass_for_200M": {
+      "11/127/37": 2040,
+      "28/63/24": 2521,
+      "15/95/29": 2385
+    },
+    "xor_counting_floor_ccx_per_pass": {
+      "11/127/37": 2775,
+      "28/63/24": 3150,
+      "15/95/29": 2805
+    }
+  },
+  "assumptions": [
+    "the floor theorem uses only the formulas of dfthc_math.py and the fixed (S, beta_1) of verify.py; it does not depend on any trained state",
+    "compiler laws of #100 (leader, B0, m20, L12) are rescaled to other address counts with unit slope per address bank; they reproduce #100 exactly and #101 within 1.5 percent",
+    "follower prices measured on (11,127,37) are applied to other shapes at equal headroom; maps with more than three L12 followers or more than ten followers are excluded because none passed",
+    "the depth factor of 28/63/24 (30k to 227k steps, 0.754) is applied to the 30k scouts of #91; B = 95 and 111 taxes are interpolated between the two measured block sizes",
+    "projection numbers of the D-CHEM-0026 family are for the existing #60 table without constrained retraining; the retrained price is bounded by the measured price per removed bit of the five families of #96/#98",
+    "the tax-versus-rows law is a property of the SHL320 / SHL1280 lock recipe; the public record shows a lower total at 1,143 rows, so the law is not a floor"
+  ],
+  "evidence": [
+    "VERIFIED evaluator: #100 through the official kernels and raw FCIDUMP gives e1 19.961023486, e2 19.996646138, Lambda 283.433156507, E_gap 3.914912, lambda_eff 46.945768662, T_nl 6,439, Q 405, score 259,432,880.4229 (deviation 0.0); #60 rank426 e2 19.797210, lambda_eff 46.927631401; #60 tight e2 19.009134, lambda_eff 46.929799768; raw-FCIDUMP rebuild equals the chair cache bit for bit (4,282,201 two-electron lines)",
+    "VERIFIED anatomy: #100 Lambda = 11.681277 + 271.751879, slack D 3.8189 = 3.4453 (2 pos) + 0.3737 (two-body); #60 tight 12.145718 + 271.095980, D 3.4360; #60 rank426 12.306308 + 270.909397, D 3.3840; cold states D 3.203 and 3.261; identity error below 1e-9 on all eight",
+    "VERIFIED bounds: universal floor 46.78617959; certified dual bounds as listed in provides; offsets-only refit of #100 reaches 46.891427 (pos 1.7226 to 1.0725) with error_2 unchanged; the same refit capped at the certified |h1'|_F reaches 46.922018",
+    "VERIFIED witness limits: with the refitted offsets a nearest-rounding plus greedy one-body fit gives e1 47.75 mHa (control on the certified offsets 37.77, capped refit 36.08, certified extractor 19.961), so no all-green witness below 46.9458 was produced",
+    "VERIFIED Fock route: SOS identity on #100 to 1.1e-13; 227 mean-field sectors scanned, none above the vacuum, so this route does not raise the floor",
+    "VERIFIED tax calibration: (11,127,37) 187.1, (10,127,43) 218.9, (9,127,48) 282 to 307, (28,63,24) 212 to 221, (26,63,25) 278 to 289 mHa^2; price law 317 to 386 on all 20 states; ratio tax/price 0.56 to 0.95 for full locks",
+    "VERIFIED follower frontier: 133 arms of #96/#98, 34 distinct maps, 15 passing; largest removed fraction passing 16.67 percent; all five maps with four L12 followers fail (at least 149.8 mHa^2 against 96.5 available)",
+    "VERIFIED projection of the real #60 table: D-CHEM-0026 d = 186 on all 14 transitions changes 78 percent of the two-body words by 9.5 ticks on average, e2 3,431 mHa, row floor of any core 570 mHa, 1,764 distinct rows kept; the softest single transition alone has a row floor of 65.2 mHa",
+    "PROJECTED headroom of 28/63/24 with gamma = 0 depth to 227k and SHL1280 plus joint refit: e_c 10.17, tax 212.4, e2 17.77, headroom 84.3 mHa^2 (#60 had 38.7)",
+    "PROJECTED scores: 28/63/24 259.8 to 261.2M, 10/127/43 261.8M, 12/127/34 259.8 to 265.9M, 15/95/29 254.7M (251.8 to 260.0), all other tested shapes fail the unconstrained chemistry gate",
+    "VERIFIED arithmetic: 243.73M at (11,127,37) needs 3,190 CCX per pass, 200M needs 2,040; the counting floors of an unconstrained table (D-CHEM-0025) are 2,775 (XOR oracle), 2,385 (any involution) and 2,055 (involution plus sign advice); at 28/63/24 the 200M budget is 2,521 against floors of 3,150 / 2,745 / 2,385"
+  ],
+  "counterexamples": [
+    "D-CHEM-0010 reached 46.8499 to 46.8825 on passing tables by copy rescaling: the last 0.1 to 0.2 percent above the floor is reachable when error_2 margin is spent on it, so the floor is not attained by current tables but is approached",
+    "the price law would have predicted the archived tree of #101 as the worst of three; it measured as the best (304.6 against 339.2 and 365.2 mHa^2 in 64-wave probes)",
+    "additive follower pricing predicts five L12 followers fit on (11,127,37); four already fail"
+  ],
+  "implementation_patch": "sota_strike/chem_v4_council/council_04/c4_sub200m_physics_fable/check.py (stages A to E; no production code was changed)",
+  "reproduction_command": "cd sota_strike/chem_v4_council/council_04/c4_sub200m_physics_fable; $env:CUDA_VISIBLE_DEVICES='-1'; $env:OPENBLAS_NUM_THREADS='1'; $env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'; $env:NUMEXPR_NUM_THREADS='1'; python -I -B ..\\guard.py check.py",
+  "unresolved_questions": [
+    "The public 9/127/45 record passes chemistry with 3,210 CCX per pass although its continuous neighbour (14.31 mHa, wave-6 measurement, not reloaded here) is worse than the clean-room 9/127/48 state (12.76 mHa): it spends at most 195 mHa^2 on quantization and loader structure together where the SHL recipe spends 282 to 307 on the lock alone. Which lock and structure co-design halves the tax at 1,143 rows?",
+    "Does a state-aligned tree of the #90 type transfer to 28/63/24 and 15/95/29 (measured only on 10/127/43: 10 to 17 percent lower probe tax)?",
+    "Is the depth factor of 28/63/24 valid for B = 95? The 15/95/29 projection of 254.7M rests on a 30k scout.",
+    "Can the #98 one-body extractor recover e1 <= 20 mHa after an offset refit capped at the certified |h1'|_F (lambda_eff 46.922)?",
+    "The ideal per-word bit allocation removes 54 percent of the bits of the cold 28/63/24 state for 10 percent more uncompensated distortion; no loader family exploits irregular soft words. Is there a compiler for incompletely specified tables near its counting floor?"
+  ]
+}

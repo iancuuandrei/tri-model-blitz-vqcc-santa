@@ -1,0 +1,67 @@
+{
+  "discovery_id": "D-CHEM-0020",
+  "title": "Exact m<=20 Phase Transition (odd_m20 5+5+5 Join-Singles = 228 CCX, #83 3,870->3,838 = 268.25M), Cross-Batch Entropy Floor & circuits.py:465 CCZ_IF Audit (C1 Pista E2)",
+  "source_run": "Council 1 neon_code_audit (COMPLETED)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Applying #84 5+5+5 delayed-monomial + join-singles, 15! batch ordering, 127! row perm, #88 lambda_eff scaling, cross-batch nonlinear predictors, and circuits.py:465 mean-shot CCZ_IF reveals the exact 0.000 mHa lossless floor on #83 (3,870 CCX) and quantifies passive vs active compression headroom.",
+  "mechanism": "At m<=20 (9m<182 => m-2d>=+2 for d=5m-91), every one of the 155 planes in F_2^5 has >=3 internal paired vectors strictly inside row(M) (vs inside=0 at m=23), collapsing 5+5+5 join-singles to the exact algebraic rank floor W=ceil(3*91/2)=137 without beam search -> 228 CCX/follower (-4 CCX vs #83 4+7_asym 232, -1 CCX vs #84 std 229) plus -8 CCX leader 3+8 re-opt = 3,838 CCX/pass (268.25M, 0.000 mHa). Simultaneously proved passive cross-batch entropy sits at 29.976/30 bits (0/7 CV predictors beat marginal; gray_xor drop is a 5-bit sign-gauge relocation), DAG_delta=0, and circuits.py:465/565 legally scores CCZ_IF at 0.5 mean T strictly on HMR phase repair (saving +2.5 T/pass at k=0 n_anc=6, zero-anchor cubic peel impossible since 86+78=164<185).",
+  "component": "angle_compiler",
+  "requires": [
+    "pure_M16_gauge",
+    "J=5_brot=7",
+    "champion_table_269.47M",
+    "555_delayed_monomial_emitter"
+  ],
+  "provides": [
+    "m20_exact_555_join_singles_228ccx",
+    "lossless_83_3838ccx_268.25M",
+    "cross_batch_entropy_floor_proof",
+    "circuits465_ccz_if_k0_audit"
+  ],
+  "incompatible_with": [
+    "post_lock_127_row_permutation",
+    "passive_nonlinear_cross_batch_compression"
+  ],
+  "relaxes_assumptions": [
+    "m20_follower_floor_at_232_or_229_ccx",
+    "beam_search_required_for_555_at_m_le_20",
+    "k0_requires_9_deterministic_anchors"
+  ],
+  "resource_delta": {
+    "ccx_per_m20_follower": -4,
+    "ccx_pass_lossless_83": -32,
+    "verified_83_ccx_pass": 3838,
+    "verified_83_score_M": 268.250194,
+    "delta_vs_83_M": -1.216296,
+    "delta_vs_certified_86_M": -6.02936,
+    "varA_0word_lambda_eff": 46.923428,
+    "varA_score_M": 268.241293,
+    "k0_ccz_if_net_T_saving": 2.5,
+    "qubits": 0,
+    "e2_mHa_lossless": 0.0
+  },
+  "assumptions": [
+    "symbolic_bidirectional_replay_not_yet_3salt_WSL_certified",
+    "m_le_20_required_for_9m_lt_182_internal_plane_transition",
+    "CCZ_IF_requires_kickmix_Circuit_or_extended_kmb_opcodes"
+  ],
+  "evidence": [
+    "All 6 #83 m=20 followers (k=4,6,8,10,12,14) verified in RAM at 228 CCX (lo=11, hi=80, W=137, hmr=91, nq=128, 126/126 mutations rejected, 17,676 directed checks); 5+5+5 std k=4 = 229 CCX; 4+7_asym probe k=4 = 232 CCX",
+    "Leaders k=2,3,5,7,11,13 re-compiled & verified at dt=18 W=96 (274,273,273,273,274,273 CCX, -8 CCX total, 126/126 mutations rejected) -> 3,838 CCX/pass = 268,250,194.00 (0.000 mHa)",
+    "Exact Held-Karp DAG DP: DAG_delta=0 across #83 (2,732 orders), #86 (90), #78 (99,859); 127! random rho=0 perm breaks k=4 m16 20->30",
+    "Cross-batch entropy on #78/#86/#83: H_word=5.799/5.860/5.861 b, CV marginal 29.893/29.971/29.976 b unbeaten by all 7 nonlinear/linear/address CV predictors (30.120-30.762 b on #83), max pairwise bit MI <= 0.011 b on #83",
+    "Exhaustive branch Kickmix v2 replay verified CCZ_IF deg-3 (2.5 mean T, neg ctrl 4/64 phase errs), batched K=1..4 (1-2^-K mean T), PUSH_CONDITION deg-4 (1.0 mean T), and k=0 H=185 base9 tradeoff (n_anc=6 + 1 CCZ_IF = +2.5 T/pass net; n_anc=7 = +2.0 T without CCZ_IF); guard.py peak RSS 260.29 MB, exit 0"
+  ],
+  "counterexamples": [
+    "Post-lock 15! batch reordering saves 0 CCX on #78, #86, and #83; post-lock random 127! row permutation destroys m=20 lock (20->30)",
+    "Passive gray_xor/sm_xor/mod_sum_inv/mod_diff_noninv fail to reduce 35-bit m16 or LZMA below xor_B (31.129 b/row; gray_xor m16_30 drop is purely 5 sign-gauge bits)",
+    "Zero-anchor k=0 cubic peel is algebraically impossible (dim_cubic=86, 86+78=164<185) and n_anc=0..3 CCZ_IF costs 7.5-23.0 mean T (net worse by -1.5..-14.0 T); circuits.py:521-524 forbids stochastic data-path compression"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/neon_code_audit/check.py",
+  "reproduction_command": "python -I -B ../guard.py check.py (in council_01/neon_code_audit)",
+  "unresolved_questions": [
+    "Integrate odd_m20 5+5+5 join-singles (228 CCX) + leader dt=18 re-opt (-32 CCX -> 3,838 CCX = 268.25M) and k=0 keep_anc=7 test directly into #89 / next 3-salt official WSL certification",
+    "Combine odd_m20 (W=137) with D-CHEM-0005 planted pure-high controls (r=10 -> projected 218 CCX at m=20, L=15) in V8-OMEGA"
+  ]
+}

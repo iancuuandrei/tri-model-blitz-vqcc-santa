@@ -1,0 +1,118 @@
+{
+  "discovery_id": "D-CHEM-0022",
+  "title": "The refined R10 tree family recovers most of the final 80-wave loss but starts that interval higher",
+  "source_run": "Astra GPU Pilot #90 \u00b7 chem_astra_gpu90_r10_r9_leafcure",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "The large wave 240\u2013320 loss in the cold 10/127/43 grid depends on the tree and its preparation.",
+  "mechanism": "On the same seed-42 U,W, replace the protected tree with the refined #83 tree family and its tangent fit. Measure error at the same locked counts. The earlier penalty consumes part of the later gain.",
+  "component": "tree",
+  "requires": [
+    "Official packaged FCIDUMP and fixed shifts",
+    "Cold #83 phase5 B",
+    "127 private rows per group",
+    "7-bit words",
+    "Pure M16 sign rewrite"
+  ],
+  "provides": [
+    "R10 matched first-lock trajectories",
+    "Full-row holdout-controlled leaf alignment on both topologies",
+    "Physical coordinate acceptance and independent table readback"
+  ],
+  "incompatible_with": [
+    "Attributing the entire difference to topology in isolation",
+    "Counting a partially locked grid as a submission"
+  ],
+  "relaxes_assumptions": [
+    "The protected sign recurrence need not hold on every edge if exact post-sign reconstruction and M16 purity are independently verified."
+  ],
+  "resource_delta": {
+    "A": 0,
+    "H16": 0,
+    "Q": 0,
+    "T_nl": 0,
+    "CCX_per_pass": null,
+    "change_first_lock_e2_mHa": -1.9560016409137084,
+    "change_tail_mHa2": -104.3446648690429
+  },
+  "assumptions": [
+    "Same cold U,W before tree-specific preparation",
+    "One seed",
+    "Unmodified numerical evaluator",
+    "The #83 protected grid is an imported and independently rechecked control."
+  ],
+  "evidence": [
+    {
+      "arm": "B/cureP",
+      "curve": {
+        "120": 13.69159462441856,
+        "160": 14.70122672116153,
+        "240": 19.047280001625605,
+        "320": 22.29641880863306,
+        "80": 13.227921579587287,
+        "rise_mHa2": 134.3314162296394,
+        "remaining_mHa2_at_240": 37.20112453967329
+      }
+    },
+    {
+      "arm": "B/cureR",
+      "curve": {
+        "120": 13.972740401859406,
+        "160": 14.935925937651938,
+        "240": 18.52149766883564,
+        "320": 20.327282743649228,
+        "80": 13.324911489380561,
+        "rise_mHa2": 70.15254784357563,
+        "remaining_mHa2_at_240": 56.95412410331596
+      }
+    },
+    {
+      "arm": "B/lockR",
+      "curve": {
+        "120": 14.246154103864207,
+        "160": 15.649760907157816,
+        "240": 19.58136738703928,
+        "320": 20.43828401362758,
+        "80": 13.504860552123994,
+        "rise_mHa2": 34.293504675499264,
+        "remaining_mHa2_at_240": 16.57005125379453
+      }
+    },
+    {
+      "arm": "B/protected83",
+      "curve": {
+        "120": 13.705994251965029,
+        "160": 14.669458413833148,
+        "240": 19.049038307291305,
+        "320": 22.39428565454129,
+        "80": 13.135720933510735,
+        "rise_mHa2": 138.63816954454217,
+        "remaining_mHa2_at_240": 37.13413956734843
+      }
+    },
+    {
+      "ledger": "trials.csv",
+      "raw": "RESULTS.json",
+      "chart": "comparison.html"
+    }
+  ],
+  "counterexamples": [
+    "The refined family has higher error at wave 240 than the protected control.",
+    "A lower nearest-word cost cannot establish a full-grid pass."
+  ],
+  "implementation_patch": [
+    "trees.py",
+    "experiment.py",
+    "align90.py",
+    "sensitivity90.py",
+    "cuda_prices90.py",
+    "cure90.py",
+    "readback.py",
+    "continuous90.py"
+  ],
+  "reproduction_command": "In a fresh sibling containing the source and topology, run pwsh -NoProfile -File .\\replay90.ps1 as described in REPRODUCE.md.",
+  "unresolved_questions": [
+    "How much of the gain survives at equal inner iteration budgets and equal tangent fits?",
+    "Can a continuation protect the lower wave 240 error without giving it back during the last 80 waves?"
+  ]
+}

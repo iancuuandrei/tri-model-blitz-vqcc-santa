@@ -1,0 +1,64 @@
+{
+  "license": "Apache-2.0",
+  "track": "astra_s3",
+  "input": "36 D + 35 N words at native #76 terminal scale, 13 additional live environment bits, 865 live qubits. Q considered from 889 to 980 inclusive.",
+  "output": "(D,K76) with D' K76 = P^2 N mod D. Return (D,K76) to (D,N). Classical reference only.",
+  "compatible_with": ["#76 terminal scale", "#76 unchanged weighted Chien interface", "squarefree public padding", "arbitrary nonzero leading scale"],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "Word-level weighted S3 both ways, compact dual chart, four-column Hankel switch, exact binary affine dimensions and conditional tariff screens. No circuit build.",
+  "verified": {
+    "weighted": 102400,
+    "historical": 14,
+    "word_errors": 0,
+    "K76_sha256": "7087d4bccdcd295a2d1fd57295b33a8cdd309cb537d18a90d7417aead4fd0285",
+    "raw_degree31": 23,
+    "weighted_dual_degree31": 29,
+    "irregular_weighted": 409,
+    "colliding_dual_pairs": 17,
+    "directed_basis_cases": 1225,
+    "all_padding_weights": 36,
+    "four_column_inverse_native": 1038,
+    "four_column_inverse_directed": 1225,
+    "binary_affine_rank_forward": 7344,
+    "binary_affine_rank_return": 14292,
+    "rank_L_R": 840,
+    "rank_L_C": 636,
+    "rank_L_s33": 828,
+    "minimum_simultaneous_linear_Q": {"L_and_R": 1273, "L_and_C": 1069, "L_and_s33": 1261}
+  },
+  "projected": {
+    "widths_examined": 92,
+    "unchanged_front_and_Chien_T": 236340.1599511719,
+    "one_mixed_layer_each_way": {
+      "model": "42 T per GF4096 multiplication and at least 1 T per additional independent pure control bit, no mixed product reused as operand",
+      "best_Q": 889,
+      "forward_floor_T": 32592,
+      "return_floor_T": 63858,
+      "combined_floor_T": 96450,
+      "whole_floor_B": 313.31466805940346
+    },
+    "full_restarts_with_L_readable": {
+      "best_Q": 945,
+      "banks": 5,
+      "forward_subtotal_T": 56891.854687499996,
+      "whole_floor_B": 311.94765840074984,
+      "return_granted_free": true
+    },
+    "separate_euclid_with_public_packing": {
+      "regular_T": 92856,
+      "discounted_T": 92485.120078125,
+      "whole_B_at_Q889": 309.5818201987577
+    },
+    "new_score": null
+  },
+  "missing": [
+    "In-place simultaneous generation and consumption of the Hankel coefficients while the locator is overwritten",
+    "Coherent handling of variable pivots, boundary scalings and chart retrieval",
+    "Gates in both directions, physical scratch cleanup, HMR signs and complete charged ledger"
+  ],
+  "net_saving": null,
+  "build": false
+}

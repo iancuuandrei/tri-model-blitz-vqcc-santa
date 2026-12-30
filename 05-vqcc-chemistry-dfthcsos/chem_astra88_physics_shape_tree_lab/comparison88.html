@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeMoCo · Givens split sensitivity</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#202532);font-family:var(--font-sans,system-ui);font-size:13px;font-variant-numeric:tabular-nums}
+header,.keys{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+strong,h2{font-weight:600}h2{font-size:15px;margin:0}
+button{color:inherit;background:transparent;border:1px solid var(--border,#bbb);padding:5px 10px;border-radius:var(--radius,6px);font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--secondary,#e7e9ef);font-weight:600}
+.keys{justify-content:flex-start;gap:14px;margin:13px 0}
+i{display:inline-block;background:var(--color);height:8px;width:8px;border-radius:2px;margin-right:5px}
+#bars{height:143px;display:flex;align-items:stretch;gap:4px;background:linear-gradient(to bottom,transparent 49.6%,var(--border,#ddd) 50%,transparent 50.4%);border-bottom:1px solid var(--border,#ddd)}
+#bars>div{flex:1;display:flex;gap:3px;align-items:flex-end;justify-content:center;position:relative}
+.bar{width:24%;max-width:16px;background:var(--color);border-radius:2px 2px 0 0}
+.bar:hover{outline:2px solid currentColor}.bars x{display:block}
+#ticks{display:flex;gap:4px;margin:6px 0 16px;font-size:11px;color:var(--muted-foreground,#78808a)}
+#ticks span{flex:1;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{text-align:right;font-weight:400;padding:7px 3px;border-top:1px solid var(--border,#ddd)}
+th{color:var(--muted-foreground,#78808a)}td:first-child,th:first-child{text-align:left}
+p{font-size:12px;line-height:1.55;margin:9px 0 0;color:var(--muted-foreground,#78808a)}
+@media(max-width:440px){#bars>div{gap:1px}#ticks{font-size:10px}table{font-size:11px}th,td{padding:6px 2px}.keys{gap:8px;font-size:12px}}
+</style></head>
+<body>
+<header><h2>Stiffness by follower batch</h2><div><button onclick="paint('42')" id="s42">11/127/42</button> <button onclick="paint('37')" id="s37">11/127/37</button></div></header>
+<div id="keys" class="keys"></div>
+<div id="bars" aria-label="Sum of squared two-body tensor derivatives in each batch, from 0 to 30."></div><div id="ticks"></div>
+<table><thead><tr><th>Tree</th><th>B0–2 share</th><th>Peak B3–14</th><th>Raw e₂</th><th>Refit e₂</th></tr></thead><tbody id="data"></tbody></table>
+<p>Stiffness is the sum of squared two-body derivatives per radian. Errors are in mHa. All three trees exceeded the 20 mHa limit after the same 14 locking waves and 15 weight sweeps.</p>
+<script>
+const values=[{"c":"37","id":"tree79","share":0.6237396043799814,"peak":25.683874512326376,"tail":141.57945455522253,"batches":[143.43840195977992,59.772186211030935,31.490469927767556,25.683874512326376,16.533504374617745,13.370777748945562,15.411385595629067,8.842809533040453,6.565962982883306,13.844736950253866,7.371981203336949,6.473227243698036,13.741732964736762,6.7133749905111815,7.026086455243249],"raw":253.06828690940696,"shl":50.579327732911814},{"c":"42","id":"tree79","share":0.6241343478996878,"peak":24.844628533712388,"tail":135.93459190328593,"batches":[137.95268457608665,57.677304419285775,30.092812224901877,24.844628533712388,15.733406105321443,13.031319563865313,14.928224218259766,8.59529663616046,6.330469197102739,13.162315817367706,7.0454612137357,6.1168068305862455,13.073945868881626,6.400882844383414,6.671835073909124],"raw":254.6514612290261,"shl":50.628172659764026},{"c":"37","id":"stiffness","share":0.6722537137539805,"peak":14.929360434107247,"tail":125.47756191387909,"batches":[165.00101038573516,54.90342196244773,37.467689104572756,14.853456338244209,10.869522421324136,10.770286324904033,14.680517887407833,7.4703046567065705,7.205052572870576,14.929360434107247,7.398590415140308,7.528250833768491,14.88729398924516,7.453855803003215,7.431070237157303],"raw":295.3910503797842,"shl":54.79120217037652},{"c":"42","id":"stiffness","share":0.6716244946409816,"peak":14.40111956295332,"tail":120.69081205876826,"batches":[158.92568666524113,51.96855747949451,35.953965706229994,14.236895979581423,10.41355714706693,10.567524047046234,14.40111956295332,7.230462207372108,7.168567483383051,14.154788133376835,7.117212363525427,7.035630715576316,14.183999598946919,7.16464163367243,7.016413186267252],"raw":280.7038695092628,"shl":55.20265293694358},{"c":"37","id":"lowquant","share":0.6008165128545269,"peak":22.706201088204864,"tail":152.49678202091647,"batches":[133.33982757815855,62.78492225943495,33.40023740706745,22.706201088204864,13.31718154816873,15.243071877047957,22.029794540504913,13.199166937883774,8.827512735741994,20.284435186314077,10.447827583678198,9.834764137550838,8.304924984911343,3.9745346072890917,4.327366793620716],"raw":247.65109958815958,"shl":52.336539094821326},{"c":"42","id":"lowquant","share":0.6002984900591596,"peak":21.966030779823175,"tail":146.87123655479712,"batches":[128.16902195007643,60.37916477510336,32.032870249100554,21.966030779823175,12.911633960306547,14.629068510850788,21.10402866921473,12.729130848528406,8.371715111537227,19.371646341617435,10.054767820832623,9.315528324959146,8.210419265075268,3.9796552084601,4.227611713591701],"raw":243.05515905853977,"shl":53.76989876376751}], labels=['#79','Concentrated','Low rounding'], colors=['var(--chart-1,#3776bd)','var(--chart-2,#139781)','var(--chart-4,#d98429)'];
+const el=id=>document.getElementById(id);
+function paint(c){
+for(const id of ['42','37']) el('s'+id).setAttribute('aria-pressed',String(id===c));
+const r=values.filter(x=>x.c===c), nums=Array.from({length:12},(_,i)=>i+3);
+el('keys').innerHTML=labels.map((v,i)=>'<span><i style="--color:'+colors[i]+'"></i>'+v+'</span>').join('');
+el('bars').innerHTML=nums.map(k=>'<div>'+r.map((v,i)=>'<span class="bar" title="'+labels[i]+' · B'+k+' · '+v.batches[k].toFixed(3)+'" style="--color:'+colors[i]+';height:'+100*v.batches[k]/30+'%"></span>').join('')+'</div>').join('');
+el('ticks').innerHTML=nums.map(k=>'<span>B'+k+'</span>').join('');
+el('data').innerHTML=r.map((v,i)=>'<tr><td>'+labels[i]+'</td><td>'+(100*v.share).toFixed(1)+'%</td><td>'+v.peak.toFixed(2)+'</td><td>'+v.raw.toFixed(2)+'</td><td>'+v.shl.toFixed(2)+'</td></tr>').join('');
+}paint('42');
+</script>
+</body></html>

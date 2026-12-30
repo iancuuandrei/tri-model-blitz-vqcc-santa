@@ -1,0 +1,636 @@
+{
+  "PROJECTED": {
+    "HMR": null,
+    "best_bounded_SolveDQE_opt_ref": {
+      "Q": 900,
+      "b_words": 5,
+      "budget_300B_T": 72366.485,
+      "excess_300B_T": 71577.515,
+      "right_T": 143944,
+      "whole_B": 369.066646
+    },
+    "best_bounded_SolveDQE_real_elo": {
+      "Q": 948,
+      "b_words": 9,
+      "budget_300B_T": 48483.372,
+      "excess_300B_T": 113688.628,
+      "right_T": 162172,
+      "whole_B": 421.713971
+    },
+    "best_half_split_HGCD_Qge1032": {
+      "Q": 1032,
+      "budget_300B_T": 12618.805,
+      "excess_300B_T": 63033.195,
+      "right_T": 75652,
+      "whole_B": 379.971537
+    },
+    "budget_Q889_tail_and_right_290B_T": 68898.458979,
+    "budget_Q889_tail_and_right_300B_T": 79520.054259,
+    "build": false,
+    "complete_Q": null,
+    "excluded": [
+      "Full coherent right-child circuit for r=17/18 (only 2x2 local Schur-Bezoutian primitive is gate-verified)",
+      "Coherent variable-rank / variable-jump routing beyond 2x2 and cut m<=16 control generation/cleanup",
+      "Storage and uncomputation of 32-word tail garbage in Generalized Schur or (D',Q') in recursive SolveDQE",
+      "Monic-to-native S3 interface, squarefree padding, and competition KMB build"
+    ],
+    "family": "Block Hankel Schur complement, Bezoutian congruence, Generalized Schur / Half-GCD on (C,G), and zero-Mobius recursive Block-Schur (SolveDQE)",
+    "forward_T": null,
+    "full_CG_HGCD_Q1224_entire_front_cap_T": 35201.994,
+    "full_CG_HGCD_T_both": 73888,
+    "full_CG_HGCD_min_Q": 1224,
+    "net_saving": null,
+    "return_T": null,
+    "verdict": "FALSIFIED_FOR_SUB_300B_IN_Q889_1150"
+  },
+  "SPDX": "Apache-2.0",
+  "VERIFIED": {
+    "check_py_sha256": "653a11f4ad6f0205623871662dc3f097ae3bd2f41b59e256c64fe5a75394c6cb",
+    "cohorts": {
+      "directed_631": {
+        "cuts": {
+          "0": 154,
+          "1": 1,
+          "10": 10,
+          "11": 11,
+          "12": 12,
+          "13": 13,
+          "14": 14,
+          "15": 15,
+          "16": 40,
+          "17": 35,
+          "18": 282,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 7,
+          "8": 8,
+          "9": 9
+        },
+        "distinct_cut_rank_pairs_matrix_checked": 48,
+        "explicit_schur_bezoutian_matrix_checks": 477,
+        "gate_schur2x2": {
+          "HMR_checked_lanes": 332946,
+          "branches": {
+            "B1_regular_incl_e0_zero": 222,
+            "B2_singular_det0_e0_nz": 32,
+            "B3_bypass_e0_e1_zero": 223
+          },
+          "dirty_scratch": 0,
+          "excluded_m0_rows": 154,
+          "hmr_errors": 0,
+          "ledger": {
+            "HMR_forward": 349,
+            "HMR_return": 349,
+            "HMR_total": 698,
+            "aux_Q": 117,
+            "forward_T": 1319,
+            "ops": {
+              "CCX": 2860,
+              "CX": 91880,
+              "CZ_IF": 8772,
+              "HMR": 698,
+              "SWAP": 72,
+              "X": 240,
+              "Z_IF": 246
+            },
+            "peak_Q": 957,
+            "return_T": 1541
+          },
+          "phase_errors": 0,
+          "rows": 477,
+          "value_errors": 0
+        },
+        "gen_schur_jump_histogram": {
+          "1": 3090,
+          "19": 17,
+          "2": 55,
+          "20": 16,
+          "21": 15,
+          "22": 14,
+          "23": 13,
+          "24": 12,
+          "25": 11,
+          "26": 10,
+          "27": 9,
+          "28": 8,
+          "29": 7,
+          "3": 42,
+          "30": 6,
+          "31": 5,
+          "32": 4,
+          "33": 3,
+          "34": 2,
+          "35": 1,
+          "4": 26,
+          "5": 18,
+          "6": 11,
+          "7": 6,
+          "8": 1
+        },
+        "merged_NA_sha256": "2257d7d3be3bfe4924b1c1abb53326a233071dd7fdbfb04754bb8606225666c1",
+        "right_rank_histogram": {
+          "0": 171,
+          "1": 18,
+          "10": 16,
+          "11": 16,
+          "12": 14,
+          "13": 13,
+          "14": 18,
+          "15": 35,
+          "16": 18,
+          "17": 18,
+          "2": 18,
+          "3": 18,
+          "4": 18,
+          "5": 18,
+          "6": 18,
+          "7": 18,
+          "8": 16,
+          "9": 16
+        },
+        "right_uv_sha256": "4413c4a553a3ff044e7ac73b6d6dd378c6e6e489a38054a70480a699de03df95",
+        "stats": {
+          "covered_nonempty": 477,
+          "deg_v_lt_kronecker_rank": 31,
+          "full_rank": 18,
+          "m0_uncut": 154,
+          "rank_deficient": 459,
+          "zero_Dm": 22,
+          "zero_E0": 232,
+          "zero_E0_E1": 223,
+          "zero_Q0": 58,
+          "zero_child": 171
+        },
+        "total_rows": 631
+      },
+      "historical_14": {
+        "cuts": {
+          "18": 14
+        },
+        "distinct_cut_rank_pairs_matrix_checked": 7,
+        "explicit_schur_bezoutian_matrix_checks": 14,
+        "gate_schur2x2": {
+          "HMR_checked_lanes": 9772,
+          "branches": {
+            "B1_regular_incl_e0_zero": 14,
+            "B2_singular_det0_e0_nz": 0,
+            "B3_bypass_e0_e1_zero": 0
+          },
+          "dirty_scratch": 0,
+          "excluded_m0_rows": 0,
+          "hmr_errors": 0,
+          "ledger": {
+            "HMR_forward": 349,
+            "HMR_return": 349,
+            "HMR_total": 698,
+            "aux_Q": 117,
+            "forward_T": 1319,
+            "ops": {
+              "CCX": 2860,
+              "CX": 91880,
+              "CZ_IF": 8772,
+              "HMR": 698,
+              "SWAP": 72,
+              "X": 240,
+              "Z_IF": 246
+            },
+            "peak_Q": 957,
+            "return_T": 1541
+          },
+          "phase_errors": 0,
+          "rows": 14,
+          "value_errors": 0
+        },
+        "gen_schur_jump_histogram": {
+          "1": 188
+        },
+        "merged_NA_sha256": "2e5d3ee19766ecea24d2ec81ab94b1b06c5d3875e0f6f1e4b99780707158e67e",
+        "right_rank_histogram": {
+          "10": 1,
+          "11": 1,
+          "12": 2,
+          "13": 3,
+          "14": 2,
+          "15": 4,
+          "16": 1
+        },
+        "right_uv_sha256": "7fd523ae2d0fd9606e53a32b4dd10d36adc0bfb0a8bbcc0da823549e1701e80e",
+        "stats": {
+          "covered_nonempty": 14,
+          "deg_v_lt_kronecker_rank": 0,
+          "full_rank": 0,
+          "rank_deficient": 14,
+          "zero_Dm": 0,
+          "zero_E0": 0,
+          "zero_E0_E1": 0,
+          "zero_Q0": 0,
+          "zero_child": 0
+        },
+        "total_rows": 14
+      },
+      "weighted_102400": {
+        "cuts": {
+          "17": 38,
+          "18": 102362
+        },
+        "distinct_cut_rank_pairs_matrix_checked": 26,
+        "explicit_schur_bezoutian_matrix_checks": 682,
+        "gate_schur2x2": {
+          "HMR_checked_lanes": 71475200,
+          "branches": {
+            "B1_regular_incl_e0_zero": 102386,
+            "B2_singular_det0_e0_nz": 14,
+            "B3_bypass_e0_e1_zero": 0
+          },
+          "dirty_scratch": 0,
+          "excluded_m0_rows": 0,
+          "hmr_errors": 0,
+          "ledger": {
+            "HMR_forward": 349,
+            "HMR_return": 349,
+            "HMR_total": 698,
+            "aux_Q": 117,
+            "forward_T": 1319,
+            "ops": {
+              "CCX": 2860,
+              "CX": 91880,
+              "CZ_IF": 8772,
+              "HMR": 698,
+              "SWAP": 72,
+              "X": 240,
+              "Z_IF": 246
+            },
+            "peak_Q": 957,
+            "return_T": 1541
+          },
+          "phase_errors": 0,
+          "rows": 102400,
+          "value_errors": 0
+        },
+        "gen_schur_jump_histogram": {
+          "1": 1335199,
+          "2": 302
+        },
+        "merged_NA_sha256": "eb0c8d53713023302b7a627396e00f6527e233e1e0410fc845d5d482ca51665f",
+        "right_rank_histogram": {
+          "1": 1,
+          "10": 6414,
+          "11": 10087,
+          "12": 14490,
+          "13": 17619,
+          "14": 19029,
+          "15": 15788,
+          "16": 9505,
+          "17": 2820,
+          "18": 1,
+          "2": 9,
+          "3": 17,
+          "4": 50,
+          "5": 129,
+          "6": 314,
+          "7": 803,
+          "8": 1821,
+          "9": 3503
+        },
+        "right_uv_sha256": "b2f77aac25ab0d4eec37ad87b64a561445530350060ca377c7b3165ea1876e22",
+        "stats": {
+          "covered_nonempty": 102400,
+          "deg_v_lt_kronecker_rank": 26,
+          "full_rank": 2818,
+          "rank_deficient": 99582,
+          "zero_Dm": 26,
+          "zero_E0": 57,
+          "zero_E0_E1": 0,
+          "zero_Q0": 30,
+          "zero_child": 0
+        },
+        "total_rows": 102400
+      }
+    },
+    "family_exact_counts_and_dp": {
+      "Q_range": [
+        889,
+        1150
+      ],
+      "S1_explicit_schur": {
+        "both_ways_T_lb": 207792,
+        "extra_words": 170,
+        "extract_uv_mul": 64,
+        "form_Bezoutian_mul": 306,
+        "form_G_mul": 141,
+        "form_M12T_B_M12_fast_mul_lb": 1120,
+        "min_Q": 2880,
+        "one_way_mul_lb": 2447,
+        "sym_ldlt_mul": 816
+      },
+      "S2_stepwise_gen_schur": {
+        "CG_both_ways_T": 89520,
+        "CG_one_way_mul": 1039,
+        "CorigE_both_ways_T": 88512,
+        "CorigE_one_way_mul": 1027,
+        "inversions_one_way_T": 1122,
+        "min_Q_m17": 1248,
+        "min_Q_m18": 1224,
+        "schur_steps_mul": 561,
+        "setup_CG_mul": 190,
+        "setup_CorigE_mul": 178,
+        "unwind_mul": 288
+      },
+      "S3_half_gcd_cg": {
+        "Q1224_entire_front_300B_T": 35201.994,
+        "Q1224_score_B_with_CG_refresh": 525.81322,
+        "Q1224_total_300B_T": 168093.798,
+        "free_cof_CG_both_T": 64396,
+        "free_cof_CorigE_both_T": 63388,
+        "free_cof_hgcd_mul": 541,
+        "full_C_min_Q_m18": 1224,
+        "half_split_k9_refresh_CG_both_T": 75652,
+        "half_split_min_Q_m18": 1032,
+        "m17_r18_refresh_CG_both_T": 79944,
+        "matrix2x2_CG_both_T": 70948,
+        "matrix2x2_CorigE_both_T": 69940,
+        "matrix2x2_hgcd_mul": 619,
+        "matrix2x2_tree": "8(4(2(1(1,1),1(1,1)),2(1(1,1),1(1,1))),4(2(1(1,1),1(1,1)),2(1(1,1),1(1,1(1,1)))))",
+        "refresh_CG_both_T": 73888,
+        "refresh_CorigE_both_T": 72880,
+        "refresh_hgcd_mul": 654,
+        "refresh_tree": "7(3(1(1,1(1,1)),2(1(1,1),1(1,1))),4(2(1(1,1),1(1,1)),3(1(1,1(1,1)),1(1,1(1,1)))))",
+        "setup_CG_mul": 190,
+        "setup_CorigE_mul": 178
+      },
+      "S4_zero_mobius_solve_dqe": {
+        "m17_r18_unbounded": {
+          "opt_ref": {
+            "both_ways_T": 96408,
+            "mul_one_way": 1110,
+            "tree": "9(5(3(2(1(1,1),1),1(1,1)),2(1(1,1),1(1,1))),5(3(2(1(1,1),1),1(1,1)),2(1(1,1),1(1,1))))"
+          },
+          "real_elo_ref": {
+            "both_ways_T": 119088,
+            "mul_one_way": 1380,
+            "tree": "8(4(2(1(1,1),1(1,1)),2(1(1,1),1(1,1))),4(2(1(1,1),1(1,1)),2(1(1,1),2(1(1,1),1(1,1)))))"
+          }
+        },
+        "m18_r17_unbounded": {
+          "mat_free_elo": {
+            "both_ways_T": 81868,
+            "mul_one_way": 939,
+            "tree": "11(7(5(3(2(1(1,1),1),1(1,1)),1(1,1)),2(1(1,1),1(1,1))),4(2(1(1,1),1(1,1)),1(1,1)))"
+          },
+          "mat_real_elo": {
+            "both_ways_T": 105136,
+            "mul_one_way": 1216,
+            "tree": "8(4(2(1(1,1),1(1,1)),2(1(1,1),1(1,1))),4(2(1(1,1),1(1,1)),2(1(1,1),1(1,1(1,1)))))"
+          },
+          "opt_free_cof": {
+            "both_ways_T": 72544,
+            "mul_one_way": 828,
+            "tree": "12(8(5(3(2(1(1,1),1),1(1,1)),2(1(1,1),1)),2(1(1,1),1(1,1))),3(2(1(1,1),1),1(1,1)))"
+          },
+          "opt_ref": {
+            "both_ways_T": 88084,
+            "mul_one_way": 1013,
+            "tree": "9(5(3(2(1(1,1),1),1(1,1)),2(1(1,1),1(1,1))),4(2(1(1,1),1(1,1)),2(1(1,1),1(1,1))))"
+          },
+          "real_elo_ref": {
+            "both_ways_T": 108664,
+            "mul_one_way": 1258,
+            "tree": "8(4(2(1(1,1),1(1,1)),2(1(1,1),1(1,1))),4(2(1(1,1),1(1,1)),2(1(1,1),1(1,1(1,1)))))"
+          }
+        }
+      },
+      "best_over_Q889_1150": {
+        "S3_half_split_Qge1032": {
+          "Q": 1032,
+          "budget_300B_T": 12618.805,
+          "excess_300B_T": 63033.195,
+          "right_T": 75652,
+          "whole_B": 379.971537
+        },
+        "S4_bounded_opt_ref": {
+          "Q": 900,
+          "b_words": 5,
+          "budget_300B_T": 72366.485,
+          "excess_300B_T": 71577.515,
+          "right_T": 143944,
+          "whole_B": 369.066646
+        },
+        "S4_bounded_real_elo": {
+          "Q": 948,
+          "b_words": 9,
+          "budget_300B_T": 48483.372,
+          "excess_300B_T": 113688.628,
+          "right_T": 162172,
+          "whole_B": 421.713971
+        }
+      },
+      "selected_widths": {
+        "1008": {
+          "DN_cap_300B_T": 114960.786,
+          "S4_bounded_opt_ref_B": 394.124351,
+          "S4_bounded_opt_ref_T": 99172,
+          "S4_bounded_real_elo_B": 438.5556,
+          "S4_bounded_real_elo_T": 135880,
+          "b_words": 14,
+          "tail_and_right_290B_T": 13147.033,
+          "tail_and_right_300B_T": 21408.786
+        },
+        "1032": {
+          "DN_cap_300B_T": 103566.805,
+          "S4_bounded_opt_ref_B": 409.811854,
+          "S4_bounded_opt_ref_T": 99172,
+          "S4_bounded_real_elo_B": 456.384064,
+          "S4_bounded_real_elo_T": 135880,
+          "b_words": 16,
+          "tail_and_right_290B_T": 4736.852,
+          "tail_and_right_300B_T": 12618.805
+        },
+        "1056": {
+          "DN_cap_300B_T": 92940.824,
+          "S4_bounded_opt_ref_B": 420.39072,
+          "S4_bounded_opt_ref_T": 93880,
+          "S4_bounded_real_elo_B": 461.454759,
+          "S4_bounded_real_elo_T": 124792,
+          "b_words": 18,
+          "tail_and_right_290B_T": -4274.93,
+          "tail_and_right_300B_T": 3252.824
+        },
+        "1150": {
+          "DN_cap_300B_T": 57530.951,
+          "S4_bounded_opt_ref_B": 489.035783,
+          "S4_bounded_opt_ref_T": 89680,
+          "S4_bounded_real_elo_B": 527.413549,
+          "S4_bounded_real_elo_T": 114040,
+          "b_words": 25,
+          "tail_and_right_290B_T": -36656.474,
+          "tail_and_right_300B_T": -30309.049
+        },
+        "889": {
+          "DN_cap_300B_T": 185756.054,
+          "S4_bounded_opt_ref_B": 473.665011,
+          "S4_bounded_opt_ref_T": 263980,
+          "S4_bounded_real_elo_B": 621.394232,
+          "S4_bounded_real_elo_T": 420892,
+          "b_words": 4,
+          "tail_and_right_290B_T": 68898.459,
+          "tail_and_right_300B_T": 79520.054
+        },
+        "900": {
+          "DN_cap_300B_T": 178014.485,
+          "S4_bounded_opt_ref_B": 369.066646,
+          "S4_bounded_opt_ref_T": 143944,
+          "S4_bounded_real_elo_B": 441.042031,
+          "S4_bounded_real_elo_T": 218536,
+          "b_words": 5,
+          "tail_and_right_290B_T": 62002.942,
+          "tail_and_right_300B_T": 72366.485
+        },
+        "913": {
+          "DN_cap_300B_T": 169223.671,
+          "S4_bounded_opt_ref_B": 378.137338,
+          "S4_bounded_opt_ref_T": 143944,
+          "S4_bounded_real_elo_B": 452.207029,
+          "S4_bounded_real_elo_T": 218536,
+          "b_words": 6,
+          "tail_and_right_290B_T": 55185.155,
+          "tail_and_right_300B_T": 65255.671
+        },
+        "924": {
+          "DN_cap_300B_T": 162073.262,
+          "S4_bounded_opt_ref_B": 385.595294,
+          "S4_bounded_opt_ref_T": 143944,
+          "S4_bounded_real_elo_B": 461.460549,
+          "S4_bounded_real_elo_T": 218536,
+          "b_words": 7,
+          "tail_and_right_290B_T": 49953.093,
+          "tail_and_right_300B_T": 59785.262
+        },
+        "936": {
+          "DN_cap_300B_T": 154558.537,
+          "S4_bounded_opt_ref_B": 394.448449,
+          "S4_bounded_opt_ref_T": 143944,
+          "S4_bounded_real_elo_B": 472.297026,
+          "S4_bounded_real_elo_T": 218536,
+          "b_words": 8,
+          "tail_and_right_290B_T": 43864.859,
+          "tail_and_right_300B_T": 53446.537
+        },
+        "948": {
+          "DN_cap_300B_T": 147327.372,
+          "S4_bounded_opt_ref_B": 369.105151,
+          "S4_bounded_opt_ref_T": 113032,
+          "S4_bounded_real_elo_B": 421.713971,
+          "S4_bounded_real_elo_T": 162172,
+          "b_words": 9,
+          "tail_and_right_290B_T": 39142.732,
+          "tail_and_right_300B_T": 48483.372
+        },
+        "957": {
+          "DN_cap_300B_T": 142081.575,
+          "S4_bounded_opt_ref_B": 375.047001,
+          "S4_bounded_opt_ref_T": 113032,
+          "S4_bounded_real_elo_B": 428.659464,
+          "S4_bounded_real_elo_T": 162172,
+          "b_words": 9,
+          "tail_and_right_290B_T": 35079.795,
+          "tail_and_right_300B_T": 44245.575
+        },
+        "960": {
+          "DN_cap_300B_T": 140365.676,
+          "S4_bounded_opt_ref_B": 377.125417,
+          "S4_bounded_opt_ref_T": 113032,
+          "S4_bounded_real_elo_B": 431.074535,
+          "S4_bounded_real_elo_T": 162172,
+          "b_words": 10,
+          "tail_and_right_290B_T": 33673.094,
+          "tail_and_right_300B_T": 42781.676
+        }
+      },
+      "widths_scanned": 262
+    },
+    "gate_schur2x2_summary": {
+      "F_like_quantities_stored": "0 extra F buffer words; in-place registers hold (s00=F0, s01=F1, r0=(DE)_2, r1=F3+C2*F1), toggling r0<->s11=F2 transiently; F3..F33 never computed.",
+      "all_value_phase_hmr_errors": 0,
+      "ledger": {
+        "HMR_forward": 349,
+        "HMR_return": 349,
+        "HMR_total": 698,
+        "aux_Q": 117,
+        "forward_T": 1319,
+        "ops": {
+          "CCX": 2860,
+          "CX": 91880,
+          "CZ_IF": 8772,
+          "HMR": 698,
+          "SWAP": 72,
+          "X": 240,
+          "Z_IF": 246
+        },
+        "peak_Q": 957,
+        "return_T": 1541
+      },
+      "synthetic_4096": {
+        "B1": 2048,
+        "B2": 1024,
+        "B3": 1024,
+        "HMR_checked": 2859008,
+        "hmr_errors": 0,
+        "phase_errors": 0,
+        "rows": 4096,
+        "value_errors": 0
+      },
+      "total_HMR_checked_lanes": 74676926,
+      "total_gate_rows": 106987
+    },
+    "input_S_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac",
+    "lifting_merged_reference_sha256": "817bec172c630f385c0192d63c34753dfb8e1d8702eba9dfbc7135d1aff4dbd1",
+    "read_only_sha256": {
+      "chair/chart.py": "e0f750e07cabbffd7787ad876ac6707590b20295c9651ae29cd0e6cbdac2e5a3",
+      "chair/core.py": "c19b8bdbbe512b1e75d7d9c5e6ab0277821e4180f12cb1d037e870a8a1bf8f58",
+      "chair/council.py": "2fe4c0e3962e864e1bb9000728f973f81aa80236dae27eb61f98b98fe6542347",
+      "chair/lifting.py": "e10df82c253f21e40bd9ad6d477e82f486e62413020cd47bafd8090d4efbe3b5",
+      "chair/pivot.py": "7b70d76f8b6bb1fbb5e5da6deb96a0ccddde53edcca6f17e413d16a0b7f2067f",
+      "chair/price.py": "7894959881ac4c4fbd2313e8beddf43e3aaabdc9f36348c31b0d4657016a517c",
+      "neon_blocks/check.py": "a692af67e1862efd66f24289370f023358985a22ece3b27230a2b33823ab8f1f",
+      "neon_walk/check.py": "09609bb736d721e6e1a3ef7f262cb775473d58effd69696c09e2a50ba74dde58",
+      "shared.py": "79f4d33ff35fd1cadd9a15353c5bffe9d2775ad9520e001d6807eef2486f22b2"
+    },
+    "scope": "Word-level verification of Block-Hankel Schur complement congruence S_tilde = H_r(DE) + M12^T B(d,q) M12 = L_C H_r(F_r) L_C^T, Bezoutian inverse B(d,q) = H_11^{-1}, rank-2 Hankel displacement, rank-deficient boundary-column extraction of (u,v) and merged A_min, vectorized Generalized Schur on (C,G) with zero-history inverse E = u/(Dv+z^2 Qu) mod z^{2r} and 70-moment restoration across all 102,400 weighted + 14 historical + 631 directed cases (including 154 m=0 uncut cases). Exact gate-level verification (ExactGateSim, both directions, phase conservation, clean scratch, all HMR signs individually checked) for the isolated 2x2 congruent Schur-Bezoutian block solver schur2x2_direct on all 102,400 weighted + 14 historical + 477 nonempty directed (m=1..2 zero-padded on absent d2,d3,q1; m=0 excluded) + 4,096 synthetic 3-branch cases. Exact non-injectivity witness and binary affine rank obstructions. No full right-child gate circuit claimed.",
+    "width_and_injectivity_obstructions": {
+      "generic_CG_collision": {
+        "kernel_bits": 48,
+        "kernel_field_words": 4,
+        "m": 18,
+        "r": 17,
+        "row_index": 0,
+        "shared_CG_sha": "8322fac326eb87152d6abdd99e8fad0d29d1ac0f84feaf4f536214a9c55dba25",
+        "state_A_sha": "c86cd7e3a58b1cb61d12003014828d23e47d84aec65f6afc2b36ae4fbe8e6db0",
+        "state_B_sha": "33f7e6e5be5d2feb479afbb4deeffe5034af528394888c381a46a1ec4f23e854"
+      },
+      "simultaneous_affine_ranks": {
+        "DQGC_full_102w": {
+          "binary_affine_rank": 1224,
+          "bits": 1224,
+          "deficit_vs_Q1150": 74,
+          "deficit_vs_Q889": 335,
+          "rows": 2048,
+          "sha256": "a3cf0d89eae7109d485bf435efcb5694ca3d8bd51aaa27efe5e68b4790f8d54d",
+          "words": 102
+        },
+        "DQGC_half_86w": {
+          "binary_affine_rank": 1032,
+          "bits": 1032,
+          "deficit_vs_Q1150": -118,
+          "deficit_vs_Q889": 143,
+          "rows": 2048,
+          "sha256": "731ea1e9faf8e99ba853170a7933c2721e7d4b52bbfd63fcd708f5b78e4a0f30",
+          "words": 86
+        }
+      }
+    }
+  },
+  "track": "neon_schur"
+}

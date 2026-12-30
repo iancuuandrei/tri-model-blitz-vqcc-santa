@@ -1,0 +1,39 @@
+{
+  "discovery_id": "D-CHEM-0006",
+  "title": "Symmetry-Preserving Commuting Terminal Rotation Reordering (#85)",
+  "source_run": "Astra OMEGA #85",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Reordering disjoint commuting terminal Givens rotations concentrates low-stiffness edges into tail batches at 0.000 mHa cost.",
+  "mechanism": "Exact commutation symmetry moves 10 disjoint soft edges into B13-B14, keeping U identical up to 1e-15.",
+  "component": "tree",
+  "requires": [
+    "root_orbital_0"
+  ],
+  "provides": [
+    "soft_terminal_batches"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "uniform_stiffness_across_batches"
+  ],
+  "resource_delta": {
+    "ccx_per_follower": -60,
+    "qubits": 0,
+    "e2_mHa": 0.0
+  },
+  "assumptions": [
+    "preserves_branch_order_within_each_path"
+  ],
+  "evidence": [
+    "Unlocked FIRST-EVER 149-CCX (22,6) PASS (17.01/19.69 mHa), 173-CCX (30,6) PASS (275.99M 1-lock), and 2x183-CCX (16,12) PASS (19.66/19.99 mHa)"
+  ],
+  "counterexamples": [
+    "Cannot make non-even-depth #78 trees 14/14 sign-safe by itself (#88)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra85_omega_coupled_cotrain/omega_cotrain85.zip",
+  "reproduction_command": "See chem_astra85_omega_coupled_cotrain/OMEGA_COTRAIN_REPORT.md",
+  "unresolved_questions": [
+    "How many soft batches can be created when combined with a 14/14 sign-safe tree from step 0?"
+  ]
+}

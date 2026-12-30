@@ -1,0 +1,136 @@
+{
+  "track": "neon_dual",
+  "input": {
+    "dataset": "../tmp/S.npy (102400 weighted + 14 historical shifted syndromes, uint16, shape 102414x70)",
+    "S_npy_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac",
+    "directed_cases": 631,
+    "isolated_bilinear_panel_interface": "Disjoint live words S_win[0..m+w-2], D[1..m], Q[0..m-1], E_init[0..w-1] inside base_live=840 + 3 clean spare words (36 Q) for C[2..w] (C_0=1, C_1=D_1)",
+    "isolated_jet_short_product_interface": "Disjoint live words A[0..d-1], B[0..d-1], OUT[0..d-1] (0 aux unitary) or A, B + d clean spare words (12*d aux HMR-erased) inside base_live=840"
+  },
+  "output": {
+    "full_pade_split_Q889_960": null,
+    "isolated_joint_EC_panel_m17_18_w4": "Exact E[0..3] XORed into E_init and C[2..4] computed into 3 spare words then erased via 0-T HMR",
+    "isolated_jet_short_product_d2_3_4_17_18": "Exact (A * B) mod z^d (including reversed lifting.py prefix wrap R_E at m=17, 18), both ways"
+  },
+  "compatible_with": [
+    "../chair/lifting.py (adaptive Padé split m in {17, 18}, exact E, C, R_E, R_C, Y identities)",
+    "../chair/price.py (exact DP replay M0 matching ../receipts/screen.csv across Q=889..960)",
+    "../chair/pivot.py (TestSim / ExactGateSim bit-plane gate model imported from ../../s3_chien_s2_council_01/neon_walk/check.py)",
+    "../chair/leaf.py (base_live=840, aux=43 leaf reservation accounted in M0..M5)",
+    "INCOMPATIBLE with full accessible-input Padé split at Q=889..960 (requires Q>=1224 for full C, Q>=1248 for disjoint E, Q>=1291 for hold-only)"
+  ],
+  "forward_T": {
+    "full_pade_split_Q889_960": null,
+    "jet_d2_gf16": 99,
+    "jet_d3_gf16": 153,
+    "jet_d4_gf64": 225,
+    "lifting_RE_wrap_m17_gf64": 1020,
+    "lifting_RE_wrap_m18_gf64": 1110,
+    "isolated_joint_EC_panel_m17_w4": 1638,
+    "isolated_joint_EC_panel_m18_w4": 1722
+  },
+  "return_T": {
+    "full_pade_split_Q889_960": null,
+    "jet_d2_gf16_unitary_vs_hmr": {
+      "unitary": 99,
+      "hmr_erase": 0
+    },
+    "jet_d3_gf16_unitary_vs_hmr": {
+      "unitary": 153,
+      "hmr_erase": 0
+    },
+    "jet_d4_gf64_unitary_vs_hmr": {
+      "unitary": 225,
+      "hmr_erase": 0
+    },
+    "lifting_RE_wrap_m17_gf64_unitary": 1020,
+    "lifting_RE_wrap_m18_gf64_unitary": 1110,
+    "isolated_joint_EC_panel_m17_w4_E_unitary_C_hmr": 840,
+    "isolated_joint_EC_panel_m18_w4_E_unitary_C_hmr": 882
+  },
+  "peak_Q": {
+    "full_pade_split_Q889_960": null,
+    "jet_unitary_d2_3_4_17_18": 840,
+    "jet_hmr_d2": 864,
+    "jet_hmr_d3": 876,
+    "jet_hmr_d4": 888,
+    "isolated_joint_EC_panel_m17_18_w4": 876,
+    "min_Q_hold_only_n35": 1291,
+    "min_Q_full_C_skip_C1_m18": 1224,
+    "min_Q_disjoint_E_m18": 1248
+  },
+  "HMR": {
+    "all_independent_signs_checked": true,
+    "total_checked_lanes": 14815764,
+    "hmr_errors": 0,
+    "per_kernel_hmr_bits": {
+      "jet_d2_gf16_hmr": 24,
+      "jet_d3_gf16_hmr": 36,
+      "jet_d4_gf64_hmr": 48,
+      "isolated_joint_EC_panel_m17_18_w4": 36
+    }
+  },
+  "scope": "Bounded mathematical and gate-level study of joint low-space bilinear, polarized-transposed, and subfield-jet realizations of (E, C) using the shared syndrome prefix at a Padé split (../chair/lifting.py, ../chair/price.py, Q=889..960). Delivers a decisive scoped negative result for full accessible-input Padé splits in Q=889..960 plus a verified positive zero-ancilla subfield-jet lemma for short products and prefix wraps R_E.",
+  "verified": {
+    "receipt_sha256": "6913c9dc8a5f09d8bce94f42ceaebbbf482b71ca3efb0d8825e2d5eef8a9d170",
+    "guard_peak_RSS_bytes": 112291840,
+    "weighted_cases": 102400,
+    "historical_cases": 14,
+    "directed_cases": 631,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "hmr_errors": 0,
+    "theorems": {
+      "thm1_exact_GF4096_rank_joint_middle_product": "(m + L - 1) + (m + L' - 1) (zero field-level amortization from sharing S; C_1 = D_1 saves 1 output word)",
+      "thm2_overlap_save_dominates_overlap_add": "Overlap-Add impossible for b < m; strictly worse by (m-1)^2/(b(b-m+1)) > 0 for b >= m",
+      "thm3_no_polarized_gf4_gf16_amortization": "Exact GF(2) polarized MC(I_2 x GF(4)) = 6 (exhaustive over 651 rank-2 forms, max_span_dim=2<4); Sylvester rank(I_2 x GF(16) / GF(4)) = 6; GF(8) averaging lower bound >= 11 (-> >= 77 CCX/pair)",
+      "thm4_subfield_jet_short_product_lemma": "Zero-ancilla monogenic jet rings beat GF(2^12) Vandermonde by 21.43%-27.42% on short products A*B mod z^d and prefix wrap R_E (d=2: 99 vs 126; d=3: 153 vs 210; d=4..16: 60d-15 vs 84d-42; d=17: 1020 vs 1386; d=18: 1110 vs 1470), but fail on rectangular middle products since a+b = N+1 < 10/7*N",
+      "thm5_accessibility_and_hold_only_width": "Hold-only requires H(35)=34 spare words beyond leaf aux (Q>=1291); live S.npy has 26 weighted cases with D_m=0 making in-place S_{0..m-1}->S_{m..2m-1} shift singular; full accessible-input (E,C) needs Q>=1224..1656"
+    },
+    "dp_exact_replay_M0_matches_screen_csv": true
+  },
+  "projected": {
+    "full_pade_split_viable_under_300B_in_Q889_960": false,
+    "M0_price_baseline_best": {
+      "Q": 889,
+      "front_T": 189280,
+      "DN_B": 303.317718
+    },
+    "M1_optimistic_skip_C1_eq_D1_best_illusory": {
+      "Q": 889,
+      "front_T": 184156,
+      "DN_B": 298.493584,
+      "note": "Illusory: relies on price.py free storage of m=14 Q_1 in b=4 spare words, free destroyed S_pref, and free S_hi survival after E overwrite"
+    },
+    "M2_counterfactual_unpaneled_thm1_floor_best": {
+      "Q": 889,
+      "front_T": 168784,
+      "DN_B": 284.021182
+    },
+    "M3_counterfactual_f8_77ccx_on_M1_best": {
+      "Q": 889,
+      "front_T": 181636,
+      "DN_B": 296.121059
+    },
+    "M4_honest_Q1_fits_in_spare_best": {
+      "Q": 960,
+      "front_T": 198352,
+      "DN_B": 363.661192,
+      "Q889_DN_B": 468.4455
+    },
+    "M5_honest_double_refresh_and_jet_RE_best": {
+      "Q": 889,
+      "front_T": 224158,
+      "DN_B": 336.154593
+    }
+  },
+  "missing": [
+    "Coherent adaptive cut switching between m=18 and m=17 (38 weighted cases)",
+    "Simultaneous storage of (N_1, D_1, P_1, Q_1) for m>b during merge without width expansion to Q>=1020..1056",
+    "Resolution of the causal overwrite deadlock between E and paneled C without +12(L-2) qubits (Q>=1224)",
+    "Explicit charging and uncomputation of child subblock C panels inside tri(L)",
+    "Full end-to-end S -> (D, N) reversible circuit wiring"
+  ],
+  "net_saving": null,
+  "build": false
+}

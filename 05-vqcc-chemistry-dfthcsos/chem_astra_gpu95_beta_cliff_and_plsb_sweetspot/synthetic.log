@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu95_beta_cliff_and_plsb_sweetspot\compile95.py", line 100, in <module>
+    if __name__=='__main__':synthetic('--chains' in sys.argv)
+                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu95_beta_cliff_and_plsb_sweetspot\compile95.py", line 90, in synthetic
+    z=emit(*col.ends(q,k),C,plant,fb,k,path)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu95_beta_cliff_and_plsb_sweetspot\compile95.py", line 39, in emit
+    z=v8.compile_decoupled_plsb_follower(x,y,C,free_banks=fb,patch_mode='full' if fb else 'none',
+        group_spec='555' if k else '87',seed=84+i,bw=8,tries=2)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu95_beta_cliff_and_plsb_sweetspot\v8_plsb_splitL_patch.py", line 2479, in compile_decoupled_plsb_follower
+    ps, info = _solve84_on_rows(X, active_rows, list(range(dt_max, 0, -2)), seed + gi, bw=bw, tries=tries)
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu95_beta_cliff_and_plsb_sweetspot\v8_plsb_splitL_patch.py", line 1477, in _solve84_on_rows
+    n_found = ranklib.plane84(
+        m, L, len(p), dt, bw, seed + 100 * dt, tries, p.ctypes.data, buf.ctypes.data, log.ctypes.data
+    )
+OSError: exception: access violation reading 0xFFFFFFFFFFFFFFFF

@@ -1,0 +1,27 @@
+{
+  "build": false,
+  "net_saving": null,
+  "new_score": null,
+  "scope": "Isolated reversible 71-word solver. No end-to-end costs. One coefficient sample per synthetic degree pattern.",
+  "official_run": false,
+  "upload": false,
+  "entry": "check.py:solve_gates(s,w,reverse)",
+  "script_sha256": "fe05c391ac10870ca073560b88dfb1c930d3f96e5dd2a757600b0e4f76ba23a7",
+  "receipt_sha256": "d67853d49d5086014be2a9e736040258c4937fcc2e5cc6497f0c4786c80f69cd",
+  "verified": {
+    "peak_Q": 889,
+    "forward_T": 84011,
+    "return_T": 84011,
+    "total_T": 168022,
+    "target_exclusive_T": 157980,
+    "below_target": false,
+    "further_drop_required_T": 10043,
+    "sign_lane_pairs": 4924399584,
+    "weighted": 102400,
+    "directed_each_orientation": 664,
+    "all_degree_patterns": 131072
+  },
+  "domain": "deg B=17, deg A<=17, gcd(B,A)=X^s up to scale, X^s divides U,V. All jumps 1..17.",
+  "order": "Ascending A,B and U,V interleaved. Read forward outputs in dual_solver17.order(w). Reverse on the same wires.",
+  "next": "Reuse the unipotent transition and the end-marker schedule. Reduce segmented inner products before integrating."
+}

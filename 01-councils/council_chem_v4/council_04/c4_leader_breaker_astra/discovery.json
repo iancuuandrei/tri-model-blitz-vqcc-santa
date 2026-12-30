@@ -1,0 +1,77 @@
+{
+  "discovery_id": "D-CHEM-0038",
+  "title": "Late quadratic phase repairs and paired rank-89 follower blocks reduce unchanged Astra 100 to 3,598 CCX per pass",
+  "source_run": "chem_v4_council/council_04/c4_leader_breaker_astra",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Unchanged Astra 100 might admit a 230-CCX B1 leader by sharing mixed intermediates or by changing the reversible low coordinates.",
+  "mechanism": "Intersect the quadratic phase space with the span of live and pending high columns during B0 eviction. Project each chosen function back onto currently live columns modulo the remaining requests. For sparse followers, translate low bits 0 and 3 by high and gauge parities. After the basis change two rank-89 blocks use 44 planes each and share one final write. Prefix compilers pair the two odd 89-dimensional covers for m=20 and use two 86-dimensional covers for L=12.",
+  "component": "angle_compiler",
+  "requires": [
+    "Pinned #100 submission.npz, physical word SHA-256 b2de11d08d8580ee3645072129a6c858b43492a9cec0009547bf3987a88153cd",
+    "Apache-2.0 Astra 100 CPU sources and their notices",
+    "Windows x64, NumPy, psutil, jsonschema, g++ and council guard"
+  ],
+  "provides": [
+    "Exhaustive logical bidirectional replay and mutation checks at width at most 128",
+    "B0 280, B1 270, B4 225, B10/B12/B14 176 CCX on unchanged #100",
+    "A=1346 and A=1219 controlled prefix fixtures for both leader types and both follower types",
+    "Fixed-chart B1 lower bound 267, exact common-low-direction feedback obstruction, distributional two-layer counts"
+  ],
+  "incompatible_with": [
+    "Treating the 185 generic XOR count as a constructive upper bound",
+    "Transferring the prefix costs to different tables without recompilation",
+    "Using the five gauge bits as free B0 controls"
+  ],
+  "relaxes_assumptions": [
+    "All phase repair anchors need to be held from the start",
+    "An odd rank needs its own standalone last gate",
+    "The low coordinate map must be constant across banks"
+  ],
+  "resource_delta": {
+    "ccx_per_pass": 3598,
+    "vs_certified_100": -5,
+    "leader_delta": -1,
+    "follower_delta": -4,
+    "angle_qubits_max": 128,
+    "Z_POW": 0,
+    "short_prefix_B0_B1_m20_L12": {
+      "1219": [
+        262,
+        240,
+        209,
+        158
+      ],
+      "1346": [
+        279,
+        256,
+        217,
+        166
+      ]
+    }
+  },
+  "assumptions": [
+    "Parent target B1 <=230 missed. Local circuit verification only. No official verifier run.",
+    "The smaller fixtures use #100 prefixes. The partial bank is padded using the known continuation.",
+    "Score projection holds Q and effective lambda fixed."
+  ],
+  "evidence": [
+    "receipt.json",
+    "trace_index.json",
+    "circuits.jsonl.gz",
+    "REPORT.md",
+    "parameters.json"
+  ],
+  "counterexamples": [
+    "All nonconstant bank translations at B4 increase mixed output dimension to at least 27.",
+    "The tested shared M32 controls cost two extra gates.",
+    "The 89 additional quadratic invariants at sparse followers have full within-bank rank."
+  ],
+  "implementation_patch": "check.py implements rolling0, sjoin, short20, short_follow, lead8 and a logical gate simulator. Upstream files stay read-only.",
+  "reproduction_command": "Set the BRIEF.md environment, then run python -I -B ..\\guard.py check.py from the seat directory.",
+  "unresolved_questions": [
+    "Can an unrestricted nonlinear schedule reduce B1 below 265?",
+    "Can the two-stage mixed-product contraction be replaced by a deeper construction with lower total cost?",
+    "Will the shorter learned tables retain the same plane covers and steering margins?"
+  ]
+}

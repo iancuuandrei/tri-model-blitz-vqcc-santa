@@ -1,0 +1,73 @@
+{
+  "discovery_id": "D-CHEM-0025",
+  "title": "Clean-sheet ANGLE_k loader laws: counting floor 137 CCX for incompressible tables, free fan-out (J-lever), free affine sign twists, gate-level verified structured loaders at 87-135 CCX (J=5) and 126-332 CCX (J=15)",
+  "source_run": "sota_strike/chem_v4_council/council_02/c2_cleansheet_loader_fable (Chem Council 2, Seat 2, clean-sheet math + verifier only, Fable 5.2, 2026-12-28)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Reading only scoreinfra/circuits.py, an ANGLE_k loader can be pushed below 135 CCX (below 2,025 CCX per pass, below 200M) by a non-unary or structured architecture.",
+  "mechanism": "(1) Counting: a circuit with T ANDs, n inputs and m outputs realises at most 2^(T^2+T+2nT+m(n+T+1)) functions, and on the all-zero measurement branch the unconditional CCX alone must compute the table, so an incompressible 30-effective-bit table needs at least 185 CCX per loader as an XOR oracle, 159 as any involution on (a, y), and 137 even if the compiler may also choose 5 MSB/gauge bits per row and batch freely. (2) Fan-out law: a unary walk costs 2^L-2 CCX whatever the payload width, so the batch size J is raised to the 128-qubit cap (J=15, K=5, 123 qubits) and the per-pass cost is 5*(N_classes-2). (3) Register law: each extra affine bank costs one CCX per live payload bit and unloads for free through HMR plus conditioned CZ on stored one-hots. (4) Any GF(2)-affine function of the address is XORed for free; on the MSB plane it is the exact sign symmetry theta -> theta+pi (diagonal +-1 action, GF(2) rank 44 of 75, 31 exact gauge relations per row). (5) After the walk every extra CCX adds a rank-one bilinear term Z(class)*address_bit*pattern. (6) Rigorous spectral floor: error_2 >= sqrt(sum of squared eigenvalues beyond the top r) for any table with at most r linearly independent two-body projectors.",
+  "component": "angle_compiler",
+  "requires": [
+    "official dfthcsos verifier contract (scoreinfra/circuits.py: involution on two states, mean executed CCX/CCZ/CSWAP, 128-qubit cap)",
+    "angle table in the cos>=0 gauge (bit6 = bit5) or with bit6 xor bit5 an affine function of the address",
+    "a co-trained table inside the chosen family (class x sign-twist, affine banks or rank-one terms); not available yet",
+    "kickmix export and official 3/3 certification by a systems seat (not allowed for this seat)"
+  ],
+  "provides": [
+    "exact counting floors for incompressible tables (199/185/159/137 CCX per loader at J=5) and the corresponding score floors for every J",
+    "gate-level verified loaders: A (J=15, 256 or 128 classes x free sign twist: 254 or 126 CCX, 123/122 qubits), A1 (same plus decoupled one-body bank: 332 or 205 CCX, 126 qubits), B (J=5 two-level one-hot with affine bank registers: 87 or 120 CCX), Q (J=5, 128 classes plus 15 rank-one terms: 135 CCX), C (arbitrary table select-swap on the real cold table: 607 CCX, 114 qubits)",
+    "exact packed (2926, 2926) error_2/error_1/lambda_eff evaluator built on the unmodified dfthc_math kernels, validated on certified #89",
+    "rigorous spectral error_2 floor versus the number of distinct two-body projectors (first value <= 20 mHa at 290)",
+    "hash-agnostic structure probes of the cold and the certified #89 tables"
+  ],
+  "incompatible_with": [
+    "tables without co-trained structure: an incompressible table cannot be loaded below 137 CCX per loader at J=5",
+    "class-only tables with fewer than 290 distinct two-body projectors (error_2 floor 33.8 mHa at 256, 294 mHa at 128)",
+    "per-loader different class hashes inside a one-walk XOR-oracle family (needs two walks per loader)",
+    "bank registers at J=15 (only 12 workspace qubits remain)"
+  ],
+  "relaxes_assumptions": [
+    "J=5 is not forced: Q grows by 7 per unit of J while a payload-independent walk is paid K=ceil(75/J) times",
+    "the 7-bit word is 6 effective bits in the cos>=0 gauge; bit 6 is a free affine/sign channel",
+    "XOR lookups and phase lookups are not symmetric: any 1-bit phase lookup that is bilinear in two stored one-hots is free"
+  ],
+  "resource_delta": {
+    "baseline_certified_89": {"J": 5, "ccx_per_pass": 3817, "Q_total": 405, "score": 267477822.73},
+    "A_J15_L8": {"ccx_per_loader": 254, "ccx_per_pass": 1270, "angle_qubits": 123, "Q_total": 475, "projected_score_at_lambda_eff_89": 200155554.7},
+    "A_J15_L7": {"ccx_per_loader": 126, "ccx_per_pass": 630, "angle_qubits": 122, "Q_total": 475, "projected_score_at_lambda_eff_89": 171622409.6},
+    "A1_J15_L8_decoupled_one_body": {"ccx_per_loader": 332, "ccx_per_pass": 1660, "angle_qubits": 126, "Q_total": 475},
+    "A1_J15_L7_decoupled_one_body": {"ccx_per_loader": 205, "ccx_per_pass": 1025, "angle_qubits": 126, "Q_total": 475},
+    "B_J5_L6_m1": {"ccx_per_loader": 87, "ccx_per_pass": 1305, "angle_qubits": 102, "Q_total": 405, "projected_score_at_lambda_eff_89": 171989398.4},
+    "B_J5_L6_m2": {"ccx_per_loader": 120, "ccx_per_pass": 1800, "angle_qubits": 128, "Q_total": 405, "projected_score_at_lambda_eff_89": 190805787.4},
+    "Q_J5_L7_15_rank_one": {"ccx_per_loader": 135, "ccx_per_pass": 2025, "angle_qubits": 95, "Q_total": 405, "projected_score_at_lambda_eff_89": 199358691.5},
+    "C_J5_arbitrary_table": {"ccx_per_loader": 607, "ccx_per_pass": 9105, "angle_qubits": 114, "Q_total": 405, "projected_score_at_lambda_eff_89": 468490074.2},
+    "note": "all scores are PROJECTED with the lambda_eff of #89; they need a table that passes error_1/error_2 inside the family"
+  },
+  "assumptions": [
+    "kickmix offers X, CX, CCX, HMR and a classically conditioned CZ (the standard measurement-based AND uncompute); only these five operations are used",
+    "the cost model is the official SpinFreeData_V1 (it reproduces the certified #89 score to 2 units)",
+    "lambda_eff of a re-trained table stays close to 46.93",
+    "the gate-level check is this seat's own bit-sliced simulator that mirrors recover_words_from_circuits (64 shots per address, forward and reverse, phase/workspace/selection checks); it is not the official kickmix run"
+  ],
+  "evidence": [
+    "check.py: all eight circuit families pass on 1,473 addresses x 64 shots x 2 directions with 0 phase, workspace or word errors; two negative controls (missing conditioned CZ, missing CX) are rejected",
+    "check.py: packed evaluator reproduces #89 exactly (error_1 19.83205 mHa, error_2 19.92737 mHa, lambda_eff 46.9295153)",
+    "check.py: cold table error_2 18.9678 mHa, error_1 19.6466 mHa",
+    "check.py: spectral floors 294.4 / 90.0 / 33.8 / 20.5 / 11.7 / 3.81 mHa at rank 128 / 192 / 256 / 288 / 320 / 407; minimum rank for 20 mHa is 290",
+    "check.py: frozen-weight projections of the cold table on the families give error_2 of 12,336 to 19,633 mHa, so the structure must be co-trained",
+    "receipt.json holds every number and the input SHA-256 values"
+  ],
+  "counterexamples": [
+    "the certified #89 table looks almost unstructured to the probes in check.py (1,463-1,473 distinct f_k values, GF(2) rank 30, no 256-class plus affine-twist structure, full 93x480 bank-code rank; the only deviations are a conserved 5-bit label per 16-address block, seed rank 164 of 180 at k=7 and k=14, and 1,830 equal-difference coincidences at k=1 against 443 expected) and is still loaded at 254.47 CCX per loader: the incumbent loader is more expressive per CCX than families A/B/Q at J=5 and its mechanism was not reconstructed from statistics",
+    "the fan-out law does not help a loader whose cost is proportional to the payload",
+    "pure class tables (A without twist) with 256 or 128 classes are rigorously excluded by the spectral floor"
+  ],
+  "implementation_patch": "none for the trainer or the official compiler; check.py contains the reference builders build_wfu (A/A1), build_banked (B/Q) and build_selectswap (C) as explicit gate lists",
+  "reproduction_command": "python -I -B ..\\guard.py check.py   (from sota_strike/chem_v4_council/council_02/c2_cleansheet_loader_fable, with the BRIEF environment preamble)",
+  "unresolved_questions": [
+    "Is the CCX cost of the incumbent #89 loader independent of J*brot? If yes, the same certified table at J=8/10/15 projects to 230.3M / 216.9M / 200.2M.",
+    "Can a (128 or 256 classes) x sign-twist table with at least 290 distinct two-body projectors be trained to error_2 <= 20 mHa?",
+    "Which mechanism lets #89 load a table that looks incompressible at 1.37x the XOR-oracle counting floor?",
+    "Can the tree edge order be chosen so that slot-uniform MSB patterns are exact gauge relations (free conserved label bits without retraining)?"
+  ]
+}

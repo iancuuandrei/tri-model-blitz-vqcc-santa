@@ -1,0 +1,699 @@
+{
+  "VERIFIED": {
+    "license": "Apache-2.0",
+    "benchmark": "fixed public Google VQCC DQI Reed-Solomon bounded distance only",
+    "input": "70 moments only",
+    "output": "one GF4096 centre and 35 K slots, folded F,A then zeros",
+    "interface": "A stores F*S mod t^ceil(i/2) with its one base-field centre when present. No second persistent polynomial.",
+    "reversal": "read degree from last nonzero slot, untranslate suffix, remove last block repeatedly, reverse the linear chart",
+    "numeric_scope": "The scalar schedule uses only the folded column, unread target and reversible word instructions. NumPy memoizes expression trees, reflects coefficients and batches lanes. The tape is an output-only observer.",
+    "data": "R11 fold.j data6, R14 max_foldjet charts and prescribed synthetic/rare moments. R13 odd.json hashes checked after each independent bidirectional walk.",
+    "cohorts": {
+      "historical": {
+        "rows": 14,
+        "hashes": {
+          "raw": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+          "tape": "f7a7bb3c818e1adb1eb42556a08c684860ead82de0f488eac35668241c78d179",
+          "folded71": "a3eb8fb6d0c74ffe2fe107031b901f9c2cda39a2d57ead81b0457f385f920dcd",
+          "restored": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518"
+        },
+        "full_reversal": 14,
+        "degrees": {
+          "28": 1,
+          "29": 1,
+          "30": 2,
+          "31": 3,
+          "32": 2,
+          "33": 4,
+          "34": 1
+        },
+        "histogram": {
+          "1": 440
+        },
+        "comparisons": {
+          "independent_full_column": 14,
+          "literal_interpolation_full_walk": 4
+        },
+        "R13_odd_hash_match": true,
+        "errors": 0,
+        "word_ledger_both_directions": {
+          "K_MAC": 139860,
+          "K_div": 21890,
+          "K_masked_xor": 420,
+          "K_reciprocal": 880,
+          "K_scale": 21906,
+          "K_trace_MAC": 7176,
+          "base_MAC": 741568,
+          "base_div_nonzero": 1335296,
+          "base_scale_nonzero": 1335296,
+          "monomial_guard": 6204,
+          "pair_accept": 216,
+          "pair_probe": 224,
+          "pair_zero": 8
+        }
+      },
+      "directed": {
+        "rows": 664,
+        "hashes": {
+          "raw": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+          "tape": "e36114c3612c2bd445987bceb884046c4515cb83a0fb4fcbaf2b50edf4dc656b",
+          "folded71": "1d425e36d66de005bd78f23aa2e8e4a38b763635946df59da8ab732f8e42ce97",
+          "restored": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b"
+        },
+        "full_reversal": 664,
+        "degrees": {
+          "0": 2,
+          "1": 2,
+          "10": 11,
+          "11": 12,
+          "12": 13,
+          "13": 14,
+          "14": 15,
+          "15": 16,
+          "16": 17,
+          "17": 18,
+          "18": 20,
+          "19": 20,
+          "2": 3,
+          "20": 21,
+          "21": 21,
+          "22": 22,
+          "23": 23,
+          "24": 24,
+          "25": 25,
+          "26": 26,
+          "27": 27,
+          "28": 28,
+          "29": 29,
+          "3": 4,
+          "30": 30,
+          "31": 31,
+          "32": 32,
+          "33": 33,
+          "34": 34,
+          "35": 46,
+          "4": 5,
+          "5": 6,
+          "6": 7,
+          "7": 8,
+          "8": 9,
+          "9": 10
+        },
+        "histogram": {
+          "1": 14807,
+          "3": 57,
+          "5": 39,
+          "7": 50
+        },
+        "comparisons": {
+          "independent_full_column": 664,
+          "literal_interpolation_full_walk": 16
+        },
+        "R13_odd_hash_match": true,
+        "errors": 0,
+        "word_ledger_both_directions": {
+          "K_MAC": 3516202,
+          "K_div": 876257,
+          "K_frob_xor": 178,
+          "K_masked_xor": 17115,
+          "K_reciprocal": 29906,
+          "K_scale": 876933,
+          "K_trace_MAC": 207308,
+          "base_MAC": 27899340,
+          "base_div_nonzero": 49168512,
+          "base_scale_nonzero": 49168512,
+          "monomial_guard": 285645,
+          "pair_accept": 7158,
+          "pair_probe": 7496,
+          "pair_zero": 338
+        }
+      },
+      "missed_draws": {
+        "rows": 6,
+        "hashes": {
+          "raw": "9d1a8b85f8a553dd8ff2985406bfcc26067ccd72d53f6f09fe63d5ffd6f8fd75",
+          "tape": "99fbef88721de4be3f4e9ac0cc1743580d0f7f93c97abe607a1790d2a6d4312f",
+          "folded71": "5664c09487365261bb73f3a5c169dbcfcf55983ebdf8d415ee918db5ac750362",
+          "restored": "9d1a8b85f8a553dd8ff2985406bfcc26067ccd72d53f6f09fe63d5ffd6f8fd75"
+        },
+        "full_reversal": 6,
+        "degrees": {
+          "30": 2,
+          "31": 1,
+          "32": 2,
+          "33": 1
+        },
+        "histogram": {
+          "1": 170,
+          "3": 6
+        },
+        "comparisons": {
+          "independent_full_column": 6,
+          "literal_interpolation_full_walk": 4
+        },
+        "R13_odd_hash_match": true,
+        "errors": 0,
+        "word_ledger_both_directions": {
+          "K_MAC": 55920,
+          "K_div": 9222,
+          "K_masked_xor": 180,
+          "K_reciprocal": 352,
+          "K_scale": 9234,
+          "K_trace_MAC": 2862,
+          "base_MAC": 315820,
+          "base_div_nonzero": 567288,
+          "base_scale_nonzero": 567288,
+          "monomial_guard": 2680,
+          "pair_accept": 81,
+          "pair_probe": 87,
+          "pair_zero": 6
+        }
+      },
+      "synthetic": {
+        "rows": 648,
+        "hashes": {
+          "raw": "1551c50bd68c8391bd0cb88b0e42d11c0a95d2c9715865d0e5b9fe3a8ff9abbc",
+          "tape": "9504d78a8d0fd08147538c24590424518da74de4d850c5f4e3e4e94b116360d9",
+          "folded71": "edafb4123c20d7081655f4a90b20906abf6db45aa604bfcd439f0f7cb8dbf0b7",
+          "restored": "1551c50bd68c8391bd0cb88b0e42d11c0a95d2c9715865d0e5b9fe3a8ff9abbc"
+        },
+        "full_reversal": 648,
+        "degrees": {
+          "1": 2,
+          "10": 10,
+          "11": 12,
+          "12": 12,
+          "13": 14,
+          "14": 14,
+          "15": 16,
+          "16": 16,
+          "17": 18,
+          "18": 18,
+          "19": 20,
+          "2": 2,
+          "20": 20,
+          "21": 22,
+          "22": 22,
+          "23": 24,
+          "24": 24,
+          "25": 26,
+          "26": 26,
+          "27": 28,
+          "28": 28,
+          "29": 30,
+          "3": 4,
+          "30": 30,
+          "31": 32,
+          "32": 32,
+          "33": 34,
+          "34": 34,
+          "35": 36,
+          "4": 4,
+          "5": 6,
+          "6": 6,
+          "7": 8,
+          "8": 8,
+          "9": 10
+        },
+        "histogram": {
+          "1": 5074,
+          "11": 82,
+          "13": 62,
+          "15": 44,
+          "17": 38,
+          "19": 34,
+          "21": 30,
+          "23": 26,
+          "25": 22,
+          "27": 18,
+          "29": 14,
+          "3": 250,
+          "31": 10,
+          "33": 6,
+          "35": 2,
+          "5": 168,
+          "7": 114,
+          "9": 96
+        },
+        "comparisons": {
+          "independent_full_column": 648,
+          "literal_interpolation_full_walk": 21
+        },
+        "R13_odd_hash_match": true,
+        "errors": 0,
+        "word_ledger_both_directions": {
+          "K_MAC": 1034230,
+          "K_div": 615522,
+          "K_frob_xor": 5536,
+          "K_masked_xor": 8978,
+          "K_reciprocal": 12180,
+          "K_scale": 616212,
+          "K_trace_MAC": 65198,
+          "base_MAC": 22766332,
+          "base_div_nonzero": 41112920,
+          "base_scale_nonzero": 41112920,
+          "monomial_guard": 230244,
+          "pair_accept": 2074,
+          "pair_probe": 2419,
+          "pair_zero": 345
+        }
+      },
+      "weighted": {
+        "rows": 102400,
+        "hashes": {
+          "raw": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+          "tape": "a1c1ebf90c98b5db2072bad45e6e80c3c818cc4886a4b7d130e4ee08b42eeade",
+          "folded71": "714612c54b26c73a156cb5ea3f29d348a5375ba8f8f1d45e6b26eca0097c6573",
+          "restored": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7"
+        },
+        "full_reversal": 102400,
+        "degrees": {
+          "19": 1,
+          "20": 9,
+          "21": 17,
+          "22": 50,
+          "23": 129,
+          "24": 314,
+          "25": 803,
+          "26": 1821,
+          "27": 3504,
+          "28": 6416,
+          "29": 10086,
+          "30": 14497,
+          "31": 17620,
+          "32": 19024,
+          "33": 15787,
+          "34": 9504,
+          "35": 2818
+        },
+        "histogram": {
+          "1": 3178965
+        },
+        "comparisons": {
+          "independent_full_column": 4096,
+          "literal_interpolation_full_walk": 4
+        },
+        "R13_odd_hash_match": true,
+        "errors": 0,
+        "word_ledger_both_directions": {
+          "K_MAC": 983658080,
+          "K_div": 158080105,
+          "K_masked_xor": 3072000,
+          "K_reciprocal": 6357930,
+          "K_scale": 158175999,
+          "K_trace_MAC": 51088160,
+          "base_MAC": 5331118360,
+          "base_div_nonzero": 9580891160,
+          "base_scale_nonzero": 9580891160,
+          "monomial_guard": 45142684,
+          "pair_accept": 1564100,
+          "pair_probe": 1612047,
+          "pair_zero": 47947
+        }
+      }
+    },
+    "total": 103732,
+    "scalar": {
+      "seed": 20261222,
+      "tested": 2975,
+      "dimensions": 595,
+      "vectors_per_dimension": 5,
+      "literal_vs_division_and_fast": true,
+      "sha256": "0a19e5c435704f51cbae9678d83c5029bc298b53d054e3c30c750e9cb3550e58"
+    },
+    "ledger": {
+      "model": "charged scalar instructions, not gates. Every scheduled guarded arithmetic tap is charged even when inactive.",
+      "data_in_GF4096": 70,
+      "data_plus_center_GF4096": 71,
+      "terminal_degree_input": false,
+      "K": "quadratic field. K_scale x:=ax, K_div x:=x/a, K_MAC x+=ab, K_trace_MAC x+=Tr(ab), K_reciprocal x:=1/x.",
+      "base": "base_MAC deposits a public multiple of a base-field product into a K slot. Nonzero scales and divisions replace a zero factor by 1. K_masked_xor is a conditional affine deposit.",
+      "guards": "one monomial_guard per term. Its conjunction is reused at all evaluation points. pair_probe, pair_accept and pair_zero count branch events only.",
+      "excluded": [
+        "public linear basis changes and reads including Frobenius powers",
+        "routing, branch detection, parsing, coherently controlling arithmetic, moving slots and permutations",
+        "implementation scratch, reversible realization of scalar operations, gate cleanup and HMR signs"
+      ],
+      "regular_column_one_direction": 8041,
+      "single_step_column_one_direction": 14841,
+      "regular_translations_one_direction": {
+        "K_div": 492,
+        "K_masked_xor": 15,
+        "K_scale": 492,
+        "base_MAC": 25680,
+        "base_div_nonzero": 46080,
+        "base_scale_nonzero": 46080,
+        "monomial_guard": 217
+      },
+      "regular_both_directions": {
+        "K_MAC": 14212,
+        "K_div": 1680,
+        "K_masked_xor": 30,
+        "K_reciprocal": 70,
+        "K_scale": 1680,
+        "K_trace_MAC": 646,
+        "base_MAC": 51360,
+        "base_div_nonzero": 92160,
+        "base_scale_nonzero": 92160,
+        "monomial_guard": 434,
+        "pair_accept": 17,
+        "pair_probe": 17
+      },
+      "regular_by_group": [
+        {
+          "i": 0,
+          "span": 2,
+          "translation_one_way": {},
+          "column_both_directions": {
+            "K_MAC": 0,
+            "K_trace_MAC": 2,
+            "K_div": 1,
+            "K_scale": 1
+          }
+        },
+        {
+          "i": 2,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 15,
+            "K_div": 15,
+            "monomial_guard": 6,
+            "K_masked_xor": 6
+          },
+          "column_both_directions": {
+            "K_MAC": 8,
+            "K_trace_MAC": 6,
+            "K_div": 4,
+            "K_scale": 4
+          }
+        },
+        {
+          "i": 4,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 31,
+            "K_div": 31,
+            "monomial_guard": 13,
+            "K_masked_xor": 9,
+            "base_MAC": 32,
+            "base_scale_nonzero": 0,
+            "base_div_nonzero": 0
+          },
+          "column_both_directions": {
+            "K_MAC": 32,
+            "K_trace_MAC": 10,
+            "K_div": 8,
+            "K_scale": 8
+          }
+        },
+        {
+          "i": 6,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 26,
+            "K_div": 26,
+            "monomial_guard": 12,
+            "base_MAC": 144,
+            "base_scale_nonzero": 0,
+            "base_div_nonzero": 0
+          },
+          "column_both_directions": {
+            "K_MAC": 72,
+            "K_trace_MAC": 14,
+            "K_div": 12,
+            "K_scale": 12
+          }
+        },
+        {
+          "i": 8,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 48,
+            "K_div": 48,
+            "monomial_guard": 20,
+            "base_MAC": 320,
+            "base_scale_nonzero": 0,
+            "base_div_nonzero": 0
+          },
+          "column_both_directions": {
+            "K_MAC": 128,
+            "K_trace_MAC": 18,
+            "K_div": 16,
+            "K_scale": 16
+          }
+        },
+        {
+          "i": 10,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 16,
+            "K_div": 16,
+            "monomial_guard": 8,
+            "base_MAC": 320,
+            "base_scale_nonzero": 320,
+            "base_div_nonzero": 320
+          },
+          "column_both_directions": {
+            "K_MAC": 200,
+            "K_trace_MAC": 22,
+            "K_div": 20,
+            "K_scale": 20
+          }
+        },
+        {
+          "i": 12,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 26,
+            "K_div": 26,
+            "monomial_guard": 12,
+            "base_MAC": 576,
+            "base_scale_nonzero": 576,
+            "base_div_nonzero": 576
+          },
+          "column_both_directions": {
+            "K_MAC": 288,
+            "K_trace_MAC": 26,
+            "K_div": 24,
+            "K_scale": 24
+          }
+        },
+        {
+          "i": 14,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 26,
+            "K_div": 26,
+            "monomial_guard": 12,
+            "base_MAC": 672,
+            "base_scale_nonzero": 672,
+            "base_div_nonzero": 672
+          },
+          "column_both_directions": {
+            "K_MAC": 392,
+            "K_trace_MAC": 30,
+            "K_div": 28,
+            "K_scale": 28
+          }
+        },
+        {
+          "i": 16,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 48,
+            "K_div": 48,
+            "monomial_guard": 20,
+            "base_MAC": 1280,
+            "base_scale_nonzero": 1280,
+            "base_div_nonzero": 1280
+          },
+          "column_both_directions": {
+            "K_MAC": 512,
+            "K_trace_MAC": 34,
+            "K_div": 32,
+            "K_scale": 32
+          }
+        },
+        {
+          "i": 18,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 48,
+            "K_div": 48,
+            "monomial_guard": 20,
+            "base_MAC": 1440,
+            "base_scale_nonzero": 1440,
+            "base_div_nonzero": 1440
+          },
+          "column_both_directions": {
+            "K_MAC": 648,
+            "K_trace_MAC": 38,
+            "K_div": 36,
+            "K_scale": 36
+          }
+        },
+        {
+          "i": 20,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 16,
+            "K_div": 16,
+            "monomial_guard": 8,
+            "base_MAC": 1280,
+            "base_scale_nonzero": 2560,
+            "base_div_nonzero": 2560
+          },
+          "column_both_directions": {
+            "K_MAC": 800,
+            "K_trace_MAC": 42,
+            "K_div": 40,
+            "K_scale": 40
+          }
+        },
+        {
+          "i": 22,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 16,
+            "K_div": 16,
+            "monomial_guard": 8,
+            "base_MAC": 1408,
+            "base_scale_nonzero": 2816,
+            "base_div_nonzero": 2816
+          },
+          "column_both_directions": {
+            "K_MAC": 968,
+            "K_trace_MAC": 46,
+            "K_div": 44,
+            "K_scale": 44
+          }
+        },
+        {
+          "i": 24,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 26,
+            "K_div": 26,
+            "monomial_guard": 12,
+            "base_MAC": 2304,
+            "base_scale_nonzero": 4608,
+            "base_div_nonzero": 4608
+          },
+          "column_both_directions": {
+            "K_MAC": 1152,
+            "K_trace_MAC": 50,
+            "K_div": 48,
+            "K_scale": 48
+          }
+        },
+        {
+          "i": 26,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 26,
+            "K_div": 26,
+            "monomial_guard": 12,
+            "base_MAC": 2496,
+            "base_scale_nonzero": 4992,
+            "base_div_nonzero": 4992
+          },
+          "column_both_directions": {
+            "K_MAC": 1352,
+            "K_trace_MAC": 54,
+            "K_div": 52,
+            "K_scale": 52
+          }
+        },
+        {
+          "i": 28,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 26,
+            "K_div": 26,
+            "monomial_guard": 12,
+            "base_MAC": 2688,
+            "base_scale_nonzero": 5376,
+            "base_div_nonzero": 5376
+          },
+          "column_both_directions": {
+            "K_MAC": 1568,
+            "K_trace_MAC": 58,
+            "K_div": 56,
+            "K_scale": 56
+          }
+        },
+        {
+          "i": 30,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 26,
+            "K_div": 26,
+            "monomial_guard": 12,
+            "base_MAC": 2880,
+            "base_scale_nonzero": 5760,
+            "base_div_nonzero": 5760
+          },
+          "column_both_directions": {
+            "K_MAC": 1800,
+            "K_trace_MAC": 62,
+            "K_div": 60,
+            "K_scale": 60
+          }
+        },
+        {
+          "i": 32,
+          "span": 2,
+          "translation_one_way": {
+            "K_scale": 48,
+            "K_div": 48,
+            "monomial_guard": 20,
+            "base_MAC": 5120,
+            "base_scale_nonzero": 10240,
+            "base_div_nonzero": 10240
+          },
+          "column_both_directions": {
+            "K_MAC": 2048,
+            "K_trace_MAC": 66,
+            "K_div": 64,
+            "K_scale": 64
+          }
+        },
+        {
+          "i": 34,
+          "span": 1,
+          "translation_one_way": {
+            "K_scale": 24,
+            "K_div": 24,
+            "monomial_guard": 10,
+            "base_MAC": 2720,
+            "base_scale_nonzero": 5440,
+            "base_div_nonzero": 5440
+          },
+          "column_both_directions": {
+            "K_MAC": 2244,
+            "K_trace_MAC": 68,
+            "K_div": 67,
+            "K_scale": 67
+          }
+        }
+      ],
+      "formula": "one simple at i>=1 uses i*i+2*i-1 column instructions. Paired starts i=0,2,...,32 use 2 at zero and i*i+3*i+1 otherwise, followed by the last single at 34."
+    },
+    "no_degree_supplied": true
+  },
+  "PROJECTED": {
+    "build": false,
+    "new_score": null,
+    "net_saving": null,
+    "exact_T": null,
+    "exact_Q": null,
+    "HMR": null,
+    "full_score": false,
+    "linear_complete_clock": false,
+    "limits": [
+      "For n<=34 the direct translation uses p<=8 and at most ten short monomials. The cutoff is fixed, not an asymptotic result.",
+      "The paired edit trades two stack visits for one and remains quadratic per pair.",
+      "No physical routing, measurement signs, coherent controller, or gate cost."
+    ]
+  }
+}

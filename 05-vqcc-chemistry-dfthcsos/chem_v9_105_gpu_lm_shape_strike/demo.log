@@ -1,0 +1,18 @@
+{"time": 1798464521.3132722, "pid": 32188, "kind": "start", "rss_peak": 547147776, "free_MiB": 7665, "used_MiB": 246, "torch": "2.11.0+cu128", "cuda": "12.8", "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU", "engine": "c31dafe69b308420b7727c368046c231d967059c48b88a8019fc31bd0bda5dd5"}
+{"time": 1798464522.440419, "pid": 32188, "kind": "release", "rss_peak": 676843520, "allocated": 0, "reserved": 0, "max_reserved": 0, "max_allocated": 0}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\lm_engine.py", line 288, in <module>
+    try:demo()
+        ~~~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\lm_engine.py", line 275, in demo
+    p=Problem()
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\lm_engine.py", line 45, in __init__
+    self.k=Kernels()
+           ~~~~~~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\kernels.py", line 45, in __init__
+    check(d.cuModuleLoadData(ct.byref(self.module),cubin))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\kernels.py", line 26, in check
+    if code: raise RuntimeError(f'CUDA status {code}')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA status 201

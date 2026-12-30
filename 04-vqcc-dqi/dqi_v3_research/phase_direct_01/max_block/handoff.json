@@ -1,0 +1,199 @@
+{
+  "build": false,
+  "missing": [
+    "No gate candidate, cleanup or HMR simulation.",
+    "No lower bound for all physical #76 circuits."
+  ],
+  "net_saving": null,
+  "projected": {
+    "Q_if_64_or_more": 1249,
+    "active_cap_for_300_B_all_widths": 3826.4466322738003,
+    "arbitrary_D_features": [
+      {
+        "T_per_site_floor_Q889": 27.5,
+        "ell_max_at_Q889": 24,
+        "lower_B_uniform_all_widths": 278.95839744081513,
+        "size": 4
+      },
+      {
+        "T_per_site_floor_Q889": 29.333333333333332,
+        "ell_max_at_Q889": 24,
+        "lower_B_uniform_all_widths": 292.27463419596063,
+        "size": 6
+      },
+      {
+        "T_per_site_floor_Q889": 30.25,
+        "ell_max_at_Q889": 24,
+        "lower_B_uniform_all_widths": 295.7483110793786,
+        "size": 8
+      },
+      {
+        "T_per_site_floor_Q889": 31.166666666666668,
+        "ell_max_at_Q889": 24,
+        "lower_B_uniform_all_widths": 299.2219879627965,
+        "size": 12
+      },
+      {
+        "T_per_site_floor_Q889": 31.428571428571427,
+        "ell_max_at_Q889": 24,
+        "lower_B_uniform_all_widths": 300.21446707234446,
+        "size": 14
+      },
+      {
+        "T_per_site_floor_Q889": 31.625,
+        "ell_max_at_Q889": 24,
+        "lower_B_uniform_all_widths": 300.95882640450543,
+        "size": 16
+      },
+      {
+        "T_per_site_floor_Q889": 31.77777777777778,
+        "ell_max_at_Q889": 24,
+        "lower_B_uniform_all_widths": 301.53777255174174,
+        "size": 18
+      }
+    ],
+    "archived_block_T": 132891.8041503906,
+    "build": false,
+    "candidate_score_B": null,
+    "conditions": "Fixed #76 outside charge, penalty and Q>=889. 4026 sites after opening. Uniform marginal residual mask is conditional.",
+    "excluded": "Any physical-domain relaxation, nonlinear carry between banks, fused N-dependent work, or other readout requires a new analysis.",
+    "expected_active_uniform": 4025.01708984375,
+    "full_Q": null,
+    "full_T": null,
+    "lower_B_uniform_all_widths": 306.1693417296323,
+    "lower_T_dense_Q889": 132858,
+    "lower_T_uniform_Q889": 132825.56396484375,
+    "net_saving": null,
+    "outside_T": 192375.11954427086,
+    "outside_only_floor_B_if_64_or_more": 357.5036731182018,
+    "scope": "Separate simultaneous (w,r) banks, all D,N, affine Clifford/CCZ readout. No interbank nonlinear reuse."
+  },
+  "scope": "Separate simultaneous (w,r) banks, all D,N, affine Clifford/CCZ readout. No interbank nonlinear reuse.",
+  "script_sha256": "ece92df2def9a9aaa06572af0b3b59101455494ef936fc025efaa0ad53691790",
+  "track": "max_block",
+  "verified": {
+    "bounds": {
+      "arbitrary_D_features": "1<=b<=18, ell=dim(C intersect affine readout features), T>=33*b-ell+ceil(ell/12), Q>=865+ell",
+      "domain": "Arbitrary coefficients D[36], N[35], inv(0)=0",
+      "full_rank_at_degree_11": 12,
+      "mixed_CCZ_per_site": 12,
+      "normalized_1_to_18_T_floor_per_active": 33,
+      "normalized_mixed_width_floor": "865 + min(b + 12*(b-18)_+, 6*b), b capped at 64",
+      "preparation_per_site": 21
+    },
+    "counts": {
+      "directed": {
+        "D0_Dprime0_zero": 0,
+        "D0_N0_zero": 317,
+        "D0_zero": 317,
+        "bad_moment_rows": 0,
+        "bad_partial_fraction_rows": 0,
+        "root_Dprime_zero": 0,
+        "root_N_nonzero_Dprime_zero": 0,
+        "root_N_zero": 0,
+        "root_N_zero_Dprime_nonzero": 0,
+        "root_incidents": 14779,
+        "split_field_errors_k1": 0,
+        "split_field_errors_k2": 0,
+        "split_field_errors_k3": 0,
+        "split_field_errors_k4": 0,
+        "split_field_errors_k6": 0,
+        "tested_nonzero_points": 2416050,
+        "true_in_SCAN": 13060,
+        "true_incidents": 14779,
+        "valid": 590,
+        "wrong_root_values": 0
+      },
+      "historical": {
+        "D0_Dprime0_zero": 0,
+        "D0_N0_zero": 6,
+        "D0_zero": 6,
+        "bad_moment_rows": 0,
+        "bad_partial_fraction_rows": 0,
+        "root_Dprime_zero": 0,
+        "root_N_nonzero_Dprime_zero": 0,
+        "root_N_zero": 0,
+        "root_N_zero_Dprime_nonzero": 0,
+        "root_incidents": 440,
+        "split_field_errors_k1": 0,
+        "split_field_errors_k2": 0,
+        "split_field_errors_k3": 0,
+        "split_field_errors_k4": 0,
+        "split_field_errors_k6": 0,
+        "tested_nonzero_points": 57330,
+        "true_in_SCAN": 432,
+        "true_incidents": 440,
+        "valid": 14,
+        "wrong_root_values": 0
+      },
+      "weighted": {
+        "D0_Dprime0_zero": 0,
+        "D0_N0_zero": 51635,
+        "D0_zero": 51635,
+        "bad_moment_rows": 0,
+        "bad_partial_fraction_rows": 0,
+        "root_Dprime_zero": 0,
+        "root_N_nonzero_Dprime_zero": 0,
+        "root_N_zero": 0,
+        "root_N_zero_Dprime_nonzero": 0,
+        "root_incidents": 3178965,
+        "split_field_errors_k1": 0,
+        "split_field_errors_k2": 0,
+        "split_field_errors_k3": 0,
+        "split_field_errors_k4": 0,
+        "split_field_errors_k6": 0,
+        "tested_nonzero_points": 419328000,
+        "true_in_SCAN": 3125727,
+        "true_incidents": 3178965,
+        "valid": 102400,
+        "wrong_root_values": 0
+      }
+    },
+    "run": {
+      "directed": {
+        "ok": 590,
+        "s1_slot0_Y0_zero": 2,
+        "s1_slot11_zero_pivot": 12,
+        "s1_slot13_zero_pivot": 14,
+        "s1_slot15_zero_pivot": 16,
+        "s1_slot1_zero_pivot": 2,
+        "s1_slot3_zero_pivot": 4,
+        "s1_slot5_zero_pivot": 6,
+        "s1_slot7_zero_pivot": 8,
+        "s1_slot9_zero_pivot": 10
+      },
+      "historical": {
+        "ok": 14
+      },
+      "weighted": {
+        "ok": 102400
+      }
+    },
+    "witnesses": {
+      "2": {
+        "states_needed": 9,
+        "states_offered": 4,
+        "x": 72,
+        "y": 1125
+      },
+      "3": {
+        "states_needed": 17,
+        "states_offered": 8,
+        "x": 705,
+        "y": 1707
+      },
+      "4": {
+        "states_needed": 23,
+        "states_offered": 16,
+        "x": 2655,
+        "y": 3637
+      },
+      "6": {
+        "states_needed": 68,
+        "states_offered": 64,
+        "x": 997,
+        "y": 996
+      }
+    }
+  }
+}

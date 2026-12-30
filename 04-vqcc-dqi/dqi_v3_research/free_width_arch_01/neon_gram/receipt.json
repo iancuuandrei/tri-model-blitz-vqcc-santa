@@ -1,0 +1,164 @@
+{
+  "VERIFIED": {
+    "scope": "Exact reversible gate-level verification (Q=840, 0 HMR, read-only on D) of the 35-dimensional Horner-Bezoutian payload chart J_tilde = J*(1 (+) E (+) E) in both directions across all 102,400 weighted cases and 14 historical witnesses, plus exact algebraic verification of direct continuant W, Christoffel-Darboux Cauchy kernel B(L, M), structured orthogonal wavelet C_M, Pade-banded J_E, and exact cut-miss census across all 102,414 cases. The middle 17x17 Bezoutian/Hankel solve is strictly a word reference here and is never credited as gates.",
+    "weighted": 102400,
+    "historical": 14,
+    "sha_input": "6cbfa8077a45d20252cc3de61e0bcee46823e14dd18ed97c48e1a25c8a1af7d8",
+    "monic_D_K_sha256": "6ab14120529e0ef4a7568f9fbf2299f90385a4297ee078345277e72cbac9a5a3",
+    "r_bez_sha256": "8829bf2b1dd2680638519c374dd39aa2b532d2044bf7094cc6bad7845bc16d78",
+    "y_bez_sha256": "3e25e5661f2ab1cea0580ba50c63f3ebeb6f254e13a7eb6954a42f6d3bf18954",
+    "jtilde_chart": {
+      "subtotals": {
+        "mu_to_bez_tri": 5922,
+        "mu_to_bez_r1": 714,
+        "bez_to_scan_r1": 714,
+        "bez_to_scan_tri": 5922,
+        "from_scan_tri": 5922,
+        "from_scan_r1": 714,
+        "bez_to_mu_r1": 714,
+        "bez_to_mu_tri": 5922
+      },
+      "gates": {
+        "CX": 2645504,
+        "CCX": 26544,
+        "Z_IF": 39
+      },
+      "chart_T": 26544,
+      "chart_Q": 840,
+      "chart_HMR": 0
+    },
+    "verified_chart_saving_vs_chair_chart_T": 5040,
+    "euclid17_jump_cases_observed": 409,
+    "cauchy_cd_verified_all_cases": 102414,
+    "cauchy_cd_errors": 0,
+    "cauchy_L_zero_hits_on_public_points": {
+      "xi_hits": 24158,
+      "eta_hits": 24005
+    },
+    "normal_cut_misses_weighted_by_k": {
+      "0": 0,
+      "1": 26,
+      "2": 21,
+      "3": 17,
+      "4": 31,
+      "5": 19,
+      "6": 27,
+      "7": 27,
+      "8": 26,
+      "9": 24,
+      "10": 33,
+      "11": 26,
+      "12": 27,
+      "13": 25,
+      "14": 31,
+      "15": 26,
+      "16": 23
+    },
+    "normal_cut_misses_historical_by_k": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0
+    },
+    "explicit_35x35_matrix_checks": {
+      "instances_checked": 19,
+      "checked_jtilde_congruence": 19,
+      "checked_W_block_diagonal": 19,
+      "checked_CD_exact_inverse": 19,
+      "checked_wavelet_cuts": 76,
+      "checked_pade_banded_k8": 3
+    },
+    "errors": 0
+  },
+  "PROJECTED": {
+    "cost_and_obstruction_analysis": {
+      "baseline_chart_T": 31584,
+      "jtilde_chart_T": 26544,
+      "verified_chart_saving_T": 5040,
+      "separate_middle_tariffs": {
+        "chair_H17_scalar_trace_T": 93576,
+        "chair_euclid17_B17_T": 82824,
+        "total_J_plus_H17_T": 125160,
+        "total_Jtilde_plus_euclid17_T": 109368,
+        "projected_total_saving_T": 15792,
+        "score_889_J_plus_H17_B": 337.430519,
+        "score_889_Jtilde_plus_euclid17_B": 322.562695,
+        "remaining_middle_budget_at_889_with_Jtilde_T": 58858.818
+      },
+      "direct_continuant_W": {
+        "apply_mults_per_half": 612,
+        "build_P_and_Rtilde_mults_per_dir": 300,
+        "combined_basis_both_ways_T": 128016,
+        "separate_J_plus_U_both_ways_T": 95256,
+        "penalty_vs_separate_T": 32760
+      },
+      "christoffel_darboux_cauchy": {
+        "out_of_place_mults_one_way": 140,
+        "out_of_place_T_one_way": 5880,
+        "min_co_live_words": 139,
+        "min_co_live_Q": 1668,
+        "extra_Q_over_840": 828,
+        "Q_sq_ratio_vs_889": 3.5204,
+        "score_B_even_if_middle_zero_T": 773.056506
+      },
+      "wavelet_C17_k8": {
+        "j17_mults": 46,
+        "baseline_half_mults": 492,
+        "path1_separate_J35_plus_wavelet_H17_oop_half_mults": 461,
+        "path2_fused_C17_oop_half_mults": 342,
+        "oop_fused_saving_over_baseline_T": 25200,
+        "oop_fused_saving_over_path1_T": 19992,
+        "c17_oop_mults": 96,
+        "c17_zero_ancilla_inplace_mults": 273,
+        "path2_fused_C17_inplace_half_mults": 519,
+        "inplace_penalty_vs_baseline_T": 4536,
+        "extra_words_for_Rtilde_coexistence": 17,
+        "extra_Q_for_Rtilde_coexistence": 204,
+        "cut_misses_by_k": {
+          "0": 0,
+          "1": 26,
+          "2": 21,
+          "3": 17,
+          "4": 31,
+          "5": 19,
+          "6": 27,
+          "7": 27,
+          "8": 26,
+          "9": 24,
+          "10": 33,
+          "11": 26,
+          "12": 27,
+          "13": 25,
+          "14": 31,
+          "15": 26,
+          "16": 23
+        }
+      },
+      "pade_banded_k8": {
+        "apply_mults_per_half": 150,
+        "jtilde_mults_per_half": 158,
+        "raw_chart_saving_before_setup_T": 1344,
+        "extra_words_for_P8_Rtilde8": 17,
+        "cut_misses_at_k8": 26
+      }
+    },
+    "complete_T": null,
+    "complete_Q": null,
+    "new_score": null,
+    "net_saving": null,
+    "build": false
+  }
+}

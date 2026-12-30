@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu93_disjoint_even_and_unpinned_v8\recover93.py", line 158, in <module>
+    run(x,name,mode)
+    ~~~^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu93_disjoint_even_and_unpinned_v8\recover93.py", line 116, in run
+    w,o=reset_offsets(x,q,w,o)
+        ~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu93_disjoint_even_and_unpinned_v8\recover93.py", line 62, in reset_offsets
+    o0,d=x.offsets(y,w)
+         ~~~~~~~~~^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu93_disjoint_even_and_unpinned_v8\physics.py", line 465, in offsets
+    d = density(self.base,lambda v:(y@v)@y, self.d if start is None else start,steps)
+                                            ^^^^^^
+AttributeError: 'Raw' object has no attribute 'd'

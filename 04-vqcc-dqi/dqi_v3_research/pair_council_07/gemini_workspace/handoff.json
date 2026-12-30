@@ -1,0 +1,112 @@
+{
+  "track": "gemini_workspace: in-place reversible quantum overwriting H -> tower (lifting, in-place arithmetic, permutation networks, block elimination) at Q <= 876",
+  "input": {
+    "gate_demonstrator_r35": "Single h=6 group of capacity r=35 on 840 data bits (P[0..34]: 210b untouched prefix, L[0..34]: 210b ascending GF(64) locator D(Y), N[0..34]: 420b ascending GF(4096) numerator N(Y)) + 36 clean ancillas (Q <= 876); also verified at r=8 on 102,400 real weighted h=6 groups.",
+    "word_level_H": "70 syndromes S[0..69] in GF(4096) (mod 0x1053, 840 data bits) for 70-word In-Place Lifting Half-GCD."
+  },
+  "output": {
+    "gate_demonstrator_r35_h9": "Bit-for-bit exact R6 h=9 local interface (P[0..34] untouched, L[0..34] = (u || d_local) in GF(8) sorted by u=0..7, N[0..34] = n_local in GF(4096), ascending powers, all padding zeros in u=0, all 36 ancillas restored to 0).",
+    "gate_demonstrator_r35_hybrid": "Hybrid h=9/leaf output at Q=868 (u=0 in ascending h=9 polynomial form, u=1..7 already in sorted leaf form (u || v, g_{u,v}), all ancillas restored to 0).",
+    "word_level_H": "70-word in-place (N_rev[0..34], D_rev[1..35]) on normal dyadic cuts, with exact inverse back to S[0..69]."
+  },
+  "identity": {
+    "D_peel_lifting": "Descending synthetic division L_desc[i] ^= act_i * c * L_desc[i-1] (c in GF(64)\\GF(8)) erases L_desc[d-1] cleanly to 0 when D_rem(c)=0 before writing tag c=(u||v), preserving D_0(Y) and all repeated zeros Y^p in u=0 without co-storing full D and full F.",
+    "N_hybrid_monomial_newton": "N(Y) = R_N(Y) + D_0(Y) * sum_{k=m_0}^{r-1} beta_k * prod_{i=k+1}^{r-1} (Y + c_i); modular step (Y+c_j) R(Y) mod D_0(Y) = (Y+c_j)(R(Y) + r_0 H_0(Y)) + r_0 D_0(c_j) where D_0(Y) = (Y+c_j) H_0(Y) + D_0(c_j), D_0(c_j) != 0, requiring 0 extra polynomial registers.",
+    "dual_segment_reversal_permutation": "Static full reversal of [x_0..x_{m-1}, y_0..y_{s-1}] + one 6-layer controlled cyclic left-rotation by s produces [x_{m-1}..x_0, y_{s-1}..y_0] in place.",
+    "hgcd_char2_involutive_mobius_shear": "With A(z) = z^2 Q_1(z)/D_1(z) recovered solely from L=(N_1, D_1), f_A(H) = H / (1 + A H) is an exact involution in char 2 (f_A(f_A(H)) = H) well-defined even when H(0) = 0, eliminating cofactor storage alongside the high half H."
+  },
+  "needs": [
+    "Sub-linear-in-q algebraic block/coset elimination for h=0 -> h=6 (GF(4096) -> GF(64)) at Q <= 876 without 4,032-point scan.",
+    "Multi-group parallel/shared-control schedule for h=6 -> h=9 across quantum group boundaries without an O(35) cursor multiplier.",
+    "In-place reversible 2x2 polynomial-matrix merge (N1,D1,N2,D2) <-> (N,D) and non-normal straddling-jump handling for 70-word Half-GCD H inside 36 clean ancillas."
+  ],
+  "provides": [
+    "VERIFIED gate-level in-place GF(64)->GF(8) (h=6 <-> h=9) demonstrator at full width r=35, Q=876 (Q=868 hybrid), exact inverse, 0 errors, 63,088,128 HMR signs checked (136 real deg-35 groups + 44 adversarial witnesses + 76 weighted).",
+    "VERIFIED gate-level r=8 GF(64)->GF(8) demonstrator on 102,400 real weighted h=6 groups + 64 adversarial cases, T=30,126/dir, 3,274,752,000 HMR signs checked, 0 errors.",
+    "VERIFIED optimal GF(64) gate primitives in aligned tower basis: 15-CCX Toom-3/GF(4) mul (0 anc), 21-CCX GF(8)^2-norm inv (7 anc, 9 HMR), 72-CCX 12x6 in-place HMR scaler (13 anc, 30 HMR).",
+    "VERIFIED Theorem 1 finite counterexamples ruling out single-half (D_0, F) and (D_1, F) overwriting at r=2 and r=35.",
+    "VERIFIED word-level 70-word In-Place Lifting Half-GCD via char-2 involutive Mobius shear on 494/512 real DQI shots (100% of k>=18) + explicit k=35 straddling-jump counterexample (S_0..S_17=0, S_18=1)."
+  ],
+  "T_forward": 305493,
+  "T_inverse": 305493,
+  "peak_Q": 876,
+  "assumptions": {
+    "scope_of_T_and_Q": "VERIFIED T_forward=305,493, T_inverse=305,493, peak_Q=876 apply specifically to the single-group r=35 GF(64)->GF(8) (h=6 <-> h=9) gate circuit (hybrid without Phase IIIb: T_forward=283,029, T_inverse=283,029, peak_Q=868; r=8 weighted cohort: T_forward=30,126, T_inverse=30,126, peak_anc=36). They do NOT cover multi-group quantum boundaries across 35 slots, h=0->6, or H.",
+    "global_H_plus_tower_T_forward": null,
+    "global_H_plus_tower_T_inverse": null,
+    "projected_hgcd_normal_arith_T_one_way": 46200,
+    "projected_global_score_claim": null,
+    "certified_reference": "Only historical archive #76 (Q=889, 306.231705418 B, 325,266.923695 T/shot) is CERTIFIED; no build or score claimed."
+  },
+  "evidence": {
+    "status": "VERIFIED_SCOPED",
+    "receipt_file": "receipt.json",
+    "guard_peak_RSS_bytes": 103354368,
+    "guard_time_s": 77.535,
+    "r6_tower6_sha256_checked": "0437e5fdd1f9c1eccca3b4b6a056ba16f4fa252c4bb49a2e1c908210edcd01e8",
+    "r6_tower9_sha256_checked": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599",
+    "r6_common_sha256_checked": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "suite2_r8_weighted_groups": 102400,
+    "suite2_r8_adversarial": 64,
+    "suite2_r8_HMR_checked_weighted": 3274752000,
+    "suite2_r8_ledger_fwd_sha256": "9a508034e5e82e9f0bdc3b980bda8273647ac8c1b1f02f6ec842d9a1cbf6e69c",
+    "suite2_r8_ledger_inv_sha256": "1b79df988c934d06710146574e4e9ed598882e0acbc4b48a6f683610706db691",
+    "suite3_r35_cases": 256,
+    "suite3_r35_real_deg35": 136,
+    "suite3_r35_adversarial": 44,
+    "suite3_r35_HMR_checked_both_dirs": 63088128,
+    "suite3_r35_ledger_fwd_sha256": "349b0d6ab723faf3662e38bb236cc00d27103b0c2263723c41c6eab2a8b4cc02",
+    "suite3_r35_ledger_inv_sha256": "a06e596515f8e48a89a23cfa1c174291a163bf53e276af91694b21543652737e",
+    "suite1_hgcd_normal_verified": "494/512 (100% of k>=18; 18/512 had k<18; explicit k=35 S_0..S_17=0 jump witness confirmed)",
+    "value_errors": 0,
+    "restoration_errors": 0,
+    "unpaid_HMR": 0
+  },
+  "files": [
+    {
+      "path": "REPORT.md",
+      "role": "Romanian research report with register map, overwriting proofs, gate tables, literature, and reproduction."
+    },
+    {
+      "path": "handoff.json",
+      "role": "Machine-readable council handoff contract."
+    },
+    {
+      "path": "gf64_ops.py",
+      "role": "Clean-room aligned tower arithmetic, 15-CCX GF(64) mul, 21-CCX inv, 72-CCX 12x6 HMR scale, ExactGateSim.",
+      "sha256": "c247dfbe0ed17eb4eedd623df4da55690fa2f98912f4595f74a2ea6c9becfdcf"
+    },
+    {
+      "path": "hgcd_lifting.py",
+      "role": "Theorem 1 half-register obstruction witnesses and 70-word In-Place Lifting Half-GCD engine.",
+      "sha256": "6c3239c3bc59f82f6b3be3dc47603080cac11568392d2ef25c73c0f681d24847"
+    },
+    {
+      "path": "peel_circuit.py",
+      "role": "Gate-level reversible GF(64)->GF(8) (h=6 <-> h=9) circuit at Q <= 876 with exact inverse and HMR.",
+      "sha256": "f6cd550f10cdd35d10fdb47ba5051fb9395f8a4c6891b367c9338ebc5a4abaf9"
+    },
+    {
+      "path": "check.py",
+      "role": "Guarded verification runner for Suites 1-3.",
+      "sha256": "aedf0ffe46f5d3ff98536e729a28b8c7acee862206e9113cebf6bbe6d86a84b8"
+    },
+    {
+      "path": "receipt.json",
+      "role": "Verified machine receipt generated by python -I -B ..\\guard.py check.py."
+    }
+  ],
+  "sources": [
+    "I. Daubechies, W. Sweldens (1998), Factoring Wavelet Transforms into Lifting Steps, J. Fourier Anal. Appl. 4(3), pp. 245-269.",
+    "P. Giorgi, B. Grenet, D. S. Roche (2020), Fast In-place Algorithms for Polynomial Operations: Division, Evaluation, Interpolation, Proc. ISSAC '20, ACM, pp. 210-217, arXiv:2002.10304, doi:10.1145/3373207.3404061.",
+    "J.-G. Dumas, B. Grenet (2024), In-place fast polynomial modular remainder, Proc. ISSAC '24.",
+    "D. S. Roche (2009), Space- and Time-Efficient Polynomial Multiplication, Proc. ISSAC '09; D. Harvey, D. S. Roche (2010), An in-place truncated Fourier transform and applications to polynomial multiplication, Proc. ISSAC '10.",
+    "R. P. Brent, F. G. Gustavson, D. Y. Y. Yun (1980), Fast Solution of Toeplitz Systems of Equations and Computation of Pade Approximants, J. Algorithms 1(3), pp. 259-295.",
+    "J. L. Massey (1969), Shift-register synthesis and BCH decoding, IEEE Trans. Inform. Theory; Y. Sugiyama, M. Kasahara, S. Hirasawa, T. Namekawa (1975), A method for solving key equation for decoding Goppa codes, Information and Control.",
+    "D. G. Cantor (1989), On arithmetical algorithms over finite fields, J. Combin. Theory Ser. A 50(2), pp. 285-300; S. Gao, T. Mateer (2010), Additive Fast Fourier Transforms over Finite Fields, IEEE Trans. Inform. Theory 56(12), pp. 6265-6272.",
+    "A. Bostan, G. Lecerf, E. Schost (2003), Tellegen's Principle into Practice, Proc. ISSAC '03, ACM, pp. 37-44.",
+    "A. Waksman (1968), A Permutation Network, J. ACM 15(1), pp. 159-163; K. E. Batcher (1968), Sorting networks and their applications, Proc. AFIPS SJCC, pp. 307-314.",
+    "C. Jones (2013), Low-overhead constructions for the fault-tolerant Toffoli gate, Phys. Rev. A 87(2), 022328; C. Gidney (2018), Halving the cost of quantum addition, Quantum 2, 74.",
+    "S. P. Jordan, N. Shutty, M. Wootters, A. Zalcman, A. Schmidhuber, R. King, S. V. Isakov, T. Khattar, R. Babbush (2024), Optimization by Decoded Quantum Interferometry, Nature 646, pp. 831-836, arXiv:2408.08292."
+  ]
+}

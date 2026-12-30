@@ -1,0 +1,18 @@
+FeMoCo V7 CPU bank solver and feasibility measurements, #82.
+New contributions licensed under Apache-2.0. See LICENSE.
+
+bank_solver82.cpp and bank_solver82.py are the standalone CPU solver.
+build82.py builds the local Windows DLL. No GPU runtime is required.
+The research drivers are separate from that library.
+
+Local Apache-2.0 dependencies used in this experiment
+* #77 table_prep77.py and #80 compiler, gate replay and one-body helpers.
+  See NOTICE.80, NOTICE.79, NOTICE.v5 and notices/. common.py has a tighter
+  working-set limit. emit82.py and static82.py adapt #80 compiler ideas.
+* #78 supplies the two frozen archive inputs and adapted numerical excerpts
+  in refit82.py, recover82.py and accept82.py. Copyright 2026 V2-APEX
+  contributors. See NOTICE.78. #80 cartesian.py supplies the exact block
+  update. The tree from #79 was compared only.
+* The official data, resource model and verifier are external dependencies.
+  No rights are asserted over these files or the source checkpoints.
+  All measurements refer to the specific local inputs in cache/prep.json.

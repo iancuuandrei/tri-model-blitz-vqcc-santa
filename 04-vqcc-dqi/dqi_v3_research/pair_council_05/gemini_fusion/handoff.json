@@ -1,0 +1,89 @@
+{
+  "track": "R4 Tellegen/fusion handoff -> Council 5 reusable primitives (gemini_fusion)",
+  "input": "R4 q2chain SP/AB interface: active state (S_0..S_{r-1}, D_r) at Q=876; isolated primitive inputs (d, v) in GF(2^12)^2 for compressed Retain.scale, (S_0..S_{m+M-1}, C) for cyclotomic Tellegen-Lagrange, and (C_0..C_{m-1}, a, u_tilde, b, v_tilde) for m in {3,5,7} small-level unscale.",
+  "output": "1) Explicit negative/exclusion of R4 multi-stage batching vs R4 q2chain (200,226 T vs SP 184,614 T / AB 182,794 T on identical R4 domain); 2) Three verified reusable primitives: 24q/30q Retain.scale, cyclotomic M-moment Tellegen-Lagrange (B^2+B-1 tail), and drop-in m=3,5,7 zero-T HMR evaluation saving 756 T (SP) / 588 T (AB) on R4 q2chain.",
+  "identity": "1) Bi-directional norm HMR: w = (d^65)^-1 = h^65 (all 4,096 elements of GF(2^12), enables 24q/30q Retain.scale); 2) Cyclotomic middle product mod (X^{K+1}+1) for K+1 in {3,5,7,9} | 4095 giving strictly-acyclic (m + B^2 + B - 1)-mul 2B-moment Tellegen-Lagrange; 3) Retained-power sumset + trace-dual zero-T HMR evaluation for m in {3,5,7} leaving C untouched; 4) Char-2 half-degree derivatives O_r(a^2)=s*C(a)=s*R(a), Psi_a(b^2)=C(b), C(a)=O_r(a^2)*s^4094 ^ 1[s=0]*C(0).",
+  "needs": "To close <290B: reversible in-place H and H^{-1} (70 moments <-> 35 low moments + D_35) and 32 XOR selector calls U_r (r=35..5) within <133,378.43 T (SP+dropin) or <135,030.43 T (AB+dropin) at Q=876; for full-cohort credit on the m=3,5,7 drop-in, integration into R4 q2chain.py on the 102,400 w_k^2 cohort.",
+  "provides": {
+    "compressed_retain_scale_24q": {
+      "T_each": 147,
+      "HMR": 60,
+      "peak_ancillas": 24,
+      "usable_at": "U_25 (27 free bits) and H with 12-bit live accumulator in 36 clean bits"
+    },
+    "compressed_retain_scale_30q": {
+      "T_each": 132,
+      "HMR": 54,
+      "peak_ancillas": 30,
+      "usable_at": "U_23 (33 free bits)"
+    },
+    "cyclotomic_tl_m35_recurrence": {
+      "M3_mul12": 38,
+      "M4_mul12": 40,
+      "M6_mul12": 46,
+      "M8_mul12": 54,
+      "M10_mul12": 64,
+      "strictly_acyclic": true,
+      "usable_at": "H / H^-1 sliding-window recurrence blocks or multi-pair selectors"
+    },
+    "dropin_q2chain_small_eval": {
+      "interface": "pair_council_04/chair/wide4.py active/inactive at m in {3, 5, 7}",
+      "r5_m3_T_per_dir": 402,
+      "r7_m5_T_per_dir": 654,
+      "r9_m7_T_per_dir": 906,
+      "save_SP_both_T": 756,
+      "save_AB_both_T": 588,
+      "projected_R4_SP_T": 183858,
+      "projected_R4_AB_T": 182206
+    },
+    "r4_batching_repricing": {
+      "design_exact_R3_domain_T": 165662,
+      "design_exact_R4_SP_domain_T": 200226,
+      "delta_vs_R4_SP_T": 15612,
+      "delta_vs_R4_AB_T": 17432,
+      "decision": "CLOSED_SUPERSEDED_BY_Q2CHAIN_FOR_R_GE_11"
+    }
+  },
+  "evidence": "VERIFIED in check.py/receipt.json via guard.py (19.062s, peak_RSS=28,401,664 bytes, 0 errors, 0 unpaid HMR): exhaustive 4,096-element literal gate simulation of 36q/30q/24q Retain.scale (1,327,104 HMR coeffs), exact GF(2^12) tensor+acyclicity checks of cyclotomic TL (m=35 M=2..10, B=2..4), 4,096-case literal gate simulation forward+reverse of m=3,5,7 zero-T HMR unscale (3,538,944 HMR coeffs, incl. padding & singular Hankel), and 130-case algebraic check of char-2 derivative identities. Whole-chain R4 totals (183,858 SP / 182,206 AB) are PROJECTED pending 102,400-case q2chain integration.",
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": 876,
+  "assumptions": [
+    "Whole-circuit T_forward and T_inverse remain null because H, H^-1 and the 32 XOR selectors U_r (r=35..5) are unimplemented.",
+    "Projected R4 SP=183,858 T and AB=182,206 T assume drop-in substitution of m=3,5,7 eval_unscale_small into pair_council_04/chair/wide4.py inside q2chain.py without changing any other block or the 750-qubit phase16 boundary.",
+    "Remaining <290B budgets (133,378.43 T SP / 135,030.43 T AB at Q=876) assume R0=1.1912604648115832 and zero errors.",
+    "Official #76 baseline (Q=889, 306.231705418 B) is CERTIFIED archive-only; no verifier or KMB run was performed."
+  ],
+  "files": [
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/pair_council_05/gemini_fusion/REPORT.md",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/pair_council_05/gemini_fusion/handoff.json",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/pair_council_05/gemini_fusion/check.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/pair_council_05/gemini_fusion/receipt.json"
+  ],
+  "sources": [
+    {
+      "citation": "A. Bostan, G. Lecerf, E. Schost (2003), Tellegen's Principle into Practice, ISSAC 2003",
+      "url": "https://inria.hal.science/inria-00071849",
+      "section": "Sections 2-5",
+      "checked": "web search summary (transposition principle, middle product, transposed evaluation)"
+    },
+    {
+      "citation": "M. S. Paterson, L. J. Stockmeyer (1973), On the Number of Nonscalar Multiplications Necessary to Evaluate Polynomials, SIAM J. Comput. 2(1):60-66",
+      "url": "https://doi.org/10.1137/0202007",
+      "section": "Main results",
+      "checked": "web search summary (baby-step giant-step polynomial evaluation)"
+    },
+    {
+      "citation": "H. Randriambololona (2012), Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method",
+      "url": "https://arxiv.org/abs/1107.0336",
+      "section": "Sections 1-2",
+      "checked": "web search summary (bilinear complexity of finite-field algebras)"
+    },
+    {
+      "citation": "N. Kornerup, J. Sadun, D. Soloveichik (2021/2025), Tight Bounds on the Spooky Pebble Game: Recycling Qubits with Measurements, Quantum (2025)",
+      "url": "https://arxiv.org/abs/2110.08973",
+      "section": "Section 2",
+      "checked": "web search summary (spooky pebbling via Hadamard-basis measurements and phase ghosts)"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PROJECTED",
+  "wsl_certification": "GO",
+  "colab_scaling": "GO",
+  "max_integer_ccx_for_strict_target_millions_at_fixed_lambda": {
+    "265": 3751,
+    "260": 3620,
+    "253": 3436
+  },
+  "lambda_eff": 46.929714989623776,
+  "official_runs_launched": 0,
+  "cloud_runs_launched": 0,
+  "uploads": 0,
+  "submission_sha256": "2de22fd7c36f589ce0089cb281d524e3748f84c6a102ab9ef8026119c13a98e6",
+  "local_pass_ccx": 3675,
+  "projected_score": 262081105.1967285,
+  "cohort": "arms",
+  "arm": "B2close",
+  "wsl_gate": "Unmodified chemistry and two symbolic decoders passed with projected score below 265M. Official assessment is a later action.",
+  "colab_scope": "Package a matched multi-seed A100/H100 scaling test at 250k and 500k with SHL2560. No automatic full-scale allocation or throughput claim.",
+  "colab_gates": {
+    "depth_122k": 11.171346803302763,
+    "depth_limit": 12,
+    "early_fit": 16.880943573896833,
+    "early_limit": 17.6,
+    "full_incremental_headroom_gain_mHa2": 10.18664140814002,
+    "projected_incremental_gain": [
+      20,
+      47
+    ],
+    "incremental_forecast_met": false,
+    "combined_postfit": 17.639197392716685,
+    "combined_max": 17.8
+  },
+  "limitation": "The depth and combined gates passed. The dense schedule improved headroom by less than forecast. One trajectory does not establish a transferable exponent.",
+  "controls": [
+    "Reuse the cold-state hashes and refined tree. Keep signed weights, beta=1e-5 and gamma=0 in both arms.",
+    "Cross depth with the baseline, 984+160 schedule and SHL2560 on shared seeds. Recheck at 11182 and on the complete unshifted grid.",
+    "Report postfit headroom, both chemistry errors and realized compiler counts. Stop scaling wave density if paired final headroom stops improving."
+  ]
+}

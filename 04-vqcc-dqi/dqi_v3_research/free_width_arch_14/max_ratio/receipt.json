@@ -1,0 +1,2030 @@
+{
+  "VERIFIED": {
+    "scope": "Fixed public DQI. Moments -> all 35 digits -> moments. New direct mixed tail at i=15 only; other blocks use the R13 word identities.",
+    "license": "Apache-2.0",
+    "code_sha256": "8b6e334c8244572757d1df12f14b5f001797b5c18156413750245deeac341d32",
+    "imported_sha256": "27147167b30c8edad087f371455814798a1abb932c0315bbb6464c81926145db",
+    "reference_receipt_sha256": "55a87dd98c966530fd93a03eda2f7a37814edc228b3af8fad5fd905f48a7e9e3",
+    "cohorts": {
+      "historical": {
+        "counts": {
+          "span_0": 0,
+          "span_1": 0,
+          "span_2": 0,
+          "span_3": 14,
+          "rows": 14,
+          "matched": 14,
+          "restored": 14,
+          "gap": 0,
+          "full": 0,
+          "before_i15": 0
+        },
+        "first_gap": {},
+        "sha256": {
+          "all_raw": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+          "all_restored": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+          "extended": "f7a7bb3c818e1adb1eb42556a08c684860ead82de0f488eac35668241c78d179",
+          "tape": "f7a7bb3c818e1adb1eb42556a08c684860ead82de0f488eac35668241c78d179"
+        }
+      },
+      "directed": {
+        "counts": {
+          "span_0": 13,
+          "span_1": 14,
+          "span_2": 15,
+          "span_3": 370,
+          "rows": 664,
+          "matched": 530,
+          "restored": 664,
+          "gap": 134,
+          "full": 46,
+          "before_i15": 252
+        },
+        "first_gap": {
+          "0": 49,
+          "1": 35,
+          "2": 50
+        },
+        "sha256": {
+          "all_raw": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+          "all_restored": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+          "extended": "4c6a6fc2f71f6aa9bff6ae98a01be80a8ca7db30b3f501b91a0398f663aae93c",
+          "tape": "c42021027cb1a287c4b49fb44588190d2c77ee0456b579473c6bd58dc3ecb1e0"
+        }
+      },
+      "weighted": {
+        "counts": {
+          "span_0": 0,
+          "span_1": 0,
+          "span_2": 0,
+          "span_3": 102400,
+          "rows": 102400,
+          "matched": 102400,
+          "restored": 102400,
+          "gap": 0,
+          "full": 2818,
+          "before_i15": 0
+        },
+        "first_gap": {},
+        "sha256": {
+          "all_raw": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+          "all_restored": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+          "extended": "a1c1ebf90c98b5db2072bad45e6e80c3c818cc4886a4b7d130e4ee08b42eeade",
+          "tape": "a1c1ebf90c98b5db2072bad45e6e80c3c818cc4886a4b7d130e4ee08b42eeade"
+        }
+      }
+    },
+    "total_rows": 103078,
+    "full_new_blocks": 102784,
+    "gap_policy": "First null pivot retains a separator and the full residual. This is a reversible extension, not decoding a jump.",
+    "persistent_F": 71,
+    "mixed_payload_E": 17,
+    "execution": "Local ratio on the same strided view in both directions. Temporary coefficient arrays and affine offsets are classical work.",
+    "logical_live_arrays_E": 93,
+    "normalized_array_storage_E": 126,
+    "fast_interpolation_sample": 2048,
+    "fast_basis_test": {
+      "real_prefixes": 12,
+      "vectors_per_prefix": 409,
+      "matched": 4908,
+      "hashes": {
+        "lift": "5d31ea234e521aa211f56521c1e653817897e6cc4d5241254c9abe67bb053b29",
+        "normalized": "5d31ea234e521aa211f56521c1e653817897e6cc4d5241254c9abe67bb053b29"
+      }
+    },
+    "logical_scope": "Logical arrays Z, BJ, squared series and a child affine term per level. Normalized adds B,J copies and scales Z in place. Excludes prefix, payload, scalar ALU, evaluation and simulator copies. Serial accumulation. Not a qubit count.",
+    "controls": {
+      "indices_sha256": "5a529bcc8a0fbb482aa51b74a4d16b32260e3f22b86a9e9a08bb59655d11dfbc",
+      "first_index": 99582,
+      "size": 2048,
+      "moments_matrix_sha256": "d5adc4bf564289e83caddc0d79e9f658d1fecaa984463cc828bff45ebf6c6b9e"
+    },
+    "word_ledger_first_full_weighted": {
+      "lift": {
+        "operations": {
+          "prefix_forward": {
+            "E_inverse": 6,
+            "E_product": 63
+          },
+          "Z_forward": {
+            "E_product": 50
+          },
+          "ratio_forward": {
+            "E_product": 786,
+            "linear_square_E": 70,
+            "E_inverse": 17
+          },
+          "prefix_reverse": {
+            "E_inverse": 4,
+            "E_product": 63
+          },
+          "Z_reverse": {
+            "E_product": 50
+          },
+          "ratio_reverse": {
+            "E_product": 786,
+            "linear_square_E": 70,
+            "E_inverse": 17
+          }
+        },
+        "total": {
+          "E_inverse": 44,
+          "E_product": 1798,
+          "linear_square_E": 140
+        },
+        "forward_order": [
+          0,
+          16,
+          8,
+          4,
+          12,
+          2,
+          10,
+          6,
+          14,
+          1,
+          9,
+          5,
+          13,
+          3,
+          11,
+          7,
+          15
+        ],
+        "reverse_order": [
+          15,
+          7,
+          11,
+          3,
+          13,
+          5,
+          9,
+          1,
+          14,
+          6,
+          10,
+          2,
+          12,
+          4,
+          8,
+          16,
+          0
+        ],
+        "input_sha256": "c0e5cd5dd54207bcd23e476f4ceee80e2e8f5ebc1867360f2c37b06778221faf",
+        "output_sha256": "2d90b7c9f9feb6bfbe0924d5032a7e81314c2e64f1aa56a52fda0dfc71c30514"
+      },
+      "normalized": {
+        "operations": {
+          "prefix_forward": {
+            "E_inverse": 6,
+            "E_product": 63
+          },
+          "Z_forward": {
+            "E_product": 50
+          },
+          "ratio_forward": {
+            "E_inverse": 2,
+            "E_product": 646,
+            "linear_square_E": 70
+          },
+          "prefix_reverse": {
+            "E_inverse": 4,
+            "E_product": 63
+          },
+          "Z_reverse": {
+            "E_product": 50
+          },
+          "ratio_reverse": {
+            "E_inverse": 2,
+            "E_product": 647,
+            "linear_square_E": 70
+          }
+        },
+        "total": {
+          "E_inverse": 14,
+          "E_product": 1519,
+          "linear_square_E": 140
+        },
+        "forward_order": [
+          0,
+          16,
+          8,
+          4,
+          12,
+          2,
+          10,
+          6,
+          14,
+          1,
+          9,
+          5,
+          13,
+          3,
+          11,
+          7,
+          15
+        ],
+        "reverse_order": [
+          15,
+          7,
+          11,
+          3,
+          13,
+          5,
+          9,
+          1,
+          14,
+          6,
+          10,
+          2,
+          12,
+          4,
+          8,
+          16,
+          0
+        ],
+        "input_sha256": "c0e5cd5dd54207bcd23e476f4ceee80e2e8f5ebc1867360f2c37b06778221faf",
+        "output_sha256": "2d90b7c9f9feb6bfbe0924d5032a7e81314c2e64f1aa56a52fda0dfc71c30514"
+      },
+      "fast": {
+        "operations": {
+          "prefix_forward": {
+            "E_inverse": 6,
+            "E_product": 63
+          },
+          "Z_forward": {
+            "public_interpolations": 1,
+            "E_product": 20
+          },
+          "ratio_forward": {
+            "E_inverse": 2,
+            "E_product": 389,
+            "public_interpolations": 16,
+            "linear_square_E": 70
+          },
+          "prefix_reverse": {
+            "E_inverse": 4,
+            "E_product": 63
+          },
+          "Z_reverse": {
+            "public_interpolations": 1,
+            "E_product": 20
+          },
+          "ratio_reverse": {
+            "E_inverse": 2,
+            "E_product": 390,
+            "public_interpolations": 16,
+            "linear_square_E": 70
+          }
+        },
+        "total": {
+          "E_inverse": 14,
+          "E_product": 945,
+          "public_interpolations": 34,
+          "linear_square_E": 140
+        },
+        "forward_order": [
+          0,
+          16,
+          8,
+          4,
+          12,
+          2,
+          10,
+          6,
+          14,
+          1,
+          9,
+          5,
+          13,
+          3,
+          11,
+          7,
+          15
+        ],
+        "reverse_order": [
+          15,
+          7,
+          11,
+          3,
+          13,
+          5,
+          9,
+          1,
+          14,
+          6,
+          10,
+          2,
+          12,
+          4,
+          8,
+          16,
+          0
+        ],
+        "input_sha256": "c0e5cd5dd54207bcd23e476f4ceee80e2e8f5ebc1867360f2c37b06778221faf",
+        "output_sha256": "2d90b7c9f9feb6bfbe0924d5032a7e81314c2e64f1aa56a52fda0dfc71c30514"
+      }
+    },
+    "independent_basis_test": {
+      "real_prefixes": 12,
+      "vectors_per_prefix": 409,
+      "matched": 4908,
+      "hashes": {
+        "lift": "5d31ea234e521aa211f56521c1e653817897e6cc4d5241254c9abe67bb053b29",
+        "normalized": "5d31ea234e521aa211f56521c1e653817897e6cc4d5241254c9abe67bb053b29"
+      }
+    },
+    "certificate": {
+      "blocks": [
+        {
+          "i": 0,
+          "n": 32,
+          "old_prefix_sha256": "e3a5a31fe6afcda4d8cb3dcfe3b03eedaf96122c61d1eb9bc0441cd8bbeb37dc",
+          "new_prefix_sha256": "daa2470b6ca455dc0198ede68d398dc0a37c5359220b321812b54dcd11cc7214",
+          "forward": {
+            "prefix_binary_innovation": 84,
+            "prefix_25bit_F": 5,
+            "ratio_F_span": 4,
+            "ratio_sha256": "b0c8cbead7558cc8676057050081d17a4f497577225f37318c9049e74d3a934c",
+            "single_layer_F": 67,
+            "order": [
+              0,
+              16,
+              8,
+              24,
+              4,
+              20,
+              12,
+              28,
+              2,
+              18,
+              10,
+              26,
+              6,
+              22,
+              14,
+              30,
+              1,
+              17,
+              9,
+              25,
+              5,
+              21,
+              13,
+              29,
+              3,
+              19,
+              11,
+              27,
+              7,
+              23,
+              15,
+              31
+            ],
+            "prefixes_available": 33,
+            "packets": [
+              {
+                "start": 0,
+                "count": 5,
+                "prefixes": 5,
+                "rank_E": 17,
+                "charged_F": 24
+              },
+              {
+                "start": 5,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 15,
+                "charged_F": 20
+              },
+              {
+                "start": 9,
+                "count": 4,
+                "prefixes": 7,
+                "rank_E": 23,
+                "charged_F": 32
+              },
+              {
+                "start": 13,
+                "count": 4,
+                "prefixes": 10,
+                "rank_E": 29,
+                "charged_F": 38
+              },
+              {
+                "start": 17,
+                "count": 3,
+                "prefixes": 10,
+                "rank_E": 26,
+                "charged_F": 32
+              },
+              {
+                "start": 20,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 22,
+                "charged_F": 26
+              },
+              {
+                "start": 23,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 28,
+                "charged_F": 38
+              },
+              {
+                "start": 27,
+                "count": 3,
+                "prefixes": 11,
+                "rank_E": 28,
+                "charged_F": 34
+              },
+              {
+                "start": 30,
+                "count": 2,
+                "prefixes": 17,
+                "rank_E": 32,
+                "charged_F": 29
+              }
+            ],
+            "scalar_clean_no_carry_F": 770,
+            "packet_25bit_F": 273,
+            "packet_25bit_two_inputs_F": 137,
+            "output_25bit_F": 62,
+            "simultaneous_read_write_F": 137,
+            "independent_F_checks": 9
+          },
+          "reverse": {
+            "prefix_binary_innovation": 72,
+            "prefix_25bit_F": 4,
+            "ratio_F_span": 64,
+            "ratio_sha256": "5d3dc280564b8d0c377e33407025fec37447c10d477dc13e48c44135948ce4c2",
+            "single_layer_F": 127,
+            "order": [
+              31,
+              15,
+              23,
+              7,
+              27,
+              11,
+              19,
+              3,
+              29,
+              13,
+              21,
+              5,
+              25,
+              9,
+              17,
+              1,
+              30,
+              14,
+              22,
+              6,
+              26,
+              10,
+              18,
+              2,
+              28,
+              12,
+              20,
+              4,
+              24,
+              8,
+              16,
+              0
+            ],
+            "prefixes_available": 33,
+            "packets": [
+              {
+                "start": 0,
+                "count": 2,
+                "prefixes": 17,
+                "rank_E": 32,
+                "charged_F": 29
+              },
+              {
+                "start": 2,
+                "count": 3,
+                "prefixes": 11,
+                "rank_E": 28,
+                "charged_F": 34
+              },
+              {
+                "start": 5,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 20,
+                "charged_F": 22
+              },
+              {
+                "start": 8,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 30,
+                "charged_F": 42
+              },
+              {
+                "start": 12,
+                "count": 3,
+                "prefixes": 10,
+                "rank_E": 26,
+                "charged_F": 32
+              },
+              {
+                "start": 15,
+                "count": 4,
+                "prefixes": 10,
+                "rank_E": 29,
+                "charged_F": 38
+              },
+              {
+                "start": 19,
+                "count": 4,
+                "prefixes": 7,
+                "rank_E": 23,
+                "charged_F": 32
+              },
+              {
+                "start": 23,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 15,
+                "charged_F": 20
+              },
+              {
+                "start": 27,
+                "count": 5,
+                "prefixes": 5,
+                "rank_E": 17,
+                "charged_F": 24
+              }
+            ],
+            "scalar_clean_no_carry_F": 770,
+            "packet_25bit_F": 273,
+            "packet_25bit_two_inputs_F": 137,
+            "output_25bit_F": 62,
+            "simultaneous_read_write_F": 137,
+            "independent_F_checks": 9
+          }
+        },
+        {
+          "i": 3,
+          "n": 29,
+          "old_prefix_sha256": "c81234ca2327eb7bf271b77fd7a0de6bd8ac756ca6653a253cb1e14bcaba4b2e",
+          "new_prefix_sha256": "6edde0f6bcf0a2f7d3b135477d7b9b4c122d64228faab66c96e00f4449cd784e",
+          "forward": {
+            "prefix_binary_innovation": 156,
+            "prefix_25bit_F": 11,
+            "ratio_F_span": 58,
+            "ratio_sha256": "0a711e8f4d8796b47d23c97bef5bd1519d5975193cb58d4a125c186d865be2e5",
+            "single_layer_F": 115,
+            "order": [
+              0,
+              16,
+              8,
+              24,
+              4,
+              20,
+              12,
+              28,
+              2,
+              18,
+              10,
+              26,
+              6,
+              22,
+              14,
+              1,
+              17,
+              9,
+              25,
+              5,
+              21,
+              13,
+              3,
+              19,
+              11,
+              27,
+              7,
+              23,
+              15
+            ],
+            "prefixes_available": 30,
+            "packets": [
+              {
+                "start": 0,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 25,
+                "charged_F": 32
+              },
+              {
+                "start": 4,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 29,
+                "charged_F": 40
+              },
+              {
+                "start": 8,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 27,
+                "charged_F": 36
+              },
+              {
+                "start": 12,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 23,
+                "charged_F": 28
+              },
+              {
+                "start": 15,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 26,
+                "charged_F": 34
+              },
+              {
+                "start": 19,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 22,
+                "charged_F": 26
+              },
+              {
+                "start": 22,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 28,
+                "charged_F": 38
+              },
+              {
+                "start": 26,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 24,
+                "charged_F": 30
+              }
+            ],
+            "scalar_clean_no_carry_F": 870,
+            "packet_25bit_F": 264,
+            "packet_25bit_two_inputs_F": 132,
+            "output_25bit_F": 56,
+            "simultaneous_read_write_F": 132,
+            "independent_F_checks": 8
+          },
+          "reverse": {
+            "prefix_binary_innovation": 156,
+            "prefix_25bit_F": 11,
+            "ratio_F_span": 58,
+            "ratio_sha256": "465df9d7994fdd3af9fb14e9162b52b1a0476d3824298c4d49c4864db680205d",
+            "single_layer_F": 115,
+            "order": [
+              15,
+              23,
+              7,
+              27,
+              11,
+              19,
+              3,
+              13,
+              21,
+              5,
+              25,
+              9,
+              17,
+              1,
+              14,
+              22,
+              6,
+              26,
+              10,
+              18,
+              2,
+              28,
+              12,
+              20,
+              4,
+              24,
+              8,
+              16,
+              0
+            ],
+            "prefixes_available": 30,
+            "packets": [
+              {
+                "start": 0,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 24,
+                "charged_F": 30
+              },
+              {
+                "start": 3,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 28,
+                "charged_F": 38
+              },
+              {
+                "start": 7,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 22,
+                "charged_F": 26
+              },
+              {
+                "start": 10,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 26,
+                "charged_F": 34
+              },
+              {
+                "start": 14,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 23,
+                "charged_F": 28
+              },
+              {
+                "start": 17,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 27,
+                "charged_F": 36
+              },
+              {
+                "start": 21,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 29,
+                "charged_F": 40
+              },
+              {
+                "start": 25,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 25,
+                "charged_F": 32
+              }
+            ],
+            "scalar_clean_no_carry_F": 870,
+            "packet_25bit_F": 264,
+            "packet_25bit_two_inputs_F": 132,
+            "output_25bit_F": 56,
+            "simultaneous_read_write_F": 132,
+            "independent_F_checks": 8
+          }
+        },
+        {
+          "i": 6,
+          "n": 26,
+          "old_prefix_sha256": "0ef9edd3d8ad576f59ad9e397763079ffaf53388a65aa1c4fd9dc312e9bf258d",
+          "new_prefix_sha256": "0d0c46b31e23a82660db5c5de603544caaad344b626ac4a5c741b8f61ea43faa",
+          "forward": {
+            "prefix_binary_innovation": 228,
+            "prefix_25bit_F": 17,
+            "ratio_F_span": 52,
+            "ratio_sha256": "8404eb5dd2ca1ad005ed60a0491c9057967947b577470c6100e7368e9163a9ac",
+            "single_layer_F": 103,
+            "order": [
+              0,
+              16,
+              8,
+              24,
+              4,
+              20,
+              12,
+              2,
+              18,
+              10,
+              6,
+              22,
+              14,
+              1,
+              17,
+              9,
+              25,
+              5,
+              21,
+              13,
+              3,
+              19,
+              11,
+              7,
+              23,
+              15
+            ],
+            "prefixes_available": 27,
+            "packets": [
+              {
+                "start": 0,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 25,
+                "charged_F": 32
+              },
+              {
+                "start": 4,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 21,
+                "charged_F": 24
+              },
+              {
+                "start": 7,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 19,
+                "charged_F": 20
+              },
+              {
+                "start": 10,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 23,
+                "charged_F": 28
+              },
+              {
+                "start": 13,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 26,
+                "charged_F": 34
+              },
+              {
+                "start": 17,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 22,
+                "charged_F": 26
+              },
+              {
+                "start": 20,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 20,
+                "charged_F": 22
+              },
+              {
+                "start": 23,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 24,
+                "charged_F": 30
+              }
+            ],
+            "scalar_clean_no_carry_F": 702,
+            "packet_25bit_F": 216,
+            "packet_25bit_two_inputs_F": 108,
+            "output_25bit_F": 50,
+            "simultaneous_read_write_F": 108,
+            "independent_F_checks": 8
+          },
+          "reverse": {
+            "prefix_binary_innovation": 228,
+            "prefix_25bit_F": 17,
+            "ratio_F_span": 52,
+            "ratio_sha256": "b22976ce95bee93a1651f14e32891d38163aa70648af98eebfbb0ce8e35f4649",
+            "single_layer_F": 103,
+            "order": [
+              15,
+              23,
+              7,
+              11,
+              19,
+              3,
+              13,
+              21,
+              5,
+              25,
+              9,
+              17,
+              1,
+              14,
+              22,
+              6,
+              10,
+              18,
+              2,
+              12,
+              20,
+              4,
+              24,
+              8,
+              16,
+              0
+            ],
+            "prefixes_available": 27,
+            "packets": [
+              {
+                "start": 0,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 24,
+                "charged_F": 30
+              },
+              {
+                "start": 3,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 20,
+                "charged_F": 22
+              },
+              {
+                "start": 6,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 22,
+                "charged_F": 26
+              },
+              {
+                "start": 9,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 26,
+                "charged_F": 34
+              },
+              {
+                "start": 13,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 23,
+                "charged_F": 28
+              },
+              {
+                "start": 16,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 19,
+                "charged_F": 20
+              },
+              {
+                "start": 19,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 21,
+                "charged_F": 24
+              },
+              {
+                "start": 22,
+                "count": 4,
+                "prefixes": 9,
+                "rank_E": 25,
+                "charged_F": 32
+              }
+            ],
+            "scalar_clean_no_carry_F": 702,
+            "packet_25bit_F": 216,
+            "packet_25bit_two_inputs_F": 108,
+            "output_25bit_F": 50,
+            "simultaneous_read_write_F": 108,
+            "independent_F_checks": 8
+          }
+        },
+        {
+          "i": 9,
+          "n": 23,
+          "old_prefix_sha256": "903eac04f613bbf383284fc112cf56f223b487062083f2c5a4eae2852246dba5",
+          "new_prefix_sha256": "6e7270040f48ffa544c6c8a63e36c97f47a26254b1f23696d65f8184630badcc",
+          "forward": {
+            "prefix_binary_innovation": 300,
+            "prefix_25bit_F": 23,
+            "ratio_F_span": 46,
+            "ratio_sha256": "d6c0518f84b8a6439fcb5d22f602949938895b5ca03497db739a72419b6d8696",
+            "single_layer_F": 91,
+            "order": [
+              0,
+              16,
+              8,
+              4,
+              20,
+              12,
+              2,
+              18,
+              10,
+              6,
+              22,
+              14,
+              1,
+              17,
+              9,
+              5,
+              21,
+              13,
+              3,
+              19,
+              11,
+              7,
+              15
+            ],
+            "prefixes_available": 24,
+            "packets": [
+              {
+                "start": 0,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 17,
+                "charged_F": 16
+              },
+              {
+                "start": 3,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 21,
+                "charged_F": 24
+              },
+              {
+                "start": 6,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 19,
+                "charged_F": 20
+              },
+              {
+                "start": 9,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 23,
+                "charged_F": 28
+              },
+              {
+                "start": 12,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 18,
+                "charged_F": 18
+              },
+              {
+                "start": 15,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 22,
+                "charged_F": 26
+              },
+              {
+                "start": 18,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 20,
+                "charged_F": 22
+              },
+              {
+                "start": 21,
+                "count": 2,
+                "prefixes": 9,
+                "rank_E": 16,
+                "charged_F": 14
+              }
+            ],
+            "scalar_clean_no_carry_F": 552,
+            "packet_25bit_F": 168,
+            "packet_25bit_two_inputs_F": 84,
+            "output_25bit_F": 44,
+            "simultaneous_read_write_F": 84,
+            "independent_F_checks": 8
+          },
+          "reverse": {
+            "prefix_binary_innovation": 300,
+            "prefix_25bit_F": 23,
+            "ratio_F_span": 46,
+            "ratio_sha256": "c494596b8d501644f435b92a5c842923346f2471243e66dc5a096aea96027d2d",
+            "single_layer_F": 91,
+            "order": [
+              15,
+              7,
+              11,
+              19,
+              3,
+              13,
+              21,
+              5,
+              9,
+              17,
+              1,
+              14,
+              22,
+              6,
+              10,
+              18,
+              2,
+              12,
+              20,
+              4,
+              8,
+              16,
+              0
+            ],
+            "prefixes_available": 24,
+            "packets": [
+              {
+                "start": 0,
+                "count": 2,
+                "prefixes": 9,
+                "rank_E": 16,
+                "charged_F": 14
+              },
+              {
+                "start": 2,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 20,
+                "charged_F": 22
+              },
+              {
+                "start": 5,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 22,
+                "charged_F": 26
+              },
+              {
+                "start": 8,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 18,
+                "charged_F": 18
+              },
+              {
+                "start": 11,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 23,
+                "charged_F": 28
+              },
+              {
+                "start": 14,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 19,
+                "charged_F": 20
+              },
+              {
+                "start": 17,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 21,
+                "charged_F": 24
+              },
+              {
+                "start": 20,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 17,
+                "charged_F": 16
+              }
+            ],
+            "scalar_clean_no_carry_F": 552,
+            "packet_25bit_F": 168,
+            "packet_25bit_two_inputs_F": 84,
+            "output_25bit_F": 44,
+            "simultaneous_read_write_F": 84,
+            "independent_F_checks": 8
+          }
+        },
+        {
+          "i": 12,
+          "n": 20,
+          "old_prefix_sha256": "c46f1ce9a4834ae3c050b27feb9654cc12fdc3c578fe96d7210812f655a0c017",
+          "new_prefix_sha256": "8d247e82a8ab52fcf721c8e14e1e3e4ad6c184972fe7f9a812a155e5d15f05ae",
+          "forward": {
+            "prefix_binary_innovation": 372,
+            "prefix_25bit_F": 29,
+            "ratio_F_span": 40,
+            "ratio_sha256": "0d7c0546753d9e6ffd18b9658dca8f91da85b83ce98c0b56a4e5e19f24e9f120",
+            "single_layer_F": 79,
+            "order": [
+              0,
+              16,
+              8,
+              4,
+              12,
+              2,
+              18,
+              10,
+              6,
+              14,
+              1,
+              17,
+              9,
+              5,
+              13,
+              3,
+              19,
+              11,
+              7,
+              15
+            ],
+            "prefixes_available": 21,
+            "packets": [
+              {
+                "start": 0,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 17,
+                "charged_F": 16
+              },
+              {
+                "start": 3,
+                "count": 4,
+                "prefixes": 8,
+                "rank_E": 19,
+                "charged_F": 22
+              },
+              {
+                "start": 7,
+                "count": 3,
+                "prefixes": 6,
+                "rank_E": 15,
+                "charged_F": 18
+              },
+              {
+                "start": 10,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 18,
+                "charged_F": 18
+              },
+              {
+                "start": 13,
+                "count": 2,
+                "prefixes": 7,
+                "rank_E": 12,
+                "charged_F": 10
+              },
+              {
+                "start": 15,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 20,
+                "charged_F": 22
+              },
+              {
+                "start": 18,
+                "count": 2,
+                "prefixes": 9,
+                "rank_E": 16,
+                "charged_F": 14
+              }
+            ],
+            "scalar_clean_no_carry_F": 420,
+            "packet_25bit_F": 120,
+            "packet_25bit_two_inputs_F": 60,
+            "output_25bit_F": 38,
+            "simultaneous_read_write_F": 60,
+            "independent_F_checks": 7
+          },
+          "reverse": {
+            "prefix_binary_innovation": 372,
+            "prefix_25bit_F": 29,
+            "ratio_F_span": 40,
+            "ratio_sha256": "a7c85a6e2831ea5192c62b1761ff5903fbcf18c52227d6b52dc91dc8807d0b7c",
+            "single_layer_F": 79,
+            "order": [
+              15,
+              7,
+              11,
+              19,
+              3,
+              13,
+              5,
+              9,
+              17,
+              1,
+              14,
+              6,
+              10,
+              18,
+              2,
+              12,
+              4,
+              8,
+              16,
+              0
+            ],
+            "prefixes_available": 21,
+            "packets": [
+              {
+                "start": 0,
+                "count": 2,
+                "prefixes": 9,
+                "rank_E": 16,
+                "charged_F": 14
+              },
+              {
+                "start": 2,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 20,
+                "charged_F": 22
+              },
+              {
+                "start": 5,
+                "count": 2,
+                "prefixes": 7,
+                "rank_E": 12,
+                "charged_F": 10
+              },
+              {
+                "start": 7,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 18,
+                "charged_F": 18
+              },
+              {
+                "start": 10,
+                "count": 2,
+                "prefixes": 8,
+                "rank_E": 14,
+                "charged_F": 12
+              },
+              {
+                "start": 12,
+                "count": 3,
+                "prefixes": 9,
+                "rank_E": 19,
+                "charged_F": 20
+              },
+              {
+                "start": 15,
+                "count": 5,
+                "prefixes": 5,
+                "rank_E": 17,
+                "charged_F": 24
+              }
+            ],
+            "scalar_clean_no_carry_F": 420,
+            "packet_25bit_F": 120,
+            "packet_25bit_two_inputs_F": 60,
+            "output_25bit_F": 38,
+            "simultaneous_read_write_F": 60,
+            "independent_F_checks": 7
+          }
+        },
+        {
+          "i": 15,
+          "n": 17,
+          "old_prefix_sha256": "49feb653110e598f06f3ace8fa83470244339014963b2c7acc83814ccda1165f",
+          "new_prefix_sha256": "024e6da56b9ce48656cbbd38220f8d6b8adfd9fbb3ee02523e36c6e6150f9919",
+          "forward": {
+            "prefix_binary_innovation": 444,
+            "prefix_25bit_F": 35,
+            "ratio_F_span": 34,
+            "ratio_sha256": "d2daa81ffbb85f80be390b9bc72ef0b35a3e023368f7031242cf98bc6af69dce",
+            "single_layer_F": 67,
+            "order": [
+              0,
+              16,
+              8,
+              4,
+              12,
+              2,
+              10,
+              6,
+              14,
+              1,
+              9,
+              5,
+              13,
+              3,
+              11,
+              7,
+              15
+            ],
+            "prefixes_available": 18,
+            "packets": [
+              {
+                "start": 0,
+                "count": 5,
+                "prefixes": 5,
+                "rank_E": 17,
+                "charged_F": 24
+              },
+              {
+                "start": 5,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 15,
+                "charged_F": 20
+              },
+              {
+                "start": 9,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 14,
+                "charged_F": 18
+              },
+              {
+                "start": 13,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 16,
+                "charged_F": 22
+              }
+            ],
+            "scalar_clean_no_carry_F": 306,
+            "packet_25bit_F": 84,
+            "packet_25bit_two_inputs_F": 42,
+            "output_25bit_F": 32,
+            "simultaneous_read_write_F": 42,
+            "independent_F_checks": 4
+          },
+          "reverse": {
+            "prefix_binary_innovation": 444,
+            "prefix_25bit_F": 35,
+            "ratio_F_span": 34,
+            "ratio_sha256": "d7e54aac6d12f2811933f1fab01dc3bde5fc53d20a3a5ca466dd5bae7b1f66c4",
+            "single_layer_F": 67,
+            "order": [
+              15,
+              7,
+              11,
+              3,
+              13,
+              5,
+              9,
+              1,
+              14,
+              6,
+              10,
+              2,
+              12,
+              4,
+              8,
+              16,
+              0
+            ],
+            "prefixes_available": 18,
+            "packets": [
+              {
+                "start": 0,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 16,
+                "charged_F": 22
+              },
+              {
+                "start": 4,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 14,
+                "charged_F": 18
+              },
+              {
+                "start": 8,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 15,
+                "charged_F": 20
+              },
+              {
+                "start": 12,
+                "count": 5,
+                "prefixes": 5,
+                "rank_E": 17,
+                "charged_F": 24
+              }
+            ],
+            "scalar_clean_no_carry_F": 306,
+            "packet_25bit_F": 84,
+            "packet_25bit_two_inputs_F": 42,
+            "output_25bit_F": 32,
+            "simultaneous_read_write_F": 42,
+            "independent_F_checks": 4
+          }
+        },
+        {
+          "i": 18,
+          "n": 14,
+          "old_prefix_sha256": "e1959026ac8e18c7d29b726cdba97f709a0b56b3d5d16c65d89bc890ece94da7",
+          "new_prefix_sha256": "f195bf4bcd4f5ad7b9a7a974c6342f589c610ed7d7f4936e442f10129ec6ce19",
+          "forward": {
+            "prefix_binary_innovation": 516,
+            "prefix_25bit_F": 41,
+            "ratio_F_span": 28,
+            "ratio_sha256": "08ec6873fd5a741dcf1a7e2bbd96a7f0ffdf4b0dce83908a1c4aa8252f070cda",
+            "single_layer_F": 55,
+            "order": [
+              0,
+              8,
+              4,
+              12,
+              2,
+              10,
+              6,
+              1,
+              9,
+              5,
+              13,
+              3,
+              11,
+              7
+            ],
+            "prefixes_available": 15,
+            "packets": [
+              {
+                "start": 0,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 13,
+                "charged_F": 16
+              },
+              {
+                "start": 4,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 11,
+                "charged_F": 12
+              },
+              {
+                "start": 7,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 14,
+                "charged_F": 18
+              },
+              {
+                "start": 11,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 12,
+                "charged_F": 14
+              }
+            ],
+            "scalar_clean_no_carry_F": 210,
+            "packet_25bit_F": 60,
+            "packet_25bit_two_inputs_F": 30,
+            "output_25bit_F": 26,
+            "simultaneous_read_write_F": 30,
+            "independent_F_checks": 4
+          },
+          "reverse": {
+            "prefix_binary_innovation": 516,
+            "prefix_25bit_F": 41,
+            "ratio_F_span": 28,
+            "ratio_sha256": "723446b377ea4ffc33713e6ad9fd33343d65d7a3be89024dff2ca209d24a4f37",
+            "single_layer_F": 55,
+            "order": [
+              7,
+              11,
+              3,
+              13,
+              5,
+              9,
+              1,
+              6,
+              10,
+              2,
+              12,
+              4,
+              8,
+              0
+            ],
+            "prefixes_available": 15,
+            "packets": [
+              {
+                "start": 0,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 12,
+                "charged_F": 14
+              },
+              {
+                "start": 3,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 14,
+                "charged_F": 18
+              },
+              {
+                "start": 7,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 11,
+                "charged_F": 12
+              },
+              {
+                "start": 10,
+                "count": 4,
+                "prefixes": 5,
+                "rank_E": 13,
+                "charged_F": 16
+              }
+            ],
+            "scalar_clean_no_carry_F": 210,
+            "packet_25bit_F": 60,
+            "packet_25bit_two_inputs_F": 30,
+            "output_25bit_F": 26,
+            "simultaneous_read_write_F": 30,
+            "independent_F_checks": 4
+          }
+        },
+        {
+          "i": 21,
+          "n": 11,
+          "old_prefix_sha256": "bac835695c63cb3a09de077005bed035ccbee41b6482fb52ec5d77f61e6e9501",
+          "new_prefix_sha256": "3cddab42324f20cc172925a1aca62d23b1e46321ca0afd95acda22d839c5832c",
+          "forward": {
+            "prefix_binary_innovation": 588,
+            "prefix_25bit_F": 47,
+            "ratio_F_span": 22,
+            "ratio_sha256": "c885e5b2dc56343ff6f7275461719f7c10625ec40db0a18174fc694bc34e6f96",
+            "single_layer_F": 43,
+            "order": [
+              0,
+              8,
+              4,
+              2,
+              10,
+              6,
+              1,
+              9,
+              5,
+              3,
+              7
+            ],
+            "prefixes_available": 12,
+            "packets": [
+              {
+                "start": 0,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 9,
+                "charged_F": 8
+              },
+              {
+                "start": 3,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 11,
+                "charged_F": 12
+              },
+              {
+                "start": 6,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 10,
+                "charged_F": 10
+              },
+              {
+                "start": 9,
+                "count": 2,
+                "prefixes": 5,
+                "rank_E": 8,
+                "charged_F": 6
+              }
+            ],
+            "scalar_clean_no_carry_F": 132,
+            "packet_25bit_F": 36,
+            "packet_25bit_two_inputs_F": 18,
+            "output_25bit_F": 20,
+            "simultaneous_read_write_F": 20,
+            "independent_F_checks": 4
+          },
+          "reverse": {
+            "prefix_binary_innovation": 588,
+            "prefix_25bit_F": 47,
+            "ratio_F_span": 22,
+            "ratio_sha256": "6c232fcc45af3ec0e7cdb359d01cab7fd60d49b6eee10b3e6f89353487549753",
+            "single_layer_F": 43,
+            "order": [
+              7,
+              3,
+              5,
+              9,
+              1,
+              6,
+              10,
+              2,
+              4,
+              8,
+              0
+            ],
+            "prefixes_available": 12,
+            "packets": [
+              {
+                "start": 0,
+                "count": 2,
+                "prefixes": 5,
+                "rank_E": 8,
+                "charged_F": 6
+              },
+              {
+                "start": 2,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 10,
+                "charged_F": 10
+              },
+              {
+                "start": 5,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 11,
+                "charged_F": 12
+              },
+              {
+                "start": 8,
+                "count": 3,
+                "prefixes": 5,
+                "rank_E": 9,
+                "charged_F": 8
+              }
+            ],
+            "scalar_clean_no_carry_F": 132,
+            "packet_25bit_F": 36,
+            "packet_25bit_two_inputs_F": 18,
+            "output_25bit_F": 20,
+            "simultaneous_read_write_F": 20,
+            "independent_F_checks": 4
+          }
+        },
+        {
+          "i": 24,
+          "n": 8,
+          "old_prefix_sha256": "1bc44d967120df111d15db5fca59197af171fbebf8d114de2fdc44db3df5730f",
+          "new_prefix_sha256": "e50cd499dc99aae5445d08023e3a5271de4580e5f5dd44f05d1e1ccbe3c54604",
+          "forward": {
+            "prefix_binary_innovation": 660,
+            "prefix_25bit_F": 53,
+            "ratio_F_span": 16,
+            "ratio_sha256": "e90cfa51a25b3759ac8af8b87b4f34f952c405684f77e8587b32f407dccf9294",
+            "single_layer_F": 31,
+            "order": [
+              0,
+              4,
+              2,
+              6,
+              1,
+              5,
+              3,
+              7
+            ],
+            "prefixes_available": 9,
+            "packets": [
+              {
+                "start": 0,
+                "count": 4,
+                "prefixes": 3,
+                "rank_E": 7,
+                "charged_F": 8
+              },
+              {
+                "start": 4,
+                "count": 4,
+                "prefixes": 3,
+                "rank_E": 8,
+                "charged_F": 10
+              }
+            ],
+            "scalar_clean_no_carry_F": 72,
+            "packet_25bit_F": 18,
+            "packet_25bit_two_inputs_F": 9,
+            "output_25bit_F": 14,
+            "simultaneous_read_write_F": 14,
+            "independent_F_checks": 2
+          },
+          "reverse": {
+            "prefix_binary_innovation": 660,
+            "prefix_25bit_F": 53,
+            "ratio_F_span": 16,
+            "ratio_sha256": "5af6b778e69c030e5dda90354e7c6bc01020d8e3c5ca570891fbf21521f18a1e",
+            "single_layer_F": 31,
+            "order": [
+              7,
+              3,
+              5,
+              1,
+              6,
+              2,
+              4,
+              0
+            ],
+            "prefixes_available": 9,
+            "packets": [
+              {
+                "start": 0,
+                "count": 4,
+                "prefixes": 3,
+                "rank_E": 8,
+                "charged_F": 10
+              },
+              {
+                "start": 4,
+                "count": 4,
+                "prefixes": 3,
+                "rank_E": 7,
+                "charged_F": 8
+              }
+            ],
+            "scalar_clean_no_carry_F": 72,
+            "packet_25bit_F": 18,
+            "packet_25bit_two_inputs_F": 9,
+            "output_25bit_F": 14,
+            "simultaneous_read_write_F": 14,
+            "independent_F_checks": 2
+          }
+        },
+        {
+          "i": 27,
+          "n": 5,
+          "old_prefix_sha256": "3c86c0ba11827bea49b44b0b8ad3154296d348e577d31ff2816fc32db26d169a",
+          "new_prefix_sha256": "ab3e427127b21af41994761af96d9d177fe5653ec8b52c276e8c6cf8617b2b71",
+          "forward": {
+            "prefix_binary_innovation": 732,
+            "prefix_25bit_F": 59,
+            "ratio_F_span": 10,
+            "ratio_sha256": "4dc589d1f71f563ee7abf22ffb0a85079c9e9f329146fa544ee3846bb46e6f68",
+            "single_layer_F": 19,
+            "order": [
+              0,
+              4,
+              2,
+              1,
+              3
+            ],
+            "prefixes_available": 6,
+            "packets": [
+              {
+                "start": 0,
+                "count": 5,
+                "prefixes": 2,
+                "rank_E": 5,
+                "charged_F": 6
+              }
+            ],
+            "scalar_clean_no_carry_F": 30,
+            "packet_25bit_F": 6,
+            "packet_25bit_two_inputs_F": 3,
+            "output_25bit_F": 8,
+            "simultaneous_read_write_F": 8,
+            "independent_F_checks": 1
+          },
+          "reverse": {
+            "prefix_binary_innovation": 732,
+            "prefix_25bit_F": 59,
+            "ratio_F_span": 10,
+            "ratio_sha256": "9dc2db1f906c0dd70300b966c70ecd818a80c8e07efbb1d35b4d1689c49d4901",
+            "single_layer_F": 19,
+            "order": [
+              3,
+              1,
+              2,
+              4,
+              0
+            ],
+            "prefixes_available": 6,
+            "packets": [
+              {
+                "start": 0,
+                "count": 5,
+                "prefixes": 2,
+                "rank_E": 5,
+                "charged_F": 6
+              }
+            ],
+            "scalar_clean_no_carry_F": 30,
+            "packet_25bit_F": 6,
+            "packet_25bit_two_inputs_F": 3,
+            "output_25bit_F": 8,
+            "simultaneous_read_write_F": 8,
+            "independent_F_checks": 1
+          }
+        },
+        {
+          "i": 30,
+          "n": 2,
+          "old_prefix_sha256": "162840a989ca4c1f540e531127c6ad200897657b04632ff7fb57095fc2c0016d",
+          "new_prefix_sha256": "9dc24fb9dfb1b7ce67df41cf0355567cb355939e028f2692942b9c8024dfa38c",
+          "forward": {
+            "prefix_binary_innovation": 804,
+            "prefix_25bit_F": 65,
+            "ratio_F_span": 4,
+            "ratio_sha256": "ee6ab1662de69c94c9c6c16cd51a17c3afc855663936d999362d9ad7063e0e4e",
+            "single_layer_F": 7,
+            "order": [
+              0,
+              1
+            ],
+            "prefixes_available": 3,
+            "packets": [
+              {
+                "start": 0,
+                "count": 2,
+                "prefixes": 2,
+                "rank_E": 2,
+                "charged_F": 0
+              }
+            ],
+            "scalar_clean_no_carry_F": 6,
+            "packet_25bit_F": 0,
+            "packet_25bit_two_inputs_F": 0,
+            "output_25bit_F": 2,
+            "simultaneous_read_write_F": 2,
+            "independent_F_checks": 1
+          },
+          "reverse": {
+            "prefix_binary_innovation": 804,
+            "prefix_25bit_F": 65,
+            "ratio_F_span": 4,
+            "ratio_sha256": "772faf8fbcefe67c180a9cd39dac57d04d9985124ee7e5089439bd465824fa58",
+            "single_layer_F": 7,
+            "order": [
+              1,
+              0
+            ],
+            "prefixes_available": 3,
+            "packets": [
+              {
+                "start": 0,
+                "count": 2,
+                "prefixes": 2,
+                "rank_E": 2,
+                "charged_F": 0
+              }
+            ],
+            "scalar_clean_no_carry_F": 6,
+            "packet_25bit_F": 0,
+            "packet_25bit_two_inputs_F": 0,
+            "output_25bit_F": 2,
+            "simultaneous_read_write_F": 2,
+            "independent_F_checks": 1
+          }
+        }
+      ],
+      "tip_and_conversion": [
+        {
+          "forward_bits": 48,
+          "reverse_bits": 48,
+          "both_25bit_F": 4
+        },
+        {
+          "forward_bits": 792,
+          "reverse_bits": 804,
+          "both_25bit_F": 129
+        }
+      ]
+    },
+    "gate_simulated": false
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "exact_T": null,
+    "exact_Q": null,
+    "HMR": null,
+    "maximum_Q": 877,
+    "target_achieved": false,
+    "budgets_T": {
+      "all_35": 91178.641,
+      "after_two": 89964.641
+    },
+    "word_proxy": {
+      "lift": {
+        "including_prefix_and_affine_T": 188034,
+        "ratio_only_T": 163380
+      },
+      "normalized": {
+        "including_prefix_and_affine_T": 153573,
+        "ratio_only_T": 128919
+      },
+      "fast": {
+        "including_prefix_and_affine_T": 96747,
+        "ratio_only_T": 78033
+      }
+    },
+    "tariff": "Word arithmetic proxy only: product E 99 T, E inverse 228 T, public linear maps including E squaring free. No gates, routing, HMR or cleanup priced.",
+    "floors": {
+      "single_layer_F": 1414,
+      "packet_25bit_F": 2490,
+      "packet_25bit_two_inputs_F": 1246,
+      "scalar_clean_no_carry_F": 8140,
+      "simultaneous_read_write_F": 1274,
+      "prefix_F": 769,
+      "last_F": 133,
+      "single_layer_separate_prefix_terminal_T": 97272,
+      "packets_25bit_tail_only_T": 104580,
+      "packets_25bit_two_inputs_tail_only_T": 52332,
+      "packets_two_inputs_output_separate_prefix_terminal_T": 91392,
+      "packets_two_inputs_output_credited_T": 90178,
+      "scalar_no_carry_tail_only_T": 341880
+    },
+    "conditions": [
+      "All bounds require full affine correctness on arbitrary local payloads at the tested actual prefixes. Not just the one payload observed at each prefix.",
+      "Single layer: fixed F-linear pre/post maps, arbitrary prefix-controlled F scalars, no previous payload-dependent advice. Disjoint charges for prefix and final changes as specified in REPORT.",
+      "Packets: fixed bit-reversed direct cell replacements and inverse, mixed slots and clean prefix at each cell boundary, <=25 arbitrary carried bits. Arbitrary binary affine wiring. Packet charged in units reading <=12 new payload bits per nonlinear operation (two-input variant 24), minimum 42 T. No condition on depth or intermediate wires inside a packet.",
+      "Read/write variant: <=24 new bits read, <=12 new bits output per charged operation. Max of both constraints per direction, plus separately charged prefix and terminal operations. Includes all 35 digits before any stated opening credit.",
+      "These are independent lower bounds and must not be added together. The 11-block extension is a model, not an end-to-end gate result."
+    ],
+    "missing": [
+      "Reversible generation and cleanup of all coefficient and offset work in 25 bits",
+      "HMR phases, coherent exceptional control and global integration"
+    ]
+  }
+}

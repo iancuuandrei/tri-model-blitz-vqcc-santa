@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+def criteria(r):
+ metrics=r['official']['metrics']
+ return (r['expected_ccx'],metrics['error_1'],metrics['error_2'],metrics['lambda_eff'])
+def dominates(r,s):
+ x=criteria(r);y=criteria(s)
+ return all(u<=v for u,v in zip(x,y)) and any(u<v for u,v in zip(x,y))
+front=[n for n in cert if not any(dominates(r,cert[n]) for r in cert.values())]
+for n,r in cert.items():
+ folder=Path(n[:-1] if n.endswith('c') else n)
+ for k,t in enumerate(r['loaders']):
+  assert g.sha256_file(folder/f'angle_k_{k}.kmb')==t['sha256'],(n,k)
+ assert abs(r['expected_ccx']-r['official']['resources']['angles_toffoli_per_pass'])<0.05,n
+line('### Observed Pareto frontier')
+line()
+line('A row is dominated when another verified family has no larger expected CCX, e1, e2 and effective lambda, with strict improvement in at least one. Expected CCX removes conditional-gate sampling noise. The official scores above use the measured counts. This frontier describes the tested families only.')
+line()
+line('Nondominated families = '+', '.join(sorted(front,key=lambda n:cert[n]['official']['score']))+'.')
+line()
+line('### Changes in expected CCX by loader')
+line()
+line('Positive values are savings against the original base for the same shape. Fixed-word fits use identical circuits. Where search budgets differ, these changes describe the two emitted files only.')
+table(['Route','Total saved']+['B'+str(k) for k in range(15)],[(n,sum(r['expected_loader_savings']),*r['expected_loader_savings']) for n,r in cert.items() if n.startswith(('bank','BU','WBU'))])
+line('The B0 search on the 15/95/29 bank refit required a second seed and a larger steering budget. Its successful receipt replaces the failed compilation attempt.')
+

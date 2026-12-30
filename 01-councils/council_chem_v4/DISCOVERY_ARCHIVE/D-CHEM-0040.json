@@ -1,0 +1,96 @@
+{
+  "discovery_id": "D-CHEM-0040",
+  "title": "FeMoCo 11/127/37 physical completions fail the 170 CCX chemistry gate. Five-draw full-table e2 boundary at 14 percent after block refits",
+  "source_run": "sota_strike/chem_v4_council/door_a_dontcare_compiler (Door A, CPU only)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "The irregular low-sensitivity bits proposed in D-CHEM-0039 allow a 170 CCX leader with both FeMoCo errors at most 20 mHa on the 1473-address cold table.",
+  "mechanism": "Evaluate all modular single-word tick changes. Solve partial GF(2) systems for paired low products with a shared low correction. Compare masked CP peeling and compatible templates with explicit class synthesis. Bind physical words, exact block refits and symbolic phase replay.",
+  "component": "angle_compiler",
+  "requires": [
+    "Astra #98 joint0_1 and #100 release NPZ at the recorded hashes",
+    "Official FeMoCo raw FCIDUMP, fixed shifts, reference.py and dfthc_math.py",
+    "Five 7-bit angles per batch, 11 selection wires, 82 scratch wires and a fixed 16-address sign parity chart"
+  ],
+  "provides": [
+    "All-tick two-body and assignment-aware one-body sensitivities, interval masks and literal bit checks",
+    "Explicit two-direction gate witnesses for successful candidates and chemical failures",
+    "Reproducible five-draw thresholds and a measured coupled full pass"
+  ],
+  "incompatible_with": [
+    "Treating the 54 percent ideal rate-distortion estimate on 28/63/24 as a physical mask guarantee on 11/127/37",
+    "Billing 53 decoder CCX for a full M32 basis at A=1473",
+    "Assuming a template label is already loaded"
+  ],
+  "relaxes_assumptions": [
+    "Different entries may be free in every row, column and bit",
+    "A different transition may be synthesized after changing its predecessor"
+  ],
+  "resource_delta": {
+    "ccx": 583,
+    "qubits": 0,
+    "comparison": "Full measured completion vs the different certified #100 table, pass CCX only",
+    "measured_full_pass": 4186,
+    "paired_full_pass": 4720,
+    "single_leaders": {
+      "1": {
+        "M16": 305,
+        "M32": 963,
+        "templates": 1026
+      },
+      "6": {
+        "M16": 274,
+        "M32": 876,
+        "templates": 1026
+      },
+      "11": {
+        "M16": 288,
+        "M32": 903,
+        "templates": 1026
+      },
+      "13": {
+        "M16": 272,
+        "M32": 886,
+        "templates": 1026
+      },
+      "14": {
+        "M16": 280,
+        "M32": 876,
+        "templates": 1026
+      }
+    },
+    "M8_supplement": {
+      "1": 278,
+      "6": 261,
+      "11": 268,
+      "13": 260,
+      "14": 267
+    },
+    "minimum_in_three_families": 272,
+    "full_table_max_e2_only_pct": 14,
+    "peak_RSS_bytes": 620007424
+  },
+  "assumptions": [
+    "1 percentage point sampled bracket, five fixed independent RNG streams per scope",
+    "Exact conditional rank-37 PSD fits, three sequential sweeps with fixed native offsets",
+    "No global optimality assertion for masks, rank or circuits"
+  ],
+  "evidence": [
+    "VERIFIED 75 random completions, 150 raw official metrics. Mask-54 full refitted e2 range 176.130\u2013179.202 mHa",
+    "VERIFIED best chemistry-passing cost of the three named methods 272 CCX. Best refitted e2 at the 170 budget 40.007714 mHa",
+    "VERIFIED 90 logical circuits, 265140 directed checks and 540 injected faults rejected. Gate archive SHA-256 f8a03c4ed41abf6302a5a6d15744ca60e7019366c126408d0ec8dbd1feac280c",
+    "VERIFIED full pass 4186 CCX. Frozen e1 / e2 17.704258 / 17.512326 mHa. Refit 18.037661 / 17.416897 mHa",
+    "PROJECTED at the original #98 lambda_eff and Q=405 a sub-200M pass permits at most 2039 CCX"
+  ],
+  "counterexamples": [
+    "The five-draw e2 boundary violates the one-body limit on this ordering",
+    "Every tested fixed mask admits a clique of more than 256 mutually incompatible target rows in each tested batch",
+    "One successful leader alone would still leave the other 14 transitions unpriced"
+  ],
+  "implementation_patch": "check.py, logical.py and publication.py in door_a_dontcare_compiler. Original inputs and verifier are read-only.",
+  "reproduction_command": "Set-Location -LiteralPath 'D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v4_council\\door_a_dontcare_compiler'\n$env:CUDA_VISIBLE_DEVICES='-1'\n$env:OPENBLAS_NUM_THREADS='1'\n$env:OMP_NUM_THREADS='1'\n$env:MKL_NUM_THREADS='1'\n$env:NUMEXPR_NUM_THREADS='1'\npython -I -B guard.py check.py",
+  "unresolved_questions": [
+    "Could a nonlinear reversible circuit exploit the current word as additional data without a full decoder?",
+    "Can joint angle and offset reoptimization recapture the one-body budget while preserving a sparse physical code?"
+  ]
+}

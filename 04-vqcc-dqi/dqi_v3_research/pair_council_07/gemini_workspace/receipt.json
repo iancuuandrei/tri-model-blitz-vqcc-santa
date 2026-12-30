@@ -1,0 +1,531 @@
+{
+  "VERIFIED": {
+    "scope": "Council 7 gemini_workspace: Gate-level verified in-place reversible GF(64)->GF(8) (h=6<->h=9) overwriting circuit at strict Q <= 876 (r=35 full width: 840 data + <=36 ancillas; r=8: 102,400 real weighted h=6 groups + 64 adversarial cases), optimal 15-CCX GF(64) mul & 21-CCX inv & 72-CCX 12x6 HMR scale, Theorem 1 half-register obstruction, and word-level 70-word In-Place Lifting Half-GCD with explicit straddling-jump counterexample. No global score or build claim.",
+    "suite1_primitives_obstruction_hgcd": {
+      "r6_tower6_sha256": "0437e5fdd1f9c1eccca3b4b6a056ba16f4fa252c4bb49a2e1c908210edcd01e8",
+      "r6_tower9_sha256": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599",
+      "r6_common_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+      "primitives_gate_verified": {
+        "mul64_toom3_gf4": {
+          "T": 15,
+          "ancillas": 0,
+          "HMR": 0,
+          "pairs_tested": 4096
+        },
+        "inv64_gf8_norm": {
+          "T": 21,
+          "ancillas": 7,
+          "HMR": 9,
+          "elements_tested": 64
+        },
+        "scale_12x6_inplace_HMR": {
+          "T_forward": 72,
+          "T_roundtrip": 144,
+          "ancillas": 13,
+          "HMR_per_dir": 30,
+          "samples_tested": 2048,
+          "HMR_errors": 0
+        }
+      },
+      "theorem1_half_obstruction": {
+        "GF4096_D0_F_collision_r35": {
+          "xA": [
+            932,
+            1808
+          ],
+          "xB": [
+            1187,
+            23
+          ],
+          "D0_equal": true,
+          "F_equal": true,
+          "D1_diff_at_d33": [
+            7,
+            6
+          ]
+        },
+        "GF4096_D1_F_collision_r35": {
+          "yA": [
+            13,
+            933
+          ],
+          "yB": [
+            1186,
+            1802
+          ],
+          "D1_equal": true,
+          "F_equal": true,
+          "D0_diff_at_d33": [
+            8,
+            11
+          ]
+        },
+        "GF64_D0_F_collision_r2": {
+          "zA_tower": [
+            10,
+            21
+          ],
+          "zB_tower": [
+            13,
+            18
+          ],
+          "D0_equal": true,
+          "F_equal": true,
+          "D1_distinct": true
+        }
+      },
+      "hgcd_70word_lifting": {
+        "samples_tested": 512,
+        "weighted_sampled": 472,
+        "directed_tested": 40,
+        "normal_cut_exact_forward_and_inverse": 494,
+        "zero_tail_cases": 1,
+        "non_normal_cut_cases": 18,
+        "non_normal_due_to_k_lt_18": 18,
+        "straddling_jump_witness_k35_S0_to_S17_zero": {
+          "k": 35,
+          "all_g_nonzero": true,
+          "S_0_17_zero": true,
+          "S_18": 1,
+          "hgcd_detected_non_normal": true,
+          "reason": "non_normal_pade_order_lt_2m"
+        }
+      },
+      "r5_bridge_and_hgcd_cost_analysis": {
+        "R5_bridge_PROJECTED_one_way": 3215440,
+        "R5_bridge_peak_Q": 876,
+        "R5_bridge_dominant_cost_driver": "O(n^3) series inversion (power c^3*c^5*c^17 computed & uncomputed at every step n=35..1: ~50,000 GF(4096) muls = ~2.1M T)",
+        "single_step_HMR_upgrade_PROJECTED_one_way_lower_estimate": 420000,
+        "single_step_bottleneck": "Even with Karatsuba + HMR paid_transfer (42 T vs 120 T), 35 sequential full-precision inversions still exceed the 125,927 T one-way budget.",
+        "lifting_hgcd_70word_PROJECTED_muls_normal_path": {
+          "recurrence": "M(n) = 2*M(n/2) + ~5*PolyMul(n) (predict, D1^2*H, involutive Mobius shear, 2x2 merge)",
+          "level_35_karatsuba_muls": 450,
+          "level_17_2x_karatsuba_muls": 270,
+          "level_8_4x_karatsuba_muls": 180,
+          "level_4_8x_karatsuba_muls": 120,
+          "level_2_16x_muls": 80,
+          "total_GF4096_muls_projected": 1100,
+          "arith_T_at_42T_per_mul_PROJECTED": 46200,
+          "unresolved_quantum_costs": [
+            "Non-normal straddling-jump handling (when Hankel minor at dyadic cut vanishes; verified counterexample S_0..S_17=0).",
+            "In-place reversible 2x2 merge (N1,D1,N2,D2)->(N,D) and its inverse without extra cofactor buffer.",
+            "Control logic and ancilla recovery for recursive Karatsuba inside 36 clean ancillas at Q=876."
+          ]
+        }
+      }
+    },
+    "suite2_gate_verified_r8_102400_weighted": {
+      "r": 8,
+      "adversarial_cases": 64,
+      "adversarial_tags_sample": [
+        "all_zeros_p8",
+        "all8_in_u0_with_zero",
+        "all8_in_u7_max_group",
+        "all8_in_u1_with_v0",
+        "two_equal_groups_4_4",
+        "cancelling_sum_g_zero_u3",
+        "cancelling_pairs_per_u",
+        "lagrange_N_const_two_groups_4_4",
+        "lagrange_N_const_mixed_u0_u1_u7",
+        "lagrange_N_X3_with_p3_zeros",
+        "repeated_zeros_p0",
+        "repeated_zeros_p1",
+        "repeated_zeros_p2",
+        "repeated_zeros_p3",
+        "repeated_zeros_p4"
+      ],
+      "weighted_real_h6_groups": 102400,
+      "weighted_max_group_size": 7,
+      "weighted_largest_group_size_histogram": {
+        "1": 47,
+        "2": 44478,
+        "3": 49875,
+        "4": 7367,
+        "5": 599,
+        "6": 32,
+        "7": 2
+      },
+      "forward": {
+        "T": 30126,
+        "ops": {
+          "X": 25666,
+          "CX": 94003,
+          "CCX": 29324,
+          "SWAP": 0,
+          "CSWAP": 802,
+          "HMR": 15990,
+          "CZ_IF": 22600,
+          "Z_IF": 1172
+        },
+        "Q": 228,
+        "peak_extra_ancillas": 36,
+        "HMR_lanes_checked": 1023360,
+        "HMR_errors": 0,
+        "ledger_sha256": "9a508034e5e82e9f0bdc3b980bda8273647ac8c1b1f02f6ec842d9a1cbf6e69c",
+        "segments": {
+          "phase1_peel_D": {
+            "T": 16688,
+            "HMR": 10976,
+            "ops": {
+              "X": 21984,
+              "CX": 31256,
+              "CCX": 16688,
+              "SWAP": 0,
+              "CSWAP": 0,
+              "HMR": 10976,
+              "CZ_IF": 10976,
+              "Z_IF": 168
+            }
+          },
+          "phase2_lift_N": {
+            "T": 9350,
+            "HMR": 2710,
+            "ops": {
+              "X": 2050,
+              "CX": 52056,
+              "CCX": 8894,
+              "SWAP": 0,
+              "CSWAP": 456,
+              "HMR": 2710,
+              "CZ_IF": 7120,
+              "Z_IF": 980
+            }
+          },
+          "phase3a_align_clear": {
+            "T": 362,
+            "HMR": 40,
+            "ops": {
+              "X": 176,
+              "CX": 32,
+              "CCX": 56,
+              "SWAP": 0,
+              "CSWAP": 306,
+              "HMR": 40,
+              "CZ_IF": 40,
+              "Z_IF": 24
+            }
+          },
+          "phase3b_h9_merge_nz": {
+            "T": 3726,
+            "HMR": 2264,
+            "ops": {
+              "X": 1456,
+              "CX": 10659,
+              "CCX": 3686,
+              "SWAP": 0,
+              "CSWAP": 40,
+              "HMR": 2264,
+              "CZ_IF": 4464,
+              "Z_IF": 0
+            }
+          }
+        }
+      },
+      "inverse": {
+        "T": 30126,
+        "ops": {
+          "X": 26050,
+          "CX": 96003,
+          "CCX": 29324,
+          "SWAP": 0,
+          "CSWAP": 802,
+          "HMR": 15990,
+          "CZ_IF": 21300,
+          "Z_IF": 1172
+        },
+        "Q": 228,
+        "peak_extra_ancillas": 36,
+        "HMR_lanes_checked": 1023360,
+        "HMR_errors": 0,
+        "ledger_sha256": "1b79df988c934d06710146574e4e9ed598882e0acbc4b48a6f683610706db691",
+        "segments": {
+          "phase3b_h9_merge_nz": {
+            "T": 3726,
+            "HMR": 2264,
+            "ops": {
+              "X": 1456,
+              "CX": 12659,
+              "CCX": 3686,
+              "SWAP": 0,
+              "CSWAP": 40,
+              "HMR": 2264,
+              "CZ_IF": 3164,
+              "Z_IF": 0
+            }
+          },
+          "phase3a_align_clear": {
+            "T": 362,
+            "HMR": 40,
+            "ops": {
+              "X": 112,
+              "CX": 32,
+              "CCX": 56,
+              "SWAP": 0,
+              "CSWAP": 306,
+              "HMR": 40,
+              "CZ_IF": 40,
+              "Z_IF": 24
+            }
+          },
+          "phase2_lift_N": {
+            "T": 9350,
+            "HMR": 2710,
+            "ops": {
+              "X": 2050,
+              "CX": 52056,
+              "CCX": 8894,
+              "SWAP": 0,
+              "CSWAP": 456,
+              "HMR": 2710,
+              "CZ_IF": 7120,
+              "Z_IF": 980
+            }
+          },
+          "phase1_peel_D": {
+            "T": 16688,
+            "HMR": 10976,
+            "ops": {
+              "X": 22432,
+              "CX": 31256,
+              "CCX": 16688,
+              "SWAP": 0,
+              "CSWAP": 0,
+              "HMR": 10976,
+              "CZ_IF": 10976,
+              "Z_IF": 168
+            }
+          }
+        }
+      },
+      "T_roundtrip": 60252,
+      "peak_extra_ancillas": 36,
+      "HMR_lanes_checked_weighted": 3274752000,
+      "value_errors": 0,
+      "restoration_errors": 0,
+      "unpaid_HMR": 0
+    },
+    "suite3_gate_verified_r35_Q876": {
+      "r": 35,
+      "cases": 256,
+      "real_deg35_from_tower6": 136,
+      "adversarial_deg35_witnesses": 44,
+      "weighted_padded_cases": 76,
+      "forward": {
+        "T": 305493,
+        "ops": {
+          "X": 150199,
+          "CX": 1373878,
+          "CCX": 291953,
+          "SWAP": 0,
+          "CSWAP": 13540,
+          "HMR": 123219,
+          "CZ_IF": 216553,
+          "Z_IF": 18067
+        },
+        "Q": 876,
+        "peak_extra_ancillas": 36,
+        "HMR_lanes_checked": 31544064,
+        "HMR_errors": 0,
+        "ledger_sha256": "349b0d6ab723faf3662e38bb236cc00d27103b0c2263723c41c6eab2a8b4cc02",
+        "segments": {
+          "phase1_peel_D": {
+            "T": 78288,
+            "HMR": 51408,
+            "ops": {
+              "X": 100744,
+              "CX": 148548,
+              "CCX": 78288,
+              "SWAP": 0,
+              "CSWAP": 0,
+              "HMR": 51408,
+              "CZ_IF": 51408,
+              "Z_IF": 280
+            }
+          },
+          "phase2_lift_N": {
+            "T": 200754,
+            "HMR": 59393,
+            "ops": {
+              "X": 41365,
+              "CX": 1159381,
+              "CCX": 191574,
+              "SWAP": 0,
+              "CSWAP": 9180,
+              "HMR": 59393,
+              "CZ_IF": 138647,
+              "Z_IF": 17612
+            }
+          },
+          "phase3a_align_clear": {
+            "T": 3987,
+            "HMR": 245,
+            "ops": {
+              "X": 910,
+              "CX": 210,
+              "CCX": 315,
+              "SWAP": 0,
+              "CSWAP": 3672,
+              "HMR": 245,
+              "CZ_IF": 245,
+              "Z_IF": 175
+            }
+          },
+          "phase3b_h9_merge_nz": {
+            "T": 22464,
+            "HMR": 12173,
+            "ops": {
+              "X": 7180,
+              "CX": 65739,
+              "CCX": 21776,
+              "SWAP": 0,
+              "CSWAP": 688,
+              "HMR": 12173,
+              "CZ_IF": 26253,
+              "Z_IF": 0
+            }
+          }
+        }
+      },
+      "inverse": {
+        "T": 305493,
+        "ops": {
+          "X": 150451,
+          "CX": 1386678,
+          "CCX": 291953,
+          "SWAP": 0,
+          "CSWAP": 13540,
+          "HMR": 123219,
+          "CZ_IF": 208233,
+          "Z_IF": 18067
+        },
+        "Q": 876,
+        "peak_extra_ancillas": 36,
+        "HMR_lanes_checked": 31544064,
+        "HMR_errors": 0,
+        "ledger_sha256": "a06e596515f8e48a89a23cfa1c174291a163bf53e276af91694b21543652737e",
+        "segments": {
+          "phase3b_h9_merge_nz": {
+            "T": 22464,
+            "HMR": 12173,
+            "ops": {
+              "X": 7180,
+              "CX": 78539,
+              "CCX": 21776,
+              "SWAP": 0,
+              "CSWAP": 688,
+              "HMR": 12173,
+              "CZ_IF": 17933,
+              "Z_IF": 0
+            }
+          },
+          "phase3a_align_clear": {
+            "T": 3987,
+            "HMR": 245,
+            "ops": {
+              "X": 490,
+              "CX": 210,
+              "CCX": 315,
+              "SWAP": 0,
+              "CSWAP": 3672,
+              "HMR": 245,
+              "CZ_IF": 245,
+              "Z_IF": 175
+            }
+          },
+          "phase2_lift_N": {
+            "T": 200754,
+            "HMR": 59393,
+            "ops": {
+              "X": 41365,
+              "CX": 1159381,
+              "CCX": 191574,
+              "SWAP": 0,
+              "CSWAP": 9180,
+              "HMR": 59393,
+              "CZ_IF": 138647,
+              "Z_IF": 17612
+            }
+          },
+          "phase1_peel_D": {
+            "T": 78288,
+            "HMR": 51408,
+            "ops": {
+              "X": 101416,
+              "CX": 148548,
+              "CCX": 78288,
+              "SWAP": 0,
+              "CSWAP": 0,
+              "HMR": 51408,
+              "CZ_IF": 51408,
+              "Z_IF": 280
+            }
+          }
+        }
+      },
+      "T_roundtrip": 610986,
+      "peak_Q": 876,
+      "hybrid_u0_poly_u1_7_leaves": {
+        "T_forward": 283029,
+        "T_inverse": 283029,
+        "Q_forward": 868,
+        "Q_inverse": 868,
+        "segments_forward": {
+          "phase1_peel_D": {
+            "T": 78288,
+            "HMR": 51408,
+            "ops": {
+              "X": 100744,
+              "CX": 148548,
+              "CCX": 78288,
+              "SWAP": 0,
+              "CSWAP": 0,
+              "HMR": 51408,
+              "CZ_IF": 51408,
+              "Z_IF": 280
+            }
+          },
+          "phase2_lift_N": {
+            "T": 200754,
+            "HMR": 59393,
+            "ops": {
+              "X": 41365,
+              "CX": 1159381,
+              "CCX": 191574,
+              "SWAP": 0,
+              "CSWAP": 9180,
+              "HMR": 59393,
+              "CZ_IF": 138647,
+              "Z_IF": 17612
+            }
+          },
+          "phase3a_align_clear": {
+            "T": 3987,
+            "HMR": 245,
+            "ops": {
+              "X": 910,
+              "CX": 210,
+              "CCX": 315,
+              "SWAP": 0,
+              "CSWAP": 3672,
+              "HMR": 245,
+              "CZ_IF": 245,
+              "Z_IF": 175
+            }
+          }
+        }
+      },
+      "ledger_data_independence_verified": true,
+      "value_errors": 0,
+      "restoration_errors": 0,
+      "unpaid_HMR": 0
+    },
+    "total_time_s": 75.085,
+    "peak_RSS_bytes": 103354368,
+    "source_sha256": {
+      "gf64_ops.py": "c247dfbe0ed17eb4eedd623df4da55690fa2f98912f4595f74a2ea6c9becfdcf",
+      "hgcd_lifting.py": "6c3239c3bc59f82f6b3be3dc47603080cac11568392d2ef25c73c0f681d24847",
+      "peel_circuit.py": "f6cd550f10cdd35d10fdb47ba5051fb9395f8a4c6891b367c9338ebc5a4abaf9",
+      "check.py": "aedf0ffe46f5d3ff98536e729a28b8c7acee862206e9113cebf6bbe6d86a84b8"
+    }
+  }
+}

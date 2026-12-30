@@ -1,0 +1,138 @@
+{
+  "license": "Apache-2.0",
+  "build": false,
+  "net_saving": null,
+  "new_score": null,
+  "method": "Conjugate jets, paired Schur reduction, normalized reciprocal transfer",
+  "verified": "Moments -> common-scale D*,P* -> original moments on words",
+  "rows": 103078,
+  "synthetic": 648,
+  "target_achieved": false,
+  "prices_M_I": {
+    "separate_forward": {
+      "schur": [
+        17853,
+        35
+      ],
+      "pair": [
+        0,
+        0
+      ],
+      "rewrite": [
+        1292,
+        0
+      ],
+      "reciprocal_mod_D": [
+        4896,
+        70
+      ],
+      "divide_Q": [
+        76,
+        1
+      ]
+    },
+    "separate_inverse": {
+      "schur": [
+        17853,
+        35
+      ],
+      "pair": [
+        0,
+        0
+      ],
+      "rewrite": [
+        1394,
+        34
+      ],
+      "reciprocal_mod_D": [
+        4896,
+        104
+      ],
+      "divide_Q": [
+        72,
+        1
+      ]
+    },
+    "paired_forward": {
+      "schur": [
+        8610,
+        17
+      ],
+      "pair": [
+        1893,
+        18
+      ],
+      "rewrite": [
+        1292,
+        0
+      ],
+      "reciprocal_mod_D": [
+        4896,
+        70
+      ],
+      "divide_Q": [
+        76,
+        1
+      ]
+    },
+    "paired_inverse": {
+      "schur": [
+        8610,
+        17
+      ],
+      "pair": [
+        1893,
+        18
+      ],
+      "rewrite": [
+        1394,
+        34
+      ],
+      "reciprocal_mod_D": [
+        4896,
+        104
+      ],
+      "divide_Q": [
+        72,
+        1
+      ]
+    }
+  },
+  "exact_Q": null,
+  "exact_T": null,
+  "weighted": {
+    "input": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+    "restored": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+    "DG": "450009954875693250612bd79f931b3889c034233d018828511f30c7070e683f",
+    "output": "7c10a56c93a6ae46dd0d1fc28f87169b8dc37bd40e1f77f900fbfbc852540560",
+    "monic_DP": "4d0c8f7b528abe919351f005749322c1791d8346c251821190bb33196dcbcb5f",
+    "oracle_DP": "fc7bd84bae1ad0d9c57f7d709d0324447718fed53a68e07c9bc94e6515cf3cc2"
+  },
+  "projected": {
+    "build": false,
+    "new_score": null,
+    "net_saving": null,
+    "exact_Q": null,
+    "exact_T": null,
+    "target_T_strict": 132794,
+    "target_Q_max": 889,
+    "model": "Only for isolated transitions, nonlinear primitives producing <=12 new binary dimensions at >=42 T each. No retained nonlinear work between transitions.",
+    "separate_to_G_only_T": 155778,
+    "paired_to_G_only_T": 104370,
+    "paired_with_local_dual_T": 313110,
+    "paired_with_paired_dual_T": 210210,
+    "paired_with_four_dual_T": 157290,
+    "four_with_four_dual_T": 106554,
+    "paired_with_one_dual_T": 107310,
+    "boundary_words": 71,
+    "dual_uncompressed_words": 72,
+    "missing": [
+      "coherent controls and variable-length routing",
+      "in-place field gates and workspace",
+      "sign payments and cleanup",
+      "full physical peak and integration"
+    ],
+    "next_test": "Merge four place steps and four reciprocal steps. Check fresh rank and reversible implementation with no retained normalizing scalar."
+  },
+  "runner": "python -I -B ..\\guard.py check.py"
+}

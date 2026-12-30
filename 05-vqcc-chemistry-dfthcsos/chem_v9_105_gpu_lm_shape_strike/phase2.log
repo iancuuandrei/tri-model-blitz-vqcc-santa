@@ -1,0 +1,27 @@
+{"time": 1798466526.1656084, "pid": 58836, "kind": "start", "rss_peak": 547459072, "free_MiB": 7665, "used_MiB": 246, "torch": "2.11.0+cu128", "cuda": "12.8", "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU", "engine": "7bd8c13205014af3c189ba3ca1bb565242bbbe9d8d9e869cf1a4d9c1ff2ba416"}
+{"time": 1798466528.6984074, "pid": 58836, "kind": "release", "rss_peak": 717234176, "allocated": 268895232, "reserved": 836763648, "max_reserved": 836763648, "max_allocated": 461605888}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\showdown.py", line 95, in <module>
+    try:main()
+        ~~~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\showdown.py", line 84, in main
+    if arg=='probe':probe(p)
+                    ~~~~~^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\showdown.py", line 68, in probe
+    u,w=continuation(p,u,w,10,'positive_probe',cone=True,limit=80)
+        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\continuation.py", line 216, in continuation
+    u,w=job.solve(seconds,tag,limit)
+        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\continuation.py", line 201, in solve
+    if float(self.call(self.commit))<=0:self.hist.clear()
+             ~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\continuation.py", line 160, in call
+    with t.cuda.graph(graph,stream=stream):out=op()
+                                               ~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\continuation.py", line 146, in commit
+    val=self.hist.insert(self.z-self.x,self.ng-self.g,self.pre)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_105_gpu_lm_shape_strike\continuation.py", line 24, in insert
+    self.R[-1,-1]=1.
+    ~~~~~~^^^^^^^
+RuntimeError: Cannot copy between CPU and CUDA tensors during CUDA graph capture unless the CPU tensor is pinned. Please use tensor.pin_memory() or allocate the tensor with pin_memory=True.

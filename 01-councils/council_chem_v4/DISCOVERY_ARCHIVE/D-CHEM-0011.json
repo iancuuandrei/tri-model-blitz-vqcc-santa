@@ -1,0 +1,34 @@
+{
+  "discovery_id": "D-CHEM-0011",
+  "title": "Unconstrained 1-Body e1 Margin Extractor (-8.47 mHa -> 11.25 mHa) (#88)",
+  "source_run": "Astra #88 (STEPPING STONE)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Fresh 1-body hard locks + coordinate polish cut e1 from 19.72 mHa down to 11.25 mHa on the same 2-body table.",
+  "mechanism": "Exploits exact 1-body Hungarian assignment & independent locking of the 76 one-body rows.",
+  "component": "one_body",
+  "requires": [],
+  "provides": [
+    "e1_headroom_8.5mHa"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "e1_bottlenecked_at_19.7mHa"
+  ],
+  "resource_delta": {
+    "e1_mHa_delta": -8.47,
+    "ccx": 0
+  },
+  "assumptions": [
+    "must_respect_follower_code_on_first_76_rows_when_locked"
+  ],
+  "evidence": [
+    "f10 unrestricted: e1=11.2539 mHa (e2=19.9457 unchanged); f10 retained 10-follower code: 19.6635 mHa"
+  ],
+  "counterexamples": [],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra88_physics_shape_tree_lab/f10_onebody_unrestricted.npz",
+  "reproduction_command": "See chem_astra88_physics_shape_tree_lab/headroom.json",
+  "unresolved_questions": [
+    "Using 8.5 mHa e1 margin to compress first 5 banks (rows 0..75) aggressively"
+  ]
+}

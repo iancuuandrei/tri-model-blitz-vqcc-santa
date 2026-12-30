@@ -1,0 +1,119 @@
+[
+  {
+    "title": "Leveraging verifiable structure in quantum circuits to find more efficient compilations with agentic AI",
+    "authors": "VQCC / Google Quantum AI authors (arXiv:2610.23832)",
+    "url": "https://arxiv.org/abs/2610.23832",
+    "locator": "Section III.2 (\\label{sec:dqi_benchmark}), Eqs. (eq:dqi_qft_def), (eq:dqi_fourier_syndrome), (eq:dqi_measurement_phase), (eq:dqi_benchmark_contract), (eq:dqi_weight_matrix), (eq:dqi_score) [Eqs. 38-43]",
+    "insight": "Defines Benchmark II: reversible MBUC phase oracle U_c|s>|0> = (-1)^{c.bin(e(s))}|s>|0> for dual RS [4095, 4025, 71] over GF(2^12) (mod 0x1053, alpha=2, n=70, l=35, r=2016), exact tridiagonal weight law A giving E[wt(e)] ~= 31.05 and Pr[wt=35] ~= 2.8%, and score S = R(eps+) Q^2 T with R_0 ~= 1.19126.",
+    "transferable_step": "Establishes the exact algebraic contract and shows 97.2% of DQI shots exhibit weight-drop (k < 35) while Q^2 amplification makes 1 qubit worth ~730 T at Q=889, motivating zero-persistent-garbage 840-qubit state representations.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Verifiable Quantum Advantage via Optimized DQI Circuits",
+    "authors": "Khattar et al.",
+    "url": "https://arxiv.org/abs/2510.10967",
+    "locator": "Section 'Dialog Representation for Implicit Bezout coefficients' (\\label{sec:dialog_representation}), transition-matrix product tau_total = tau_m ... tau_1",
+    "insight": "Introduces MBUC phase cancellation for DQI and the Dialog representation encoding EEA steps as a sequence of invertible 2x2 transitions so Bezout coefficients can be accessed implicitly without full explicit polynomial histories.",
+    "transferable_step": "Explains the structural source of persistent algorithmic garbage (+25 qubits above 840 in #76) and return-pass HMR repayment surcharges when intermediate transitions are not involutive or canonical.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Finite schemes and secant varieties over arbitrary characteristic",
+    "authors": "Jaroslaw Buczynski, Joachim Jelisiejew",
+    "url": "https://arxiv.org/abs/1703.02770",
+    "locator": "Section 'Vector spaces and duality of symmetric powers' (divided power monomials x_1^(p_1)...x_n^(p_n), Veronese map hat{nu}_d, GL(V)-action g^(d) on D^d(V)) and Theorem \\ref{thm_BB}",
+    "insight": "Formulates Veronese maps and secant varieties in arbitrary characteristic via divided powers D^d(V) = (S^d V^*)^* instead of symmetric powers S^d V, proving GL(V)-equivariance of hat{nu}_d and characterizing secant varieties of high-degree Veronese embeddings by catalecticant minors whenever finite Gorenstein schemes are smoothable.",
+    "transferable_step": "Identifies the 70-syndrome register S with a degree-69 divided-power binary form F_S in D^69(GF(2^12)^2) on the filling secant variety sigma_<=35(nu_69(P^1)), giving exact zero-Toffoli GL_2-equivariant linear actions (Lucas-Pascal matrices in char 2) and classifying the domain-preserving symmetry subgroup as G_m rtimes Z_2.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Polynomial-exponential decomposition from moments",
+    "authors": "Bernard Mourrain",
+    "url": "https://arxiv.org/abs/1609.05720",
+    "locator": "Section 'Z-transform and positive characteristic' (\\label{sec:ztransform}, Eq. eq:dualiny), Theorem \\ref{thm:artindec}, and Section 'The case of multiple roots'",
+    "insight": "Extends Hankel/moment duality and Artinian Gorenstein algebras to positive characteristic by replacing y^alpha/alpha! with divided-power/Z-transform monomials z^alpha (shift action x_i * z^beta = z^{beta-e_i}), and characterizes repeated roots via non-reduced primary components A_{sigma, xi_i} with 1D socles.",
+    "transferable_step": "Supplies the exact characteristic-2 Artinian Gorenstein functional Lambda_S: F[x]/(L(x)) -> F yielding the root-free, Forney-free phase formula sum_r Y_r c(X_r) = Lambda_S(P_tilde_M mod L) and cleanly explaining how repeated roots survive as Hasse-Schmidt divided-power derivatives while breaking Forney.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Symmetric tensor decomposition",
+    "authors": "Jerome Brachat, Pierre Comon, Bernard Mourrain, Elias P. Tsigaridas",
+    "url": "https://arxiv.org/abs/0901.3706",
+    "locator": "Section 'The binary case', Sylvester's Theorem (1886), Eqs. (cand:eq) and (eq:sylves), Algorithm \\ref{algo:sylvester}",
+    "insight": "Recasts binary form Waring decomposition into the right kernel of the catalecticant/Hankel matrix H[r] and states the two exact obstructions: rank drop (minimal r < d/2) and non-squarefree kernel elements (border rank / repeated roots).",
+    "transferable_step": "Frames weight-drop (k < 35) as rank deficiency of the 35x35 Hankel matrix H_S whose kernel has dimension 35-k = L(x)*F[x]_{<=35-k}, clarifying why fixed-rank Cramer/Hankel formulas degenerate on 97.2% of DQI shots and why generic kernel specialization risks spurious/repeated roots.",
+    "depth": "full_text"
+  },
+  {
+    "title": "On the Divided Power Algebra and the Symplectic Group in Characteristic 2",
+    "authors": "Mihalis Maliakas",
+    "url": "https://arxiv.org/abs/math/0606074",
+    "locator": "Section 1 (Introduction, char-2 map Lambda^2 V -> D_2 V and differential partial_k: D_k V -> D_{k+2} V) and Lemma \\ref{le2.1} (DV = D^0 V oplus D^1 V)",
+    "insight": "Shows that in characteristic 2 the divided power algebra DV naturally splits into decoupled even-degree and odd-degree subcomplexes D^0 V and D^1 V under the symplectic operator, a structural decomposition absent in characteristic 0.",
+    "transferable_step": "Motivates splitting the divided-power syndrome form S(z) and locator sigma(z) into even and odd components in w = z^2, collapsing the char-2 Forney congruence sigma'(z) W(z) = Omega(z) mod sigma(z) to a half-degree (deg <= 17) Bezout system u*sigma_e + v*sigma_o = 1.",
+    "depth": "full_text"
+  },
+  {
+    "title": "A Simple and Fast Algorithm for Computing the N-th Term of a Linearly Recurrent Sequence",
+    "authors": "Alin Bostan, Ryuhei Mori",
+    "url": "https://arxiv.org/abs/2008.08822",
+    "locator": "Section 1 (even-odd rational series identity P(x)/Q(x) = P(x)Q(-x)/V(x^2)) and Algorithm \\ref{alg:base} (OneCoeff)",
+    "insight": "Computes [x^N] P(x)/Q(x) in O(M(d) log N) operations by multiplying numerator and denominator by Q(-x) so Q(x)Q(-x) = V(x^2) becomes purely even.",
+    "transferable_step": "In characteristic 2, Q(-z) = Q(z) makes Q(z)^2 = Q^[1](z^2) a zero-Toffoli Frobenius squaring, giving the exact double-Frobenius numerator identity N_o(w_r) = sigma_o(w_r)^2 Y_r and proving that evaluating [z^4094](A(z)Omega(z)/sigma(z)) via Bostan-Mori splits into a full tree over arbitrary classical A(z).",
+    "depth": "full_text"
+  },
+  {
+    "title": "Faster Modular Composition",
+    "authors": "Vincent Neiger, Bruno Salvy, Eric Schost, Gilles Villard",
+    "url": "https://arxiv.org/abs/2110.08354",
+    "locator": "Section 'Baby steps/giant steps' (\\label{subsubsec:bbs}) and Section 'Projection-Reconstruction' (\\label{subsubsec:pr}, Wiedemann rational series and relation modules)",
+    "insight": "Analyzes baby-step/giant-step modular evaluation (Paterson-Stockmeyer / Brent-Kung) and duality/transposition between power projection and modular composition via minimal bases of relation modules.",
+    "transferable_step": "Yields both the quantitative complexity barrier for root-free modular reduction P_tilde_M mod L (>= 2*sqrt(N*k*M_mod(k)) ~= 17k field mults and ~90k qubits) and the Tellegen dual-accumulator identity <W, g> = <Omega, (T_sigma^-1)^T g>, proving primal in-place (sigma, W) strictly dominates dual accumulation in width and Chien count.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Faster modular composition using two relation matrices",
+    "authors": "Vincent Neiger, Bruno Salvy, Eric Schost, Gilles Villard",
+    "url": "https://arxiv.org/abs/2601.17422",
+    "locator": "Theorem \\ref{theo:bivmodcomp} (bivariate modular composition G(x,a) mod f) and Section 'Multipoint evaluation: proof of Thm. \\ref{theo:multipoint}'",
+    "insight": "Improves univariate/bivariate modular composition and multipoint evaluation using two smaller polynomial relation matrices, achieving O~(n^{(omega+3)/4}) under genericity assumptions.",
+    "transferable_step": "Shows why sub-quadratic relation-matrix multipoint evaluation cannot beat 44k-T Chien search at deg(L)=35, N=4095: the crossover requires large n with quantum-quantum inputs, whereas in DQI evaluation of L at classical points is already 0-Toffoli linear and only zero-testing (11 T/point) costs Toffolis.",
+    "depth": "full_text"
+  },
+  {
+    "title": "FFT Algorithm for Binary Extension Finite Fields and its Application to Reed-Solomon Codes",
+    "authors": "Sian-Jheng Lin, Tareq Y. Al-Naffouri, Yunghsiang S. Han",
+    "url": "https://arxiv.org/abs/1503.05761",
+    "locator": "Theorem \\ref{canonical_form_W_i(x)} (Eqs. eq:W_i(x), eq:w_j2(x)-1) and Section \\ref{sec:Decoding} (Eq. eq:keyequation modulo s_m(x) = x^{2^m}-x)",
+    "insight": "Constructs nested F_2-linearized subspace polynomials s_k(x) with constant derivative s'_k(x) and recursive squaring s_j = s_{j-1}^2 - s_{j-1}(v_{j-1}) s_{j-1}, enabling additive FFT and key-equation decoding modulo s_m(x).",
+    "transferable_step": "Allows computing all 6 high-order subspace polynomials s_6..s_11 mod L(x) in just 6 modular squarings, and provides exact 2^d-to-1 additive fiber projections s_1, s_2, s_6 whose repeated-root collision probabilities (21%-100%) rule out collision-free coarse filtering without multiplicity handling.",
+    "depth": "full_text"
+  },
+  {
+    "title": "On the MDS conjecture in even characteristic",
+    "authors": "Bocong Chen, Jing Huang, Guanghui Zhang",
+    "url": "https://arxiv.org/abs/2610.28208",
+    "locator": "Section 1 (Introduction: arcs, normal rational curve, even-q hyperoval nucleus) and Section 'Contraction and interpolation', Lemma \\ref{remove} (divided-power contraction rho_j and Gamma^d(U_1 cap U_2))",
+    "insight": "Resolves the linear MDS conjecture in even characteristic using divided powers Gamma^d, contraction maps rho_j on incidence cohomology, and tangent polynomials, establishing the maximal arc size q+1 (q+2 for k in {3, q-1}).",
+    "transferable_step": "Confirms maximal MDS rigidity of the 70-syndrome Veronese arc over GF(2^12): any 70 columns of B^T are invertible, legitimizing the 0-Toffoli classical MDS gauge reduction eliminating any 70 chosen mask coordinates (4095 -> 4025, already exploited in #55/#76) and showing no extra non-RNC linear shortcuts exist in even characteristic.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Cyclic Projective Orbits on Rational Normal Curves and MDS Codes",
+    "authors": "Yangcheng Li, Pingzhi Yuan",
+    "url": "https://arxiv.org/abs/2607.12761",
+    "locator": "Theorem \\ref{thm:rnc-rigidity} (Orbit rigidity), Proposition \\ref{prop:remainder-matrix} (Krylov remainder parity-check matrix H_g^rem, Eq. eq:remainder-recurrence), Theorem \\ref{thm:determinantal-mds}",
+    "insight": "Proves that cyclic projective orbits forming MDS codes lie on rational normal curves iff the companion operator conjugates to c*Sym^d(B), and expresses parity checks via remainder coordinates Q_i = X^i mod g.",
+    "transferable_step": "Connects the remainder-coordinate basis Q_i = x^i mod L(x) directly to the Krylov/LFSR syndrome extrapolation S_i = <S, Q_i>, clarifying why the backward encoding map (sigma, W) -> S (~40k T, branch-free) is ~3.5x cheaper than forward decoding S -> (sigma, W) (~131k T) and framing the exact reversible-asymmetry obstruction.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Differential Codes on Higher Dimensional Varieties Via Grothendieck's Residue Symbol",
+    "authors": "David Grant, John D. Massman III, S. Srimathy",
+    "url": "https://arxiv.org/abs/2009.09311",
+    "locator": "Section 'Residue Theorem' (sum_P Res_P[omega / (D_1,...,D_r)] = 0, duality of functional codes C_L and differential codes C_Omega under transversality)",
+    "insight": "Applies Grothendieck's Residue Theorem on projective varieties to establish exact duality between evaluation codes and differential/residue codes when intersection divisors meet transversally (multiplicity 1).",
+    "transferable_step": "Gives the geometric origin of our Residue Theorem reformulation of the DQI phase sum_r Y_r P_M(X_r) as a single residue at infinity of G_S(1/x) P_M(x) dx / x^2, and explains geometrically why transversality (distinct roots, no repeated-root intersections) is required for simple Forney residues.",
+    "depth": "full_text"
+  }
+]

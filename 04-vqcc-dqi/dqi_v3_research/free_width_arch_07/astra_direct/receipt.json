@@ -1,0 +1,439 @@
+{
+  "VERIFIED": {
+    "track": "astra_direct",
+    "scope": "7→9 pe traseul regulat cu bit furnizat. Din (A,B,T,c/A₀) la (D,Q,c/D₀) și înapoi. Cele 52 de cuvinte rămase și ramura oprită sunt păstrate.",
+    "level": "GF(4096) words only",
+    "checks": {
+      "rows": 103078,
+      "active": 102209,
+      "bypass": 869,
+      "active_cohorts": {
+        "weighted": 102168,
+        "historical": 14,
+        "directed": 27
+      },
+      "active_A7_zero": 28,
+      "active_B6_zero": 26,
+      "mismatches": 0,
+      "checks": [
+        "All 71 physical words, packet and supplied c forward and backward in both schedules.",
+        "The two 2-word quotients against reference on active and zero on bypass.",
+        "Four incoming E words in each sense in with_E, zero on bypass.",
+        "Displacement C8-C7 and C9-C8 on the rank witness."
+      ],
+      "sha256_u16le_per_case": {
+        "control": "9e2edcee470fbc4c1dc82bb1050cdf388a3431d6956737faa035ea74a76a3266",
+        "input": "e7a21c52137f5e2a2bd2087e1e01e1295b4cff8949234d84bf4896e87cdfeefa",
+        "E": "97c3d64be09562f8f3e9aa6202f88e7c9ea045ad2efd28fc14636e6593cec4de",
+        "pivots": "94ec6a7915591aa8e87de90f1b3bde0b5dc81e459f68588e81bb75edf66ef09a",
+        "output": "cae2d3613b8d896f34e530db5b5552b90c6932a11f3df6663737f00f730a8b4b",
+        "inpacket": "26e32ca810ea63eb8519c1322206f4e9cb9394df566e75d7853ff7eb6be4f15b",
+        "outpacket": "9477a9ba52e7d1c22415ac528b7d50a13ddf5ad2ac3b9f8e2933abb3c55a67a9"
+      },
+      "matched_recent_control_and_output": true
+    },
+    "exact_per_lane": {
+      "folded": {
+        "forward": {
+          "total": {
+            "M": 146,
+            "I": 9,
+            "S": 19,
+            "add": 504,
+            "const_mul": 271,
+            "mask12": 6
+          },
+          "parts": {
+            "column": {
+              "M": 51,
+              "add": 32
+            },
+            "old_divisions": {
+              "I": 6,
+              "M": 38,
+              "add": 150,
+              "const_mul": 86
+            },
+            "two_moment_pairs": {
+              "S": 13,
+              "M": 23,
+              "add": 64
+            },
+            "new_pivots": {
+              "S": 3,
+              "M": 8,
+              "add": 6,
+              "I": 2,
+              "mask12": 2
+            },
+            "border_shift": {
+              "M": 7,
+              "add": 5,
+              "S": 3
+            },
+            "new_rows": {
+              "const_mul": 185,
+              "add": 243,
+              "M": 19,
+              "I": 1
+            },
+            "occupied_bypass": {
+              "mask12": 4,
+              "add": 4
+            }
+          }
+        },
+        "backward": {
+          "total": {
+            "M": 149,
+            "I": 8,
+            "S": 19,
+            "add": 452,
+            "const_mul": 227,
+            "mask12": 6
+          },
+          "parts": {
+            "undo_rows": {
+              "I": 2,
+              "mask12": 2,
+              "M": 21,
+              "add": 191,
+              "const_mul": 141
+            },
+            "undo_pivots": {
+              "M": 9,
+              "S": 3,
+              "add": 6
+            },
+            "column": {
+              "M": 51,
+              "add": 32
+            },
+            "old_divisions": {
+              "I": 6,
+              "M": 38,
+              "add": 150,
+              "const_mul": 86
+            },
+            "two_moment_pairs": {
+              "S": 13,
+              "M": 23,
+              "add": 64
+            },
+            "border_shift": {
+              "M": 7,
+              "add": 5,
+              "S": 3
+            },
+            "occupied_bypass": {
+              "mask12": 4,
+              "add": 4
+            }
+          }
+        }
+      },
+      "with_E": {
+        "forward": {
+          "total": {
+            "M": 157,
+            "I": 9,
+            "S": 20,
+            "add": 512,
+            "const_mul": 271,
+            "mask12": 6
+          },
+          "parts": {
+            "column": {
+              "M": 51,
+              "add": 32
+            },
+            "old_divisions": {
+              "I": 6,
+              "M": 38,
+              "add": 150,
+              "const_mul": 86
+            },
+            "two_moment_pairs": {
+              "S": 13,
+              "M": 23,
+              "add": 64
+            },
+            "new_pivots": {
+              "S": 3,
+              "M": 8,
+              "add": 6,
+              "I": 2,
+              "mask12": 2
+            },
+            "border_shift": {
+              "M": 10,
+              "add": 6,
+              "S": 4
+            },
+            "new_rows": {
+              "const_mul": 185,
+              "add": 243,
+              "M": 19,
+              "I": 1
+            },
+            "occupied_bypass": {
+              "mask12": 4,
+              "add": 4
+            },
+            "return_E": {
+              "add": 7,
+              "M": 8
+            }
+          }
+        },
+        "backward": {
+          "total": {
+            "M": 160,
+            "I": 8,
+            "S": 20,
+            "add": 460,
+            "const_mul": 227,
+            "mask12": 6
+          },
+          "parts": {
+            "undo_rows": {
+              "I": 2,
+              "mask12": 2,
+              "M": 21,
+              "add": 191,
+              "const_mul": 141
+            },
+            "undo_pivots": {
+              "M": 9,
+              "S": 3,
+              "add": 6
+            },
+            "column": {
+              "M": 51,
+              "add": 32
+            },
+            "old_divisions": {
+              "I": 6,
+              "M": 38,
+              "add": 150,
+              "const_mul": 86
+            },
+            "two_moment_pairs": {
+              "S": 13,
+              "M": 23,
+              "add": 64
+            },
+            "border_shift": {
+              "M": 10,
+              "add": 6,
+              "S": 4
+            },
+            "occupied_bypass": {
+              "mask12": 4,
+              "add": 4
+            },
+            "return_E": {
+              "add": 7,
+              "M": 8
+            }
+          }
+        }
+      }
+    },
+    "rank_witness": {
+      "joint_witness": {
+        "C_words": 109,
+        "Schur_words": 60,
+        "added_bits": 2028,
+        "added_bits_from_C_only": 1308,
+        "combined_projection_words_sufficient": 108,
+        "conditional_42T_at_108_words": 6132,
+        "conditional_42T_one_direction_all_three_C": 6174,
+        "conditional_42T_two_smallest_C_each_with_any_22_other_words_total": 6132
+      },
+      "first_active_weighted": 3840,
+      "lanes_sha256": "ea3b4c9897f8efcbba41e3e6a689b969ff4d1c57efaacf3bf5eec9b41184c4ea",
+      "granted": "Union of inverse outputs, including both packets, in the two counted programs.",
+      "ranks": {
+        "forward": {
+          "input": 865,
+          "with_final_data_and_packet_no_gifts": 1105,
+          "with_free_inverses": 985,
+          "with_final_data": 1213,
+          "C7_C8_and_data": {
+            "rank": 1981,
+            "gain_bits": 996,
+            "min_M": 83
+          },
+          "C7_C9_and_data": {
+            "rank": 2089,
+            "gain_bits": 1104,
+            "min_M": 92
+          },
+          "C8_C9_and_data": {
+            "rank": 2185,
+            "gain_bits": 1200,
+            "min_M": 100
+          },
+          "C7_C8_C9_and_data": {
+            "rank": 2521,
+            "gain_bits": 1536,
+            "min_M": 128
+          },
+          "rows_rhs_and_data": {
+            "rank": 1705,
+            "gain_bits": 720,
+            "min_M": 60
+          },
+          "rows_rhs_old_quotients_and_data": {
+            "rank": 1849,
+            "gain_bits": 864,
+            "min_M": 72
+          },
+          "rows_rhs_old_quotients_coordinates_and_data": {
+            "rank": 1933,
+            "gain_bits": 948,
+            "min_M": 79
+          },
+          "C7_C8_C9_and_Schur_and_data": {
+            "rank": 3241,
+            "gain_bits": 2256,
+            "min_M": 188
+          }
+        },
+        "backward": {
+          "input": 865,
+          "with_final_data_and_packet_no_gifts": 1105,
+          "with_free_inverses": 985,
+          "with_final_data": 1213,
+          "C7_C8_and_data": {
+            "rank": 1981,
+            "gain_bits": 996,
+            "min_M": 83
+          },
+          "C7_C9_and_data": {
+            "rank": 2089,
+            "gain_bits": 1104,
+            "min_M": 92
+          },
+          "C8_C9_and_data": {
+            "rank": 2185,
+            "gain_bits": 1200,
+            "min_M": 100
+          },
+          "C7_C8_C9_and_data": {
+            "rank": 2521,
+            "gain_bits": 1536,
+            "min_M": 128
+          },
+          "rows_rhs_and_data": {
+            "rank": 1705,
+            "gain_bits": 720,
+            "min_M": 60
+          },
+          "rows_rhs_old_quotients_and_data": {
+            "rank": 1849,
+            "gain_bits": 864,
+            "min_M": 72
+          },
+          "rows_rhs_old_quotients_coordinates_and_data": {
+            "rank": 1933,
+            "gain_bits": 948,
+            "min_M": 79
+          },
+          "C7_C8_C9_and_Schur_and_data": {
+            "rank": 3241,
+            "gain_bits": 2256,
+            "min_M": 188
+          }
+        },
+        "T_to_E": {
+          "input": 865,
+          "with_free_inverses": 985,
+          "with_C7": 1321,
+          "rank": 1357,
+          "gain_bits": 372,
+          "min_M": 31
+        },
+        "E_to_T": {
+          "input": 865,
+          "with_free_inverses": 973,
+          "with_C7": 1309,
+          "rank": 1357,
+          "gain_bits": 384,
+          "min_M": 32
+        }
+      },
+      "conditional_42T_roundtrip_lower": {
+        "C7_C8_and_data": 6972,
+        "C7_C9_and_data": 7728,
+        "C8_C9_and_data": 8400,
+        "C7_C8_C9_and_data": 10752,
+        "rows_rhs_and_data": 5040,
+        "rows_rhs_old_quotients_and_data": 6048,
+        "rows_rhs_old_quotients_coordinates_and_data": 6636,
+        "C7_C8_C9_and_Schur_and_data": 15792
+      },
+      "conditional_42T_separate_C7_plus_fixed_pivots": 6450
+    },
+    "counting": "M variable products, I reciprocals extended by zero, S squares, add field XORs, const_mul fixed scalings other than 0 and 1, mask12 a supplied bit or its complement applied to a field word. Static interpolation plans, references and rank tests are outside the map.",
+    "gates": null,
+    "gate_T": null,
+    "HMR": null,
+    "phase": null,
+    "scratch": null,
+    "Q": null,
+    "global_Q": null,
+    "complete_T": null,
+    "new_score": null
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "target_internal_T_exclusive": 6120,
+    "max_products_at_42T_ignoring_all_else": 145,
+    "schedules": {
+      "folded": {
+        "roundtrip": {
+          "M": 295,
+          "I": 17,
+          "S": 38,
+          "add": 956,
+          "const_mul": 498,
+          "mask12": 12
+        },
+        "only_M_at_42T": 12390,
+        "M_and_masks_at_42T_12T": 12534
+      },
+      "with_E": {
+        "roundtrip": {
+          "M": 317,
+          "I": 17,
+          "S": 40,
+          "add": 972,
+          "const_mul": 498,
+          "mask12": 12
+        },
+        "only_M_at_42T": 13314,
+        "M_and_masks_at_42T_12T": 13458
+      }
+    },
+    "no_go_scope": "Model pe cuvinte cu operații afine binare, inversele din martor acordate gratuit și produse la 42 T. În cele două sensuri, 108 cuvinte independente din familia testată impun cel puțin 146 M, adică 6132 T. Limita nu se aplică porților arbitrare.",
+    "masks_only_at_12T_each": 144,
+    "no_build_reason": "Produsele singure depășesc pragul. Inversările nu au primit un tarif.",
+    "missing": [
+      "Un calcul care evită suficienți coeficienți independenți din martorul de rang.",
+      "Implementarea reversibilă a inversărilor și a registrelor temporare în limita de 889 Q.",
+      "Porțile, semnele HMR, faza, curățarea, controlul, salturile și integrarea globală."
+    ],
+    "gates": null,
+    "gate_T": null,
+    "HMR": null,
+    "phase": null,
+    "scratch": null,
+    "Q": null,
+    "global_Q": null,
+    "complete_T": null,
+    "new_score": null
+  }
+}

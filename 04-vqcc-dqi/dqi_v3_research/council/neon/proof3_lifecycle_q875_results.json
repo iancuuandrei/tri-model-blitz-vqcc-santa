@@ -1,0 +1,143 @@
+{
+  "elapsed_sec": 4.97,
+  "peak_python_mib": 0.15,
+  "score_leverage": {
+    "R0": 1.1912604648115797,
+    "Q76": 889,
+    "T76": 325266.92369466147,
+    "score76_B": 306.231705,
+    "Q_target": 875,
+    "score_at_875_same_T_B": 296.662558,
+    "breakeven_T_vs_76": 335758.73,
+    "T_margin_vs_76": 10491.81,
+    "T_needed_for_304_332B_at_875": 333675.86,
+    "T_margin_vs_304_332B": 8408.93
+  },
+  "dqi_weight_barriers": {
+    "p_k_eq_35": 0.02766592,
+    "p_k_lt_35": 0.97233408,
+    "p_k_le_31": 0.5424531,
+    "p_k_le_29": 0.22486139,
+    "deg1_70_pivot_p_fail": 0.01694669,
+    "deg1_expected_fails_per_102400": 1735,
+    "deg1_R": 3.136971,
+    "deg1_score_Q865_B": 763.453
+  },
+  "norm_irreducibility_proof": {
+    "delta": 2048,
+    "roots_of_norm_in_gf4096": 0,
+    "irreducible_verified": true,
+    "map_a_to_N_over_a_fiber_sizes": {
+      "2": 2047,
+      "1": 1
+    },
+    "preimages_of_size_2": 2047,
+    "degenerate_point_count": 1
+  },
+  "stages_76": [
+    {
+      "stage": "S1 Extract (a=0..2)",
+      "L_extra": 0,
+      "W_scratch": 24,
+      "peak_Q": 864,
+      "fits_875": true,
+      "blocking_register": "none (CARRY_ERASE active)"
+    },
+    {
+      "stage": "S1 Extract (a=3..16)",
+      "L_extra": 25,
+      "W_scratch": 24,
+      "peak_Q": 889,
+      "fits_875": false,
+      "blocking_register": "carry[24] + f[1] + GF(2^24) temporary[24]"
+    },
+    {
+      "stage": "Terminal + Return",
+      "L_extra": 25,
+      "W_scratch": 24,
+      "peak_Q": 889,
+      "fits_875": false,
+      "blocking_register": "carry[24] + E[1] + inv12/t67 scratch[22..24]"
+    },
+    {
+      "stage": "S2 Synthesis + Return",
+      "L_extra": 25,
+      "W_scratch": 24,
+      "peak_Q": 889,
+      "fits_875": false,
+      "blocking_register": "D[36]+N[35] (+12) + parked carry_hi[12] + g[1] + npclose temporary[24]"
+    },
+    {
+      "stage": "S3 Converter + Return",
+      "L_extra": 25,
+      "W_scratch": 24,
+      "peak_Q": 889,
+      "fits_875": false,
+      "blocking_register": "D[36]+N[35] (+12) + parked carry_hi[12] + g[1] + GF(2^24) temporary[24]"
+    },
+    {
+      "stage": "Chien Scan",
+      "L_extra": 25,
+      "W_scratch": 24,
+      "peak_Q": 889,
+      "fits_875": false,
+      "blocking_register": "same 865 live + 10 ladder + 14 trace acc (W=0 drops Chien to 875 for +259 T)"
+    }
+  ],
+  "lifecycle_matrix": [
+    {
+      "candidate": "L1: Drop parked carry_hi[12]+g[1] in S2/S3/Chien ONLY",
+      "S1_Q": 889,
+      "S2_S3_Q": 876,
+      "Chien_Q": 875,
+      "whole_Q": 889,
+      "verdict": "BLOCKED",
+      "barrier": "S1 still hits 889 (needs carry[24]+scratch[24]); S2/S3 still hit 852+24=876 > 875!"
+    },
+    {
+      "candidate": "L2: Full-chain CARRY_ERASE (a=0..16) in S1",
+      "S1_Q": 864,
+      "S2_S3_Q": 876,
+      "Chien_Q": 875,
+      "whole_Q": 876,
+      "verdict": "BLOCKED (ENTROPY + T-COST)",
+      "barrier": "For a>=7 (s>=FIRST_TEST), carry receives swapped quantum word W1 when f=1 (P(k<=31)=54.2%); recomputing carry over a=3..16 costs >+85,000 T (>8x the +10,164 T budget); S2/S3 still hit 876 without monic D."
+    },
+    {
+      "candidate": "L3: Shrink W_scratch (24 -> 10) at fixed L=865 via 12-bit LDU GF(2^24)",
+      "S1_Q": 877,
+      "S2_S3_Q": 877,
+      "Chien_Q": 875,
+      "whole_Q": 877,
+      "verdict": "BLOCKED (COHERENT CUT + IRREDUCIBLE NORM)",
+      "barrier": "At L=865, Q<=875 allows only W_scratch<=10, violating even the 12-bit Coherent-Cut Theorem (W_scratch>=12 for x<-a*x and inv12). Moreover, N(a,b)=a^2+ab+delta*b^2 is irreducible over GF(2^12), so LDU still needs 24 scratch or 2-to-1 norm overwrite (> +120,000 T across ~300 GF(2^24) sites)."
+    },
+    {
+      "candidate": "L4: Degree-1 GF(2^12) oblivious extraction (L_extra=13, W_scratch=12)",
+      "S1_Q": 865,
+      "S2_S3_Q": 865,
+      "Chien_Q": 863,
+      "whole_Q": 865,
+      "verdict": "BLOCKED (2^-12 SINGULARITY)",
+      "barrier": "Fits Q=865<=875, but 70 12-bit pivots fail at 1.695% (1735 fails/102.4k -> Score 763.5B); guarding 70 pivots adds >=24..70 qubits and >28k T CSWAP muxing."
+    },
+    {
+      "candidate": "L5: Oblivious BM / riBM / in-place Extended Euclid",
+      "S1_Q": 1284,
+      "S2_S3_Q": 1284,
+      "Chien_Q": 875,
+      "whole_Q": 1284,
+      "verdict": "BLOCKED (STATE WIDTH)",
+      "barrier": "Midpoint state (Lambda[36] + B[36] + remaining S[35] = 107 words = 1,284 Q >> 875)."
+    },
+    {
+      "candidate": "L6 (ONLY PLAUSIBLE CORRIDOR): 12-bit Projective-Scalar Carry + 12-bit LDU S2/S3 + 0-lane Chien",
+      "S1_Q": 875,
+      "S2_S3_Q": 875,
+      "Chien_Q": 863,
+      "whole_Q": 875,
+      "verdict": "EARLY_ARCHITECTURAL_SCREEN_WITH_TWO_HARD_OPEN_BARRIERS",
+      "barrier": "Requires BOTH: (i) a GF(2^24) extraction with ONLY 12-bit scalar norm-carry (eliminating the 12-bit parked carry_hi so L_extra<=13 in S1..Chien, i.e., L<=853), AND (ii) keeping all S1/S2/S3 kernels within W_scratch <= 22 (853+22=875) \u2014 specifically replacing the 24-bit consuming temporary in GF(2^24) multiply by a <=22-wire cut! No verified <=22-wire GF(2^24) consuming multiplier exists today (violates 1-pass cut=24)."
+    }
+  ]
+}

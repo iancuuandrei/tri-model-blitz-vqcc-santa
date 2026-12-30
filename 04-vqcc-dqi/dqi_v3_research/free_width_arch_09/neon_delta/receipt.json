@@ -1,0 +1,909 @@
+{
+  "VERIFIED": {
+    "scope": "Studiu algebric complet + circuit reversibil exact de 889 qubiți (tau_pair) pentru actualizarea de grad doi din jump2.py la toate cele 13 tăieturi impare m=9..33. Demonstrează obstrucția algebrică pentru două forfecări fără ramificare pe Delta!=0, stabilește unicitatea gauge-ului fără scară înaltă (identic cu gauge-ul canonic ag) și verifică circuitul unificat (1,1) U (h=2) cu port p=C/A0 -> C/D0 pe toate 103.078 rândurile din bandă, 4.095 cazuri forțate e0=0 (Delta!=0), 4.095 cazuri forțate Delta=0 și ramuri genuin zero, cu verificare completă a valorilor, inversei, tuturor semnelor HMR, fazei și Q<=889.",
+    "script_sha256": "a787488f1e676578488838b35e9dc138111a48fdacf1fb021587e179308d07dd",
+    "tape_sha256": "4287662131e3d3ee235fc92cbe21abce321950db447ee554f4bd4d903ec979f8",
+    "baseline_reference": {
+      "certified_76_score": 306231705417.759,
+      "certified_76_Q": 889,
+      "max_hmr_inside_each": "84*m+1192",
+      "max_hmr_both_inside_T": 76856,
+      "remask_both_closed_T": 84110,
+      "units_both_closed_T": 85956,
+      "harness_T": {
+        "forward": 69,
+        "reverse": 39
+      }
+    },
+    "algebraic_theorem_witnesses": {
+      "lu_fails_at_e0_zero": {
+        "A": [
+          1,
+          0
+        ],
+        "B": [
+          1
+        ],
+        "E": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "Delta": 1,
+        "L": [
+          0,
+          1
+        ],
+        "g": [
+          0,
+          1
+        ],
+        "e0_sq": 0
+      },
+      "nonmonomial_generic": {
+        "A": [
+          1,
+          0
+        ],
+        "B": [
+          0
+        ],
+        "E": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "Delta": 1,
+        "H": [
+          1,
+          2,
+          2
+        ],
+        "L": [
+          1,
+          3
+        ],
+        "g": [
+          1,
+          1
+        ]
+      },
+      "static_rotation_slice_size": 4096,
+      "l1_zero_witness": {
+        "A": [
+          1,
+          0
+        ],
+        "B": [
+          0
+        ],
+        "E": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "Delta": 1,
+        "L": [
+          1,
+          0
+        ]
+      },
+      "l0_eq_l1_witness": {
+        "A": [
+          1,
+          0
+        ],
+        "B": [
+          0
+        ],
+        "E": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "Delta": 1,
+        "L": [
+          1,
+          1
+        ]
+      },
+      "e0_zero_gamma3_sweep_size": 4096,
+      "singular_e0_nonzero": {
+        "A": [
+          1,
+          0
+        ],
+        "B": [
+          0
+        ],
+        "E": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Delta": 0
+      }
+    },
+    "zero_dirty_unit_test": {
+      "rows": 4096,
+      "T": 40,
+      "clean_ancillas": 0,
+      "peak_Q": 25,
+      "failed": 0
+    },
+    "word_chain_cohorts": {
+      "historical": {
+        "rows": 14,
+        "stats": {
+          "jump_1": 440,
+          "full_cut": 168,
+          "incomplete_cut": 14,
+          "denominator_zero": 14,
+          "nonzero_e0_singular_block": 6,
+          "block_jump_2": 0,
+          "block_regular": 154,
+          "jump_2": 0
+        },
+        "hashes": {
+          "pk": "676faf4353f22fa0c0451efbbff26a26909fa1785e989db8f5ff27591f83b4f3",
+          "normalized_D": "7c4f99cd51d964d9121c674d6cfaf7f0f4960515fc5ab2ed2a502181c0e419ce",
+          "raw_S": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518"
+        },
+        "failed": 0
+      },
+      "directed": {
+        "rows": 664,
+        "stats": {
+          "jump_1": 5956,
+          "jump_2": 167,
+          "jump_3": 112,
+          "jump_4": 78,
+          "jump_5": 67,
+          "jump_6": 53,
+          "jump_7": 46,
+          "jump_8": 38,
+          "jump_9": 37,
+          "full_cut": 2935,
+          "incomplete_cut": 5697,
+          "denominator_zero": 721,
+          "nonzero_e0_singular_block": 364,
+          "block_jump_2": 20,
+          "block_regular": 2194,
+          "jump_10": 34,
+          "jump_11": 34,
+          "jump_12": 31,
+          "jump_13": 29,
+          "jump_14": 25,
+          "jump_15": 24,
+          "jump_16": 20,
+          "jump_17": 19,
+          "jump_18": 20,
+          "jump_19": 18,
+          "jump_20": 17,
+          "jump_21": 15,
+          "jump_22": 14,
+          "jump_23": 13,
+          "jump_24": 12,
+          "jump_25": 11,
+          "jump_26": 10,
+          "jump_27": 9,
+          "jump_28": 8,
+          "jump_29": 7,
+          "jump_30": 6,
+          "jump_31": 5,
+          "jump_32": 4,
+          "jump_33": 3,
+          "jump_34": 2,
+          "jump_35": 2
+        },
+        "hashes": {
+          "pk": "15f35f6b927d90477a36edea8e73068d088229dca78a4a2bbc82b164203f55d1",
+          "normalized_D": "ee983ec3680d1c972165e1fda206e51a8ab6602e39ee8e2ae57de9fab3ea43c8",
+          "raw_S": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b"
+        },
+        "failed": 0
+      },
+      "weighted": {
+        "rows": 102400,
+        "stats": {
+          "jump_1": 3177503,
+          "jump_2": 731,
+          "full_cut": 1202173,
+          "incomplete_cut": 129027,
+          "denominator_zero": 99816,
+          "nonzero_e0_singular_block": 51869,
+          "block_jump_2": 254,
+          "block_regular": 1102103
+        },
+        "hashes": {
+          "pk": "a9ecff7ec0d697e50e33d30a84a1340057652f30f58f36a90de0e533994186b7",
+          "normalized_D": "add6ea8829274c336116edf48ad799f8192d17aad653b91348d5d0f1c44a1b4e",
+          "raw_S": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7"
+        },
+        "failed": 0
+      }
+    },
+    "stress_circuits": {
+      "m3": {
+        "m": 3,
+        "rows": 10750,
+        "forced_jump2": 4095,
+        "forced_delta_zero": 4095,
+        "regular": 2048,
+        "zero_branches": 512,
+        "inside_fwd": 3074,
+        "inside_back": 3074,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 15759500,
+        "forward_parts": {
+          "pre_shear_and_tau": 60,
+          "first_head": 169,
+          "shear1_high": 336,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 1438,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 1438,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 336,
+          "first_head_and_pre": 199
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "m9": {
+        "m": 9,
+        "rows": 10750,
+        "forced_jump2": 4095,
+        "forced_delta_zero": 4095,
+        "regular": 2048,
+        "zero_branches": 512,
+        "inside_fwd": 3650,
+        "inside_back": 3650,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 15759500,
+        "forward_parts": {
+          "pre_shear_and_tau": 132,
+          "first_head": 169,
+          "shear1_high": 588,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 1690,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 1690,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 588,
+          "first_head_and_pre": 271
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      }
+    },
+    "measurements": {
+      "sites": 13,
+      "rows_per_site": 103078,
+      "inside_fwd_law": "96*m+2786",
+      "inside_back_law": "96*m+2786",
+      "forward_inside_T": 62426,
+      "return_inside_T": 62426,
+      "both_inside_T": 124852,
+      "prior_max_hmr_both_inside_T": 76856,
+      "delta_vs_max_hmr_both_inside_T": 47996,
+      "linear_extra_vs_max_hmr_both_T": 6552,
+      "const_extra_vs_max_hmr_both_T": 41444,
+      "total_active": 1104725,
+      "total_regular": 1104451,
+      "total_jump2_absorbed_in_gates": 274,
+      "total_delta_zero": 100551,
+      "total_incomplete_cut": 134738,
+      "peak_Q": 889,
+      "sign_lane_pairs": 1964460524,
+      "HMR_both": 19058,
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0
+    },
+    "sites": {
+      "9": {
+        "m": 9,
+        "rows": 103078,
+        "active": 102505,
+        "regular": 102480,
+        "jump2": 25,
+        "delta_zero": 60,
+        "incomplete_cut": 513,
+        "inside_fwd": 3650,
+        "inside_back": 3650,
+        "prior_max_hmr_inside_each": 1948,
+        "delta_vs_max_hmr_fwd": 1702,
+        "delta_vs_max_hmr_back": 1702,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 132,
+          "first_head": 169,
+          "shear1_high": 588,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 1690,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 1690,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 588,
+          "first_head_and_pre": 271
+        },
+        "input_hash": "910a5ad352efdde1b49658c6bf983a23ba3c12923d23b9be0b1ce2d6cb112db9",
+        "output_hash": "171efb0810aafc418ede08bd0d85f841c38246f67af4d22f17b7de225e588801",
+        "control_sha": "49f2ae6af2da7a3cbc4b04bf5c9648241793b608aa399b76f5beae258641845c",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "11": {
+        "m": 11,
+        "rows": 103078,
+        "active": 102531,
+        "regular": 102498,
+        "jump2": 33,
+        "delta_zero": 60,
+        "incomplete_cut": 487,
+        "inside_fwd": 3842,
+        "inside_back": 3842,
+        "prior_max_hmr_inside_each": 2116,
+        "delta_vs_max_hmr_fwd": 1726,
+        "delta_vs_max_hmr_back": 1726,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 156,
+          "first_head": 169,
+          "shear1_high": 672,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 1774,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 1774,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 672,
+          "first_head_and_pre": 295
+        },
+        "input_hash": "d87439b2e4446502e70420afbd2fe3b8f46aaf24e53eeae26cf5d99daf38e56c",
+        "output_hash": "342eb199cca18b728d59018a3bd1dfd08c283a0e17a9a4ab522b283e33bbd9d4",
+        "control_sha": "7f45d706cb99d49df042d46ba1941fef7134f71683850eabf70d0adea237408e",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "13": {
+        "m": 13,
+        "rows": 103078,
+        "active": 102560,
+        "regular": 102536,
+        "jump2": 24,
+        "delta_zero": 55,
+        "incomplete_cut": 463,
+        "inside_fwd": 4034,
+        "inside_back": 4034,
+        "prior_max_hmr_inside_each": 2284,
+        "delta_vs_max_hmr_fwd": 1750,
+        "delta_vs_max_hmr_back": 1750,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 180,
+          "first_head": 169,
+          "shear1_high": 756,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 1858,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 1858,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 756,
+          "first_head_and_pre": 319
+        },
+        "input_hash": "ee8e8fec3090da55a7d4ccdf2b214dcf076153c7c6fcf648b71e33bb0974b033",
+        "output_hash": "2cd65fff06d2e5f75d17e5aa9ca09f62509941d6d7248fb500cbd2034e70a993",
+        "control_sha": "cf0e6a66fd1e22c32e0b18cc344d49990e64290a34b4bc90b9d446859daf9c63",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "15": {
+        "m": 15,
+        "rows": 103078,
+        "active": 102565,
+        "regular": 102538,
+        "jump2": 27,
+        "delta_zero": 91,
+        "incomplete_cut": 422,
+        "inside_fwd": 4226,
+        "inside_back": 4226,
+        "prior_max_hmr_inside_each": 2452,
+        "delta_vs_max_hmr_fwd": 1774,
+        "delta_vs_max_hmr_back": 1774,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 204,
+          "first_head": 169,
+          "shear1_high": 840,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 1942,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 1942,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 840,
+          "first_head_and_pre": 343
+        },
+        "input_hash": "435ef39f17c69edc4e31f3e7aa72fd1acf29c6819e9074e696707931b57f7da1",
+        "output_hash": "946630baf4c9aedc26559c9dc333282390661e9f75b920d223e5af1f6dd406a2",
+        "control_sha": "3f2a85a2df37d4c653a46fb240cba67b19e22cc656d90c595d30a49109da4a8e",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "17": {
+        "m": 17,
+        "rows": 103078,
+        "active": 102587,
+        "regular": 102544,
+        "jump2": 43,
+        "delta_zero": 87,
+        "incomplete_cut": 404,
+        "inside_fwd": 4418,
+        "inside_back": 4418,
+        "prior_max_hmr_inside_each": 2620,
+        "delta_vs_max_hmr_fwd": 1798,
+        "delta_vs_max_hmr_back": 1798,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 228,
+          "first_head": 169,
+          "shear1_high": 924,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 2026,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 2026,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 924,
+          "first_head_and_pre": 367
+        },
+        "input_hash": "615283f2e52dc380323db3c002df4a4facc1994ae971b3ea8c25858c456a7732",
+        "output_hash": "4736a156a0ff41d07b96b270a153c6a3263a6c22bb8c13ecba4e4b362dc47805",
+        "control_sha": "d11a48298a2b714d1c303b0e11200b0bc2080a707a09200f878350e19b1c07ca",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "19": {
+        "m": 19,
+        "rows": 103078,
+        "active": 102569,
+        "regular": 102554,
+        "jump2": 15,
+        "delta_zero": 105,
+        "incomplete_cut": 404,
+        "inside_fwd": 4610,
+        "inside_back": 4610,
+        "prior_max_hmr_inside_each": 2788,
+        "delta_vs_max_hmr_fwd": 1822,
+        "delta_vs_max_hmr_back": 1822,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 252,
+          "first_head": 169,
+          "shear1_high": 1008,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 2110,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 2110,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 1008,
+          "first_head_and_pre": 391
+        },
+        "input_hash": "b16b8980df9f98c79b16f4c33bff377e4cadf74c06ca6698c7b658fa5da379f8",
+        "output_hash": "7f9951c2dd3f3705293a63b3a871b7829fce2b0a793ca4ea805c2c041e38c89b",
+        "control_sha": "bc38209e2b211ff9e75d2b20271c507df8432019161f1c60e4f70bbec41d9e53",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "21": {
+        "m": 21,
+        "rows": 103078,
+        "active": 102490,
+        "regular": 102464,
+        "jump2": 26,
+        "delta_zero": 147,
+        "incomplete_cut": 441,
+        "inside_fwd": 4802,
+        "inside_back": 4802,
+        "prior_max_hmr_inside_each": 2956,
+        "delta_vs_max_hmr_fwd": 1846,
+        "delta_vs_max_hmr_back": 1846,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 276,
+          "first_head": 169,
+          "shear1_high": 1092,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 2194,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 2194,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 1092,
+          "first_head_and_pre": 415
+        },
+        "input_hash": "b856b288dc057a76b3e8f9d3ff086bd47ff99454f4f0bb64ad4c540286403aa3",
+        "output_hash": "2f0afc38448cf4fdaad97348c2b9d720b1bb1d0e156db691e306dac6a68702c5",
+        "control_sha": "a972c075dd38b8fcbdfcc392df61ff4e8965c9de77613ab34fe9bde3536357c2",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "23": {
+        "m": 23,
+        "rows": 103078,
+        "active": 102043,
+        "regular": 102020,
+        "jump2": 23,
+        "delta_zero": 528,
+        "incomplete_cut": 507,
+        "inside_fwd": 4994,
+        "inside_back": 4994,
+        "prior_max_hmr_inside_each": 3124,
+        "delta_vs_max_hmr_fwd": 1870,
+        "delta_vs_max_hmr_back": 1870,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 300,
+          "first_head": 169,
+          "shear1_high": 1176,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 2278,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 2278,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 1176,
+          "first_head_and_pre": 439
+        },
+        "input_hash": "ce96d69f27631147ee728d03c57e0611487eb779cf9720b94972bdfc6415f1b4",
+        "output_hash": "0548d0152b58d9dc26d515e5f22ea2c2e81d9ef1cc861a9a3690412c4622b6db",
+        "control_sha": "f598ae17499267a0786cf03ce1564e16c88ae97b172a5aeab426740b1c64517d",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "25": {
+        "m": 25,
+        "rows": 103078,
+        "active": 99425,
+        "regular": 99406,
+        "jump2": 19,
+        "delta_zero": 2708,
+        "incomplete_cut": 945,
+        "inside_fwd": 5186,
+        "inside_back": 5186,
+        "prior_max_hmr_inside_each": 3292,
+        "delta_vs_max_hmr_fwd": 1894,
+        "delta_vs_max_hmr_back": 1894,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 324,
+          "first_head": 169,
+          "shear1_high": 1260,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 2362,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 2362,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 1260,
+          "first_head_and_pre": 463
+        },
+        "input_hash": "4757d3b0234a5aaf032bac154860398a1adf039791ed2fac9c7a96552cf298be",
+        "output_hash": "98a4d495c1c54099b17fb1db9410aa79a88b15bd6a27d25bf308676108e499b0",
+        "control_sha": "e2df624a92ad1f146c86b829e47bc64167b0a27369cae7295575f643f6fe356c",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "27": {
+        "m": 27,
+        "rows": 103078,
+        "active": 89495,
+        "regular": 89475,
+        "jump2": 20,
+        "delta_zero": 9987,
+        "incomplete_cut": 3596,
+        "inside_fwd": 5378,
+        "inside_back": 5378,
+        "prior_max_hmr_inside_each": 3460,
+        "delta_vs_max_hmr_fwd": 1918,
+        "delta_vs_max_hmr_back": 1918,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 348,
+          "first_head": 169,
+          "shear1_high": 1344,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 2446,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 2446,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 1344,
+          "first_head_and_pre": 487
+        },
+        "input_hash": "8d42fbeabd56201f776c0a5861f677f58a354e77ec4ae9ba540b6fb9b8c40d9c",
+        "output_hash": "68de54348b9f11803f7e612f47a9982f4ddaacee64c6c2d4654f0908691aea8d",
+        "control_sha": "c37135093887846df96de577a01c081915164296b8e58a638333f3573e88ddcf",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "29": {
+        "m": 29,
+        "rows": 103078,
+        "active": 64891,
+        "regular": 64882,
+        "jump2": 9,
+        "delta_zero": 24653,
+        "incomplete_cut": 13534,
+        "inside_fwd": 5570,
+        "inside_back": 5570,
+        "prior_max_hmr_inside_each": 3628,
+        "delta_vs_max_hmr_fwd": 1942,
+        "delta_vs_max_hmr_back": 1942,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 372,
+          "first_head": 169,
+          "shear1_high": 1428,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 2530,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 2530,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 1428,
+          "first_head_and_pre": 511
+        },
+        "input_hash": "bae68d746943befa80bbb47cda65f440d2e87a3315e8c486f01c1ce691229300",
+        "output_hash": "8d794f9525a898cf29ea840adc5e90288beeee2de6172209765a8c2f688183a8",
+        "control_sha": "19a87e42e42a041831511b2bb3f9236f2967af3bf51fa1dd4b46ceb7df800690",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "31": {
+        "m": 31,
+        "rows": 103078,
+        "active": 28205,
+        "regular": 28198,
+        "jump2": 7,
+        "delta_zero": 36710,
+        "incomplete_cut": 38163,
+        "inside_fwd": 5762,
+        "inside_back": 5762,
+        "prior_max_hmr_inside_each": 3796,
+        "delta_vs_max_hmr_fwd": 1966,
+        "delta_vs_max_hmr_back": 1966,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 396,
+          "first_head": 169,
+          "shear1_high": 1512,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 2614,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 2614,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 1512,
+          "first_head_and_pre": 535
+        },
+        "input_hash": "6bb85d50ef1d804cbaace55b2e742885bf7f3addadf66f7ee189ebdbd90c4bcb",
+        "output_hash": "24f278ac55a7753445d9e7e48f37a1201ed8b1003eec4358ef55f7a6f706a714",
+        "control_sha": "d1da82a239f30ccb736d18c42fd6071f8534526051cf4d915e2260249ec49c11",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "33": {
+        "m": 33,
+        "rows": 103078,
+        "active": 2859,
+        "regular": 2856,
+        "jump2": 3,
+        "delta_zero": 25360,
+        "incomplete_cut": 74859,
+        "inside_fwd": 5954,
+        "inside_back": 5954,
+        "prior_max_hmr_inside_each": 3964,
+        "delta_vs_max_hmr_fwd": 1990,
+        "delta_vs_max_hmr_back": 1990,
+        "peak_Q": 889,
+        "HMR_forward": 739,
+        "HMR_return": 727,
+        "sign_lane_pairs": 151112348,
+        "forward_parts": {
+          "pre_shear_and_tau": 420,
+          "first_head": 169,
+          "shear1_high": 1596,
+          "middle_diag_carry": 288,
+          "middle_denom_clear": 223,
+          "second_head": 408,
+          "shear2_involution": 2698,
+          "close_packets": 152
+        },
+        "return_parts": {
+          "open_packets": 152,
+          "shear2_involution": 2698,
+          "second_head": 408,
+          "middle_denom_make": 253,
+          "middle_carry_diag": 288,
+          "shear1_high": 1596,
+          "first_head_and_pre": 559
+        },
+        "input_hash": "cd1437db42d7b9955a92fbb643556b1ce3ebd8cd9ef756113fc7c44cba2cdce1",
+        "output_hash": "f20ae2997e5bf45530d52f2cd2f2b81fdc0544f51e2e2df18841afd8ede6192b",
+        "control_sha": "70c8aa522b61ff8f93cf600449b0558ca82a5d58564982cc5960169c6d8d3159",
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      }
+    }
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "full_T": null,
+    "full_Q": null,
+    "new_score": null,
+    "isolated_local_delta_T_vs_max_hmr": 47996,
+    "isolated_local_saving_T_vs_max_hmr": -47996,
+    "verdict": "NEGATIVE_FOR_T_REDUCTION_POSITIVE_FOR_H2_UNIFICATION_AT_Q889",
+    "required_saving_to_break_300B_at_Q889_T": 6619.0653,
+    "unresolved_costs": [
+      "Selectorii coerenți pe intrare [A0!=0][Delta!=0] și ieșire [A0(D,Q)!=0] (neincluzi în inside_T)",
+      "Ramura de rezervă pentru Delta=0 (cu e0!=0 sau e0=e1=0) și tăieturi incomplete (h>=3 / opriri)",
+      "Proiecțiile, conversia fizică reversibilă B<->R și alinierea gradului",
+      "Prefixul 0->9, terminalul, Chien și scorul global integrat al decodorului"
+    ],
+    "condition": "Circuitul tau_pair absoarbe toate salturile h=2 la Q=889 în gauge-ul canonic ag, dar costă mai mult decât două trepte E ordinare (max_hmr) cu +12m/sens pe termenul liniar (minimul informațional pentru a salva B în A la e0=0) plus overhead-ul constant al forfecării de grad 2."
+  }
+}

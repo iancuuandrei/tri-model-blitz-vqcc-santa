@@ -1,0 +1,36 @@
+{
+  "discovery_id": "D-CHEM-0017",
+  "title": "#83 Pure-M16 6x(m=20) Table (3,870 CCX = 269.47M Symbolic, COMPLETED)",
+  "source_run": "Astra GPU #83 (COMPLETED, GPU 0 MiB)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Pure M=16 gauge + focused deep lock on refined tree pushes 11/127/37 to 6x(m=20) (232 CCX) and breaks < 270M.",
+  "mechanism": "6 disjoint m=20 pure-M16 followers (232 CCX each) pass unmodified dfthc_math.py at 19.5746/19.7555 mHa, lambda_eff=46.9250; also revealed protected tree carried +2.0 mHa penalty vs refined tree.",
+  "component": "table_code",
+  "requires": [
+    "pure_M16_gauge"
+  ],
+  "provides": [
+    "champion_table_269.47M"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "m_floor_at_22"
+  ],
+  "resource_delta": {
+    "ccx_pass": 3870,
+    "delta_vs_86_M": -4.81
+  },
+  "assumptions": [
+    "needs_3_salt_WSL_certification"
+  ],
+  "evidence": [
+    "44,190 verified address directions, 90/90 mutations rejected, model_score=269,466,489.60"
+  ],
+  "counterexamples": [],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_v7apex_rtx5050_allgreen/submission_11_127_37_best_v7.npz",
+  "reproduction_command": "See chem_astra_v7apex_rtx5050_allgreen/submission_best_v7.emitted_ccx.json",
+  "unresolved_questions": [
+    "Additional savings from D-CHEM-0004 (5+5+5) + D-CHEM-0010 (lambda_eff) before 3/3 WSL certification"
+  ]
+}

@@ -1,0 +1,56 @@
+--- a/front.py
++++ b/front.py
+@@ -112,7 +112,7 @@
+                     tgt_f = [y] + tgt
+                     pos7 = len(c.ops)
+                     d7 = NW.fwd(c, src_f, tgt_f, a)
+-                    def undo_div1_j7(src_f=src_f, tgt_f=tgt_f, a=a, d7=d7, y=y, s6=sig[6], s4=sig[4], rm5=tgt[0], rm4=tgt[1]):
++                    def undo_div1_j7(src_f=src_f, tgt_f=tgt_f, a=a, d7=d7, y=y, s6=sig[6], s4=sig[4], s3=sig[3], rm5=tgt[0], rm4=tgt[1], rm3=tgt[2]):
+                         c.flip(tgt_f)
+                         NW._xor_src(c, src_f[0], tgt_f[0]); NW._xor_lit(c, NW._lit(a), tgt_f[0])
+                         c1 = _compute_s_carry(c, NW, src_f[0], tgt_f[0], NW._lit(a), d7.get(1))
+@@ -127,7 +127,14 @@
+                         # r[-4] restored to ONE ^ s6 ^ s4 ^ a -> zero & free!
+                         c.xor(rm4, ONE, s6, s4, a)
+                         c.free_([rm4])
+-                        NW.game_add(c, src_f[3:], tgt_f[3:], c3, {k-3:m for k,m in d7.items() if k>3}, len(c.free))
++                        NW._xor_src(c, src_f[3], tgt_f[3]); c.cx(c3, tgt_f[3])
++                        c4 = _compute_s_carry(c, NW, src_f[3], tgt_f[3], ("w", c3, 0), d7.get(4))
++                        # r[-3] restored to s3 ^ s4 ^ s5 ^ s6 (invariant from j=6) -> zero & free!
++                        c.xor(rm3, s3, s4, y, s6, a)
++                        c.free_([rm3])
++                        NW.game_add(c, src_f[4:], tgt_f[4:], c4, {k-4:m for k,m in d7.items() if k>4}, len(c.free))
++                        c.reclaim([rm3]); c.xor(rm3, s3, s4, y, s6, a)
++                        _erase_s_carry(c, NW, src_f[3], tgt_f[3], ("w", c3, 0), c4)
+                         c.reclaim([rm4]); c.xor(rm4, ONE, s6, s4, a)
+                         _erase_s_carry(c, NW, src_f[2], tgt_f[2], ("w", c2, 0), c3)
+                         c.ops.append(("HMR", c2, cross))
+@@ -179,13 +186,25 @@
+         elif j == 6:
+             pos6 = len(c.ops)
+             d6 = NW.fwd(c, bits, tgt, cin)
+-            def undo_div1_j6(bits=bits, tgt=tgt, cin=cin, d6=d6, a=a, s5=sig[5], s4=sig[4]):
++            def undo_div1_j6(bits=bits, tgt=tgt, cin=cin, d6=d6, a=a, s5=sig[5], s4=sig[4], s3=sig[3]):
+                 c.flip(tgt)
+                 NW._xor_src(c, bits[0], tgt[0]); NW._xor_lit(c, NW._lit(cin), tgt[0])
+                 c1 = _compute_s_carry(c, NW, bits[0], tgt[0], NW._lit(cin), d6.get(1))
+                 c.xor(tgt[0], ONE, s5, s4, a); c.free_([tgt[0]])
+-                NW.game_add(c, bits[1:], tgt[1:], c1, {k-1:m for k,m in d6.items() if k>1}, len(c.free),
+-                            settle_inner=(cross, cin, s5, s4))
++                NW._xor_src(c, bits[1], tgt[1]); c.cx(c1, tgt[1])
++                c2 = _compute_s_carry(c, NW, bits[1], tgt[1], ("w", c1, 0), d6.get(2))
++                # Settle cross phase from row 7 while c1 and c2 are live (before modifying tgt[2]).
++                s_top = tgt[-1]
++                c.neg(cross)
++                for u, v in ((cin, s5), (cin, s4), (s5, s4)):
++                    c.cz(u, v, cross)
++                for u in (s5, bits[1], bits[2], tgt[2], c1, c2):
++                    c.cz(s_top, u, cross)
++                # r[-2] restored to 1 ^ s3 ^ s4 (invariant from j=5) -> zero & free!
++                c.xor(tgt[1], s3, s4, a); c.free_([tgt[1]])
++                NW.game_add(c, bits[2:], tgt[2:], c2, {k-2:m for k,m in d6.items() if k>2}, len(c.free))
++                c.reclaim([tgt[1]]); c.xor(tgt[1], s3, s4, a)
++                _erase_s_carry(c, NW, bits[1], tgt[1], ("w", c1, 0), c2)
+                 c.reclaim([tgt[0]]); c.xor(tgt[0], ONE, s5, s4, a)
+                 _erase_s_carry(c, NW, bits[0], tgt[0], NW._lit(cin), c1)
+                 c.flip(tgt)

@@ -1,0 +1,60 @@
+{
+  "track": "neon_delta",
+  "source_call": "python -I -B ..\\guard.py check.py",
+  "scope": "Studiu algebric complet + circuit reversibil exact de 889 qubiți (tau_pair) pentru actualizarea de grad doi din jump2.py la toate cele 13 tăieturi impare m=9..33. Demonstrează obstrucția algebrică pentru două forfecări fără ramificare pe Delta!=0, stabilește unicitatea gauge-ului fără scară înaltă (identic cu gauge-ul canonic ag) și verifică circuitul unificat (1,1) U (h=2) cu port p=C/A0 -> C/D0 pe toate 103.078 rândurile din bandă, 4.095 cazuri forțate e0=0 (Delta!=0), 4.095 cazuri forțate Delta=0 și ramuri genuin zero, cu verificare completă a valorilor, inversei, tuturor semnelor HMR, fazei și Q<=889.",
+  "verified": {
+    "sites": 13,
+    "rows_per_site": 103078,
+    "inside_fwd_law": "96*m+2786",
+    "inside_back_law": "96*m+2786",
+    "forward_inside_T": 62426,
+    "return_inside_T": 62426,
+    "both_inside_T": 124852,
+    "prior_max_hmr_both_inside_T": 76856,
+    "delta_vs_max_hmr_both_inside_T": 47996,
+    "linear_extra_vs_max_hmr_both_T": 6552,
+    "const_extra_vs_max_hmr_both_T": 41444,
+    "total_active": 1104725,
+    "total_regular": 1104451,
+    "total_jump2_absorbed_in_gates": 274,
+    "total_delta_zero": 100551,
+    "total_incomplete_cut": 134738,
+    "peak_Q": 889,
+    "sign_lane_pairs": 1964460524,
+    "HMR_both": 19058,
+    "failed_values": 0,
+    "failed_phases": 0,
+    "unclean_scratch": 0,
+    "algebraic_nogo_verified": true,
+    "unique_scale_free_gauge": "ag_canonical (omega = e0^2 if e0!=0 else e1/a0)",
+    "stress_m3_passed": true,
+    "stress_m9_passed": true,
+    "word_chain_pk_matched_all_3_cohorts": true
+  },
+  "projected": {
+    "build": false,
+    "net_saving": null,
+    "full_T": null,
+    "full_Q": null,
+    "new_score": null,
+    "isolated_local_delta_T_vs_max_hmr": 47996,
+    "isolated_local_saving_T_vs_max_hmr": -47996,
+    "verdict": "NEGATIVE_FOR_T_REDUCTION_POSITIVE_FOR_H2_UNIFICATION_AT_Q889",
+    "required_saving_to_break_300B_at_Q889_T": 6619.0653,
+    "unresolved_costs": [
+      "Selectorii coerenți pe intrare [A0!=0][Delta!=0] și ieșire [A0(D,Q)!=0] (neincluzi în inside_T)",
+      "Ramura de rezervă pentru Delta=0 (cu e0!=0 sau e0=e1=0) și tăieturi incomplete (h>=3 / opriri)",
+      "Proiecțiile, conversia fizică reversibilă B<->R și alinierea gradului",
+      "Prefixul 0->9, terminalul, Chien și scorul global integrat al decodorului"
+    ],
+    "condition": "Circuitul tau_pair absoarbe toate salturile h=2 la Q=889 în gauge-ul canonic ag, dar costă mai mult decât două trepte E ordinare (max_hmr) cu +12m/sens pe termenul liniar (minimul informațional pentru a salva B în A la e0=0) plus overhead-ul constant al forfecării de grad 2."
+  },
+  "missing": [
+    "Selectorii coerenți pe intrare [A0!=0][Delta!=0] și ieșire [A0(D,Q)!=0] (neincluzi în inside_T)",
+    "Ramura de rezervă pentru Delta=0 (cu e0!=0 sau e0=e1=0) și tăieturi incomplete (h>=3 / opriri)",
+    "Proiecțiile, conversia fizică reversibilă B<->R și alinierea gradului",
+    "Prefixul 0->9, terminalul, Chien și scorul global integrat al decodorului"
+  ],
+  "build": false,
+  "net_saving": null
+}

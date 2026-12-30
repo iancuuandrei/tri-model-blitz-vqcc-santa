@@ -1,0 +1,60 @@
+{
+  "discovery_id": "D-CHEM-0032",
+  "title": "Constrained high-address interpolation and deferred low monomials on FeMoCo76o113e",
+  "source_run": "chem_v4_council/council_03/c3_compiler_gap_astra",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "An extra high-address column for the singleton at address 1472 is avoidable. The smaller J repackings and staged B0 borrowing might also reduce the score.",
+  "mechanism": "Solve for a linear functional T on the complete banks that respects every known high wire and every residual, including products of the two T-evaluations. Place the high decoder inside this hyperplane. Delay low monomials until the remaining high columns admit a rank drop. Keep a terminal high combination in the quadratic span of the public controls and protected directions.",
+  "component": "angle_compiler",
+  "requires": [
+    "#89 angle words",
+    "J=5 and the matching high-only sign chart",
+    "A=1473",
+    "Apache-2.0 #94 CPU plane and steering kernels"
+  ],
+  "provides": [
+    "replayable exact gate lists",
+    "one-column terminal interpolation",
+    "deferred 3/4/5 low schedule",
+    "bidirectional graph-chart borrowing demonstration"
+  ],
+  "incompatible_with": [
+    "assuming words start clean on the reverse pass",
+    "direct reuse of the J=5 gauge in the exact J=4 or J=3 repackings"
+  ],
+  "relaxes_assumptions": [
+    "independent final high decode",
+    "entire last low group resident together",
+    "extra terminal CCX whenever the original quadratic peeling stalls"
+  ],
+  "resource_delta": {
+    "CCX_pass_vs_89": -14,
+    "CCX_pass_vs_94": -9,
+    "unchanged_Q": 405,
+    "CCX_pass": 3803,
+    "projected_score": 266945642.0317119
+  },
+  "assumptions": [
+    "reachable endpoints at all 1473 valid rows",
+    "logical XOR/CX/CCX gates and ideal HMR outcomes",
+    "projected scores hold #89 normalization fixed"
+  ],
+  "evidence": [
+    "receipt.json",
+    "circuits.jsonl.gz",
+    "REPORT.md"
+  ],
+  "counterexamples": [
+    "The zero-input assumption fails on the reverse B0 endpoint.",
+    "Exact J=4 and J=3 both lose at fixed chemistry despite cheaper registers.",
+    "Reusing a mixed product in the tested three-factor implementation increased CCX."
+  ],
+  "implementation_patch": "check.py implements extension, b1cache, b4cache, b0_tuned, gen38, raw47, masked and stage0. No verifier edits.",
+  "reproduction_command": "python -I -B ..\\guard.py check.py",
+  "unresolved_questions": [
+    "Can a mixed-intermediate solver reduce the number of independent high columns needed by many shared planes?",
+    "Can guarded steering at prefix dimension 68 be amortized over the other leaders?",
+    "Can a bank chart be cleared for much less than two complete shears?"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "discovery_id": "D-CHEM-0026",
+  "title": "Două produse mixte per CCX cu M=32 și selecție locală M=16",
+  "source_run": "council_02/c2_nonsep_compiler_astra/check.py",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Termenii care depind doar de jumătatea superioară sau inferioară a adresei se pot corecta prin CX din bazele ANF deja prezente.",
+  "mechanism": "În GF(2), (a(h)+q(l))(b(h)+p(l)) + a(h)b(h) + p(l)q(l) = a(h)p(l) + b(h)q(l). O singură poartă CCX aplică produsul, iar cele două corecții se absorb în tabele pure. La h=a>>5 și s=a4, se aleg a=θ0, b=θ0+θ1, q=s p. Un CCX selectează două coduri de bancă de 16 independente pentru aceeași direcție de ieșire.",
+  "component": "angle_compiler",
+  "requires": [
+    "J=5 și brot=7, 11 qubiți de adresă",
+    "Baze ANF pentru h și selectorii folosiți pe cei 5 biți inferiori",
+    "Reoptimizarea unghiurilor pentru pragurile de cost mici"
+  ],
+  "provides": [
+    "Compilator local reversibil fără HMR și variantă cu HMR corectat",
+    "Factorizare între perechi de coordonate de ieșire pentru date fixe",
+    "Parametri binari independenți pe bănci de 16, cu frecvențe comune între două bănci în varianta shared"
+  ],
+  "incompatible_with": [
+    "Conservarea exactă a tabelelor originale prin familiile comprimate",
+    "Atribuirea automată a scorului sau acurateței tabelului sursă unei proiecții"
+  ],
+  "relaxes_assumptions": [
+    "Un singur produs încrucișat pentru fiecare CCX",
+    "Decodare simultană a 115 bănci de 16"
+  ],
+  "resource_delta": {
+    "A1473_d20_L16_7": {
+      "mode": "shared",
+      "independent_bits_per_bank16": 20,
+      "parent_extra": 3,
+      "qubits": 94,
+      "unitary_ccx": 116,
+      "hmr_mean": 70,
+      "delta_unitary_vs_149": -33,
+      "exact_words": 364,
+      "total_words": 7365
+    },
+    "A1473_d30_L16_8": {
+      "mode": "local",
+      "qubits": 99,
+      "unitary_ccx": 133,
+      "hmr_mean": 82
+    },
+    "A1462_prefix_d20_L16_7": {
+      "mode": "shared",
+      "qubits": 94,
+      "unitary_ccx": 115,
+      "hmr_mean": 69
+    },
+    "A1840_original_k7": {
+      "qubits": 125,
+      "unitary_ccx": 574,
+      "hmr_mean": 497,
+      "exact_mixed_writes_for_disjoint_output_groups_size_le_2": 420
+    },
+    "A1840_cotrained_family_k7": {
+      "qubits": 109,
+      "L16": 7,
+      "d_unitary": 125,
+      "d_hmr": 186,
+      "either_cost": 247,
+      "projected_15x": 3705,
+      "projected_delta_vs_4875": -1170
+    },
+    "scope": "VERIFIED local pe o tranziție și proiecții binare. PROJECTED numai la 15 loturi. Nicio certificare nouă."
+  },
+  "assumptions": [
+    "L16 este rangul variației pe 16 poziții, definit în REPORT.md. Nu presupune identitatea cu o altă parametrizare L.",
+    "Limitele inferioare folosesc bazele și clasele specificate în raport.",
+    "Pe datele originale limita de 420 se aplică scrierilor independente, în baze complete M=32, pe grupe disjuncte de maximum două coordonate fizice. Nu se extinde automat la circuite arbitrare."
+  ],
+  "evidence": [
+    "receipt.json",
+    "circuits.jsonl.gz",
+    "REPORT.md",
+    "219 circuite, 659254 tranziții cerute plus 659254 cu cuvinte arbitrare, 1644 mutații respinse, Q maxim 125, RSS maxim 56520704 octeți. Simulator local cu faze simbolice."
+  ],
+  "counterexamples": [
+    "Rangul mixt al tabelelor de intrare nu scade la testele de reindexare liniară sau neliniară.",
+    "Reducerea locală de cost pe o proiecție nu atestă eroarea chimică.",
+    "La 1.840, d=186 și L16=7, numai 2.350 din 9.200 de cuvinte rămân identice, cu 3 rânduri integral păstrate."
+  ],
+  "implementation_patch": "Folosiți synthesize și Circuit.build din check.py. Înlocuiți proiecția binară prin parametrii de antrenament. Păstrați x drept lot precedent și aplicați XOR-ul compilat.",
+  "reproduction_command": "python -I -B ..\\guard.py check.py",
+  "unresolved_questions": [
+    "Se păstrează simultan ambele limite de eroare după reantrenare și pe toate cele 15 tranziții?",
+    "Cât costă o factorizare fără restricția pe perechi fixe de ieșiri?"
+  ],
+  "verdict": "GO pentru co-antrenare. NO-GO pentru înlocuirea directă a tabelului.",
+  "parent_scope": "Rezultatul local nu a fost validat printr-o rulare completă de chimie. Datele de intrare sunt cele desemnate ca trecute în mandat."
+}

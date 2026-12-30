@@ -1,0 +1,39 @@
+{
+  "discovery_id": "D-CHEM-0010",
+  "title": "Copy-Weight Rescaling lambda_eff Drop (-0.085) Preserving 2-Body Angles (#88)",
+  "source_run": "Astra #88 (STEPPING STONE)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Scaling each copy's weights by sqrt(1+d_j) and offsets by z_j/sqrt(1+d_j) lowers lambda_eff while preserving h1_prime.",
+  "mechanism": "Exact quadratic optimization in d with kernel (YY^T) o (YY^T) + Newton gap restoration cuts lambda_eff by 0.047-0.085.",
+  "component": "normalization",
+  "requires": [
+    "e2_margin_gt_0.05mHa"
+  ],
+  "provides": [
+    "lambda_eff_drop_0.085"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "lambda_eff_frozen_at_46.935"
+  ],
+  "resource_delta": {
+    "lambda_eff_delta": -0.085,
+    "score_pct": -0.18,
+    "ccx": 0
+  },
+  "assumptions": [
+    "preserves_2body_rows_but_recomputes_1body_rows"
+  ],
+  "evidence": [
+    "42 base: 46.9348->46.8499 (PASS); 37 base: 46.9349->46.8599 (PASS); f10: 46.9291->46.8825 (PASS)"
+  ],
+  "counterexamples": [
+    "Fixed-Gram dual bound proves >0.15 reduction impossible (hard floor 46.7862)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra88_physics_shape_tree_lab/scaled_submission_base_11_127_37.npz",
+  "reproduction_command": "See chem_astra88_physics_shape_tree_lab/PHYSICS_SHAPE_TREE_DOSSIER.md",
+  "unresolved_questions": [
+    "Apply directly on final V8-OMEGA champion before 1-body locking"
+  ]
+}

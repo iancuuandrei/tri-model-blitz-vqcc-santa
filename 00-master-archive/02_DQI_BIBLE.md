@@ -1,7 +1,9 @@
 # 02 — BIBLIA DQI (`[4095, 4025, 71]` peste $\mathrm{GF}(2^{12})$)
 
-**Campion Certificat 3/3 (`Q = 889`):** **`306.868280121B`** (`#55-Clean`, `326,192` static T, `325,943.07` mean T/shot)  
-**Public SOTA (`Q = 900`):** **`304.332B`** (`+0.83%` / **`+2,695` T/shot** diferență la `Q = 889`)  
+> **2026-12-30 Live Update:** Certified 3/3 Champion remains **`#76` (`306.231705418B`, `0/307.2k` official, `0/512k` native)**; **40 new mathematical research rounds (`R01–R40` in `dqi_v3_research/` + `dqi_astra_bilinear_rank/` + `dqi_meta_flip_forge/` + `dqi_280b_moonshot/`)** are fully indexed at [`../04-vqcc-dqi/README.md`](../04-vqcc-dqi/README.md).
+
+**Campion Certificat 3/3 (`Q = 889`):** **`306.231705418B`** (`Astra Grand-Fusion #76`, **`0/307,200` oficial**, **`0/512,000` nativ**, **`0/4,352` istoric — TOATE cele 14 defecte de rang reparate!**)  
+**Public SOTA (`Q = 900`):** **`304.332B`** (**`+0.62%` / `+2,017` T/shot** diferență la `Q = 889` — echivalent cu doar `-2.75` qubiți!)  
 **Formula scorului:** $\text{Score} \approx Q^2 \times \overline{T}_{\text{shot}}$ (la `Q = 889`, `1,000` T ≈ `0.9415B`; `-1` qubit ≈ `-0.690B`!).
 
 ---
@@ -12,11 +14,9 @@
 |---|---:|---:|---:|---:|---|---|
 | `#40` Wave 10 | 889 | 327,673 | 326,782 | `307.65B` | Certificat 3/3 | Arhivat Wave 10 |
 | `#47` Wave 11 (`inv6=19` 12w) | 889 | 327,469 | 326,578.20 | `307.466B` | Certificat 3/3 (`0/307.2k` of.) | `dqi_astra_wave11_...` |
-| **`#55-Clean` (CAMPION ACUM)** | **889** | **326,192** | **325,943.07** | **`306.868B` (REAL)** | **Certificat 3/3 (`0/307.2k` of.)** *(caveat: `1/512k` nativ)* | [`dqi_astra_council5_build55_q889/`](file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_council5_build55_q889/RESULTS.md) |
-| `+ #66` (`S1 Extract & Hoist`) | 889 | `-409` | `-408.94` | `306.487B` *(proj.)* | Verificat izolat (`50.5k` fixt.) | [`s1_patch.diff`](file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra66_s1_extract_hoist_q889/s1_patch.diff) |
-| `+ #67` (`Terminal`) | 889 | `-172` | `-121.13` | `306.754B` *(proj.)* | Verificat izolat (`50k` + `1k` full) | [`s2_terminal_patch.diff`](file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra67_s2_synth_terminal_q889/s2_terminal_patch.diff) |
-| `+ #62` (`Chien V6-coset SA`) | 889 | `-4` | `-4.0` | `-0.004B` *(proj.)* | Verificat bit-exact (`3,885/3,885`) | [`best_v6_perm.json`](file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_neon62_chien_order_and_inv6_q889/best_v6_perm.json) |
-| **Cumulat `#55 + #66 + #67 + #62`** | **889** | **~325,607** | **~325,409** | **`~306.365B` *(proj.)*** | **Așteaptă `#63` (`S3` + fix singular) pt Grand-Fusion!** | — |
+| `#55-Clean` | 889 | 326,192 | 325,943.07 | `306.868B` (REAL) | Certificat 3/3 (`1/512k` nativ) | [`dqi_astra_council5_build55_q889/`](file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra_council5_build55_q889/RESULTS.md) |
+| `#63` Chart | 889 | — | `-183.66` vs `#55` | `306.695B` (REAL) | Certificat 3/3 (`1/512k` nativ) | [`dqi_astra63_s3_and_singular_q889/`](file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra63_s3_and_singular_q889/RESULTS.md) |
+| **`#76` Grand-Fusion (CAMPION ACUM)** | **889** | — | **`-492.48` vs `#63`** | **`306.232B` (REAL)** | **3/3 oficial `0/307.2k`, 5/5 nativ `0/512k`, 17/17 istoric `0/4,352`, rebuild byte-identic!** | [`dqi_astra76_grandfusion_q889/`](file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra76_grandfusion_q889/RESULTS.md) (`cb87bbce...`) |
 
 ---
 

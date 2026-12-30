@@ -1,0 +1,211 @@
+Syed Asad Ali is the original builder of the DQI v12 decoder used here.
+Copyright 2026 Syed Asad Ali. Licensed under Apache-2.0.
+Credits: Syed Asad Ali, working with a team of AI agents (GPT-6 Astra Pro, Gemini 4 Argon, Fable 5.2, Mythos 5.2 and Opus 5.5), with Claude Science supporting the research.
+
+DQI hybrid compiler adaptations, 2026-12-25. Apache License 2.0.
+The archive is distributed by James Barlow in VQCC Quantum Voodoo. The m4
+compiler by Matt Liston and contributors is used via acceleratorer-vqcc.
+The two extracted J_A and J_B kernels are excluded from the hybrid builds.
+See notices/m4.CREDITS.md, section C, and notices/m4.NOTICE for upstream
+credits. The original m4 rank-62 witness credits the GF(8) table of
+D. Bartoli, G. Zini and F. Zullo, arXiv:2201.08242v1, Table 1, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). The m4 authors transformed
+this seed by a subsequent search. Their witness is used unchanged.
+
+Changes in this directory include a coupled two-scalar border kernel over
+GF(4), source-only early half steps, a Google compiler Toom-4 substitution,
+a choice of chart boundaries, compiler instrumentation and a qhdl adapter
+for the existing m4 rewrites. The idea of sharing the correction for two
+scaled additions follows Tony Li's D16 and Jake Damico's pair70 analysis.
+No pair70 row table or decoded assembly is used. Ertugrul Ozer, Areeb Ali,
+Balram Srinivasan's team, Jeff Emerson and team ThemBones are credited
+in the original m4 notices. The compiler tools are copyright Google LLC.
+The qhdl and kickmix-engine projects are copyright James Barlow.
+All included upstream notices are retained under notices/. The official
+Kickmix library and competition verifier are external dependencies.
+
+Grand Fusion compiler modifications, 2026-12-25, licensed under Apache 2.0.
+These include the squared-divisor Hermite return, lifetime-keyed phase
+payments, width-dependent inverse dispatch, gate-stream lowering of locally
+generated inverse kernels, and independent tests. Arena DQI #5 supplied the
+Apache-2.0 GF(4) raw-bit lift and paired-border emitter. The paired emitter
+uses a correction shared across all 17 coefficients. The Arena DQI #2
+relative-trace and absolute-trace projections are used as algebraic
+identities in the domain checks. The GF(64) Boolean certificate
+gf64_layout.json comes from Agniv Banerjee (SomeJoint), pro-q2-897,
+exp/inverse19_joint/layout.json, via acceleratorer-vqcc. This project
+implements its own field adapter and verifies all 64 inputs. See
+notices/p2.NOTICE for upstream attribution and design history. The
+QHDL measurement passes credit Kirill Tymchishin and Md. Hamid Hosen.
+The Apache-2.0 charge/retention pipeline builds on the local Arena
+dqi_astra_google_tools_hybrid source. This code supersedes the earlier
+scalar handoff system and adds shot-level comparisons and width probes.
+No representation of the official verifier or native Kickmix extension
+is distributed in the generator source package.
+
+DQI width and arithmetic study, December 25 2026. Apache License 2.0.
+The combined build includes the 24-bit GF(4) phase method, mask rotation
+and source hooks from the local Arena dqi_astra_313b_to_sub295b study.
+The new 79-gate phase, exact one-parameter mask selector, three-product
+Hermite and terminal maps, diagnostic guard projection and independent
+cache scheduler are changes to the earlier source release.
+The binary-column cache concept credits Shreyansh and Atakan Aldemir.
+The joint trace calculation uses the native public CRT coordinate maps.
+No compiled circuit or precomputed rewrite positions from those public
+submissions are inputs to this build. The optional analysis of the 55-
+and 56-term tensors and the 216-term jet uses numerical text witnesses
+from the local Arena GF(2) rank forge. These witnesses are test data
+external to the source build.
+
+The optional portable count audit uses the Apache-2.0 random stream
+implementation from James Barlow's kickmix-engine 0.6.0. Its license and
+notice are in notices/manwithacat-kickmix-engine.LICENSE and .NOTICE.
+
+Return-pass source modifications, 26 December 2026. Apache License 2.0.
+These changes include a streamed GF(64) quotient phase based on the earlier
+Arena GF(4) paired-product identity, a retained terminal class bit with
+delayed mask repayment, source call attribution, coefficient reconstruction,
+a three-gate trace search, and build and verification drivers. The original
+V2 GF(16) and GF(4) kernels and SAT/flip-graph solver are included. Witness
+orientation choices and the historical GF(64) layout remain attributed to
+the upstream authors identified above. No prior circuit file is a build
+input. The optional portable counter includes kickmix-engine's RNG source
+under its original license and notice.
+
+Grand fusion changes, 26 December 2026. Apache License 2.0.
+The combined level-zero converter and terminal hoist are adapted from
+the Blitz implementation. The earliest terminal contributions use the
+same intermediate as the cubic hoist. The paired border and classical
+compare-and-swap adaptation retain their original attribution. See
+notices/blitz.NOTICE and notices/border.NOTICE. The optional scan variant
+is credited in notices/scan.NOTICE where included. The new drivers,
+accounting, layout and head experiments use Apache License 2.0.
+The independent kmbsim.cpp simulator is included under Apache License 2.0.
+The original Kickmix source is copyright Google LLC. The engine is
+copyright James Barlow. See dependencies for their sources and licenses.
+
+Wave 10 compiler modifications, 26 December 2026. Apache License 2.0.
+The new GF(64) inverse uses a truth-table quotient search over a six-product
+norm chart adapted from the Agniv Banerjee layout credited above. The
+eight mixed gates and the linear lifetime schedule were generated locally.
+The affine tower order follows the Arena Neon XHigh Chien packing study.
+The carry and terminal schedules build on the Arena Neon conversion code
+and the earlier Arena terminal pivot-hold work. The bounded six-point study
+uses the earlier Arena hoist6.py interpolation identities. New contributions
+include the extra carry identity, coupled extraction and terminal schedule,
+measurement repayment, source integration, proof programs and experiments.
+Upstream license notices and dependency sources are retained.
+
+Kernel Forge changes to the Wave 10 controller, December 2026
+The new six-helper reciprocal, compact 19-gate schedule, transformed
+parent place, retained-child retirement, build, accounting and test
+changes are distributed under Apache-2.0. See KERNELS.md.
+This revision also changes the live register schedule of the 17-gate
+inverse, its quadratic phase corrections and the memory use of the KMB
+writer and hashing routines. Original arithmetic and QHDL credits apply.
+
+Wave 11 revisions, 2026-12-26. Distributed under Apache-2.0.
+The new code minimizes repeated view XORs by dynamic programming, retires
+the seven nonterminal flags before division, verifies and retains repeated
+products in the extraction intervals, and adds replay and gate accounting.
+The optional GF(8) example derives an affine witness by exact elimination.
+The historical credits above remain for attribution. No paper table is an
+input to the new search. The decoder uses the inherited m4 rank-62 arithmetic
+witness, not the GF(8) example. External verifiers and their compiled modules
+are not redistributed as part of this archive.
+
+Wave 11 narrow inverse changes, 2026-12-26. Apache License 2.0.
+A new four-product projection of a GF(64) reciprocal, a 12-wire schedule,
+conditional-phase and parent tests, and updates to inversion and ledger code.
+
+Council 5 build 55, 2026-12-27. Distributed under Apache-2.0.
+Changes from the Wave 11 source are listed in CHANGES55.md. They include
+the Council 3 extractor, sequential returns, mask routing, restored-source
+repair, converter leaf, 17-gate phase contraction, conditional ripple,
+dynamic Chien controller, verification harness and regression tests.
+The original copyright, attribution and third-party notices are retained.
+
+Build 63 modifications, 2026-12-27. Distributed under Apache-2.0.
+The new work changes recursive chart transitions, the 14-node interpolation, public factor scheduling, two controlled state transfers,
+the terminal flag handoff, the regression and resource accounting harnesses
+and local build limits. See CHANGES63.md and MODIFIED63.txt. No previous
+circuit is embedded or consumed in building the new circuit.
+
+Build 76 modifications, 2026-12-27. Apache License 2.0.
+The combined extractor extends the #63 Chart source with the #66 dual
+product, retained-child phase payments and four-point hoist. The terminal
+uses #67 quotient witnesses and selector sharing together with the #63
+controlled transfers. The affine coset permutation in best_v6_perm.json
+is from Neon #62. Earlier notices and credits above remain in effect.
+Build 76 adds the norm handoff and compressed phase retirement, changes the
+public schedules, connects the cosets to the dynamic shortener and FFT,
+and updates the stream writer, tests, validation and resource accounting.
+See MODIFIED76.txt and CHANGES76.md. The Google verifier and shared object
+are supplied separately and are never edited.
+ 
+S3, Chien and returns council 01, 2026-12-28. Apache License 2.0.
+The notices above are retained from source76. New work in this directory
+consists of isolated simulations, tests, algebraic arguments and accounting.
+The archive is read-only. Source references in this directory are relative
+to ../source76, its notices and retained license files. The phase and
+interpolation routines in chair/ adapt the coefficient and source timing
+conventions of the named upstream modules without replacing those modules.
+No change is made to the original archive or to any competition verifier.
+
+Free-width architecture study 01, 2026-12-28. Apache License 2.0.
+The notices above are retained from source76 and the prior internal study.
+The new directory contains research code and experiments. In particular
+the local bootstrap and guard are adapted from s3_chien_s2_council_01,
+gate primitives are loaded from its neon_walk/check.py and the word-level
+model is loaded from the original council/chair, without changing either
+file tree. Source76 and all archival evidence remain separate, read-only.
+No new verifier or competition circuit is included.
+
+Free-width architecture study 02, 2026-12-28. Apache License 2.0.
+The experiment guard and replay helper are retained from free_width_arch_01.
+The new code imports read-only GF arithmetic, fixture data and simulator
+modules from that study. The notices above continue to apply.
+
+
+Joint update study 03, 2026-12-28. Apache License 2.0.
+License notices and CPU guard retained from free_width_arch_02. The new
+work imports previous read-only word and gate simulators within the same
+workspace. All scripts and results are for the fixed DQI benchmark.
+
+
+Joint transfer study 04, 2026-12-28. Apache License 2.0.
+CPU guard and the replay helper are adapted from free_width_arch_03.
+Prior internal field and gate libraries are imported read-only.
+
+Joint denominator study 05, 2026-12-28. Apache License 2.0.
+The experiment guard and replay helper are adapted from study 04. Previous internal arithmetic is imported read-only.
+
+Moment access study 06, 2026-12-28. Apache License 2.0.
+The experiment guard and replay helper are adapted from study 05. Previous internal arithmetic is imported read-only.
+Two-degree DQI transfer study, December 29 2026. CPU experiment guard shared with free_width_arch_08. All upstream archives are read-only. Apache License 2.0.
+
+Paired and reversed quotient experiments, 2026-12-29. Apache License 2.0.
+The new isolated programs import the prior internal, read-only gate simulator and field helpers. The two-clock convention is adapted from max_lift and the transpose identity from max_terminal. The CPU guard and replay helpers are adapted from study 08. Archive notices above remain in effect.
+Fixed DQI paired solver study 10, 2026-12-29. Apache License 2.0. Shared guard and replay helper from study 09, upstream inputs read-only.
+Fixed DQI Sylvester study 11, 2026-12-29. Apache License 2.0. Shared guard and replay helper from study 10. Matrix derivation uses the Hankel and paired degree-17 results of study 10.
+Fixed DQI quadratic-place study 12, 2026-12-29. Apache License 2.0. Shared guard and replay helper from study 11. The fixed-place algorithm adapts max_place/check.py of study 11. Numerical fields and simulator are read-only imports.
+The two-half norm and reciprocal are adapted from study 11 max_pair24. The short and narrow sources are read-only imports. The one-bit stop test, shared sign schedules, monic interface and exceptional support constructions are changes in this study.
+Fixed DQI quadratic exception study 15, 2026-12-29. Apache License 2.0. CPU guard, shared simulator, interpolation and field primitives from studies 09 through 14. Adapted from the fixed-geometry role exchange by neon_regular and the deferred signs of study 12.
+
+Right-column study 16, 2026-12-29. Apache License 2.0. CPU guard, replay, and prior notices retained from study 15. The forward-order tape, its reverse and the point-phase experiments adapt the first_column, odd, digit and pivot primitives of studies 01, 12 and 13. The full-field summation uses the unmodified study 10 sampler as a read-only reference. All upstream archives are read-only.
+
+Reversible schedules study 18, 2026-12-29. Apache License 2.0. Based on R15/neon_twostep for non-adjacency, R15/chair for the solver and data, R10/full_path, R11/joint_short and R13/twisted for the connected scan. Retains the shared guard and earlier notices.
+
+Transport study 20, 2026-12-29. Apache License 2.0. R15/neon_transport provided the shared finite-extension evaluation and interpolation schedules. R15/grid, stack, two_words and queue_fold supplied the reference convolution and history operations. R18/tight and linked supplied the outer traversal and the connected scan. This study changes the live register schedule, the shared control tree, the adjoint pair and the integrated solver. Retains the shared guard and upstream notices.
+
+DQI study 23. Apache License 2.0. Direct polynomial update, public rescaling, cofactor reduction and its folded version. Tower, bit-plane simulator, q-coordinate conversion, sample generation and polynomial operations from R01, R11, R12, R13, R14, R16, R17 and R22. Retains the shared guard and notices.
+
+DQI study 24. Apache License 2.0. Terminal involution and unweighted phase test. Imports read-only R23 projection, R22 input maps, R16 right product conventions, R12 and R15 polynomial solver and R20 adjoint and connected scan. R10 supplies the independent sample regeneration. Retains the shared guard and notices.
+
+DQI study 25. Apache License 2.0. Original change of orientation, inverse-point phase, rank-completion repair and general three-clock Bezout solver. Adapted from R10/all_patterns, R10/max_shift, R11/max_weave, R11/local_weave and R24/gauge and coordinates. Uses the R24/max_twisted helpers, earlier immutable DQI data, R20 frame, R23 and R24 word processing, R10 sample oracle and R12 support generator. Retains the shared guard and upstream notices.
+
+DQI study 26. Apache License 2.0. Extends the R25 three-clock solver and scan with carried heads over consecutive leading zeros and a shorter-lived indicator in the diagonal. Reuses R25/three_scan, R25/patterns, R11/max_weave and their imported simulator and fixtures. Retains the shared guard and notices.
+
+DQI study 27. Apache License 2.0. Original residual product, unit-diagonal representation and half-window sweep. Uses q arithmetic from R23/neon_local, R14/max_foldjet chart data, R13/head, R16/right primitives and R25 test support. Combines R26/short_mask, R26/max_diag and R25/three_scan, including the inherited guards, prior notices and the clean-room field tensors attributed in the source files.
+
+DQI study 28. Apache License 2.0. Original bounded prefix counter, first-pivot family, rescaling check, direct two-payload recursion and phase integrations. Includes modified scan routine from R25 chair/opposite.py. Uses R24 neon_compat public padding polynomials and word-level S3 oracle (unmodified, hash checked), R25 three_scan and holdout, R24 max_twisted, R13 first_column, R12 deferred/digit, R11 max_pair24, R01 pivot/chart, R03 astra_gauge and the original s3_chien_s2_council_01/neon_walk gate simulator. Adapts the algebra of the publicly licensed odd degree S3 from source76/stack/fixed_input/runs/20261118T033800Z-dqi-block-source/emit_finish_member.py and emit_fusion.py. See source76/NOTICE for the upstream attributions. No circuit serialization. Independent high-level score estimates are conditional only. Earlier notices and CPU guards retained.

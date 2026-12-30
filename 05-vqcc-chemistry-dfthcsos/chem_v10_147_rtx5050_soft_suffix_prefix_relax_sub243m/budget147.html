@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground);font:13px/1.35 var(--font-sans);font-variant-numeric:tabular-nums}p{margin:0}header{font-weight:620;font-size:14px;letter-spacing:-.01em}section{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px 12px;align-items:center;margin:15px 0 7px}.track{position:relative;height:10px;border-radius:2px;background:var(--secondary)}.bar{width:var(--p);height:100%;border-radius:2px;background:var(--chart-2)}.measured{background:var(--chart-1)}.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted-foreground)}.n{font-weight:600;text-align:right}.note{font-size:12px;color:var(--muted-foreground)}.lower{font-weight:400;color:var(--muted-foreground);font-size:12px}.small{display:none}@media(max-width:460px){section{gap:11px 8px}.wide{display:none}.small{display:inline}.lower{font-size:11px}}
+</style></head>
+<body>
+<header>Angle loader cost <span class="lower">· Toffoli equivalents per pass</span></header>
+<section role="img" aria-label="The verified table costs 3,599 equivalents per pass. To beat 248 million needs at most 3,402 whole CCX, and 243.73 million needs at most 3,290, at the same effective lambda. Bars start at 3,200.">
+<span>Verified #147</span><div class="track"><div class="bar measured" style="--p:99.75%"></div></div><div class="n">3,599</div>
+<span>Below 248M</span><div class="track"><div class="bar" style="--p:50.5%"></div></div><div class="n">3,402 <span class="lower">−197</span></div>
+<span>Below 243.73M</span><div class="track"><div class="bar" style="--p:22.5%"></div></div><div class="n">3,290 <span class="lower">−309</span></div>
+<span></span><div class="axis"><span>3,200</span><span class="wide">3,300</span><span>3,400</span><span class="wide">3,500</span><span>3,600</span></div><span></span>
+</section>
+<p class="note">Whole-gate budgets hold λ<sub>eff</sub> at 46.9238035, walk width at 405 qubits and fixed cost at 6,245. Lower is better.</p>
+</body></html>

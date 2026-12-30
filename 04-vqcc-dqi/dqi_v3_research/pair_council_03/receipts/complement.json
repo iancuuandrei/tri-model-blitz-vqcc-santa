@@ -1,0 +1,425 @@
+{
+  "VERIFIED": {
+    "scope": "Classical S -> low 35 moments and D -> low 35 moments and s,p,R only for the symmetric interface. Other interface takes low 37 and R. Priced circuits end at low 33 residual moments, both pairs and monic R. Further conversion unpriced.",
+    "same_weighted": 102400,
+    "common_directed": 40,
+    "additional_directed": 114,
+    "s_sha256": "8ae42940e86d8ccb72b1c34aafdc44ca86d0157cf5557958cea67eec26a9c8e8",
+    "D_sha256": "646abfa2efacb5e6613199ee77ab709cc6e1bd79c562880a434fc3f590af17ba",
+    "mixed_inputs_sha256": "4505207e0412cd8ddf89d93cb50b74851e56d52d99feaff4a3ca70e129a5ed48",
+    "common_outputs_sha256": "e100d01d797150e9a65d5d29bc074852bba71f5bc1062980ed9a6dffccfa34a9",
+    "expanded_sha256": "b4c767e2f3695f23d00f33db5c62a5004350e5169e012a9677e11c181ccde4a9",
+    "protocols": {
+      "symmetric": {
+        "forward": {
+          "T": 9654,
+          "Q": 876,
+          "ops": {
+            "CX": 735008,
+            "CCX": 9642,
+            "HMR": 371,
+            "Z_IF": 180,
+            "CZ_IF": 6256,
+            "SWAP": 60,
+            "X": 22,
+            "CSWAP": 12
+          },
+          "pieces": [
+            {
+              "T": 1428,
+              "Q": 864,
+              "ops": {
+                "CX": 336140,
+                "CCX": 1428
+              },
+              "stages": [
+                {
+                  "stage": "contract",
+                  "T": 1428,
+                  "CCX": 1428,
+                  "CSWAP": 0,
+                  "HMR": 0,
+                  "CX": 336140,
+                  "peak_Q_so_far": 864
+                }
+              ],
+              "HMR_unpaid": 0,
+              "ledger_sha256": "d03256a727d7fb40b3aae500466e9e1923d6e2aa605811eaf5fe9816b419d8f1"
+            },
+            {
+              "ops": {
+                "CX": 26320,
+                "CCX": 276,
+                "HMR": 83,
+                "Z_IF": 60,
+                "CZ_IF": 1052,
+                "SWAP": 36,
+                "X": 22,
+                "CSWAP": 12
+              },
+              "T": 288,
+              "Q": 876,
+              "stages": [
+                {
+                  "stage": "inverse",
+                  "T": 66,
+                  "HMR": 6
+                },
+                {
+                  "stage": "two roots and amplitudes",
+                  "T": 168,
+                  "HMR": 36
+                },
+                {
+                  "stage": "sort and restore phase",
+                  "T": 45,
+                  "HMR": 11
+                },
+                {
+                  "stage": "release",
+                  "T": 9,
+                  "HMR": 30
+                }
+              ],
+              "HMR_coefficient_errors": 0,
+              "ledger_sha256": "ee12a557a6b3c0ca643fd4cbf6ef309cc7db9872bac7f29300d64596f794b682"
+            },
+            {
+              "T": 7938,
+              "Q": 876,
+              "ops": {
+                "CX": 372548,
+                "CCX": 7938,
+                "HMR": 288,
+                "Z_IF": 120,
+                "CZ_IF": 5204,
+                "SWAP": 24
+              },
+              "stages": [
+                {
+                  "stage": "two monic evaluations and scale",
+                  "T": 5610,
+                  "CCX": 5610,
+                  "CSWAP": 0,
+                  "HMR": 96,
+                  "CX": 192528,
+                  "peak_Q_so_far": 876
+                },
+                {
+                  "stage": "remove two moment strings",
+                  "T": 2328,
+                  "CCX": 2328,
+                  "CSWAP": 0,
+                  "HMR": 192,
+                  "CX": 180020,
+                  "peak_Q_so_far": 876
+                }
+              ],
+              "HMR_unpaid": 0,
+              "ledger_sha256": "0f64bceeb71dd1a23c0520bcd944787c655355743384afafc3a96c7902fefb33"
+            }
+          ]
+        },
+        "reverse": {
+          "T": 9655,
+          "Q": 876,
+          "ops": {
+            "CX": 735007,
+            "CCX": 9643,
+            "HMR": 371,
+            "CZ_IF": 6255,
+            "Z_IF": 181,
+            "SWAP": 60,
+            "CSWAP": 12,
+            "X": 22
+          },
+          "pieces": [
+            {
+              "T": 7938,
+              "Q": 876,
+              "ops": {
+                "CX": 372548,
+                "CCX": 7938,
+                "HMR": 288,
+                "CZ_IF": 5204,
+                "Z_IF": 120,
+                "SWAP": 24
+              },
+              "stages": [
+                {
+                  "stage": "add two moment strings",
+                  "T": 2328,
+                  "CCX": 2328,
+                  "CSWAP": 0,
+                  "HMR": 192,
+                  "CX": 180020,
+                  "peak_Q_so_far": 876
+                },
+                {
+                  "stage": "two monic evaluations and scale",
+                  "T": 5610,
+                  "CCX": 5610,
+                  "CSWAP": 0,
+                  "HMR": 96,
+                  "CX": 192528,
+                  "peak_Q_so_far": 876
+                }
+              ],
+              "HMR_unpaid": 0,
+              "ledger_sha256": "aaf96453115f5b18cfe73a7749cca5934bec936b98833df067a0ed8a350c8acb"
+            },
+            {
+              "ops": {
+                "CX": 26319,
+                "CCX": 277,
+                "HMR": 83,
+                "Z_IF": 61,
+                "CZ_IF": 1051,
+                "CSWAP": 12,
+                "X": 22,
+                "SWAP": 36
+              },
+              "T": 289,
+              "Q": 876,
+              "stages": [
+                {
+                  "stage": "inverse",
+                  "T": 66,
+                  "HMR": 6
+                },
+                {
+                  "stage": "sort and restore phase",
+                  "T": 46,
+                  "HMR": 11
+                },
+                {
+                  "stage": "two roots and amplitudes",
+                  "T": 168,
+                  "HMR": 36
+                },
+                {
+                  "stage": "release",
+                  "T": 9,
+                  "HMR": 30
+                }
+              ],
+              "HMR_coefficient_errors": 0,
+              "ledger_sha256": "64adc2fc44ab6acbd53c922aedab8656534620f4ca98c3439a7731e13d073b44"
+            },
+            {
+              "T": 1428,
+              "Q": 864,
+              "ops": {
+                "CX": 336140,
+                "CCX": 1428
+              },
+              "stages": [
+                {
+                  "stage": "contract",
+                  "T": 1428,
+                  "CCX": 1428,
+                  "CSWAP": 0,
+                  "HMR": 0,
+                  "CX": 336140,
+                  "peak_Q_so_far": 864
+                }
+              ],
+              "HMR_unpaid": 0,
+              "ledger_sha256": "5a16b7eaca9601a5836dee81543bf1b3b21eba1878bb1d4efa41790a57b51c7f"
+            }
+          ]
+        },
+        "HMR_coefficients_weighted": 75980800,
+        "both_T": 19309,
+        "Q": 876,
+        "value_reset_errors": 0,
+        "unpaid_HMR": 0
+      },
+      "cofactor_only": {
+        "forward": {
+          "T": 10841,
+          "Q": 876,
+          "ops": {
+            "CX": 863374,
+            "CCX": 10733,
+            "X": 129,
+            "HMR": 729,
+            "CZ_IF": 9881,
+            "CSWAP": 108,
+            "Z_IF": 564,
+            "SWAP": 144
+          },
+          "pieces": [
+            {
+              "T": 1596,
+              "Q": 864,
+              "ops": {
+                "CX": 382416,
+                "CCX": 1596
+              },
+              "stages": [
+                {
+                  "stage": "contract",
+                  "T": 1596,
+                  "CCX": 1596,
+                  "CSWAP": 0,
+                  "HMR": 0,
+                  "CX": 382416,
+                  "peak_Q_so_far": 864
+                }
+              ],
+              "HMR_unpaid": 0,
+              "ledger_sha256": "fc23782cec3bb04bc302177a89b6c93a40aede1f0571423671fbe6e457fa84c5"
+            },
+            {
+              "T": 1307,
+              "Q": 876,
+              "ops": {
+                "CX": 108410,
+                "X": 129,
+                "CCX": 1199,
+                "HMR": 441,
+                "CZ_IF": 4677,
+                "CSWAP": 108,
+                "Z_IF": 444,
+                "SWAP": 120
+              },
+              "digests": [
+                "36d755b17554785ab44e896e55fbcf955861885cd72841c45f59bfa72785b4f1",
+                "f3b629986b42a65ff76149847e4c5aa68203875c24f411dfa851d3ef427b7745"
+              ]
+            },
+            {
+              "T": 7938,
+              "Q": 876,
+              "ops": {
+                "CX": 372548,
+                "CCX": 7938,
+                "HMR": 288,
+                "Z_IF": 120,
+                "CZ_IF": 5204,
+                "SWAP": 24
+              },
+              "stages": [
+                {
+                  "stage": "two monic evaluations and scale",
+                  "T": 5610,
+                  "CCX": 5610,
+                  "CSWAP": 0,
+                  "HMR": 96,
+                  "CX": 192528,
+                  "peak_Q_so_far": 876
+                },
+                {
+                  "stage": "remove two moment strings",
+                  "T": 2328,
+                  "CCX": 2328,
+                  "CSWAP": 0,
+                  "HMR": 192,
+                  "CX": 180020,
+                  "peak_Q_so_far": 876
+                }
+              ],
+              "HMR_unpaid": 0,
+              "ledger_sha256": "0f64bceeb71dd1a23c0520bcd944787c655355743384afafc3a96c7902fefb33"
+            }
+          ]
+        },
+        "reverse": {
+          "T": 10841,
+          "Q": 876,
+          "ops": {
+            "CX": 863374,
+            "CCX": 10733,
+            "HMR": 729,
+            "CZ_IF": 9881,
+            "Z_IF": 564,
+            "SWAP": 144,
+            "X": 131,
+            "CSWAP": 108
+          },
+          "pieces": [
+            {
+              "T": 7938,
+              "Q": 876,
+              "ops": {
+                "CX": 372548,
+                "CCX": 7938,
+                "HMR": 288,
+                "CZ_IF": 5204,
+                "Z_IF": 120,
+                "SWAP": 24
+              },
+              "stages": [
+                {
+                  "stage": "add two moment strings",
+                  "T": 2328,
+                  "CCX": 2328,
+                  "CSWAP": 0,
+                  "HMR": 192,
+                  "CX": 180020,
+                  "peak_Q_so_far": 876
+                },
+                {
+                  "stage": "two monic evaluations and scale",
+                  "T": 5610,
+                  "CCX": 5610,
+                  "CSWAP": 0,
+                  "HMR": 96,
+                  "CX": 192528,
+                  "peak_Q_so_far": 876
+                }
+              ],
+              "HMR_unpaid": 0,
+              "ledger_sha256": "aaf96453115f5b18cfe73a7749cca5934bec936b98833df067a0ed8a350c8acb"
+            },
+            {
+              "T": 1307,
+              "Q": 876,
+              "ops": {
+                "CX": 108410,
+                "SWAP": 120,
+                "CCX": 1199,
+                "HMR": 441,
+                "Z_IF": 444,
+                "CZ_IF": 4677,
+                "X": 131,
+                "CSWAP": 108
+              },
+              "digests": [
+                "13fe697c6b023c9b3469a09b86a1e0b5c916aeef363390a8eafa71099a63e040",
+                "b80f18d0dafcc9887fc797d32735ead1979600946a3df2eba65448296d8c1522"
+              ]
+            },
+            {
+              "T": 1596,
+              "Q": 864,
+              "ops": {
+                "CX": 382416,
+                "CCX": 1596
+              },
+              "stages": [
+                {
+                  "stage": "contract",
+                  "T": 1596,
+                  "CCX": 1596,
+                  "CSWAP": 0,
+                  "HMR": 0,
+                  "CX": 382416,
+                  "peak_Q_so_far": 864
+                }
+              ],
+              "HMR_unpaid": 0,
+              "ledger_sha256": "22a5c95844b779fba56beea11f70bc64f8ef3a4062c30ff64416adefcd350a27"
+            }
+          ]
+        },
+        "HMR_coefficients_weighted": 149299200,
+        "both_T": 21682,
+        "Q": 876,
+        "value_reset_errors": 0,
+        "unpaid_HMR": 0
+      }
+    }
+  }
+}

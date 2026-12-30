@@ -1,0 +1,88 @@
+{
+  "track": "neon_bridge",
+  "input": "At right boundary: active bit c, a=d3[0:8], b=q3[0:6]=d2[0:6], T=e0[6:8] (embedded in 853 live qubits, 36 clean ancillas at 889 Q). For parent-to-child dual-residual bridge: additionally f1,f2,f3 and the three band-{2m+4,2m+5} offsets (c0[6:8], e0[4:6], e1[2:4]).",
+  "output": "In-place updated 2-word residual Y=e3[0:2] on active branch (identity Y=T off-branch), exact inverse restoring T and all scratch.",
+  "compatible_with": [
+    "free_width_arch_04/four.py (exact pinned direct3.json digests matched across all 6 site x cohort splits)",
+    "free_width_arch_03/chair/retree.py (consistent 85,962 T base and 4,898.054 T room4 budget at 889 Q)",
+    "free_width_arch_03/astra_gauge/check.py & cascade.py (853 live bits + 36 ancillas = 889 Q ExactGateSim convention)"
+  ],
+  "forward_T": {
+    "eta_apply_m18": 342,
+    "eta_apply_m28": 552,
+    "bilinear_bridge_m18": 696,
+    "bilinear_bridge_m28": 906,
+    "dual_bridge_3step_m18": 1026,
+    "dual_bridge_3step_m28": 1026
+  },
+  "return_T": {
+    "eta_apply_m18": 342,
+    "eta_apply_m28": 552,
+    "bilinear_bridge_m18": 696,
+    "bilinear_bridge_m28": 906,
+    "dual_bridge_3step_m18": 1026,
+    "dual_bridge_3step_m28": 1026
+  },
+  "peak_Q": {
+    "eta_apply": 889,
+    "bilinear_bridge": 889,
+    "dual_bridge_3step": 889
+  },
+  "HMR": {
+    "eta_apply_total_lanes": 69268416,
+    "bilinear_bridge_total_lanes": 103902624,
+    "dual_bridge_3step_total_lanes": 148432320,
+    "all_primitives_total_lanes": 321603360
+  },
+  "scope": "Cross-Bezout, dual-residual, and single-bilinear-form attack on both t=3 transfer sites (m=18, m=28) over all 206,156 fixture rows. Proves (1) absolute-index non-closure of carrying a 2-word slice of a second residue natively, (2) +1 extra persistent word (+12 Q -> 901 Q) already fails 300 B even if both t=3 transfers cost 0 T, (3) rank-9 out-of-place vs 10-product in-place gap for [z^6,z^7](a*(H+z^6*T)), (4) optimized right-boundary R1 reduces 90 -> 81 muls/dir (still 6804 T > 4898 T even with free inv/ctrl/cleanup), (5) exact quantification of 29 common muls vs 52 genuinely new muls/dir, and (6) gate-verified 889 Q floors (1788 T for eta_apply, 3204 T for bilinear_bridge, 4104 T standalone / 2724 T fused propagation core for dual_bridge_3step before input/cleanup).",
+  "verified": {
+    "rows_per_site": 103078,
+    "rows_both_sites": 206156,
+    "active_m18": {
+      "weighted": 102293,
+      "historical": 14,
+      "directed": 185
+    },
+    "active_m28": {
+      "weighted": 64708,
+      "historical": 10,
+      "directed": 145
+    },
+    "all_6_direct3_pinned_digests_matched": true,
+    "route_R1_products_each_dir": {
+      "m18": 39,
+      "m28": 42,
+      "sum": 81,
+      "delta_vs_direct3": -9
+    },
+    "route_R2_products_each_dir": {
+      "m18": 42,
+      "m28": 44,
+      "sum": 86,
+      "delta_vs_direct3": -4
+    },
+    "single_bilinear_rank_out_of_place": 9,
+    "single_bilinear_products_in_place": 10,
+    "gate_verified_peak_Q": 889,
+    "zero_value_phase_hmr_scratch_errors": true,
+    "receipt_sha": "94a07815274b91d9585c0cb587ddda5fca6076152cd93c9a9c26f630b170c0c4"
+  },
+  "projected": {
+    "verdict": "SCOPED_NEGATIVE_FOR_SUB300B_AT_889Q_WITH_THREE_VERIFIED_889Q_PRIMITIVES",
+    "room4_889_300_T": 4898.054259,
+    "first_width_failing_300B_at_zero_t3": 896,
+    "route_R1_products_only_B_889": 301.794406,
+    "common_terms_free_plus_eta_overhead_B_889": 300.393487,
+    "dual_3step_fused_plus_c0_io_B_889": 306.177929,
+    "full_8word_dual_shear_961Q_B": 348.414173,
+    "complete_Q": null,
+    "new_score": null
+  },
+  "missing": [
+    "Reversible synthesis and uncomputation of (eta, d0) from (a, b) inside 36 clean ancillas at 889 Q below 3,110 T both directions combined",
+    "Zero-ancilla reversible access/cleanup of the three band-{2m+4,2m+5} dual-residual offsets (c0[6:8], e0[4:6], e1[2:4]) without width increase",
+    "Coherent control-bit generation, long-jump/gap routing, remaining unimplemented long nodes (e.g. [18,28,35]), and terminal Q->N / S3 interface"
+  ],
+  "net_saving": null,
+  "build": false
+}

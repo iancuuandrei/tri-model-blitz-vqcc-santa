@@ -1,0 +1,238 @@
+{
+  "VERIFIED": {
+    "track": "astra_trace",
+    "scope": "7→9 regulat, c furnizat, pe cuvinte. Rezolvarea în algebra cât pe toate intrările. Urma și limita pe blocuri sunt pentru gradul 7 ireductibil.",
+    "checks": {
+      "rows": 103078,
+      "active": 102209,
+      "bypass": 869,
+      "A7_zero": 28,
+      "irreducible": 14631,
+      "cases_with_zero_pivot": 0,
+      "cohort_order": [
+        "weighted",
+        "historical",
+        "directed"
+      ],
+      "columns": [
+        "rows",
+        "active",
+        "A7_zero",
+        "irreducible",
+        "cases_with_zero_pivot"
+      ],
+      "cohorts": [
+        [
+          102400,
+          102168,
+          28,
+          14627,
+          0
+        ],
+        [
+          14,
+          14,
+          0,
+          3,
+          0
+        ],
+        [
+          664,
+          27,
+          0,
+          1,
+          0
+        ]
+      ],
+      "mismatches": 0,
+      "checks": [
+        "delta, X, E",
+        "f8, f9, Q, D",
+        "both reciprocal packets",
+        "reverse using only D,Q,packet",
+        "occupied bypass and suffix",
+        "two conjugate packings on irreducible lanes"
+      ],
+      "sha256": {
+        "input": "e7a21c52137f5e2a2bd2087e1e01e1295b4cff8949234d84bf4896e87cdfeefa",
+        "output": "cae2d3613b8d896f34e530db5b5552b90c6932a11f3df6663737f00f730a8b4b",
+        "control": "9e2edcee470fbc4c1dc82bb1050cdf388a3431d6956737faa035ea74a76a3266",
+        "delta": "a6bf30cb5190b5305a2973a70b26ae16e3b433a3f50ee51648665b6e9b4e1dda",
+        "E": "0271051d8d332e84119c4ae0043554e90b6631521ad30656ce29cda22868e79d",
+        "frob7": "538dcc41de17b0c9e1922c40116eef963613c74f415d4d6b9886fce40e7f9ac1",
+        "irreducible_norm": "2617cfa7aba2f1717695a207ab539c66ef1c4155ab1f788f803f9bbb32c776d4"
+      },
+      "first_irreducible": {
+        "index": 2,
+        "A": [
+          1968,
+          3350,
+          1729,
+          2063,
+          1976,
+          756,
+          4038,
+          2117
+        ],
+        "B": [
+          2664,
+          1143,
+          1497,
+          863,
+          526,
+          3908,
+          2464
+        ],
+        "delta": [
+          850,
+          84,
+          1195,
+          2797
+        ]
+      }
+    },
+    "counted_words": {
+      "feedback_forward": {
+        "M": 32,
+        "I": 2
+      },
+      "feedback_reverse": {
+        "M": 34,
+        "I": 2
+      },
+      "adjoint_delta_each": {
+        "M": 247,
+        "I": 7
+      },
+      "adjoint_to_E_instead": {
+        "M": 244,
+        "I": 7
+      },
+      "adjoint_forward": {
+        "M": 279,
+        "I": 9
+      },
+      "adjoint_reverse": {
+        "M": 281,
+        "I": 9
+      },
+      "trace_public_A_delta_each": {
+        "M": 50,
+        "I": 1
+      }
+    },
+    "rank_witness": {
+      "forward": {
+        "input": 865,
+        "free_inverse_union": 997,
+        "with_cols": 1501,
+        "with_monic": 1585,
+        "with_rhs": 1669,
+        "with_endpoints": 1897,
+        "with_high_and_X": 1993,
+        "lower_M": 75
+      },
+      "reverse": {
+        "input": 865,
+        "free_inverse_union": 997,
+        "with_cols": 1501,
+        "with_monic": 1585,
+        "with_rhs": 1669,
+        "with_endpoints": 1897,
+        "with_high_and_X": 1993,
+        "lower_M": 75
+      },
+      "bezout": {
+        "base": 997,
+        "with_minors": 1333,
+        "lower_M": 28
+      },
+      "samples": 3072,
+      "indices_sha": "961e7c9d0a4ab356408768febb81811d21b472efd84377ac5136582b00056ddb",
+      "signal_sha": "ec1e6f5b9ad4fe29ca9ca65537a569538e5beffe4b8abd58d63b0009974b2667"
+    },
+    "trace_support": {
+      "plucker_identities_checked": 14,
+      "distinct_cubic_monomials": 42,
+      "double_monomials": 7,
+      "possible_cyclic_bands": [
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "cyclic_packings": 18,
+      "adjacent": 12,
+      "separated": 6,
+      "quadratic_lower_M": 10,
+      "single_component_matrix_rank_lower": [
+        6,
+        5
+      ],
+      "projected_last_lower_M": [
+        9,
+        8
+      ],
+      "projected_chain_lower_M": [
+        29,
+        28
+      ],
+      "full_last_lower_M": [
+        12,
+        11
+      ],
+      "norm_lower_M": 7,
+      "four_scales_lower_M": 4,
+      "full_chain_with_normalization_lower_M": [
+        43,
+        42
+      ]
+    },
+    "cost_model": "Field products and scalar inversions only. No row exchanges on unit paths. The 50 M count grants all A-dependent linear maps, including Frobenius.",
+    "rank_scope": "First 3072 active weighted cases without zero pivots. Free all scalar inverse outputs from either program and both packets. Require normalized modulus, multiplication matrix, y^14 mod a and I/O.",
+    "modular_scope": "F_q-linear layers on all of K, two conjugate doublings and a projected bilinear layer. No charges for norm, scale or A-dependent linear maps in the 28-29 lower bounds.",
+    "gate_T": null,
+    "HMR": null,
+    "Q": null,
+    "global_Q": null
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "gate_T": null,
+    "HMR": null,
+    "Q": null,
+    "global_Q": null,
+    "new_score": null,
+    "target_exclusive_T": 6120,
+    "conditional_only": {
+      "T_per_M": 42,
+      "retained_E_rows_T": 3804,
+      "symmetric_projection_cap_M": 27,
+      "E_rows_plus_projected_chain_min_T": [
+        6240,
+        6156
+      ],
+      "E_rows_plus_Bezout_min_T": 6156,
+      "full_matrix_ports_min_T": 6300,
+      "feedback_plus_full_norm_chain_M": [
+        152,
+        150
+      ],
+      "feedback_plus_full_norm_chain_T": [
+        6384,
+        6300
+      ]
+    },
+    "missing": [
+      "Circuit pe biți, lățime, semne HMR și curățare.",
+      "Tariful aplicațiilor liniare dependente de A, al clasificării, controlului și salturilor.",
+      "O proiecție care evită atât sistemul explicit cât și blocurile de conjugate analizate."
+    ]
+  }
+}

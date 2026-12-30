@@ -1,0 +1,381 @@
+{
+  "PROJECTED": {
+    "build": false,
+    "missing": [
+      "Degree drops above two (610 directed rows).",
+      "Upstream tape, scan and whole-circuit qualification."
+    ],
+    "net_saving": null,
+    "new_score": null
+  },
+  "VERIFIED": {
+    "baseline_both_T": 132382,
+    "cohorts": {
+      "directed": {
+        "doubles": 0,
+        "excluded": 610,
+        "linked": 54,
+        "rows": 664,
+        "stops": {
+          "0": 10,
+          "8": 1,
+          "9": 2,
+          "10": 2,
+          "11": 2,
+          "12": 2,
+          "13": 11,
+          "14": 2,
+          "15": 11,
+          "16": 7,
+          "17": 4
+        }
+      },
+      "historical": {
+        "doubles": 0,
+        "excluded": 0,
+        "linked": 14,
+        "rows": 14,
+        "stops": {
+          "0": 1,
+          "1": 6,
+          "2": 5,
+          "3": 2
+        }
+      },
+      "weighted": {
+        "doubles": 356,
+        "excluded": 0,
+        "linked": 102400,
+        "rows": 102400,
+        "stops": {
+          "0": 12322,
+          "1": 34811,
+          "2": 32117,
+          "3": 16502,
+          "4": 5325,
+          "5": 1117,
+          "6": 179,
+          "7": 26,
+          "8": 1
+        }
+      }
+    },
+    "examples": {
+      "column_example": {
+        "B": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "C": [
+          0,
+          1
+        ],
+        "J": [
+          0,
+          1,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          1
+        ],
+        "remainder": [
+          1
+        ],
+        "second_column": [
+          1,
+          1
+        ],
+        "without_links": [
+          1,
+          1,
+          1
+        ]
+      },
+      "interpolation": {
+        "all_points_checked": true,
+        "finite_residue": [
+          0,
+          1
+        ],
+        "m": 2,
+        "polynomial": "X^2",
+        "truncated": [
+          0,
+          0
+        ]
+      }
+    },
+    "histories": {
+      "columns": 20292,
+      "doubles": 83778,
+      "max_doubles": 8,
+      "patterns": 6764,
+      "q_zero_family": 6764,
+      "stops": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "programs": {
+      "fixed": {
+        "controlled_adds_beyond_head_per_traversal": 0,
+        "core_both_T": 131348,
+        "entry": "solve_fixed",
+        "local_matched_delta_both_T": 1034,
+        "peak_Q": 889,
+        "physical": {
+          "HMR_forward": 9611,
+          "HMR_return": 9611,
+          "failed_phases": 0,
+          "failed_values": 0,
+          "forward_T": 65674,
+          "forward_ledger": {
+            "den_head": 11820,
+            "den_tail": 11892,
+            "diagonal": 7356,
+            "in_control": 1678,
+            "out_control": 600,
+            "payload": 27144,
+            "prepare_both": 1716,
+            "reciprocal": 3468
+          },
+          "forward_ops": {
+            "CCX": 65674,
+            "CX": 7195425,
+            "CZ_IF": 209336,
+            "HMR": 9611,
+            "SWAP": 2064,
+            "X": 3444,
+            "Z_IF": 7083
+          },
+          "input_sha": "78db97fed9b73e7ee94737c19a36adaa86d57e3d1fc22e468c267fa9e3a674bc",
+          "output_sha": "2606e41088ad511ddbc7c678c30a741d7bd055ebb8073dac352cb39ba004c50d",
+          "peak_Q": 889,
+          "return_T": 65674,
+          "return_ledger": {
+            "den_head": 11820,
+            "den_tail": 11892,
+            "diagonal": 7356,
+            "in_control": 1678,
+            "out_control": 600,
+            "payload": 27144,
+            "prepare_both": 1716,
+            "reciprocal": 3468
+          },
+          "return_ops": {
+            "CCX": 65674,
+            "CX": 7195425,
+            "CZ_IF": 209336,
+            "HMR": 9611,
+            "SWAP": 2064,
+            "X": 3444,
+            "Z_IF": 7083
+          },
+          "rows": 102468,
+          "sign_lane_pairs": 1969639896,
+          "unclean_scratch": 0
+        },
+        "sign_lane_pairs": 2359692720,
+        "synthetic": {
+          "HMR_forward": 9611,
+          "HMR_return": 9611,
+          "failed_phases": 0,
+          "failed_values": 0,
+          "forward_T": 65674,
+          "forward_ledger": {
+            "den_head": 11820,
+            "den_tail": 11892,
+            "diagonal": 7356,
+            "in_control": 1678,
+            "out_control": 600,
+            "payload": 27144,
+            "prepare_both": 1716,
+            "reciprocal": 3468
+          },
+          "forward_ops": {
+            "CCX": 65674,
+            "CX": 7195425,
+            "CZ_IF": 209336,
+            "HMR": 9611,
+            "SWAP": 2064,
+            "X": 3444,
+            "Z_IF": 7083
+          },
+          "input_sha": "c8887009be59bb3bbfd9d12327abff2e82ff6dbdbd888d9af0bc81617211d9b4",
+          "output_sha": "1b9ecc596a5eca9a68689b6144b7c8eaad3b3288975d6640f1fa1de94f1accf0",
+          "peak_Q": 889,
+          "return_T": 65674,
+          "return_ledger": {
+            "den_head": 11820,
+            "den_tail": 11892,
+            "diagonal": 7356,
+            "in_control": 1678,
+            "out_control": 600,
+            "payload": 27144,
+            "prepare_both": 1716,
+            "reciprocal": 3468
+          },
+          "return_ops": {
+            "CCX": 65674,
+            "CX": 7195425,
+            "CZ_IF": 209336,
+            "HMR": 9611,
+            "SWAP": 2064,
+            "X": 3444,
+            "Z_IF": 7083
+          },
+          "rows": 20292,
+          "sign_lane_pairs": 390052824,
+          "unclean_scratch": 0
+        },
+        "tail_cswaps_per_traversal": 0,
+        "tail_rotations_per_traversal": 0
+      },
+      "shear": {
+        "controlled_adds_beyond_head_per_traversal": 135,
+        "core_both_T": 121736,
+        "entry": "solve_gates",
+        "local_matched_delta_both_T": 10646,
+        "peak_Q": 889,
+        "physical": {
+          "HMR_forward": 7833,
+          "HMR_return": 7833,
+          "failed_phases": 0,
+          "failed_values": 0,
+          "forward_T": 60868,
+          "forward_ledger": {
+            "den_head": 5280,
+            "den_tail": 12144,
+            "diagonal": 5598,
+            "in_control": 1678,
+            "out_control": 3840,
+            "payload": 27144,
+            "prepare_both": 1716,
+            "reciprocal": 3468
+          },
+          "forward_ops": {
+            "CCX": 60868,
+            "CX": 7057051,
+            "CZ_IF": 198894,
+            "HMR": 7833,
+            "SWAP": 2064,
+            "X": 2548,
+            "Z_IF": 6383
+          },
+          "input_sha": "78db97fed9b73e7ee94737c19a36adaa86d57e3d1fc22e468c267fa9e3a674bc",
+          "output_sha": "2606e41088ad511ddbc7c678c30a741d7bd055ebb8073dac352cb39ba004c50d",
+          "peak_Q": 889,
+          "return_T": 60868,
+          "return_ledger": {
+            "den_head": 5280,
+            "den_tail": 12144,
+            "diagonal": 5598,
+            "in_control": 1678,
+            "out_control": 3840,
+            "payload": 27144,
+            "prepare_both": 1716,
+            "reciprocal": 3468
+          },
+          "return_ops": {
+            "CCX": 60868,
+            "CX": 7057051,
+            "CZ_IF": 198894,
+            "HMR": 7833,
+            "SWAP": 2064,
+            "X": 2548,
+            "Z_IF": 6383
+          },
+          "rows": 102468,
+          "sign_lane_pairs": 1605263688,
+          "unclean_scratch": 0
+        },
+        "sign_lane_pairs": 1923158160,
+        "synthetic": {
+          "HMR_forward": 7833,
+          "HMR_return": 7833,
+          "failed_phases": 0,
+          "failed_values": 0,
+          "forward_T": 60868,
+          "forward_ledger": {
+            "den_head": 5280,
+            "den_tail": 12144,
+            "diagonal": 5598,
+            "in_control": 1678,
+            "out_control": 3840,
+            "payload": 27144,
+            "prepare_both": 1716,
+            "reciprocal": 3468
+          },
+          "forward_ops": {
+            "CCX": 60868,
+            "CX": 7057051,
+            "CZ_IF": 198894,
+            "HMR": 7833,
+            "SWAP": 2064,
+            "X": 2548,
+            "Z_IF": 6383
+          },
+          "input_sha": "c8887009be59bb3bbfd9d12327abff2e82ff6dbdbd888d9af0bc81617211d9b4",
+          "output_sha": "1b9ecc596a5eca9a68689b6144b7c8eaad3b3288975d6640f1fa1de94f1accf0",
+          "peak_Q": 889,
+          "return_T": 60868,
+          "return_ledger": {
+            "den_head": 5280,
+            "den_tail": 12144,
+            "diagonal": 5598,
+            "in_control": 1678,
+            "out_control": 3840,
+            "payload": 27144,
+            "prepare_both": 1716,
+            "reciprocal": 3468
+          },
+          "return_ops": {
+            "CCX": 60868,
+            "CX": 7057051,
+            "CZ_IF": 198894,
+            "HMR": 7833,
+            "SWAP": 2064,
+            "X": 2548,
+            "Z_IF": 6383
+          },
+          "rows": 20292,
+          "sign_lane_pairs": 317894472,
+          "unclean_scratch": 0
+        },
+        "tail_cswaps_per_traversal": 0,
+        "tail_rotations_per_traversal": 0
+      }
+    },
+    "retained_flags": 10,
+    "scope": "DQI dual 71-word port only. Fixed schedules with no supplied stop or gap labels.",
+    "sources_sha256": {
+      "chair/all_patterns.py": "af51d0dfe5a66deb57c7ccb9afc4ff41ffeafc496f19ce398b0238e407b15b45",
+      "chair/carry17.py": "2008b7567e4da0bdc869974abdb0b4cfde1a4810562edaa8bcca0f7a9827cd26",
+      "chair/dual_solver17.py": "db5401c2268602428fb2424ba25699a60ac8bf488bbd2c796d5e955d80155ee9",
+      "chair/split17.py": "72ed65e2c5179deed1ae60fbe9ba90242f593e0e01771626daa71eb6f115945e",
+      "max_fuse/check.py": "0d8b680b701e0e0cfb38c8da065e99499a3f73c1a02ceadfedb4522e8df6c7e1",
+      "max_shift/check.py": "1333f36862673ac1a5afbb555b6856cdfc80f7bc32ab110213822124e4ac80c7",
+      "receipts/carry17.json": "5ef671da5ef80bb110133b30690b57860d8d7c18622fcad3b894fa91b2ccd1f5"
+    }
+  }
+}

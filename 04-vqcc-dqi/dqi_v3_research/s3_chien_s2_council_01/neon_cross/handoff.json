@@ -1,0 +1,127 @@
+{
+  "track": "neon_cross",
+  "source_call": "source76/polarized_gf16_kernels.py:fwalk_unified (direct_cross at :1245/:1212, fused0 at :1274..1291) + final_cells_fused0 (jet_macros.joint postpass + r2_early.sequential + top_trace)",
+  "inputs": {
+    "direct_cross": "live=865 (24 free to Q=889); at level i in 0..6 (k=7-i): C_i in chart(n-1, d_i) (2k+2 words), q_i (2 words), Y[0..1] suffixes xi_{i+1..7} (2x2k words) and heads h[0..1] (2x2 words)",
+    "hermite_cells": "live=865 (24 free to Q=889); per cell i in 0..7 in native_place(d_i): s=B_e+theta_i*A_0 (24 q), a=A_0 (24 q), U (24 q), V (24 q), H (12 q); forward cell 0 fused inside fwalk_unified with q_top, H_top"
+  },
+  "outputs": {
+    "direct_cross": "in-place h[r] ^= q_i * sum_{j=i+1..7} M_{i,j}((C_i mod m_j)*xi_j^{(r)}) mod m_i (after tail_scalar scaling), both rows r in {0,1}, both directions; all 24 temp qubits uncomputed via HMR + 0-T phase_product",
+    "hermite_cells": "forward: U <- s*u0, V <- s*v0 + a*u0, H ^= top_trace(a, v0); reverse: restores (u0, v0, H) and repays forward jet masks; all 24 scratch qubits clean at exit (live=865)"
+  },
+  "baseline_T": {
+    "scope_static_T": 22125,
+    "scope_expected_charged_T": 22124.5,
+    "direct_cross_static_T": 13200,
+    "direct_cross_charged_T": 13200.0,
+    "hermite_cells_static_T": 8925,
+    "hermite_cells_expected_charged_T": 8924.5,
+    "breakdown": {
+      "direct_cross_held_pencil_k3_7": 9240,
+      "direct_cross_gf24_direct_k1_2": 1188,
+      "direct_cross_q_times_temp": 2772,
+      "hermite_fwd_fused0": 366,
+      "hermite_fwd_cells1_7_jet": 2079,
+      "hermite_ret_cells0_7_sequential": 5808,
+      "hermite_ret_cells0_7_top_trace": 672
+    },
+    "certified_76_whole_circuit_charged_T": 325266.92369466147,
+    "certified_76_whole_circuit_static_T": 325796,
+    "certified_76_S3_static_T": 88959,
+    "certified_76_S3_charged_T": 88926.76374348958
+  },
+  "candidate_T": {
+    "verdict": "DECISIVE_EXCLUSION",
+    "build_eligible": false,
+    "best_tested_replacement_name": "s2_shared_reverse_hermite_cell (L_i(t)^2 = s_i^2 shared N^{-1} + Frobenius N^{-2} + phase_inverse12)",
+    "scope_static_T": 22229,
+    "scope_expected_charged_T": 22228.947266,
+    "direct_cross_static_T": 13200,
+    "hermite_cells_static_T": 9029,
+    "hermite_cells_expected_charged_T": 9028.947266,
+    "per_reverse_cell_static_T": 823,
+    "per_reverse_cell_observed_charged_T": 822.993145,
+    "other_evaluated_candidates": {
+      "inv_first_stream_reverse_cell_static_T_per_cell": 873,
+      "chair_S3_2word_streamed_J_min_T_both_dirs": 9660,
+      "chair_S3_local_Wj_min_T_both_dirs": 13202,
+      "fwd_even_odd_hermite_GF16_T_per_cell": 333,
+      "fwd_even_odd_hermite_GF64_T_per_cell": 324
+    }
+  },
+  "net_saved_T": {
+    "static_T": -104,
+    "expected_charged_T": -104.447266,
+    "replacement_saving_ge_500_T_found": false,
+    "note": "Decisive negative result: best fully verified candidate (s2_shared reverse Hermite cell) saves 86 T/cell on norm/division (429->343 T) but adds 99 T/cell for a 4th GF(2^24) product (297->396 T), netting +13 T/cell (+104 T static, +104.447 T expected charged across 8 cells)."
+  },
+  "peak_Q": 889,
+  "coverage": {
+    "status": "VERIFIED (bit-plane gate simulation + algebraic obstructions); CERTIFIED (#76 archived baseline only)",
+    "wk2_local_samples": 102400,
+    "wk2_seed": "0x76D310",
+    "wk2_s3_regular": 102400,
+    "wk2_s3_singular": 0,
+    "scalar_diagnose63_matches": 16,
+    "lvl0_cross_hermite_identity_checks": 716800,
+    "lvl0_cross_hermite_identity_errors": 0,
+    "direct_cross_bitplane_levels_tested": 7,
+    "direct_cross_bitplane_shots_per_level": 102400,
+    "direct_cross_value_errors": 0,
+    "hermite_incumbent_wk2_shots": 102400,
+    "hermite_s2_shared_wk2_shots": 102400,
+    "hermite_directed_edge_cases": 64,
+    "primitive_exhaustive_tests": {
+      "narrow19_GF64_inputs": 64,
+      "inv12_deferred_GF4096_inputs": 4096
+    },
+    "scalar_weight_pairs_verified": "28/28",
+    "historical_witness_syndromes_tested": null
+  },
+  "HMR": {
+    "direct_cross_76_hmr_phase_errors": 0,
+    "direct_cross_76_neg_control_flips": "50248/102400",
+    "hermite_incumbent_76_hmr_bits_per_shot": 244,
+    "hermite_incumbent_76_hmr_phase_errors": 0,
+    "hermite_incumbent_76_neg_control_flips": "488/1024",
+    "hermite_s2_shared_hmr_bits_per_shot": 221,
+    "hermite_s2_shared_hmr_phase_errors": 0,
+    "hermite_s2_shared_neg_control_flips": "503/1024",
+    "all_ancillas_cleaned_to_zero": true
+  },
+  "assumptions": [
+    "Exact #76 S3 live-qubit environment (865 live at entry/exit, strictly 24 free qubits to Q_max=889).",
+    "Regular-path S3 contract inherited from #76 (nonzero local denominators s_i != 0, B_i mod m_i != 0, C_i mod m_i != 0).",
+    "Guarded phase_inverse_six (4 static T, 6 helpers) and phase_inverse_twelve_polynomial (27 static T, 12 helpers) verified for exact phase and helper bounds against #76 vendor/dqi_source.zip primitives.",
+    "Algebraic lower bounds apply within their stated models: bilinear rank over GF(2^12)/GF(64)/GF(16), polarized GF(4)/GF(16) conservation law (THEOREM_POLARIZED_GF16_R5.md), and sequential 24-qubit-scratch scheduling."
+  ],
+  "missing": [
+    "Raw syndromes for the 12 historical singular witness digests in source76/cases63.json (5) and source76/additional76.json (7) are absent from source76 (metadata and SHA-256 digests only).",
+    "Gate-level compilation of phase_inverse_six (4 T) and phase_inverse12 (27 T) inside Kickmix (kickmix is unavailable in this environment; exact phase LUT + helper-width checks used in BitPlaneSim, while narrow19, inv12_deferred, GF64, GF4096, GF24, direct_cross, jet_macros.joint, sequential, and s2_shared execute every individual CCX/CX/CZ/HMR gate).",
+    "No general GF(2) multiplicative complexity lower bound beyond Griesmer/polarized/subfield models rules out a non-bilinear cross-level circuit if Q were relaxed above 889 (e.g. Q >= 913 or 961)."
+  ],
+  "files": [
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/s3_chien_s2_council_01/neon_cross/REPORT.md",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/s3_chien_s2_council_01/neon_cross/handoff.json",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/s3_chien_s2_council_01/neon_cross/check.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/s3_chien_s2_council_01/neon_cross/receipt.json"
+  ],
+  "sources": [
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra76_grandfusion_q889/RESULTS.json",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra76_grandfusion_q889/evidence.zip",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/polarized_gf16_kernels.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/jet_macros.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/r2_early.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/stack/code/npclose.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/fused_cell.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/return_pass.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/THEOREM_POLARIZED_GF16_R5.md",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/stack/fixed_input/runs/20261118T032100Z-dqi-outer-splice/held_pencil.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/stack/fixed_input/runs/20261118T032100Z-dqi-outer-splice/held_phase_splice.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/narrow19.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/source76/kernel19.py",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/council/chair/S3.md",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/audit/budget.json",
+    "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/audit/levels.csv"
+  ]
+}

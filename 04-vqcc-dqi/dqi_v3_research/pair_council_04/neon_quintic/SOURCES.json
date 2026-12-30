@@ -1,0 +1,114 @@
+{
+  "sources": [
+    {
+      "id": "BeelenWrisberg2025",
+      "authors": "Peter Beelen, Emil Astrup Wrisberg",
+      "title": "Using Tschirnhaus transformations to find roots in quintic polynomials over F_{2^m}",
+      "venue": "Polynesian Journal of Mathematics, Vol. 2, Issue 2, pp. 1-16",
+      "year": 2025,
+      "doi": "10.69763/polyjmath.2.2",
+      "url": "https://polyjmath.org/volumes/v2i2/v2i2_beelen_wrisberg.pdf",
+      "consultation_depth": "abstract_and_search_summary",
+      "relevance": "Tschirnhaus reduction of completely split quintics over F_{2^m} to Bring-Jerrard normal form x^5+x+f (or x^5+f) with precomputed lookup table (~2^m/60 entries; exact 68 values in 9 Frobenius orbits over GF(4096) verified exhaustively in check.py, plus our original char-2 Hyperbolic Quadric & Cubic Collapse Theorem K_0 K_3 + K_1 K_2 = 0)."
+    },
+    {
+      "id": "Bluher2004",
+      "authors": "Antonia W. Bluher",
+      "title": "On x^{q+1} + ax + b",
+      "venue": "Finite Fields and Their Applications, Vol. 10, Issue 3, pp. 285-305",
+      "year": 2004,
+      "doi": "10.1016/j.ffa.2003.08.004",
+      "url": "https://doi.org/10.1016/j.ffa.2003.08.004",
+      "sections_checked": "Theorem 5.6 (via search summary)",
+      "consultation_depth": "search_summary",
+      "relevance": "Root count distribution {0, 1, 2, q+1} for x^{q+1}+ax+b over F_{q^k}; for q=4 over GF(4096)=F_{4^6}, y^5+y+f has exclusively 0, 1, 2, or 5 roots with exact verified counts (1638, 1024, 1366, 68)."
+    },
+    {
+      "id": "BerlekampRumseySolomon1967",
+      "authors": "Elwyn R. Berlekamp, Howard Rumsey, Gustave Solomon",
+      "title": "On the solution of algebraic equations over finite fields",
+      "venue": "Information and Control, Vol. 10, Issue 6, pp. 553-564",
+      "year": 1967,
+      "doi": "10.1016/S0019-9958(67)91016-9",
+      "url": "https://doi.org/10.1016/S0019-9958(67)91016-9",
+      "consultation_depth": "search_summary",
+      "relevance": "Foundational affine-polynomial (L(x)+c) and trace-based algebraic root-finding for error-locator polynomials over GF(2^m)."
+    },
+    {
+      "id": "ChienCunninghamOldham1969",
+      "authors": "Robert T. Chien, B. D. Cunningham, I. B. Oldham",
+      "title": "Hybrid methods for finding roots of a polynomial—with application to BCH decoding",
+      "venue": "IEEE Transactions on Information Theory, Vol. IT-15, Issue 2, pp. 329-335",
+      "year": 1969,
+      "doi": "10.1109/TIT.1969.1054283",
+      "url": "https://doi.org/10.1109/TIT.1969.1054283",
+      "consultation_depth": "search_summary",
+      "relevance": "Hybrid algebraic reduction + small-domain search methods for low-degree (degree <= 5) error-locator polynomials in characteristic 2, motivating our GF(64) folding + 64-pt scan + Ferrari deflation architecture."
+    },
+    {
+      "id": "LeonardWilliams1972",
+      "authors": "Philip A. Leonard, Kenneth S. Williams",
+      "title": "Quartics over GF(2^n)",
+      "venue": "Proceedings of the American Mathematical Society, Vol. 36, No. 2, pp. 347-350",
+      "year": 1972,
+      "doi": "10.2307/2039157",
+      "url": "https://doi.org/10.2307/2039157",
+      "consultation_depth": "search_summary",
+      "relevance": "Characteristic-2 quartic factorization and resolvent cubic classification, unified here into our branch-free Ferrari quartic solver handling both a_3 != 0 and affine quartic a_3 = 0 uniformly."
+    },
+    {
+      "id": "Williams1975",
+      "authors": "Kenneth S. Williams",
+      "title": "Note on cubics over GF(2^n) and GF(3^n)",
+      "venue": "Journal of Number Theory, Vol. 7, No. 4, pp. 361-365",
+      "year": 1975,
+      "doi": "10.1016/0022-314X(75)90013-0",
+      "url": "https://doi.org/10.1016/0022-314X(75)90013-0",
+      "consultation_depth": "search_summary",
+      "relevance": "Characteristic-2 cubic splitting criteria and Cardano-type quadratic resolvent (u^3)^2 + q(u^3) + p^3 = 0 over even-degree binary fields containing F_4, used in both Stage C (Ferrari resolvent) and Stage E (asymmetric t_* uncomputation)."
+    },
+    {
+      "id": "Niederreiter1993",
+      "authors": "Harald Niederreiter",
+      "title": "Factorization of polynomials and some linear-algebra problems over finite fields",
+      "venue": "Linear Algebra and its Applications, Vol. 192, pp. 301-328",
+      "year": 1993,
+      "doi": "10.1016/0024-3795(93)90247-L",
+      "url": "https://doi.org/10.1016/0024-3795(93)90247-L",
+      "consultation_depth": "search_summary",
+      "relevance": "Characteristic-p differential equation f^p(h/f)^{(p-1)} + h^p = 0 (reducing in char 2 to (f*h)' = h^2); shown here to collapse for a depressed quintic directly into the degree-16 affine multiple A*(t) = L*(t) + b."
+    },
+    {
+      "id": "Zinoviev1996",
+      "authors": "Victor A. Zinoviev",
+      "title": "On the solution of equations of degree <= 10 over finite fields GF(2^q)",
+      "venue": "INRIA Rapport de Recherche RR-2829",
+      "year": 1996,
+      "url": "https://inria.hal.science/inria-00073862",
+      "consultation_depth": "search_summary",
+      "relevance": "Explicit trace-based and affine-multiple solvers for low-degree (including degree 4 and degree 5) equations over GF(2^q); we prove the exact 144-bit width obstruction of direct binary linear-system solvers inside 111 clean ancillas at Q = 876."
+    },
+    {
+      "id": "FedorenkoTrifonov2002",
+      "authors": "Sergei V. Fedorenko, Peter V. Trifonov",
+      "title": "Finding roots of polynomials over finite fields",
+      "venue": "IEEE Transactions on Communications, Vol. 50, No. 11, pp. 1709-1711",
+      "year": 2002,
+      "doi": "10.1109/TCOMM.2002.805271",
+      "url": "https://arxiv.org/abs/cs/0606035",
+      "consultation_depth": "search_summary",
+      "relevance": "Affine polynomial decomposition (L(y)+beta) and structured affine-space evaluation for low-degree error-locator root finding over GF(2^m)."
+    },
+    {
+      "id": "Bennett1989",
+      "authors": "Charles H. Bennett",
+      "title": "Time/Space Trade-Offs for Reversible Computation",
+      "venue": "SIAM Journal on Computing, Vol. 18, No. 4, pp. 766-776",
+      "year": 1989,
+      "doi": "10.1137/0218053",
+      "url": "https://doi.org/10.1137/0218053",
+      "consultation_depth": "search_summary",
+      "relevance": "Reversible pebble game framework underlying our 2-pebble 3-step GF(64) folding schedule within strictly <= 111 clean ancillas (Q <= 876, 0 dirty wires)."
+    }
+  ]
+}

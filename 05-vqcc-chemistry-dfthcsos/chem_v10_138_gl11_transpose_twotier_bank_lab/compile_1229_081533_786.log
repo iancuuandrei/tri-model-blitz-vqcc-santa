@@ -1,0 +1,34 @@
+built 1406 grid1 0 20 5 15 240.5 305061 48918528
+verified 1406 grid1 0 240.4988497955192 128 54001664 3.6038339138031006
+built 1406 grid1 1 26 5 15 268.0 330040 54001664
+verified 1406 grid1 1 268.0 128 54001664 3.746516227722168
+built 1406 grid1 2 32 5 15 270.0 353269 54001664
+verified 1406 grid1 2 270.0 128 54001664 3.902506113052368
+built 1406 grid1 3 45 5 15 278.5 390173 54001664
+verified 1406 grid1 3 278.498788673542 128 54001664 4.20844292640686
+built 1406 grid1 4 64 5 15 594.5 630514 54001664
+verified 1406 grid1 4 594.497721817212 128 54001664 10.408531665802002
+built 1406 grid1 5 20 30 12 358.5 606243 54001664
+verified 1406 grid1 5 358.49888313477953 128 54001664 6.5007851123809814
+built 1406 grid1 6 26 30 12 359.5 607859 54001664
+verified 1406 grid1 6 359.50198924253203 128 54001664 6.507594108581543
+built 1406 grid1 7 32 30 12 359.5 606906 54001664
+verified 1406 grid1 7 359.4966549608819 128 54001664 6.499255657196045
+built 1406 grid1 8 45 30 12 358.5 604537 54001664
+verified 1406 grid1 8 358.50005000889047 128 54001664 6.392580032348633
+built 1406 grid1 9 64 30 12 358.5 605635 54001664
+verified 1406 grid1 9 358.49884423897583 128 54001664 6.518341302871704
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_138_gl11_transpose_twotier_bank_lab\circuits138.py", line 116, in <module>
+    run_family(a,name,settings)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_138_gl11_transpose_twotier_bank_lab\circuits138.py", line 79, in run_family
+    raw,info=compile_loader(x,y,masks[j],m,L,138+j)
+             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_138_gl11_transpose_twotier_bank_lab\twotier_compiler.py", line 123, in compile_loader
+    v,hi,P,low=contract(delta,stiff,m,L)
+               ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_138_gl11_transpose_twotier_bank_lab\twotier_compiler.py", line 37, in contract
+    assert not coef[soft][:,ORDER[L:]].any()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

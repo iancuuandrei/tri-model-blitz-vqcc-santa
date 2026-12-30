@@ -1,0 +1,97 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0",
+  "track": "astra_split",
+  "input": "Root r=35. A=N ascending, P=D without monic term ascending, 840 bits, 36 zero wires including a 6-bit z. D=X^(35-k) prod_real(X+x). N/D=sum_real g_x/(X+x).",
+  "output": "A=[U | V], P=[L | R] with monic terms implicit, each block ascending. z=K=deg R (6 bits). 30 clean wires. Inverse restores both input arrays and all 36 zero wires.",
+  "identity": "q=X+x. Transfer the largest remaining MSB-1 x from P=qC to S'=qS. C=qE+c, S=qG+d, A=qF+b. Then g=b/c, U=F+gE, B'=q(B+gG)+g*d. Directly split J=q^2 E+q*c+e using q^2=X^2+x^2. The same shared e wire is zero on a transfer and restored for arbitrary inactive e. Output D=LR, N=UR+VL.",
+  "needs": [
+    "Only the root pair (N,D), no degree, label, inverse or selector oracle.",
+    "For global integration H and inverse, non-public parent sizes, later cuts, frontier translation, packing and objective phase remain separate."
+  ],
+  "provides": [
+    "In-place reversible root split on bit 11 and inverse. Full coherent selector, degree control, masked transfer, normalizations, orientation and cleanup included.",
+    "198 T per controlled scaling using 18 clean wires plus one conditionally zero word restored on all valid inputs.",
+    "35 transfers, arithmetic alone 208092 T in each direction. This construction already exceeds the full budget."
+  ],
+  "T_forward": 2807857,
+  "T_inverse": 2807857,
+  "peak_Q": 876,
+  "assumptions": [
+    "Public total degree 35, child degrees quantum, numeric MSB, GF(4096) modulus 0x1053, input promise in BRIEF.md.",
+    "Only local bit-plane gate simulation. No certification, complete-tree or competitive-score claim. CCX and CSWAP cost 1, Clifford and classical measurement controls free."
+  ],
+  "files": [
+    "REPORT.md",
+    "split.py",
+    "check.py",
+    "receipt.json",
+    "handoff.json"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../../pair_council_05/chair/TREE.md",
+    "../../pair_council_05/chair/PROJECTOR.md",
+    "../../pair_council_05/chair/tree.cpp",
+    "../../pair_council_05/synthesis/SYNTHESIS_1.md",
+    "../../pair_council_05/RESULTS.md",
+    "../../pair_council_05/astra_selector/check.py",
+    "../../pair_council_03/chair/dual.py",
+    "../../pair_council_02/chair/boolean.py",
+    "../../pair_council_02/chair/retain.py",
+    "../../pair_council_02/chair/check.py",
+    "../../clean_sheet_290/receipts/shear.json"
+  ],
+  "evidence": {
+    "status": "VERIFIED local",
+    "scope": "complete MSB split and inverse on the same registers",
+    "lanes": 102626,
+    "cohorts": {
+      "w_k_squared": 102400,
+      "common_directed": 40,
+      "additional_directed": 114,
+      "boundary": 72
+    },
+    "all_right_degrees": "0..35",
+    "errors": 0,
+    "unpaid_HMR": 0,
+    "weighted_HMR_coefficients_both_directions": 502991052800,
+    "CCX_per_direction": 2798065,
+    "CSWAP_per_direction": 9792,
+    "HMR_per_direction": 2456011,
+    "breakdown_per_direction": {
+      "arithmetic": {
+        "T": 208092,
+        "CCX": 205644,
+        "CSWAP": 2448,
+        "HMR": 3276
+      },
+      "left": {
+        "T": 1254173,
+        "CCX": 1254173,
+        "CSWAP": 0,
+        "HMR": 1184385
+      },
+      "right": {
+        "T": 1337908,
+        "CCX": 1337908,
+        "CSWAP": 0,
+        "HMR": 1268078
+      },
+      "route": {
+        "T": 7684,
+        "CCX": 340,
+        "CSWAP": 7344,
+        "HMR": 272
+      }
+    },
+    "T_both_directions": 5615714,
+    "peak_RSS_bytes": 142258176,
+    "guard_time_s": 240.459,
+    "receipt_sha256": "b8819f0ea676f1fb149ce3124ced19cf6acff1546f85b9341efa179d3e7e76de",
+    "common_102440_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "reproduction": "python -I -B ..\\guard.py check.py (environment prefix from ../BRIEF.md)"
+  },
+  "T_complete_tree": null,
+  "Q_complete_tree": null,
+  "competition_score": null
+}

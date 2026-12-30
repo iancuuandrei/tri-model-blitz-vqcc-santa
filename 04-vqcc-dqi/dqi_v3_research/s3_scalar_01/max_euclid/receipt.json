@@ -1,0 +1,370 @@
+{
+  "PROJECTED": {
+    "build": false,
+    "decision": "reject fixed-basis Horner for #76",
+    "full_S3_Q": null,
+    "full_S3_T": null,
+    "net_saving": null,
+    "open": [
+      "full Euclidean descent and restoration at gate level",
+      "singular gcd",
+      "upstream failures",
+      "optimizer outside the stated cost model"
+    ],
+    "regular_barrier": {
+      "T_both_floor": 98532,
+      "T_both_if_69_products_per_direction_removed": 92736,
+      "T_both_without_outer": 94248,
+      "excludes": [
+        "cross-pivot fusion",
+        "changing bases between Horner columns",
+        "arbitrary bit-level circuits",
+        "restricted physical subsets of the generic field domain"
+      ],
+      "horner_per_direction": 578,
+      "model": "fixed basis, one Horner column at a time, direct low-tail updates per Euclidean pivot, 42 T scalar products",
+      "omitted": [
+        "all inversions",
+        "all head scalings",
+        "pivot detection",
+        "routing",
+        "tape normalization",
+        "ancilla and sign payments"
+      ],
+      "outer_per_direction": 51,
+      "products_per_Horner_column": [
+        1,
+        1,
+        3,
+        3,
+        5,
+        5,
+        7,
+        7,
+        9,
+        9,
+        11,
+        11,
+        13,
+        13,
+        15,
+        15,
+        17,
+        17,
+        19,
+        19,
+        21,
+        21,
+        23,
+        23,
+        25,
+        25,
+        27,
+        27,
+        29,
+        29,
+        31,
+        31,
+        33,
+        33
+      ],
+      "tails_per_direction": 544,
+      "total_products_per_direction": 1173
+    },
+    "screening_T": 86900,
+    "target_T": 82307.69
+  },
+  "VERIFIED": {
+    "accepted_real_rows": 103004,
+    "benchmark": "Google VQCC DQI RS [4095,4025,71]",
+    "bridge_sha256": "1da17fea3f883c931b350dc7baa51e824d7962c390c0bcd677d5c1576d23f05d",
+    "cohorts": {
+      "directed": {
+        "accepted": 590,
+        "all_gaps": {
+          "1": 6796,
+          "11": 130,
+          "13": 66,
+          "3": 165,
+          "5": 5,
+          "7": 57,
+          "9": 3
+        },
+        "compressed_le16_sha256": "716254a645be3ef0f97254483a96b9ced56aa9ce4fadc48d5a3d640ebf7dd224",
+        "denominator_and_numerator_restore_errors": 0,
+        "derivative_remainder_errors": 0,
+        "gcd_degree": {
+          "0": 590
+        },
+        "in_place_scan_cut_and_repacking_errors": 0,
+        "max_gap_per_row": {
+          "1": 270,
+          "11": 130,
+          "13": 66,
+          "3": 59,
+          "5": 5,
+          "7": 57,
+          "9": 3
+        },
+        "moments_le16_sha256": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+        "output_K_le16_sha256": "32ba54fc2180b16966f0f350bcfa0ad9a34e0f3229012d42ac3569c17aa34042",
+        "output_and_inverse_gate_errors": 0,
+        "output_gates": {
+          "T_both": 139304,
+          "forward": {
+            "T": 69652,
+            "marker_T": 21568,
+            "products": 578,
+            "swap_T": 23808
+          },
+          "reverse": {
+            "T": 69652,
+            "marker_T": 21568,
+            "products": 578,
+            "swap_T": 23808
+          }
+        },
+        "replay_diagnostics": {
+          "C_fl": 317,
+          "even_low_weight_passed": 80,
+          "h_fl": 227,
+          "s_fl": 227,
+          "tail_swaps": 795,
+          "zero_second_interior": 276
+        },
+        "rows": 664,
+        "rows_with_gap_above_1": 320,
+        "rows_with_gap_above_2": 320,
+        "start": 102414,
+        "synthesis_identity_errors": 0,
+        "upstream_failures": {
+          "s1_slot0_Y0_zero": 2,
+          "s1_slot11_zero_pivot": 12,
+          "s1_slot13_zero_pivot": 14,
+          "s1_slot15_zero_pivot": 16,
+          "s1_slot1_zero_pivot": 2,
+          "s1_slot3_zero_pivot": 4,
+          "s1_slot5_zero_pivot": 6,
+          "s1_slot7_zero_pivot": 8,
+          "s1_slot9_zero_pivot": 10
+        }
+      },
+      "historical": {
+        "accepted": 14,
+        "all_gaps": {
+          "1": 238
+        },
+        "compressed_le16_sha256": "a3da2baa6dbdcc398922bdcd5dd1e1586c8a8def00bd56d3bd85ec2b26c968f5",
+        "denominator_and_numerator_restore_errors": 0,
+        "derivative_remainder_errors": 0,
+        "gcd_degree": {
+          "0": 14
+        },
+        "in_place_scan_cut_and_repacking_errors": 0,
+        "max_gap_per_row": {
+          "1": 14
+        },
+        "moments_le16_sha256": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+        "output_K_le16_sha256": "e1da315dccb7ca22830b192140c7d55688d67ef336999397ae42a947f59ddd81",
+        "output_and_inverse_gate_errors": 0,
+        "output_gates": {
+          "T_both": 139304,
+          "forward": {
+            "T": 69652,
+            "marker_T": 21568,
+            "products": 578,
+            "swap_T": 23808
+          },
+          "reverse": {
+            "T": 69652,
+            "marker_T": 21568,
+            "products": 578,
+            "swap_T": 23808
+          }
+        },
+        "replay_diagnostics": {
+          "C_fl": 6,
+          "even_low_weight_passed": 0,
+          "h_fl": 8,
+          "s_fl": 8,
+          "tail_swaps": 5,
+          "zero_second_interior": 0
+        },
+        "rows": 14,
+        "rows_with_gap_above_1": 0,
+        "rows_with_gap_above_2": 0,
+        "start": 102400,
+        "synthesis_identity_errors": 0,
+        "upstream_failures": {}
+      },
+      "weighted": {
+        "accepted": 102400,
+        "all_gaps": {
+          "1": 1739982,
+          "2": 409
+        },
+        "compressed_le16_sha256": "ee765c63e71eba86be0100d5a439679ef6ea1678d42a751e8d2c9d82c172eaff",
+        "denominator_and_numerator_restore_errors": 0,
+        "derivative_remainder_errors": 0,
+        "gcd_degree": {
+          "0": 102400
+        },
+        "in_place_scan_cut_and_repacking_errors": 0,
+        "max_gap_per_row": {
+          "1": 101991,
+          "2": 409
+        },
+        "moments_le16_sha256": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+        "output_K_le16_sha256": "2f25e1fff76add1951fd9623620935d79dc570db2b14679394d09f18db9d1bc5",
+        "output_and_inverse_gate_errors": 0,
+        "output_gates": {
+          "T_both": 139304,
+          "forward": {
+            "T": 69652,
+            "marker_T": 21568,
+            "products": 578,
+            "swap_T": 23808
+          },
+          "reverse": {
+            "T": 69652,
+            "marker_T": 21568,
+            "products": 578,
+            "swap_T": 23808
+          }
+        },
+        "replay_diagnostics": {
+          "C_fl": 51635,
+          "even_low_weight_passed": 0,
+          "h_fl": 47947,
+          "s_fl": 47948,
+          "tail_swaps": 52270,
+          "zero_second_interior": 0
+        },
+        "rows": 102400,
+        "rows_with_gap_above_1": 409,
+        "rows_with_gap_above_2": 0,
+        "start": 0,
+        "synthesis_identity_errors": 0,
+        "upstream_failures": {}
+      }
+    },
+    "gain": {
+      "M": "product_i (x^2+x+delta_i)^2",
+      "basis_vectors": 49140,
+      "changed_points": 4095,
+      "gain_sha256": "f55f0748486c5f9b636750ff38292b54aed94f4682f0f3ae7fe6b86cbab95076",
+      "input": "K=N/D' mod D",
+      "new_divisor": "x*U76(x)",
+      "old_divisor": "x*U76(x)*M(x)",
+      "places": [
+        3092,
+        4045,
+        4033,
+        3890,
+        2089,
+        3639,
+        3133,
+        2502
+      ],
+      "points": 4095
+    },
+    "gate_primitive": {
+      "HMR": 0,
+      "T_both": 139304,
+      "forward": {
+        "T": 69652,
+        "marker_T": 21568,
+        "products": 578,
+        "swap_T": 23808
+      },
+      "open_signs": 0,
+      "primitive": "CCX, X, CX, relabeling only",
+      "qubits": {
+        "clean_work": 24,
+        "data": 852,
+        "simultaneous_peak": 889,
+        "spectators": 13
+      },
+      "reverse": {
+        "T": 69652,
+        "marker_T": 21568,
+        "products": 578,
+        "swap_T": 23808
+      },
+      "scope": "compressed tape <-> Chien monomial coefficients, including all degree patterns"
+    },
+    "gate_scope_excludes": "Euclidean pivots and normalization on the 71-word buffer",
+    "in_place_word_slots": 71,
+    "orientation": "original, first 70 columns, first_test=17",
+    "scope": "Complete S3 checked on words on the unit-gcd domain. Gates cover the compressed output port only.",
+    "source": "#76",
+    "synthetic": {
+      "all_gaps": {
+        "1": 311296,
+        "10": 320,
+        "11": 144,
+        "12": 64,
+        "13": 28,
+        "14": 12,
+        "15": 5,
+        "16": 2,
+        "17": 1,
+        "2": 147456,
+        "3": 69632,
+        "4": 32768,
+        "5": 15360,
+        "6": 7168,
+        "7": 3328,
+        "8": 1536,
+        "9": 704
+      },
+      "compressed_le16_sha256": "10aeb4c5c6ec1f7f7fc7fe38b5026fd654440a7d05e186ee89e10ce9b2e2c3f8",
+      "derivative_remainder_errors": 0,
+      "gcd_degree": {
+        "0": 65536
+      },
+      "in_place_scan_cut_and_repacking_errors": 0,
+      "kind": "one algebraic tape for each composition of 17",
+      "max_gap_per_row": {
+        "1": 1,
+        "10": 320,
+        "11": 144,
+        "12": 64,
+        "13": 28,
+        "14": 12,
+        "15": 5,
+        "16": 2,
+        "17": 1,
+        "2": 2583,
+        "3": 16929,
+        "4": 20135,
+        "5": 13008,
+        "6": 6792,
+        "7": 3277,
+        "8": 1531,
+        "9": 704
+      },
+      "output_K_le16_sha256": "dbfe0705eccb9c4c46ceadb5549334ec450a6e645054f1e13960b521dad7622b",
+      "output_and_inverse_gate_errors": 0,
+      "output_gates": {
+        "T_both": 139304,
+        "forward": {
+          "T": 69652,
+          "marker_T": 21568,
+          "products": 578,
+          "swap_T": 23808
+        },
+        "reverse": {
+          "T": 69652,
+          "marker_T": 21568,
+          "products": 578,
+          "swap_T": 23808
+        }
+      },
+      "repacking_errors": 0,
+      "rows": 65536
+    },
+    "total_gate_rows": 168540,
+    "upstream_rejected": 74
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "track": "neon_tower",
+  "input": "Exact R6 h=6 dense local frontier: 35x24=840 bits (6-bit repeated GF(64) prefix p6 sorted ascending, 6-bit GF(64) translated monic locator coeff in ascending powers, 12-bit GF(4096) translated numerator coeff) in aligned tower basis (alpha=937, beta=70, gamma=12, beta^2+beta+1=0, mod 0x1053), plus 36 clean ancillas (Q=876).",
+  "output": {
+    "m2_and_m3_local": "Exact R6 h=9 local interface on 2-slot (48b) or 3-slot (72b) group: repeated 9-bit prefix (p6, u), 3-bit GF(8) translated monic locator coeff, 12-bit GF(4096) translated numerator coeff.",
+    "full_35slot_primary": "Exact 35x24=840-bit sorted leaf pairs (x, g) in aligned tower coordinates (bypassing h=9 and saving 44,444 T from roll.py), verified end-to-end through pack16 -> phase16 -> unpack16 -> leaves -> h6.",
+    "full_35slot_h9_composed": "Exact R6 h=9 dense local frontier (35x24=840 bits, matching tower9.npy bit-for-bit on all 116,993 rows) via composition with R6 Tower(roll.py, split=False)."
+  },
+  "identity": "In GF(64)=GF(8)[beta] with beta^2+beta+1=0 (c_beta=1, delta_8=1): (1) Symmetric rank-15 bilinear GF(64) multiplication via P^1(GF(4)) interpolation; (2) Unified branchless m=2 in-place rewrite d1<-d1^s, d0<-d0^(s*d1)^s handling both splits (s=x1) and collisions (s=beta*u, including (0,0)) with 0-T HMR uncompute of s; (3) Recursive m=3 peel-off via 3-step additive fold F(Z) (84 CCX) and single-root E(v)==0 pivot reducing all 4 shapes (3),(2,1),(1,2),(1,1,1) to m=2; (4) Full 35-slot in-place h6<->leaves via pack16 on sorted p6[0..34][8:12] (+90 clean wires inside Q=869<=876) + x=0 leading-zero pass + 62-point right-to-left synthetic division (skipping x=63) + 595-pair GF(64) Newton numerator conversion.",
+  "needs": [
+    "Competitive H + (h0 -> h6) circuit (or H -> h8 over GF(16)) strictly below 44,871 T both ways if paired with current 125,714 T/dir h6<->leaves, OR further reduction of h6<->leaves below ~40,000 T/dir.",
+    "For deferred-N architecture: H + (h0 -> h6) locator-only transfer keeping N_0 untouched beats local N_6 whenever N_0 -> N_6 costs > 26,010 T forward (> 22,986 T inverse)."
+  ],
+  "provides": {
+    "status_label": "VERIFIED (local gate-level circuits; CERTIFIED remains historical #76 only; no new score or build claim)",
+    "m2_standalone_compact": {
+      "T_forward": 174,
+      "T_inverse": 168,
+      "ancillas": 34,
+      "Q_at_840": 874
+    },
+    "m2_dense35_pass": {
+      "T_forward": 7976,
+      "T_inverse": 7772,
+      "peak_Q": 869
+    },
+    "m3_standalone_compact": {
+      "T_forward": 698,
+      "T_inverse": 682,
+      "ancillas": 36,
+      "Q_at_840": 876
+    },
+    "full35_h6_to_leaves": {
+      "T_forward": 125714,
+      "T_inverse": 125714,
+      "peak_Q": 869,
+      "HMR_per_dir": 57325
+    },
+    "full35_h6_to_h9_composed": {
+      "T_forward": 147936,
+      "T_inverse": 147936,
+      "peak_Q": 876
+    },
+    "end_to_end_h6_through_phase_and_back": {
+      "T_total": 272365,
+      "peak_Q": 876,
+      "HMR_per_shot": 135077
+    },
+    "projected_h8_gf16_to_leaves_per_dir": 28000,
+    "projected_h0_to_h6_direct": null
+  },
+  "T_forward": 125714,
+  "T_inverse": 125714,
+  "peak_Q": 869,
+  "assumptions": [
+    "Promised structured [4095, 4025, 71] bounded-distance DQI input at h=6 boundary in aligned tower basis (distinct nonzero roots x with nonzero g, left-padded with (0,0)).",
+    "Gate cost counts CCX + CCZ + CSWAP = 1 T; X, CX, SWAP, HMR, Z_IF, CZ_IF cost 0 T, with every HMR sign lane verified explicitly.",
+    "H and h0 -> h6 costs are excluded from T_forward/T_inverse (unknown/open for a sub-budget circuit -> projected_h0_to_h6_direct is null).",
+    "Primary T_forward/T_inverse/peak_Q report the verified full 35-slot h6 <-> leaves circuit (which composes with roll.py to exact h=9 at 147,936 T/dir, Q=876, or directly with pack16+phase16 at 272,365 T total, Q=876)."
+  ],
+  "evidence": {
+    "status": "VERIFIED",
+    "reference_h6_sha256": "0437e5fdd1f9c1eccca3b4b6a056ba16f4fa252c4bb49a2e1c908210edcd01e8",
+    "reference_h9_sha256": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599",
+    "m2_exhaustive_pairs": 2017,
+    "m2_exhaustive_cases": 6049,
+    "m2_real_r6_groups": 485026,
+    "m2_dense35_rows": 116993,
+    "m3_adversarial_cases": 134,
+    "m3_exhaustive_triples": 41728,
+    "m3_real_r6_groups": 90542,
+    "full35_rows_verified": 116993,
+    "full35_weighted_rows": 102400,
+    "full35_directed_rows": 14593,
+    "full35_HMR_lanes_weighted_both": 11740160000,
+    "full35_ledger_fwd_sha256": "c9e817bb632dca4a2f9592b844d8c78b47208e2e7ac71d2c624cc44de0daafe2",
+    "full35_ledger_inv_sha256": "38083c090796477dc407eedcd999d945b50d856da579096caeaf0a04c9b3b11a",
+    "phase_e2e_weighted_shots": 102400,
+    "phase_e2e_directed_shots": 40,
+    "phase_e2e_negative_weighted_signs": 51168,
+    "phase_e2e_HMR_coefficients_weighted": 13831884800,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "unpaid_HMR": 0,
+    "guard_peak_RSS_bytes": 197545984,
+    "guard_time_s": 319.864
+  },
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "receipt.json",
+    "check.py",
+    "gf_gates.py",
+    "m2_circuit.py",
+    "m3_circuit.py",
+    "full_h6_h9.py"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../../pair_council_06/RESULTS.md",
+    "../../pair_council_06/synthesis/SYNTHESIS.md",
+    "../../pair_council_06/chair/TAIL.md",
+    "../../pair_council_06/chair/OBSTRUCTION.md",
+    "../../pair_council_06/chair/tower.py",
+    "../../pair_council_06/chair/roll.py",
+    "../../pair_council_06/chair/labels8.py",
+    "../../pair_council_06/chair/end_to_end.py",
+    "../../pair_council_06/chair/norm.cpp",
+    "../../pair_council_06/receipts/tower.json",
+    "../../pair_council_06/receipts/end_tower.json",
+    "../../pair_council_05/astra_link/MATH.md",
+    "../../pair_council_05/astra_link/bridge.py",
+    "../../pair_council_05/gemini_geometry/check.py",
+    "../../pair_council_02/chair/pack16.py"
+  ]
+}

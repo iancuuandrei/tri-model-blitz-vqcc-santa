@@ -1,0 +1,74 @@
+{
+  "exhaustive_k12": {
+    "top_bits_for_M": 4,
+    "M_range": [
+      8,
+      16
+    ],
+    "max_abs_eps": 248,
+    "eps_mag_bits": 8,
+    "worst_abs_R_after": 2540,
+    "R_tilde_bits": 13,
+    "R_tilde_in_bits": 15,
+    "pairs_checked": 1310208,
+    "violations": 0
+  },
+  "gate_level_k12_step": {
+    "width_cap": 56,
+    "peak_qubits": 50,
+    "decode_fwd_T": 2.0,
+    "karatsuba_2x8_mult_fwd_T": 12.0,
+    "bias_plus512_fwd_T": 2.0,
+    "bias_plus512_rev_T": 2.0,
+    "adder_13b_fwd_T": 12.0,
+    "adder_13b_rev_T": 12.0,
+    "step_fwd_total_T": 28.0,
+    "step_rev_total_T": 28.0,
+    "step_total_T": 56.0,
+    "samples_verified": 4096,
+    "fwd_errors": 0,
+    "rev_state_errors": 0,
+    "rev_phase_errors": 0
+  },
+  "overhead_and_k11": {
+    "K11_sparse_buckets": [
+      {
+        "v_top2": 0,
+        "M": 7,
+        "max_abs_eps": 249,
+        "delta": 0.12158203125
+      },
+      {
+        "v_top2": 1,
+        "M": 6,
+        "max_abs_eps": 250,
+        "delta": 0.1220703125
+      },
+      {
+        "v_top2": 2,
+        "M": 5,
+        "max_abs_eps": 187,
+        "delta": 0.09130859375
+      },
+      {
+        "v_top2": 3,
+        "M": 4,
+        "max_abs_eps": 252,
+        "delta": 0.123046875
+      }
+    ],
+    "K11_note": "M in {4,5,6,7} has CSD weight <= 2 (1 add for M*d and 1 add for M*N), BUT requires q4 in {-3,-2,-1,0,+1,+2,+3} (needs 3*eps multiple AND 3 magnitudes {1,2,3} -> even larger multiple cost > 25 T/step!).",
+    "K12_prescale_est_fwd_T": {
+      "M_of_v": 6,
+      "eps_M_times_d": 36,
+      "prescale_N_18b": 70,
+      "total_overhead_both_ways_est": 224
+    },
+    "K12_extra_qubits_est": {
+      "eps_register": 9,
+      "wider_residual_vs_10b": 5,
+      "3bit_digits_6steps": 6,
+      "total_extra_qubits": 20
+    }
+  }
+}

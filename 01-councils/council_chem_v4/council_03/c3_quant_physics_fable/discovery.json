@@ -1,0 +1,84 @@
+{
+  "discovery_id": "D-CHEM-0033",
+  "title": "The 14.0 mHa quantization tax of (11,127,37) is compensated residue, not rounding inefficiency: isotropic row Hessian, Huffman tree bound, exact discrete polish of #83, and a fixed-frame ladder that places the 12.52 vs 3.81 mHa gap in the group-block structure and the copy rank, not in the PSD cone",
+  "source_run": "sota_strike/chem_v4_council/council_03/c3_quant_physics_fable (Chem Council 3, Seat 2, Fable 5.2, CPU only, 2026-12-28); inputs: cold #83 state chem_astra_v7apex_rtx5050_allgreen/runs/D/probe/refined and its 7-bit endgame table",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "On the cold #83 state of (11,127,37) a better quantizer (joint multi-angle lattice rounding, inter-row error diffusion, OBQ, discrete polish with exact weight refits, or another tree) can cut extra_quant from 14.0 to at most 10.5 mHa, and relaxing PSD copies can close part of the 12.52 vs 3.81 mHa continuous gap.",
+  "mechanism": "(1) Exact row calculus: replacing one row projector P by P+d changes f=|Y^T Y-M|^2 by 4(Ea).d + 2s d^T E d + 2|a|^2|d|^2 + 2(a.d)^2 + s^2|d|^4 + 4s(a.d)|d|^2 with carrier a=Y^T w and s=|w|^2. The Hessian on the sphere is 8|a|^2 times the identity up to 0.08 percent, and the Givens tree is an orthogonal chart with metric m_k (subtree mass), so each row is a rectangular lattice problem: scalar rounding is its exact closest point and intra-row lattice coding gains 0.001 percent. (2) Uncompensated loss of a tree is (step^2/3) sum_i q_i depth_i with q_i = sum_j |a_j|^2 u_ji^2, a prefix-code length whose exact minimum over all trees is the Huffman tree: 1.9 percent below the refined tree. One shared tree forces 6.24 stiff words per near-atomic row where a private tree would need 2.12. (3) Compensation ladder: Bennett 72,641 mHa^2, actual nearest rounding 75,588, plus exact weight refit 21,675 to 22,737, discrete row error diffusion with weight refits 2,794, SHL320 205, endgame 196. In the finished table the stiff words sit 0.06 to 0.19 grid steps (RMS) from the relaxed valley instead of 0.29, and 99.5 percent of the single-row displacement energy cancels between rows and weights. (4) The finished table is a tight discrete optimum: all single one-tick moves together are worth 0.19 mHa^2. (5) Fixed-frame ladder of exact optima: free PSD core on the trained rows 4.868 mHa, block-diagonal core 10.045, rank 37 per block with signed weights 12.372, non-negative weights 12.408, trained 12.515. (6) For unstructured copies the copy tax is a property of the rotation only: sum_j (tr X_j)^2 is rotation invariant and equals sum_j |X_j|_*^2 exactly when every copy is semidefinite; alternating projections take the tax from 436.0 to 1.87 in 300 rotations at unchanged error 3.806 mHa.",
+  "component": "quantizer",
+  "requires": [
+    "official dfthcsos verifier kernels (dfthc_math.py, reference.py) and the chair reference cache built from the raw FCIDUMP",
+    "cold continuous state and 7-bit table of #83 on (11,127,37), brot 7, refined tree",
+    "CPU only, one core, 850 MB commit cap (measured peak RSS 747.3 MB, 35.8 min)"
+  ],
+  "provides": [
+    "exact single-row update formula, ambient Hessian and Givens-tree chart with first and second derivatives (check.py: Model.row, Model.delta, chart, chart_back)",
+    "exact discrete polish engine: row integer steps with exact acceptance plus Gram-space weight refits with capped one-norms (polish_sweep, WFit)",
+    "Bennett anatomy of the cold state by edge, row and word; realised-loss anatomy of the #83 table (integrated gradients inside the table's basin, lock ledger)",
+    "exact Huffman bound for the uncompensated loss of any tree and a concavity bound under the calibrated price law",
+    "fixed-frame ladder (row floor, block-diagonal core, rank-C signed, non-negative) on six cold shapes",
+    "check-placement map: share of the priced quantization loss per tree edge and per word rank"
+  ],
+  "incompatible_with": [
+    "plans that budget a quantizer-only cut of extra_quant to 10.5 mHa on (11,127,37) at brot 7 with one shared tree",
+    "plans that expect signed weights or a copy-tax budget of 5 to 30 to lower e_c",
+    "treating the published #83 table as improvable by post-hoc discrete polish"
+  ],
+  "relaxes_assumptions": [
+    "the quantized table is a rounding of the cold continuous state (it is 8.3 degrees per row away, in a different part of the same valley)",
+    "stiff rows cause 80 percent of the realised loss (carrier stiffness predicts the Bennett number exactly but correlates 0.08 with the realised row loss)",
+    "PSD copies are what limit the continuous fit (the PSD cone costs 0.85 to 3.3 mHa^2 at fixed frames for R from 9 to 28 and B from 47 to 127)",
+    "tree depth is a lever for the uncompensated loss (every balanced tree is within 2 percent of the exact optimum)"
+  ],
+  "resource_delta": {
+    "relative_to": "#83 endgame table, (11,127,37), e2 18.773781 mHa, e1 19.997113 mHa, lambda_eff 46.934851",
+    "shape_change": false,
+    "nonloader_T": 0,
+    "Q_total": 0,
+    "angle_CCX": 0,
+    "e2_mHa_polish_weights_frozen": -0.005267,
+    "e2_mHa_polish_with_capped_weight_refits_two_body_only": -0.062674,
+    "headroom_mHa2_polish_with_capped_weight_refits": 2.349,
+    "lambda_eff_after_polish_before_offset_refit": {"weights_frozen": 47.032432, "capped_weight_refits": 47.844097},
+    "projected_levers_mHa2": {
+      "continuous_phase_2x_steps": [-13, -26],
+      "continuous_phase_4x_steps": [-16, -44],
+      "SHL1280_4x_waves_in_first_12_percent": [-20, -47],
+      "combined_e2_mHa_range": [16.6, 17.8]
+    },
+    "note": "no table produced here passes all gates; the two-body gains move E_gap, so the offsets and one-body rows would need the usual refit"
+  },
+  "assumptions": [
+    "errors are evaluated in exact isometric packed (2926 x 2926) form with the unmodified official kernels; the evaluator reproduces #83 and the certified #89 to all printed digits",
+    "Bennett and Babai statements hold in the second-order model of f, checked against exact one-tick moves (0.02 percent median, 0.07 percent worst) and against three exact uniform dithers",
+    "the in-basin decomposition uses a partial CPU relaxation of the table (14.354 mHa, 146.4 of 195.8 mHa^2); Astra's own free relaxation reaches 12.781 mHa",
+    "compensated tree comparisons use Astra's concave price law, which reproduces three measured 64-wave results to 6 to 11 percent",
+    "fixed-frame results do not include frames retrained with signed weights from scratch; a 151-evaluation co-trained continuation on (11,127,37) gave 12.4002 (non-negative) against 12.3866 (signed)"
+  ],
+  "evidence": [
+    "receipt.json#/A (inputs, SHA-256, evaluator and engine self-tests)",
+    "receipt.json#/B/bennett_independent, /B/intra_row_lattice, /B/edges, /B/rows, /B/words, /B/nearest_rounding_fixed_W, /B/nearest_rounding_W_refit_free",
+    "receipt.json#/C/relaxation_of_table, /C/word_displacement_by_stiffness_rank, /C/uncompensated_vs_realised, /C/integrated_gradients_table_from_relaxed, /C/shl320_lock_ledger",
+    "receipt.json#/D/tension_at_endgame83, /D/polish_fixed_W, /D/polish_alternating_l1_capped, /D/final_words_free_W_refit",
+    "receipt.json#/E/spectrum, /E/eigenmatrices_top407, /E/rotation_invariants_rank407, /E/psd_copy_certificate, /E/rotation_to_psd_copies, /E/fixed_frame_ladder, /E/continuation_from_cold_state, /E/training_log_tail",
+    "receipt.json#/F/calibration_measured_trees, /F/candidate_trees_on_refined_cold_state, /F/bounds_over_all_trees, /F/check_placement_map_refined_tree",
+    "receipt.json#/G/trajectory",
+    "work/polished_fixedW.npz, work/polished_alternating.npz (two-body evidence tables)"
+  ],
+  "counterexamples": [
+    "Discrete-only inter-row error diffusion from the cold state (row moves of up to 3 ticks on the exact objective plus exact non-negative weight refits) stops at 54.3 mHa, 14 times the variance of SHL320.",
+    "Huffman trees, optimal for the uncompensated loss, are 11 to 14 percent worse than the refined tree under the calibrated price law.",
+    "A strictly PSD Burer-Monteiro fit of 407 unstructured copies stalled at 14.3 mHa after 220 L-BFGS steps (optimiser-limited), so strict PSD at zero penalty is supported by the alternating-projection trend but not proven.",
+    "Rows sub-selected from the (11,127,37) frames to mimic R=9, B=63 or B=47 give 249 to 2,923 mHa; small shapes must be judged at their own trained frames.",
+    "After the polish with capped weight refits E_gap moves from 3.914912 to 4.067484 Ha and e1 to 20.94 mHa even after a one-body one-tick repair."
+  ],
+  "implementation_patch": "none for the trainer. Reference code in check.py: relax (preconditioned L-BFGS-B over rows and weights with block curvature scaling), WFit (exact weight solves in the row Gram space with non-negativity, one-norm caps or a copy-tax price), polish_sweep, frame_ladder, tree_edges_from/huffman. Recommended trainer changes are schedule only: 984 lock waves for the first 12 percent of words, and a doubled pure-objective continuous phase.",
+  "reproduction_command": "python -I -B ..\\guard.py check.py   (from sota_strike/chem_v4_council/council_03/c3_quant_physics_fable, with CUDA_VISIBLE_DEVICES=-1 and the four thread variables set to 1)",
+  "unresolved_questions": [
+    "Does SHL with four times more waves in the first 12 percent of words keep the measured wave exponent (-0.41 to -0.58 from 40 to 160 waves, -0.20 from 64 to 320)? Kill criterion: fit below 17.6 mHa at 11,182 locked words.",
+    "Which of the three equally good tail laws does the continuous phase follow beyond 62,000 steps (e_c at twice the steps: 11.41, 11.65 or 11.99 mHa)?",
+    "Is there an exact rotation of the rank-407 optimum with all copies PSD (the tax falls like iteration^-1.4 with no plateau through 300 rotations)?",
+    "How much of the group-block penalty (+77 mHa^2 at these frames) returns if frames are trained for a coupled core between two groups, and what would that cost in the loader?"
+  ]
+}

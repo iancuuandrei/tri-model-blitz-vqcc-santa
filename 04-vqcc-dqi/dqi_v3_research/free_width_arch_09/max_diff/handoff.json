@@ -1,0 +1,28 @@
+{
+  "track": "max_diff",
+  "source_call": "python -I -B ..\\guard.py check.py",
+  "scope": "Reversed paired D,P -> D,Z. Singular parity Bezoutian, in-row tape and transpose. Two isolated gate fragments.",
+  "verified": {
+    "word_rows": 107768,
+    "benchmark_rows": 103078,
+    "canonical_hashes_match": true,
+    "peak_Q_local": 889,
+    "local_subtotal_round_trip_T": 31348,
+    "failed": 0
+  },
+  "projected": {
+    "product_T": 42,
+    "payload_products_one_way_at_least": 544,
+    "payload_round_trip_T_at_least": 45696,
+    "coupled_products_one_way_at_least": 816,
+    "coupled_round_trip_T_at_least": 68544,
+    "assumptions": "All 17 unit pivots, separate generic bilinear layers, one side v and one side other operands. Same tariff on inverse. Includes no other fees."
+  },
+  "missing": [
+    "coherent middle solve and routing including skips",
+    "whole-path width, gate, HMR and phase checks",
+    "upstream and Chien integration"
+  ],
+  "build": false,
+  "net_saving": null
+}

@@ -1,0 +1,14 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# DQI · Completarea fără factori multipli
+
+Traseul de intrare și măștile sunt în ordinea R27. Verificăm separat adaptorul, pivoții, costul fizic și condițiile impuse de #76. Codul din arhive este numai pentru citire. Doar CPU prin guard.py. Fără emitere, calificare sau upload.
+
+Only the public Google Quantum VQCC DQI fixed short-distance Reed–Solomon error correction benchmark. Only your assigned subfolder within D:\tri-model-blitz. No external files or memory, no network, plugins, GPU, subagents, installs, WSL or upload. Do not start background services, manage processes, invoke prior mains, write to older experiments or other workers, access or generate KMB or KMX files or use competition verifiers. No builds. Do not duplicate queued work.
+
+Always begin shell commands with the CPU prefix in the assignment. Run Python only with python -I -B ..\guard.py check.py from the assigned folder. Our two queues are deliberately shared with rounds 08 through 28. Under 295 MB commit per worker, one thread and under 400 MB RSS. Use read-only memory maps in slices. Make short reproducible runs. The current working directory for code is its own folder.
+
+Read ../../free_width_arch_24/neon_compat/REPORT.md and check.py, ../../free_width_arch_27/RESULTS.md and chair/DERIVATION.md. Sources in ../../free_width_arch_01 through ../../free_width_arch_27 and ../../source76 plus the public DQI benchmark documents already present locally may be read if needed. No generators or full circuit emission. Work from first principles, cite where each primitive came from, Apache-2.0 clean-room.
+
+The target is 280–290 B with no observed errors. Inverse orientation uses z=1/x, original moments reversed. 71 live words D*=X^h F, N*=X^h P or A*=q^35 P* + H D* with q=X²+X+2048. The R24 adapter replaces X^h by a squarefree public polynomial family before #76 S3. Our R28 chair verifies a narrower adapter, both numerators, reversed support, exact phase and singularities. Do not duplicate this. At zero errors, 285 B allows 308939 T at 880 Q. About 140k T projected for this new output stage. Total costs must include coherent controls, forward, return, cleanup and live width. No supplied private decisions or postselection. No credit for missing operations. For gate work test values, HMR signs, exact widths and real w_k² inputs >=100k if claiming a prototype. Separate word evidence, proved results and projections.
+
+Deliver four files within your folder only. Write check.py, receipt.json with VERIFIED and PROJECTED top keys, handoff.json and a short Romanian REPORT.md. Include build=false and net_saving=null in PROJECTED and handoff. Write only these two JSON files from check.py via Path.write_text with no timings in the JSONs. Do not run any previously submitted experiment as a program or write to another folder.

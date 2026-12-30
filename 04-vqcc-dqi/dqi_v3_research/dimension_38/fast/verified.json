@@ -1,0 +1,31 @@
+{
+  "compiler": "g++ 13.2.0",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-march=native",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Wl,--no-insert-timestamp"
+  ],
+  "sha256": {
+    "fast.cpp": "6d49ed6c0f375457652aac1a767b242bdeaae1bae87afa2fa732c0dc948b5374",
+    "test.cpp": "d73e65f858255cd5b7fa85dd1ee7171f0fec28a55769a5ec9421fce2c71d8cb6",
+    "check.py": "2537261066b885705cb4b26a57ef7981fc53a46f9871e8c960d8fb19fe58d68c",
+    "../common/abi.hpp": "5627ef67559c1a3d2c41a5121d02300e7810fd1963c95018baf0cfdb332227c8",
+    "../../meta_flip_37/chair/bounded.hpp": "2801867c8d5ebfa4cf823ef27d17e7fa4db873adc9fa1df8bc3a9c8543928781"
+  },
+  "tests": [
+    "BFS tensors=262144 nonzero_in_scope=142667 PROVED=13398 rank_d=66647 rank_d_plus_1=62622 outside=119476",
+    "embedded_BFS k=10..14 cases=1253",
+    "wide k=10..14 cases=1620 PROVED=540 verified_witnesses=1080",
+    "dense_slices cases=24 rank_two_per_positive=4002 rank_two_per_negative=4050",
+    "API zero=2 unsupported=2 null=2",
+    "synthetic k=14 d=14 cases=512 PROVED=512 witnesses=0 mean_us=2.765",
+    "synthetic k=14 d=13 cases=512 PROVED=511 witnesses=1 mean_us=10.154",
+    "synthetic k=14 d=12 cases=512 PROVED=512 witnesses=0 mean_us=36.119",
+    "PASS runtime_ms=467.906"
+  ]
+}

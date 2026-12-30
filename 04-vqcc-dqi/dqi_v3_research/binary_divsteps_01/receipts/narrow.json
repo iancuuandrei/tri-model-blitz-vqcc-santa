@@ -1,0 +1,146 @@
+{
+  "VERIFIED": {
+    "core": {
+      "peak": 12,
+      "T": 15,
+      "HMR": 13,
+      "late": 7,
+      "ops": {
+        "CX": 909,
+        "CCX": 15,
+        "HMR": 13,
+        "CZ_IF": 151,
+        "Z_IF": 15
+      },
+      "truth": 64,
+      "checked": 832,
+      "scope": "Fixture for the later input only"
+    },
+    "phase": {
+      "nonzero_masks": 63,
+      "zero_mask": "empty phase",
+      "cells": 4096,
+      "hmr": 16128,
+      "T_nonzero": 4,
+      "helpers": 4
+    },
+    "exhaustive": {
+      "inputs": 4096,
+      "zero": 1,
+      "T": 109,
+      "HMR": 53,
+      "peak": 48,
+      "scratch": 12,
+      "ops": {
+        "CX": 3916,
+        "CCX": 109,
+        "HMR": 53,
+        "CZ_IF": 355,
+        "SWAP": 24,
+        "Z_IF": 48,
+        "CZ": 2
+      },
+      "output": "4f58f604b865ad788ceaae6098f8515727505ca02acce0601ba40a2e05782839",
+      "paid": 217088,
+      "additional_sign_checks": 1015808,
+      "errors": 0
+    },
+    "reference": {
+      "inputs": 4096,
+      "zero": 1,
+      "T": 113,
+      "HMR": 51,
+      "peak": 48,
+      "scratch": 12,
+      "ops": {
+        "CX": 3735,
+        "CCX": 113,
+        "HMR": 51,
+        "X": 4,
+        "Z_IF": 93,
+        "CZ_IF": 302,
+        "SWAP": 28,
+        "CZ": 2
+      },
+      "output": "4f58f604b865ad788ceaae6098f8515727505ca02acce0601ba40a2e05782839",
+      "paid": 208896,
+      "additional_sign_checks": 1015808,
+      "errors": 0
+    },
+    "port": {
+      "inputs": 103004,
+      "zero": 0,
+      "T": 109,
+      "HMR": 53,
+      "peak": 48,
+      "scratch": 12,
+      "ops": {
+        "CX": 3916,
+        "CCX": 109,
+        "HMR": 53,
+        "CZ_IF": 355,
+        "SWAP": 24,
+        "Z_IF": 48,
+        "CZ": 2
+      },
+      "output": "1674907e870da4eacc60bd392dda944645893214c6b1aedecef0a70ff00292f8",
+      "paid": 5459212,
+      "additional_sign_checks": 25544992,
+      "errors": 0
+    },
+    "reference_port": {
+      "inputs": 103004,
+      "zero": 0,
+      "T": 113,
+      "HMR": 51,
+      "peak": 48,
+      "scratch": 12,
+      "ops": {
+        "CX": 3735,
+        "CCX": 113,
+        "HMR": 51,
+        "X": 4,
+        "Z_IF": 93,
+        "CZ_IF": 302,
+        "SWAP": 28,
+        "CZ": 2
+      },
+      "output": "1674907e870da4eacc60bd392dda944645893214c6b1aedecef0a70ff00292f8",
+      "paid": 5253204,
+      "additional_sign_checks": 25544992,
+      "errors": 0
+    },
+    "groups": {
+      "weighted": {
+        "seen": 102400,
+        "admitted": 102400,
+        "zero": 0
+      },
+      "historical": {
+        "seen": 14,
+        "admitted": 14,
+        "zero": 0
+      },
+      "directed": {
+        "seen": 664,
+        "admitted": 590,
+        "zero": 0
+      }
+    },
+    "negative": [
+      "HMR sign mismatch on mid=8 (16 lanes)!",
+      "HMR sign mismatch on mid=8 (1040 lanes)!"
+    ],
+    "delta": 4
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "official_run": false,
+    "upload": false,
+    "scope": "Isolated npclose steps 4-6. Parent norm and four scaled quarters in, restored quarters out. Peak 48 includes 36 live data wires. Synthesis slot zero. Reappearance of the norm is required. No entire-program claim."
+  }
+}

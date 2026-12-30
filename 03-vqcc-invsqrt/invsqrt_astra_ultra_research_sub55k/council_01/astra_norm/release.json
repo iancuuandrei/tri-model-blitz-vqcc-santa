@@ -1,0 +1,132 @@
+{
+  "norm": {
+    "pass_rows": 3133452,
+    "k_histogram": {
+      "0": 2084877,
+      "1": 786432,
+      "2": 196608,
+      "3": 49152,
+      "4": 12288,
+      "5": 3072,
+      "6": 768,
+      "7": 192,
+      "8": 51,
+      "9": 12
+    },
+    "forward_products": 52.0,
+    "reverse_products": 42.75,
+    "low_angle_eighth": "16..63 or 4..7 or 2",
+    "high_angle_half": "2 or 3",
+    "inverse_debt": "[k>=7] * fold_e_phase",
+    "conditional_sign_variables": [
+      11,
+      13
+    ],
+    "symbolic_inverse_hmrs": 15,
+    "temporary_AND_erases": [
+      17,
+      3
+    ],
+    "branches": [
+      {
+        "inputs": 3133452,
+        "assignment": [
+          0,
+          0
+        ],
+        "expected_cost": 41.0
+      },
+      {
+        "inputs": 3133452,
+        "assignment": [
+          0,
+          1
+        ],
+        "expected_cost": 43.0
+      },
+      {
+        "inputs": 3133452,
+        "assignment": [
+          1,
+          0
+        ],
+        "expected_cost": 43.0
+      },
+      {
+        "inputs": 3133452,
+        "assignment": [
+          1,
+          1
+        ],
+        "expected_cost": 44.0
+      }
+    ],
+    "residual_signs": 0,
+    "dirty_outputs": 0,
+    "scale_wires": [
+      22,
+      23,
+      25,
+      29
+    ],
+    "pool": [
+      35,
+      32,
+      34,
+      33,
+      27,
+      31,
+      30,
+      26,
+      24,
+      28
+    ],
+    "peak_wires": 36
+  },
+  "source_sha256": "ef568bc68086e8a7414d79669e55501b0e6c744f142db3d30cc4b9d3edd115c5",
+  "patch_sha256": "eae6d5b1e2cbc219805157641cca604cb033260b835e1517388633a9e3b9c8f4",
+  "kmb_sha256": "a8394e92e2b78133aa2b82d186471c7ab2873d9180276655837221f8a0ea5bd4",
+  "kmx_sha256": "21b12daaa795e8cd78e25528872d9cf7f522ad870cc06441210ae885b93dc707",
+  "stage": {
+    "stage": "NORM",
+    "peak": 36,
+    "raw_forward": 52.0,
+    "raw_reverse": 42.75,
+    "forward": 52.0,
+    "reverse": 42.75,
+    "before": 94.75,
+    "removed": 0,
+    "expected": 94.75
+  },
+  "full_expected": 59941.13499727274,
+  "removed": 0,
+  "exact_count": {
+    "measurements": 1226,
+    "products_by_probability": {
+      "1": 1337,
+      "1/2": 140,
+      "1/4": 71,
+      "1/8": 10
+    },
+    "static": 1558,
+    "expected": 1426.0,
+    "products_by_kind": {
+      "CCX": 1312.25,
+      "CSWAP": 84.0,
+      "CCZ": 29.75
+    },
+    "phases": {
+      "direct_t": 1,
+      "clifford": 1,
+      "arbitrary": 33
+    },
+    "arbitrary_wires": [
+      18,
+      20,
+      24,
+      28
+    ]
+  },
+  "build_log_sha256": "407db8b8849a873d5e11d007a4bca9dbb2a5f457ecb2f612d03f2142ff28e315",
+  "peak_rss_bytes": 67686400
+}

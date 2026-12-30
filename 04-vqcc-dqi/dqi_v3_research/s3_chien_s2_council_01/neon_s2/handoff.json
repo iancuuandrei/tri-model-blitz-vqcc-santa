@@ -1,0 +1,144 @@
+{
+  "track": "neon_s2",
+  "source_call": "source76/stack/code/npclose.py:_body; source76/return_pass.py:stream; source76/s1_dual.py:finish; source76/r2_early.py:sequential; source76/kernel19.py:narrow19; source76/seam76.py:retire_flag",
+  "inputs": {
+    "circuit_baseline": "dqi_astra76_grandfusion_q889 (CERTIFIED Q=889, 325796 static T, 325266.92369466147 mean T, 306.231705418 B)",
+    "fixture_dn": "../tmp/dn.npy (102400 weighted w_k^2 + 14 historical trajectories, 71 cols D[0..35],N[0..34], sha256=f352f4f26d1b82c49438c100bf9c4b74104b05f5d1c324a6a6cc96edaed50530)",
+    "retire_flag_opt_inputs": "word (24 qubits, GF(2^24) word W1 after cswap), E (1 qubit, [word == 0]), live environment = 853 spectator qubits (entry 878, H=12 free helpers to Q=889)"
+  },
+  "outputs": {
+    "primary_result": "SHARP_EXCLUSION_AT_Q889_FOR_500T_GATE",
+    "verified_micro_replacement": "retire_flag_opt (1 measured 11-bit partial + 13 singletons -> _phase(14)) for source76/seam76.py:retire_flag (7 calls in extract_return); below 500 T review gate, no build credit",
+    "retire_flag_opt_outputs": "word unchanged (24 qubits), E measured and freed (live 877), all 12 helpers returned clean |0>, exact (-1)^0 net phase across all 3 reachable HMR branches"
+  },
+  "baseline_T": {
+    "certified_full_circuit_mean_T": 325266.92369466147,
+    "certified_full_circuit_static_T": 325796,
+    "s1_return_mean_T": 59826.80188476562,
+    "terminal_return_mean_T": 7193.3875553385415,
+    "s2_return_mean_T": 36099.93010416667,
+    "npclose_per_call_static_T": 338,
+    "seam76_retire_flag_per_call_mean_T": 13.5,
+    "seam76_retire_flag_per_call_static_T": 32,
+    "seam76_retire_flag_7calls_mean_T": 94.5,
+    "seam76_retire_flag_7calls_static_T": 224
+  },
+  "candidate_T": {
+    "major_500T_replacement": null,
+    "retire_flag_opt_per_call_mean_T": 13.25,
+    "retire_flag_opt_per_call_static_T": 31,
+    "retire_flag_opt_7calls_mean_T": 92.75,
+    "retire_flag_opt_7calls_static_T": 217,
+    "projected_full_circuit_mean_T": 325265.17369466147
+  },
+  "net_saved_T": {
+    "major_500T_replacement": 0,
+    "retire_flag_opt_7calls_mean_T": 1.75,
+    "retire_flag_opt_7calls_static_T": 7,
+    "retire_flag_opt_7calls_hmr_bits": 42,
+    "meets_500T_review_gate": false,
+    "meets_304_332B_target": false
+  },
+  "peak_Q": 889,
+  "coverage": {
+    "dn_npy_s2_replay": {
+      "weighted_trajectories": 102400,
+      "historical_trajectories": 14,
+      "total_s2_closing_transitions": 3379662,
+      "singular_weighted_transitions": 128753,
+      "singular_historical_transitions": 14,
+      "errors": 0
+    },
+    "norm12_griesmer_obstruction": {
+      "nonzero_masks_checked": 4095,
+      "exact_polar_rank_all_masks": 12,
+      "k_values_excluded": "1..12 (all strictly net-negative)"
+    },
+    "polarized_gf16_r5_conservation": {
+      "pairs_verified": 256,
+      "errors": 0
+    },
+    "inv6_frontier": {
+      "reduced17_dp_states": 256,
+      "reduced17_min_wires": 17,
+      "narrow19_post0_combos": 63,
+      "narrow19_9wire_drops": 10
+    },
+    "retire_flag_opt_gate_sim": {
+      "exhaustive_24bit_states": 16777216,
+      "reachable_hmr_branches": 3,
+      "total_state_branch_evals": 50331648,
+      "cswap_round_trip_samples": 102400,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "negative_control_caught_errors": 8192
+    },
+    "historical_witness_manifests": {
+      "zero_witnesses_slots": 7,
+      "cases63": 5,
+      "additional76": 7
+    }
+  },
+  "HMR": {
+    "retire_flag_opt_exact_branches_verified": [
+      "m0=0 (prob 0.50, 0 T)",
+      "m0=1, m_part=0 (prob 0.25, 22 T)",
+      "m0=1, m_part=1 (prob 0.25, 31 T)"
+    ],
+    "baseline_seam76_branches_verified": 129,
+    "inner_hmr_bits_reduction": "7 -> 1 per call (49 -> 7 across 7 calls)",
+    "partial_hmr_of_norm12_in_npclose": "Excluded by exact Griesmer lower bound g(k, 12) for all k=1..12"
+  },
+  "assumptions": [
+    "Peak qubit cap fixed at Q <= 889 matching #76 Grand Fusion.",
+    "Exact #76 baseline figures (325,796 static T, 325,266.92369466147 mean T, 306.231705418 B, Q=889) are taken as CERTIFIED from archive RESULTS.json only.",
+    "Full-circuit mean T projection for retire_flag_opt assumes no cross-stage local_lower interference beyond the 7 isolated seam76.retire_flag call sites (all verified at entry=878).",
+    "Multi-level HMR-tree DP models arbitrary clean-ladder + HMR-repayment decompositions of 24-bit AND/phase gates."
+  ],
+  "missing": [
+    "No >= 500 T net replacement found in S1/Terminal/S2 return at Q <= 889 (primary outcome is a sharp multi-part exclusion).",
+    "Full circuit rebuild / official verifier qualification of retire_flag_opt was not run (prohibited by council brief and far below the 500 T review gate).",
+    "Complete SAT UNSAT certificate for 11-wire narrow18 (empirical 300k-flip search stayed at 19 T; ceiling <= 195 T) and sequential 3-AND+CZ phase_inverse_six (ceiling <= 73.8 T)."
+  ],
+  "files": [
+    "neon_s2/check.py",
+    "neon_s2/receipt.json",
+    "neon_s2/REPORT.md",
+    "neon_s2/handoff.json"
+  ],
+  "sources": [
+    "../../dqi_astra76_grandfusion_q889/RESULTS.json",
+    "../../dqi_astra76_grandfusion_q889/evidence.zip",
+    "../../source76/stack/code/npclose.py",
+    "../../source76/return_pass.py",
+    "../../source76/s1_dual.py",
+    "../../source76/r2_early.py",
+    "../../source76/phase6.py",
+    "../../source76/seam76.py",
+    "../../source76/kernel19.py",
+    "../../source76/narrow19.py",
+    "../../source76/inverse17.py",
+    "../../source76/reduced17.py",
+    "../../source76/lift64.py",
+    "../../source76/retire_child.py",
+    "../../source76/terminal67.py",
+    "../../source76/ripple22.py",
+    "../../source76/polarized_gf16_kernels.py",
+    "../../source76/THEOREM_POLARIZED_GF16_R5.md",
+    "../../source76/stack/code/endnode.py",
+    "../../source76/stack/code/confluent_ext.py",
+    "../../source76/stack/fixed_input/runs/20261119T020200Z-return-payments/carry_flip.py",
+    "../../source76/stack/fixed_input/runs/20261119T020000Z-dqi-peak/norm_zero_payment.py",
+    "../../source76/vendor/dqi_source.zip",
+    "../../source76/cases63.json",
+    "../../source76/additional76.json",
+    "../../council/chair/RETUR.md",
+    "../../council/chair/zero_witnesses.json",
+    "../../pair_council_07/neon_tower/gf_gates.py",
+    "../../pair_council_07/neon_h/bit_ops.py",
+    "../../pair_council_07/chair/series7.py",
+    "../../pair_council_07/chair/shift_moments.py",
+    "../receipts/fixtures.json",
+    "../tmp/dn.npy"
+  ]
+}

@@ -1,0 +1,5311 @@
+{
+  "license": "Apache-2.0",
+  "baseline": 259432880.4229087,
+  "beat_baseline": false,
+  "best": "compressed",
+  "families": {
+    "compressed": {
+      "source": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_106_gpu_v9_locking_strike\\exports\\15_95_29_compressed.npz",
+      "source_sha256": "bf180f3ddc53742ac6b40cda2437a050b700cfc1803aafd9786e3ccaace7322b",
+      "submission_sha256": "cf4ed7e49f5d1048feac5997c57f3c6dadeeaaae685d69764711830ab24abc36",
+      "metrics": {
+        "error_1": 0.019941793994414345,
+        "error_2": 0.019900879075121086,
+        "Lambda": 283.44504513761837,
+        "E_SOS": -22144.188262,
+        "E_gap": 3.914912000000186,
+        "lambda_eff": 46.946760070658414,
+        "gap_in_domain": true
+      },
+      "resources": {
+        "brot": 7,
+        "keep_bits": 10,
+        "angles_toffoli_per_pass": 4278.0,
+        "angles_toffoli": 8556,
+        "angles_qubits": 128,
+        "angles_selection_qubits": 11,
+        "angles_persistent_qubits": 35,
+        "angles_temporary_qubits": 82,
+        "outer_state_prep_toffoli": 343,
+        "inner_state_prep_toffoli": 3458,
+        "givens_rotations_toffoli": 1950,
+        "outer_state_prep_persistent_qubits": 40,
+        "outer_state_prep_temporary_qubits": 90,
+        "outer_state_prep_qubits": 130,
+        "inner_state_prep_persistent_qubits": 43,
+        "inner_state_prep_temporary_qubits": 287,
+        "inner_state_prep_qubits": 330,
+        "heuristic_persistent_qubits": 83,
+        "heuristic_temporary_qubits": 287,
+        "heuristic_toffoli": 5751,
+        "heuristic_qubits": 370,
+        "persistent_qubits": 118,
+        "temporary_qubits": 287,
+        "toffoli": 14307,
+        "qubits": 405,
+        "angles_within_cap": true
+      },
+      "ccx_pass": 4278,
+      "score": 272025255.01401854,
+      "beat_limit": 3946,
+      "loaders": [
+        {
+          "ccx": 293,
+          "hmr": 194,
+          "ops": 70037,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "6f093de3e5c6ab0b1934ad9d1436a360d61026fa0e84d6d81816591ff651f603",
+          "verified": true,
+          "peak_rss": 115965952,
+          "peak_commit": 115322880,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28146752,
+            28146752
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "1fd3a7332cabe89a28475ea7b7cd53fe88d3d99b842a222ef55df4703095db7a",
+          "sim_seed": 11200,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            22,
+            63
+          ],
+          "two_ands": 2,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 192,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 293,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.033,
+          "k": 0,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "seed": 112,
+          "plane_seed": 112,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "folded_rank": 30,
+          "folded_writes": 0,
+          "groups": [
+            11,
+            15,
+            71
+          ],
+          "two_ands": 0,
+          "tail_functional": 58424496163016968548293635656792903578750946035392581224,
+          "terminal_repair": 0,
+          "ccx": 289,
+          "hmr": 192,
+          "ops": 70083,
+          "nq": 128,
+          "nb": 192,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "e54e0b5c5f7787c1451f77a0029631377a2acd5c681af1a8fcd5bd3ef18de457",
+          "verified": true,
+          "peak_rss": 114446336,
+          "peak_commit": 114147328,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            27762496,
+            27762496
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "ad75936f31411e4e64db6ec8fd2a441ed92a89adec5fa8e8946ee80eb8356a2b",
+          "sim_seed": 613,
+          "engine": "terminal38",
+          "components": {
+            "low": 4,
+            "high": 188,
+            "writes": 97
+          },
+          "steering_speed": 6,
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 295,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            },
+            "deep_terminal": 289
+          },
+          "k": 1,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 295,
+          "hmr": 194,
+          "ops": 70172,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "725ddad17f792b14ba9fbdc27c5e96c1e9f87fc60250ce24161820337f992ccd",
+          "verified": true,
+          "peak_rss": 115965952,
+          "peak_commit": 115322880,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28338880,
+            28338880
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "38f7f8a57914c07f7f8e8dfab80c5de23e54dba07b747fd4d3d0983fd88231bb",
+          "sim_seed": 11202,
+          "seed": 112,
+          "plane_seed": 112,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            19,
+            66
+          ],
+          "two_ands": 4,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 194,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 295,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.084,
+          "k": 2,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 294,
+          "hmr": 192,
+          "ops": 69915,
+          "nq": 128,
+          "nb": 192,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "67872d83a36ef6e48780a8714e378ade2454ce6b44950eea859c527a1b66afca",
+          "verified": true,
+          "peak_rss": 115965952,
+          "peak_commit": 115322880,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28242816,
+            28242816
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "ae78ff4937912480d60039c47f48864f334fe0c79a074995ffbeeca9475bafd4",
+          "sim_seed": 11203,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            10,
+            18,
+            69
+          ],
+          "two_ands": 5,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 193,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 294,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.096,
+          "k": 3,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 294,
+          "hmr": 194,
+          "ops": 70139,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "e4fffb7c9e6e1c3291df6c337eb83d3fc580237fa8060600c53f79cd99bd61f2",
+          "verified": true,
+          "peak_rss": 116748288,
+          "peak_commit": 116838400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28242816,
+            28242816
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "3697eeb96adcfbf9af0303b6bff2c83d1482456e4e644f8ad917648c9d313939",
+          "sim_seed": 11204,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            13,
+            72
+          ],
+          "two_ands": 3,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 193,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 294,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.075,
+          "k": 4,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 294,
+          "hmr": 192,
+          "ops": 70301,
+          "nq": 128,
+          "nb": 192,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "3e4a339ecb2c00a0a6ab18c839b58a76f1811bf9ac0acfb3666b770be4e1cd0c",
+          "verified": true,
+          "peak_rss": 116453376,
+          "peak_commit": 116711424,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28242816,
+            28242816
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "7702c0c61656a08b46654fb698639ad9b7a0080f9b1c6ed73748268fcda5390d",
+          "sim_seed": 11205,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            9,
+            19,
+            69
+          ],
+          "two_ands": 5,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 193,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 294,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.067,
+          "k": 5,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "folded_rank": 30,
+          "folded_writes": 0,
+          "groups": [
+            11,
+            9,
+            77
+          ],
+          "two_ands": 5,
+          "tail_functional": 83882172093008182586694033992372460119085510883544506745,
+          "terminal_repair": 0,
+          "ccx": 295,
+          "hmr": 193,
+          "ops": 70272,
+          "nq": 128,
+          "nb": 193,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "20671e59f18307ef1b3d882c6c9e1e801210ffa06f924299f3a9049107eac012",
+          "verified": true,
+          "peak_rss": 115965952,
+          "peak_commit": 115322880,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28338880,
+            28338880
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "6b1898210e63e4a81cf28daaa51f2426eeda32604ffd73dc2075838c4c981fea",
+          "sim_seed": 122,
+          "engine": "terminal38",
+          "components": {
+            "low": 4,
+            "high": 194,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 295,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.064,
+          "k": 6,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 295,
+          "hmr": 194,
+          "ops": 70576,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "83c0168cdb5b1cb5d90095134fee9e1de4b2fef2764200b94746085b4213b9a3",
+          "verified": true,
+          "peak_rss": 116547584,
+          "peak_commit": 116711424,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28338880,
+            28338880
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "b4fbf40da126596e67472db7529e3fe4a9cfea8b98a219477f4fc688b8889697",
+          "sim_seed": 11207,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            17,
+            68
+          ],
+          "two_ands": 4,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 194,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 295,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.063,
+          "k": 7,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "engine": "three_block555",
+          "H": 94,
+          "rank": 24,
+          "omitted_9_11_13": false,
+          "seed": 112,
+          "groups": [
+            [
+              1,
+              2,
+              3,
+              7,
+              11
+            ],
+            [
+              4,
+              8,
+              12,
+              13,
+              14
+            ],
+            [
+              5,
+              6,
+              9,
+              10,
+              15
+            ]
+          ],
+          "blocks": [
+            54,
+            54,
+            54
+          ],
+          "refills": 23,
+          "components": {
+            "low": 11,
+            "window_start": 79,
+            "writes": 162,
+            "refill": 23
+          },
+          "mode": "strict_xor",
+          "ccx": 275,
+          "hmr": 113,
+          "ops": 47503,
+          "nq": 128,
+          "nb": 113,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "e1d2408a2f9ed4787d203f0d041f919bd6cafefdf37d3c3431efe44d9d2a0512",
+          "verified": true,
+          "peak_rss": 116244480,
+          "peak_commit": 116416512,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            26417600,
+            26417600
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "f67dc7e56ff790d74d85692e21f0abcc3c79a4ea1cbdedf39695800f5f2fd35e",
+          "sim_seed": 11412,
+          "tournament": {
+            "rank16": 24,
+            "omitted": false,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 256,
+              "seeds": [
+                275,
+                277,
+                275
+              ]
+            },
+            "stream108": {
+              "bound": 277,
+              "seeds": []
+            },
+            "best47": 275,
+            "folded38_bound": 261,
+            "folded38": 278
+          },
+          "elapsed": 23.3,
+          "k": 8,
+          "rank8": 29,
+          "rank16": 24
+        },
+        {
+          "ccx": 294,
+          "hmr": 194,
+          "ops": 70096,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "d10a363d597fed27f47fa234adcecedf89caa126a6294de8c074f23b0e64d41b",
+          "verified": true,
+          "peak_rss": 113606656,
+          "peak_commit": 113999872,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28242816,
+            28242816
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "c372035c8117bf3f205124a1d8979010168d361636f940b3073d30c6c29feff8",
+          "sim_seed": 11209,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            16,
+            69
+          ],
+          "two_ands": 3,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 193,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 294,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.073,
+          "k": 9,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "engine": "three_block555",
+          "H": 94,
+          "rank": 22,
+          "omitted_9_11_13": false,
+          "seed": 112,
+          "groups": [
+            [
+              1,
+              2,
+              3,
+              7,
+              11
+            ],
+            [
+              4,
+              8,
+              12,
+              13,
+              14
+            ],
+            [
+              5,
+              6,
+              9,
+              10,
+              15
+            ]
+          ],
+          "blocks": [
+            49,
+            49,
+            49
+          ],
+          "refills": 23,
+          "components": {
+            "low": 11,
+            "window_start": 79,
+            "writes": 147,
+            "refill": 23
+          },
+          "mode": "strict_xor",
+          "ccx": 260,
+          "hmr": 113,
+          "ops": 44507,
+          "nq": 128,
+          "nb": 113,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "c80fdf0a8fad1574d2238b78b5aaa12a931e2a4ae69729c2fa3947b4cc721c6b",
+          "verified": true,
+          "peak_rss": 116244480,
+          "peak_commit": 116416512,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            24976640,
+            24976640
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "e53f0c72f0f6e1e34059196da21dcc9cf55e9111d3c67752d1f18a44e111b2ed",
+          "sim_seed": 11412,
+          "tournament": {
+            "rank16": 22,
+            "omitted": false,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 241,
+              "seeds": [
+                260,
+                262,
+                260
+              ]
+            },
+            "stream108": {
+              "bound": 262,
+              "seeds": []
+            },
+            "best47": 260,
+            "folded38_bound": 241,
+            "folded38": 271
+          },
+          "elapsed": 18.76,
+          "k": 10,
+          "rank8": 28,
+          "rank16": 22
+        },
+        {
+          "ccx": 293,
+          "hmr": 192,
+          "ops": 69792,
+          "nq": 128,
+          "nb": 192,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "9fd8a25018dc8a3c008ce913d4e49a7169ebc8cf02374cd5768dc13d00e6037a",
+          "verified": true,
+          "peak_rss": 117800960,
+          "peak_commit": 117870592,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28146752,
+            28146752
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "ef7e426a2b4049d63de0fdb7cdb48c0a7d2131f1e91f48d1051f80c335be7f0c",
+          "sim_seed": 11211,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            10,
+            22,
+            65
+          ],
+          "two_ands": 4,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 192,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 293,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.06,
+          "k": 11,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "engine": "three_block555",
+          "H": 94,
+          "rank": 22,
+          "omitted_9_11_13": false,
+          "seed": 112,
+          "groups": [
+            [
+              1,
+              2,
+              3,
+              7,
+              11
+            ],
+            [
+              4,
+              8,
+              12,
+              13,
+              14
+            ],
+            [
+              5,
+              6,
+              9,
+              10,
+              15
+            ]
+          ],
+          "blocks": [
+            49,
+            49,
+            49
+          ],
+          "refills": 23,
+          "components": {
+            "low": 11,
+            "window_start": 79,
+            "writes": 147,
+            "refill": 23
+          },
+          "mode": "strict_xor",
+          "ccx": 260,
+          "hmr": 113,
+          "ops": 44226,
+          "nq": 128,
+          "nb": 113,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "c301b5739a49e977dbbac0bbac5321800b8c94418c88a2ed1631e3e77a4fa288",
+          "verified": true,
+          "peak_rss": 116244480,
+          "peak_commit": 116416512,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            24976640,
+            24976640
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "2d1dc4a7481f91a366cc8c4bc005120a1b4fbb57b0e687441391c132558b3517",
+          "sim_seed": 11412,
+          "tournament": {
+            "rank16": 22,
+            "omitted": false,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 241,
+              "seeds": [
+                260,
+                262,
+                260
+              ]
+            },
+            "stream108": {
+              "bound": 262,
+              "seeds": []
+            },
+            "best47": 260,
+            "folded38_bound": 241,
+            "folded38": 271
+          },
+          "elapsed": 17.245,
+          "k": 12,
+          "rank8": 28,
+          "rank16": 22
+        },
+        {
+          "ccx": 293,
+          "hmr": 194,
+          "ops": 70540,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "a4801c524b0e3b24c0af86837f8b061d601ccc720bccbd0df62de2b8196967a2",
+          "verified": true,
+          "peak_rss": 117800960,
+          "peak_commit": 117870592,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28146752,
+            28146752
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "b72d631c83544ced1912c81eb4116ff851d08ff589a1467f81bccadc4f12d797",
+          "sim_seed": 11213,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            15,
+            70
+          ],
+          "two_ands": 2,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 192,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 293,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.058,
+          "k": 13,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "engine": "three_block555",
+          "H": 94,
+          "rank": 20,
+          "omitted_9_11_13": false,
+          "seed": 112,
+          "groups": [
+            [
+              1,
+              2,
+              3,
+              7,
+              11
+            ],
+            [
+              4,
+              8,
+              12,
+              13,
+              14
+            ],
+            [
+              5,
+              6,
+              9,
+              10,
+              15
+            ]
+          ],
+          "blocks": [
+            47,
+            47,
+            47
+          ],
+          "refills": 23,
+          "components": {
+            "low": 11,
+            "window_start": 79,
+            "writes": 141,
+            "refill": 23
+          },
+          "mode": "strict_xor",
+          "ccx": 254,
+          "hmr": 113,
+          "ops": 43335,
+          "nq": 128,
+          "nb": 113,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "f0c61fca562c25a973e0e75e1fb48217add9c3c0d3b803d31ee1436061588047",
+          "verified": true,
+          "peak_rss": 116244480,
+          "peak_commit": 116416512,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            24400256,
+            24400256
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "d93a5ceb11adefd271f8037a7607566d966958d59185e987e65e13e66ef76477",
+          "sim_seed": 11412,
+          "tournament": {
+            "rank16": 20,
+            "omitted": false,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 238,
+              "seeds": [
+                254,
+                256,
+                254
+              ]
+            },
+            "stream108": {
+              "bound": 247,
+              "seeds": [
+                279,
+                279,
+                279
+              ]
+            },
+            "best47": 254,
+            "folded38_bound": 221,
+            "folded38": 265
+          },
+          "elapsed": 16.884,
+          "k": 14,
+          "rank8": 27,
+          "rank16": 20
+        }
+      ],
+      "peak_rss": 117800960,
+      "whole_family_replay": {
+        "tool": "dfthcsos.scoreinfra.circuits.recover_words_from_circuits",
+        "shots_per_address": 12,
+        "shots_per_dir": 18012,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "workspace_errors": 0,
+        "submission_sha256": "cf4ed7e49f5d1048feac5997c57f3c6dadeeaaae685d69764711830ab24abc36",
+        "word_sha256": "89774abc41ec51c0eff989d63eb0c8fcd5d3b235cd5edac179493bad0d96e814",
+        "salt": "112-whole-family",
+        "toffoli_both": 8556.0,
+        "peak_rss": 112037888,
+        "peak_commit": 113057792,
+        "elapsed": 14.98188909998862
+      },
+      "delta_to_100": 12592374.591109842,
+      "ccx_over_limit": 332
+    },
+    "trio": {
+      "source": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_106_gpu_v9_locking_strike\\exports\\15_95_29_trio.npz",
+      "source_sha256": "38775d5efb39b3e6c3d828b5815c2826cd917e6850e82512917156b64070f280",
+      "submission_sha256": "e956fffd94190bd2a342f460cd41e19bc2805bcdee9fd5d84a2b64c207bbf2bd",
+      "metrics": {
+        "error_1": 0.019937131819599017,
+        "error_2": 0.01990526396997345,
+        "Lambda": 283.4088401739789,
+        "E_SOS": -22144.188262,
+        "E_gap": 3.914912000000186,
+        "lambda_eff": 46.9437408249358,
+        "gap_in_domain": true
+      },
+      "resources": {
+        "brot": 7,
+        "keep_bits": 10,
+        "angles_toffoli_per_pass": 4318.0,
+        "angles_toffoli": 8636,
+        "angles_qubits": 128,
+        "angles_selection_qubits": 11,
+        "angles_persistent_qubits": 35,
+        "angles_temporary_qubits": 82,
+        "outer_state_prep_toffoli": 343,
+        "inner_state_prep_toffoli": 3458,
+        "givens_rotations_toffoli": 1950,
+        "outer_state_prep_persistent_qubits": 40,
+        "outer_state_prep_temporary_qubits": 90,
+        "outer_state_prep_qubits": 130,
+        "inner_state_prep_persistent_qubits": 43,
+        "inner_state_prep_temporary_qubits": 287,
+        "inner_state_prep_qubits": 330,
+        "heuristic_persistent_qubits": 83,
+        "heuristic_temporary_qubits": 287,
+        "heuristic_toffoli": 5751,
+        "heuristic_qubits": 370,
+        "persistent_qubits": 118,
+        "temporary_qubits": 287,
+        "toffoli": 14387,
+        "qubits": 405,
+        "angles_within_cap": true
+      },
+      "ccx_pass": 4318,
+      "score": 273528737.69558233,
+      "beat_limit": 3947,
+      "loaders": [
+        {
+          "ccx": 297,
+          "hmr": 194,
+          "ops": 70823,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "4df72be2e9a408bb49562b30b9122c6b588ad4e4a9539d0f9d4d0322a1ef6c5e",
+          "verified": true,
+          "peak_rss": 117800960,
+          "peak_commit": 117870592,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28531008,
+            28531008
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "ce6577f926a8dd41e4063f53e288213c3262e0c9b3a79066b6ae50a94e46fb55",
+          "sim_seed": 11200,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            17,
+            68
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 196,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 297,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.091,
+          "k": 0,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 294,
+          "hmr": 193,
+          "ops": 70138,
+          "nq": 128,
+          "nb": 193,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "ee455cbc3fa84ba7098ff75faa060cbc0aeb2b49ac5e433cf9674ddb2e52e11b",
+          "verified": true,
+          "peak_rss": 116748288,
+          "peak_commit": 116838400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28242816,
+            28242816
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "ef04b848f1463287d78cc53a4ec5d3994abcc8ce434864dd063db3550e62a81a",
+          "sim_seed": 11201,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            11,
+            12,
+            74
+          ],
+          "two_ands": 4,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 193,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 294,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.099,
+          "k": 1,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 297,
+          "hmr": 194,
+          "ops": 70717,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "e460e2c1e622a77a11a75a65e8a5ebdd39d5f5ef8e12a6f2af5aa594d88ee55b",
+          "verified": true,
+          "peak_rss": 117800960,
+          "peak_commit": 117870592,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28531008,
+            28531008
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "2261c5fde285724ebf2b76c54616936aa773936af6f550b19b06b2508d46f9d7",
+          "sim_seed": 11202,
+          "seed": 112,
+          "plane_seed": 112,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            16,
+            69
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 196,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 297,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.09,
+          "k": 2,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 297,
+          "hmr": 193,
+          "ops": 70278,
+          "nq": 128,
+          "nb": 193,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "81e5d68ee7670eab43ab71d4940837e73d0ba20a84a76e430405cbd84f5190fb",
+          "verified": true,
+          "peak_rss": 115126272,
+          "peak_commit": 114745344,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28531008,
+            28531008
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "11e64ab186ae6a976894a2ccb16e251cffe382bbbcadaf5f946651bb5c48120f",
+          "sim_seed": 11203,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            19,
+            66
+          ],
+          "two_ands": 7,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 196,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 297,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.095,
+          "k": 3,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 296,
+          "hmr": 194,
+          "ops": 70578,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "c3b2ad623141cade5764f2769457fb82986261170c0170c9bcfddf143c0e7b96",
+          "verified": true,
+          "peak_rss": 117800960,
+          "peak_commit": 117870592,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28434944,
+            28434944
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "873c6d1dbc8b8144d9a32556fbbab404465fe735880740305c749b66b1b5b713",
+          "sim_seed": 11204,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            21,
+            64
+          ],
+          "two_ands": 5,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 195,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 296,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.089,
+          "k": 4,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 297,
+          "hmr": 194,
+          "ops": 70501,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "7244b5a6b3f0789a9f65f4fe5131addc005b97bc7b3a198b36a5b1f5f89af7d5",
+          "verified": true,
+          "peak_rss": 115658752,
+          "peak_commit": 115593216,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28531008,
+            28531008
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "fbd2c9cb630bb91ba6318dadb891cb2bf65a5e181efc886dad846a55ac02d139",
+          "sim_seed": 11205,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            15,
+            70
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 196,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 297,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.088,
+          "k": 5,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 297,
+          "hmr": 194,
+          "ops": 70418,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "971e603477bbdeb05b4a298c38abaeb12dfca85d482c60df9189b03242dfc40c",
+          "verified": true,
+          "peak_rss": 117800960,
+          "peak_commit": 117870592,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28531008,
+            28531008
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "857bfcd25985ffe874c7bbec115f82532fc05c42c018282d428e2a562d1e078d",
+          "sim_seed": 11206,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            11,
+            74
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 196,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 297,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.081,
+          "k": 6,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 298,
+          "hmr": 195,
+          "ops": 70899,
+          "nq": 128,
+          "nb": 195,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "95688bb3ed7eb8e6839f9b8af6a79c836a7f97cf6948fafcb673dd9b9066b2ec",
+          "verified": true,
+          "peak_rss": 116613120,
+          "peak_commit": 117067776,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28627072,
+            28627072
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "57e6c4679e80638777751984e8b47e9d1410d1c3eeb2b635611a8c1cb0e11f21",
+          "sim_seed": 11207,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            13,
+            13,
+            71
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 197,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 298,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.091,
+          "k": 7,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 298,
+          "hmr": 194,
+          "ops": 70781,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "251a4c0405e150e22aec596386293933d434a72d8d57fd396731eb9d0dedbe9f",
+          "verified": true,
+          "peak_rss": 117907456,
+          "peak_commit": 117870592,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28627072,
+            28627072
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "fb9f144831153aec010b66e02a8630375aa172feed099edd66528c7a66f5da81",
+          "sim_seed": 11208,
+          "seed": 112,
+          "plane_seed": 112,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            15,
+            70
+          ],
+          "two_ands": 7,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 197,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 298,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.088,
+          "k": 8,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 293,
+          "hmr": 192,
+          "ops": 69620,
+          "nq": 128,
+          "nb": 192,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "64a6af1e2cdb680f2a20fab2d61d36cf54d21a85cab27bd31f7b273afa7c68b9",
+          "verified": true,
+          "peak_rss": 116674560,
+          "peak_commit": 117067776,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28146752,
+            28146752
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "975da2bef80f8ae9ef5a7643b626597507451c3bfc59112c95e8ebd91ff9d8c4",
+          "sim_seed": 11209,
+          "seed": 112,
+          "plane_seed": 112,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            10,
+            20,
+            67
+          ],
+          "two_ands": 4,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 192,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 293,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.08,
+          "k": 9,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "engine": "three_block555",
+          "H": 94,
+          "rank": 20,
+          "omitted_9_11_13": false,
+          "seed": 112,
+          "groups": [
+            [
+              1,
+              2,
+              3,
+              7,
+              11
+            ],
+            [
+              4,
+              8,
+              12,
+              13,
+              14
+            ],
+            [
+              5,
+              6,
+              9,
+              10,
+              15
+            ]
+          ],
+          "blocks": [
+            47,
+            47,
+            47
+          ],
+          "refills": 23,
+          "components": {
+            "low": 11,
+            "window_start": 79,
+            "writes": 141,
+            "refill": 23
+          },
+          "mode": "strict_xor",
+          "ccx": 254,
+          "hmr": 113,
+          "ops": 43469,
+          "nq": 128,
+          "nb": 113,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "8415101b380e12f45224872c55eb4db687962f7c87d8150c1f8243f969893783",
+          "verified": true,
+          "peak_rss": 112549888,
+          "peak_commit": 112717824,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            24400256,
+            24400256
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "5573c0c7f541da235b9ff53b55144e6c11028d1d98f637b1a1876952ff2d1c30",
+          "sim_seed": 11412,
+          "tournament": {
+            "rank16": 20,
+            "omitted": false,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 238,
+              "seeds": [
+                254,
+                256,
+                254
+              ]
+            },
+            "stream108": {
+              "bound": 247,
+              "seeds": [
+                278,
+                279,
+                278
+              ]
+            },
+            "best47": 254,
+            "folded38_bound": 221,
+            "folded38": 269
+          },
+          "elapsed": 26.584,
+          "k": 10,
+          "rank8": 27,
+          "rank16": 20
+        },
+        {
+          "ccx": 296,
+          "hmr": 193,
+          "ops": 70153,
+          "nq": 128,
+          "nb": 193,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "ff2f2c1ed0ecfaf9bc9f15c5e75bbe0dfd61afd7d5ab9d904d11b2d6cbcb4878",
+          "verified": true,
+          "peak_rss": 116805632,
+          "peak_commit": 117862400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28434944,
+            28434944
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "601838021c6c3c94915de222ca7708d7794a688c3855972ab0b2129502a2ff17",
+          "sim_seed": 11211,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            11,
+            17,
+            69
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 195,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 296,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.086,
+          "k": 11,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "engine": "three_block555",
+          "H": 94,
+          "rank": 20,
+          "omitted_9_11_13": false,
+          "seed": 112,
+          "groups": [
+            [
+              1,
+              2,
+              3,
+              7,
+              11
+            ],
+            [
+              4,
+              8,
+              12,
+              13,
+              14
+            ],
+            [
+              5,
+              6,
+              9,
+              10,
+              15
+            ]
+          ],
+          "blocks": [
+            47,
+            47,
+            47
+          ],
+          "refills": 23,
+          "components": {
+            "low": 11,
+            "window_start": 79,
+            "writes": 141,
+            "refill": 23
+          },
+          "mode": "strict_xor",
+          "ccx": 254,
+          "hmr": 113,
+          "ops": 43141,
+          "nq": 128,
+          "nb": 113,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "11cf06c210275d0a1c260e7abeb8793fbf71859de84a06f4f75613398d421804",
+          "verified": true,
+          "peak_rss": 114884608,
+          "peak_commit": 115634176,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            24400256,
+            24400256
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "12c7e2f125981ff2671f2194d5f6d0325175b02ff950144d3e41f48a3a4a2e61",
+          "sim_seed": 11412,
+          "tournament": {
+            "rank16": 20,
+            "omitted": false,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 238,
+              "seeds": [
+                254,
+                256,
+                254
+              ]
+            },
+            "stream108": {
+              "bound": 247,
+              "seeds": [
+                279,
+                278,
+                278
+              ]
+            },
+            "best47": 254,
+            "folded38_bound": 221,
+            "folded38": 264
+          },
+          "elapsed": 22.652,
+          "k": 12,
+          "rank8": 27,
+          "rank16": 20
+        },
+        {
+          "ccx": 296,
+          "hmr": 193,
+          "ops": 70470,
+          "nq": 128,
+          "nb": 193,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "3642394a6e02f3a6b9d2c324f15263c596b31abada8c35a80593be9f0bc78697",
+          "verified": true,
+          "peak_rss": 116805632,
+          "peak_commit": 117862400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28434944,
+            28434944
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "a487bb4670be20d8ec53ea4aac2e215ea30006cf3a37e6352860bfcfa56a12d2",
+          "sim_seed": 11213,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            11,
+            18,
+            68
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 195,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 296,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.057,
+          "k": 13,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "engine": "three_block555",
+          "H": 94,
+          "rank": 20,
+          "omitted_9_11_13": false,
+          "seed": 112,
+          "groups": [
+            [
+              1,
+              2,
+              3,
+              7,
+              11
+            ],
+            [
+              4,
+              8,
+              12,
+              13,
+              14
+            ],
+            [
+              5,
+              6,
+              9,
+              10,
+              15
+            ]
+          ],
+          "blocks": [
+            47,
+            47,
+            47
+          ],
+          "refills": 23,
+          "components": {
+            "low": 11,
+            "window_start": 79,
+            "writes": 141,
+            "refill": 23
+          },
+          "mode": "strict_xor",
+          "ccx": 254,
+          "hmr": 113,
+          "ops": 43557,
+          "nq": 128,
+          "nb": 113,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "c555c20a238e2557e9c2bfaeb3aca634580d17d4495a20235067c740b4bbcc95",
+          "verified": true,
+          "peak_rss": 115052544,
+          "peak_commit": 116043776,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            24400256,
+            24400256
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "f427bdc39baf6d614d9aec98f61fb670f7940b18adc19d73bd6d147323d0525d",
+          "sim_seed": 11412,
+          "tournament": {
+            "rank16": 20,
+            "omitted": false,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 238,
+              "seeds": [
+                254,
+                256,
+                254
+              ]
+            },
+            "stream108": {
+              "bound": 247,
+              "seeds": [
+                279,
+                278,
+                278
+              ]
+            },
+            "best47": 254,
+            "folded38_bound": 221,
+            "folded38": 267
+          },
+          "elapsed": 18.858,
+          "k": 14,
+          "rank8": 27,
+          "rank16": 20
+        }
+      ],
+      "peak_rss": 117907456,
+      "whole_family_replay": {
+        "tool": "dfthcsos.scoreinfra.circuits.recover_words_from_circuits",
+        "shots_per_address": 12,
+        "shots_per_dir": 18012,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "workspace_errors": 0,
+        "submission_sha256": "e956fffd94190bd2a342f460cd41e19bc2805bcdee9fd5d84a2b64c207bbf2bd",
+        "word_sha256": "34a72aba81893346f3a9415616cebce3603b467fa3350b64aaaa445ec5efc2f1",
+        "salt": "112-whole-family",
+        "toffoli_both": 8636.0,
+        "peak_rss": 113168384,
+        "peak_commit": 113483776,
+        "elapsed": 15.718253500002902
+      },
+      "delta_to_100": 14095857.272673637,
+      "ccx_over_limit": 371
+    },
+    "pair": {
+      "source": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_106_gpu_v9_locking_strike\\exports\\15_95_29_pair.npz",
+      "source_sha256": "59d0740cb2cf70780ccf12fb4012978b561165e95c3dff4c2f9204e1dbb0c142",
+      "submission_sha256": "4050a1755b31e2693cd78901623d417910ff4677fe2ac0c1c5e3dca2ffe2c811",
+      "metrics": {
+        "error_1": 0.019874169631113332,
+        "error_2": 0.01977879274548764,
+        "Lambda": 283.34548049566115,
+        "E_SOS": -22144.188262,
+        "E_gap": 3.914912000000186,
+        "lambda_eff": 46.93845659487346,
+        "gap_in_domain": true
+      },
+      "resources": {
+        "brot": 7,
+        "keep_bits": 10,
+        "angles_toffoli_per_pass": 4314.0,
+        "angles_toffoli": 8628,
+        "angles_qubits": 128,
+        "angles_selection_qubits": 11,
+        "angles_persistent_qubits": 35,
+        "angles_temporary_qubits": 82,
+        "outer_state_prep_toffoli": 343,
+        "inner_state_prep_toffoli": 3458,
+        "givens_rotations_toffoli": 1950,
+        "outer_state_prep_persistent_qubits": 40,
+        "outer_state_prep_temporary_qubits": 90,
+        "outer_state_prep_qubits": 130,
+        "inner_state_prep_persistent_qubits": 43,
+        "inner_state_prep_temporary_qubits": 287,
+        "inner_state_prep_qubits": 330,
+        "heuristic_persistent_qubits": 83,
+        "heuristic_temporary_qubits": 287,
+        "heuristic_toffoli": 5751,
+        "heuristic_qubits": 370,
+        "persistent_qubits": 118,
+        "temporary_qubits": 287,
+        "toffoli": 14379,
+        "qubits": 405,
+        "angles_within_cap": true
+      },
+      "ccx_pass": 4314,
+      "score": 273345867.2879626,
+      "beat_limit": 3948,
+      "loaders": [
+        {
+          "ccx": 298,
+          "hmr": 195,
+          "ops": 71007,
+          "nq": 128,
+          "nb": 195,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "69d116b603bae568689eb0a33d6a1437275e0d398dbd72525c7bb949cd56a12b",
+          "verified": true,
+          "peak_rss": 116805632,
+          "peak_commit": 117862400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28627072,
+            28627072
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "e6f66eff53713c4abb2a5f4e266ccd82ab4b1ccf986b76e3afc270d199d8c73f",
+          "sim_seed": 11200,
+          "seed": 112,
+          "plane_seed": 112,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            13,
+            14,
+            70
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 197,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 298,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.054,
+          "k": 0,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 293,
+          "hmr": 194,
+          "ops": 70366,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "28f4b8e1a7358054173a495821f3319b0eb50733683fa6cb1504700e0fb07678",
+          "verified": true,
+          "peak_rss": 118468608,
+          "peak_commit": 117968896,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28146752,
+            28146752
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "fac5cda4d1e739c798adbcfe8d0556e5ae49f115e1bb3d42b3f09bebd91fa675",
+          "sim_seed": 11201,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            21,
+            64
+          ],
+          "two_ands": 2,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 192,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 293,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.06,
+          "k": 1,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 294,
+          "hmr": 194,
+          "ops": 70234,
+          "nq": 128,
+          "nb": 194,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "c4d84196db012ca79154ff2eaa1bfa343cf4f930b2c0ecd0e80b14824cb96991",
+          "verified": true,
+          "peak_rss": 117239808,
+          "peak_commit": 117862400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28242816,
+            28242816
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "cf6816687cd28f527fe65dbaccf33c33e764f8f413b65c9502c61e076de8b9c1",
+          "sim_seed": 11202,
+          "seed": 112,
+          "plane_seed": 112,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            12,
+            19,
+            66
+          ],
+          "two_ands": 3,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 193,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 294,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.053,
+          "k": 2,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 298,
+          "hmr": 195,
+          "ops": 70954,
+          "nq": 128,
+          "nb": 195,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "0f67d81da60a2033f7d0007216ef003922259b60dbc073edd2250063fe996a04",
+          "verified": true,
+          "peak_rss": 118505472,
+          "peak_commit": 118390784,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28627072,
+            28627072
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "2cb368a267060524efbe39d9ad37eb3491d8f16501de8771230465ec5f0f6ffa",
+          "sim_seed": 11203,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            13,
+            16,
+            68
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 197,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 298,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.056,
+          "k": 3,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 291,
+          "hmr": 193,
+          "ops": 69500,
+          "nq": 128,
+          "nb": 193,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "4f1e9ba3cde4b92afd4dc0a90add3bab266121bf5bfbbe618b18d983f553a2a3",
+          "verified": true,
+          "peak_rss": 117288960,
+          "peak_commit": 117862400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            27954624,
+            27954624
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "e4a6de031c5a45e7af50d33fa42bba762ffd643c0dd682ca8b88550c0a06cb2e",
+          "sim_seed": 11204,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            11,
+            21,
+            65
+          ],
+          "two_ands": 1,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 190,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 291,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.055,
+          "k": 4,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 293,
+          "hmr": 193,
+          "ops": 70307,
+          "nq": 128,
+          "nb": 193,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "3692170969677e580947ed9c67a135b64238012f4f0354b9667f57b0ca4aca4a",
+          "verified": true,
+          "peak_rss": 118505472,
+          "peak_commit": 118390784,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28146752,
+            28146752
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "a4ebd9d6805fbe0c2a8a6ef3add99437f164f0ba71b9b3e1af09a75ad3261697",
+          "sim_seed": 11205,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            11,
+            20,
+            66
+          ],
+          "two_ands": 3,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 192,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 293,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.055,
+          "k": 5,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 295,
+          "hmr": 193,
+          "ops": 69911,
+          "nq": 128,
+          "nb": 193,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "719e5246cdee9f4c34da868d8bf312605da0b58ffc0e52d6dae3abebc38f2b20",
+          "verified": true,
+          "peak_rss": 117288960,
+          "peak_commit": 117862400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28338880,
+            28338880
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "1af99c54ae2a8e01a93b964a12ae3eb3cf8b612b33995557c50b62beff582c51",
+          "sim_seed": 11206,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            11,
+            19,
+            67
+          ],
+          "two_ands": 5,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 194,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 295,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.055,
+          "k": 6,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 297,
+          "hmr": 195,
+          "ops": 70334,
+          "nq": 128,
+          "nb": 195,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "cb2f18b50f876810ddfd7c803966750dd1bde6c79df33e521fb4e9650d8cabf1",
+          "verified": true,
+          "peak_rss": 118505472,
+          "peak_commit": 118390784,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28531008,
+            28531008
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "694d85ff16d31b39f8b425ffa2fc094927e783d14270509b861830028e9abbf5",
+          "sim_seed": 11207,
+          "seed": 112,
+          "plane_seed": 112,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            13,
+            22,
+            62
+          ],
+          "two_ands": 5,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 196,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 297,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.054,
+          "k": 7,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 300,
+          "hmr": 198,
+          "ops": 71835,
+          "nq": 128,
+          "nb": 198,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "cdc8ca7936fb8be46265ab5836f21267099f0acb9136c31adc6ebb3127ef8f26",
+          "verified": true,
+          "peak_rss": 117288960,
+          "peak_commit": 117862400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28819200,
+            28819200
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "8bfb0390dabb029fc1cd6698893d5f81b9a951cb0b1fd9b0828dfa1fa7a711e5",
+          "sim_seed": 11208,
+          "seed": 112,
+          "plane_seed": 114,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            14,
+            19,
+            64
+          ],
+          "two_ands": 5,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 199,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 300,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": [
+                321,
+                323,
+                321
+              ]
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 3.561,
+          "k": 8,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 294,
+          "hmr": 193,
+          "ops": 70040,
+          "nq": 128,
+          "nb": 193,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "1e76f2de89716744485455d7d37fa93828e28cc0875052c92b31c3eb8a5ca2c5",
+          "verified": true,
+          "peak_rss": 118505472,
+          "peak_commit": 118390784,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28242816,
+            28242816
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "1a6d7bd2dec65f35de5d0d5c3f6e99eb154aab5e386975fa4d02232c6798b108",
+          "sim_seed": 11209,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            11,
+            16,
+            70
+          ],
+          "two_ands": 4,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 193,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 294,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.055,
+          "k": 9,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 296,
+          "hmr": 195,
+          "ops": 70578,
+          "nq": 128,
+          "nb": 195,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "32f5bd7444daeaebbc3b5009a6c0ff0ba672f7967cfa23b8e4a6768be39a0e1d",
+          "verified": true,
+          "peak_rss": 117288960,
+          "peak_commit": 117862400,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28434944,
+            28434944
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "874f3b9922d2eba568932e3c1e69d1b722fe272cdb151c5d477c12ad2322307c",
+          "sim_seed": 11210,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            13,
+            15,
+            69
+          ],
+          "two_ands": 4,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 195,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 296,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.053,
+          "k": 10,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "ccx": 295,
+          "hmr": 192,
+          "ops": 70306,
+          "nq": 128,
+          "nb": 192,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "4112435518a6ffece977bc8833ec6061595aebe30cbf858f074dcb934c698a3f",
+          "verified": true,
+          "peak_rss": 118747136,
+          "peak_commit": 118575104,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28338880,
+            28338880
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "456da34d9c0344d0e4cbdb0a5192a16c4198d17c607d83488732d87129696435",
+          "sim_seed": 11211,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            10,
+            20,
+            67
+          ],
+          "two_ands": 6,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 194,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 295,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.056,
+          "k": 11,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "engine": "three_block555",
+          "H": 94,
+          "rank": 20,
+          "omitted_9_11_13": false,
+          "seed": 112,
+          "groups": [
+            [
+              1,
+              2,
+              3,
+              7,
+              11
+            ],
+            [
+              4,
+              8,
+              12,
+              13,
+              14
+            ],
+            [
+              5,
+              6,
+              9,
+              10,
+              15
+            ]
+          ],
+          "blocks": [
+            47,
+            47,
+            47
+          ],
+          "refills": 23,
+          "components": {
+            "low": 11,
+            "window_start": 79,
+            "writes": 141,
+            "refill": 23
+          },
+          "mode": "strict_xor",
+          "ccx": 254,
+          "hmr": 113,
+          "ops": 43313,
+          "nq": 128,
+          "nb": 113,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "06c0436af8007c6e2524d2fdae565572cfce78972b8b1f25c347118be8e2a5a7",
+          "verified": true,
+          "peak_rss": 113831936,
+          "peak_commit": 114327552,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            24400256,
+            24400256
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "c67f2d9944f2b90434a62d06a69c9473cc6f092170c48f0d7f2535f2495f247f",
+          "sim_seed": 11412,
+          "tournament": {
+            "rank16": 20,
+            "omitted": false,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 238,
+              "seeds": [
+                254,
+                256,
+                254
+              ]
+            },
+            "stream108": {
+              "bound": 247,
+              "seeds": [
+                279,
+                279,
+                279
+              ]
+            },
+            "best47": 254,
+            "folded38_bound": 221,
+            "folded38": 264
+          },
+          "elapsed": 14.576,
+          "k": 12,
+          "rank8": 27,
+          "rank16": 20
+        },
+        {
+          "ccx": 298,
+          "hmr": 197,
+          "ops": 70888,
+          "nq": 128,
+          "nb": 197,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "e0541e7a1656d8e799958d4a09105a2e98ede890b1d6f630b4b7a5e8210e53c4",
+          "verified": true,
+          "peak_rss": 118747136,
+          "peak_commit": 118575104,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            28627072,
+            28627072
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "20dc3a79852ffcfb10a31ff6b2b8e037ccb6c988ecf00f5c314f3915211e7030",
+          "sim_seed": 11213,
+          "seed": 112,
+          "plane_seed": 113,
+          "mode": "strict_xor",
+          "H": 188,
+          "rank": 30,
+          "groups": [
+            14,
+            15,
+            68
+          ],
+          "two_ands": 4,
+          "engine": "paired_dynamic38",
+          "components": {
+            "low": 4,
+            "high": 197,
+            "writes": 97
+          },
+          "tournament": {
+            "rank16": 30,
+            "omitted": false,
+            "dynamic": 298,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 298,
+              "seeds": []
+            },
+            "stream108": {
+              "bound": 322,
+              "seeds": []
+            }
+          },
+          "elapsed": 0.06,
+          "k": 13,
+          "rank8": 30,
+          "rank16": 30
+        },
+        {
+          "engine": "two_block78",
+          "H": 94,
+          "rank": 16,
+          "omitted_9_11_13": false,
+          "seed": 112,
+          "groups": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          ],
+          "blocks": [
+            51,
+            59
+          ],
+          "refills": 19,
+          "components": {
+            "low": 11,
+            "window_start": 78,
+            "writes": 110,
+            "refill": 19
+          },
+          "mode": "strict_xor",
+          "ccx": 218,
+          "hmr": 108,
+          "ops": 35995,
+          "nq": 128,
+          "nb": 108,
+          "z_pow": 0,
+          "word_controls_external": 0,
+          "strict_xor": true,
+          "arb_z_probes_passed": 4,
+          "mutations_rejected": 11,
+          "mutations_total": 11,
+          "sha256": "f822d00520cf864683dc7c556ce9a257aa15c5bfa6434b0da195d0138999a3aa",
+          "verified": true,
+          "peak_rss": 114720768,
+          "peak_commit": 114409472,
+          "shots_per_direction": 96064,
+          "chunk_shots": 12,
+          "simulator_toffoli": [
+            20941952,
+            20941952
+          ],
+          "phase_errors": 0,
+          "selection_errors": 0,
+          "word_errors": 0,
+          "scratch_errors": 0,
+          "formal_arbitrary_z": true,
+          "delta_sha256": "5338bf385959324eabdc7fa7c654aa4c412376b6df9a703dbdf8d05696ecd296",
+          "sim_seed": 11412,
+          "tournament": {
+            "rank16": 16,
+            "omitted": false,
+            "carrier": "no independent parity",
+            "staged100": {
+              "bound": 217,
+              "seeds": [
+                224,
+                226,
+                224
+              ]
+            },
+            "stream108": {
+              "bound": 217,
+              "seeds": [
+                235,
+                234,
+                234
+              ]
+            },
+            "wide78": [
+              218,
+              218
+            ],
+            "best47": 218,
+            "folded38_bound": 179,
+            "folded38": 242
+          },
+          "elapsed": 14.378,
+          "k": 14,
+          "rank8": 23,
+          "rank16": 16
+        }
+      ],
+      "peak_rss": 118747136,
+      "whole_family_replay": {
+        "tool": "dfthcsos.scoreinfra.circuits.recover_words_from_circuits",
+        "shots_per_address": 12,
+        "shots_per_dir": 18012,
+        "word_errors": 0,
+        "phase_errors": 0,
+        "selection_errors": 0,
+        "workspace_errors": 0,
+        "submission_sha256": "4050a1755b31e2693cd78901623d417910ff4677fe2ac0c1c5e3dca2ffe2c811",
+        "word_sha256": "43be8bf6361055623ff3eb9cf48e09cc268c4d9ff819dce6f56be49ade9ccf08",
+        "salt": "112-whole-family",
+        "toffoli_both": 8628.0,
+        "peak_rss": 113090560,
+        "peak_commit": 113188864,
+        "elapsed": 16.96992770000361
+      },
+      "delta_to_100": 13912986.865053922,
+      "ccx_over_limit": 366
+    }
+  },
+  "fixtures": {
+    "A1501_carrier": {
+      "seed": 112,
+      "plane_seed": 113,
+      "mode": "carrier",
+      "H": 188,
+      "rank": 30,
+      "folded_rank": 30,
+      "folded_writes": 0,
+      "groups": [
+        10,
+        15,
+        72
+      ],
+      "two_ands": 6,
+      "tail_functional": null,
+      "terminal_repair": 0,
+      "engine": "carrier38",
+      "components": {
+        "low": 4,
+        "high": 188,
+        "writes": 97
+      },
+      "n_carriers": 5,
+      "ccx": 289,
+      "hmr": 186,
+      "ops": 70123,
+      "nq": 128,
+      "nb": 186,
+      "z_pow": 0,
+      "word_controls_external": 5950,
+      "strict_xor": false,
+      "arb_z_probes_passed": 0,
+      "mutations_rejected": 6,
+      "mutations_total": 6,
+      "sha256": "186cf2f499f119e58490a5600ca70d98316ac31abef97f49d363447775f0649b",
+      "verified": true,
+      "peak_rss": 118108160,
+      "peak_commit": 118448128,
+      "shots_per_direction": 96064,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        27762496,
+        27762496
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": false,
+      "delta_sha256": "63702eb534ea06ace8063fd18a517ed03589845ad0ab458ab1f6687a64454860",
+      "sim_seed": 217
+    },
+    "A1501_m16_omit": {
+      "engine": "two_block66",
+      "H": 94,
+      "rank": 16,
+      "omitted_9_11_13": true,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          10,
+          12,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        47,
+        47
+      ],
+      "refills": 16,
+      "components": {
+        "low": 8,
+        "window_start": 79,
+        "writes": 94,
+        "refill": 16
+      },
+      "mode": "strict_xor",
+      "ccx": 197,
+      "hmr": 103,
+      "ops": 32401,
+      "nq": 128,
+      "nb": 103,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "eee9c2e93afb25dc7a17da10ea18a91ba6909ba6ff6caf9607bddb13984e5f71",
+      "verified": true,
+      "peak_rss": 111562752,
+      "peak_commit": 112140288,
+      "shots_per_direction": 96064,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        18924608,
+        18924608
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "876a9cf7cc4a1a67fce0eaeb77dfce0553fefe4f9d7013f963796ed9f5747757",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 16,
+        "omitted": true,
+        "staged100": {
+          "bound": 188,
+          "seeds": [
+            197,
+            197,
+            197
+          ]
+        },
+        "stream108": {
+          "bound": 190,
+          "seeds": [
+            202,
+            202,
+            202
+          ]
+        },
+        "best47": 197,
+        "folded38_bound": 176,
+        "folded38": 238
+      },
+      "elapsed": 9.451
+    },
+    "A1501_m20_omit": {
+      "engine": "two_block66",
+      "H": 94,
+      "rank": 20,
+      "omitted_9_11_13": true,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          10,
+          12,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        54,
+        54
+      ],
+      "refills": 16,
+      "components": {
+        "low": 8,
+        "window_start": 79,
+        "writes": 108,
+        "refill": 16
+      },
+      "mode": "strict_xor",
+      "ccx": 211,
+      "hmr": 103,
+      "ops": 35361,
+      "nq": 128,
+      "nb": 103,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "9218cf3c3792455dd11e7b22a16143bfa06e4cc26f7145b7721930960901509a",
+      "verified": true,
+      "peak_rss": 113565696,
+      "peak_commit": 113803264,
+      "shots_per_direction": 96064,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        20269504,
+        20269504
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "1cacf2feceade14d13508f012702c705f6c6e24e387f4c6fe85aad33475a9bfe",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 20,
+        "omitted": true,
+        "staged100": {
+          "bound": 202,
+          "seeds": [
+            211,
+            211,
+            211
+          ]
+        },
+        "stream108": {
+          "bound": 214,
+          "seeds": []
+        },
+        "best47": 211,
+        "folded38_bound": 218
+      },
+      "elapsed": 9.76
+    },
+    "A1501_m22_omit": {
+      "engine": "two_block66",
+      "H": 94,
+      "rank": 22,
+      "omitted_9_11_13": true,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          10,
+          12,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        60,
+        60
+      ],
+      "refills": 16,
+      "components": {
+        "low": 8,
+        "window_start": 79,
+        "writes": 120,
+        "refill": 16
+      },
+      "mode": "strict_xor",
+      "ccx": 223,
+      "hmr": 103,
+      "ops": 37749,
+      "nq": 128,
+      "nb": 103,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "2de0ecf39534612e310a5048b70ff246bb0f6bf0a04db12d57ebe5bbbb536146",
+      "verified": true,
+      "peak_rss": 114118656,
+      "peak_commit": 114286592,
+      "shots_per_direction": 96064,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        21422272,
+        21422272
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "e19864f80e7741fd4c02832f4fd54d43560d0b03181d82e4706cf54459250568",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 22,
+        "omitted": true,
+        "staged100": {
+          "bound": 212,
+          "seeds": [
+            223,
+            223,
+            223
+          ]
+        },
+        "stream108": {
+          "bound": 226,
+          "seeds": []
+        },
+        "best47": 223,
+        "folded38_bound": 239
+      },
+      "elapsed": 10.29
+    },
+    "A1501_m24_omit": {
+      "engine": "two_block66",
+      "H": 94,
+      "rank": 24,
+      "omitted_9_11_13": true,
+      "seed": 458,
+      "groups": [
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          10,
+          12,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        65,
+        65
+      ],
+      "refills": 22,
+      "components": {
+        "low": 8,
+        "window_start": 79,
+        "writes": 130,
+        "refill": 22
+      },
+      "mode": "strict_xor",
+      "ccx": 239,
+      "hmr": 109,
+      "ops": 41129,
+      "nq": 128,
+      "nb": 109,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "ef5bc77b7641336c2797fae3e84d8dcdd90aa19272a81d1962ef05d2a9da5ac3",
+      "verified": true,
+      "peak_rss": 115257344,
+      "peak_commit": 115130368,
+      "shots_per_direction": 96064,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        22959296,
+        22959296
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "aaecdbc8c9bd7ec744f197daeb8e8931ee8ed64c1346941eba663cfc7a8e6af8",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 24,
+        "omitted": true,
+        "staged100": {
+          "bound": 224,
+          "seeds": [
+            240,
+            240,
+            239
+          ]
+        },
+        "stream108": {
+          "bound": 238,
+          "seeds": [
+            263,
+            263,
+            263
+          ]
+        },
+        "best47": 239,
+        "folded38_bound": 260
+      },
+      "elapsed": 19.124
+    },
+    "A1501_m30_omit": {
+      "engine": "two_block66",
+      "H": 94,
+      "rank": 30,
+      "omitted_9_11_13": true,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          10,
+          12,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        82,
+        82
+      ],
+      "refills": 23,
+      "components": {
+        "low": 8,
+        "window_start": 79,
+        "writes": 164,
+        "refill": 23
+      },
+      "mode": "strict_xor",
+      "ccx": 274,
+      "hmr": 110,
+      "ops": 47412,
+      "nq": 128,
+      "nb": 110,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "291fbcade30232fc8febf512c22e14d8591fa4035a2c3426f980c13ec2f41740",
+      "verified": true,
+      "peak_rss": 116133888,
+      "peak_commit": 116244480,
+      "shots_per_direction": 96064,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        26321536,
+        26321536
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "375de0744b305de9d06bdd5cabd9da0b2e9a27b90898d9106a6a6ebe311346f0",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 30,
+        "omitted": true,
+        "dynamic": 294,
+        "staged100": {
+          "bound": 258,
+          "seeds": [
+            274,
+            274,
+            274
+          ]
+        },
+        "stream108": {
+          "bound": 274,
+          "seeds": []
+        },
+        "best47": 274
+      },
+      "elapsed": 31.902
+    },
+    "A1501_terminal": {
+      "seed": 112,
+      "plane_seed": 113,
+      "mode": "strict_xor",
+      "H": 188,
+      "rank": 30,
+      "folded_rank": 30,
+      "folded_writes": 0,
+      "groups": [
+        11,
+        9,
+        77
+      ],
+      "two_ands": 5,
+      "tail_functional": 83882172093008182586694033992372460119085510883544506745,
+      "terminal_repair": 0,
+      "ccx": 295,
+      "hmr": 193,
+      "ops": 70272,
+      "nq": 128,
+      "nb": 193,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "20671e59f18307ef1b3d882c6c9e1e801210ffa06f924299f3a9049107eac012",
+      "verified": true,
+      "peak_rss": 115965952,
+      "peak_commit": 115322880,
+      "shots_per_direction": 96064,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        28338880,
+        28338880
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "6b1898210e63e4a81cf28daaa51f2426eeda32604ffd73dc2075838c4c981fea",
+      "sim_seed": 122,
+      "engine": "terminal38",
+      "components": {
+        "low": 4,
+        "high": 194,
+        "writes": 97
+      }
+    },
+    "A1588_actual_leader": {
+      "engine": "three_block555",
+      "H": 100,
+      "rank": 30,
+      "omitted_9_11_13": false,
+      "seed": 458,
+      "groups": [
+        [
+          4,
+          8,
+          12,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          7,
+          11
+        ],
+        [
+          5,
+          6,
+          9,
+          10,
+          15
+        ]
+      ],
+      "blocks": [
+        67,
+        67,
+        67
+      ],
+      "refills": 54,
+      "components": {
+        "low": 11,
+        "window_start": 79,
+        "writes": 201,
+        "refill": 54
+      },
+      "mode": "strict_xor",
+      "ccx": 345,
+      "hmr": 144,
+      "ops": 62470,
+      "nq": 128,
+      "nb": 144,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "3bed07389bdb422c5d1efce0d9ecf05c09c81f40b878a8eb4bfa56e5ebba3ecb",
+      "verified": true,
+      "peak_rss": 119955456,
+      "peak_commit": 120184832,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        35063040,
+        35063040
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "1fb350a064010e5df4d87efb87ca6563cf217166f574d8ba3075fb7634b13541",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 30,
+        "omitted": false,
+        "dynamic": 369,
+        "staged100": {
+          "bound": 304,
+          "seeds": [
+            346,
+            346,
+            345
+          ]
+        },
+        "stream108": {
+          "bound": 328,
+          "seeds": [
+            413,
+            412,
+            412
+          ]
+        },
+        "best47": 345
+      },
+      "elapsed": 42.049
+    },
+    "A1588_carrier": {
+      "seed": 112,
+      "plane_seed": 113,
+      "mode": "carrier",
+      "H": 199,
+      "rank": 30,
+      "folded_rank": 30,
+      "folded_writes": 0,
+      "groups": [
+        11,
+        16,
+        72
+      ],
+      "two_ands": 5,
+      "tail_functional": null,
+      "terminal_repair": 0,
+      "engine": "carrier38",
+      "components": {
+        "low": 4,
+        "high": 200,
+        "writes": 99
+      },
+      "n_carriers": 5,
+      "ccx": 303,
+      "hmr": 199,
+      "ops": 76190,
+      "nq": 128,
+      "nb": 199,
+      "z_pow": 0,
+      "word_controls_external": 6356,
+      "strict_xor": false,
+      "arb_z_probes_passed": 0,
+      "mutations_rejected": 6,
+      "mutations_total": 6,
+      "sha256": "551734b370b51721f4c49059148ba8058a3f3ecd0eb2da626a6ec8ae394e5ac1",
+      "verified": true,
+      "peak_rss": 119955456,
+      "peak_commit": 120184832,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        30794496,
+        30794496
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": false,
+      "delta_sha256": "8579f3a344e1aae57a49cd3691ffa7ad42a883c08d5f0c16da32a7d65bf5c991",
+      "sim_seed": 217
+    },
+    "A1588_m16": {
+      "engine": "two_block78",
+      "H": 100,
+      "rank": 16,
+      "omitted_9_11_13": false,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        51,
+        59
+      ],
+      "refills": 32,
+      "components": {
+        "low": 11,
+        "window_start": 78,
+        "writes": 110,
+        "refill": 32
+      },
+      "mode": "strict_xor",
+      "ccx": 231,
+      "hmr": 121,
+      "ops": 36544,
+      "nq": 128,
+      "nb": 121,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "5a061c9e84a9cba8401589b6c9c3ab75984de55965f012add7dcc7bdcfc3e055",
+      "verified": true,
+      "peak_rss": 111382528,
+      "peak_commit": 112193536,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        23476992,
+        23476992
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "3a34e19898705dd531e92087e938ea31c5c974c5d2d6702a602353d4c0515486",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 16,
+        "omitted": false,
+        "staged100": {
+          "bound": 223,
+          "seeds": [
+            236,
+            238,
+            237
+          ]
+        },
+        "stream108": {
+          "bound": 223,
+          "seeds": [
+            248,
+            248,
+            248
+          ]
+        },
+        "wide78": [
+          231,
+          232
+        ],
+        "best47": 231,
+        "folded38_bound": 172,
+        "folded38": 257
+      },
+      "elapsed": 25.609
+    },
+    "A1588_m16_omit": {
+      "engine": "two_block66",
+      "H": 100,
+      "rank": 16,
+      "omitted_9_11_13": true,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          10,
+          12,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        48,
+        48
+      ],
+      "refills": 29,
+      "components": {
+        "low": 8,
+        "window_start": 79,
+        "refill": 29,
+        "writes": 96,
+        "repair_bridge": 1
+      },
+      "mode": "strict_xor",
+      "ccx": 213,
+      "hmr": 117,
+      "ops": 30826,
+      "nq": 128,
+      "nb": 117,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "f5f385c189991c2ad874c3c814b936591bb3d84d959c16447524b340e9b59b1b",
+      "verified": true,
+      "peak_rss": 119955456,
+      "peak_commit": 120184832,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        21647616,
+        21647616
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "449135cf105a123d783fe515d8e3cbff3fdc227d20f657a3dc6b7ff67f8bef4b",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 16,
+        "omitted": true,
+        "staged100": {
+          "bound": 196,
+          "seeds": [
+            213,
+            214,
+            214
+          ]
+        },
+        "stream108": {
+          "bound": 196,
+          "seeds": [
+            217,
+            217,
+            216
+          ]
+        },
+        "best47": 213,
+        "folded38_bound": 172,
+        "folded38": 255
+      },
+      "elapsed": 19.768
+    },
+    "A1588_m20": {
+      "engine": "three_block555",
+      "H": 100,
+      "rank": 20,
+      "omitted_9_11_13": false,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          3,
+          7,
+          11
+        ],
+        [
+          4,
+          8,
+          12,
+          13,
+          14
+        ],
+        [
+          5,
+          6,
+          9,
+          10,
+          15
+        ]
+      ],
+      "blocks": [
+        50,
+        49,
+        49
+      ],
+      "refills": 42,
+      "components": {
+        "low": 11,
+        "window_start": 79,
+        "refill": 42,
+        "writes": 148
+      },
+      "mode": "strict_xor",
+      "ccx": 280,
+      "hmr": 132,
+      "ops": 45634,
+      "nq": 128,
+      "nb": 132,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "58d1c5c505e78f9a76cc895f09f99b06b95c06fa7dc8a5146230d673313df7bb",
+      "verified": true,
+      "peak_rss": 119955456,
+      "peak_commit": 120184832,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        28456960,
+        28456960
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "8db7e439062e5508f7f7e3e29ffab3ade258086d647f185f05bd2016b4afe81d",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 20,
+        "omitted": false,
+        "staged100": {
+          "bound": 251,
+          "seeds": [
+            280,
+            282,
+            281
+          ]
+        },
+        "stream108": {
+          "bound": 253,
+          "seeds": [
+            300,
+            299,
+            299
+          ]
+        },
+        "best47": 280,
+        "folded38_bound": 214,
+        "folded38": 303
+      },
+      "elapsed": 21.468
+    },
+    "A1588_m20_omit": {
+      "engine": "two_block66",
+      "H": 100,
+      "rank": 20,
+      "omitted_9_11_13": true,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          10,
+          12,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        54,
+        54
+      ],
+      "refills": 29,
+      "components": {
+        "low": 8,
+        "window_start": 79,
+        "refill": 29,
+        "writes": 108
+      },
+      "mode": "strict_xor",
+      "ccx": 224,
+      "hmr": 116,
+      "ops": 36282,
+      "nq": 128,
+      "nb": 116,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "64bf63c4b235124224c4f563bd9795b65da9199b44ccc62fb254319a147a59b1",
+      "verified": true,
+      "peak_rss": 119955456,
+      "peak_commit": 120184832,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        22765568,
+        22765568
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "7423e804452008a66acc0c183f34e3754c62c3bc6cdcf357b46a772c21dcb5cb",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 20,
+        "omitted": true,
+        "staged100": {
+          "bound": 208,
+          "seeds": [
+            224,
+            224,
+            224
+          ]
+        },
+        "stream108": {
+          "bound": 220,
+          "seeds": [
+            241,
+            240,
+            241
+          ]
+        },
+        "best47": 224,
+        "folded38_bound": 214,
+        "folded38": 304
+      },
+      "elapsed": 20.961
+    },
+    "A1588_m22": {
+      "engine": "three_block555",
+      "H": 100,
+      "rank": 22,
+      "omitted_9_11_13": false,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          3,
+          7,
+          11
+        ],
+        [
+          4,
+          8,
+          12,
+          13,
+          14
+        ],
+        [
+          5,
+          6,
+          9,
+          10,
+          15
+        ]
+      ],
+      "blocks": [
+        50,
+        50,
+        50
+      ],
+      "refills": 42,
+      "components": {
+        "low": 11,
+        "window_start": 79,
+        "refill": 42,
+        "writes": 150
+      },
+      "mode": "strict_xor",
+      "ccx": 282,
+      "hmr": 132,
+      "ops": 47126,
+      "nq": 128,
+      "nb": 132,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "276fbc1b6a5f47eba7c415f73037b782ebfc7fd0190530bc36b453811709e877",
+      "verified": true,
+      "peak_rss": 119955456,
+      "peak_commit": 120184832,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        28660224,
+        28660224
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "cad15edc33e3b02a4e07ea8f7f913372f0c83b41bc91b93a04adb4b52d12245a",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 22,
+        "omitted": false,
+        "staged100": {
+          "bound": 251,
+          "seeds": [
+            282,
+            284,
+            282
+          ]
+        },
+        "stream108": {
+          "bound": 268,
+          "seeds": [
+            314,
+            313,
+            314
+          ]
+        },
+        "best47": 282,
+        "folded38_bound": 235,
+        "folded38": 312
+      },
+      "elapsed": 25.898
+    },
+    "A1588_m22_omit": {
+      "engine": "two_block66",
+      "H": 100,
+      "rank": 22,
+      "omitted_9_11_13": true,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          10,
+          12,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        60,
+        60
+      ],
+      "refills": 29,
+      "components": {
+        "low": 8,
+        "window_start": 79,
+        "refill": 29,
+        "writes": 120
+      },
+      "mode": "strict_xor",
+      "ccx": 236,
+      "hmr": 116,
+      "ops": 39185,
+      "nq": 128,
+      "nb": 116,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "cbd3b50cf259b11b494d684ec48a737d9eb937fee49bbcf7cfe3491636676e27",
+      "verified": true,
+      "peak_rss": 119955456,
+      "peak_commit": 120184832,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        23985152,
+        23985152
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "fe7e862bd466d654a2ca32d5882888591c4d98813c6e2f0995779bcf93eec6ee",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 22,
+        "omitted": true,
+        "staged100": {
+          "bound": 218,
+          "seeds": [
+            236,
+            237,
+            236
+          ]
+        },
+        "stream108": {
+          "bound": 232,
+          "seeds": [
+            264,
+            264,
+            263
+          ]
+        },
+        "best47": 236,
+        "folded38_bound": 235,
+        "folded38": 313
+      },
+      "elapsed": 28.62
+    },
+    "A1588_m24": {
+      "engine": "three_block555",
+      "H": 100,
+      "rank": 24,
+      "omitted_9_11_13": false,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          3,
+          7,
+          11
+        ],
+        [
+          4,
+          8,
+          12,
+          13,
+          14
+        ],
+        [
+          5,
+          6,
+          9,
+          10,
+          15
+        ]
+      ],
+      "blocks": [
+        54,
+        54,
+        54
+      ],
+      "refills": 42,
+      "components": {
+        "low": 11,
+        "window_start": 79,
+        "refill": 42,
+        "writes": 162
+      },
+      "mode": "strict_xor",
+      "ccx": 294,
+      "hmr": 132,
+      "ops": 50212,
+      "nq": 128,
+      "nb": 132,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "cc10259cbef62dc6c341fc0171542c6ae5d6261ce83649c5fa8b77e4f41aeb0e",
+      "verified": true,
+      "peak_rss": 119955456,
+      "peak_commit": 120184832,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        29879808,
+        29879808
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "a633f528a5f12f5999edbc41cbe445e650786144b981a787bca230c80aa52782",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 24,
+        "omitted": false,
+        "staged100": {
+          "bound": 262,
+          "seeds": [
+            294,
+            296,
+            294
+          ]
+        },
+        "stream108": {
+          "bound": 283,
+          "seeds": [
+            343,
+            343,
+            344
+          ]
+        },
+        "best47": 294,
+        "folded38_bound": 256,
+        "folded38": 321
+      },
+      "elapsed": 25.419
+    },
+    "A1588_m24_omit": {
+      "engine": "two_block66",
+      "H": 100,
+      "rank": 24,
+      "omitted_9_11_13": true,
+      "seed": 112,
+      "groups": [
+        [
+          1,
+          2,
+          4,
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          6,
+          10,
+          12,
+          14,
+          15
+        ]
+      ],
+      "blocks": [
+        65,
+        65
+      ],
+      "refills": 30,
+      "components": {
+        "low": 8,
+        "window_start": 79,
+        "refill": 30,
+        "writes": 130
+      },
+      "mode": "strict_xor",
+      "ccx": 247,
+      "hmr": 117,
+      "ops": 41929,
+      "nq": 128,
+      "nb": 117,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "ff7c6985a4661e5f16e90ee9a9369e48bd2a7060aadc7c3751c3f6d8661cb84d",
+      "verified": true,
+      "peak_rss": 119955456,
+      "peak_commit": 120184832,
+      "shots_per_direction": 101632,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        25103104,
+        25103104
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "b6910db0e661afad6c0361c88a70e7c4caaacf0997fd9349b92e5d383d4f9885",
+      "sim_seed": 11412,
+      "tournament": {
+        "rank16": 24,
+        "omitted": true,
+        "staged100": {
+          "bound": 230,
+          "seeds": [
+            247,
+            247,
+            248
+          ]
+        },
+        "stream108": {
+          "bound": 244,
+          "seeds": [
+            283,
+            283,
+            284
+          ]
+        },
+        "best47": 247,
+        "folded38_bound": 256
+      },
+      "elapsed": 11.761
+    },
+    "compressed_1_deep": {
+      "seed": 112,
+      "plane_seed": 112,
+      "mode": "strict_xor",
+      "H": 188,
+      "rank": 30,
+      "folded_rank": 30,
+      "folded_writes": 0,
+      "groups": [
+        11,
+        15,
+        71
+      ],
+      "two_ands": 0,
+      "tail_functional": 58424496163016968548293635656792903578750946035392581224,
+      "terminal_repair": 0,
+      "ccx": 289,
+      "hmr": 192,
+      "ops": 70083,
+      "nq": 128,
+      "nb": 192,
+      "z_pow": 0,
+      "word_controls_external": 0,
+      "strict_xor": true,
+      "arb_z_probes_passed": 4,
+      "mutations_rejected": 11,
+      "mutations_total": 11,
+      "sha256": "e54e0b5c5f7787c1451f77a0029631377a2acd5c681af1a8fcd5bd3ef18de457",
+      "verified": true,
+      "peak_rss": 114446336,
+      "peak_commit": 114147328,
+      "shots_per_direction": 96064,
+      "chunk_shots": 12,
+      "simulator_toffoli": [
+        27762496,
+        27762496
+      ],
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "word_errors": 0,
+      "scratch_errors": 0,
+      "formal_arbitrary_z": true,
+      "delta_sha256": "ad75936f31411e4e64db6ec8fd2a441ed92a89adec5fa8e8946ee80eb8356a2b",
+      "sim_seed": 613,
+      "engine": "terminal38",
+      "components": {
+        "low": 4,
+        "high": 188,
+        "writes": 97
+      },
+      "steering_speed": 6
+    }
+  },
+  "verified_loaders": 45,
+  "mutations": 495,
+  "shots_each_direction": 4322880,
+  "matrix_1501": {
+    "30": {
+      "min": 289,
+      "max": 300,
+      "values": [
+        293,
+        289,
+        295,
+        294,
+        294,
+        294,
+        295,
+        295,
+        294,
+        293,
+        293,
+        297,
+        294,
+        297,
+        297,
+        296,
+        297,
+        297,
+        298,
+        298,
+        293,
+        296,
+        296,
+        298,
+        293,
+        294,
+        298,
+        291,
+        293,
+        295,
+        297,
+        300,
+        294,
+        296,
+        295,
+        298
+      ],
+      "omit": 274
+    },
+    "24": {
+      "min": 275,
+      "max": 275,
+      "values": [
+        275
+      ],
+      "omit": 239
+    },
+    "22": {
+      "min": 260,
+      "max": 260,
+      "values": [
+        260,
+        260
+      ],
+      "omit": 223
+    },
+    "20": {
+      "min": 254,
+      "max": 254,
+      "values": [
+        254,
+        254,
+        254,
+        254,
+        254
+      ],
+      "omit": 211
+    },
+    "16": {
+      "min": 218,
+      "max": 218,
+      "values": [
+        218
+      ],
+      "omit": 197
+    }
+  },
+  "scenario_assumption": "Reuse minimum strict dense leader and one measured follower price. No #111 chemistry score.",
+  "scenarios": [
+    {
+      "followers": 7,
+      "m": 24,
+      "omitted": false,
+      "ccx_pass": 4237,
+      "score_per_unit_lambda": 5761125,
+      "lambda_must_be_less_than_for_240M": 41.65853023498015
+    },
+    {
+      "followers": 9,
+      "m": 24,
+      "omitted": false,
+      "ccx_pass": 4209,
+      "score_per_unit_lambda": 5738445,
+      "lambda_must_be_less_than_for_240M": 41.82317683623351
+    },
+    {
+      "followers": 10,
+      "m": 24,
+      "omitted": false,
+      "ccx_pass": 4195,
+      "score_per_unit_lambda": 5727105,
+      "lambda_must_be_less_than_for_240M": 41.90598915158706
+    },
+    {
+      "followers": 11,
+      "m": 24,
+      "omitted": false,
+      "ccx_pass": 4181,
+      "score_per_unit_lambda": 5715765,
+      "lambda_must_be_less_than_for_240M": 41.9891300639547
+    },
+    {
+      "followers": 7,
+      "m": 24,
+      "omitted": true,
+      "ccx_pass": 3985,
+      "score_per_unit_lambda": 5557005,
+      "lambda_must_be_less_than_for_240M": 43.188732059805595
+    },
+    {
+      "followers": 9,
+      "m": 24,
+      "omitted": true,
+      "ccx_pass": 3885,
+      "score_per_unit_lambda": 5476005,
+      "lambda_must_be_less_than_for_240M": 43.82757137730882
+    },
+    {
+      "followers": 10,
+      "m": 24,
+      "omitted": true,
+      "ccx_pass": 3835,
+      "score_per_unit_lambda": 5435505,
+      "lambda_must_be_less_than_for_240M": 44.15413103290311
+    },
+    {
+      "followers": 11,
+      "m": 24,
+      "omitted": true,
+      "ccx_pass": 3785,
+      "score_per_unit_lambda": 5395005,
+      "lambda_must_be_less_than_for_240M": 44.48559361854159
+    },
+    {
+      "followers": 7,
+      "m": 22,
+      "omitted": false,
+      "ccx_pass": 4132,
+      "score_per_unit_lambda": 5676075,
+      "lambda_must_be_less_than_for_240M": 42.28273939297842
+    },
+    {
+      "followers": 9,
+      "m": 22,
+      "omitted": false,
+      "ccx_pass": 4074,
+      "score_per_unit_lambda": 5629095,
+      "lambda_must_be_less_than_for_240M": 42.63562792953397
+    },
+    {
+      "followers": 10,
+      "m": 22,
+      "omitted": false,
+      "ccx_pass": 4045,
+      "score_per_unit_lambda": 5605605,
+      "lambda_must_be_less_than_for_240M": 42.81429033975815
+    },
+    {
+      "followers": 11,
+      "m": 22,
+      "omitted": false,
+      "ccx_pass": 4016,
+      "score_per_unit_lambda": 5582115,
+      "lambda_must_be_less_than_for_240M": 42.994456402277635
+    },
+    {
+      "followers": 7,
+      "m": 22,
+      "omitted": true,
+      "ccx_pass": 3873,
+      "score_per_unit_lambda": 5466285,
+      "lambda_must_be_less_than_for_240M": 43.90550437820202
+    },
+    {
+      "followers": 9,
+      "m": 22,
+      "omitted": true,
+      "ccx_pass": 3741,
+      "score_per_unit_lambda": 5359365,
+      "lambda_must_be_less_than_for_240M": 44.78142466504894
+    },
+    {
+      "followers": 10,
+      "m": 22,
+      "omitted": true,
+      "ccx_pass": 3675,
+      "score_per_unit_lambda": 5305905,
+      "lambda_must_be_less_than_for_240M": 45.23262289844993
+    },
+    {
+      "followers": 11,
+      "m": 22,
+      "omitted": true,
+      "ccx_pass": 3609,
+      "score_per_unit_lambda": 5252445,
+      "lambda_must_be_less_than_for_240M": 45.69300582871406
+    },
+    {
+      "followers": 7,
+      "m": 20,
+      "omitted": false,
+      "ccx_pass": 4090,
+      "score_per_unit_lambda": 5642055,
+      "lambda_must_be_less_than_for_240M": 42.537692383360316
+    },
+    {
+      "followers": 9,
+      "m": 20,
+      "omitted": false,
+      "ccx_pass": 4020,
+      "score_per_unit_lambda": 5585355,
+      "lambda_must_be_less_than_for_240M": 42.96951581412462
+    },
+    {
+      "followers": 10,
+      "m": 20,
+      "omitted": false,
+      "ccx_pass": 3985,
+      "score_per_unit_lambda": 5557005,
+      "lambda_must_be_less_than_for_240M": 43.188732059805595
+    },
+    {
+      "followers": 11,
+      "m": 20,
+      "omitted": false,
+      "ccx_pass": 3950,
+      "score_per_unit_lambda": 5528655,
+      "lambda_must_be_less_than_for_240M": 43.41019651253334
+    },
+    {
+      "followers": 7,
+      "m": 20,
+      "omitted": true,
+      "ccx_pass": 3789,
+      "score_per_unit_lambda": 5398245,
+      "lambda_must_be_less_than_for_240M": 44.458893584859524
+    },
+    {
+      "followers": 9,
+      "m": 20,
+      "omitted": true,
+      "ccx_pass": 3633,
+      "score_per_unit_lambda": 5271885,
+      "lambda_must_be_less_than_for_240M": 45.524513527893724
+    },
+    {
+      "followers": 10,
+      "m": 20,
+      "omitted": true,
+      "ccx_pass": 3555,
+      "score_per_unit_lambda": 5208705,
+      "lambda_must_be_less_than_for_240M": 46.07671196583412
+    },
+    {
+      "followers": 11,
+      "m": 20,
+      "omitted": true,
+      "ccx_pass": 3477,
+      "score_per_unit_lambda": 5145525,
+      "lambda_must_be_less_than_for_240M": 46.642470884895125
+    },
+    {
+      "followers": 7,
+      "m": 16,
+      "omitted": false,
+      "ccx_pass": 3838,
+      "score_per_unit_lambda": 5437935,
+      "lambda_must_be_less_than_for_240M": 44.13440028246016
+    },
+    {
+      "followers": 9,
+      "m": 16,
+      "omitted": false,
+      "ccx_pass": 3696,
+      "score_per_unit_lambda": 5322915,
+      "lambda_must_be_less_than_for_240M": 45.08807673990661
+    },
+    {
+      "followers": 10,
+      "m": 16,
+      "omitted": false,
+      "ccx_pass": 3625,
+      "score_per_unit_lambda": 5265405,
+      "lambda_must_be_less_than_for_240M": 45.58053938870799
+    },
+    {
+      "followers": 11,
+      "m": 16,
+      "omitted": false,
+      "ccx_pass": 3554,
+      "score_per_unit_lambda": 5207895,
+      "lambda_must_be_less_than_for_240M": 46.083878419207764
+    },
+    {
+      "followers": 7,
+      "m": 16,
+      "omitted": true,
+      "ccx_pass": 3691,
+      "score_per_unit_lambda": 5318865,
+      "lambda_must_be_less_than_for_240M": 45.12240863417289
+    },
+    {
+      "followers": 9,
+      "m": 16,
+      "omitted": true,
+      "ccx_pass": 3507,
+      "score_per_unit_lambda": 5169825,
+      "lambda_must_be_less_than_for_240M": 46.423234829031934
+    },
+    {
+      "followers": 10,
+      "m": 16,
+      "omitted": true,
+      "ccx_pass": 3415,
+      "score_per_unit_lambda": 5095305,
+      "lambda_must_be_less_than_for_240M": 47.1021852470068
+    },
+    {
+      "followers": 11,
+      "m": 16,
+      "omitted": true,
+      "ccx_pass": 3323,
+      "score_per_unit_lambda": 5020785,
+      "lambda_must_be_less_than_for_240M": 47.801290037314885
+    }
+  ],
+  "chemistry": "SHA256 matched #106 unmodified raw replay records. No FCIDUMP parse in #112.",
+  "limits": {
+    "cpu_only": true,
+    "threads_per_worker": 1,
+    "max_concurrent_workers": 2,
+    "chunk_shots": 12,
+    "wsl": false,
+    "upload": false,
+    "preliminary_103_calibration_peak_rss_bytes": 3278835712,
+    "cap_bytes": 350000000,
+    "entire_task_cap_met": false,
+    "compiler_peak_rss_bytes": 119955456,
+    "build": {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-march=x86-64-v2",
+        "-shared",
+        "-static",
+        "../chem_astra100_certify_gpu98_260m_allgreen/src/planes89.cpp",
+        "-o",
+        "planes112.dll"
+      ],
+      "sampled_rss_tree": 211079168
+    },
+    "whole_family_peak_bytes": 113168384
+  },
+  "sources": {
+    "audit.py": "f46e731bba1e142a35ca5491d28c581704b1d2e69088c61859b6d8c81f5dcff2",
+    "build.py": "a4a2e07e615f76b03ace8363446a5b12e3d1436d7a6aee48e70831873ec382df",
+    "deep112.py": "e6532c078d316a8d577690b594e013bf8725c9b50a061b922589047eab33fbc5",
+    "engines.py": "e16b44d2c34e9594e8451ba18a92bb5c9d59fa6b2098169c88b695c5ebd35f0c",
+    "fold112.py": "c729a7c3e4694ef795abd8a78b440413831c5700151e0b9835fff3fadc19e8fc",
+    "follow112.py": "047b88db164020b2c3ffb19878c10ff5dbf9c4e3bab15583929c721608ab5ce9",
+    "guard.py": "1e3f8fa74e7ea226271cbee35a78ae25ba808d9251b7987f24e53ce55a20495b",
+    "reconcile.py": "200bc3a8bee4daab242e15033cf2e0c508fca6bbb10077c88834d3ba2045bd08",
+    "replay112.py": "90a02751c211650d5398aa886893abcc52c87cb554575e0d424520da7aa2b599",
+    "reproduce.py": "8a885791b86d575f92f3307bb4272478607a4fb6b9a1305dadb3baf648bbedb7",
+    "v9_hybrid_compile.py": "19f986d9c49e4ed833a994144d8041c49f17b984e88557110c8194e0f656d343",
+    "planes112.dll": "84694b93863600d42a2b34d20016aae1de6750074947e84bf2a7b7311bc11252",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_astra100_certify_gpu98_260m_allgreen\\src\\planes89.cpp": "c66151302908b04e9c19a88bd23c161b4d7097d8e08b5914f878902b570a6f44",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_106_gpu_v9_locking_strike\\loader_handoff.json": "0d815d7f6688fd5d70424eeeee55e2d8b4fd1f3b5d6c7b21bf74a874afb274a6",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_106_gpu_v9_locking_strike\\raw_replay.json": "61bed93d5b42a2fd9c0b6265819a603a3b5ff485fe8729407a1074e84d2c29e6",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\data\\official\\verifiers\\dfthcsos\\verify.py": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\data\\official\\verifiers\\dfthcsos\\scoreinfra\\costs_prepare.py": "7f1e190c42fc5325f3e6689fbbef51f95b0cb12f1c828cda92b6c088e72206da",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\data\\official\\verifiers\\dfthcsos\\scoreinfra\\circuits.py": "fc027b52fdcebe14404f403a089122485d097ed65d03e6d989623d620b1ab68c",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_103_dynamic38_compiler\\dynamic38.dll": "5efcc342235a5567375e52a9da7337517504966160750ec4ffc0b6e0daad0fbe",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_103_dynamic38_compiler\\compile_table.py": "14f72fc400619f3288ec6e9a0ac9bceecf6c76e036e5151c0f34dc54b6ee6b65",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_103_dynamic38_compiler\\kmb_codec.py": "2bdcc0956292b6ddce2ebc8a85183cc567af0788bbc4d5016d2addcf03c9a0e5",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_108_sub185_nonlinear_compiler\\window.py": "63b31b01f83e4b0099caf44c147f609084b5b3f9fca9f91c110afdaad934c76c",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_108_sub185_nonlinear_compiler\\native.py": "f8bd156a92c806205026fb7434419fb918bc5a3e1a214e2f0b83ade71bb1f142",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_108_sub185_nonlinear_compiler\\banks.py": "d50920eae108cd357a0742362f4042972e3cb2e321ab49cad0f295d1c92b25c6",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_108_sub185_nonlinear_compiler\\driver.dll": "91b9773f7784e5e9e428ec8646623976cb8a6bdf9c9031f65ad7af24a012a7e8",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_108_sub185_nonlinear_compiler\\codesign.py": "b232769f7c3d438ef4a379fcd623e856192a608505719c94c9e763284a8c1e60",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_108_sub185_nonlinear_compiler\\bench.py": "5fb05b2f10ca7646955626c21d2e009360f6db2c612815f72e419f85382bbfde",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_108_sub185_nonlinear_compiler\\mixed_cubic.py": "052ef900d31063573a8a14d1b30fb0d470797b3a4f3f2fd26404f20ae83e826b",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v9_108_sub185_nonlinear_compiler\\dag82.py": "fcbe9f52abb4739ead45f3f8abe1208cd04accdc4156dc173a8125f30cc29265"
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "title": "Leveraging verifiable structure in quantum circuits to find more efficient compilations with agentic AI",
+    "source": "arXiv:2610.23832v2 (2026)",
+    "url": "https://arxiv.org/abs/2610.23832",
+    "locator": "Section III.2 (Benchmark II: Reed-Solomon decoding for quantum advantage in optimal polynomial intersection), Eqs. (38)-(43) (labels eq:dqi_fourier_syndrome, eq:dqi_coherent_decode, eq:dqi_measurement_phase, eq:dqi_benchmark_contract, eq:dqi_weight_matrix, eq:dqi_score)",
+    "insight": "Formalizes the exact DQI MBUC phase-recovery contract over GF(2^12) (modulus 0x1053, m=4095, n=70, l=35): restore the 840-qubit syndrome register, reset all ancillas, and apply phase (-1)^{c . bin(e(s))} under the w_k^2 weight distribution from the tridiagonal DQI matrix A, scored by S = R(eps^+) Q^2 T where R_0 ~ 1.19126 at 0/102400 failures.",
+    "transferable_step": "Fixes the exact target functional Phi(S) = Tr(mu(g)) for a known classical function g on F_{2^12}^x and establishes the quadratic width penalty Q^2 that confines competitive designs to <= 48 extra workspace qubits above the 840-qubit syndrome register.",
+    "depth": "full_text"
+  },
+  {
+    "title": "The Gauss quadrature for general linear functionals, Lanczos algorithm, and minimal partial realization",
+    "source": "S. Pozza, M. S. Pranic, arXiv:1903.11395v3 (2019/2020)",
+    "url": "https://arxiv.org/abs/1903.11395",
+    "locator": "Section 3 (Theorems 3.1/3.2/3.3: labels theorem key result, theorem existence phi, thm:exist:wop), Section 4 (Definition def:WGQ, Theorem theorem about ADE), Section 5 (Lemmas thm:char:poly, lemma:n-1, Eq. eq:mtx:form), Section 7 (Algorithm algo:look:Lanczos)",
+    "insight": "Proves necessary and sufficient Hankel-determinant jump conditions for formal orthogonal polynomials (FOPs) when a linear functional is non-quasi-definite (vanishing leading principal Hankel minors Delta_k = 0), and establishes the exact matrix Gauss quadrature identity mu * m_{nu(1)-1} * e_1^T f(T_n) e_{nu(1)} = G_n(f) via a block-tridiagonal matrix T_n built by look-ahead Lanczos.",
+    "transferable_step": "Directly links our 70-moment DQI phase Tr(mu(g)) to an exact w-node Gauss quadrature of a non-quasi-definite functional over GF(2^12), explaining both why non-look-ahead FOP recurrences break on Delta_k = 0 and how Kronecker jump sizes d_t govern block dimensions.",
+    "depth": "full_text"
+  },
+  {
+    "title": "On matrices with displacement structure: generalized operators and faster algorithms",
+    "source": "A. Bostan, C.-P. Jeannerod, C. Mouilleron, E. Schost, arXiv:1703.03734v1 (2017)",
+    "url": "https://arxiv.org/abs/1703.03734",
+    "locator": "Section 4.2 (Reduction to the Hankel case, Proposition prop:redHank, Lemma lemma:LR), Section 6.2 (Computation of the leading principal inverse, Figure 1 Algorithm largestrec, Lemma lem:largest_rec)",
+    "insight": "Establishes multiplicative operator equivalences reducing general Sylvester/Stein displacement structures to the invertible Hankel-type Sylvester operator nabla_{Z_{m,0}, Z_{n,1}^T}, and gives recursive Schur-complement generator updates for nabla_{Z_{m,0}, Z_{n,0}^T} coupled with the explicit last-row boundary vector u^T = e_m^T A.",
+    "transferable_step": "Reveals the exact space barrier for displacement-rank-2 Hankel Schur elimination: preserving rank 2 under Schur complements requires the non-invertible operator Z H + H Z^T plus a third boundary vector u^{(k)} of length 35-k (total 3(35-k) registers = 99+ registers > 70), whereas an invertible cyclic shift Z_c^T breaks rank preservation.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Matrix Displacement Ranks and Levinson-Type Recursions over Commutative Rings",
+    "source": "A. Craciun, R. Sarkar, arXiv:2611.41755v1 (2026)",
+    "url": "https://arxiv.org/abs/2611.41755",
+    "locator": "Section 4.1 (Hankel Displacement via Reversal, Lemma lem:hankel-displacement and Corollaries), Section 5.1 (Symmetric Block Toeplitz Matrices, Lemma lem:levinson-residual-invertibility, Theorem thm:generalized-levinson-algorithm)",
+    "insight": "Proves over arbitrary commutative rings that a Hankel matrix satisfies A - ZAZ = sum_{i=1}^alpha x_i y_i^T with alpha <= 2 and unique reconstruction A = sum L(x_i) U((J y_i)^T) J, and gives block-Levinson recursions requiring invertibility of every leading principal block submatrix Gamma_m.",
+    "transferable_step": "Supplies both the ring-level Hankel displacement characterization (whose rank we prove grows 2 -> 3 under a 1-step Schur complement because right-shift Z is not upper-triangular) and the exact leading-block nonsingularity condition blocking unguarded Levinson over GF(2^12).",
+    "depth": "full_text"
+  },
+  {
+    "title": "The linear pencil approach to rational interpolation",
+    "source": "B. Beckermann, M. Derevyagin, A. Zhedanov, arXiv:0908.3381v2 (2009)",
+    "url": "https://arxiv.org/abs/0908.3381",
+    "locator": "Section 2.1 (Definition PadeInt, continued fraction Eq. CF, Weyl m-function Eq. Weyl1), Section 2.3 (Theorem favard, Corollary interpolants), Section 4.1 (LU-factorizations Eq. LU and Christoffel transform Proposition Chr)",
+    "insight": "Connects multipoint Pade rational interpolation, generalized continued fractions, Weyl functions m(z) = <(zB-A)^{-1} e_0, e_0>, and bidiagonal LU factorizations of tridiagonal linear pencils with explicit Christoffel-type transformations.",
+    "transferable_step": "Motivates representing the 70-moment generating function M(z) = Omega(z)/sigma(z) by an unnormalized continued-fraction state without monic head normalization, while clarifying why distinct-point Thiele/multipoint Pade does not apply directly to truncated power-series moments mod z^70.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Polynomial-exponential decomposition from moments",
+    "source": "B. Mourrain, arXiv:1609.05720v3 (2016/2018)",
+    "url": "https://arxiv.org/abs/1609.05720",
+    "locator": "Section 2.1.3 (Z-transform and positive characteristic, Eq. eq:dualiny), Section 4.2 (The decomposition of sigma, Lemma eq:HankelMult / Eq. eq:Hankel, Proposition prop:geneigen), Section 5.2 (Orthogonal bases of A_sigma, Algorithm algo:orthobasis)",
+    "insight": "Extends Hankel-operator Prony decomposition to positive characteristic via the Z-transform / divided-power duality, showing that the quotient algebra A_sigma = K[x]/I_sigma is an Artinian Gorenstein algebra where multiplication operators M_g satisfy H_{g * sigma} = H_sigma o M_g and can be orthogonalized even under isotropic inner products.",
+    "transferable_step": "Directly yields Conjecture C4: since Lambda generates I_sigma in GF(2^12)[x], the DQI phase equals Tr(mu(g mod Lambda)) = Tr(sum_{i=0}^{w-1} r_i m_i) with zero root-finding and zero Forney inversions, exposing the exact 707-bit entropy vs +420-qubit Paterson-Stockmeyer width barrier.",
+    "depth": "full_text"
+  },
+  {
+    "title": "The Generalized Operator Based Prony Method",
+    "source": "K. Stampfer, G. Plonka, arXiv:1901.08778v2 (2019/2020)",
+    "url": "https://arxiv.org/abs/1901.08778",
+    "locator": "Section 3.1 (Generalized Prony method, Theorem GPM, Eqs. 3.0, 3.1, 2stern), Sections 3.2-3.4 (Definition defevo, Theorem th_spectral_mapping, Theorem GOProM)",
+    "insight": "Generalizes Prony reconstruction from shift operators to any linear operator A with injective eigenfunction map and spectral-mapping transforms Phi = varphi(A), recovering sparse expansions from 2M measurements F(A^k f) via Vandermonde factorization of the Hankel matrix.",
+    "transferable_step": "Frames DQI phase extraction as applying a classical spectral function g(C_Lambda) to the companion operator C_Lambda, highlighting the exact open exit condition for C4: a sparse-action spectral map varphi(C_Lambda) runnable within O(1) extra field registers.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Relatively Prime Polynomials and Nonsingular Hankel Matrices over Finite Fields",
+    "source": "M. Garcia Armas, S. R. Ghorpade, S. Ram, arXiv:1011.1760v1 (2010)",
+    "url": "https://arxiv.org/abs/1011.1760",
+    "locator": "Section 3 (Proposition bez, Lemma pade Eq. uva, Proposition barnett), Section 5 (Theorem Hnr Eq. Nnrq, Lemma lem2_1 Eqs. Hnzero-Hnzeror)",
+    "insight": "Proves Barnett's congruence B_n(u,v) = B_n(u,1) H_n(u,v) B_n(u,1) linking Bezoutians and Hankel matrices over arbitrary fields, and derives the exact count N(n,r;q) of rank-r n x n Hankel matrices over F_q (with N(n,n;q) = q^{2n-2}(q-1), i.e., singularity probability exactly 1/q).",
+    "transferable_step": "Provides the exact finite-field pivot-zero probability law 1/4096 per Hankel determinant over GF(2^12), quantitatively predicting both the ~0.76% failure rate of unguarded leading-minor algorithms and the catastrophic ~20-26% breakdown rate of full-triangle QD/Toda updates.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Faster Sparse Matrix Inversion and Rank Computation in Finite Fields",
+    "source": "S. Casacuberta, R. Kyng, arXiv:2106.09830v2 (2021/2022)",
+    "url": "https://arxiv.org/abs/2106.09830",
+    "locator": "Section 4 (sections/inversion.tex, Eq. eq:blockh Krylov block Hankel), Section 5 (sections/displacement.tex, Definition def:displrank, Theorem thm:kkm79, Definition def:operator, Theorem 3.4)",
+    "insight": "Combines Eberly-style Krylov block Hankel projections H = K_v A K_u with low displacement-rank generator representations (alpha_+(M) = alpha_-(M^{-1}), compact 2 n alpha generator storage) for exact matrix inversion over finite fields.",
+    "transferable_step": "Confirms that even though an n x n Hankel matrix and its inverse both have displacement rank <= 2 (2n = 70 generator scalars), explicit inversion or Schur-complement evolution over finite fields requires either generic rank profile (broken at rate 1/q) or preconditioning/block look-ahead.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Symmetric Subresultants and Applications",
+    "source": "C. Brunie, P. Saux Picart, arXiv:cs/0612119v2 (2006)",
+    "url": "https://arxiv.org/abs/cs/0612119",
+    "locator": "Section 2.1 (Symmetric Subresultants, Lemma relbezout), Section 3.1 (Transition Matrices, Eqs. transitmat1-transitmat2), Section 4.1 (Proposition linkssrtop)",
+    "insight": "Constructs fraction-free symmetric subresultant sequences S_j with explicit 2x2 transition matrices M_{j,k} jumping directly across (alpha, beta)-defective singular blocks without monic normalization, and ties S_k(0) directly to leading Toeplitz principal minors.",
+    "transferable_step": "Inspires unnormalized jump transition matrices over defective Hankel/Pade blocks (avoiding head normalization), while proving that 2-row subresultant pairs (S_j, S_{j+1}) still carry 2(70-j) active coefficients unless compressed into a single-register P-fraction state.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Higher analogues of the discrete-time Toda equation and the quotient-difference algorithm",
+    "source": "P. E. Spicer, F. W. Nijhoff, P. H. van der Kamp, arXiv:1005.0482v2 (2010)",
+    "url": "https://arxiv.org/abs/1005.0482",
+    "locator": "Section 2 (adjacent orthogonal polynomials Eqs. eq:adjP-eq:delhan, eq:genLP, eq:VW, Hankel bilinear Toda identity Eq. eq:standh), Section 2.1 (Lax pair L_{n,m}, M_{n,m} and QD scheme Eqs. eq:QDa-eq:QDb)",
+    "insight": "Derives the discrete-time Toda Hankel determinant bilinear identity Delta_n^{(m)} Delta_{n-2}^{(m+2)} = Delta_{n-1}^{(m+2)} Delta_{n-1}^{(m)} - (Delta_{n-1}^{(m+1)})^2 and its birational Lax-pair representation as the quotient-difference (QD) lattice for shifted orthogonal polynomials P_n^{(m)}.",
+    "transferable_step": "Generates Conjecture C2 (in-place 70-register anti-diagonal birational QD flow terminating at the isospectral shifted Jacobi matrix J_w^{(69-w)}), and exposes both its exact char-2 simplification (free squaring in eq:standh) and its fatal ~25% Hankel-minor vanishing obstruction.",
+    "depth": "full_text"
+  },
+  {
+    "title": "Fast In-place Algorithms for Polynomial Operations: Division, Evaluation, Interpolation",
+    "source": "P. Giorgi, B. Grenet, D. S. Roche, arXiv:2002.10304v3 (2020)",
+    "url": "https://arxiv.org/abs/2002.10304",
+    "locator": "Section 2.2 (In-place power series inversion, Lemma lem:inplace-inv Eq. eq:inplace-inv, Algorithm alg:inplace-inversion, Theorem thm:inplace-inversion), Sections 2.3-2.4 (Lemma lem:psdiv, Algorithm alg:eucldiv, Theorem thm:complexity-Euclidean-division)",
+    "insight": "Achieves O(1) extra-register power-series inversion and Euclidean division using accelerating/decelerating Newton steps that reuse unwritten output slots as scratch, while keeping the input power series F read-only in a separate array.",
+    "transferable_step": "Contrasts read-only-input in-place inversion (requiring 2L registers = 140 registers) against our single-array reversible char-2 elementary factorization F(z) = f_0 prod (1 + c_k z^k)^{-1} (requiring only L = 70 registers + O(1) scalars, at the exact cost of L^2/2 mults instead of quasi-linear time).",
+    "depth": "full_text"
+  }
+]

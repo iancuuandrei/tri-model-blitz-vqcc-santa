@@ -1,0 +1,71 @@
+{
+  "track": "neon_adjoints",
+  "input": "Normalized adjacent pair + residual (A,B,V) with branch bit c at m=18, h=1 (P1: 70 data words + c, 841 Q base); and block boundary (A,B,V,p5,u5,c) / (A,B,v,q5,Q_hi,c) at m=18->23, t=5, s=0 (P2/P3).",
+  "output": "Exact diagonal HMR phase (-1)^(c*Tr(<mu, D*V>)) on unchanged registers without materializing old D (P1, P2); clean zeroed Q[13:18] on forward and exact restoration on return (P3).",
+  "compatible_with": [
+    "free_width_arch_02/chair/unit.py (h=1 normalized frame at m=18)",
+    "free_width_arch_02/chair/bridge.py (m=18, t=5, s=0 ordinary branch cohort)"
+  ],
+  "forward_T": {
+    "P1_h1_covector_pay_DV": 900,
+    "P2_t5_covector_pay_DV": 1134,
+    "P3_t5_ldu_tail_asymmetric_hmr": 120
+  },
+  "return_T": {
+    "P1_h1_covector_pay_DV": 900,
+    "P2_t5_covector_pay_DV": 1134,
+    "P3_t5_ldu_tail_asymmetric_hmr": 972
+  },
+  "peak_Q": {
+    "P1_h1_covector_pay_DV": 883,
+    "P2_t5_covector_pay_DV": 973,
+    "P3_t5_ldu_tail_asymmetric_hmr": 1033
+  },
+  "HMR": {
+    "P1_both_per_case": 168,
+    "P2_both_per_case": 1008,
+    "P3_both_per_case": 396,
+    "total_checked_lanes_all_prototypes": 162038616
+  },
+  "scope": "Exact local adjoint/HMR primitives verified in both senses on all 102,400 + 14 + 664 = 103,078 cases (with 840 data qubits included), plus restricted no-go theorems (bilinear direct-sum additivity and residual-covector HMR obstructions) and exhaustive 65,536-partition x 262-width budget screen.",
+  "verified": {
+    "datasets_total": 103078,
+    "source_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac",
+    "extras_sha256": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+    "canonical_local_final_DQ_sha": "4f9980d838afc145d07a07a576c3d5a98997212bf551c92b7cbb5ca99ed94174",
+    "canonical_designed_final_DQ_sha": "eb6bda1cbd92dfadf9dbad66cedef4cd29ecd7d3b2fc789dcb2317b4c3c7a852",
+    "t5_flag_sha_matches_opening_receipt": true,
+    "P1_peak_Q": 883,
+    "P1_T_both": 1800,
+    "P2_ancilla_bits": 24,
+    "P2_peak_Q": 973,
+    "P2_T_both": 2268,
+    "P3_peak_Q": 1033,
+    "P3_forward_T": 120,
+    "P3_return_T": 972,
+    "HMR_checks_total": 162038616,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "dirty_scratch": 0
+  },
+  "projected": {
+    "verdict": "NEGATIVE_FOR_GLOBAL_SAVING_BELOW_300B",
+    "baseline_q889_T": 102228,
+    "baseline_q889_B": 310.70267266,
+    "best_nontrivial_eval2x2_freeM_minwidth_2t2_B": 321.367016404,
+    "best_nontrivial_eval2x2_freeM_width_4t1_B": 360.315173195,
+    "best_nontrivial_eval2x2_pricedM_width_4t1_B": 365.079986942,
+    "best_nontrivial_winograd2x2_freeM_width_4t1_B": 340.361936318,
+    "best_nontrivial_winograd2x2_pricedM_width_4t1_B": 341.80081001,
+    "best_nontrivial_ldu_phase_aware_freeM_width_3t_B": 333.167567857,
+    "complete_Q": null,
+    "new_score": null
+  },
+  "missing": [
+    "Coherent branch/degree selector synthesis for c and multi-jump exceptions (h > 1, m < 18)",
+    "Full end-to-end 18->35 quantum circuit integrating row updates, residual updates, and Q->N export",
+    "Any non-bilinear / non-partition mechanism that beats the 102,228 T baseline without exceeding 889 Q"
+  ],
+  "net_saving": null,
+  "build": false
+}

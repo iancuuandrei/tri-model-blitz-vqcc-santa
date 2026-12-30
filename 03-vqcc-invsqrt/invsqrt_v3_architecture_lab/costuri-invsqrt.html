@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+* { box-sizing:border-box }
+body{margin:0;color:var(--foreground);font:14px/1.4 var(--font-sans),system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:100%;padding:6px 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+strong{font-size:25px;line-height:1.2;font-weight:650;letter-spacing:-.7px}
+#unit{font-size:13px;margin-left:5px;color:var(--muted-foreground)}
+nav{display:flex;gap:2px;align-items:center;background:var(--secondary);border-radius:8px;padding:3px}
+button{color:var(--muted-foreground);font:inherit;font-weight:550;font-size:12px;line-height:23px;border:1px solid transparent;cursor:pointer;background:transparent;padding:0 10px;border-radius:6px}
+button[aria-pressed=true]{color:var(--foreground);border-color:var(--border);background:var(--background);box-shadow:0 1px 2px #0000000c}
+button:focus-visible {outline:2px solid var(--ring)}
+.row{display:grid;grid-template-columns:154px minmax(0,1fr) 76px;column-gap:12px;align-items:center;min-height:36px;font-size:13px}
+.row .num{text-align:right;font-size:13px;font-weight:570}
+.lane{position:relative;height:100%}
+.lane:before{content:'';position:absolute;inset:0 auto 0 5%;border-left:1px solid var(--border)}
+.bar{position:absolute;height:15px;top:calc(50% - 7.5px);border-radius:2px;background:var(--chart-1)}
+.row:nth-child(n+4) .bar{background:color-mix(in srgb,var(--chart-1) 60%,var(--background))}
+.row.gain .bar{background:var(--chart-2)}
+.row.gain .num{color:var(--chart-2)}
+.note{color:var(--muted-foreground);font-size:12px;line-height:1.5;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--border)}
+.scale{font-size:12px;margin:0 0 14px;color:var(--muted-foreground)}
+@media(max-width:520px){header{gap:9px}.row{grid-template-columns:128px minmax(0,1fr) 63px;column-gap:6px;min-height:34px}.row,.row .num{font-size:12px}.bar{height:13px;top:calc(50% - 6.5px)}strong{font-size:22px}#unit{font-size:12px}}
+</style></head>
+<body><main>
+<header><div aria-live="polite"><strong id="total"></strong><span id="unit"></span></div>
+<nav aria-label="Unitatea de măsură"><button id="points" aria-pressed="true">Puncte</button><button id="gates" aria-pressed="false">Echivalenți Toffoli</button></nav></header>
+<p class="scale">Diferența dintre key13 și circuitul public al lui Atakan Aldemir. Valorile pozitive arată unde plătim mai mult.</p>
+<div id="bars"></div>
+<p class="note">Costuri medii calculate pe cele două circuite. Delimitarea etapelor publice este estimată. ROOT, CENTRE și DIV1 cu FOLD_K au același cost în această împărțire.</p>
+</main><script>
+const data=[["MAIN · restaurare",17.28125],["Normalizare",11.125],["END · rutarea fazei",6.5],["DIV2",2],["MAIN · calcul",1],["Corecție numerică",-.5],["Unghiuri și T",-.019478797745108523]];
+const $=id=>document.getElementById(id);
+function render(inPoints) {
+ const k=inPoints?36:1;
+ const fmt=v=>Math.abs(k*v).toLocaleString('ro-RO',{minimumFractionDigits:inPoints?2:3,maximumFractionDigits:inPoints?2:3});
+ $('total').textContent=fmt(data.reduce((s,d)=>s+d[1],0));
+ $('unit').textContent=(inPoints?'puncte':'echivalenți Toffoli')+' în plus la key13';
+ $('points').setAttribute('aria-pressed',String(inPoints));
+ $('gates').setAttribute('aria-pressed',String(!inPoints));
+ $('bars').innerHTML=data.map(([n,v])=>{
+ const w=Math.abs(v)*94/data[0][1];
+ return '<div class="row '+(v<0?'gain':'')+'"><span>'+n+'</span><div class="lane"><div aria-hidden="true" class="bar" style="width:max(1px,'+w+'%);'+(v>0?'left:5%':'right:95%')+'"></div></div><span class="num">'+(v>0?'+':'−')+fmt(v)+'</span></div>'
+ }).join('')
+}
+$('points').onclick=()=>render(true);$('gates').onclick=()=>render(false);render(true)
+</script></body></html>

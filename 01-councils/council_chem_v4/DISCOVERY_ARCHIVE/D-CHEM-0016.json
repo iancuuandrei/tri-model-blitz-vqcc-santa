@@ -1,0 +1,45 @@
+{
+  "discovery_id": "D-CHEM-0016",
+  "title": "Unified End-to-End Coupled Analytical Gradients (<2.55 GiB VRAM) & 178/173-CCX L12/L6 Circuits (C1 Seat 7)",
+  "source_run": "Council 1 astra_joint_codesign (COMPLETED)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Optimizing xi=(R,B,C,tau,pi,{c_k,Phi_k},W,o) as one coupled object without autograd or 76^4 tensor breaks the sequential waterfall inside RTX 5050 VRAM.",
+  "mechanism": "Exact closed-form gradients (G_H,G_X,G_o,G_W,G_u,G_Q1) verified to 3.32e-10 + 178-CCX L12 / 173-CCX L6 (44,190 checks) + <2.55 GiB VRAM design. However, 5-eval cold discrete-native L12 on 20 erased columns lost +15.53% (1,524 vs 1,319 mHa) to continuous-then-project L12 (dictionary floor already 211-228 mHa), proving continuous convergence BEFORE discrete homotopy is required.",
+  "component": "unified_solver",
+  "requires": [
+    "pure_M16_gauge",
+    "within_rho_bank_clustering",
+    "continuous_warmup_before_discrete_locking"
+  ],
+  "provides": [
+    "closed_form_coupled_gradients_under_2.55GiB",
+    "verified_178ccx_L12_173ccx_L6_circuits"
+  ],
+  "incompatible_with": [
+    "cold_step0_discrete_bit_locking_without_continuous_warmup"
+  ],
+  "relaxes_assumptions": [
+    "autograd_vram_bottleneck"
+  ],
+  "resource_delta": {
+    "vram_GiB_max": 2.55,
+    "ccx_L12_follower": 178,
+    "ccx_L6_follower": 173,
+    "projected_14xL6_score_M": 229.97
+  },
+  "assumptions": [
+    "GPU_convergence_still_to_be_measured_on_RTX5050"
+  ],
+  "evidence": [
+    "44,190 symbolic checks (178 CCX L12, 173 CCX L6, B0=407), gradient discrepancy 3.32e-10, guard RSS 576.7 MB, 0 GPU"
+  ],
+  "counterexamples": [
+    "0/5 cold 20-column CPU arms passed; native L12 (1,524 mHa) was +15.53% worse than sequential L12 (1,319 mHa)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/astra_joint_codesign/check.py",
+  "reproduction_command": "python -I -B ../guard.py check.py (in council_01/astra_joint_codesign)",
+  "unresolved_questions": [
+    "Test single terminal pair joint recovery with exact dictionary-floor rejection before scaling to 12-14 transitions"
+  ]
+}

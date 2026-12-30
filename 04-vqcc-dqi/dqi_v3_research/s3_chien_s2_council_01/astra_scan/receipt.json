@@ -1,0 +1,601 @@
+{
+  "contract": {
+    "scan_points": 4026,
+    "original_rows": 259,
+    "original_weight_min": 112,
+    "original_cut_sum": 52862,
+    "peak_across_cuts": 14,
+    "entry_Q": 865,
+    "ladder": 10,
+    "peak_Q": 889,
+    "static_T": 44286,
+    "charged_residual_T": 43965.04040690104,
+    "vendor_text": {
+      "dqi_source/src/controller_work/after_v3/k24/adaptive_gauge/adaptive_gauge64.py": "3299627d63c20cf1223dc782cc6d48728f328a237d420f76f2d9260811bc7e5d",
+      "dqi_source/src/controller_work/work/round2/milestone152/source/narrow_field130.py": "f021152bc598f334d854bfba13b9f228cd6a0b751010dde10c9341203bd49bf6"
+    },
+    "files": {
+      "trace_plan.py": "3ea7125a9397ba31d8af2aca180c7b828547ed3aab8bfebbd182a2eb16aa6e01",
+      "trace_scan.py": "bd0c9423e33d3fce971a6b5a54cbeb70e724b88a614e397ddb8e546aba60f5d1",
+      "dynamic55.py": "0dd7b5ca6de35cf287d42a8f637aeafbde8111f9ccca0edc7216a86e1a2e94a9",
+      "charge_trace.py": "8498460c52b4ffa91791fceaf214dbf0fe7ca1d8ebe51b44675e8518438d87c5",
+      "best_v6_perm.json": "d8564cac0b60a4eb63c257741cafe5091741e966dc61ca1482ff05206a1db1a0"
+    }
+  },
+  "spectral": {
+    "counts_by_D_weight": {
+      "1": {
+        "D_powers": 12,
+        "min_consecutive_D": 36,
+        "min_consecutive_with_bit": 1155
+      },
+      "2": {
+        "D_powers": 66,
+        "min_consecutive_D": 106,
+        "min_consecutive_with_bit": 3364
+      },
+      "3": {
+        "D_powers": 220,
+        "min_consecutive_D": 246,
+        "min_consecutive_with_bit": 44860
+      },
+      "4": {
+        "D_powers": 495,
+        "min_consecutive_D": 526,
+        "min_consecutive_with_bit": 89824
+      },
+      "5": {
+        "D_powers": 792,
+        "min_consecutive_D": 1086,
+        "min_consecutive_with_bit": 108072
+      },
+      "6": {
+        "D_powers": 924,
+        "min_consecutive_D": 2206,
+        "min_consecutive_with_bit": 117408
+      },
+      "7": {
+        "D_powers": 792,
+        "min_consecutive_D": 97056,
+        "min_consecutive_with_bit": 166688
+      },
+      "8": {
+        "D_powers": 495,
+        "min_consecutive_D": 102376,
+        "min_consecutive_with_bit": 172008
+      },
+      "9": {
+        "D_powers": 220,
+        "min_consecutive_D": 124216,
+        "min_consecutive_with_bit": 193848
+      },
+      "10": {
+        "D_powers": 66,
+        "min_consecutive_D": 138776,
+        "min_consecutive_with_bit": 208408
+      },
+      "11": {
+        "D_powers": 12,
+        "min_consecutive_D": 143256,
+        "min_consecutive_with_bit": 212888
+      },
+      "12": {
+        "D_powers": 1,
+        "min_consecutive_D": 143326,
+        "min_consecutive_with_bit": 212958
+      }
+    },
+    "opposite_bit_exceptions": [
+      65,
+      130,
+      260,
+      520,
+      1040,
+      2080
+    ],
+    "selected_bit_degree_bounds": {
+      "2": {
+        "min_cuts": 106,
+        "min_points": 107,
+        "impossible_on_scan": false,
+        "credit_at_most": 1
+      },
+      "3": {
+        "min_cuts": 246,
+        "min_points": 247,
+        "impossible_on_scan": false,
+        "credit_at_most": 2
+      },
+      "4": {
+        "min_cuts": 526,
+        "min_points": 527,
+        "impossible_on_scan": false,
+        "credit_at_most": 3
+      },
+      "5": {
+        "min_cuts": 1086,
+        "min_points": 1087,
+        "impossible_on_scan": false,
+        "credit_at_most": 4
+      },
+      "6": {
+        "min_cuts": 2206,
+        "min_points": 2207,
+        "impossible_on_scan": false,
+        "credit_at_most": 5
+      },
+      "7": {
+        "min_cuts": 97056,
+        "min_points": null,
+        "impossible_on_scan": true,
+        "credit_at_most": 6
+      },
+      "8": {
+        "min_cuts": 102376,
+        "min_points": null,
+        "impossible_on_scan": true,
+        "credit_at_most": 7
+      },
+      "9": {
+        "min_cuts": 124216,
+        "min_points": null,
+        "impossible_on_scan": true,
+        "credit_at_most": 8
+      },
+      "10": {
+        "min_cuts": 138776,
+        "min_points": null,
+        "impossible_on_scan": true,
+        "credit_at_most": 9
+      },
+      "11": {
+        "min_cuts": 143256,
+        "min_points": null,
+        "impossible_on_scan": true,
+        "credit_at_most": 10
+      },
+      "12": {
+        "min_cuts": 143326,
+        "min_points": null,
+        "impossible_on_scan": true,
+        "credit_at_most": 11
+      },
+      "13": {
+        "min_cuts": 212958,
+        "min_points": null,
+        "impossible_on_scan": true,
+        "credit_at_most": 12
+      }
+    },
+    "full_quadratic_min_points_by_gap": {
+      "DD": [
+        107,
+        177,
+        317,
+        597,
+        1157,
+        107,
+        1157,
+        597,
+        317,
+        177,
+        107
+      ],
+      "KK": [
+        104,
+        172,
+        308,
+        580,
+        1124,
+        104,
+        1124,
+        580,
+        308,
+        172,
+        104
+      ],
+      "DK": [
+        71,
+        105,
+        173,
+        309,
+        581,
+        1125,
+        104,
+        1156,
+        596,
+        316,
+        176,
+        106
+      ]
+    }
+  },
+  "cost": {
+    "upper_mean_holes": 6.195959309895988,
+    "selected_bit": {
+      "13": {
+        "no_holes_net_cap": 234,
+        "all_masks_net_cap": 461,
+        "at_z": 259,
+        "remaining_of_24": 11,
+        "archived_mean_net_cap": 240.06815297943703
+      },
+      "14": {
+        "no_holes_net_cap": 272,
+        "all_masks_net_cap": 497,
+        "at_z": 259,
+        "remaining_of_24": 10,
+        "archived_mean_net_cap": 277.9813986463248
+      },
+      "15": {
+        "no_holes_net_cap": 310,
+        "all_masks_net_cap": 532,
+        "at_z": 258,
+        "remaining_of_24": 9,
+        "archived_mean_net_cap": 315.8946443132126
+      },
+      "19": {
+        "no_holes_net_cap": 462,
+        "all_masks_net_cap": 675,
+        "at_z": 259,
+        "remaining_of_24": 5,
+        "archived_mean_net_cap": 467.54762698076365
+      },
+      "20": {
+        "no_holes_net_cap": 500,
+        "all_masks_net_cap": 710,
+        "at_z": 259,
+        "remaining_of_24": 4,
+        "archived_mean_net_cap": 505.4608726476515
+      }
+    },
+    "quadratic_full_K": {
+      "upper_gross_T_no_holes": 547,
+      "upper_mean_net_T": 293.4411687240849,
+      "min_penalty_sites_per_short_row": 42,
+      "monic_min_penalty_sites": 41,
+      "monic_upper_mean_net_T": 293.4411687240849,
+      "surcharge_coefficient": 78
+    },
+    "block_witness": {
+      "T_all_active": 1176,
+      "helper_count": 11,
+      "peak_if_separate_scan": 876,
+      "disjoint_checks": 37,
+      "T_full_scan_all_active": 44249,
+      "regression_all_active": 222
+    }
+  },
+  "norm": {
+    "cardinal_polynomials": 12,
+    "max_collinear_others": 64,
+    "degrees": [
+      34,
+      35
+    ],
+    "errors": 0
+  },
+  "witness": {
+    "positions_in_source": [
+      0,
+      106
+    ],
+    "lambda_values": [
+      932,
+      549,
+      1800,
+      1673,
+      460,
+      1485,
+      3305,
+      2280,
+      460,
+      2562,
+      860,
+      2194,
+      1698,
+      2284,
+      3515,
+      1013,
+      2049,
+      2822,
+      7,
+      768,
+      1125,
+      1613,
+      13,
+      549,
+      3668,
+      1266,
+      171,
+      2573,
+      662,
+      2335,
+      7,
+      2958,
+      2584,
+      919,
+      1925,
+      3594,
+      2923,
+      642,
+      3697,
+      1944,
+      3484,
+      2394,
+      798,
+      2008,
+      2955,
+      3883,
+      3470,
+      2350,
+      2110,
+      340,
+      3656,
+      1826,
+      1925,
+      2598,
+      3219,
+      304,
+      3748,
+      2409,
+      2824,
+      3269,
+      987,
+      223,
+      2839,
+      2067,
+      548,
+      549,
+      610,
+      611,
+      271,
+      71,
+      1440,
+      1256,
+      270,
+      1511,
+      1198,
+      71,
+      1511,
+      71,
+      1198,
+      270,
+      1441,
+      130,
+      1924,
+      679,
+      678,
+      611,
+      397,
+      328,
+      737,
+      196,
+      1511,
+      1986,
+      1924,
+      71,
+      396,
+      1615,
+      1,
+      1856,
+      1315,
+      610,
+      1257,
+      1799,
+      1068,
+      1986,
+      328,
+      1511,
+      1199
+    ],
+    "distinct_lambda": 89,
+    "rank_counts": {
+      "10": 45,
+      "12": 62
+    },
+    "leading_moments_zero": 106,
+    "next_moment": 1,
+    "checks_broken_by_shortening": {
+      "length": 106,
+      "D_35": 24,
+      "binary_sum": 1
+    },
+    "chart_count": 107,
+    "chart_word_tests": 876544,
+    "point_phase_tests": 1753088,
+    "hmr_zero_coefficients": 8765440,
+    "hmr_bits_per_cell": 10,
+    "both_branches": [
+      "emit",
+      "close"
+    ],
+    "last_basis": [
+      910,
+      1117,
+      864,
+      3980,
+      3520,
+      1416,
+      1280,
+      16,
+      2048,
+      128,
+      1,
+      2
+    ],
+    "last_affine_mask": 335,
+    "local_errors": 0
+  },
+  "routing": {
+    "masks": 4096,
+    "independent_inputs": 12,
+    "inactive": 1,
+    "restoration_errors": 0
+  },
+  "mixed": {
+    "positions_in_source": [
+      0,
+      70
+    ],
+    "min_points": 71,
+    "leading_moments_zero": 70,
+    "rank_binary_polar": 24,
+    "mask_count": 4095,
+    "symbolic_kappa_bits": 12,
+    "normalized_word_pairs": 33554432,
+    "hmr_bits_per_cell": 10,
+    "empirical_arbitrary_DK_pairs": 512,
+    "endpoint_T": 10,
+    "open_T": 22,
+    "total_T": 1550,
+    "excess_over_plain_71": 769,
+    "peak_helpers": 11,
+    "negative_control_70": {
+      "D_35": 1,
+      "K_34": 2089,
+      "binary_sum": 1
+    },
+    "lambda_values": [
+      2115,
+      1814,
+      652,
+      3545,
+      2932,
+      1057,
+      443,
+      3822,
+      3865,
+      2567,
+      754,
+      2028,
+      2924,
+      3698,
+      1671,
+      921,
+      442,
+      3693,
+      2143,
+      1928,
+      1089,
+      2966,
+      3492,
+      627,
+      1326,
+      595,
+      3972,
+      2297,
+      1875,
+      46,
+      3577,
+      2692,
+      1574,
+      4032,
+      222,
+      2360,
+      690,
+      2900,
+      1098,
+      3500,
+      1561,
+      2565,
+      1703,
+      2747,
+      1667,
+      2719,
+      1597,
+      2593,
+      229,
+      2797,
+      1752,
+      3280,
+      2009,
+      3537,
+      484,
+      3052,
+      1784,
+      4038,
+      1061,
+      3355,
+      417,
+      2207,
+      892,
+      2626,
+      1615,
+      610,
+      130,
+      1199,
+      736,
+      1741,
+      1069
+    ],
+    "errors": 0
+  },
+  "pilot": {
+    "distribution": "w_k squared, projective.word_sample; D only, monic",
+    "seed": 7787280,
+    "n": 102400,
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      9,
+      17,
+      50,
+      129,
+      314,
+      803,
+      1821,
+      3504,
+      6416,
+      10086,
+      14497,
+      17620,
+      19024,
+      15787,
+      9504,
+      2818
+    ],
+    "digest_D_by_batch": "1490265e13f22355cc76b072f066e87cc2b78ef1a4a93d833e8ab89779be540c",
+    "evaluated_points": 107,
+    "roots_within_block": 83046,
+    "closing_roots": 742,
+    "historical_Df": 14,
+    "source_manifests": 12,
+    "extra_archive_cases": [
+      [
+        4,
+        255
+      ],
+      [
+        101,
+        98
+      ]
+    ],
+    "historical_source_sha256": "a14ce64086af8179cf855839a71d64859674a5fd5e778bb622bccf37c042f400",
+    "historical_sites": {
+      "S3": 6,
+      "S1": 8
+    },
+    "mismatch": 0,
+    "scope": "weighted and historical D evaluations, no S3, full circuit or official replay"
+  },
+  "script_sha256": "c69ca1b70fdfa2f1c8c55b1a826ffeb6b0e8928a189097d59267ddf959103241"
+}

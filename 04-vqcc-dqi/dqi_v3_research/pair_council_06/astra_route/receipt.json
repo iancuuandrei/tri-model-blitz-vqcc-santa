@@ -1,0 +1,861 @@
+{
+  "VERIFIED": {
+    "scope": "Reversible root routing and local coefficient operations on supplied children only.",
+    "tests": [
+      {
+        "group": "weighted_wk2",
+        "count": 102400,
+        "input_pairs_sha256": "e6af6f20f37a640cb25d6fd52e770c93c41e4f80022095965a1b0f955658946a",
+        "m_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          6,
+          23,
+          104,
+          249,
+          611,
+          1384,
+          2625,
+          4618,
+          6780,
+          9589,
+          11902,
+          13328,
+          13523,
+          11973,
+          9587,
+          7126,
+          4490,
+          2452,
+          1261,
+          499,
+          188,
+          63,
+          16,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw_FG_sha256": "cf5c3f94aeabbd714bd875c3c1d31ff6017d38b57075ae02e84465b20ae7617f",
+        "R5_h1_107bytes_sha256": "34f1c72a558bcae53c50104da6d58abd795ec154efceb52d01332f350263481f",
+        "errors": 0
+      },
+      {
+        "group": "shared_directed",
+        "count": 40,
+        "input_pairs_sha256": "8a12f3913d2ba2b2466a2d6cc1ac0fd5b61351a8b4564cc0c80c90730ac9d9a3",
+        "m_histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          2,
+          3,
+          1,
+          1,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1,
+          4,
+          2,
+          1,
+          0,
+          2,
+          3
+        ],
+        "raw_FG_sha256": "804406e4c88d5b5bddbfb91d70ae4b2a46b31b812ef728007ad7a6700e2ae9c9",
+        "R5_h1_107bytes_sha256": "a5fe450bcf974f00c00fea6d5a07e3e8ad8f1a4b276ef972d9f22aabd5b222a7",
+        "errors": 0
+      },
+      {
+        "group": "extra_directed",
+        "count": 114,
+        "input_pairs_sha256": "2a314bc0ab2f7cb9d6a4749d8c59b509db08c165b60ea095c9df2119cf870c5e",
+        "m_histogram": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          7,
+          4,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          43
+        ],
+        "raw_FG_sha256": "a0512ac48fc5d35191c79f8c897d0c0fe121e18ae5872a84f871b0c1ab88022b",
+        "R5_h1_107bytes_sha256": "81d630c2517bdb0159b7d639e4cb906456913235e2ed90a6304c0191484a2fc4",
+        "errors": 0
+      }
+    ],
+    "common_102440_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "synthetic_basis_cases": 30206,
+    "all_cases_per_circuit": 132760,
+    "extra_quantum_address_grid": 1296,
+    "gates": {
+      "degree_only": {
+        "forward": {
+          "T": 2,
+          "Q": 853,
+          "ops": {
+            "CX": 12,
+            "X": 3,
+            "CCX": 2,
+            "HMR": 1,
+            "Z_IF": 2,
+            "CZ_IF": 1
+          },
+          "stages": {
+            "n_xor_35_minus_m": {
+              "T": 2,
+              "HMR": 1
+            }
+          },
+          "gate_stream_sha256": "d3c72592b9eabf4ce6c37525cbe8d617a4081891d44f309037253ad65ff77a45"
+        },
+        "inverse": {
+          "T": 2,
+          "Q": 853,
+          "ops": {
+            "CX": 12,
+            "X": 3,
+            "CCX": 2,
+            "HMR": 1,
+            "Z_IF": 2,
+            "CZ_IF": 1
+          },
+          "stages": {
+            "n_xor_35_minus_m": {
+              "T": 2,
+              "HMR": 1
+            }
+          },
+          "gate_stream_sha256": "d3c72592b9eabf4ce6c37525cbe8d617a4081891d44f309037253ad65ff77a45"
+        }
+      },
+      "consecutive_mn_to_R5": {
+        "forward": {
+          "T": 860,
+          "Q": 853,
+          "ops": {
+            "CX": 132,
+            "X": 19,
+            "CCX": 45,
+            "HMR": 40,
+            "Z_IF": 4,
+            "CZ_IF": 40,
+            "CSWAP": 815,
+            "SWAP": 846
+          },
+          "stages": {
+            "n_xor_35_minus_m": {
+              "T": 2,
+              "HMR": 1
+            },
+            "one_bit_stagger": {
+              "T": 849,
+              "HMR": 34
+            },
+            "header": {
+              "T": 9,
+              "HMR": 5
+            },
+            "fixed_permutation": {
+              "T": 0,
+              "HMR": 0
+            }
+          },
+          "gate_stream_sha256": "00c5f93def81b601b0188dbba74767402b3cdc444b56ab02d685249df89103df"
+        },
+        "inverse": {
+          "T": 860,
+          "Q": 853,
+          "ops": {
+            "SWAP": 846,
+            "X": 31,
+            "CCX": 45,
+            "HMR": 40,
+            "CZ_IF": 40,
+            "CX": 132,
+            "Z_IF": 4,
+            "CSWAP": 815
+          },
+          "stages": {
+            "fixed_permutation": {
+              "T": 0,
+              "HMR": 0
+            },
+            "header": {
+              "T": 9,
+              "HMR": 5
+            },
+            "one_bit_stagger": {
+              "T": 849,
+              "HMR": 34
+            },
+            "n_xor_35_minus_m": {
+              "T": 2,
+              "HMR": 1
+            }
+          },
+          "gate_stream_sha256": "3ec893bae916dfac4bbb07a0f299ee88d12126f658749b96673d3306e2b33ec7"
+        }
+      },
+      "quantum_right": {
+        "forward": {
+          "T": 1404,
+          "Q": 876,
+          "ops": {
+            "CX": 54,
+            "CCX": 1404,
+            "X": 284
+          },
+          "stages": {
+            "index_plus_m": {
+              "T": 18,
+              "HMR": 0
+            },
+            "j_00_07": {
+              "T": 344,
+              "HMR": 0
+            },
+            "j_08_31": {
+              "T": 884,
+              "HMR": 0
+            },
+            "j_32_35": {
+              "T": 140,
+              "HMR": 0
+            },
+            "restore_index": {
+              "T": 18,
+              "HMR": 0
+            }
+          },
+          "gate_stream_sha256": "d44eb18273e98d7f7f2be9acada861ebc6c65cceab13f34bb965f604ecbff168"
+        },
+        "inverse": {
+          "T": 1404,
+          "Q": 876,
+          "ops": {
+            "CX": 54,
+            "CCX": 1404,
+            "X": 284
+          },
+          "stages": {
+            "index_plus_m": {
+              "T": 18,
+              "HMR": 0
+            },
+            "j_32_35": {
+              "T": 140,
+              "HMR": 0
+            },
+            "j_08_31": {
+              "T": 884,
+              "HMR": 0
+            },
+            "j_00_07": {
+              "T": 344,
+              "HMR": 0
+            },
+            "restore_index": {
+              "T": 18,
+              "HMR": 0
+            }
+          },
+          "gate_stream_sha256": "fe4880705e6f8fcb3eb6898c751820dba7da2ad0d710a9f9d07e9069ddc4f538"
+        }
+      },
+      "raw_mn_to_R5": {
+        "forward": {
+          "T": 2656,
+          "Q": 862,
+          "ops": {
+            "CX": 486,
+            "X": 24,
+            "CCX": 113,
+            "HMR": 108,
+            "Z_IF": 4,
+            "CZ_IF": 108,
+            "CSWAP": 2543,
+            "SWAP": 846
+          },
+          "stages": {
+            "n_xor_35_minus_m": {
+              "T": 2,
+              "HMR": 1
+            },
+            "residues": {
+              "T": 34,
+              "HMR": 34
+            },
+            "rotate_second_bank": {
+              "T": 1308,
+              "HMR": 0
+            },
+            "suffix_exchange_and_residues": {
+              "T": 454,
+              "HMR": 34
+            },
+            "one_bit_stagger": {
+              "T": 849,
+              "HMR": 34
+            },
+            "header": {
+              "T": 9,
+              "HMR": 5
+            },
+            "fixed_permutation": {
+              "T": 0,
+              "HMR": 0
+            }
+          },
+          "gate_stream_sha256": "407de325dd47e8780b6cadfce59660c69607b6017d2cc53906ed14e159c474e1"
+        },
+        "inverse": {
+          "T": 2656,
+          "Q": 862,
+          "ops": {
+            "SWAP": 846,
+            "X": 36,
+            "CCX": 113,
+            "HMR": 108,
+            "CZ_IF": 108,
+            "CX": 486,
+            "Z_IF": 4,
+            "CSWAP": 2543
+          },
+          "stages": {
+            "fixed_permutation": {
+              "T": 0,
+              "HMR": 0
+            },
+            "header": {
+              "T": 9,
+              "HMR": 5
+            },
+            "one_bit_stagger": {
+              "T": 849,
+              "HMR": 34
+            },
+            "suffix_exchange_and_residues": {
+              "T": 454,
+              "HMR": 34
+            },
+            "rotate_second_bank": {
+              "T": 1308,
+              "HMR": 0
+            },
+            "residues": {
+              "T": 34,
+              "HMR": 34
+            },
+            "n_xor_35_minus_m": {
+              "T": 2,
+              "HMR": 1
+            }
+          },
+          "gate_stream_sha256": "c52af587119177e7bac04a349d83e5a016cd90632d68cce37602d85a5254bdae"
+        }
+      },
+      "raw_m_to_R5": {
+        "forward": {
+          "T": 2654,
+          "Q": 862,
+          "ops": {
+            "X": 21,
+            "CCX": 111,
+            "CX": 474,
+            "HMR": 107,
+            "CZ_IF": 107,
+            "CSWAP": 2543,
+            "Z_IF": 2,
+            "SWAP": 846
+          },
+          "stages": {
+            "residues": {
+              "T": 34,
+              "HMR": 34
+            },
+            "rotate_second_bank": {
+              "T": 1308,
+              "HMR": 0
+            },
+            "suffix_exchange_and_residues": {
+              "T": 454,
+              "HMR": 34
+            },
+            "one_bit_stagger": {
+              "T": 849,
+              "HMR": 34
+            },
+            "header": {
+              "T": 9,
+              "HMR": 5
+            },
+            "fixed_permutation": {
+              "T": 0,
+              "HMR": 0
+            }
+          },
+          "gate_stream_sha256": "dc5cdf0eb2d8e093dbffcaf8c0edf989c8b5bef38aa13f877d58c85d6746c6dc"
+        },
+        "inverse": {
+          "T": 2654,
+          "Q": 862,
+          "ops": {
+            "SWAP": 846,
+            "X": 33,
+            "CCX": 111,
+            "HMR": 107,
+            "CZ_IF": 107,
+            "CX": 474,
+            "Z_IF": 2,
+            "CSWAP": 2543
+          },
+          "stages": {
+            "fixed_permutation": {
+              "T": 0,
+              "HMR": 0
+            },
+            "header": {
+              "T": 9,
+              "HMR": 5
+            },
+            "one_bit_stagger": {
+              "T": 849,
+              "HMR": 34
+            },
+            "suffix_exchange_and_residues": {
+              "T": 454,
+              "HMR": 34
+            },
+            "rotate_second_bank": {
+              "T": 1308,
+              "HMR": 0
+            },
+            "residues": {
+              "T": 34,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "f2d061040c7be4595a3a7ace1f4fa3a99d33ca7c84eb335cdb743f3f488c5f02"
+        }
+      },
+      "raw_X2": {
+        "forward": {
+          "T": 850,
+          "Q": 851,
+          "ops": {
+            "CCX": 850,
+            "X": 3,
+            "CX": 1328,
+            "HMR": 34,
+            "CZ_IF": 34
+          },
+          "stages": {
+            "both_divisions": {
+              "T": 850,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "c222cc1e0da9598808085106d8115879f0d06d58b84af7d264ea3e6259829b29"
+        },
+        "inverse": {
+          "T": 850,
+          "Q": 851,
+          "ops": {
+            "X": 3,
+            "CCX": 850,
+            "CX": 1328,
+            "HMR": 34,
+            "CZ_IF": 34
+          },
+          "stages": {
+            "both_divisions": {
+              "T": 850,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "1cfc860115301712bdd4515636e887edd0b54bab5b8840d082e59f6426566b7d"
+        }
+      },
+      "raw_X2_and_read_VR": {
+        "forward": {
+          "T": 1690,
+          "Q": 875,
+          "ops": {
+            "CCX": 1690,
+            "X": 3,
+            "CX": 1329,
+            "HMR": 34,
+            "CZ_IF": 34
+          },
+          "stages": {
+            "both_divisions_with_read": {
+              "T": 1690,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "070f25592e50536d82e4744126419263ad27f83c53d353693652c1bb00558705"
+        },
+        "inverse": {
+          "T": 1690,
+          "Q": 875,
+          "ops": {
+            "X": 3,
+            "CCX": 1690,
+            "CX": 1329,
+            "HMR": 34,
+            "CZ_IF": 34
+          },
+          "stages": {
+            "both_divisions_with_read": {
+              "T": 1690,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "cd9fc4364186009a21f5ab907f5e7ad9817baafb0c9c78f0b4e4ece4ded65aee"
+        }
+      },
+      "R5_X1": {
+        "forward": {
+          "T": 857,
+          "Q": 874,
+          "ops": {
+            "CCX": 857,
+            "X": 1631,
+            "CX": 9316,
+            "HMR": 30,
+            "CZ_IF": 30
+          },
+          "stages": {
+            "degree_basis": {
+              "T": 30,
+              "HMR": 0
+            },
+            "four_polynomials": {
+              "T": 827,
+              "HMR": 0
+            },
+            "erase_degree_basis": {
+              "T": 0,
+              "HMR": 30
+            }
+          },
+          "gate_stream_sha256": "6dac9a51963bf9ec9117a80fe6d571a5d8eeaea0e70cae0e47d87cad5c9b9dcc"
+        },
+        "inverse": {
+          "T": 857,
+          "Q": 874,
+          "ops": {
+            "CCX": 857,
+            "X": 1631,
+            "CX": 9316,
+            "HMR": 30,
+            "CZ_IF": 30
+          },
+          "stages": {
+            "degree_basis": {
+              "T": 30,
+              "HMR": 0
+            },
+            "four_polynomials": {
+              "T": 827,
+              "HMR": 0
+            },
+            "erase_degree_basis": {
+              "T": 0,
+              "HMR": 30
+            }
+          },
+          "gate_stream_sha256": "c30cd931885fd349015a177ccf01e9ed888fa70ae51e8b232937b0d693131326"
+        }
+      },
+      "read_right_0": {
+        "forward": {
+          "T": 873,
+          "Q": 875,
+          "ops": {
+            "X": 2,
+            "CCX": 873,
+            "CX": 70,
+            "HMR": 34,
+            "CZ_IF": 34
+          },
+          "stages": {
+            "coefficient_xor": {
+              "T": 873,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "6489664d7a6d964150a5e18cd294007c48ae2dcc002036970768e3b72388b5aa"
+        },
+        "inverse": {
+          "T": 873,
+          "Q": 875,
+          "ops": {
+            "CCX": 873,
+            "CX": 70,
+            "HMR": 34,
+            "CZ_IF": 34,
+            "X": 2
+          },
+          "stages": {
+            "coefficient_xor": {
+              "T": 873,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "0a1ec2015f57acc4779d0c3a94ec3d4a150f1164e444fad7259f4e88ed8b983a"
+        }
+      },
+      "read_left_0": {
+        "forward": {
+          "T": 873,
+          "Q": 875,
+          "ops": {
+            "X": 2,
+            "CCX": 873,
+            "CX": 69,
+            "HMR": 34,
+            "CZ_IF": 34
+          },
+          "stages": {
+            "coefficient_xor": {
+              "T": 873,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "c0ca9452bc8b5c28851cc2a0864b6084273520fed0dc2e78d73456272842a16b"
+        },
+        "inverse": {
+          "T": 873,
+          "Q": 875,
+          "ops": {
+            "CCX": 873,
+            "CX": 69,
+            "HMR": 34,
+            "CZ_IF": 34,
+            "X": 2
+          },
+          "stages": {
+            "coefficient_xor": {
+              "T": 873,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "a58cbb3b4dcbc315451d4fe9593c0329de809945cc9268ab4b2abbf82b9cb912"
+        }
+      },
+      "read_right_17": {
+        "forward": {
+          "T": 465,
+          "Q": 875,
+          "ops": {
+            "X": 2,
+            "CCX": 465,
+            "CX": 69,
+            "HMR": 34,
+            "CZ_IF": 34
+          },
+          "stages": {
+            "coefficient_xor": {
+              "T": 465,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "1c0f28a8f9193a3f1bf692accd20ab4b74976ead8311d121f24d9c66c07b00c5"
+        },
+        "inverse": {
+          "T": 465,
+          "Q": 875,
+          "ops": {
+            "CCX": 465,
+            "CX": 69,
+            "HMR": 34,
+            "CZ_IF": 34,
+            "X": 2
+          },
+          "stages": {
+            "coefficient_xor": {
+              "T": 465,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "6d1ebf58b428fe65f90ebe73fc9ab1503cb0ac8d48723fa050ddb30ca7db13c2"
+        }
+      },
+      "read_left_34": {
+        "forward": {
+          "T": 57,
+          "Q": 875,
+          "ops": {
+            "X": 2,
+            "CCX": 57,
+            "CX": 69,
+            "HMR": 34,
+            "CZ_IF": 34
+          },
+          "stages": {
+            "coefficient_xor": {
+              "T": 57,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "1f21e70c856fe4b58505b159427acc66a0d890130669080a582fa2f357e905bb"
+        },
+        "inverse": {
+          "T": 57,
+          "Q": 875,
+          "ops": {
+            "CCX": 57,
+            "CX": 69,
+            "HMR": 34,
+            "CZ_IF": 34,
+            "X": 2
+          },
+          "stages": {
+            "coefficient_xor": {
+              "T": 57,
+              "HMR": 34
+            }
+          },
+          "gate_stream_sha256": "da86356492811b7c1b61f72f4bb9a1d79bfdb26130330c36e9a20644be2bdeb6"
+        }
+      }
+    },
+    "canonical_composed_read": {
+      "forward": {
+        "T": 4386,
+        "Q": 875,
+        "HMR": 172
+      },
+      "inverse": {
+        "T": 4386,
+        "Q": 875,
+        "HMR": 172
+      }
+    },
+    "working_composed_read": {
+      "forward": {
+        "T": 1692,
+        "Q": 875,
+        "HMR": 35
+      },
+      "inverse": {
+        "T": 1692,
+        "Q": 875,
+        "HMR": 35
+      }
+    },
+    "header_check": {
+      "header_classes": 38,
+      "nonconstant_links": 827,
+      "tested_masks": 124,
+      "lower_bound_generalized_domain": 828,
+      "nonlinear_last_correction": [
+        0,
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32
+      ]
+    },
+    "checked_HMR_coefficients": 185067440,
+    "HMR_sign_failures": 0,
+    "value_or_ancilla_errors": 0,
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.4.4",
+    "input_files_sha256": {
+      "pair_council_06\\astra_route\\check.py": "a2ba39578220e8b126b8180ef4e4f75c5065a37b8b5f7978bd6ddf8074bea0a9",
+      "pair_council_06\\astra_route\\gates.py": "07c26f4637e1c3e8788b55155cd74912f464ea7f816f29fb314a3891efb21d83",
+      "pair_council_06\\astra_route\\route.py": "b68a21b4c096a0e40a6d86bdd927c97c70a0cf056cc3e406dcc206696514cb9d",
+      "pair_council_06\\astra_route\\native.py": "7ff91bc6272b7798fa51e52a15ce5015d46e36c0cd5477c93daf2bee387d1c47",
+      "pair_council_06\\BRIEF.md": "7b8aa69c801f0021e4358f62096a1e4b5af882c15f56c4fbfce92f47c2d182ef",
+      "pair_council_06\\guard.py": "e1283b1d2f06222513820da4886cef74d765c0805adbb5ddfce0e58d1dce655e",
+      "pair_council_06\\limit.py": "4133aeca1c8bff5b566da5b6916993fa41788e0f5a5c4e12e9abd6307782b8e0",
+      "pair_council_03\\chair\\dual.py": "553abc648cce5ada35058b2a66eb7d1e997235a624b4ba087f4867a522495108",
+      "pair_council_03\\chair\\information.py": "43c4377dec925bbc6a592cb596781cf0ce1573c19ce51d3b3bd599a4d9ae299f",
+      "pair_council_02\\chair\\check.py": "a350ada81e66b1fc517b9b938ed60d1d842c252eee92693f9ad2b94aee7cb6e8",
+      "pair_council_02\\chair\\boolean.py": "3aeaa9510c6f0616b8354fa064672ab097bc00f3f12045eb18c3bb0c600f971c",
+      "pair_council_05\\chair\\tree.cpp": "c9b6b426b6797310ceefc4ec357438c4f10a163c7a5940edd3512a90a6ffacaa"
+    },
+    "peak_RSS_bytes": 110747648,
+    "elapsed_s": 14.898
+  },
+  "PROJECTED": {
+    "split_T": null,
+    "all_layers_T": null,
+    "full_T": null,
+    "full_Q": null,
+    "score": null
+  }
+}

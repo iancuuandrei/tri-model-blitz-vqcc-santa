@@ -1,0 +1,75 @@
+{
+  "track": "neon_reverse",
+  "input": "Right-boundary (active, a=d3[:8], b=d2[:6], T=2 words) forward; (active, a, b, Y=2 words) backward. No prior F series or reference fields.",
+  "output": "Forward Y = a(T+eta)/d0 mod z^2 on active rows, identity Y=T off-branch; backward exact inverse T = d0*Y/a + eta mod z^2.",
+  "compatible_with": [
+    "four.batches4 / four.views right-boundary contract (m=18 and m=28)",
+    "direct3.json pinned active outputs and hashes",
+    "retree.py unroll=2 length-three intervention interface (18->21->22 and 28->31->32)"
+  ],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "Word-level exact algebraic reconstruction study and rigorous scoped negative on eliminating >=32 field products at the isolated right boundary (a,b,T)->Y. Verified on all 103,078 rows at m=18 and m=28 in both senses.",
+  "verified": {
+    "rows_per_site": 103078,
+    "m18_active": 102492,
+    "m28_active": 64863,
+    "m18_Y_all_sha": "f6cb76f646f1583235bee4aace4bed167ff457be23282d6f33612d8b14c4b92f",
+    "m18_T_rec_all_sha": "34a202da5425cfba6844d93f7be52d61b503a74c90a57db21d1fa5aa0823b8d8",
+    "m28_Y_all_sha": "7a81c57b2c8e031fb07e69f6620b72bf9b3b2fe94556b4daefadfb8872c19dc8",
+    "m28_T_rec_all_sha": "d380c955f2813b31952efcdbe9d5a12ee9265049a298364dc3a13bc44f28e43d",
+    "direct3_pinned_digests_matched": true,
+    "monic_direct_products_per_dir": {
+      "m18": 36,
+      "m28": 40,
+      "total": 76
+    },
+    "pure_pade_products_per_dir": {
+      "m18": 40,
+      "m28_fwd": 44,
+      "m28_bwd": 42,
+      "fwd_total": 84,
+      "bwd_total": 82
+    },
+    "pure_pade_reciprocals_per_dir": {
+      "m18": 2,
+      "m28": 2,
+      "total": 4
+    },
+    "avoids_d1_f2_f3_d0_verified": "pure_pade",
+    "receipt_sha": "5b3aec0a7f3889d98052af18fae78ebd5cc0acfcf1d5f79c2a03f7d1cb375ac2"
+  },
+  "projected": {
+    "room_300_both_T": 4898.054258915654,
+    "monic_direct": {
+      "products_only_T_both": 6384,
+      "products_only_B": 301.39898546486603,
+      "with_102T_invs_T_both": 7710,
+      "with_102T_invs_B": 302.6473855074266,
+      "reopt_tree_products_only_B": 300.7550144021877,
+      "reopt_tree_with_102T_invs_B": 301.3311990372157
+    },
+    "pure_pade": {
+      "products_only_T_both": 6972,
+      "products_only_B": 301.9525746240105,
+      "with_102T_invs_T_both": 7788,
+      "with_102T_invs_B": 302.7208208040478
+    },
+    "conclusion": "Scoped negative: d1, f2, f3, and d0 can be eliminated completely via minimal [1/2] Pade / shifted Hankel minors (cutting reciprocals from 13 to 8 both dirs), and monic_direct eliminates 14 products/dir (90->76), but right-boundary reconstruction plateaus at 6384 T products-only / 7710-7884 T with reciprocals, still 1486-2986 T above the 4898.054 T 300 B budget before control, phase, and 36-qubit scratch.",
+    "complete_Q": null,
+    "HMR": null,
+    "charged_T": null,
+    "build": false,
+    "net_saving": null
+  },
+  "missing": [
+    "36-qubit (3-word) ancilla-bounded reversible schedule / pebbling at q=889",
+    "controlled off-branch masking, phase verification, and HMR gate ledger",
+    "interface change relocating work before H and d0 are destroyed (required to cross 300 B)",
+    "remaining unimplemented long nodes, degree routing, and terminal Q->N in global tree"
+  ],
+  "net_saving": null,
+  "build": false
+}

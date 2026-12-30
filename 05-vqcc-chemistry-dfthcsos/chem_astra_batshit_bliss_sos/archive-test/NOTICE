@@ -1,0 +1,35 @@
+FeMoCo76o113e verifier study, 26 December 2026
+
+New source code, search scripts, and documentation in this project are
+provided under the Apache License, Version 2.0. See LICENSE.
+
+Source acknowledgements
+
+The input reader raw.py and continuous CUDA optimizer fit.py come from the
+local Apache-2.0 chem_astra_blitz_gpu_newbasin project. Projected discrete
+updates and gauge trials were informed by chem_astra_8_127_50 and
+chem_astra_8_127_54_h69. The regularized multi-start experimental design,
+quantization, constrained offset refits, copy rotations, factored gap
+scaling, signed-chart stabilization and independent compiler adaptation
+in this directory were written for this study.
+
+The strict emitter, proof, sign test, reference tree helpers, GF(2)
+utilities and private RAM launcher come from the local Apache-2.0 project
+chem_astra_break_251m_fullxor, strict-source.zip, SHA-256
+e1b3d1a8e8adcc2a1be3b21cc1a105b5afa9f4056da314717dbd58b278d82b24.
+See strict/NOTICE for its full attribution. The raw-data generator
+imports only code from this project, with per-precision specialization
+in specialize.py and emit_fixed.py. The optional control uses the
+upstream numerical seed and local C-4 plans as described there.
+
+The bounded GF(2) search in neon/src/fast_meet.cc comes from local
+Apache-2.0 project chem_neon_qromplan_sub243m, source.zip, SHA-256
+8c63aa55da8347d45c13a9d27c70ebb281beaaaaab24b07da11e67da30cbd5a3.
+The new compiler uses it for shared rank reduction in a small high-address
+window and checks the result by exact elimination and serialized proof.
+
+Google's FCIDUMP, fixed shift, verifier and kickmix are external prerequisites.
+Their terms remain unchanged. No competition files, executable libraries or
+third-party trained arrays are required as inputs to the raw-data optimizer
+apart from the official reference package. The optional control has different
+input provenance and is packaged separately.

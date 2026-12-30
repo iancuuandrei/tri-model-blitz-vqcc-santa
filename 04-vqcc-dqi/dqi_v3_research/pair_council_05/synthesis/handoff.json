@@ -1,0 +1,59 @@
+{
+  "SPDX_License_Identifier": "Apache-2.0",
+  "track": "Sinteza Astra 1. Perechea de prefixe prin adunare Witt și limita stărilor de istoric",
+  "input": "N_1,D_r în ordine crescătoare pe 2r cuvinte, spectatorii R5, 24 de ținte curate la dus și a,b la retur, r impar de la 35 la 9",
+  "output": "D,N nemodificate, A=floor(a/8), B=floor(b/8) pe câte nouă biți, apoi sufixele R5 completează a,b. Inversa restabilește toate țintele.",
+  "identity": "Cu J_t populația în prefixe >=t și F_t=max(0,J_t-r+2), Gamma=sum_{t=1..511} F_t ([t]-[t-1])=[A]+[B]=(A+B,A*B) în W2(GF(512)). La nod cu d locuri și j la dreapta se cer max(0,j+d-r+2)-max(0,j-r+2) locuri.",
+  "needs": [
+    "Transfer coerent în codul de grade al arborelui, inclusiv operațiile inverse, fără rezumat explicit reluat la fiecare nivel",
+    "Costuri și lățime de calcul pentru noile tăieturi, H competitiv și conexiune la fază",
+    "Probele integrate pe porți și semne HMR înainte de orice credit pentru circuit"
+  ],
+  "provides": [
+    "Limite pentru 28 de treceri independente cu rezumat suficient al istoricului, fără ipoteza de emisie pe bloc",
+    "Decodor de 18 biți plus cel mult 18 temporare, 302 T proiectate pe sens",
+    "Reconcilierea registrelor H, F5, AB, SP, sufixe și corecții pentru umplere"
+  ],
+  "evidence": {
+    "scope": "VERIFIED algebră și DP, verificare încrucișată a registrelor primite. Nu am relansat simulările ponderate.",
+    "pairs": 131328,
+    "double_prefixes": 512,
+    "directed_rows": 1610,
+    "window_transitions": 1645420,
+    "errors": 0,
+    "baseline_chair_before_H": 2656074,
+    "baseline_chair_with_word_H_projected": 9086954,
+    "N_AB_plus_F5_and_suffix": 296106,
+    "remaining_exclusive_T": 21130.432078109414,
+    "LB_general_width3": 21388,
+    "LB_witt_width11": 22538,
+    "LB_witt_width12": 20856,
+    "LB_separate_H_both": 1656,
+    "DP_direct_AB_interval6_T": 151376,
+    "tree_payload_bits_imported_only": 851,
+    "corrected_padded_fiber_log2": 259.12095518645174
+  },
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "PROJECTED": {
+    "literal_prefix_upper_T_each_direction_14_levels": 1022874,
+    "literal_all_before_H_upper_T": 2588030,
+    "literal_all_with_Astra_H_upper_T": 9018910,
+    "literal_width_target": 876,
+    "score": null,
+    "build": false
+  },
+  "assumptions": [
+    "Prețul literal este o limită constructivă pe macrooperații. Niciun cost al noului transfer nu este revendicat ca flux măsurat pe porți.",
+    "Limitele folosesc frontiere publice consecutive, funcții ale zonei vizitate accesibile afin, intrări independente la fiecare apel și lipsa unei stări neliniare suplimentare. Nu exclud arborele coordonatorului.",
+    "Cei 851 de biți din arbore sunt o serializare a datelor la frontiere, fără preț atribuit operațiilor."
+  ],
+  "files": ["SYNTHESIS_1.md", "check.py", "receipt.json", "handoff.json"],
+  "sources": [
+    "../BRIEF.md", "../RESULTS.json", "../chair/handoff.json", "../chair/NUMERATOR.md", "../chair/ANCHORS.md", "../chair/CONFLUENT.md", "../chair/OBSTRUCTIONS.md",
+    "../chair/numerator.py", "../chair/suffix.py", "../chair/tree.cpp", "../chair/tree.py", "../receipts/join.json", "../receipts/quintic.json", "../receipts/suffix.json", "../receipts/tree.json",
+    "../astra_link/MATH.md", "../astra_selector/REPORT.md", "../gemini_fusion/REPORT.md", "../gemini_geometry/REPORT.md", "../gemini_hankel/REPORT.md", "../gemini_spectral/REPORT.md", "../gemini_spectral/check.py",
+    "../../pair_council_04/RESULTS.md", "../../pair_council_04/neon_quintic/REPORT.md", "../../pair_council_04/neon_global/REPORT.md", "../../pair_council_04/neon_partition/REPORT.md", "../../pair_council_04/neon_fusion/design_exact.py"
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "zero_carrier_30bit_0mHa": {
+    "max_u_diff": 8.326672684688674e-16,
+    "B0_ccx": 277.0,
+    "B1_ccx": 277.0,
+    "delta_B0_vs_148": -1.0,
+    "delta_B1_vs_148": 7.0,
+    "full_pass_tradeoff": "B0 saves -1 CCX (278->277), but B1..B14 lose 5 car5 controls (+5..+7 CCX each = +70..+84 CCX/pass worse!)",
+    "B0_verify": {
+      "verified": true,
+      "official_recover_checked": true,
+      "A": 1473,
+      "J": 5,
+      "mode": "sign",
+      "ccx": 277,
+      "ccz_if": 0,
+      "expected_one_way": 277.0,
+      "observed_mean_one_way": 277.0,
+      "salt_std_one_way": 0.0,
+      "direct_pair_one_way": null,
+      "qubits": 128,
+      "instructions": 66580,
+      "hmr": 181,
+      "z_pow": 0,
+      "shots_per_addr_per_dir": 64,
+      "word_errors": 0,
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "scratch_errors": 0,
+      "mutations_rejected": 11,
+      "sha256": "4200751964048ede0ec2c0e9a9b0982092ecca656762c012d4b193ddcc5e6e42",
+      "delta_sha256": "c8967001b0df61a0a9ab30b9d98a7845b2f81ddb3f50659f557c060bb8df2878",
+      "batches": [
+        {
+          "salt": "N4-ZCB0-0",
+          "seed": "55240375929879884728614868299315053179279076036705591775461116165373654123980",
+          "repeats": 16,
+          "both": 554.0,
+          "one_way": 277.0,
+          "executed": 13056672
+        },
+        {
+          "salt": "N4-ZCB0-1",
+          "seed": "75575061933505626432116519685923187865659608970569523806840278978354869342867",
+          "repeats": 16,
+          "both": 554.0,
+          "one_way": 277.0,
+          "executed": 13056672
+        },
+        {
+          "salt": "N4-ZCB0-2",
+          "seed": "70104626865642416147856346645101217451615265864752929052226870941291120595095",
+          "repeats": 16,
+          "both": 554.0,
+          "one_way": 277.0,
+          "executed": 13056672
+        },
+        {
+          "salt": "N4-ZCB0-3",
+          "seed": "35348148547482622198307088859507097971937898850765580870010815801587840954",
+          "repeats": 16,
+          "both": 554.0,
+          "one_way": 277.0,
+          "executed": 13056672
+        }
+      ],
+      "seconds": 6.39,
+      "peak_rss_mb": 159.38
+    },
+    "B1_verify": {
+      "verified": true,
+      "official_recover_checked": true,
+      "A": 1473,
+      "J": 5,
+      "mode": "sign",
+      "ccx": 277,
+      "ccz_if": 0,
+      "expected_one_way": 277.0,
+      "observed_mean_one_way": 277.0,
+      "salt_std_one_way": 0.0,
+      "direct_pair_one_way": 277.0,
+      "qubits": 128,
+      "instructions": 66400,
+      "hmr": 181,
+      "z_pow": 0,
+      "shots_per_addr_per_dir": 64,
+      "word_errors": 0,
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "scratch_errors": 0,
+      "mutations_rejected": 11,
+      "sha256": "8c4443cf77c5efa842206a05c6852ed0bc541b62b7cf9ae599c57b156e39fab3",
+      "delta_sha256": "a4730173947ed64fb7faff3a4fa94362bdff69d2b95d3942f41fcfb23ce35470",
+      "batches": [
+        {
+          "salt": "N4-ZCB1-0",
+          "seed": "101464818887221386138847107274476649856495711835590918417773622257182506148055",
+          "repeats": 16,
+          "both": 554.0,
+          "one_way": 277.0,
+          "executed": 13056672
+        },
+        {
+          "salt": "N4-ZCB1-1",
+          "seed": "17045929442966752721821306037937105054972889947642195753428859013123182381454",
+          "repeats": 16,
+          "both": 554.0,
+          "one_way": 277.0,
+          "executed": 13056672
+        },
+        {
+          "salt": "N4-ZCB1-2",
+          "seed": "29380728851126879602723496747826484359281155316272827898210940187066378596138",
+          "repeats": 16,
+          "both": 554.0,
+          "one_way": 277.0,
+          "executed": 13056672
+        },
+        {
+          "salt": "N4-ZCB1-3",
+          "seed": "46295956794228410009322391761328006713340067071134747584760240596429346391441",
+          "repeats": 16,
+          "both": 554.0,
+          "one_way": 277.0,
+          "executed": 13056672
+        }
+      ],
+      "seconds": 13.13,
+      "peak_rss_mb": 162.96
+    },
+    "B0_kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\b0_zero_carrier_30bit_148.kmb",
+    "B1_kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\b1_zero_carrier_30bit_148.kmb"
+  },
+  "unchanged_148_b0_roll148_probe": {
+    "baseline_148": 278.0,
+    "lb_38": 275.0,
+    "trials": [
+      {
+        "n_anc": 3,
+        "cut": 19,
+        "seed": 1210,
+        "ccx": 278,
+        "stalls": 3,
+        "tb": 0
+      },
+      {
+        "n_anc": 5,
+        "cut": 19,
+        "seed": 1210,
+        "ccx": 278,
+        "stalls": 3,
+        "tb": 0
+      },
+      {
+        "n_anc": 2,
+        "cut": 19,
+        "seed": 1210,
+        "ccx": 284,
+        "stalls": 3,
+        "tb": 6
+      },
+      {
+        "n_anc": 4,
+        "cut": 17,
+        "seed": 1210,
+        "ccx": 280,
+        "stalls": 5,
+        "tb": 0
+      },
+      {
+        "n_anc": 4,
+        "cut": 21,
+        "seed": 1210,
+        "ccx": 280,
+        "stalls": 5,
+        "tb": 0
+      }
+    ],
+    "verdict": "278.0 tightly optimal on #148 B0 prefix (matched by anc=3,5; no sub-278 found)"
+  },
+  "car5_quad_roll148_b0_0mHa": {
+    "max_u_diff": 8.326672684688674e-16,
+    "B0_ccx": 279.0,
+    "delta_vs_148": 1.0,
+    "verify": {
+      "verified": true,
+      "official_recover_checked": true,
+      "A": 1473,
+      "J": 5,
+      "mode": "strict",
+      "ccx": 279,
+      "ccz_if": 0,
+      "expected_one_way": 279.0,
+      "observed_mean_one_way": 279.0,
+      "salt_std_one_way": 0.0,
+      "direct_pair_one_way": null,
+      "qubits": 128,
+      "instructions": 66035,
+      "hmr": 183,
+      "z_pow": 0,
+      "shots_per_addr_per_dir": 64,
+      "word_errors": 0,
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "scratch_errors": 0,
+      "mutations_rejected": 11,
+      "sha256": "7013173bdfbca60cfd8ccf535a45e2e14c58db92da5f005b8dad845984e3f957",
+      "delta_sha256": "b0d695aafe7086307bf64122648d8c4ace52936bfed3f1bee54f8816f871699d",
+      "batches": [
+        {
+          "salt": "N4-CQ-B0-0",
+          "seed": "11407150597672547510341072425186088767958299249944571883382410275843258792164",
+          "repeats": 16,
+          "both": 558.0,
+          "one_way": 279.0,
+          "executed": 13150944
+        },
+        {
+          "salt": "N4-CQ-B0-1",
+          "seed": "16336542281598405477920574613309525040749016043467736701891165931595378382768",
+          "repeats": 16,
+          "both": 558.0,
+          "one_way": 279.0,
+          "executed": 13150944
+        },
+        {
+          "salt": "N4-CQ-B0-2",
+          "seed": "16691870704918620337817968251738618601780242069958726944135925441467659440994",
+          "repeats": 16,
+          "both": 558.0,
+          "one_way": 279.0,
+          "executed": 13150944
+        },
+        {
+          "salt": "N4-CQ-B0-3",
+          "seed": "12935216702044469551002683685709658270713022796176808377725819112464103785990",
+          "repeats": 16,
+          "both": 558.0,
+          "one_way": 279.0,
+          "executed": 13150944
+        }
+      ],
+      "seconds": 7.47,
+      "peak_rss_mb": 163.34
+    },
+    "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\b0_car5_quad_roll148_148.kmb"
+  },
+  "zero_carrier_25bit_clamped": {
+    "words_clamped": 3771,
+    "words_total": 7365,
+    "pct_clamped": 51.2,
+    "delta_H2_frobenius_mHa": 18941.8,
+    "B0_ccx": 263.0,
+    "n_borrow_zero": 10,
+    "components": {
+      "high": 84,
+      "low": 11,
+      "writes": 168
+    },
+    "verify": {
+      "verified": true,
+      "official_recover_checked": true,
+      "A": 1473,
+      "J": 5,
+      "mode": "zero_mask",
+      "ccx": 263,
+      "ccz_if": 0,
+      "expected_one_way": 263.0,
+      "observed_mean_one_way": 263.0,
+      "salt_std_one_way": 0.0,
+      "direct_pair_one_way": null,
+      "qubits": 125,
+      "instructions": 43184,
+      "hmr": 95,
+      "z_pow": 0,
+      "shots_per_addr_per_dir": 64,
+      "word_errors": 0,
+      "phase_errors": 0,
+      "selection_errors": 0,
+      "scratch_errors": 0,
+      "mutations_rejected": 11,
+      "sha256": "cd19548dcd6fa797c79e171727369697cc171994b8bcca30914ec01632ed191b",
+      "delta_sha256": "37677a6d993cd55dc27d1d35cceba528a85ecaa4969e7f69d5e32c05a5716125",
+      "batches": [
+        {
+          "salt": "N4-ZC25-0",
+          "seed": "37586621270364949711876120377168280174465389306589104653566162529237555783905",
+          "repeats": 16,
+          "both": 526.0,
+          "one_way": 263.0,
+          "executed": 12396768
+        },
+        {
+          "salt": "N4-ZC25-1",
+          "seed": "104220944405686199877655852270732450881591615907877653102211750613214195093873",
+          "repeats": 16,
+          "both": 526.0,
+          "one_way": 263.0,
+          "executed": 12396768
+        },
+        {
+          "salt": "N4-ZC25-2",
+          "seed": "12047337596688228888978032079157655472133605616964640743476947892130217894424",
+          "repeats": 16,
+          "both": 526.0,
+          "one_way": 263.0,
+          "executed": 12396768
+        },
+        {
+          "salt": "N4-ZC25-3",
+          "seed": "16198672950611781309419798216838688408497529251960273119642115561735190716936",
+          "repeats": 16,
+          "both": 526.0,
+          "one_way": 263.0,
+          "executed": 12396768
+        }
+      ],
+      "seconds": 3.73,
+      "peak_rss_mb": 218.87
+    },
+    "kmb": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_rescue_neon4_compiler_sub200m\\kmb_verified\\b0_zero_carrier_25bit_148.kmb"
+  },
+  "seconds": 38.94,
+  "peak_rss_mb": 218.87
+}

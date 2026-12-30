@@ -1,0 +1,113 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0",
+  "track": "astra_joint",
+  "input": "S[0..69] only, K=GF(4096) modulo 0x1053, S_j=sum_x g_x x^j, g_x=e_x x, 0..35 distinct nonzero real x with nonzero g.",
+  "output": "Exact 105-byte R6 h=6 then h=9 packets and inverse to all 70 moments. Little-endian, 35 locator words with repeated sorted prefix, then 35 numerator words, ascending local coefficients.",
+  "identity": [
+    "H A=sqrt(S_even), H B=sqrt(S_odd). For k<35 use B=1+XU, L U=sqrt(S_odd)+S[:k]. Thus g A(x)^2=1 and g B(x)^2=x.",
+    "d=ord_0(B). V=S[0:2d:2] || S[35+d:70]. B,V use 840 bits. At d>0 rank=35, sum_{i>=d} B_i^2 S_{2i-1}=1. S_71=(B dot V)^2.",
+    "P(a)_{ij}=S_{i+j+q}+S_{i+j+1}+delta*a*S_{i+j}. nullity(P(a))=m_a. The first dependent column gives the monic C vanishing off this fiber.",
+    "Y=X+gamma*a. Restrict lambda(fh) to C Y^i with R_ij=lambda(C^2 Y^{i+j}), J_ij=lambda(C^2 Y^{i+j+1}), t_i=lambda(C Y^i). det(Z R+J+epsilon t t^T)/det(R)=D_a+epsilon N_a, epsilon^2=0."
+  ],
+  "needs": [
+    "Reversible S to B,V with coherent rank and pivot handling and cleanup.",
+    "Produce A and the missing projected moments with only 36 clean bits at a full cut.",
+    "Simultaneous kernels of the structured pencil without dense elimination, reversible local restrictions, routing, control cleanup and inverse."
+  ],
+  "provides": [
+    "Word-level S -> anchored B,V -> R6 h6 -> h9 -> h6 -> S, including arbitrary fiber cancellation and repeated padding.",
+    "Exact 840-bit anchored odd-kernel chart with promised inverse and rank 30 vs 35 counterexample for the unanchored version.",
+    "Exact worst-case ambiguity binomial(69,35) of the pair of raw kernels at rank 35. Needs 66 more bits if both stored literally, at least 63 even with fixed projected F.",
+    "Reversible S71 XOR on the anchored chart. Independent 273-product middle product schedule for the 63-word extension with excess width."
+  ],
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "score": null,
+  "build": false,
+  "assumptions": [
+    "Only the public fixed DQI input and R6 tower coordinates. No support input to the transform.",
+    "Word algorithms use classical temporaries. End-to-end gate count, cleanup and Q are unresolved.",
+    "For the isolated gate test, the shared cohort supplies test vectors by independent interpolation. The input converter has no assigned gate price."
+  ],
+  "evidence": {
+    "VERIFIED": {
+      "word": {
+        "checked": 309,
+        "weighted": 128,
+        "common_directed": 40,
+        "other_R6_directed": 69,
+        "own_directed": 72,
+        "errors": 0,
+        "real_groups": [
+          4367,
+          5392
+        ],
+        "zero_sum_real_groups": [
+          232,
+          246
+        ],
+        "max_size_with_cancellation": [
+          35,
+          8
+        ],
+        "packet_bits": [
+          840,
+          840,
+          840
+        ],
+        "tested_d": [
+          0,
+          34
+        ]
+      },
+      "gate": {
+        "scope": "XOR S_71 only on B,V,z",
+        "T_forward": 1470,
+        "T_inverse": 1470,
+        "peak_Q": 852,
+        "CX_each": 45920,
+        "HMR": 0,
+        "weighted": 102400,
+        "common_directed": 40,
+        "additional_checks_with_overlap": 344,
+        "errors": 0
+      },
+      "receipt": "receipt.json"
+    },
+    "PROJECTED": {
+      "extension_products": 273,
+      "extension_product_T_each": 11466,
+      "extension_register_bits": 2016,
+      "includes_S71": true,
+      "dense_trailing_T_one_way": 36785280,
+      "remaining_global_T_strict_limit": 251855.432078
+    }
+  },
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "joint.py",
+    "odd.py",
+    "blocks.py",
+    "check.py",
+    "receipt.json"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../guard.py",
+    "../../pair_council_06/RESULTS.md",
+    "../../pair_council_06/synthesis/SYNTHESIS.md",
+    "../../pair_council_06/synthesis/graded.py",
+    "../../pair_council_06/chair/TAIL.md",
+    "../../pair_council_06/chair/OBSTRUCTION.md",
+    "../../pair_council_06/chair/tower.py",
+    "../../pair_council_06/chair/tower.cpp",
+    "../../pair_council_06/receipts/tower.json",
+    "../../pair_council_05/astra_link/MATH.md",
+    "../../pair_council_05/chair/linked_H.py",
+    "../../pair_council_03/chair/dual.py",
+    "../../pair_council_02/chair/boolean.py",
+    "../../clean_sheet_290/receipts/shear.json"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "discovery_id": "D-CHEM-0030",
+  "title": "Fully planted low-bit controls compress B0 as well as the followers",
+  "source_run": "chem_astra_gpu94_shl320_plsb_planted_sub243m",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "component": "unified_solver",
+  "hypothesis": "Shared low-three-bit parity checks and planted high controls might permit 12 to 14 followers within the FeMoCo error gates.",
+  "mechanism": "Maintain one affine feasibility system per high bank during stiffness locking. Reframe a whole bank only if every frozen word has a joint completion. Expose identical endpoint syndromes as involution controls. For a fully planted chain the first loader also has mixed rank at most m. Emit its five gauge bits as high-only outputs from the public address basis.",
+  "requires": [
+    "11/127/37 cold continuous state",
+    "physical pure M16 sign convention",
+    "all 1473 rows",
+    "shared or nested H with no MSB support"
+  ],
+  "provides": [
+    "compressed B0 for fully planted chains",
+    "exact gate traces and rank checks",
+    "independent raw chemistry receipts",
+    "improved schedules for the inherited 89 B words"
+  ],
+  "incompatible_with": [
+    "using a changing delta syndrome as a free endpoint control",
+    "unconditional transfer of chemistry from synthetic or predecessor tables"
+  ],
+  "relaxes_assumptions": [
+    "full row-local L=15 needs no quartet parity between distinct low addresses",
+    "a change of sign convention can be accepted by checking every frozen constraint in the bank"
+  ],
+  "resource_delta": {
+    "synthetic_full_m16_ccx": 2823,
+    "synthetic_B0_by_m": {
+      "20": 247,
+      "18": 233,
+      "16": 219
+    },
+    "best_ccx": 3812,
+    "ccx_delta_vs_89": -5,
+    "planted_by_m": {
+      "20": 218,
+      "18": 202,
+      "16": 186
+    },
+    "free_by_m": {
+      "20": 228,
+      "18": 218,
+      "16": 204
+    },
+    "projected_score": 267243118.97844073
+  },
+  "assumptions": [
+    "Reachable loader endpoints in both directions",
+    "Diagonal curvature only for the exhaustive bank-label optimality result",
+    "No official shots on any new archive"
+  ],
+  "evidence": [
+    "synthetic/complete16/proof.json",
+    "zero_synthetic.json",
+    "stage1.json",
+    "bank_optima.json",
+    "bank_proofs.json",
+    "trials.csv",
+    "proof_best.json",
+    "independent_best.json",
+    "RESULTS.json"
+  ],
+  "counterexamples": [
+    "The bounded 12-follower free m=20 arm finished at 26.772361 mHa before offset recovery.",
+    "No new SHL chain passed all gates. The export retains the predecessor words."
+  ],
+  "implementation_patch": [
+    "zero94.py",
+    "leaderplant94.py",
+    "locks94.py",
+    "bound94.py",
+    "bounded94.py",
+    "bank94.cpp",
+    "leader94.py",
+    "scale94.py",
+    "costfit94.py"
+  ],
+  "reproduction_command": "powershell -File audit_input94.ps1",
+  "unresolved_questions": [
+    "Can a joint late-wave update preserve the stiff rows and still release enough low bits for the one-body fit?",
+    "Can the new weight table pass an official assessment?"
+  ]
+}

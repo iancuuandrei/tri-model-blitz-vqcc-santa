@@ -1,0 +1,44 @@
+{
+  "discovery_id": "D-CHEM-0009",
+  "title": "M=32 Zero-Eviction Dual-Unary GF(2) 3-Tensor CP-Rank Compiler (#87)",
+  "source_run": "Astra #87 (STEPPING STONE from failed frozen fit!)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Building full H_32 and M_32 unary bases inside 82 ancillas gives 0 evictions and 1 CCX per arbitrary 35-bit CP term.",
+  "mechanism": "Basis costs 61/57/53 CCX (A=1473/1346/1219) with 5 sign controls, Q<=115, free separable A(h)^B(l), +1 CCX/CP-rank term.",
+  "component": "angle_compiler",
+  "requires": [
+    "J=5_brot=7"
+  ],
+  "provides": [
+    "M32_zero_evict_cp_compiler",
+    "v8_cp_pytorch_plugin"
+  ],
+  "incompatible_with": [
+    "M16_only_schedule_on_same_loader"
+  ],
+  "relaxes_assumptions": [
+    "M32_write_dominated_at_high_rank",
+    "uniform_column_truncation_m_required"
+  ],
+  "resource_delta": {
+    "basis_ccx_A1473": 61,
+    "basis_ccx_A1219": 53,
+    "ccx_per_cp_term": 1,
+    "qubits": 0
+  },
+  "assumptions": [
+    "must_be_cotrained_not_frozen_posthoc"
+  ],
+  "evidence": [
+    "360/360 mutations rejected, 4,784,304 directional address checks, PyTorch gradient verified <6e-11"
+  ],
+  "counterexamples": [
+    "0/280 frozen CP fits passed chemistry (best recovered 103.55/29.42 mHa); lossless on #77/#86 costs 456-846 CCX"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra87_m32_cptensor_compiler/v8_cp_plugin.zip",
+  "reproduction_command": "See chem_astra87_m32_cptensor_compiler/REPLAY87.md",
+  "unresolved_questions": [
+    "Does native co-training or modular residual encoding make CP-rank R<=80 pass chemistry?"
+  ]
+}

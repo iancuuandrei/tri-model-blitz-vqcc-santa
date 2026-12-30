@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>FeMoCo follower chemistry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#233140);font:13px var(--font-sans,system-ui)}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0 10px}strong{font-size:15px;margin-right:auto}
+select{font:inherit;color:inherit;background:var(--background,#fff);border:1px solid var(--border,#bbb);border-radius:5px;padding:4px}
+svg{display:block;width:100%;height:265px;overflow:visible}text{fill:currentColor;font:11px var(--font-sans,system-ui)}
+.legend{display:flex;gap:12px;flex-wrap:wrap}.item{white-space:nowrap;cursor:pointer}
+i{display:inline-block;width:16px;background:var(--color);height:3px;margin:0 6px 3px 0}
+#note{line-height:1.55;font-size:12px;margin:10px 0 5px}
+</style><body><header><strong>Two-body error · mHa</strong>
+<select id="shape" aria-label="Shape"><option value="15">15/95/29</option><option value="24">24/63/24</option></select>
+<select id="mode" aria-label="Refit"><option value="0">Partial lock</option><option value="1">All words rounded</option></select></header>
+<div id="legend" class="legend"></div>
+<svg id="plot" role="img" aria-label="Measured two-body error versus followers, log scale"></svg>
+<div id="note">Log scale. The dashed line marks 20 mHa. Partial locks include each follower and its predecessor. All 75 angles are discrete at 14 followers.</div>
+<script>
+const data={"15": {"r12 L12": [[119.112, 258.318], [145.36, 272.358], [218.327, 310.596], [283.874, 352.737], [315.039, 373.214], [393.726, 431.729], [478.674, 509.506], [1183.836, 1183.836]], "r16 L10": [[64.305, 253.428], [113.307, 255.809], [169.047, 275.443], [201.785, 294.344], [246.075, 324.5], [346.512, 391.727], [376.609, 415.799], [778.954, 778.954]], "r20 L8": [[77.469, 256.033], [94.407, 260.313], [184.491, 290.325], [209.308, 309.917], [290.192, 351.426], [326.223, 381.249], [385.687, 426.279], [756.39, 756.39]], "r16 L8": [[78.77, 257.348], [122.938, 268.328], [222.889, 310.561], [264.404, 342.463], [335.514, 395.315], [346.459, 401.928], [449.552, 481.004], [918.493, 918.493]], "r14 L8": [[89.693, 260.508], [133.896, 273.836], [252.863, 333.95], [290.268, 363.529], [307.188, 373.293], [450.608, 484.938], [465.178, 492.518], [1114.921, 1114.921]], "r12 L8": [[130.836, 276.933], [182.195, 289.606], [260.154, 345.583], [312.394, 379.408], [354.424, 412.067], [499.168, 526.0], [538.137, 562.643], [1298.02, 1298.02]]}, "24": {"r12 L12": [[127.701, 308.998], [196.37, 335.236], [255.648, 370.813], [328.782, 419.989], [376.993, 452.089], [470.115, 524.852], [614.218, 639.681], [1506.288, 1506.288]], "r16 L10": [[104.851, 300.257], [150.587, 313.018], [216.551, 344.241], [311.007, 402.072], [334.139, 420.795], [362.06, 436.47], [431.662, 483.439], [1036.088, 1036.088]], "r20 L8": [[82.498, 295.946], [143.689, 315.842], [215.121, 347.671], [254.403, 368.732], [314.619, 404.333], [454.045, 509.211], [637.276, 652.994], [977.873, 977.873]], "r16 L8": [[131.863, 312.151], [190.88, 333.66], [252.394, 368.134], [309.37, 404.944], [376.367, 454.394], [512.676, 554.833], [560.613, 595.276], [1230.63, 1230.63]], "r14 L8": [[157.155, 321.318], [209.717, 346.272], [293.507, 397.773], [361.064, 432.684], [424.951, 491.921], [543.87, 570.257], [618.045, 651.536], [1396.855, 1396.855]], "r12 L8": [[158.053, 324.103], [233.892, 361.384], [303.149, 405.415], [415.045, 486.699], [468.232, 520.305], [564.785, 609.738], [714.52, 742.74], [1638.206, 1638.206]]}},ks=[1,2,4,6,8,10,12,14],colors=['#197bc2','#cb6932','#05886d','#ac55bb','#a68a12','#d64675'];
+const el=id=>document.getElementById(id),plot=el('plot');
+let focus=-1;
+function render(){
+ const w=plot.clientWidth, h=265, x=k=>45+(k-1)*(w-60)/13, y=v=>223-Math.log(v/16)/Math.log(2200/16)*207;
+ const rows=Object.entries(data[el('shape').value]),mode=+el('mode').value;
+ let html='';
+ for(let v of [20,50,100,200,500,1000,2000]){
+ const yp=y(v);
+ html+='<text x="37" y="'+(yp+4)+'" text-anchor="end">'+v+'</text><path d="M45 '+yp+'H'+(w-10)+'" opacity="'+(v===20?.8:.16)+'" stroke="currentColor" '+(v===20?'stroke-dasharray="4 4"':'')+'/>';
+ }
+ for(let k of ks)html+='<text x="'+x(k)+'" y="238" text-anchor="middle">'+k+'</text>';
+ html+='<text x="'+((w+35)/2)+'" y="259" text-anchor="middle">Simultaneous followers</text>';
+ rows.forEach(([label,p],i)=>{
+ html+='<g stroke="'+colors[i]+'" opacity="'+(focus<0||focus===i?1:.13)+'"><polyline stroke-width="2.1" fill="none" points="'+p.map((pt,j)=>x(ks[j])+','+y(pt[mode])).join(' ')+'"/>';
+ p.forEach((v,j)=>{html+='<circle r="3.3" cx="'+x(ks[j])+'" cy="'+y(v[mode])+'" fill="'+colors[i]+'"><title>'+label+', k = '+ks[j]+', '+v[mode]+' mHa</title></circle>';});html+='</g>';});
+ plot.innerHTML=html;
+}
+Object.keys(data['15']).forEach((label,i)=>{
+ let item=document.createElement('span'); item.className='item';item.tabIndex=0;
+ item.innerHTML='<i style="--color:'+colors[i]+'"></i>'+label;
+ item.onmouseenter=item.onfocus=()=>{focus=i;render()};item.onmouseleave=item.onblur=()=>{focus=-1;render()};
+ el('legend').appendChild(item);});
+el('shape').onchange=el('mode').onchange=render;
+window.addEventListener('resize',render);render();
+</script></body></html>

@@ -1,0 +1,230 @@
+{
+  "VERIFIED": {
+    "scope": "Scoped algebraic + exact-gate investigation of S -> (D, K) via 70-moment geometry, square map, self-adjoint companion, and dual basis. Proves BOTH positive algebraic identities (common factorization for (D, q=K_phys^{-1/2}), period-12 F_D, branch-free zero-inversion T_D^{11}(Sq_D(N))=K) AND decisive negative obstructions (polar-divisor theorem with 34 explicit counterexamples t=2..35, 97.25% padding-gcd failure, 18/35 square-map row deficit, and gate-verified +420-qubit Q=1260 width wall). Gate tests cover TWO isolated primitives only, NOT a complete S -> (D, K) circuit.",
+    "weighted": 102400,
+    "historical": 14,
+    "directed_special": 631,
+    "directed_normal_companion_checked": 13,
+    "historical_full_matrix_Gtr_eq_qT2_checked": 14,
+    "raw_70_moments_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac",
+    "monic_D_N_sha256": "c085a138eaca0dc960e7c0011405259f50372f5a14c0d548e079e90a43b34995",
+    "monic_D_K_branch_free_sha256": "6ab14120529e0ef4a7568f9fbf2299f90385a4297ee078345277e72cbac9a5a3",
+    "restored_K76_branch_free_sha256": "7087d4bccdcd295a2d1fd57295b33a8cdd309cb537d18a90d7417aead4fd0285",
+    "F_D_step1_sha256": "8cc06652f6ceeea0f23174d65965609a43fd0a7bbccd227324f0ce63e599fe92",
+    "zero_algebraic_errors": 0,
+    "cohorts": {
+      "weighted": {
+        "cases": 102400,
+        "normal_HS": 101669,
+        "jump_HS": 731,
+        "rank_lt_35": 99582,
+        "pad_gcd_nontrivial": 99582,
+        "normal_companion_checked": 101669
+      },
+      "historical": {
+        "cases": 14,
+        "normal_HS": 14,
+        "jump_HS": 0,
+        "rank_lt_35": 14,
+        "pad_gcd_nontrivial": 14,
+        "normal_companion_checked": 14
+      }
+    },
+    "padding_rank_lt_35_fraction_weighted": 0.97248,
+    "polar_divisor_counterexamples": {
+      "count": 34,
+      "ranks_covered": "2..35",
+      "all_principal_minors_nonzero": true,
+      "all_disc_D_zero": true,
+      "all_det_M_zero": true,
+      "all_res_ND_eq_det_Ht": true,
+      "samples": [
+        {
+          "t": 2,
+          "double_root": 739,
+          "a": 4053,
+          "b": 3519,
+          "det_H1": 4053,
+          "det_Ht": 2890,
+          "res_ND": 2890,
+          "det_Htr": 0,
+          "disc_D": 0,
+          "det_M": 0,
+          "all_principal_minors_nonzero": true,
+          "N_at_double_root": 3519,
+          "Dprime_at_double_root": 0,
+          "q_at_double_root": 0,
+          "S_prefix_6": [
+            4053,
+            742,
+            1687,
+            3358,
+            3198,
+            441
+          ]
+        },
+        {
+          "t": 18,
+          "double_root": 935,
+          "a": 3238,
+          "b": 3616,
+          "det_H1": 1336,
+          "det_Ht": 2250,
+          "res_ND": 2250,
+          "det_Htr": 0,
+          "disc_D": 0,
+          "det_M": 0,
+          "all_principal_minors_nonzero": true,
+          "N_at_double_root": 66,
+          "Dprime_at_double_root": 0,
+          "q_at_double_root": 0,
+          "S_prefix_6": [
+            1336,
+            3163,
+            696,
+            3559,
+            820,
+            3566
+          ]
+        },
+        {
+          "t": 35,
+          "double_root": 3477,
+          "a": 322,
+          "b": 2515,
+          "det_H1": 672,
+          "det_Ht": 3042,
+          "res_ND": 3042,
+          "det_Htr": 0,
+          "disc_D": 0,
+          "det_M": 0,
+          "all_principal_minors_nonzero": true,
+          "N_at_double_root": 1208,
+          "Dprime_at_double_root": 0,
+          "q_at_double_root": 0,
+          "S_prefix_6": [
+            672,
+            2941,
+            3265,
+            728,
+            2920,
+            1694
+          ]
+        }
+      ]
+    },
+    "square_map_direct_rows": {
+      "available_from_S0_S69": 18,
+      "required_for_full_35x35_M": 35,
+      "missing_moments_for_t35": "S_70..S_102 (33 moments)",
+      "verified_18_linear_eqs_errors": 0
+    },
+    "gate_primitive_F_D": {
+      "scope": "Isolated out-of-place 35-word F_D(U)=sqrt(U_0)A+sqrt(U_1)B via 34-point Vandermonde, both directions, external phase, clean scratch.",
+      "cases_verified": 102414,
+      "ledger": {
+        "base_persistent_Q": 840,
+        "target_Q": 420,
+        "extra_ancilla_Q": 0,
+        "peak_Q": 1260,
+        "forward_T": 2856,
+        "reverse_T": 2856,
+        "HMR_forward": 0,
+        "HMR_total": 0,
+        "ops": {
+          "CX": 1058888,
+          "CCX": 5712,
+          "Z_IF": 60
+        }
+      },
+      "exceeds_width_csv_max_1150_by_qubits": 110
+    },
+    "gate_primitive_dual_pivot": {
+      "scope": "Isolated 2x2 char-2 symmetric diagonal-inverse pivot sqrt(diag(M^{-1})) with 1x1 fallback and gap bypass, both directions, all HMR signs checked separately.",
+      "ledger": {
+        "base_live_Q": 840,
+        "peak_Q": 896,
+        "aux_Q": 56,
+        "forward_T": 286,
+        "reverse_T": 286,
+        "HMR_forward": 108,
+        "HMR_total": 216,
+        "max_pending_HMR": 12,
+        "ops": {
+          "CX": 21464,
+          "CCX": 572,
+          "X": 216,
+          "HMR": 216,
+          "CZ_IF": 950,
+          "Z_IF": 126
+        }
+      },
+      "suites": {
+        "key_H012": {
+          "rows": 102414,
+          "regular_2x2": 102395,
+          "singular_1x1_fallback": 19,
+          "gap_bypass": 0,
+          "zero_a_regular_2x2": 21,
+          "checked_HMR_coefficients": 22121424,
+          "observable_payment_columns": 1284,
+          "value_errors": 0,
+          "phase_errors": 0
+        },
+        "trace_h123": {
+          "rows": 102414,
+          "regular_2x2": 102393,
+          "singular_1x1_fallback": 21,
+          "gap_bypass": 0,
+          "zero_a_regular_2x2": 26,
+          "checked_HMR_coefficients": 22121424,
+          "observable_payment_columns": 1248,
+          "value_errors": 0,
+          "phase_errors": 0
+        },
+        "directed_20480": {
+          "rows": 20480,
+          "regular_2x2": 12287,
+          "singular_1x1_fallback": 4095,
+          "gap_bypass": 4098,
+          "zero_a_regular_2x2": 4098,
+          "checked_HMR_coefficients": 4423680,
+          "observable_payment_columns": 362,
+          "value_errors": 0,
+          "phase_errors": 0
+        }
+      },
+      "total_checked_HMR_coefficients": 48666528
+    },
+    "peak_RSS_bytes": 263577600
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "complete_Q": null,
+    "complete_T": null,
+    "new_score": null,
+    "reference_76": {
+      "Q": 889,
+      "front_T": 192375.11954427086,
+      "S3_T": 88926.76374348957,
+      "DK_T": 281301.8832877604,
+      "scan_T": 43965.04040690104,
+      "score_B": 306.231705417759,
+      "DK_budget_for_300B_at_889": 274682.8180024052
+    },
+    "disqualifying_bounds": {
+      "chien_inversion_of_q_both_ways_T": 540540,
+      "branch_free_TD11_single_pass_products_one_way_lb": 3853,
+      "branch_free_TD11_single_pass_T_one_way_lb": 161826,
+      "branch_free_TD11_single_pass_T_both_ways_lb": 323652,
+      "branch_free_TD11_min_pebbled_Q_lb": 2520,
+      "single_step_FD_measured_Q": 1260,
+      "single_RHS_cofactor_P_prev_extra_Q": 420,
+      "single_RHS_cofactor_min_Q": 1260,
+      "lanczos_read_only_S_T_both_ways_lb": 197064,
+      "lanczos_read_only_S_min_Q_lb": 1668
+    },
+    "conclusion": "Negative structural result for 'one common factorization S -> (D, K)': Elimination 1 on H(S) naturally computes (D_phys, N_phys, T, q=K_phys^{-1/2}, K_phys^{-1}) at low cost (286 T/dir per 2x2 dual pivot), but its determinant Res(N, D) is algebraically coprime to K's polar divisor Delta(D) = Res(A, B)^4. Every rational S -> (D, K) path must perform a second inversion divisible by Res(A, B), while the exact finite-field Frobenius escapes (F_D^{11}, T_D^{11}) hit a gate-verified Q >= 1260 width wall and a >= 323.7k T lower bound before pebbling."
+  }
+}

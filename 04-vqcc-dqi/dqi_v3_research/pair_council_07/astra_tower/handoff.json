@@ -1,0 +1,181 @@
+{
+  "SPDX-License-Identifier": "Apache-2.0",
+  "track": "astra_tower",
+  "input": "R6 h6, 35 slots of 24 bits, sorted repeated six-bit prefixes, ascending coefficients of translated D and N",
+  "output": "h9 exactly on every h6 group of <=3 real positions plus any initial padding. Leave larger groups at h6. Restore prefix sentinels. The inverse takes this same mixed packet.",
+  "identity": "Binary linear section S(z^2+z)=z+lsb(z). Quadratic shift L with shared 1/s. For cubic A=p+s^2, B=r+s*p, W=B*(1+S(A^3/B^2)), U=W^5*rho(W^7), V=A/U. Isolate minimum x. Reuse quadratic on the other two, then merge equal projections. All inverses totalize zero.",
+  "needs": [
+    "S to h6, including H",
+    "a coherent conversion for h6 parents with at least four real positions before invoking the R6 phase tail",
+    "for the optional alternate port, the producer of sorted public pair blocks with the corresponding local numerators"
+  ],
+  "provides": [
+    "in-place degree-2 and degree-3 gates in both directions",
+    "common 35-slot circuit with coherent markers and arbitrary initial zero padding",
+    "conditional cut to R6 ordered labels from 17 public pair blocks and one singleton"
+  ],
+  "assumptions": [
+    "Original R6 aligned tower basis 0x1053 and legal promise. Only true repeated local root can be zero padding.",
+    "All 840 data wires occupied at entry, 36 additional clean wires.",
+    "CCX, CSWAP and CCZ each charged 1. HMR cost excludes its conditional Z and CZ, all signs independently checked.",
+    "No price credited for an unavailable producer. No submission or official score."
+  ],
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "bitops.py",
+    "cubic.py",
+    "tower7.py",
+    "receipt.json"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../../pair_council_06/RESULTS.md",
+    "../../pair_council_06/synthesis/SYNTHESIS.md",
+    "../../pair_council_06/chair/TAIL.md",
+    "../../pair_council_06/chair/OBSTRUCTION.md",
+    "../../pair_council_05/astra_link/MATH.md",
+    "../../pair_council_05/astra_link/bridge.py",
+    "../../pair_council_06/chair/tower.py",
+    "../../pair_council_06/chair/tower.cpp",
+    "../../pair_council_06/chair/roll.py",
+    "../../pair_council_06/chair/end_to_end.py",
+    "../../pair_council_06/chair/labels8.py",
+    "../../pair_council_02/chair/retain.py",
+    "../../pair_council_06/receipts/tower.json",
+    "../../pair_council_06/receipts/roll.json"
+  ],
+  "status": "VERIFIED scoped reversible gate circuits",
+  "T_forward": 34856,
+  "T_inverse": 35465,
+  "peak_Q": 876,
+  "HMR_forward": 14552,
+  "HMR_inverse": 13751,
+  "T_both": 70321,
+  "full_transfer": {
+    "status": "open",
+    "input": "R6 h6",
+    "output": "R6 h9 for all arities including >=4 real positions",
+    "T_forward": null,
+    "T_inverse": null,
+    "peak_Q": null
+  },
+  "evidence": {
+    "weighted_rows": 102400,
+    "directed_rows": 14593,
+    "extra_directed": 775,
+    "weighted_h9_complete": 94262,
+    "weighted_partial_only": 8138,
+    "directed_h9_complete": 2785,
+    "partial_contract_errors": 0,
+    "restoration_errors": 0,
+    "unpaid_HMR": 0,
+    "checked_independent_HMR_forward": 1702482136,
+    "checked_independent_HMR_inverse": 1608770743,
+    "common_partial_sha256": "582bad4d9bdce8832621ee91e49023ed7da7b39cd5f8fb168c6b94ed9d5e0287",
+    "forward_ledger_sha256": "fe7809afdf87eeb67c7152637f1135c8883affcd1efc594f322f43791552e7b1",
+    "inverse_ledger_sha256": "0e7566d47cdaabcaf8232978a6700fe7de912bf7a1009cdbfb6d50ef4a8c40e6",
+    "first_gap": {
+      "row": 22,
+      "indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "h6_D": [
+        506,
+        502,
+        448,
+        461
+      ],
+      "h9_D": [
+        449,
+        478,
+        480,
+        498
+      ],
+      "h6_N": [
+        3410,
+        3634,
+        3665,
+        3160
+      ],
+      "h9_N": [
+        2389,
+        1415,
+        3123,
+        3257
+      ]
+    },
+    "peak_RSS_bytes": 162054144,
+    "fixture_sha256": {
+      "h6": "0437e5fdd1f9c1eccca3b4b6a056ba16f4fa252c4bb49a2e1c908210edcd01e8",
+      "h9": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599"
+    },
+    "official": false,
+    "score": null,
+    "external_phase_replayed": false
+  },
+  "windows": {
+    "pair": {
+      "patterns": 2080,
+      "interior": {
+        "T_forward": 211,
+        "T_inverse": 226,
+        "peak_Q": 876,
+        "HMR_forward": 101,
+        "HMR_inverse": 92
+      },
+      "sweep_34": {
+        "T_forward": 6560,
+        "T_inverse": 7070,
+        "peak_Q": 876,
+        "HMR_forward": 2820,
+        "HMR_inverse": 2514
+      }
+    },
+    "triple": {
+      "patterns": 43681,
+      "interior": {
+        "T_forward": 1041,
+        "T_inverse": 1059,
+        "peak_Q": 876,
+        "HMR_forward": 433,
+        "HMR_inverse": 409
+      },
+      "sweep_33": {
+        "T_forward": 33467,
+        "T_inverse": 34061,
+        "peak_Q": 876,
+        "HMR_forward": 13403,
+        "HMR_inverse": 12611
+      }
+    }
+  },
+  "alternate_port": {
+    "status": "VERIFIED consumer only",
+    "input": "R6 h6 split at public block boundaries [0], [1,2], [3,4], ..., [33,34] and also at all six-bit prefix changes. Both D and N of every block, with globally ordered supports.",
+    "output": "Sorted aligned (x,g) at the R6 phase packing entry",
+    "input_sha256": "cddced3fd2fa5798630160ade26fbeda9256fe79f08d84a866527770587cc5d0",
+    "output_sha256": "0841aa7275ba58a7596de5d8c4761914bc7232e21c86cacb9524e84e8dce863c",
+    "rows": 116993,
+    "producer_from_S": null,
+    "T_forward": 2788,
+    "T_inverse": 3247,
+    "peak_Q": 876,
+    "HMR_forward": 1156,
+    "HMR_inverse": 1054,
+    "projected_composition_with_R6_packing_phase_T": 26972,
+    "projected_strict_budget_for_producer_both_T": 290264.432078
+  },
+  "model": {
+    "status": "PROJECTED only; separate path",
+    "N_h6_to_labels_if_sorted_locations_known_T_per_way": 78540,
+    "Q_for_numerator_only": 859,
+    "locator_T": null,
+    "locator_Q": null,
+    "H_T": null
+  }
+}

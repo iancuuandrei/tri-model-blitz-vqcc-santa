@@ -1,0 +1,85 @@
+def raw_final(dst):
+    with np.load(dst,allow_pickle=False) as z:
+        q,e,w=z['angle_words'],z['tree_edges'],z['W']
+        off=z['H2_I']-w.sum(1)
+    raw=ref.load_reference(ref.check_fcidump())
+    _,S,beta=fixed()
+    met=dm.evaluate_dfthc_angle_words(q,w,off,S,beta,raw,brot=7,tree_edges=e,energy_upper=ref.UPPER_ENERGY)
+    passed=bool(met['error_1']<=.020 and met['error_2']<=.020 and met['E_gap']>=3.914912 and met['gap_in_domain'])
+    save(ROOT/'receipts'/(dst.stem+'_raw.json'),dict(metrics=met,passed=passed,sha256=sha(dst)))
+    if passed:
+        import shutil
+        shutil.copyfile(dst,ROOT/'exports'/dst.name)
+    return passed
+def experiment(p,shape):
+    global ROOT,SEED
+    SEED=shape
+    r=int(shape.split('_')[0])
+    sig=sha(find_seed(shape))[:12]+'_'+sha(__file__)[:10]
+    ROOT=BASE/shape/sig
+    for folder in ('receipts','runs','waves','exports','checkpoints'):(ROOT/folder).mkdir(exist_ok=True,parents=True)
+    guard(t)
+    if args.smoke:
+        start=source(p,r,'natural')
+        xt,ed,w,o,_,_=start
+        st=wave(p,'smoke_pair',start,14,(16,12,True))
+        assert len(st[-1])==1
+        check,_=load('smoke_pair')
+        assert np.array_equal(check[0],st[0])
+        wave(p,'smoke_pair2',check,12,(12,12,True))
+        anchor(p,'low',r)
+        st,_=load('deep%d_low'%r)
+        wave(p,'smoke_fwd',st,1,(16,10,False))
+        return
+    profiles={'pair16L12':(16,12,True),'pair12L12':(12,12,True),
+              'pair16L10':(16,10,True),'forward16L12':(16,12,False),
+              'forward16L10':(16,10,False),'forward12L12':(12,12,False)}
+    for key,(rank,l,pair) in profiles.items():
+        reached=None
+        for k in range(8 if pair else 14):
+            name=key+'_k'+str(k)
+            if not (ROOT/'waves'/f'{name}.npz').exists():
+                if k==0:
+                    if pair:
+                        state=source(p,r,'natural')
+                        x,e,w,o,L,spec=state
+                        v=decode(x[N:],e).reshape(*w.shape[:2],N)
+                        m,H=co_summary(p.chem,tensor(v,w),w,o)
+                        persist(name,state,dict(e_c=p.error(gpu(v),gpu(w)),e1_partial=1000*np.linalg.norm(co_matched(H,decode(x[:N],e))[0]),**m))
+                    else:
+                        anchor(p,'low',r)
+                        state,row=load('deep%d_low'%r)
+                        persist(name,state,row)
+                else:wave(p,name,state,16-2*k if pair else k,(rank,l,pair))
+            state,row=load(name)
+            if row['e_c']>21:break
+            if k>=7 and row['e_c']<=17.5:reached=name
+        if reached:
+            dst=finish_chain(p,reached,load(reached)[0])
+            log('final',key=reached,passes_raw=raw_final(dst))
+        flush()
+def execute():
+    global ROOT
+    ROOT=BASE
+    guard()
+    t.set_num_threads(1)
+    t.set_num_interop_threads(1)
+    total=t.cuda.get_device_properties(0).total_memory
+    t.cuda.set_per_process_memory_fraction(min(.27,2200*1048576/total))
+    t.backends.cuda.matmul.allow_tf32=False
+    log('device',device=t.cuda.get_device_name(),cap_mib=2200)
+    p=Problem()
+    for shape in args.shapes:
+        p.chem.prev=None
+        experiment(p,shape)
+if __name__=='__main__':
+    try: execute()
+    finally:
+        if t.cuda.is_initialized():
+            t.cuda.synchronize()
+            clear=getattr(t._C,'_cuda_clearCublasWorkspaces',None)
+            if clear:clear()
+            flush()
+            print('allocator release',stats(),flush=True)
+            save(BASE/'device.json',dict(rss_peak=peak(),**stats()))
+

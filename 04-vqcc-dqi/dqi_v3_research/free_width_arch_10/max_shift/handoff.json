@@ -1,0 +1,70 @@
+{
+  "baseline_both_T": 132382,
+  "build": false,
+  "constant_control_entry": "solve_fixed",
+  "core_both_T": 121736,
+  "entry": "solve_gates",
+  "gate_rows": 102468,
+  "missing": [
+    "Degree drops above two (610 directed rows).",
+    "Upstream tape, scan and whole-circuit qualification."
+  ],
+  "net_saving": null,
+  "new_score": null,
+  "peak_Q": 889,
+  "programs": {
+    "fixed": {
+      "controlled_adds_beyond_head_per_traversal": 0,
+      "core_both_T": 131348,
+      "entry": "solve_fixed",
+      "local_matched_delta_both_T": 1034,
+      "peak_Q": 889,
+      "sign_lane_pairs": 2359692720,
+      "tail_cswaps_per_traversal": 0,
+      "tail_rotations_per_traversal": 0
+    },
+    "shear": {
+      "controlled_adds_beyond_head_per_traversal": 135,
+      "core_both_T": 121736,
+      "entry": "solve_gates",
+      "local_matched_delta_both_T": 10646,
+      "peak_Q": 889,
+      "sign_lane_pairs": 1923158160,
+      "tail_cswaps_per_traversal": 0,
+      "tail_rotations_per_traversal": 0
+    }
+  },
+  "receipt_sha256": "2444fa92a3da0ea9368c0f79a1fe2757c94f2155fe906b21915d35818d478acf",
+  "run": "python -I -B ..\\guard.py check.py",
+  "scope": "DQI dual 71-word port only. Fixed schedules with no supplied stop or gap labels.",
+  "synthetic": {
+    "columns": 20292,
+    "doubles": 83778,
+    "max_doubles": 8,
+    "patterns": 6764,
+    "q_zero_family": 6764,
+    "stops": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "track": "max_shift",
+  "weighted_doubles": 356,
+  "weighted_gate_rows": 102400
+}

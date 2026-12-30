@@ -1,0 +1,237 @@
+{
+  "hashes": {
+    "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\data\\official\\puzzles.csv": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+    "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_best_frontier.csv": "9f8bc3a5e904cd11d9376c00a76a5cc019f5e679a4e47f3763b4d2660558c2f0",
+    "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_from_scratch.csv": "ea09d81eb6da4f7ab72121eccd38beef8f3d1601cff6427d507b0b994d39da54",
+    "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\family.json": "b076817c70bf1bffe7e7d3b499b4ad48126b39602d9034f1711559d0f4f1b140",
+    "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra_ultra_research_118k\\results\\anatomy.csv": "bd71709cdedcd07ed470baf9f66e52cd9955ced7759724f0975e07286c153137",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\pilot_B.csv": "84acc56f9a6e7fb68b47869671ea49dcc8850ca99d6c750b149dcda14af344bc",
+    "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\target\\release\\elf-calc.exe": "1140c8fa89dc041455168d517a69c7fd0650d2c92c284365dde8acfa0ce8ac23"
+  },
+  "cmds": [
+    {
+      "title": "toy",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\witness.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "verify_B",
+      "cmd": [
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\target\\release\\elf-calc.exe",
+        "verify",
+        "--input",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\data\\official\\puzzles.csv",
+        "--submission",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_from_scratch.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "raw_B",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\cone_audit.py",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_from_scratch.csv",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\family.json",
+        "--out",
+        "raw_B.csv",
+        "--cones",
+        "cones_B.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "pinned_B",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\cone_audit.py",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_from_scratch.csv",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\family.json",
+        "--puzzles",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\data\\official\\puzzles.csv",
+        "--out",
+        "pinned_B.csv",
+        "--cones",
+        "pinned_cones_B.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "edges_B",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\cone_audit.py",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_from_scratch.csv",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\family.json",
+        "--edges"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "verify_A",
+      "cmd": [
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\target\\release\\elf-calc.exe",
+        "verify",
+        "--input",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\data\\official\\puzzles.csv",
+        "--submission",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_best_frontier.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "raw_A",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\cone_audit.py",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_best_frontier.csv",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\family.json",
+        "--out",
+        "raw_A.csv",
+        "--cones",
+        "cones_A.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "pinned_A",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\cone_audit.py",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_best_frontier.csv",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\family.json",
+        "--puzzles",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\data\\official\\puzzles.csv",
+        "--out",
+        "pinned_A.csv",
+        "--cones",
+        "pinned_cones_A.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "edges_A",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\cone_audit.py",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_best_frontier.csv",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\family.json",
+        "--edges"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "split",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\pilot.py",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_from_scratch.csv",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\family.json",
+        "pilot_B_regenerated.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "control",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\structural_control.py",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\submission_from_scratch.csv",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra73_shared_dag_sub122k\\family.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "matched",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\paired.py",
+        "cones_A.csv",
+        "cones_B.csv"
+      ],
+      "returncode": 0
+    },
+    {
+      "title": "historical",
+      "cmd": [
+        "D:\\tri-model-blitz\\00-alphaevolve-arena\\sota_infra\\win_gpu_venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];import guard;sys.argv=sys.argv[3:];runpy.run_path(sys.argv[0],run_name=\"__main__\");from common import check_rss;print(\"peak_bytes\",check_rss())",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\research",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab",
+        "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\invsqrt_astra_ultra_research_sub55k\\santa_audit\\lab\\crosscheck.py",
+        "cones_B.csv",
+        "D:\\tri-model-blitz\\03-santa-2026-elf-calc\\sota_strike\\santa_astra_ultra_research_118k\\results\\anatomy.csv"
+      ],
+      "returncode": 0
+    }
+  ],
+  "seconds": 24.526822100000572,
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "peak": 30482432
+}

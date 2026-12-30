@@ -1,0 +1,129 @@
+{
+  "task": "Complete exhaustively verified zero-LUT Q=35 j6_1 L=7 (B=13) InvSqrt circuit",
+  "status": "VERIFIED_ALL_3133452_INPUTS",
+  "curve": {
+    "name": "K10_ex_nh5_off119",
+    "L": 7,
+    "B": 13,
+    "nh": 5,
+    "ncap": 0,
+    "cubic_and_gates": 0,
+    "H_range": [-1, 4064],
+    "C_range": [-1, 32],
+    "cnot_taps": 45,
+    "relaxed_margin_3m": 64252968,
+    "physical_margin_3m": 28092723
+  },
+  "circuit": {
+    "qubits": 35,
+    "ops": 24523,
+    "measurements": 1275,
+    "static_products": 1724,
+    "expected_toffolis": 1516.75,
+    "products_by_probability": {
+      "1": 1365,
+      "1/2": 255,
+      "1/4": 90,
+      "1/8": 14
+    },
+    "products_by_kind": {
+      "CCX": 1376.375,
+      "CSWAP": 83.0,
+      "CCZ": 57.375
+    },
+    "phases": {
+      "arbitrary": 33,
+      "direct_t": 1,
+      "clifford": 1
+    },
+    "arbitrary_wires": [18, 20, 27, 29],
+    "kmx_path": "architecture/o35_l7_mid/invsqrt_l7_q35.kmx",
+    "kmb_path": "architecture/o35_l7_mid/invsqrt_l7_q35.kmb",
+    "kmx_bytes": 277898,
+    "kmb_bytes": 222520,
+    "kmx_sha256": "5c63736b18b1c7a7fbc85db796eab9f899b122df0a672ffeadefca7d6cf9611b",
+    "kmb_sha256": "63e0b351e6fb1384765ef51a37486d3c6c9ddb395a1c009dad3e51ec73d21587"
+  },
+  "stages_T": {
+    "front_j61_opt": 761.75,
+    "five_k10_v4_7_3": {
+      "fwd": 85.0,
+      "rev": 92.25,
+      "total": 177.25,
+      "rows_subtotal": 133.75,
+      "logic_subtotal": 39.0,
+      "fixup_plus160": 4.5,
+      "static": 290,
+      "measurements": 232
+    },
+    "lift_nocap_7_3": {
+      "fwd": 21.0,
+      "rev": 56.25,
+      "total": 77.25,
+      "static": 107,
+      "measurements": 67
+    },
+    "mid_P_to_U_total": 254.5,
+    "back_o35_end_k10": 500.5,
+    "post_passes_delta": 0.0,
+    "arithmetic_total": 1516.75,
+    "phase_33_arbitrary": 240.76432643204862,
+    "direct_t_quarter": 0.25,
+    "phase_plus_direct_t": 241.01432643204862,
+    "grand_total_T": 1757.7643264320486,
+    "score_Q_x_C": 61521.7514251217
+  },
+  "bonus_components": {
+    "lift_l7_7_3_opt_Hge0_cap60": {
+      "file": "architecture/o35_l7_mid/lift_l7_7_3_opt.py",
+      "peak_qubits": 35,
+      "fwd_T": 19.0,
+      "rev_T": 53.75,
+      "total_T": 72.75,
+      "static": 102,
+      "measurements": 65,
+      "savings_vs_o35_lift_80_0625": -7.3125,
+      "verified_legal_P": 799352,
+      "residual_signs": 0
+    }
+  },
+  "verification": {
+    "domain": 3133452,
+    "bitsim_zero_failures": 0,
+    "x_restored": true,
+    "scratch_clean": true,
+    "dirty": 0,
+    "worst_margin": 28092723,
+    "worst_x": 2647,
+    "max_error_ratio": 0.9999152596275533,
+    "symbolic_hmr_proof": {
+      "bit_invert_bits": [605, 606, 607, 608],
+      "branches_proved": 16,
+      "domain_per_branch": 3133452,
+      "total_residual_signs": 0
+    },
+    "randomized_measurement_seeds": [
+      {"seed": 101, "n_inputs": 28654, "empirical_T": 1516.7132, "pass": true},
+      {"seed": 202, "n_inputs": 28654, "empirical_T": 1516.8867, "pass": true},
+      {"seed": 303, "n_inputs": 28654, "empirical_T": 1516.7949, "pass": true}
+    ],
+    "post_pass_safety_note": "Sampling-based affine_erase falsely zeroed rare C==-1/C==32 gates (corrupting x=174726, 174730); disabled. Only exact algebraic simplify + clifford.reduce_circuit applied (-5490 Clifford lines)."
+  },
+  "sub58k_obstruction_j61_L7": {
+    "target_score": 58000,
+    "outer_best_T": 1501.181796,
+    "strict_mid_budget_T": 155.961061,
+    "bare_square_five_floor_T": 104.0,
+    "best_lift_7_3_T": 72.75,
+    "zero_cubic_lower_bound_T": 176.75,
+    "gap_before_any_cubic_T": 20.788939,
+    "achieved_mid_K10_T": 254.5,
+    "conclusion": "Breaking 58,000 on j6_1 L=7 is obstructed by >= 20.8 T even before any cubic correction; requires fusing P->U into DIV2/MAIN or reducing outer front+back+phase by >= 100 T."
+  },
+  "hashes": {
+    "invsqrt_l7_q35.kmx": "5c63736b18b1c7a7fbc85db796eab9f899b122df0a672ffeadefca7d6cf9611b",
+    "invsqrt_l7_q35.kmb": "63e0b351e6fb1384765ef51a37486d3c6c9ddb395a1c009dad3e51ec73d21587",
+    "o35_end_K10_ex_nh5_off119.kmx": "accf03188a43c5c9379e6c15574ba5920550a731c781bb50576b67777cac7d72",
+    "j61_front_opt.kmx": "bae5068518a62aaf54091245f9c05039f2fbac50cb76a5c5fb9bfce90fa7fa79"
+  }
+}

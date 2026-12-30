@@ -1,0 +1,54 @@
+{
+  "build": false,
+  "missing": [
+    "Strict CCZ reduction below 62 (paired62), 25 (pair25), or 70 (pair70)",
+    "Global lower-bound proof at N=30, 48, 60 (exact proofs established only at N=6, 8, 9)",
+    "Whole-circuit integration, postprocessing, and official verification"
+  ],
+  "net_saving": null,
+  "projected": {
+    "build": false,
+    "ccz_improvement_found": {
+      "pair25_below_25": false,
+      "pair70_below_70": false,
+      "paired62_below_62": false
+    },
+    "missing": [
+      "Strict CCZ reduction below 62 (paired62), 25 (pair25), or 70 (pair70)",
+      "Global lower-bound proof at N=30, 48, 60 (exact proofs established only at N=6, 8, 9)",
+      "Whole-circuit integration, postprocessing, and official verification"
+    ],
+    "net_saving": null,
+    "new_score": null,
+    "scope": "Bounded deterministic cubic CP search in Lambda^3(F_2^N) over paired62 (N=48), pair25 (N=30), pair70 (N=60) and small fields (N=6..20) with local cross-mode flips, exact Mod-Norm-Span absorption, and four nonlocal moves (d<=7 subspace Plucker refactor, common-vector Sp(2m) cluster refactor, hyperplane-cut slice refactor, 2-plane pencil bridge). No hit below #76 baselines (62, 25, 70) in this bounded budget; this does NOT constitute a global optimality proof at N=30, 48, 60."
+  },
+  "scope": "Bounded deterministic cubic CP search in Lambda^3(F_2^N) over paired62 (N=48), pair25 (N=30), pair70 (N=60) and small fields (N=6..20) with local cross-mode flips, exact Mod-Norm-Span absorption, and four nonlocal moves (d<=7 subspace Plucker refactor, common-vector Sp(2m) cluster refactor, hyperplane-cut slice refactor, 2-plane pencil bridge). No hit below #76 baselines (62, 25, 70) in this bounded budget; this does NOT constitute a global optimality proof at N=30, 48, 60.",
+  "source_call": "aligned_native.py:52/altered (paired62) + return_pass.py:stream / phase6.py (pair25) + phase_lift.py (pair70)",
+  "track": "neon_phase",
+  "verified": {
+    "autonomous_discoveries": {
+      "pair25_from30_norm15_semi": "30 -> 25",
+      "pair_gf4_norm_coupled": "6 -> 5",
+      "pair_gf8_norm6_semi": "12 -> 11",
+      "paired_gf8_semi": "9 -> 7"
+    },
+    "exact_small_field_ranks": {
+      "mul_gf4": 3,
+      "mul_gf8": 6,
+      "paired_gf4": 4
+    },
+    "pair25_baseline": 25,
+    "pair25_best_ccz_allAB36": 25,
+    "pair25_best_ccz_norm15": 25,
+    "pair25_extra_ancillas": 0,
+    "pair25_live_masked_errors": 0,
+    "pair25_live_masked_shots": 1024,
+    "pair70_baseline": 70,
+    "pair70_best_ccz": 70,
+    "paired62_baseline": 62,
+    "paired62_best_ccz": 62,
+    "paired62_phase_poly_errors": 0,
+    "paired62_phase_poly_verified_weight_le3": 18473,
+    "waring_charged_saving": 0
+  }
+}

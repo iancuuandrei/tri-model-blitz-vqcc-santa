@@ -1,0 +1,100 @@
+{
+  "member": "max_adapt",
+  "build": false,
+  "net_saving": null,
+  "scope": "70 raw moments to the paired coefficient tape, and back",
+  "verified": 103078,
+  "weighted": 102400,
+  "weighted_tape_sha256": "7a492e037952e655a183bc81b0cc261dedadf8b0c3eff23d8f5ce7636b617d55",
+  "weighted_recovered_sha256": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+  "receipt_sha256": "764ed82c6ca548a9a6333bf0f07b10bf6c38e3437d8a492d90d64026f9471cd7",
+  "regular_weighted_index": 99582,
+  "repeated_reciprocal_checked": {
+    "accumulate": 21450,
+    "scale": 2450,
+    "inversion": 35,
+    "frob": 33068,
+    "xor": 22394,
+    "products": 23900
+  },
+  "local_transposed_products": 386,
+  "conditional_bound": {
+    "model": "Separated generic stages only, one nonlinear word at >=42 T, no nonlinear reuse across the specified cuts.",
+    "regular_index": 99582,
+    "splits_N_n_b_m": [
+      [
+        70,
+        34,
+        36,
+        17
+      ],
+      [
+        36,
+        18,
+        18,
+        9
+      ],
+      [
+        18,
+        8,
+        10,
+        4
+      ],
+      [
+        10,
+        4,
+        6,
+        2
+      ],
+      [
+        6,
+        2,
+        4,
+        1
+      ],
+      [
+        4,
+        2,
+        2,
+        1
+      ]
+    ],
+    "per_direction": {
+      "encode": 62,
+      "update": 358,
+      "synthesis": 716,
+      "join": 62,
+      "project": 272,
+      "out": 76,
+      "shear_basis": 140
+    },
+    "per_direction_floor_words": 1686,
+    "both_floor_T_if_42": 141624,
+    "remaining_all_missing_T_strict": 139803.425,
+    "excludes": "These are not universal circuit lower bounds or savings. No price assigned to omitted stages."
+  },
+  "regular_forward": {
+    "accumulate": 7583,
+    "scale": 928,
+    "inversion": 148,
+    "frob": 1186,
+    "xor": 7702,
+    "products": 8511
+  },
+  "regular_backward": {
+    "accumulate": 7583,
+    "scale": 928,
+    "inversion": 110,
+    "frob": 1186,
+    "xor": 7702,
+    "products": 8511
+  },
+  "next": "Reduce or bypass the transition from the two live banks to the projected continuation.",
+  "missing": [
+    "Coherent branch scheduling and seam rollback, including long jumps and stop",
+    "Physical field kernels, inversions and ancilla allocation",
+    "HMR phases, end-to-end live width, scan and score"
+  ],
+  "peak_Q": null,
+  "full_T": null
+}

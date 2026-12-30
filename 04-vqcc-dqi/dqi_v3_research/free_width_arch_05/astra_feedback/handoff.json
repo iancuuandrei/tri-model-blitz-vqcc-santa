@@ -1,0 +1,67 @@
+{
+  "track": "astra_feedback",
+  "scope": "DQI fixed RS. k=25,n=4. Split homogeneous transform D^-1 at 18, A at 25. Reversible 21-to-25 branch test with c21 supplied. A separate direct 18-word extension computes the real offset. Adjacent 25->26->27 feedback is word-only.",
+  "verified": {
+    "active": 101799,
+    "bypass": 1279,
+    "rows": 103078,
+    "peak_Q": 889,
+    "homogeneous": {
+      "T": {
+        "forward": 636,
+        "reverse": 636
+      },
+      "CCX_each": 636,
+      "HMR_both": 192,
+      "sign_lane_pairs": 19790976,
+      "scratch_bits": 24,
+      "packet_bits": 12,
+      "occupied_words": 71,
+      "branch_bits": 1
+    },
+    "sign_lane_pairs": 2110418972,
+    "generate_T": 19808,
+    "clear_T": 19808,
+    "endpoint_T_each": 12,
+    "extension_increment_T": {
+      "forward": 12024,
+      "reverse": 12036
+    },
+    "post_translation_paths_T": {
+      "forward": 58896,
+      "reverse": 58908
+    },
+    "errors": 0
+  },
+  "projected": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "complete_T": null,
+    "complete_Q": null,
+    "nominal_homogeneous_each_T": 660,
+    "measured_homogeneous_each_T": 636,
+    "local_difference_each_T": 24,
+    "nominal_join_each_T": 1271,
+    "remaining_if_common_control_each_T": 635,
+    "feedback": {
+      "T": null,
+      "Q": null,
+      "HMR": null,
+      "steps": [
+        25,
+        26,
+        27
+      ]
+    },
+    "scope": "No projection credits the expensive control, direct extension or word-only feedback against the compact tree."
+  },
+  "missing": [
+    "The input c21 and its upstream coherent preparation and final disposal.",
+    "A cheap streaming post-bias. The measured full 18-word extension is expensive.",
+    "Integration with the compact segmented prefix, changing masks, other paths and joins.",
+    "Gate realization of the factored two-step feedback including branch changes."
+  ],
+  "build": false,
+  "net_saving": null
+}

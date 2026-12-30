@@ -1,0 +1,18 @@
+FeMoCo physics, shape and Givens-tree lab #88
+Copyright 2026 #88 contributors. New code and derived research reports are
+licensed under Apache-2.0. See LICENSE and notices/.
+
+The numerical experiments use the cold-start #78 A, B, C and D solutions
+and the #79 public tree as local read-only inputs. The native split exchange
+in tree88.cpp adapts #79's binary split search to joint data, six/seven-bit
+grids and competing depth and peak costs. The one-body, PSD block and copy
+rotation methods build on #78 and #85, including work by V2-APEX contributors.
+The lock driver uses #85's and #82's single-threaded Apache projection
+libraries directly, without copying their executables into this directory.
+See notices/NOTICE.78, notices/NOTICE.79, notices/NOTICE.85, notices/NOTICE,
+notices/NOTICE.80, notices/NOTICE.v5 and notices/upstream/.
+
+The packaged integral file, fixed shifts, competition checker, cost model
+and source checkpoints remain external dependencies. No new license is
+asserted over them. Cache files generated from the official reference may be
+rebuilt locally and should not be redistributed as original work.

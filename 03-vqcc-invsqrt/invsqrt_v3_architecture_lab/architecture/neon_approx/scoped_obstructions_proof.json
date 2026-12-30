@@ -1,0 +1,106 @@
+{
+  "unequal_odd_centers": {
+    "m=5_M=32": {
+      "uniform_width": 32,
+      "uniform_max_eps": 0.0153846,
+      "best_nonuniform_max_eps": 0.015873,
+      "best_nonuniform_partition": {
+        "n_half": 2,
+        "n_mid": 29,
+        "n_dbl": 1,
+        "e_half": 0.0077519,
+        "e_mid": 0.0149254,
+        "e_dbl": 0.015873
+      },
+      "uniform_strictly_better": true,
+      "ideal_geometric_unrestricted_lb": 0.01083,
+      "partitions_checked": 11
+    },
+    "m=6_M=64": {
+      "uniform_width": 16,
+      "uniform_max_eps": 0.0077519,
+      "best_nonuniform_max_eps": 0.007874,
+      "best_nonuniform_partition": {
+        "n_half": 2,
+        "n_mid": 61,
+        "n_dbl": 1,
+        "e_half": 0.0038911,
+        "e_mid": 0.0076336,
+        "e_dbl": 0.007874
+      },
+      "uniform_strictly_better": true,
+      "ideal_geometric_unrestricted_lb": 0.0054152,
+      "partitions_checked": 22
+    },
+    "m=7_M=128": {
+      "uniform_width": 8,
+      "uniform_max_eps": 0.0038911,
+      "best_nonuniform_max_eps": 0.0039216,
+      "best_nonuniform_partition": {
+        "n_half": 2,
+        "n_mid": 125,
+        "n_dbl": 1,
+        "e_half": 0.0019493,
+        "e_mid": 0.003861,
+        "e_dbl": 0.0039216
+      },
+      "uniform_strictly_better": true,
+      "ideal_geometric_unrestricted_lb": 0.0027076,
+      "partitions_checked": 43
+    }
+  },
+  "radix4_vs_radix2": {
+    "d_bits": 9,
+    "radix2_2bits": {
+      "fwd": 16,
+      "rev": 20.5,
+      "total": 36.5,
+      "extra_qubits": 0
+    },
+    "radix4_srt_lb": {
+      "fwd_lb": 23,
+      "rev_lb": 23,
+      "total_lb": 46,
+      "extra_qubits_quotient": 12
+    },
+    "radix4_odd_lb": {
+      "fwd_lb": 26,
+      "rev_lb": 26,
+      "total_lb": 52,
+      "extra_qubits_3d": 11
+    },
+    "conclusion": "Radix-4 strictly loses in both Toffolis (+9.5 to +15.5 T/2-bits) and qubits (+11 to +12 Q)."
+  },
+  "small_x_trcr": {
+    "x=1": {
+      "x": 1,
+      "oct_eighth": 6,
+      "small_N": 1048576,
+      "y_hat": 25165824,
+      "err_ticks": 0,
+      "tol_ticks": 1099511627776,
+      "ratio": 0.0,
+      "passes": true
+    },
+    "x=2": {
+      "x": 2,
+      "oct_eighth": 4,
+      "small_N": 1527887,
+      "y_hat": 20848053,
+      "err_ticks": 326520380284,
+      "tol_ticks": 777472127993,
+      "ratio": 0.419977,
+      "passes": true
+    },
+    "x=3": {
+      "x": 3,
+      "oct_eighth": 3,
+      "small_N": 1600561,
+      "y_hat": 20369248,
+      "err_ticks": 541854910530,
+      "tol_ticks": 634803334273,
+      "ratio": 0.853579,
+      "passes": true
+    }
+  }
+}

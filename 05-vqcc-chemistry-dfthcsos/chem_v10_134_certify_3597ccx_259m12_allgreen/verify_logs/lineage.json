@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "unchanged_inputs": 64,
+  "preflight_sha256": "f9cfc8b1e92b155bb9615d17bd04b1676855af67ab51c31068e5d4209a0984ee",
+  "upstream_direct_byte_comparisons": {
+    "kmb": 15,
+    "npz": 1
+  },
+  "schedules_sha256": "e55c3522b0dab46a164dd79d45e75abeeac0d7073321303bef3e24bebbe60664",
+  "b0": {
+    "source": "Apache-2.0 #131 B0 strict XOR",
+    "source_sha256": "0da753d35e74200daf28406e2341aa9c64e6a8517133a87f192870d20d52392c",
+    "seed": 294,
+    "n_pref_lock": 10,
+    "prefix_start": 69,
+    "pool": 27,
+    "cut": 18,
+    "early": 5,
+    "late": 4,
+    "rolling_start_zero_based": 54,
+    "stalls": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "prefix_hops": {
+      "69": 7798200,
+      "70": 320292,
+      "73": 1076579,
+      "74": 469300,
+      "75": 2452858,
+      "76": 1384287,
+      "77": 42764,
+      "78": 224771,
+      "79": 116378,
+      "80": 30427,
+      "81": 53510,
+      "82": 782,
+      "83": 3770,
+      "84": 6406,
+      "85": 73,
+      "86": 33
+    },
+    "rolling_quadratics": [
+      "0x1e84da6132e50e1cfbf38000532",
+      "0xcc68a6940051ef9e3a08003275",
+      "0xd82ac711101adb14b740000677",
+      "0x163e76b0f2149af40ab58000a10"
+    ],
+    "stream_iterations": 101,
+    "ranks": {
+      "quadratic": 86,
+      "live_plus_pending": 134,
+      "intersection": 36,
+      "survivors": 18,
+      "independent_beyond_base": 4
+    },
+    "method": "Recovered Gray iteration indices for the prefix using the #100 control ordering. For each of 47 late releases, intersected the quadratic space with the sum of retained and requested columns. The surviving subspace has rank 18 over the 184 complete banks. Factoring out the 14 linear functions gives four independent polynomials. Projecting each modulo pending columns reproduced all 47 release decisions. Phase repair is solved over all 185 banks. No gate traces or truth tables are required for rebuilding."
+  }
+}

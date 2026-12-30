@@ -1,0 +1,16 @@
+6 (24, 15) 0.61 75624448
+8 (22, 15) 2.74 86794240
+10 (20, 15) 0.38 86794240
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_v7apex_rtx5050_allgreen\test_depth.py", line 17, in <module>
+    else:x,ww,meta=direct_sum(q,g,h,e,w,11,k,690,2,1)
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_v7apex_rtx5050_allgreen\prepare83.py", line 70, in direct_sum
+    plans=chain.plans_of(joint,T);chain.check(x,plans)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_v7apex_rtx5050_allgreen\chain.py", line 61, in plans_of
+    head,m,k=envelope(chains)
+             ~~~~~~~~^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_v7apex_rtx5050_allgreen\chain.py", line 56, in envelope
+    assert 1<=k<=10 and all(c['k']==k for c in chains)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

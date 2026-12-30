@@ -1,0 +1,169 @@
+{
+  "track": "H (discrete integrable systems, moment reconstruction, displacement rank, structured rational interpolation)",
+  "input": "70 words S_0..S_69 in GF(2^12) mod 0x1053 (840 qubits) + 36 clean bits (Q=876), k in 0..35, arbitrary nonzero weights and arbitrary null leading principal Hankel minors",
+  "output": "70 words [S_0..S_34, D_0..D_34] in place (D_35 = X^(35-k) prod(X+x) monic ascending) + 36 clean bits restored; verified Stage 3 bridge connects [S_0..S_34, D_0..D_34] <-> [Omega_0..Omega_34, D_0..D_34]",
+  "identity": "H = T_Tel^{-1} o MirrorDivstep^{-1} o P2A o NonNormalToda^{70}; T_Tel(S_0..34, D_0..34) = (Omega_0..34, D_0..34) via recursive F_64 Tellegen transposition (147 mul12 = 6174 T, Q=840, 0 ancilla, 0 HMR); NonNormalToda S_0..69 <-> P <-> A (70 words, 0 shifts, O(N^2), exact Pal-Kailath block-LDL^T match); Double-Ended Mirror-Divstep (Omega, D) <-> A (70 words, 1190 fixed mirror pairs, 0 shifts, 0 inversions in A->DN)",
+  "needs": "Oblivious low-width (Q<=876) synthesis of canonical rational core Psi: S_0..69 <-> (Omega_0..34, D_0..34) with T(Psi)+T(Psi^{-1}) < 120274 T - 2*sum(S_r), OR a changed global R4 interface avoiding explicit H/H^{-1}",
+  "provides": {
+    "verified_gate_bridge": {
+      "name": "T_Tel (recursive F_64 Tellegen triangular Toeplitz)",
+      "map": "(S_0..34, D_0..34) <-> (Omega_0..34, D_0..34)",
+      "T_forward": 6174,
+      "T_inverse": 6174,
+      "peak_Q": 840,
+      "ancilla": 0,
+      "HMR": 0,
+      "savings_vs_naive_T_per_dir": 18816,
+      "cases_verified": 102480
+    },
+    "verified_algebraic_70word_charts": [
+      "Fused O(N^2) Non-Normal Discrete Toda / Magnus P-fraction S_0..69 <-> P <-> A (70 words, 0 shifts, arbitrary null leading minors & k<35, exact Pal-Kailath block-LDL^T match)",
+      "Double-Ended Fixed-Wire Mirror-Divstep (Omega_0..34, D_0..34) <-> A (70 words, 1190 fixed mirror pairs, 0 shifts, 0 invs in A->DN)"
+    ],
+    "verified_obstructions": {
+      "boolean_degree12_HMR_rank": "420/420 independent locator directions mod deg<=11 in S_0..69 (0/420 bits erasable by 0-T HMR)",
+      "global_Q_max_sub290B": {
+        "SP": 1148,
+        "AB": 1154
+      },
+      "two_state_and_superfast_Q_min": {
+        "BM_RiBM_EEA_PMBasis": 1680,
+        "HalfGCD_jumpdivsteps_BJS": 1704
+      },
+      "classical_qd_Toda_weighted_breakdown": "100291/102400 (97.9404%), including 747/2856 (26.155%) at k=35 and 20 with null leading principal minor (e.g. cohort_idx=4301)",
+      "mirror_divstep_delta_2to1_collision": "delta_2 in {-1, +1} -> delta_3 = 0 at alpha_2 != 0 (requires delta-pebbling)",
+      "projected_70word_oblivious_H_plus_Hinv_T_floor": 617334
+    }
+  },
+  "evidence": {
+    "VERIFIED": {
+      "guard_peak_RSS_bytes": 160116736,
+      "guard_time_s": 200.674,
+      "suite1_tellegen_gate_cases": 102480,
+      "suite1_tellegen_errors": 0,
+      "suite1_tellegen_T_each_way": 6174,
+      "suite1_tellegen_Q": 840,
+      "suite2_3_charts_cases": "150 non-promise + 40 adversarial edge + 1000 weighted + 60 Pal-Kailath block-LDL^T (0 errors)",
+      "suite4_w_k2_census_cases": 102400,
+      "suite5_degree12_rank": "420/420 (basis_sha256=5d6668edab838a162e6125d90ba193ec4499d3ff6c6e5e9a2cedc5256c9c487c)",
+      "cohort_pair_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c"
+    },
+    "PROJECTED": {
+      "remaining_T_budget_Q876_SP": 132622.432078,
+      "remaining_T_budget_Q876_AB": 134442.432078,
+      "verdict_full_H_via_studied_families": "NO-GO under <290B at Q=876",
+      "build_allowed": false
+    },
+    "CERTIFIED": {
+      "official_archive_only": "#76 (Q=889, 306.231705418B, 0 errors on 307200 tests)"
+    }
+  },
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "assumptions": [
+    "T_forward, T_inverse, peak_Q are null for full H because oblivious gate synthesis of core Psi: S_0..69 <-> (Omega, D) is unimplemented and projected to exceed the <290B budget (>617k T both ways).",
+    "Verified gate counts 6174 T/dir at Q=840 (0 ancilla, 0 HMR) apply strictly to Stage 3 bridge T_Tel: (S_0..34, D) <-> (Omega_0..34, D).",
+    "Gate model follows pair_council_02/chair/boolean.py and retain.py (42 T/mul12, 75 T/inv, 117 T/div, Clifford/classical control untaxed, R0=1.1912604648115832).",
+    "No official verifier run or KMB emission."
+  ],
+  "files": [
+    "REPORT.md",
+    "check.py",
+    "receipt.json",
+    "handoff.json"
+  ],
+  "sources": [
+    {
+      "title": "Der Quotienten-Differenzen-Algorithmus",
+      "authors": "H. Rutishauser",
+      "year": 1954,
+      "url": "https://doi.org/10.1007/BF01600331",
+      "section": "ZAMP 5:233-251, rhombus rules"
+    },
+    {
+      "title": "Certain continued fractions associated with the Pade table",
+      "authors": "A. Magnus",
+      "year": 1962,
+      "url": "https://doi.org/10.1007/BF01195180",
+      "section": "Math. Z. 78:361-374, P-fractions"
+    },
+    {
+      "title": "The Pade table and its relation to certain algorithms of numerical analysis",
+      "authors": "W. B. Gragg",
+      "year": 1972,
+      "url": "https://doi.org/10.1137/1014001",
+      "section": "SIAM Rev. 14(1):1-62, Secs. 2, 5, 7-8, Thm. 5.1"
+    },
+    {
+      "title": "A weakly stable algorithm for Pade approximants and the inversion of Hankel matrices",
+      "authors": "S. Cabay, R. Meleshko",
+      "year": 1993,
+      "url": "https://doi.org/10.1137/0614053",
+      "section": "SIMAX 14(3):735-765, Algorithm NPADE"
+    },
+    {
+      "title": "Fast triangular factorization and inversion of Hankel and related matrices with arbitrary rank profile",
+      "authors": "D. Pal, T. Kailath",
+      "year": 1994,
+      "url": "https://doi.org/10.1137/S0895479889172643",
+      "section": "SIMAX 15(2):451-478, Secs. 3-5"
+    },
+    {
+      "title": "A uniform approach for the fast computation of matrix-type Pade approximants",
+      "authors": "B. Beckermann, G. Labahn",
+      "year": 1994,
+      "url": "https://doi.org/10.1137/S0895479892230031",
+      "section": "SIMAX 15(3):804-823, Secs. 2-5, Thm. 3.1"
+    },
+    {
+      "title": "Discrete Darboux transformations, the discrete-time Toda lattice, and the Askey-Wilson polynomials",
+      "authors": "V. Spiridonov, A. Zhedanov",
+      "year": 1995,
+      "url": "https://doi.org/10.4310/MAA.1995.v2.n4.a3",
+      "section": "Methods Appl. Anal. 2(4):369-398"
+    },
+    {
+      "title": "On the key equation",
+      "authors": "P. Fitzpatrick",
+      "year": 1995,
+      "url": "https://doi.org/10.1109/18.412677",
+      "section": "IEEE TIT 41(5):1290-1302, Sec. III, Thm. 3.2"
+    },
+    {
+      "title": "High-speed architectures for Reed-Solomon decoders",
+      "authors": "D. V. Sarwate, N. R. Shanbhag",
+      "year": 2001,
+      "url": "https://doi.org/10.1109/92.953498",
+      "section": "IEEE TVLSI 9(5):641-655, Sec. III-B, Alg. 2 (RiBM)"
+    },
+    {
+      "title": "Tellegen's principle into practice",
+      "authors": "A. Bostan, G. Lecerf, E. Schost",
+      "year": 2003,
+      "url": "https://doi.org/10.1145/860854.860870",
+      "section": "ISSAC 2003, pp. 37-44"
+    },
+    {
+      "title": "Solving structured linear systems with large displacement rank",
+      "authors": "A. Bostan, C.-P. Jeannerod, E. Schost",
+      "year": 2008,
+      "url": "https://doi.org/10.1016/j.tcs.2008.05.014",
+      "section": "TCS 407(1-3):155-181 (HAL hal-00611651)"
+    },
+    {
+      "title": "Higher analogues of the discrete-time Toda equation and the quotient-difference algorithm",
+      "authors": "P. E. Spicer, F. W. Nijhoff, P. H. van der Kamp",
+      "year": 2011,
+      "url": "https://arxiv.org/abs/1005.0482",
+      "section": "Nonlinearity 24(8):2229-2263"
+    },
+    {
+      "title": "Fast constant-time gcd computation and modular inversion",
+      "authors": "D. J. Bernstein, B.-Y. Yang",
+      "year": 2019,
+      "url": "https://doi.org/10.13154/tches.v2019.i3.340-398",
+      "section": "TCHES 2019(3):340-398 (ePrint 2019/040), Secs. 3.1, 4, 5"
+    }
+  ]
+}

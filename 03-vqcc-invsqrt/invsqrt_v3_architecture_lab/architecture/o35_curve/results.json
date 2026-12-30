@@ -1,0 +1,885 @@
+{
+  "task": "Q35 m=6 F1=5 F2=1 j6_1 optimized frontend (761.75 T) + o35_end (500.50 T) + zero-LUT algebraic P->U curves",
+  "q": 35,
+  "domain": 3133452,
+  "baselines": {
+    "council58_u5_front": 809.5,
+    "council58_short_end": 511.5,
+    "council58_phase": 240.81204,
+    "council58_outer_total": 1561.81204,
+    "council58_budget_P_to_U": 95.330817,
+    "o35_p0_front": 769.75,
+    "o35_p0_end": 500.5,
+    "o35_p0_phase": 240.81204,
+    "o35_p0_outer_total": 1511.06204,
+    "o35_p0_budget_P_to_U": 146.080817
+  },
+  "j61_front_opt": {
+    "div1_retire_true": {
+      "peak": 35,
+      "fwd": 158.0,
+      "rev": 187.75,
+      "total": 345.75,
+      "clean_wires": 6,
+      "kmx_path": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\div1_j61_s5b_retire.kmx",
+      "kmx_sha256": "ba7cb6e55ba3011e19f52e63964f62247b575d15a0ef2582c9a7815ddb852655",
+      "gate_audit": {
+        "measurements": 296,
+        "products_by_probability": {
+          "1": 327,
+          "1/2": 37,
+          "1/4": 1
+        },
+        "static": 365,
+        "expected": 345.75,
+        "products_by_kind": {
+          "CCX": 333.0,
+          "CCZ": 12.75
+        },
+        "phases": {},
+        "arbitrary_wires": []
+      },
+      "symbolic_hmr_proof": {
+        "kmx_sha256": "ba7cb6e55ba3011e19f52e63964f62247b575d15a0ef2582c9a7815ddb852655",
+        "domain": 10235,
+        "measurements": 296,
+        "residual_signs": 0,
+        "input_restored": true,
+        "scratch_clean": true,
+        "external_measurements": 284,
+        "local_measurements": 12,
+        "conditional_intervals": 9,
+        "assignments_checked": 20,
+        "largest_group": 2,
+        "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin"
+      }
+    },
+    "div1_retire_false": {
+      "peak": 35,
+      "fwd": 158.0,
+      "rev": 171.75,
+      "total": 329.75,
+      "clean_wires": 4,
+      "kmx_path": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\div1_j61_s5b_keep.kmx",
+      "kmx_sha256": "8b300c4a74453bd49232e8e461b55ccad91b4abb3699d9eff95a887f2a4c6c95",
+      "gate_audit": {
+        "measurements": 287,
+        "products_by_probability": {
+          "1": 311,
+          "1/2": 37,
+          "1/4": 1
+        },
+        "static": 349,
+        "expected": 329.75,
+        "products_by_kind": {
+          "CCX": 317.0,
+          "CCZ": 12.75
+        },
+        "phases": {},
+        "arbitrary_wires": []
+      },
+      "symbolic_hmr_proof": {
+        "kmx_sha256": "8b300c4a74453bd49232e8e461b55ccad91b4abb3699d9eff95a887f2a4c6c95",
+        "domain": 10235,
+        "measurements": 287,
+        "residual_signs": 0,
+        "input_restored": true,
+        "scratch_clean": true,
+        "external_measurements": 275,
+        "local_measurements": 12,
+        "conditional_intervals": 9,
+        "assignments_checked": 20,
+        "largest_group": 2,
+        "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin"
+      }
+    },
+    "u5_front": {
+      "domain": 3133452,
+      "peak": 35,
+      "P": [
+        26,
+        27,
+        29,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        28
+      ],
+      "v": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "k": [
+        22,
+        23,
+        24
+      ],
+      "free": [
+        32,
+        31,
+        34,
+        33,
+        25,
+        30
+      ],
+      "split_op": 5193,
+      "stages": [
+        [
+          "NORM",
+          22,
+          35,
+          52.0,
+          43.0
+        ],
+        [
+          "ROOT",
+          26,
+          34,
+          27.0,
+          27.0
+        ],
+        [
+          "CENTRE",
+          26,
+          34,
+          8.0,
+          8.0
+        ],
+        [
+          "D1",
+          26,
+          35,
+          158.0,
+          187.75
+        ],
+        [
+          "DIV2",
+          29,
+          35,
+          117.0,
+          123.5
+        ],
+        [
+          "SCALE",
+          30,
+          35,
+          1.0,
+          9.5
+        ]
+      ],
+      "fwd_products": 363.0,
+      "rev_products": 398.75,
+      "total_products": 761.75,
+      "baseline_council58_products": 809.5,
+      "saved_vs_council58": 47.75,
+      "baseline_o35_p0_products": 769.75,
+      "saved_vs_o35_p0": 8.0,
+      "kmx_path": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+      "kmx_sha256": "bae5068518a62aaf54091245f9c05039f2fbac50cb76a5c5fb9bfce90fa7fa79",
+      "scale_masks": {
+        "J61_SCALE_Q1": [
+          40650918,
+          130752624,
+          9440689
+        ],
+        "J61_SCALE_Q2_STUMP": [
+          22114342,
+          44362991,
+          79147249,
+          93628168,
+          11303807
+        ],
+        "J61_SCALE_LO_PAIR": [
+          40489650,
+          57804076
+        ]
+      },
+      "gate_audit": {
+        "measurements": 605,
+        "products_by_probability": {
+          "1": 731,
+          "1/2": 61,
+          "1/4": 1
+        },
+        "static": 793,
+        "expected": 761.75,
+        "products_by_kind": {
+          "CCX": 674.0,
+          "CSWAP": 66.0,
+          "CCZ": 21.75
+        },
+        "phases": {
+          "direct_t": 1
+        },
+        "arbitrary_wires": []
+      },
+      "symbolic_hmr_proof": {
+        "kmx_sha256": "bae5068518a62aaf54091245f9c05039f2fbac50cb76a5c5fb9bfce90fa7fa79",
+        "measurements": 605,
+        "residual_signs": 0,
+        "input_restored": true,
+        "scratch_clean": true,
+        "external_measurements": 587,
+        "fixed_phase_operations": 2,
+        "local_measurements": 18,
+        "conditional_intervals": 12,
+        "assignments_checked": 26,
+        "largest_group": 2,
+        "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin"
+      }
+    }
+  },
+  "bridged_j61_curves": {
+    "j61_L6_h6_4q2and_Hge0_cap60": {
+      "L": 6,
+      "B": 14,
+      "nh_keep": 6,
+      "max_i": 7,
+      "sq_int": 49,
+      "cubic_name": "4q_2and_orig",
+      "ub": 1,
+      "c3_cap": 60,
+      "n_capped": 65,
+      "H_real_range": [
+        0,
+        4064
+      ],
+      "n_H_neg_real": 0,
+      "C_real_range": [
+        0,
+        64
+      ],
+      "n_C_top_real": 1,
+      "u_range": [
+        -1032379,
+        1048574
+      ],
+      "H_npy": "H_j61_L6_h6_4q2and_Hge0_cap60.npy",
+      "H_sha256": "3f79c3c5636f75757bfd6dd81e75e7f4a257138d4c93c4d2fad95fd32a6f5721",
+      "f_par_npy": "fpar_j61_L6_h6_4q2and_Hge0_cap60.npy",
+      "f_par_sha256": "e8dae63baf6099c805cf21943b293b6187953378d9ec9fe2f586d36ef151d7ad",
+      "cnot_count": 53,
+      "x_count": 0,
+      "o35_end_masks": {
+        "Q1": [
+          823124406,
+          281064296,
+          24884707
+        ],
+        "Q2_stump": [
+          1044394317,
+          1001134441,
+          233258210,
+          14897143,
+          41499780
+        ],
+        "P8": [
+          780918720,
+          271444463,
+          73012851
+        ]
+      },
+      "backend_kmx": "o35_end_j61_L6_h6_4q2and_Hge0_cap60.kmx",
+      "backend_kmx_sha256": "20476685e7b7305d628fc07b1240edbd176ba0afa2359ec8d2b519c4d214b3c6",
+      "backend_arithmetic": 500.5,
+      "backend_static": 534,
+      "backend_hmrs": 371,
+      "backend_residual_signs": 0,
+      "backend_cond_intervals": 22,
+      "bridge": {
+        "domain": 3133452,
+        "front_kmx": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+        "front_expected": 761.75,
+        "back_expected": 500.5,
+        "arithmetic_two_blocks": 1262.25,
+        "margin": 59028451,
+        "worst_margin_x": 792,
+        "max_error_ratio": 0.9984891402517874,
+        "phase_charge": 236.06531769001296,
+        "outer_total": 1498.315317690013,
+        "strict_budget_P_to_U_for_58k": 158.82753945284412
+      }
+    },
+    "j61_L6_h6_4q2and_nocap_ubm1": {
+      "L": 6,
+      "B": 14,
+      "nh_keep": 6,
+      "max_i": 7,
+      "sq_int": 49,
+      "cubic_name": "4q_2and_nocap62",
+      "ub": -1,
+      "c3_cap": 999,
+      "n_capped": 0,
+      "H_real_range": [
+        -1,
+        4064
+      ],
+      "n_H_neg_real": 12998,
+      "C_real_range": [
+        -1,
+        64
+      ],
+      "n_C_top_real": 1,
+      "u_range": [
+        -1032381,
+        1048574
+      ],
+      "H_npy": "H_j61_L6_h6_4q2and_nocap_ubm1.npy",
+      "H_sha256": "1f97772d7b6c89c3c4510af3466e23ed7b0f8e33e069fff530b588185d79375c",
+      "f_par_npy": "fpar_j61_L6_h6_4q2and_nocap_ubm1.npy",
+      "f_par_sha256": "136bcf2b116800ae529b29b4df737c24ffff98f9e35f10234df8b8449d4d7d0d",
+      "cnot_count": 55,
+      "x_count": 0,
+      "o35_end_masks": {
+        "Q1": [
+          332083918,
+          548467724,
+          356412424
+        ],
+        "Q2_stump": [
+          784160444,
+          177286057,
+          347971851,
+          539978335,
+          292713490
+        ],
+        "P8": [
+          104837979,
+          580071138,
+          154409425
+        ]
+      },
+      "backend_kmx": "o35_end_j61_L6_h6_4q2and_nocap_ubm1.kmx",
+      "backend_kmx_sha256": "82909498ccc2c312045b0442565f8344052871205da32b64cca7a42f0659d404",
+      "backend_arithmetic": 500.5,
+      "backend_static": 534,
+      "backend_hmrs": 371,
+      "backend_residual_signs": 0,
+      "backend_cond_intervals": 22,
+      "bridge": {
+        "domain": 3133452,
+        "front_kmx": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+        "front_expected": 761.75,
+        "back_expected": 500.5,
+        "arithmetic_two_blocks": 1262.25,
+        "margin": 51744994,
+        "worst_margin_x": 3761,
+        "max_error_ratio": 0.9999184865718148,
+        "phase_charge": 236.94307696893173,
+        "outer_total": 1499.1930769689318,
+        "strict_budget_P_to_U_for_58k": 157.94978017392532
+      }
+    },
+    "j61_L6_h6_4q1and_nocap_ubm1": {
+      "L": 6,
+      "B": 14,
+      "nh_keep": 6,
+      "max_i": 7,
+      "sq_int": 49,
+      "cubic_name": "4q_1and_nocap62",
+      "ub": -1,
+      "c3_cap": 999,
+      "n_capped": 0,
+      "H_real_range": [
+        -1,
+        4064
+      ],
+      "n_H_neg_real": 12998,
+      "C_real_range": [
+        -1,
+        64
+      ],
+      "n_C_top_real": 1,
+      "u_range": [
+        -1032381,
+        1048574
+      ],
+      "H_npy": "H_j61_L6_h6_4q1and_nocap_ubm1.npy",
+      "H_sha256": "2f8f4e9f12ef0d7583c25fd10a9bcd9beecd7d6ffc64072b39dd3e46eee59142",
+      "f_par_npy": "fpar_j61_L6_h6_4q1and_nocap_ubm1.npy",
+      "f_par_sha256": "8dfd3b368e13560025c938e9613934f765ced4c157d6418c9373674e09427218",
+      "cnot_count": 55,
+      "x_count": 0,
+      "o35_end_masks": {
+        "Q1": [
+          718789153,
+          82402492,
+          841667761
+        ],
+        "Q2_stump": [
+          334440386,
+          242657126,
+          994816423,
+          372762979,
+          653959550
+        ],
+        "P8": [
+          651574249,
+          21292206,
+          270430317
+        ]
+      },
+      "backend_kmx": "o35_end_j61_L6_h6_4q1and_nocap_ubm1.kmx",
+      "backend_kmx_sha256": "d6e720c02bb2f49e18db8402e745f933ad6549dee6965e17eec1aad442603288",
+      "backend_arithmetic": 500.5,
+      "backend_static": 534,
+      "backend_hmrs": 371,
+      "backend_residual_signs": 0,
+      "backend_cond_intervals": 22,
+      "bridge": {
+        "domain": 3133452,
+        "front_kmx": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+        "front_expected": 761.75,
+        "back_expected": 500.5,
+        "arithmetic_two_blocks": 1262.25,
+        "margin": 48056450,
+        "worst_margin_x": 133470,
+        "max_error_ratio": 0.9999242971036769,
+        "phase_charge": 237.43598116232235,
+        "outer_total": 1499.6859811623224,
+        "strict_budget_P_to_U_for_58k": 157.45687598053473
+      }
+    },
+    "j61_L6_h3_i7_4q2and_nocap": {
+      "L": 6,
+      "B": 14,
+      "nh_keep": 3,
+      "max_i": 7,
+      "sq_int": 49,
+      "cubic_name": "4q_2and_nocap62",
+      "ub": -1,
+      "c3_cap": 999,
+      "n_capped": 0,
+      "H_real_range": [
+        -2,
+        4064
+      ],
+      "n_H_neg_real": 23568,
+      "C_real_range": [
+        -1,
+        64
+      ],
+      "n_C_top_real": 1,
+      "u_range": [
+        -1032381,
+        1048574
+      ],
+      "H_npy": "H_j61_L6_h3_i7_4q2and_nocap.npy",
+      "H_sha256": "e85b84b31d4e5582ed0f1e467cc233a861b9dda3dd8b30be2013f98db0a38aef",
+      "f_par_npy": "fpar_j61_L6_h3_i7_4q2and_nocap.npy",
+      "f_par_sha256": "82c6b5b83e87d85d0d515206714e8032ba5bb18f5edd663ea3b507d56f8beb0c",
+      "cnot_count": 67,
+      "x_count": 0,
+      "o35_end_masks": {
+        "Q1": [
+          476677093,
+          48179924,
+          385530795
+        ],
+        "Q2_stump": [
+          567453341,
+          237438940,
+          47063706,
+          675119338,
+          300995222
+        ],
+        "P8": [
+          138758244,
+          603556019,
+          136837278
+        ]
+      },
+      "backend_kmx": "o35_end_j61_L6_h3_i7_4q2and_nocap.kmx",
+      "backend_kmx_sha256": "1d64186f679f44e1b557251baf7173d1b55571e9d0cf0cab8e19685a200ead89",
+      "backend_arithmetic": 500.5,
+      "backend_static": 534,
+      "backend_hmrs": 371,
+      "backend_residual_signs": 0,
+      "backend_cond_intervals": 22,
+      "bridge": {
+        "domain": 3133452,
+        "front_kmx": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+        "front_expected": 761.75,
+        "back_expected": 500.5,
+        "arithmetic_two_blocks": 1262.25,
+        "margin": 41312498,
+        "worst_margin_x": 1414,
+        "max_error_ratio": 0.9999349207907874,
+        "phase_charge": 238.44384239350558,
+        "outer_total": 1500.6938423935055,
+        "strict_budget_P_to_U_for_58k": 156.4490147493516
+      }
+    },
+    "j61_L7_h5_4q2and_Hge0_cap60": {
+      "L": 7,
+      "B": 13,
+      "nh_keep": 5,
+      "max_i": 7,
+      "sq_int": 48,
+      "cubic_name": "4q_2and_orig",
+      "ub": 1,
+      "c3_cap": 60,
+      "n_capped": 33,
+      "H_real_range": [
+        0,
+        4064
+      ],
+      "n_H_neg_real": 0,
+      "C_real_range": [
+        0,
+        32
+      ],
+      "n_C_top_real": 74,
+      "u_range": [
+        -1032379,
+        1048574
+      ],
+      "H_npy": "H_j61_L7_h5_4q2and_Hge0_cap60.npy",
+      "H_sha256": "efe8c2802f228fa10de60bd40009e1143acf8a473b493181a396b27c9bb1c0a4",
+      "f_par_npy": "fpar_j61_L7_h5_4q2and_Hge0_cap60.npy",
+      "f_par_sha256": "122eb19bbc4091c1f28f9ebcc9419401545880e84414ae654f7b5ab0aa3ac7e9",
+      "cnot_count": 51,
+      "x_count": 0,
+      "o35_end_masks": {
+        "Q1": [
+          950709735,
+          11794570,
+          467533736
+        ],
+        "Q2_stump": [
+          886969737,
+          302047071,
+          167266997,
+          547133761,
+          162090235
+        ],
+        "P8": [
+          228205683,
+          558506846,
+          382632796
+        ]
+      },
+      "backend_kmx": "o35_end_j61_L7_h5_4q2and_Hge0_cap60.kmx",
+      "backend_kmx_sha256": "b977c64e6b18a0aa971d25c9d7b10fe6759dc07948f4bce5cbab588b62c431cf",
+      "backend_arithmetic": 500.5,
+      "backend_static": 534,
+      "backend_hmrs": 371,
+      "backend_residual_signs": 0,
+      "backend_cond_intervals": 22,
+      "bridge": {
+        "domain": 3133452,
+        "front_kmx": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+        "front_expected": 761.75,
+        "back_expected": 500.5,
+        "arithmetic_two_blocks": 1262.25,
+        "margin": 38396124,
+        "worst_margin_x": 8269,
+        "max_error_ratio": 0.9998841799000164,
+        "phase_charge": 238.9317957757823,
+        "outer_total": 1501.1817957757823,
+        "strict_budget_P_to_U_for_58k": 155.96106136707476
+      }
+    },
+    "j61_L7_h5_4q2and_nocap_ubm1": {
+      "L": 7,
+      "B": 13,
+      "nh_keep": 5,
+      "max_i": 7,
+      "sq_int": 48,
+      "cubic_name": "4q_2and_nocap62",
+      "ub": -1,
+      "c3_cap": 999,
+      "n_capped": 0,
+      "H_real_range": [
+        -1,
+        4064
+      ],
+      "n_H_neg_real": 19048,
+      "C_real_range": [
+        -1,
+        32
+      ],
+      "n_C_top_real": 74,
+      "u_range": [
+        -1032381,
+        1048574
+      ],
+      "H_npy": "H_j61_L7_h5_4q2and_nocap_ubm1.npy",
+      "H_sha256": "2af20053277906c0183d1f4e0fcf10a9a52b49e71c3ebff5e4c70ffd79dceb96",
+      "f_par_npy": "fpar_j61_L7_h5_4q2and_nocap_ubm1.npy",
+      "f_par_sha256": "9ff76e9b3b4437df02c289d66eac4a48b59b2733b0ebc3b8cdc9f3760a46e07e",
+      "cnot_count": 48,
+      "x_count": 0,
+      "o35_end_masks": {
+        "Q1": [
+          779390301,
+          528317855,
+          835153984
+        ],
+        "Q2_stump": [
+          349486018,
+          616522484,
+          318719365,
+          9491194,
+          19102563
+        ],
+        "P8": [
+          262192274,
+          343436730,
+          636764432
+        ]
+      },
+      "backend_kmx": "o35_end_j61_L7_h5_4q2and_nocap_ubm1.kmx",
+      "backend_kmx_sha256": "00a60945f6ed9ab746a71653d353e4d5a4a46344cd7794619f7d76f4d7b9cf58",
+      "backend_arithmetic": 500.5,
+      "backend_static": 534,
+      "backend_hmrs": 371,
+      "backend_residual_signs": 0,
+      "backend_cond_intervals": 22,
+      "bridge": {
+        "domain": 3133452,
+        "front_kmx": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+        "front_expected": 761.75,
+        "back_expected": 500.5,
+        "arithmetic_two_blocks": 1262.25,
+        "margin": 32905317,
+        "worst_margin_x": 342658,
+        "max_error_ratio": 0.9975113583163734,
+        "phase_charge": 239.96039239624272,
+        "outer_total": 1502.2103923962427,
+        "strict_budget_P_to_U_for_58k": 154.93246474661441
+      }
+    },
+    "j61_L6_h6_4qlin_nocap_ubm1": {
+      "L": 6,
+      "B": 14,
+      "nh_keep": 6,
+      "max_i": 7,
+      "sq_int": 49,
+      "cubic_name": "4q_lin_nocap62",
+      "ub": -1,
+      "c3_cap": 999,
+      "n_capped": 0,
+      "H_real_range": [
+        -1,
+        4064
+      ],
+      "n_H_neg_real": 12998,
+      "C_real_range": [
+        -1,
+        64
+      ],
+      "n_C_top_real": 1,
+      "u_range": [
+        -1032381,
+        1048574
+      ],
+      "H_npy": "H_j61_L6_h6_4qlin_nocap_ubm1.npy",
+      "H_sha256": "62d88e5e03fd1966f062d395890974c84f14ef7814f9a830c7b0971f1398276c",
+      "f_par_npy": "fpar_j61_L6_h6_4qlin_nocap_ubm1.npy",
+      "f_par_sha256": "8571ceb14f775bdaa8e9c1994ad8ee1172d8868d22c499caffa6e53108b88182",
+      "cnot_count": 56,
+      "x_count": 0,
+      "o35_end_masks": {
+        "Q1": [
+          49600007,
+          453615349,
+          779936526
+        ],
+        "Q2_stump": [
+          882892479,
+          226456176,
+          549286920,
+          955244602,
+          27729372
+        ],
+        "P8": [
+          555031355,
+          285318892,
+          574351703
+        ]
+      },
+      "backend_kmx": "o35_end_j61_L6_h6_4qlin_nocap_ubm1.kmx",
+      "backend_kmx_sha256": "19cf452d269e52ab1035c9858eb34ca72758a6947079fab9bb770b39a7670832",
+      "backend_arithmetic": 500.5,
+      "backend_static": 534,
+      "backend_hmrs": 371,
+      "backend_residual_signs": 0,
+      "backend_cond_intervals": 22,
+      "bridge": {
+        "domain": 3133452,
+        "front_kmx": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+        "front_expected": 761.75,
+        "back_expected": 500.5,
+        "arithmetic_two_blocks": 1262.25,
+        "margin": 19974803,
+        "worst_margin_x": 78401,
+        "max_error_ratio": 0.9968469432891803,
+        "phase_charge": 243.2874366352646,
+        "outer_total": 1505.5374366352646,
+        "strict_budget_P_to_U_for_58k": 151.6054205075925
+      }
+    },
+    "j61_L7_h4_i7_4q2and_Hge0_cap60": {
+      "L": 7,
+      "B": 13,
+      "nh_keep": 4,
+      "max_i": 7,
+      "sq_int": 48,
+      "cubic_name": "4q_2and_orig",
+      "ub": 1,
+      "c3_cap": 60,
+      "n_capped": 33,
+      "H_real_range": [
+        0,
+        4064
+      ],
+      "n_H_neg_real": 0,
+      "C_real_range": [
+        0,
+        32
+      ],
+      "n_C_top_real": 75,
+      "u_range": [
+        -1032379,
+        1048574
+      ],
+      "H_npy": "H_j61_L7_h4_i7_4q2and_Hge0_cap60.npy",
+      "H_sha256": "04777932dd497a701d38deec0806fbd5c6049dd97af9986eff0873dd675c5299",
+      "f_par_npy": "fpar_j61_L7_h4_i7_4q2and_Hge0_cap60.npy",
+      "f_par_sha256": "4caa7b6867a4d43526160c08005ee13be0c856c2e2503e0fa59afe3b8d1f4f0b",
+      "cnot_count": 55,
+      "x_count": 0,
+      "o35_end_masks": {
+        "Q1": [
+          420926447,
+          735345971,
+          345288547
+        ],
+        "Q2_stump": [
+          271074744,
+          268108013,
+          200404625,
+          130789946,
+          565291276
+        ],
+        "P8": [
+          61852878,
+          508415162,
+          550091406
+        ]
+      },
+      "backend_kmx": "o35_end_j61_L7_h4_i7_4q2and_Hge0_cap60.kmx",
+      "backend_kmx_sha256": "2a3f3970fd746793bb4d572d25474b3fd0321b2901ecd7d57b93d5253e151e60",
+      "backend_arithmetic": 500.5,
+      "backend_static": 534,
+      "backend_hmrs": 371,
+      "backend_residual_signs": 0,
+      "backend_cond_intervals": 22,
+      "bridge": {
+        "domain": 3133452,
+        "front_kmx": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+        "front_expected": 761.75,
+        "back_expected": 500.5,
+        "arithmetic_two_blocks": 1262.25,
+        "margin": 19121450,
+        "worst_margin_x": 1808349,
+        "max_error_ratio": 0.9987585314330207,
+        "phase_charge": 243.57844741460252,
+        "outer_total": 1505.8284474146026,
+        "strict_budget_P_to_U_for_58k": 151.31440972825453
+      }
+    },
+    "j61_L6_h6_4qP2_nocap62_ubm1": {
+      "L": 6,
+      "B": 14,
+      "nh_keep": 6,
+      "max_i": 7,
+      "sq_int": 49,
+      "cubic_name": "4qP_2and_nocap62",
+      "ub": 0,
+      "c3_cap": 999,
+      "n_capped": 0,
+      "H_real_range": [
+        -1,
+        4064
+      ],
+      "n_H_neg_real": 629,
+      "C_real_range": [
+        -1,
+        64
+      ],
+      "n_C_top_real": 1,
+      "u_range": [
+        -1032381,
+        1048574
+      ],
+      "H_npy": "H_j61_L6_h6_4qP2_nocap62_ubm1.npy",
+      "H_sha256": "81fdea8e1287424fe04d08d7041fe125604fc73aa23b460b9baad6ede8153323",
+      "f_par_npy": "fpar_j61_L6_h6_4qP2_nocap62_ubm1.npy",
+      "f_par_sha256": "6edbcd8a909298952962e699a7b76d51d7cf15ff73a9b2c352a181340b61b738",
+      "cnot_count": 57,
+      "x_count": 0,
+      "o35_end_masks": {
+        "Q1": [
+          795732980,
+          727224650,
+          325701496
+        ],
+        "Q2_stump": [
+          110086596,
+          379941053,
+          1056797096,
+          523664684,
+          604597616
+        ],
+        "P8": [
+          351577571,
+          883027107,
+          97322494
+        ]
+      },
+      "backend_kmx": "o35_end_j61_L6_h6_4qP2_nocap62_ubm1.kmx",
+      "backend_kmx_sha256": "aeb09acea3ee0de8b72ecbbc42c0aaa2ad5dc3f1970a697557f94c1dbff08f67",
+      "backend_arithmetic": 500.5,
+      "backend_static": 534,
+      "backend_hmrs": 371,
+      "backend_residual_signs": 0,
+      "backend_cond_intervals": 22,
+      "bridge": {
+        "domain": 3133452,
+        "front_kmx": "D:\\T3\\scratch\\2026-12-28-aveam-noi-o-implementare-de-e2da9e8f\\architecture\\o35_curve\\j61_front_opt.kmx",
+        "front_expected": 761.75,
+        "back_expected": 500.5,
+        "arithmetic_two_blocks": 1262.25,
+        "margin": 12429404,
+        "worst_margin_x": 5598,
+        "max_error_ratio": 0.9999625072850276,
+        "phase_charge": 246.44947623182478,
+        "outer_total": 1508.6994762318247,
+        "strict_budget_P_to_U_for_58k": 148.44338091103236
+      }
+    }
+  },
+  "total_verified_curves_v1": 11,
+  "total_verified_curves_v2": 19,
+  "track0_p0_finding": "Baseline p0.npy (j6_mode=s) has asymmetric P skew [-7.0, +4.0] U (margin 28.96M with 7-bit binom7_cap60). Every 4-quarter zero-LUT cubic (4q_2and, 4q_3and, 4q_1and, 4qP_2and, L=7) failed physical CNOT tap fitting on p0.npy (best relaxed margin +3.75M -> tap_fail -9.49M on 4q_2and_cap60). Switching DIV1 rounding to j6_1 centers 2*(P-P_ex) to [-4.8, +4.8], simultaneously saving -8.00 T in DIV1 (353.75 -> 345.75 T), doubling margin (28.96M -> 59.03M, -4.75 T phase), and unlocking zero-LUT 4q/partial-h/zero-cap/L=7 algebraic curves (+12.75 T outer gain over o35 on p0.npy, +63.50 T over council58).",
+  "l7_c31_obstruction": "At L=7 (B=13), real-domain H(T) spans [0, 4064] at ub=+1 (0 negative H, 0 negative C, H>>7 strictly 5-bit in 0..31). C = ((P & 127) + H(T)) >> 7 reaches 32 on 75 legal inputs (near T=-4065 with H=4004 and T=+4063 with H=4061). Capping H <= 3968 to force C <= 31 introduces 186 U-units of error (vs ~4 U tolerance), so C in [0, 32] is an exact mathematical necessity for any valid L=7 curve; ub=+1 eliminates all negative H=-1 / C=-1 cleanly while raising margin to 38.40M."
+}

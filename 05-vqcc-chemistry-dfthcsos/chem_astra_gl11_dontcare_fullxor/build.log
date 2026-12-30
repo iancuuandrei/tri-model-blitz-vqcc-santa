@@ -1,0 +1,44 @@
+compiling cuts
+compiling finish
+compiling narrow
+In file included from narrow.cc:2:
+subalgebra.cc:5:10: fatal error: inherited/cuts.cc: No such file or directory
+    5 | #include "inherited/cuts.cc"
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+finish.cc:2:10: fatal error: inherited/exacttail.cc: No such file or directory
+    2 | #include "inherited/exacttail.cc"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+compiling pad
+compiling relation
+compiling solve_47_walsh
+compiling subalgebra
+subalgebra.cc:5:10: fatal error: inherited/cuts.cc: No such file or directory
+    5 | #include "inherited/cuts.cc"
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gl11_dontcare_fullxor\native.py", line 12, in <module>
+    with cf.ThreadPoolExecutor(3) as pool:list(pool.map(compile_one,sys.argv[1:] or sorted(f.stem for f in Path('.').glob('*.cc'))))
+                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gl11_dontcare_fullxor\native.py", line 9, in compile_one
+    subprocess.run([*cmd,name+'.cc','-o',target],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['g++', '-std=c++20', '-O3', '-march=native', '-static', '-Wl,--stack,33554432', '-shared', '-Wl,--export-all-symbols', 'finish.cc', '-o', 'libfinish.so']' returned non-zero exit status 1.

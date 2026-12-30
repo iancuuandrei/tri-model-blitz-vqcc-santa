@@ -1,0 +1,123 @@
+{
+  "lane": "neon58_div",
+  "scope": "DIV1, FOLD_K, and DIV2 ancilla math, invariants, borrowing bounds, and accounting in fusion36 (Q=36)",
+  "baseline_control": {
+    "source": "architecture/chair/fusion36",
+    "kmb_sha256": "117e7a3cf778656e5daae008d2d74ba8dad7240b1767e4f47cc52e5254efbbf2",
+    "qubits": 36,
+    "expected_toffolis": 1422.0,
+    "rotation_equivalents": 238.634442596504,
+    "direct_t": 1,
+    "margin_ticks": 38669880,
+    "expected_score": 59791.83993347414,
+    "stages": {
+      "DIV1": {"forward": 149.0, "raw_reverse": 177.5, "affine_removed": 5, "reverse": 172.5, "expected": 321.5},
+      "FOLD_K": {"forward": 0.0, "reverse": 9.0, "expected": 9.0},
+      "DIV1_plus_FOLD_K": {"forward": 149.0, "reverse": 181.5, "expected": 330.5},
+      "DIV2": {"forward": 122.0, "raw_reverse": 122.0, "affine_removed": 1, "reverse": 121.0, "expected": 243.0}
+    }
+  },
+  "public_comparator_audit": {
+    "kmb_sha256": "2f3501ecf914d515b5139d9d0c55754ffa69bb3739bfe6f9d60229119a89dcf2",
+    "expected_score": 58523.21123399157,
+    "DIV1_FOLD_public": {"forward": 150.0, "reverse": 181.5, "expected": 331.5},
+    "DIV2_public": {"forward": 121.0, "reverse": 120.0, "expected": 241.0},
+    "div1_fold_delta_vs_fusion36": -1.0,
+    "div1_fold_delta_vs_neon58_div": -2.0,
+    "div2_delta_vs_fusion36": 2.0,
+    "div2_241_mechanism": {
+      "op_fwd": 8269,
+      "op_rev": 23411,
+      "gate": "CCX (25, 21, 29) computing y18 ^= 1 ^ ((u[-1] ^ s18) & ~v[6])",
+      "meaning": "DIV2 j=18 drops the mux(v[5], v[6]) and uses unconditional cin = v[6] (1 CCX instead of 2 in each direction).",
+      "double_counting_finding": "In fusion36, replacing DIV2 j=18 with unconditional cin=v[6] (m1=15, m2=17) passes a 120k sample LP (+102.0M ticks) but is PROVABLY INFEASIBLE on the full 3,133,452-input domain (minimax LP = -242,252,575.5 ticks, worst_x=15978) without refitting MAIN/idle.py taps, because fusion36 already spent the phase margin dropping the 4th tail mux in bm.py (-2.5 T)."
+    }
+  },
+  "delivered_candidate": {
+    "description": "Zero-semantic-change DIV1 reverse affine-invariant mid-adder reclamation in j=6 (r[-2] == 1^s3^s4) and j=7 (r[-3] == s3^s4^s5^s6)",
+    "source_dir": "architecture/neon58_div/fusion36",
+    "patch_file": "architecture/neon58_div/fusion36_div1_affine.patch",
+    "kmb_path": "architecture/neon58_div/fusion36/output/invsqrt.kmb",
+    "kmx_path": "architecture/neon58_div/fusion36/output/invsqrt.kmx",
+    "kmb_sha256": "4ce8c8d74e87b1234d9607397ef4859e188c601ac0e8e4ec11fa915be96871c3",
+    "kmx_sha256": "21736b13bf4d348d074d8c2e1cffb5500c066b2194f68f241a330432a84902b6",
+    "qubits": 36,
+    "expected_toffolis": 1421.0,
+    "toffoli_delta_vs_fusion36": -1.0,
+    "static_toffolis": 1552,
+    "measurements": 1220,
+    "products_by_probability": {"1": 1333, "1/2": 138, "1/4": 71, "1/8": 10},
+    "products_by_kind": {"CCX": 1308.25, "CSWAP": 83.0, "CCZ": 29.75},
+    "rotation_equivalents": 238.634442596504,
+    "direct_t": 1,
+    "margin_ticks": 38669880,
+    "expected_score": 59755.83993347414,
+    "score_delta_vs_fusion36": -36.0,
+    "stages_changed": {
+      "DIV1": {"forward": 149.0, "raw_reverse": 176.5, "affine_removed": 5, "reverse": 171.5, "expected": 320.5, "delta": -1.0},
+      "FOLD_K": {"forward": 0.0, "reverse": 9.0, "expected": 9.0, "delta": 0.0},
+      "DIV2": {"forward": 122.0, "raw_reverse": 122.0, "affine_removed": 1, "reverse": 121.0, "expected": 243.0, "delta": 0.0}
+    },
+    "verification": {
+      "build_sample_25k": "PASS (0 wire diffs, 0 phase mismatches)",
+      "verify_logic": "PASS (22853 prefix bins, 523267 signed lifts, 255 scale rows)",
+      "edges_8_seeds": "PASS (all 8 random HMR seeds, 0 mismatches)",
+      "branches_full_3133452": "PASS (all 3,133,452 inputs x all 8 overflow branches, 0 residual signs, input_restored=True, scratch_clean=True)",
+      "proof_rewrites_full_3133452": "PASS (6 verified affine equalities across all 3,133,452 inputs)",
+      "domain_full_3133452": "PASS (rows=3133452, mask_mismatches=0, phase_mismatches=0, margin=38669880, worst_x=346169)",
+      "audit_cost": "PASS (exact rational probability walk matches 1421.0 and 59755.83993347414)"
+    }
+  },
+  "proved_invariants_and_bounds": {
+    "div1_exact_affine_invariants": [
+      {"stage": "DIV1 after j=5", "identity": "r[-2] == 1 ^ s3 ^ s4", "used_in": "undo_div1_j6 (-0.5 T net)"},
+      {"stage": "DIV1 after j=6", "identity": "r[-3] == s3 ^ s4 ^ s5 ^ s6", "used_in": "undo_div1_j7 (-0.5 T net)"}
+    ],
+    "div1_div2_quadratic_invariants": [
+      {"signal": "DIV1 r[-5](j=17)", "degree": 2, "alternating_rank": 9, "terms": 19, "phase_cost_T": 0.0, "note": "r[-4](j=17) is degree >= 3 and still needs r[-5] trajectory across j=7..13"},
+      {"signal": "DIV2 u[-1](j=17)", "degree": 2, "alternating_rank": 6, "note": "5 kept carries + 1 affine-erased j=12 carry already achieve 0 net reverse overhead in DIV2 j=12..18"}
+    ],
+    "blocked_borrowing_counterexamples": {
+      "f3_scale_flag_across_DIV1_rev": {
+        "witness_x": [4, 16, 64],
+        "shared_state": {"n": 1048576, "q": 128, "delta": -8208, "D_unfolded": 131071},
+        "f3_values": [1, 1, 0],
+        "conclusion": "Cannot HMR-free f3 after FOLD_K reverse restores D[0], D[1]; colliding inputs have identical (n, q, delta, D)."
+      },
+      "sig1_to_sig5_collisions": {
+        "sig[1]": [65536, 66049],
+        "sig[2]": [65536, 1052676],
+        "sig[3]": [65536, 1050625],
+        "sig[5]": [25589, 25599],
+        "sig[4]": "UNIQUE (0 collisions! Number-theoretic theorem: (m+f+1/2)^2 - (m+f)^2 = m + f + 1/4 != Z for f in [0, 1/2))"
+      },
+      "sig4_restoration_lower_bound": {
+        "window_untouched": "DIV1 reverse j=17..10 (8 rows)",
+        "gross_savings_T": 3.0,
+        "full_state_displacement_subspace_dim": 8,
+        "basis_16bit_on_k0_frozen_v36_r05": [33, 72, 129, 256, 512, 2075, 4108, 16386],
+        "witnessed_displacements_both_parities": 61686,
+        "min_products_separate_restoration": 4,
+        "net_bound_T": "<= -1.0 (blocked for separate restoration)"
+      },
+      "dirty_F_wire_borrowing_DIV1_rev": {
+        "available_dirty_wires": "F = [f0, f1, f2, f3] (4 untouched wires)",
+        "dirty_carry_overhead_T": ">= +1.0 per carry (cannot and_erase dirty target; MAJ(a,b,c^d) = MAJ(a,b,c) ^ d(a^b))",
+        "game_add_ghost_overhead_T": "+0.5 per excess carry",
+        "conclusion": "Strictly worse than game_add (+1.0 vs +0.5 T/carry)."
+      },
+      "fold_k_affine_pre_nine_exhaustive": {
+        "search_space": "All 32,768 affine forms A==1 on k==9 in 26 variables (joint + low[:1])",
+        "min_k7_rows_in_S": 23,
+        "affine_pre_nine_hits": 0
+      }
+    },
+    "full_3133452_lp_truncation_screen": [
+      {"m1": 15, "m2": 17, "gross_T_saved": 2.0, "sample_120k_margin": 102033927.3, "full_313m_lp": -242252575.5, "worst_x": 15978, "pass": false},
+      {"m1": 14, "m2": 18, "gross_T_saved": 3.0, "sample_120k_margin": 90961026.7, "full_313m_lp": -43509810.7, "worst_x": 184446, "pass": false},
+      {"m1": 14, "m2": 17, "gross_T_saved": 5.0, "sample_120k_margin": 85998166.3, "full_313m_lp": -56946291.6, "worst_x": 15978, "pass": false},
+      {"m1": 13, "m2": 17, "gross_T_saved": 8.0, "sample_120k_margin": 58976450.2, "full_313m_lp": -111832197.8, "worst_x": 10411, "pass": false},
+      {"div1_F1_4_drop_rm5": true, "gross_T_saved": 39.5, "sample_22k_lp": -3416795563.7, "pass": false}
+    ]
+  }
+}

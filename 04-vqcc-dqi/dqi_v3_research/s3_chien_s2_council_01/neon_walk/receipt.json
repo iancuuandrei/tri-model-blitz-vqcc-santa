@@ -1,0 +1,293 @@
+{
+  "CERTIFIED_reference": {
+    "source": "dqi_astra76_grandfusion_q889/RESULTS.json",
+    "Q": 889,
+    "static_T": 325796,
+    "charged_T": 325266.92369466147,
+    "score_B": 306.231705418,
+    "s3_static_T": 88959,
+    "s3_charged_T": 88926.763743
+  },
+  "VERIFIED": {
+    "experiment_1_s3_ledger": {
+      "converter_static_after_jet": 41921,
+      "converter_return_static": 47038,
+      "s3_total_static": 88959,
+      "s3_archived_charged": 88926.763743,
+      "buckets": {
+        "border_and_scalar_converter": 2154,
+        "walk_services_fwd": 12440,
+        "locator_xform_c": 12096,
+        "xform3_polarized": 11040,
+        "payload_xform_tail": 2688,
+        "locator_xform_e": 6552,
+        "leaf_div": 392,
+        "centre_outer154": 3808,
+        "direct_cross": 13200,
+        "final_cells_fwd_fused0": 366,
+        "final_cells_fwd_1to7_raw": 2352,
+        "final_cells_rev_sequential": 5808,
+        "final_cells_rev_top_trace": 672,
+        "border_and_scalar_converter_return": 2240,
+        "walk_services_rev": 13424
+      },
+      "walk_services": {
+        "W1_divide_deferred_fwd": 2312,
+        "W2_multi_div_fwd": 5240,
+        "W3_source_return_fwd": 891,
+        "W4_source_to_payloads_fwd": 3997,
+        "W10_r2_early_sequential_rev": 5808,
+        "W6_restore_divide_fused0_rev": 557,
+        "W7_source_reentry_rev": 2312,
+        "W5_restore_divide_rev": 3899,
+        "W8_return_pass_restore_rev": 4120,
+        "W9_return_pass_single_rev": 2536
+      },
+      "walk_services_fwalk_total": 25864,
+      "walk_plus_sequential_total": 31672,
+      "s3_stages": [
+        {
+          "stage": "converter",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865
+        },
+        {
+          "stage": "converter_return",
+          "entry": 865,
+          "peak": 889,
+          "exit": 865
+        }
+      ],
+      "inverse20_spare_histogram": {
+        "12": 1,
+        "11": 1,
+        "6": 128,
+        "7": 6
+      }
+    },
+    "experiment_2_already_present": {
+      "gf64_mul_source76_CCX": 15,
+      "gf64_mul_R7_CCX": 15,
+      "gf64_mul_already_present": true,
+      "gf64_mul_net_saved_T": 0,
+      "inv3_source76_inplace_CCX": 3,
+      "inv3_source76_inplace_aux": 0,
+      "inv3_R7_outofplace_CCX": 3,
+      "inv3_R7_outofplace_aux": 3,
+      "narrow19_verified_64_inputs": {
+        "T": 19,
+        "aux": 6,
+        "hmr_errors": 0
+      },
+      "inv64_R7_compact_false": {
+        "T": 21,
+        "aux": 12,
+        "delta_T_vs_narrow19": 2,
+        "peak_Q_at_s3": 895
+      },
+      "inv64_R7_compact_true": {
+        "T": 27,
+        "aux": 9,
+        "delta_T_vs_narrow19": 8,
+        "peak_Q_at_s3": 892
+      },
+      "phase_inv6_verified_4032_pairs": {
+        "T": 4,
+        "aux": 4,
+        "errors": 0
+      },
+      "phase17_verified_4096_pairs": {
+        "T": 17,
+        "aux": 9,
+        "errors": 0,
+        "hmr_checked_lanes": 36864
+      },
+      "s3_gf64_inv_sites": 73,
+      "s3_retained_w3_sites": 1,
+      "s3_leaf_phase6_entry_Q": 877,
+      "s3_leaf_phase6_spare_for_inv6": 6,
+      "inv3_R7_fits_Q889_in_s3": false,
+      "inv3_R7_max_saving_even_if_Q892": 2
+    },
+    "experiment_3_4_gates_and_obstructions": {
+      "cohort": {
+        "source": "../tmp/dn.npy",
+        "dn_sha256": "f352f4f26d1b82c49438c100bf9c4b74104b05f5d1c324a6a6cc96edaed50530",
+        "seed": 7787280,
+        "samples": 102400,
+        "non_monic_weighted": 102373,
+        "historical_cases": 14,
+        "historical_s3_pairs": 112,
+        "historical_s3_singular": 0,
+        "non_monic_historical": 14,
+        "zero_witnesses_slots": 7,
+        "zero_witnesses_s3_pairs": 56,
+        "zero_witnesses_s3_singular": 0,
+        "forced_edge_cases": 7,
+        "s3_walk_singularities_on_102400": {
+          "total_singular": 0
+        }
+      },
+      "gate_experiments": {
+        "exp_3A_baseline_stream76": {
+          "T_static": 218,
+          "T_charged_mean": 217.703125,
+          "peak_Q": 889,
+          "helpers": 24,
+          "samples": 102400,
+          "witness_and_edge": 175,
+          "phase_errors": 0,
+          "hmr_checked_lanes": 12514150
+        },
+        "exp_3B_dual_trace_collapse": {
+          "T_static": 158,
+          "T_charged_mean": 158.0,
+          "saved_T_per_call": 60,
+          "saved_T_s3_16_calls": 960,
+          "saved_T_all_22_calls": 1320,
+          "peak_Q": 910,
+          "helpers": 45,
+          "excess_Q_over_889": 21,
+          "recompute_variant_T": 257,
+          "recompute_variant_Q": 901,
+          "samples": 102400,
+          "witness_and_edge": 175,
+          "phase_errors": 0,
+          "hmr_checked_lanes": 4615875,
+          "negative_control_dropped_hmr_errors": 230,
+          "eligible_at_Q889": false
+        },
+        "exp_3C_keep_hi_early_hmr_lo": {
+          "T_static": 225,
+          "T_charged_mean": 224.703125,
+          "delta_T_per_call": 7,
+          "delta_T_s3_16_calls": 112,
+          "peak_Q": 889,
+          "helpers": 24,
+          "samples": 102400,
+          "witness_and_edge": 175,
+          "phase_errors": 0,
+          "hmr_checked_lanes": 12206425,
+          "eligible_at_Q889": false
+        },
+        "exp_3D_inplace_inv24_190": {
+          "T_one_way": 190,
+          "T_roundtrip_deferred": 380,
+          "peak_Q": 889,
+          "helpers": 24,
+          "hmr_checked_lanes": 555230,
+          "multi_div_k3_candidate_T": 677,
+          "multi_div_k3_baseline_T": 655,
+          "multi_div_delta_T_per_call": 22,
+          "sequential_k2_candidate_T": 753,
+          "sequential_k2_baseline_T": 726,
+          "sequential_delta_T_per_call": 27,
+          "npclose_fwd_k1_delta_T": 30,
+          "npclose_fwd_k2_delta_T": 90,
+          "npclose_fwd_k3_delta_T": 150,
+          "eligible_at_Q889": false
+        }
+      },
+      "locator_obstructions": {
+        "single_row_degree_d_inplace": [
+          {
+            "step_degree_d": 2,
+            "quotient_words_formula": "n - 1",
+            "available_tail_words_formula": "n + 1 - 2",
+            "deficit_words": 0,
+            "fits_inplace": true
+          },
+          {
+            "step_degree_d": 4,
+            "quotient_words_formula": "n - 1",
+            "available_tail_words_formula": "n + 1 - 4",
+            "deficit_words": 2,
+            "fits_inplace": false
+          },
+          {
+            "step_degree_d": 6,
+            "quotient_words_formula": "n - 1",
+            "available_tail_words_formula": "n + 1 - 6",
+            "deficit_words": 4,
+            "fits_inplace": false
+          }
+        ],
+        "virtual63_tail_deferral": [
+          {
+            "level": 0,
+            "n": 17,
+            "words": 15,
+            "next_pivot_rank": 2,
+            "tail_rank": 13,
+            "joint_rank": 15
+          },
+          {
+            "level": 1,
+            "n": 15,
+            "words": 13,
+            "next_pivot_rank": 2,
+            "tail_rank": 11,
+            "joint_rank": 13
+          },
+          {
+            "level": 2,
+            "n": 13,
+            "words": 11,
+            "next_pivot_rank": 2,
+            "tail_rank": 9,
+            "joint_rank": 11
+          },
+          {
+            "level": 3,
+            "n": 11,
+            "words": 9,
+            "next_pivot_rank": 2,
+            "tail_rank": 7,
+            "joint_rank": 9
+          },
+          {
+            "level": 4,
+            "n": 9,
+            "words": 7,
+            "next_pivot_rank": 2,
+            "tail_rank": 5,
+            "joint_rank": 7
+          },
+          {
+            "level": 5,
+            "n": 7,
+            "words": 5,
+            "next_pivot_rank": 2,
+            "tail_rank": 3,
+            "joint_rank": 5
+          },
+          {
+            "level": 6,
+            "n": 5,
+            "words": 3,
+            "next_pivot_rank": 2,
+            "tail_rank": 1,
+            "joint_rank": 3
+          }
+        ],
+        "polarized_xform3_cutoff": {
+          "R5": {
+            "min_dim_m3": 12,
+            "min_dim_m5_exhaustive_4368": 16,
+            "all16_dim": 16
+          },
+          "R6_Hermitian": {
+            "min_dim_m3": 6,
+            "min_dim_m5_exhaustive_4368": 6,
+            "all16_dim": 8
+          }
+        }
+      }
+    },
+    "runtime_s": 7.142,
+    "peak_RSS_bytes": 62124032
+  },
+  "verdict": "DECISIVE_EXCLUSION_AT_Q889",
+  "net_saved_T_at_Q889": 0
+}

@@ -1,0 +1,82 @@
+compressed 0 compiled {'seed': 112, 'plane_seed': 114, 'mode': 'strict_xor', 'H': 188, 'rank': 30, 'groups': [12, 22, 63], 'two_ands': 2, 'engine': 'paired_dynamic38', 'components': {'low': 4, 'high': 192, 'writes': 97}} 12.46
+compressed 0 verified 293 20.69 113737728
+compressed 2 compiled {'seed': 112, 'plane_seed': 112, 'mode': 'strict_xor', 'H': 188, 'rank': 30, 'groups': [12, 19, 66], 'two_ands': 4, 'engine': 'paired_dynamic38', 'components': {'low': 4, 'high': 194, 'writes': 97}} 10.86
+compressed 2 verified 295 20.89 114229248
+compressed 4 compiled {'seed': 112, 'plane_seed': 113, 'mode': 'strict_xor', 'H': 188, 'rank': 30, 'groups': [12, 13, 72], 'two_ands': 3, 'engine': 'paired_dynamic38', 'components': {'low': 4, 'high': 193, 'writes': 97}} 13.18
+compressed 4 verified 294 23.49 116748288
+compressed 6 compiled {'seed': 112, 'plane_seed': 113, 'mode': 'strict_xor', 'H': 188, 'rank': 30, 'groups': [11, 9, 77], 'two_ands': 9, 'engine': 'paired_dynamic38', 'components': {'low': 4, 'high': 200, 'writes': 97}} 21.93
+compressed 6 verified 301 31.41 116748288
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 81, in <module>
+    try:run38(name,k,*ends(a,k),ROOT/'dynamic')
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 69, in run38
+    raw,meta=dynamic(x,y)
+             ~~~~~~~^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 57, in dynamic
+    e,m=leader(x^y,seed=seed+attempt*113,speed=speed)
+        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 108, in leader
+    sd,plan,groups=choose_groups(X,fan,seed,nseeds)
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 86, in choose_groups
+    pairs=planes(X[:,1:],fan,sd,16 if m>=30 else 15,1,5)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 29, in planes
+    n=lib.plane84(m,L,len(p),dt,width,seed+100*dt,tries,p.ctypes.data,buf.ctypes.data,log.ctypes.data)
+OSError: [WinError -1073741569] Windows Error 0xc00000ff
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 81, in <module>
+    try:run38(name,k,*ends(a,k),ROOT/'dynamic')
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 69, in run38
+    raw,meta=dynamic(x,y)
+             ~~~~~~~^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 57, in dynamic
+    e,m=leader(x^y,seed=seed+attempt*113,speed=speed)
+        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 108, in leader
+    sd,plan,groups=choose_groups(X,fan,seed,nseeds)
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 86, in choose_groups
+    pairs=planes(X[:,1:],fan,sd,16 if m>=30 else 15,1,5)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 29, in planes
+    n=lib.plane84(m,L,len(p),dt,width,seed+100*dt,tries,p.ctypes.data,buf.ctypes.data,log.ctypes.data)
+OSError: [WinError -1073741569] Windows Error 0xc00000ff
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 81, in <module>
+    try:run38(name,k,*ends(a,k),ROOT/'dynamic')
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 69, in run38
+    raw,meta=dynamic(x,y)
+             ~~~~~~~^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 57, in dynamic
+    e,m=leader(x^y,seed=seed+attempt*113,speed=speed)
+        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 108, in leader
+    sd,plan,groups=choose_groups(X,fan,seed,nseeds)
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 86, in choose_groups
+    pairs=planes(X[:,1:],fan,sd,16 if m>=30 else 15,1,5)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 29, in planes
+    n=lib.plane84(m,L,len(p),dt,width,seed+100*dt,tries,p.ctypes.data,buf.ctypes.data,log.ctypes.data)
+OSError: [WinError -1073741569] Windows Error 0xc00000ff
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 81, in <module>
+    try:run38(name,k,*ends(a,k),ROOT/'dynamic')
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 69, in run38
+    raw,meta=dynamic(x,y)
+             ~~~~~~~^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\audit.py", line 57, in dynamic
+    e,m=leader(x^y,seed=seed+attempt*113,speed=speed)
+        ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 108, in leader
+    sd,plan,groups=choose_groups(X,fan,seed,nseeds)
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 86, in choose_groups
+    pairs=planes(X[:,1:],fan,sd,16 if m>=30 else 15,1,5)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v9_112_hybrid_compiler_a1501\engines.py", line 29, in planes
+    n=lib.plane84(m,L,len(p),dt,width,seed+100*dt,tries,p.ctypes.data,buf.ctypes.data,log.ctypes.data)
+OSError: [WinError -1073741569] Windows Error 0xc00000ff
+trio 1 compiled {'seed': 112, 'plane_seed': 113, 'mode': 'strict_xor', 'H': 188, 'rank': 30, 'groups': [11, 12, 74], 'two_ands': 4, 'engine': 'paired_dynamic38', 'components': {'low': 4, 'high': 193, 'writes': 97}} 16.21
+trio 1 verified 294 25.72 116748288

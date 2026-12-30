@@ -1,0 +1,35 @@
+<!doctype html><!-- SPDX-License-Identifier: Apache-2.0 --><html lang="en"><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#27272a);font:13px var(--font-sans,system-ui)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+select{font:inherit;background:var(--secondary,#eee);border:1px solid var(--border,#bbb);border-radius:var(--radius,6px);color:var(--foreground,#27272a);padding:4px 8px}#legend{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:12px;padding:8px 0}
+#legend span:before{content:"";display:inline-block;background:var(--dot);height:8px;width:8px;border-radius:4px;margin-right:5px}
+svg{display:block;width:100%;height:234px;overflow:visible}
+text{font-size:11px;fill:var(--muted-foreground,#888);font-variant-numeric:tabular-nums}
+p{font-size:12px;color:var(--muted-foreground,#888);margin:7px 0 0}
+</style><body><nav><strong id="label">L12 · error by locked suffix length</strong><select id="mode" aria-label="Measurement"><option value="e2">Two-body e₂</option><option value="e1">One-body e₁</option><option value="alias">Shared banks</option></select></nav><div id="legend"></div>
+<svg id="plot" role="img"></svg><p id="note"></p>
+<script>
+const data=DATA114
+const $=id=>document.getElementById(id)
+function draw(){
+ const m=$('mode').value,alias=m==='alias',w=$('plot').clientWidth,h=234,xmin=alias?65:0,xmax=alias?80:15;
+ const names=alias?['15/95 grouped','24/63 grouped','15/95 mixed','24/63 mixed']:['15/95/29','24/63/24 control','24/63/24 direct']
+ const series=data[m],c=['var(--chart-1,#197a9d)','var(--chart-2,#d7751b)','var(--chart-3,#7357aa)','var(--chart-4,#278e59)']
+ const x=k=>34+(w-52)*(k-xmin)/(xmax-xmin)
+ const yy=m==='e1'?1000:350,lo=14,y=v=>h-26-((Math.log(v)-Math.log(lo))/Math.log(yy/lo))*(h-40)
+ const line=(u,v,x1,y1,color,style='')=>'<line x1="'+u+'" x2="'+x1+'" y1="'+v+'" y2="'+y1+'" stroke="'+color+'" '+style+'/>'
+ const txt=(u,v,s,t='end')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+t+'">'+s+'</text>'
+ let a='';for(const v of (m==='e1'?[20,50,100,200,500,1000]:[20,40,80,160,320])){
+ a+=txt(28,y(v)+3,v)+line(34,y(v),w-14,y(v),v===20?'var(--success,#388956)':'var(--border,#bbb)',v===20?'stroke-dasharray="4 3"':'')}
+ for(let k of (alias?[65,70,74,78,80]:[0,2,4,6,8,10,12,15])) a+=txt(x(k),h-6,k,'middle')
+ series.forEach((s,i)=>{
+ a+='<polyline stroke="'+c[i]+'" stroke-width="2" fill="none" points="'+s.map(([k,v])=>x(k)+','+y(v)).join(' ')+'"/>'
+ for(let [k,v] of s) a+='<circle cx="'+x(k)+'" cy="'+y(v)+'" r="3.3" fill="'+c[i]+'"><title>'+names[i]+' · '+k+' · '+v.toFixed(5)+' mHa</title></circle>'
+ })
+ $('plot').innerHTML=a;$('legend').innerHTML=names.map((s,i)=>'<span style="--dot:'+c[i]+'">'+s+'</span>').join('')
+ $('label').textContent=alias?'Continuous e₂ by distinct donor banks':'L12 · error by locked suffix length'
+ $('note').textContent='mHa on a log scale. The dashed line marks 20 mHa. '+(alias?'Mixed fits remove the group restriction within each fitted span.':'Zero is the unlocked baseline. The 24-group control starts from a stronger seven-bit fit. Output rank is unrestricted.')
+}
+$('mode').onchange=draw;window.addEventListener('resize',draw);draw()
+</script></body></html>
+

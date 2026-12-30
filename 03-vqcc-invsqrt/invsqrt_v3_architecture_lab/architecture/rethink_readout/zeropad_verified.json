@@ -1,0 +1,88 @@
+{
+  "router24_zeropad": {
+    "router24_zeropad_expected_T": 100.0,
+    "fusion36_router_expected_T": 101.5,
+    "router_savings_T": 1.5,
+    "peak_qubits": 36,
+    "profile_stage_deltas": [
+      [
+        "first",
+        18.0,
+        18.0
+      ],
+      [
+        "lane3",
+        14.0,
+        32.0
+      ],
+      [
+        "lane2",
+        13.0,
+        45.0
+      ],
+      [
+        "switch",
+        6.0,
+        51.0
+      ],
+      [
+        "lane1",
+        13.0,
+        64.0
+      ],
+      [
+        "lane0",
+        17.0,
+        81.0
+      ],
+      [
+        "unfirst_done",
+        19.0,
+        100.0
+      ]
+    ],
+    "verification": [
+      {
+        "seed": 0,
+        "q_mismatch": 0,
+        "phase_mismatch": 0
+      },
+      {
+        "seed": 1,
+        "q_mismatch": 0,
+        "phase_mismatch": 0
+      },
+      {
+        "seed": 42,
+        "q_mismatch": 0,
+        "phase_mismatch": 0
+      },
+      {
+        "seed": 999,
+        "q_mismatch": 0,
+        "phase_mismatch": 0
+      }
+    ]
+  },
+  "full_domain_lp": [
+    {
+      "label": "T1_U20_perfFIVE_router24zp",
+      "iters": 4,
+      "lp_margin_ticks": 73905521,
+      "verified_margin_ticks": 73905518,
+      "verified_worst_x": 2969547,
+      "verified_fails": 0,
+      "phase_charge_32rot": 227.2678,
+      "phase_delta_T_vs_fusion36": -11.6167
+    },
+    {
+      "label": "T2_U19_perfFIVE_router24zp",
+      "iters": 5,
+      "lp_margin_ticks": -45132533,
+      "verified_margin_ticks": -45132534,
+      "verified_worst_x": 290,
+      "verified_fails": 122
+    }
+  ],
+  "elapsed_s": 167.33
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "title": "Verifiable Quantum Computational Complexity (Google VQCC Benchmark Paper)",
+    "url": "https://arxiv.org/pdf/2610.23832",
+    "locator": "Section III.2, Equations 38-43 (referenced in local clean_sheet_290/BRIEF.md and clean_sheet_290/fable/REPORT.md)",
+    "insight": "Defines the fixed bounded-distance Reed-Solomon DQI syndrome benchmark over GF(2^12) (modulus 0x1053, m=4095, n=70, l=35), the w_k^2 weight distribution from the principal eigenvector of the tridiagonal DQI matrix A, the Clopper-Pearson upper bound eps_plus at delta=2^-128, and the score R(eps_plus) * Q^2 * T.",
+    "depth": "abstract_and_cited_equations"
+  },
+  {
+    "title": "Halving the cost of quantum addition",
+    "authors": "Craig Gidney",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1709.06648",
+    "journal_url": "https://quantum-journal.org/papers/q-2018-06-18-74/",
+    "locator": "Figure 3 (temporary logical-AND computation vs measurement-based uncomputation)",
+    "insight": "Establishes the compute/uncompute T-cost asymmetry: computing a logical-AND into a clean ancilla costs 4 T (1 charged Toffoli in VQCC), while measurement-based uncomputation (HMR + classically controlled CZ fixup) costs 0 T when both parent operands remain live.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Solution of Vandermonde Systems of Equations",
+    "authors": "Ake Bjorck, Victor Pereyra",
+    "year": 1970,
+    "url": "https://www.ams.org/journals/mcom/1970-24-112/S0025-5718-1970-0290541-1/",
+    "doi": "10.1090/S0025-5718-1970-0290541-1",
+    "locator": "Mathematics of Computation 24(112), pp. 893-903; Sections 2-3 (Newton-basis bidiagonal factorization of primal and dual Vandermonde inverses)",
+    "insight": "Factors V(z)^-1 into n-1 unitriangular Newton-moment sweeps (595 multiplications, 0 divisions) followed by n-1 divided-difference/scaling stages requiring n(n-1)/2 = 595 divisions by (z_i - z_j), explaining why in-place reversible recovery of g from Newton moments c suffers severe division overhead.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Tellegen's Principle into Practice",
+    "authors": "Alin Bostan, Gregoire Lecerf, Eric Schost",
+    "year": 2003,
+    "url": "https://specfun.inria.fr/bostan/publications/BoLeSc03.pdf",
+    "locator": "Proc. ISSAC 2003; Section 3 (The Transposition Principle) and Section 6 (Multipoint Evaluation and Interpolation)",
+    "insight": "Formalizes transposed linear straight-line programs and subproduct-tree multipoint evaluation / Vandermonde inversion in O(M(n) log n) operations; for n=35 over GF(2^12), the subproduct tree requires ~175 intermediate field words (2,100 qubits) and >1,800 field multiplications, violating both the 37-qubit spare budget and the n=35 crossover.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Reversible Pebbling Game for Quantum Memory Management",
+    "authors": "Giulia Meuli, Mathias Soeken, Martin Roetteler, Nikolaj Bjorner, Giovanni De Micheli",
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1904.02121",
+    "locator": "Proc. DATE 2019; Definitions 2-3 (Reversible pebbling configuration and strategy)",
+    "insight": "Models ancilla cleanup on a computation DAG as a reversible pebble game where uncomputing a node requires all in-neighbors to remain pebbled; combining this register-constrained tree structure with Gidney's 0-T measurement-based uncomputation allows free uncomputation of DFS parent powers v = g * a^s within 3 temporary 12-bit registers.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Tight Bounds on the Spooky Pebble Game: Recycling Qubits with Measurements",
+    "authors": "Niels Kornerup, Jonathan Sadun, David Soloveichik",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2110.08973",
+    "locator": "Section 2, Definition 2 (Spooky pebbling procedure and measurement-based qubit recycling)",
+    "insight": "Formalizes how mid-circuit measurements relax the reversible pebble game by allowing phase-corrected erasure of intermediate nodes; our residual update remains strictly within local parent-live HMR cleanup so every phase correction is bilinear and 0-T.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Bilinear complexity of algebras and the Chudnovsky-Chudnovsky interpolation method",
+    "authors": "Hugues Randriambololona",
+    "year": 2012,
+    "url": "https://arxiv.org/abs/1107.0336",
+    "locator": "Sections 1-2 (tensor rank and bilinear complexity of finite-dimensional algebras)",
+    "insight": "Frames multiplication in finite field extensions via structural tensor rank; combined with the Galois algebra isomorphism GF(2^12) tensor_{GF(2^d)} GF(2^12) ~= prod_{c=0}^{12/d-1} GF(2^12), yields simultaneous Frobenius-power bursts at 42, 60, 81, 96, 108, and 144 CCX with 0 extra qubits.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Some bilinear forms whose multiplicative complexity depends on the field of constants",
+    "authors": "Shmuel Winograd",
+    "year": 1977,
+    "url": "https://doi.org/10.1007/BF01683270",
+    "locator": "Mathematical Systems Theory 10, pp. 169-180 (multiplicative complexity of polynomial multiplication modulo P(u) over a field K)",
+    "insight": "Establishes the 2n-1 evaluation bound on P^1(K) when |K|+1 >= 2n-1, directly giving the 5-point P^1(GF(4)) multiplication in GF(64) at 5*3=15 CCX (hence 4*15=60 CCX for the d=6 Galois tensor) and the 7-point GF(8)* multiplication in GF(2^12) at 7*6=42 CCX.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Elements of Mathematics: Algebra II, Chapters 4-7",
+    "authors": "Nicolas Bourbaki",
+    "year": 1990,
+    "url": "https://doi.org/10.1007/978-3-642-61698-3",
+    "locator": "Chapter V (Commutative Fields), Section 10, no. 4 (Galois descent / canonical tensor isomorphism L tensor_K L ~= prod_{sigma in Gal(L/K)} L)",
+    "insight": "Canonical algebra isomorphism x tensor y -> (x * sigma(y))_{sigma in Gal(L/K)} for finite Galois extensions L/K; applied to L=GF(2^12) and K=GF(2^d) for all divisors d of 12, yields our six exact zero-ancilla simultaneous Frobenius-burst primitives.",
+    "depth": "search_summary"
+  }
+]

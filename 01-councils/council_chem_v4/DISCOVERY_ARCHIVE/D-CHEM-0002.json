@@ -1,0 +1,42 @@
+{
+  "discovery_id": "D-CHEM-0002",
+  "title": "14/14 Sign-Safe 5-Lane Givens Tree (#79)",
+  "source_run": "Astra Chem #79",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Reverse 5-lane mask propagation guarantees all 75 edges and all 14 transitions remain invariant to sign rewrites.",
+  "mechanism": "Tree topology where every root-to-leaf path has identical 5-bit lane parity mask (even-parity leaf depths).",
+  "component": "tree",
+  "requires": [
+    "J=5_brot=7",
+    "root_orbital_0"
+  ],
+  "provides": [
+    "sign_safe_14_of_14_tree"
+  ],
+  "incompatible_with": [
+    "odd_even_mixed_depth_trees"
+  ],
+  "relaxes_assumptions": [
+    "only_subset_of_batches_sign_safe"
+  ],
+  "resource_delta": {
+    "ccx_per_follower": 0,
+    "qubits": 0,
+    "raw_round_e2_mHa": -55.8
+  },
+  "assumptions": [
+    "fresh_training_on_tree_required_not_posthoc_reencode"
+  ],
+  "evidence": [
+    "32/32 sign masks max_vec_err <= 6.67e-16; independently re-verified by #88 (<= 1.22e-15)"
+  ],
+  "counterexamples": [
+    "Post-hoc re-encoding #78 onto #79 tree without retraining jumps e2 to 268 mHa (#88)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra79_sub170ccx_and_tree_lab/tree_max_followers.npy",
+  "reproduction_command": "See chem_astra79_sub170ccx_and_tree_lab/V7_BLUEPRINT.md",
+  "unresolved_questions": [
+    "Optimal leaf assignment on this fixed topology (see D-CHEM-0013)"
+  ]
+}

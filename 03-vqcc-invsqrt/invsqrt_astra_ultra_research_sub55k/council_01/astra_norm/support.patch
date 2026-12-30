@@ -1,0 +1,27 @@
+--- a/vendor/norm_root.py
++++ b/vendor/norm_root.py
+@@ -48,6 +48,24 @@
+ 
+ NET11 = _butterfly_net(11, 9)   # 17 swaps (even lane, k in 0..9)
+ NET10 = _butterfly_net(10, 9)   # 15 swaps (odd lane with leading odd extracted, k in 0..9)
++
++
++def _checked_lane(net, length):
++    """Check all simultaneous supported shifts, including the empty end slots."""
++    for k in range(10):
++        slots = list(range(length-k)) + [None]*k
++        for _, a, b, terms in net:
++            assert 0 <= a < length and 0 <= b < length and a != b
++            if sum(k >= j for j in terms) % 2:
++                slots[a], slots[b] = slots[b], slots[a]
++        target = [None]*k + list(range(length-k))
++        if slots != target:
++            raise ValueError(("unsupported shift", length, k, slots, target))
++    return net
++
++
++NET11 = _checked_lane(NET11, 11)
++NET10 = _checked_lane(NET10, 10)
+ 
+ # Exact odd normalized replacements for x = 1, 2, 3 mapped directly to k = 8 in NORM.
+ # Low 3 bits are (101, 111, 001): bit 0 == 1 separates x<=3 from all x*4^8, and (bit 1, bit 2) decode x=1,2,3.

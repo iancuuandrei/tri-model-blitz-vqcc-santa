@@ -1,0 +1,315 @@
+{
+  "VERIFIED": {
+    "spdx": "Apache-2.0",
+    "owner": "neon_regular",
+    "script_sha256": "6f7f7f21c38b9f5aad888b4d26ce2e7010586b59cd48587363ea3cecf3ff6fc7",
+    "scope": "Exact fixed-geometry quadratic-place reversible gate core handling nonzero C divisible by Q at clocks m=17..3 (multiplicities 1..8), genuine C=0 stops, and full inverse. Tested on independent directed exceptional inputs and all 103078 reference inputs.",
+    "shear_obstruction_and_conjugacy": {
+      "truncation_breaks_bezout": true,
+      "forced_flip_shear_m4_end_degrees": [
+        2,
+        1
+      ],
+      "forced_flip_shear_m4_X4_end_degrees": [
+        2,
+        0
+      ],
+      "forced_flip_shear_m17_end_degrees": [
+        2,
+        1
+      ],
+      "forced_flip_shear_7root_end_degrees": [
+        14,
+        -1
+      ],
+      "shear_with_imbalance_Q1_max_b": 18,
+      "shear_with_imbalance_Q8_clock9_lengths": [
+        18,
+        1
+      ],
+      "shear_alpha_constant_inv_k_verified": true
+    },
+    "exceptional_words": {
+      "total_pairs": 95,
+      "rhs_per_pair": 35,
+      "columns": 3325,
+      "clocks_hit": {
+        "10": 105,
+        "11": 210,
+        "12": 630,
+        "13": 875,
+        "14": 945,
+        "15": 1400,
+        "16": 1820,
+        "17": 2415,
+        "3": 70,
+        "4": 210,
+        "5": 280,
+        "6": 350,
+        "7": 420,
+        "8": 525,
+        "9": 525
+      },
+      "exceptional_count_distribution": {
+        "0": 140,
+        "1": 1015,
+        "2": 315,
+        "3": 350,
+        "4": 490,
+        "5": 350,
+        "6": 315,
+        "7": 315,
+        "8": 35
+      },
+      "all_clocks_3_to_17_covered": true,
+      "max_multiplicity": 8,
+      "word_costs_fixed_geometry": {
+        "unit": "M = variable GF(4096) multiplication; I = base-field inversion. Public linear maps, routing and bit tests excluded.",
+        "forward": {
+          "ledger": {
+            "top_den": 36,
+            "top_rhs": 36,
+            "den_tail": 302,
+            "rhs_tail": 302,
+            "hi_overflow_rhs_tail": 170,
+            "den_digit": 96,
+            "rhs_digit": 96,
+            "norm_reciprocal": 96,
+            "last": 2,
+            "center_full": 88,
+            "center_high": 86,
+            "inverse": 36
+          },
+          "folded_M": 1310,
+          "I": 36,
+          "delta_M_vs_max_place": 170,
+          "delta_I_vs_max_place": 0
+        },
+        "return_": {
+          "ledger": {
+            "top_den": 36,
+            "top_rhs": 36,
+            "den_tail": 302,
+            "rhs_tail": 302,
+            "hi_overflow_rhs_tail": 170,
+            "den_digit": 96,
+            "rhs_digit": 96,
+            "norm_reciprocal": 48,
+            "last": 2,
+            "center_full": 88,
+            "center_high": 86,
+            "inverse": 18
+          },
+          "folded_M": 1262,
+          "I": 18,
+          "delta_M_vs_max_place": 170,
+          "delta_I_vs_max_place": 0
+        },
+        "both": {
+          "folded_M": 2572,
+          "I": 54,
+          "delta_M_vs_max_place": 340,
+          "delta_I_vs_max_place": 0
+        }
+      },
+      "failed": 0
+    },
+    "exceptional_gates": {
+      "rows": 3325,
+      "forward_T": 93090,
+      "return_T": 91746,
+      "peak_Q": 939,
+      "HMR_forward": 18840,
+      "HMR_return": 18456,
+      "sign_lane_pairs": 124009200,
+      "forward_ops": {
+        "CX": 7290441,
+        "SWAP": 5424,
+        "CCX": 93090,
+        "X": 16752,
+        "HMR": 18840,
+        "CZ_IF": 160604,
+        "Z_IF": 7296
+      },
+      "return_ops": {
+        "CX": 6169154,
+        "SWAP": 4608,
+        "CCX": 91746,
+        "X": 16752,
+        "HMR": 18456,
+        "CZ_IF": 147036,
+        "Z_IF": 7296
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "forward_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7126,
+        "routing": 6864,
+        "digits": 16320,
+        "tails": 39304,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "return_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7126,
+        "routing": 6864,
+        "digits": 14976,
+        "tails": 39304,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "input_sha": "d34cfd7a56cad6c9787cab48fb4c1f7cbac603c9970cd627726deb068672ca83",
+      "output_sha": "d6825bbd9b6eff43675a747bcc91d48de1bad01cc431666071801f4f52b97ccd"
+    },
+    "reference_cohorts": {
+      "historical": {
+        "counts": {
+          "changed_K": 13,
+          "rows": 14
+        },
+        "hashes": {
+          "D_K": "d75d22564ebad39d12af5d47ea4c17daf22ec2aa2f638fa9abfb2c1dc100ac6f",
+          "canonical": "a9e2b37c5d00e78862a06052d40d62b1fa88c92a765167ca9072ffdfaca1dc3a"
+        },
+        "failed": 0
+      },
+      "directed": {
+        "counts": {
+          "changed_K": 556,
+          "rows": 664
+        },
+        "hashes": {
+          "D_K": "fe155df9d85556c297540eb6d5074b502cf9ead2634ddb3a8c8c10f13a82d2d7",
+          "canonical": "41bbe3928a87d13064edeece1e1faccd95328c38d6c12305f4122bf76e62d0c1"
+        },
+        "failed": 0
+      },
+      "weighted": {
+        "counts": {
+          "changed_K": 90078,
+          "rows": 102400
+        },
+        "hashes": {
+          "D_K": "1ced6aff66fdde9136607347c6b76b69434c6d40002fb045a2a011beda647ad5",
+          "canonical": "3364d8c72593bb5d2e157c67af5f0841505d542cc248076e9f61a59f49205a2b"
+        },
+        "failed": 0
+      }
+    },
+    "reference_gates": {
+      "rows": 103078,
+      "forward_T": 93090,
+      "return_T": 91746,
+      "peak_Q": 939,
+      "HMR_forward": 18840,
+      "HMR_return": 18456,
+      "sign_lane_pairs": 3844397088,
+      "forward_ops": {
+        "CX": 7290441,
+        "SWAP": 5424,
+        "CCX": 93090,
+        "X": 16752,
+        "HMR": 18840,
+        "CZ_IF": 160604,
+        "Z_IF": 7296
+      },
+      "return_ops": {
+        "CX": 6169154,
+        "SWAP": 4608,
+        "CCX": 91746,
+        "X": 16752,
+        "HMR": 18456,
+        "CZ_IF": 147036,
+        "Z_IF": 7296
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "forward_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7126,
+        "routing": 6864,
+        "digits": 16320,
+        "tails": 39304,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "return_ledger": {
+        "endpoint": 3228,
+        "stop_detect": 7126,
+        "routing": 6864,
+        "digits": 14976,
+        "tails": 39304,
+        "control_u": 224,
+        "scalar": 288,
+        "fold": 19736
+      },
+      "input_sha": "917c0d8664aa8df63d068821a8165189812c23f28ed0c8a96a23386c62fb6f60",
+      "output_sha": "243a0bc5454bc52631029ddf6ea174ff1c8681ce0e116a0838d7235e1c2411d8"
+    },
+    "baseline_quadratic_physical": {
+      "forward_T": 54086,
+      "return_T": 52742,
+      "peak_Q": 889,
+      "HMR_forward": 6570,
+      "HMR_return": 6186,
+      "forward_ledger": {
+        "endpoint": 3228,
+        "stop": 1574,
+        "digits": 16320,
+        "tails": 25368,
+        "scalar": 288,
+        "fold": 7308
+      },
+      "return_ledger": {
+        "endpoint": 3228,
+        "stop": 1574,
+        "digits": 14976,
+        "tails": 25368,
+        "scalar": 288,
+        "fold": 7308
+      }
+    },
+    "incremental_vs_quadratic": {
+      "forward_T_delta": 39004,
+      "return_T_delta": 39004,
+      "both_T_delta": 78008,
+      "peak_Q_delta": 50,
+      "HMR_forward_delta": 12270,
+      "HMR_return_delta": 12270
+    },
+    "word_level_vs_gate_level": {
+      "word_level_only": [
+        "shear_obstruction_and_conjugacy",
+        "exceptional_words",
+        "reference_cohorts"
+      ],
+      "gate_level_exact": [
+        "exceptional_gates",
+        "reference_gates",
+        "incremental_vs_quadratic"
+      ]
+    },
+    "failed_values": 0,
+    "failed_phases": 0,
+    "unclean_scratch": 0
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "missing": [
+      "direct input preparation from the 70 original moments",
+      "integration with triangular exit and full benchmark scan",
+      "full-circuit score qualification"
+    ]
+  }
+}

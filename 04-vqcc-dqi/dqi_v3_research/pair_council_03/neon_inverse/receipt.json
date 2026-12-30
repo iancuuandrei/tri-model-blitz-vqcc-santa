@@ -1,0 +1,444 @@
+{
+  "VERIFIED": {
+    "scope": "Algebraic, collision, degree, Walsh-Fourier side-bit, and boundary-repricing audit of the joint E35+E34 inverse problem over GF(2^12) mod 0x1053, including vectorized identity checks over the exact 102,400 w_k^2 + 40 directed shared cohort plus 37 adversarial edge cases. No full gate-level E35+E34 inverse circuit constructed.",
+    "test1_edge_cases_and_cascades": {
+      "lagrange_k33_34_35": {
+        "k=33": {
+          "a": 0,
+          "u": 0,
+          "b": 0,
+          "v": 0,
+          "full_nonzero_minors": [
+            33
+          ],
+          "res_nonzero_minors": [
+            33
+          ],
+          "res_trailing_zero_minors_before_33": 32,
+          "bm_L": 33,
+          "bm_jumps": [
+            33
+          ],
+          "bm_muls_irreversible": 1119
+        },
+        "k=34": {
+          "a": 0,
+          "u": 0,
+          "b": 1,
+          "v": 740,
+          "full_nonzero_minors": [
+            34
+          ],
+          "res_nonzero_minors": [
+            1,
+            33
+          ],
+          "res_trailing_zero_minors_before_33": 31,
+          "bm_L": 33,
+          "bm_jumps": [
+            1,
+            32
+          ],
+          "bm_muls_irreversible": 1191
+        },
+        "k=35": {
+          "a": 1,
+          "u": 1915,
+          "b": 2,
+          "v": 3830,
+          "full_nonzero_minors": [
+            35
+          ],
+          "res_nonzero_minors": [
+            1,
+            2,
+            33
+          ],
+          "res_trailing_zero_minors_before_33": 30,
+          "bm_L": 33,
+          "bm_jumps": [
+            1,
+            1,
+            31
+          ],
+          "bm_muls_irreversible": 1214
+        }
+      },
+      "new_k35_32_zero_minor_residual": {
+        "a": 1,
+        "u": 291,
+        "b": 2,
+        "v": 1110,
+        "res_leading_zero_minors": 32,
+        "res_H33_det": 1,
+        "bm_jump": [
+          33
+        ],
+        "bm_muls_irreversible": 1153
+      },
+      "generic_k35_bm_irreversible_muls": {
+        "n": 100,
+        "min": 2213,
+        "mean": 2244.23,
+        "max": 2245,
+        "min_T_at_42": 92946,
+        "mean_T_at_42": 94257.7
+      },
+      "inplace_conversion_pivot_blind": {
+        "witness_L_S35_equals_sigma1": true,
+        "witness_L_blind_in_S35_37": "sigma_4..sigma_35 (32 words); sigma_35 first enters S_69",
+        "witness_R_S0_is_1_S1_34_are_0": true,
+        "witness_R_S35_equals_sigma35": true,
+        "witness_R_blind_in_S35": "sigma_1..sigma_34 (34 words)",
+        "all_35_single_pivot_positions_vanish_on_valid_k35": true
+      },
+      "seconds": 5.72
+    },
+    "test2_collision_witnesses": {
+      "collision_66_moments": {
+        "n_total": 67,
+        "k1": 35,
+        "k2": 32,
+        "identical_moments": 66,
+        "first_diff_moment": 66,
+        "xor_at_first_diff": 1,
+        "pairs1_bvau": [
+          2,
+          3661,
+          1,
+          3855
+        ],
+        "pairs2_bvau": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_67_moments": {
+        "n_total": 68,
+        "k1": 34,
+        "k2": 34,
+        "identical_moments": 67,
+        "first_diff_moment": 67,
+        "xor_at_first_diff": 1,
+        "pairs1_bvau": [
+          1,
+          3016,
+          0,
+          0
+        ],
+        "pairs2_bvau": [
+          35,
+          1863,
+          0,
+          0
+        ]
+      },
+      "collision_69_moments": {
+        "n_total": 70,
+        "k1": 35,
+        "k2": 35,
+        "identical_moments": 69,
+        "first_diff_moment": 69,
+        "xor_at_first_diff": 1,
+        "pairs1_bvau": [
+          2,
+          2134,
+          1,
+          1117
+        ],
+        "pairs2_bvau": [
+          37,
+          929,
+          36,
+          1283
+        ]
+      }
+    },
+    "test3_moment_phase_cleanup_bounds": {
+      "fixed_support_degrees": {
+        "r=3": {
+          "deg_a": 36,
+          "deg_b": 24,
+          "deg_u": 25,
+          "deg_v": 13,
+          "deg_s": 36,
+          "deg_p": 36,
+          "deg_c0": 25,
+          "b_top_coeff_zero": true,
+          "s_top_coeff_zero": false
+        },
+        "r=4": {
+          "deg_a": 48,
+          "deg_b": 48,
+          "deg_u": 37,
+          "deg_v": 37,
+          "deg_s": 36,
+          "deg_p": 48,
+          "deg_c0": 25,
+          "b_top_coeff_zero": false,
+          "s_top_coeff_zero": true
+        },
+        "r=5": {
+          "deg_a": 60,
+          "deg_b": 48,
+          "deg_u": 49,
+          "deg_v": 37,
+          "deg_s": 60,
+          "deg_p": 60,
+          "deg_c0": 49,
+          "b_top_coeff_zero": true,
+          "s_top_coeff_zero": false
+        },
+        "r=6": {
+          "deg_a": 72,
+          "deg_b": 72,
+          "deg_u": 61,
+          "deg_v": 61,
+          "deg_s": 60,
+          "deg_p": 72,
+          "deg_c0": 49,
+          "b_top_coeff_zero": false,
+          "s_top_coeff_zero": true
+        },
+        "r=35": {
+          "deg_a": 420,
+          "deg_b": 408,
+          "deg_u": 409,
+          "deg_v": 397,
+          "deg_s": 420,
+          "deg_p": 420,
+          "deg_c0": 409,
+          "deg_c1": 409,
+          "b_top_coeff_zero": true,
+          "s_top_coeff_zero": false,
+          "prob_deg_420_over_uniform_48bit_mask": "4095/4096 = 0.99975586"
+        }
+      },
+      "support_only_0T_HMR_min_side_bits": {
+        "single_amplitude_mu_or_mv": 216,
+        "joint_equal_mu_eq_mv": 211,
+        "joint_distinct_mu_ne_mv": 210
+      },
+      "arbitrary_mixed_side_bits_walsh_bounds": {
+        "M=256": {
+          "P": 547340976000,
+          "log2_P": 38.9936,
+          "best_z": 69,
+          "log2_lambda": -205.6995,
+          "min_h_affine_in_S": 39,
+          "max_symplectic_half_rank_forcing_h_gt_36": 169,
+          "max_symplectic_rank_2r_forcing_h_gt_36": 338
+        },
+        "M=1024": {
+          "P": 8783212838400,
+          "log2_P": 42.9979,
+          "best_z": 69,
+          "log2_lambda": -194.7709,
+          "min_h_affine_in_S": 43,
+          "max_symplectic_half_rank_forcing_h_gt_36": 158,
+          "max_symplectic_rank_2r_forcing_h_gt_36": 316
+        },
+        "M=2048": {
+          "P": 35150022835200,
+          "log2_P": 44.9986,
+          "best_z": 69,
+          "log2_lambda": -175.0022,
+          "min_h_affine_in_S": 45,
+          "max_symplectic_half_rank_forcing_h_gt_36": 138,
+          "max_symplectic_rank_2r_forcing_h_gt_36": 276
+        },
+        "M=3072": {
+          "P": 79100429990400,
+          "log2_P": 46.1688,
+          "best_z": 69,
+          "log2_lambda": -141.2728,
+          "min_h_affine_in_S": 47,
+          "max_symplectic_half_rank_forcing_h_gt_36": 105,
+          "max_symplectic_rank_2r_forcing_h_gt_36": 210
+        },
+        "M=3584": {
+          "P": 107669482502400,
+          "log2_P": 46.6136,
+          "best_z": 69,
+          "log2_lambda": -107.2932,
+          "min_h_affine_in_S": 47,
+          "max_symplectic_half_rank_forcing_h_gt_36": 71,
+          "max_symplectic_rank_2r_forcing_h_gt_36": 142
+        },
+        "M=3840": {
+          "P": 123602470992000,
+          "log2_P": 46.8127,
+          "best_z": 69,
+          "log2_lambda": -72.5196,
+          "min_h_affine_in_S": 47,
+          "max_symplectic_half_rank_forcing_h_gt_36": 36,
+          "max_symplectic_rank_2r_forcing_h_gt_36": 72
+        }
+      },
+      "best_verified_min_h_affine_in_S": 47,
+      "seconds": 0.07
+    },
+    "test4_rational_varying_support": {
+      "char2_affine_embedding_checks": 20,
+      "m1_slice_contig_T_bit0_deg": 8,
+      "m1_slice_cap_T_degs": {
+        "a_bit0": 10,
+        "a_bit1": 10,
+        "b_bit0": 10,
+        "s_bit0": 10,
+        "p_bit1": 10
+      },
+      "m2_slice_p1_n_valid_s": 2014,
+      "m2_slice_p1_a_bit_degs": {
+        "bit0": 6,
+        "bit1": 6,
+        "bit2": 6,
+        "bit3": 6,
+        "bit4": 6,
+        "bit5": 6,
+        "bit6": 6,
+        "bit7": 6,
+        "bit8": 6,
+        "bit9": 6,
+        "bit10": 6,
+        "bit11": 6
+      },
+      "m2_slice_p1_b_bit_degs": {
+        "bit0": 6,
+        "bit1": 6,
+        "bit2": 6,
+        "bit3": 6,
+        "bit4": 6,
+        "bit5": 6,
+        "bit6": 6,
+        "bit7": 6,
+        "bit8": 6,
+        "bit9": 6,
+        "bit10": 6,
+        "bit11": 6
+      },
+      "m2_all_4095_a_masks_rank_gain": {
+        "deg<=2": 12,
+        "deg<=3": 12,
+        "deg<=4": 12,
+        "deg<=5": 12
+      },
+      "m2_all_4095_b_masks_rank_gain": {
+        "deg<=2": 12,
+        "deg<=3": 12,
+        "deg<=4": 12,
+        "deg<=5": 12
+      },
+      "m2_joint_ab_rank_gain_note_a11_xor_b11_eq_s11": {
+        "deg<=2": 23,
+        "deg<=3": 23,
+        "deg<=4": 23,
+        "deg<=5": 17
+      },
+      "m2_mix_slice_n_valid_s": 2014,
+      "m2_mix_slice_deg_a11_xor_b11": 6,
+      "exhaustive_all_16777215_joint_ab_masks_min_deg_on_sigma_Omega": 5,
+      "m3_zero_padding_free_d2048_n_valid_q": 666,
+      "m3_d2048_joint_ab_rank_gain": {
+        "deg<=2": 23,
+        "deg<=3": 21
+      },
+      "m3_d2048_joint_sp_rank_gain_note_p_affine_in_s": {
+        "deg<=2": 11,
+        "deg<=3": 11
+      },
+      "m3_zero_padding_free_d0_n_valid_q": 662,
+      "m3_d0_deg_a11_xor_b11": 3,
+      "exhaustive_all_16777215_joint_ab_masks_min_deg_zero_padding_free_k35": 3,
+      "bucket16_m1_rm_lower_bound_low8_bits": 5,
+      "bucket16_m2_verified_bit11_deg": 6,
+      "seconds": 11.633
+    },
+    "test5_positive_identities_and_repricing": {
+      "vectorized_cohort_identities": {
+        "total_cases": 102477,
+        "k_le_33": 90261,
+        "k_eq_34": 9353,
+        "k_eq_35": 2863,
+        "zero_den_u_precondition_hits": 90261,
+        "zero_den_v_precondition_hits": 90261,
+        "mismatches": 0,
+        "shared_cohort_pair_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+        "shared_weighted": 102400,
+        "shared_directed": 40,
+        "additional_lagrange_and_adv35": 37
+      },
+      "inplace_omega_triangular_edge_cases": 37,
+      "branchless_r2_cases_verified": 9096,
+      "R0": 1.1912604648115832,
+      "boundaries": {
+        "moment_standard_Q876": {
+          "Q": 876,
+          "budget_290B_T": 317236.432078,
+          "known_verified_T": 112357,
+          "remaining_T_for_64_exchanges": 204879.432078,
+          "equal_share_E35_E34_both_ways_exchanges_only": 12804.964505,
+          "equal_share_E35_E34_inverse_only": 6402.482252,
+          "existing_r35_r34_updates_one_way": 4608,
+          "slack_Q_above_840": 36
+        },
+        "moment_standard_Q889": {
+          "Q": 889,
+          "budget_290B_T": 308026.263129,
+          "known_verified_T": 112357,
+          "remaining_T_for_64_exchanges": 195669.263129,
+          "slack_Q_above_840": 49
+        },
+        "rational_RO_16bin_if_Q876": {
+          "Q_hypothetical": 876,
+          "budget_290B_T": 317236.432078,
+          "verified_core_T_RO_plus_pack16_phase16": 223101,
+          "remaining_before_conversion_and_34_positions": 94135.432078,
+          "poly_conversion_only_naive_T": 101430,
+          "margin_after_naive_poly_conversion_alone": -7294.567922
+        },
+        "rational_RO_16bin_with_coexisting_sigma_S_Q1260": {
+          "Q": 1260,
+          "budget_290B_T": 153338.135741,
+          "verified_core_T_alone": 223101,
+          "deficit_before_conversion_and_positions": -69762.864259
+        },
+        "retained_4_overwritten_moments_S66_69": {
+          "side_bits": 48,
+          "Q_peak_with_36_update_work": 924,
+          "budget_290B_T_at_Q924": 285132.897039,
+          "global_budget_loss_vs_Q876_T": 32103.535039,
+          "global_budget_loss_vs_Q889_T": 22893.36609
+        },
+        "retained_residual_locator_sigma_prime": {
+          "side_bits": 396,
+          "Q_min": 1236,
+          "budget_290B_T_at_Q1236": 159350.829159,
+          "remaining_after_112357_known_T": 46993.829159
+        },
+        "retained_all_34_positions_in_RO": {
+          "side_bits": 408,
+          "Q_min": 1248,
+          "budget_290B_T_at_Q1248": 156301.123016,
+          "deficit_vs_RO_core_223101": -66799.876984
+        },
+        "symmetric_pair_s_p_c0_c1": {
+          "side_bits": 0,
+          "extra_prefix_update_T_if_recurrence_one_way": 768,
+          "fixed_support_deg_s_and_p": 420,
+          "solves_S66_69_restoration": false,
+          "solves_70_moment_collision": false
+        }
+      },
+      "seconds": 141.335
+    },
+    "peak_RSS_bytes": 86286336,
+    "total_seconds": 158.863
+  },
+  "PROJECTED": {
+    "verdict": "NO-GO for a <290B direct joint E35+E34 inverse from [S'_0..S'_65, b, v, a, u] or from the full rational boundary Layout RO without a fundamentally different architecture that avoids both full 33-point Hankel/key-equation synthesis and canonical position cleanup.",
+    "submission_eligible": false
+  }
+}

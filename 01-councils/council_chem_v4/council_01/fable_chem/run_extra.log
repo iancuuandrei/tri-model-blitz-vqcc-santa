@@ -1,0 +1,23 @@
+=== stage smallb2 ===
+smallb2 {"split": 1, "shape": [11, 127, 37], "RC": 407, "padding_rows": 0, "e2_fixed_rows_exact_weights_mHa": 689.0257116700976, "A": 1473, "T_nl": 6439, "Q": 405, "budget_243p73": 3192, "budget_200": 2041, "score_if_chemistry_passed_at_3892_ccx": 270331582.95000005}
+[smallb2] saved smallb2.json peak_rss=258510848
+smallb2 {"split": 2, "shape": [22, 64, 19], "RC": 418, "padding_rows": 11, "e2_fixed_rows_exact_weights_mHa": 1344.210168704257, "A": 1484, "T_nl": 5138, "Q": 390, "budget_243p73": 4089, "budget_200": 2894, "score_if_chemistry_passed_at_3892_ccx": 236507489.4}
+[smallb2] saved smallb2.json peak_rss=258510848
+smallb2 {"split": 4, "shape": [44, 32, 10], "RC": 440, "padding_rows": 11, "e2_fixed_rows_exact_weights_mHa": 1876.7373500601473, "A": 1484, "T_nl": 4082, "Q": 629, "budget_243p73": 2087, "budget_200": 1346, "score_if_chemistry_passed_at_3892_ccx": 350272098.02000004}
+[smallb2] saved smallb2.json peak_rss=258510848
+smallb2 {"split": 8, "shape": [88, 16, 5], "RC": 440, "padding_rows": 11, "e2_fixed_rows_exact_weights_mHa": 3026.0349178442057, "A": 1484, "T_nl": 3737, "Q": 356, "budget_243p73": 5425, "budget_200": 4116, "score_if_chemistry_passed_at_3892_ccx": 192482268.67999998, "e2_after_reopt_mHa": 388.99658797017497, "fit_time_s": 75.32223463058472, "row_floor_after_reopt": {"rows": 1397, "gram_rank": 1397, "free_core_mHa": 125.37875194006362, "psd_core_mHa": 125.37881684478782}}
+[smallb2] saved smallb2.json peak_rss=446701568
+=== stage smallb2 finished in 86.8s, peak_rss=446701568 ===
+=== stage conv ===
+conv {"table": "dense37_control", "start_mHa": 14.739276832695777, "final_mHa": 14.125067850218464, "hist_per_60_evals_mHa": [14.253335750533358, 14.131055914848641], "time_s": 116.80438423156738, "row_floor": {"rows": 1397, "gram_rank": 1397, "free_core_mHa": 6.000935974210987, "psd_core_mHa": 6.006022433929474}, "zero_entry_fraction": 0.0}
+[conv] saved conv.json peak_rss=467177472
+conv {"table": "p1_32", "start_mHa": 80.85835682791254, "final_mHa": 68.03045280277823, "hist_per_60_evals_mHa": [69.36281205357079, 68.12957693234758], "time_s": 169.96396708488464, "row_floor": {"rows": 1397, "gram_rank": 1397, "free_core_mHa": 49.236008255391795, "psd_core_mHa": 49.236330560947266}, "zero_entry_fraction": 0.5789473684210527}
+[conv] saved conv.json peak_rss=471203840
+conv {"table": "p2_3of4", "start_mHa": 70.86759569736944, "final_mHa": 59.065499200298554, "hist_per_60_evals_mHa": [59.65168174586305], "time_s": 117.72993898391724, "row_floor": {"rows": 1397, "gram_rank": 1397, "free_core_mHa": 37.88754292036777, "psd_core_mHa": 37.88800001544682}, "zero_entry_fraction": 0.25}
+[conv] saved conv.json peak_rss=471203840
+=== stage conv finished in 451.1s, peak_rss=471203840 ===
+=== stage receipt ===
+GUARD peak_RSS_bytes 471203840 time_s 543.276
+receipt.json written; stages: ['blockfloor', 'conv', 'costs', 'dense', 'locality', 'official', 'p1', 'p2', 'p3', 'probe', 'shared', 'smallb', 'smallb2', 'tables'] peak 471203840
+=== stage receipt finished in 4.0s, peak_rss=471203840 ===
+FAILED STAGES: []

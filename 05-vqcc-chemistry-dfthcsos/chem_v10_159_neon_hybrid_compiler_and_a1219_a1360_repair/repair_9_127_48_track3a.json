@@ -1,0 +1,246 @@
+{
+  "status": "VERIFIED_IMPROVED_NO_PASS",
+  "method": "Exact Pure-CPU Joint (theta, W) v9_lock (schur_numpy stiffness + cubic-filtered sin^2 guide + preconditioned L-BFGS, beta=0.0) + exact discrete +-1/+-2 & paired coordinate descent + exact PSD + coupled W/H2_I refit + polish_one",
+  "source_mode": "export_7bit",
+  "config": {
+    "warm_steps": 25,
+    "stages": 48,
+    "steps": 18,
+    "beta": 0.0,
+    "n_unlock": 6000
+  },
+  "selected_stage": "lns6k_export_noret",
+  "input": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_146_rtx5050_r9_r8_lowA_sub243m\\exports\\9_127_48_base.npz",
+  "input_sha256": "6404385f12c122eec8c4d04eb94db1368ea731e67c152e290fa2c343921577f1",
+  "initial_metrics": {
+    "e1_mHa": 19.74814522159762,
+    "e2_mHa": 20.251204776594747,
+    "Lambda": 284.7136606716515,
+    "E_gap": 3.9149119999995037,
+    "lambda_eff": 47.05243157889643,
+    "chemistry_pass": false
+  },
+  "best_packed_metrics": {
+    "e1_mHa": 19.054578934015545,
+    "e2_mHa": 20.19900237313036,
+    "Lambda": 286.1547566625487,
+    "E_gap": 4.0622136392507855,
+    "lambda_eff": 48.04520716212258,
+    "chemistry_pass": false
+  },
+  "raw_fcidump_replay": {
+    "status": "VERIFIED_RAW_FCIDUMP",
+    "fcidump_sha256": "e5a48af746fd075026dec9e8f5df2d363802a121e8c53af9a0b984bde695e1bd",
+    "file_sha256": "926b57f1f48f841f88be6db601239fd765f96ad2b8affc0ef08abd4a29f54a69",
+    "max_U_diff": 0.0,
+    "chemistry_pass": false,
+    "e1_mHa": 19.05457893401591,
+    "e2_mHa": 20.199002373130245,
+    "metrics": {
+      "error_1": 0.019054578934015912,
+      "error_2": 0.020199002373130246,
+      "Lambda": 286.1547566625487,
+      "E_SOS": -22144.33556363925,
+      "E_gap": 4.06221363925215,
+      "lambda_eff": 48.04520716213059,
+      "gap_in_domain": true
+    },
+    "peak_rss_mb": 220.004
+  },
+  "repaired_npz": "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_v10_159_neon_hybrid_compiler_and_a1219_a1360_repair\\repair_9_127_48\\repaired_9_127_48_lns6k_export.npz",
+  "car5_zero_carrier_verified": true,
+  "diff_angles_vs_146": 640,
+  "delta_e2_mHa": -0.052202,
+  "delta_e1_mHa": -0.693566,
+  "all_coupled_candidates": [
+    {
+      "stage": "start",
+      "e1_mHa": 19.74814522159762,
+      "e2_mHa": 20.251204776594747,
+      "Lambda": 284.7136606716515,
+      "E_gap": 3.9149119999995037,
+      "lambda_eff": 47.05243157889643,
+      "chemistry_pass": false
+    },
+    {
+      "stage": "lns6k_export_noret",
+      "e1_mHa": 19.054578934015545,
+      "e2_mHa": 20.19900237313036,
+      "Lambda": 286.1547566625487,
+      "E_gap": 4.0622136392507855,
+      "lambda_eff": 48.04520716212258,
+      "chemistry_pass": false
+    },
+    {
+      "stage": "lns6k_export_coup0",
+      "e1_mHa": 19.189208880242834,
+      "e2_mHa": 20.252238871119467,
+      "Lambda": 285.5142322544723,
+      "E_gap": 3.9149119999999584,
+      "lambda_eff": 47.118994599629076,
+      "chemistry_pass": false
+    },
+    {
+      "stage": "lns6k_export_coup1",
+      "e1_mHa": 19.227222488210906,
+      "e2_mHa": 20.2561995069183,
+      "Lambda": 284.580999123447,
+      "E_gap": 3.9149119999999584,
+      "lambda_eff": 47.04139242106867,
+      "chemistry_pass": false
+    },
+    {
+      "stage": "lns6k_export_coup2",
+      "e1_mHa": 19.223336410609843,
+      "e2_mHa": 20.263028841721166,
+      "Lambda": 284.30904976491587,
+      "E_gap": 3.914912000000072,
+      "lambda_eff": 47.01875461237599,
+      "chemistry_pass": false
+    }
+  ],
+  "history": [
+    {
+      "stage": "start",
+      "elapsed_s": 0.0,
+      "e1_mHa": 19.74814522159762,
+      "e2_mHa": 20.251204776594747,
+      "Lambda": 284.7136606716515,
+      "E_gap": 3.9149119999995037,
+      "lambda_eff": 47.05243157889643,
+      "chemistry_pass": false
+    },
+    {
+      "stage": "lock_1",
+      "locked": 15,
+      "e2_mHa": 19.86901,
+      "elapsed_s": 47.0
+    },
+    {
+      "stage": "lock_10",
+      "locked": 47,
+      "e2_mHa": 19.84002,
+      "elapsed_s": 217.0
+    },
+    {
+      "stage": "lock_12",
+      "locked": 61,
+      "e2_mHa": 19.83816,
+      "elapsed_s": 254.3
+    },
+    {
+      "stage": "lock_20",
+      "locked": 169,
+      "e2_mHa": 19.8697,
+      "elapsed_s": 359.7
+    },
+    {
+      "stage": "lock_24",
+      "locked": 281,
+      "e2_mHa": 19.90285,
+      "elapsed_s": 444.8
+    },
+    {
+      "stage": "lock_30",
+      "locked": 605,
+      "e2_mHa": 19.96664,
+      "elapsed_s": 569.3
+    },
+    {
+      "stage": "lock_36",
+      "locked": 1300,
+      "e2_mHa": 20.06491,
+      "elapsed_s": 673.3
+    },
+    {
+      "stage": "lock_40",
+      "locked": 2164,
+      "e2_mHa": 20.15717,
+      "elapsed_s": 731.3
+    },
+    {
+      "stage": "lock_47",
+      "locked": 5282,
+      "e2_mHa": 20.19173,
+      "elapsed_s": 834.9
+    },
+    {
+      "stage": "lock_48",
+      "locked": 6000,
+      "e2_mHa": 20.20094,
+      "elapsed_s": 870.5
+    },
+    {
+      "stage": "disc_0",
+      "acc": 241,
+      "gain_mHa2": 0.0441,
+      "e2_mHa": 20.19972,
+      "elapsed_s": 943.8
+    },
+    {
+      "stage": "disc_1",
+      "acc": 136,
+      "gain_mHa2": 0.0087,
+      "e2_mHa": 20.1995,
+      "elapsed_s": 984.4
+    },
+    {
+      "stage": "disc_2",
+      "acc": 81,
+      "gain_mHa2": 0.0034,
+      "e2_mHa": 20.19942,
+      "elapsed_s": 1013.6
+    },
+    {
+      "stage": "disc_3",
+      "acc": 44,
+      "gain_mHa2": 0.0018,
+      "e2_mHa": 20.19937,
+      "elapsed_s": 1030.3
+    },
+    {
+      "stage": "disc_4",
+      "acc": 37,
+      "gain_mHa2": 0.0011,
+      "e2_mHa": 20.19934,
+      "elapsed_s": 1048.7
+    },
+    {
+      "stage": "disc_5",
+      "acc": 26,
+      "gain_mHa2": 0.0012,
+      "e2_mHa": 20.19931,
+      "elapsed_s": 1061.6
+    },
+    {
+      "stage": "disc_6",
+      "acc": 16,
+      "gain_mHa2": 0.0006,
+      "e2_mHa": 20.1993,
+      "elapsed_s": 1075.1
+    },
+    {
+      "stage": "disc_7",
+      "acc": 6,
+      "gain_mHa2": 0.0001,
+      "e2_mHa": 20.1993,
+      "elapsed_s": 1082.4
+    },
+    {
+      "stage": "disc_8",
+      "acc": 5,
+      "gain_mHa2": 0.0001,
+      "e2_mHa": 20.19929,
+      "elapsed_s": 1091.1
+    },
+    {
+      "stage": "disc_9",
+      "acc": 8,
+      "gain_mHa2": 0.0001,
+      "e2_mHa": 20.19929,
+      "elapsed_s": 1096.9
+    }
+  ],
+  "elapsed_s": 1224.01,
+  "peak_rss_mb": 220.0
+}

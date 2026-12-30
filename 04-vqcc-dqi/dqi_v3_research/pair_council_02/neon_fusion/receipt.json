@@ -1,0 +1,288 @@
+{
+  "VERIFIED": {
+    "scope": "Galois-tensor Frobenius-burst residual update (r=2..35 fwd+rev) + E_1 (r=1 fwd+rev), 1-sweep Newton-basis deflation & obstructions. E_2..E_35 remain an unimplemented classical-oracle test boundary.",
+    "suite_a_primitives": {
+      "primitives": {
+        "d=12": {
+          "subfield": "GF(2^12)",
+          "outputs": 1,
+          "CCX": 42,
+          "CX_full_fanout": 1332,
+          "extra_Q": 0,
+          "cosets_basis_verified": 1728,
+          "dirty_lanes_verified": 4096
+        },
+        "d=6": {
+          "subfield": "GF(2^6)",
+          "outputs": 2,
+          "CCX": 60,
+          "CX_full_fanout": 2232,
+          "extra_Q": 0,
+          "cosets_basis_verified": 864,
+          "dirty_lanes_verified": 4096
+        },
+        "d=4": {
+          "subfield": "GF(2^4)",
+          "outputs": 3,
+          "CCX": 81,
+          "CX_full_fanout": 3990,
+          "extra_Q": 0,
+          "cosets_basis_verified": 576,
+          "dirty_lanes_verified": 4096
+        },
+        "d=3": {
+          "subfield": "GF(2^3)",
+          "outputs": 4,
+          "CCX": 96,
+          "CX_full_fanout": 5440,
+          "extra_Q": 0,
+          "cosets_basis_verified": 432,
+          "dirty_lanes_verified": 4096
+        },
+        "d=2": {
+          "subfield": "GF(2^2)",
+          "outputs": 6,
+          "CCX": 108,
+          "CX_full_fanout": 6824,
+          "extra_Q": 0,
+          "cosets_basis_verified": 288,
+          "dirty_lanes_verified": 4096
+        },
+        "d=1": {
+          "subfield": "GF(2^1)",
+          "outputs": 12,
+          "CCX": 144,
+          "CX_full_fanout": 15584,
+          "extra_Q": 0,
+          "cosets_basis_verified": 144,
+          "dirty_lanes_verified": 4096
+        }
+      },
+      "hmr_uncompute": {
+        "distinct_mul": {
+          "CCX": 0,
+          "HMR": 12,
+          "CZ_IF_HMR": 262,
+          "CX": 5526,
+          "extra_Q_parity": 0,
+          "lanes_verified": 4096
+        },
+        "self_mul_u3": {
+          "CCX": 0,
+          "HMR": 12,
+          "CZ_IF_HMR": 262,
+          "CX": 6168,
+          "extra_Q_parity": 1,
+          "lanes_verified": 4096
+        }
+      }
+    },
+    "suite_b_directed_47": {
+      "zero_minor_family": {
+        "k=1": {
+          "nonzero_leading_minors": [
+            1
+          ],
+          "S_prefix_zeros": 0,
+          "S_k_minus_1": 1
+        },
+        "k=2": {
+          "nonzero_leading_minors": [
+            2
+          ],
+          "S_prefix_zeros": 1,
+          "S_k_minus_1": 1
+        },
+        "k=3": {
+          "nonzero_leading_minors": [
+            3
+          ],
+          "S_prefix_zeros": 2,
+          "S_k_minus_1": 1
+        },
+        "k=5": {
+          "nonzero_leading_minors": [
+            5
+          ],
+          "S_prefix_zeros": 4,
+          "S_k_minus_1": 1
+        },
+        "k=10": {
+          "nonzero_leading_minors": [
+            10
+          ],
+          "S_prefix_zeros": 9,
+          "S_k_minus_1": 1
+        },
+        "k=17": {
+          "nonzero_leading_minors": [
+            17
+          ],
+          "S_prefix_zeros": 16,
+          "S_k_minus_1": 1
+        },
+        "k=35": {
+          "nonzero_leading_minors": [
+            35
+          ],
+          "S_prefix_zeros": 34,
+          "S_k_minus_1": 1
+        }
+      },
+      "S3_update_only": {
+        "fwd_res_ccx": 41637,
+        "rev_res_ccx": 41637,
+        "peak_Q": 876,
+        "ops": {
+          "CX": 6983156,
+          "CCX": 83274,
+          "HMR": 7680,
+          "CZ_IF_HMR": 167680
+        },
+        "hmr_words_checked": 640
+      },
+      "S3_with_E1": {
+        "fwd_res_ccx": 41637,
+        "rev_res_ccx": 41637,
+        "peak_Q": 877,
+        "ops": {
+          "CX": 7118482,
+          "CCX": 84030,
+          "HMR": 7896,
+          "CZ_IF_HMR": 172396
+        },
+        "hmr_words_checked": 658
+      },
+      "S4_update_only": {
+        "fwd_res_ccx": 39783,
+        "rev_res_ccx": 39783,
+        "peak_Q": 888,
+        "ops": {
+          "CX": 7564880,
+          "CCX": 79566,
+          "HMR": 8664,
+          "CZ_IF_HMR": 189164
+        },
+        "hmr_words_checked": 722
+      },
+      "S4_with_E1": {
+        "fwd_res_ccx": 39783,
+        "rev_res_ccx": 39783,
+        "peak_Q": 888,
+        "ops": {
+          "CX": 7700206,
+          "CCX": 80322,
+          "HMR": 8880,
+          "CZ_IF_HMR": 193880
+        },
+        "hmr_words_checked": 740
+      }
+    },
+    "suite_b_weighted_102400_S3": {
+      "samples": 102400,
+      "expected_k": 31.046737331746634,
+      "observed_k": 31.050927734375,
+      "k_min_observed": 18,
+      "k_max_observed": 35,
+      "errors": 0,
+      "unpaid_HMR": 0,
+      "hmr_coefficients_checked": 808550400,
+      "ledger": {
+        "fwd_res_ccx": 41637,
+        "rev_res_ccx": 41637,
+        "peak_Q": 877,
+        "ops": {
+          "CX": 7118482,
+          "CCX": 84030,
+          "HMR": 7896,
+          "CZ_IF_HMR": 172396
+        },
+        "hmr_words_checked": 658
+      },
+      "classical_bits_for_hmr": 1
+    },
+    "suite_b_weighted_12800_S4": {
+      "fwd_res_ccx": 39783,
+      "rev_res_ccx": 39783,
+      "peak_Q": 888,
+      "ops": {
+        "CX": 7700206,
+        "CCX": 80322,
+        "HMR": 8880,
+        "CZ_IF_HMR": 193880
+      },
+      "hmr_words_checked": 740
+    },
+    "suite_c_newton_and_obstructions": {
+      "newton_1sweep_cases_verified": 1047,
+      "newton_1sweep_mul12_per_dir": 1190,
+      "newton_1sweep_T_roundtrip": 99960,
+      "newton_1sweep_Q": 840,
+      "fraction_free_sweep_verified": true,
+      "fraction_free_in_place_divisions_required": 595,
+      "bjorck_pereyra_stage2_verified": true,
+      "bjorck_pereyra_stage2_divisions_k35": 595,
+      "newton_backsub_verified": true,
+      "newton_backsub_mul12_floor_per_dir": 1428,
+      "newton_combined_T_floor_roundtrip": 219912,
+      "separability_counterexample_k2": {
+        "z1": 3,
+        "z0=1_req": 2089,
+        "z0=2_req": 0,
+        "contradiction": true
+      },
+      "two_point_table_classical_bits": 100589580,
+      "vqcc_index_limit": 699050,
+      "group_coupling": {
+        "B=2": {
+          "frozen_moments": 2,
+          "remaining_nodes": 33,
+          "coupling_rank_GF4096": 2
+        },
+        "B=4": {
+          "frozen_moments": 4,
+          "remaining_nodes": 31,
+          "coupling_rank_GF4096": 4
+        },
+        "B=7": {
+          "frozen_moments": 7,
+          "remaining_nodes": 28,
+          "coupling_rank_GF4096": 7
+        }
+      }
+    },
+    "peak_RSS_bytes": 63623168,
+    "seconds": 568.058
+  },
+  "PROJECTED": {
+    "budgets_for_sub_290B": {
+      "R0": 1.1912604648115832,
+      "chair_baseline_Q877": {
+        "residual_RT": 194208,
+        "verified_subtotal_T": 220377,
+        "missing_68_exchanges_budget_T": 96136.38631409203,
+        "per_missing_op_avg_T": 1413.7703869719417
+      },
+      "neon_fusion_S3_Q877": {
+        "residual_update_peak_Q": 876,
+        "combined_modules_peak_Q": 877,
+        "residual_RT": 83274,
+        "saving_vs_chair_T": 110934,
+        "verified_subtotal_T": 109443,
+        "missing_68_exchanges_budget_T": 207070.38631409203,
+        "per_missing_op_avg_T": 3045.1527399131182
+      },
+      "neon_fusion_S4_Q889": {
+        "residual_update_peak_Q": 888,
+        "combined_modules_peak_Q": 889,
+        "residual_RT": 79566,
+        "saving_vs_chair_T": 114642,
+        "verified_subtotal_T": 105735,
+        "missing_68_exchanges_budget_T": 202291.263128996,
+        "per_missing_op_avg_T": 2974.8715166028824
+      }
+    },
+    "missing_first_operation": "Coherent reversible two-word pair exchange E_r (r=2..35) and inverse E_r^-1 at Q<=877",
+    "achieved_full_circuit": false
+  }
+}

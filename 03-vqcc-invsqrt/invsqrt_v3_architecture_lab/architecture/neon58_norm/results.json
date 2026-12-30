@@ -1,0 +1,122 @@
+{
+  "lane": "neon58_norm",
+  "scope": "NORM and transport to FOLD_K (VQCC InvSqrt, Q=36)",
+  "status": "complete_with_verified_36q_u5_kmb_and_negative_evidence",
+  "beat_control": false,
+  "control": {
+    "name": "chair/fusion36",
+    "path": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/chair/fusion36",
+    "Q": 36,
+    "expected_toffolis": 1422.0,
+    "rotation_equivalents": 238.634442596504,
+    "direct_t": 1,
+    "direct_t_equivalents": 0.25,
+    "expected_score": 59791.83993347414,
+    "kmb_sha256": "117e7a3cf778656e5daae008d2d74ba8dad7240b1767e4f47cc52e5254efbbf2",
+    "norm_fwd": 52.0,
+    "norm_rev": 42.75,
+    "norm_total": 94.75,
+    "fold_k_fwd": 0.0,
+    "fold_k_rev": 9.0,
+    "fold_k_total": 9.0,
+    "front_half_plus_direct_t": 513.5
+  },
+  "candidate_u5_f02": {
+    "name": "neon58_norm 1-product U5 Reverse NORM (F_0_2)",
+    "description": "Replaces 3-product U7 reverse scale basis (3.00 T, 7 aux wires, 4 postponed switches) with 1-product U5=[f0,f1,f2,f3,f1&f2] (1.00 T, 2 aux wires A0/A1, 0 postponed switches, 6-CNOT linear transform, exact 11-term Clifford erasure of q_odd=P3^P5^P7^P9).",
+    "Q": 36,
+    "norm_peak_qubits": 35,
+    "reverse_norm_internal_peak_qubits": 29,
+    "expected_toffolis": 1422.25,
+    "delta_toffolis_vs_fusion36": 0.25,
+    "delta_toffolis_vs_key13": -1.75,
+    "rotation_equivalents": 238.634442596504,
+    "direct_t": 1,
+    "direct_t_equivalents": 0.25,
+    "expected_score": 59800.83993347414,
+    "delta_score_vs_fusion36": 9.0,
+    "delta_score_vs_key13": -68.29506652586,
+    "norm_fwd": 52.0,
+    "norm_rev": 43.0,
+    "norm_total": 95.0,
+    "norm_rev_breakdown": {
+      "small_n_undo": 3.0,
+      "u5_scale_build": 1.0,
+      "fold_e_phase": 0.0,
+      "reverse_shift_f02_2x17": 34.0,
+      "hmr_q_odd_11_clifford": 0.0,
+      "hmr_A0_6_cz": 0.0,
+      "hmr_A1_5_cz": 0.0,
+      "hmr_P8_c4z": 1.5,
+      "hmr_P6_c4z": 1.5,
+      "hmr_P4_c4z": 1.5,
+      "hmr_P2_ccz": 0.5
+    },
+    "fold_k_fwd": 0.0,
+    "fold_k_rev": 9.0,
+    "operations": 21850,
+    "kmb_bytes": 198915,
+    "kmx_sha256": "49bacb9089e6e1b6bfc875e69e8d94e9aea17e5ce390bf1c4e3f7858d513318f",
+    "kmb_sha256": "32177e70f2528eb5cfde1d243a285621a4a86cd8bbd1070d377802a3463e8d96",
+    "artifacts": {
+      "kmb": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_norm/fusion36/output_u5/invsqrt.kmb",
+      "kmx": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_norm/fusion36/output_u5/invsqrt.kmx",
+      "stages_json": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_norm/fusion36/output_u5/stages.json",
+      "dropin_norm_root": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_norm/dropin_norm_root_u5.py",
+      "patch": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_norm/u5_reverse_norm.patch",
+      "test_suite": "C:/Users/Andrei/.t3/scratch/2026-12-28-aveam-noi-o-implementare-de-e2da9e8f/architecture/neon58_norm/test_u5_norm.py"
+    },
+    "verification": {
+      "symbolic_shift_and_hmr_all_k0_9": "PASS",
+      "build_sample_25000": "PASS (0 qubit errs, 0 scratch errs, 0 phase mismatches)",
+      "multi_regime_sim_11061_zero_one_rand": "PASS (0 qubit errs, 0 scratch errs, 0 phase mismatches across zero, one, seed=101, seed=202)",
+      "audit_cost_kmx_probability": "PASS (expected=1422.25, static=1555, measurements=1218, direct_t=1)",
+      "verify_logic_py": "PASS",
+      "edges_py": "PASS",
+      "proof_rewrites_3133452_rows": "PASS (6 verified affine equalities)",
+      "branches_proof_batch_8_scenarios": "PASS (N=8639, 8 overflow scenarios, 1168 active measurements, 0 residual signs, 43 conditional intervals, 118 assignments, input_restored=True, scratch_clean=True)",
+      "official_vqk_full_domain": "NOT_RUN (deferred to caller per instructions; no WSL/submissions)"
+    }
+  },
+  "public_83_625_attribution_audit": {
+    "public_ref_sha256": "2f3501ecf914d515b5139d9d0c55754ffa69bb3739bfe6f9d60229119a89dcf2",
+    "raw_norm_gap_toffolis": 11.125,
+    "fusion36_norm": 94.75,
+    "public_2f35_norm": 83.625,
+    "is_directly_comparable": false,
+    "adjustments": {
+      "small_n_placement_in_fusion36_norm": -6.0,
+      "c_rare_transport_fusion36_advantage_in_div1_foldk_fwd": -1.0,
+      "direct_t_penalty_in_2f35_5_5_vs_1_0": 1.125
+    },
+    "comparable_front_half_plus_direct_t": {
+      "fusion36": 513.5,
+      "public_2f35": 504.5,
+      "true_comparable_gap_toffolis": 9.0,
+      "true_comparable_gap_points": 324.0
+    },
+    "decomposed_pure_norm_gap_after_small_n": {
+      "forward_gap_toffolis": 2.0,
+      "forward_note": "fusion36 fwd without SMALL_N(4.0 T) = 48.0 T vs 2f35 46.0 T; by MC(P[9])>=16 theorem, 2f35 shift uses <=30 T vs 32 T (or fuses 2 shift CSWAPs with thermometer).",
+      "reverse_gap_toffolis": 2.125,
+      "reverse_note": "fusion36 rev without SMALL_N(3.0 T) = 39.75 T vs 2f35 37.625 T."
+    }
+  },
+  "original_math_and_negative_evidence": {
+    "proved_theorems": [
+      "Thermometer multiplicative complexity lower bound: MC(P[9]) >= 16 (17-way AND of z_1 and ~x_19..~x_4 on 1..3133452); fusion36 j=2..9 thermometer (16 T) is information-theoretically optimal.",
+      "1-product U5=[f0,f1,f2,f3,f1&f2] zero-supported reverse shift theorem (L=11, K=9, 17 swaps): via reversed mod-2 pairing rev_all and k=8,9 don't-care alignment, all 17 controls lie in 5D U5 (saving 2.00 T vs U7) while preserving 0 T fold_e_phase.",
+      "Exact 2-aux-wire Clifford erasure of q_odd=P3^P5^P7^P9 on F_0_2: A0=sw_e[3]^sw_e[6] and A1=sw_o[3,6,7,9,11,16] encode all four even-class leading pairs simultaneously, giving an exact 11-term Clifford identity for q_odd.",
+      "Non-butterfly zero-supported shift S(8,7) <= 11 (beating butterfly 12 by 1 CSWAP, SAT-verified via CaDiCaL in 2.25s using top-wire peeling (0,7) on k>=1 and mixed distance-3 stages); exact optima S(4,3)=4, S(5,4)=5, S(6,4)=7, S(6,5)=7.",
+      "Exact linear top-bit identity X[20] == 1 ^ P[1] ^ Lodd on all 3,133,452 inputs (from X[21] & X[20] == 0)."
+    ],
+    "falsified_or_blocked_paths": [
+      "Carrying x<=15 past FOLD_K in fusion36: Forward FOLD_K is already 0.00 T via c.rare=[4<=x<=15]; carrying a flag across DIV2/HO/MAIN costs >=9-11.25 T in MAIN (per Q37 diagnostic) or forces Q=37 (+1246 pts).",
+      "Moving x=1,2,3 as x<<18 through ROOT/CENTRE/DIV1 without SMALL_N: produces wrapped q_gate=(191,165,145) and wrong D_raw=(-131072,2534,92078), requiring ~6 T of downstream patching (breaks even with SMALL_N).",
+      "SMALL_N re-selection to eliminate t1/t1_u/t2_u: exhaustive scan of all 1,572,864 odd normalized ints at k_route=8 found only 2 valid n1, 1 valid n2, 1 valid n3 at slack>=margin (0 saving pairs).",
+      "Reverse FOLD_K affine PRE_NINE or rank-1 PRE_EIGHT: exhaustive search over all 2^15 (X26) and 2^16 (X27) and top 2^17 (X28) pure-product splits reached min k7_on_fi0=18 (1 above 17, 0 affine PRE_NINE hits); min affine Hamming distance for PRE_EIGHT on 116-row subset is 35 (blocks rank-1).",
+      "Reverse NORM cascade search across D=3 and D=4 U5, U6_3/5/7, U7_std, U7_P9 mod-2 split routes: U5 F_0_2 achieves 6.00 T (1.00 build + 5.00 HMR) vs fusion36 U7 5.75 T (3.00 build + 2.75 HMR); no 17-swap mod-2 split route in our search space simultaneously lowered build+HMR below 5.75 T.",
+      "L=10/11 forward non-butterfly shift < 15/17: LNS windows [1:3],[2:4] proved UNSAT at D=3; top-wire peeling found S(9,8)<=13 in 2.04s but timed out at 80k conflicts for S(10,9)<=14 and S(11,9)<=16."
+    ]
+  }
+}

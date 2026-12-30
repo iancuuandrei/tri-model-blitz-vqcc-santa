@@ -1,0 +1,142 @@
+{
+  "track": "gemini_trace",
+  "input": "Tree node (N, D) of degree r <= 35 over GF(2^12) (0x1053) with D = X^m * prod(X + x), X^m | N, all real roots x in affine coset c + V_d (d = 12 - h, c = id << d), public depth h in 0..11, quantum prefix id (h bits). At root h=0: 840 bits; at frontier h>=1: 851 bits.",
+  "output": "For Identity I: exact B = N * Tr(alpha_{d-1} X) mod D (degree < r). For Identity II: exact Cartier-Niederreiter fixed point Q = D_L * D_R' (degree < r, X^m | Q, gcd(D, Q) = D_L) without touching N, plus Identity III deferred-N in-place leaf map (N, x_1..x_35) <-> (g_1..g_35, x_1..x_35).",
+  "identity": "I: Tr(alpha_{d-1} x) = kappa_d(c) + L_low(x) + (L_hi(x))^(2^s) on c + V_d with s = max(0, 6-h), deg(L_low), deg(L_hi) <= 32, kappa_d(c) GF(2)-linear (0 T), kappa_d(0)=0. II: C_1(M) = M_0 D_1 + M_1 D_0 (D = D_0^2 + X D_1^2, 0 modular reductions, 2r mul12 via r-point Clifford eval) satisfies X^m | C_1(M), C_1^12 = id on {X^m | M}, and Cartier-Horner from Z_0 = X D' + (r mod 2) D produces Q = D_L D_R' (Q'D + QD' = Q^2, C_1(Q) = Q) in (2d-3)r mul12 (0 mul12 at h=11), with 1-step local inverse C_1^-1 via half-size Sylvester-Bezout on (P_0, P_1) and O(r)-mul12 mask uncomputation Q ^= D_L D_R'. III: Deferred-N 100% in-place Newton + partial-fraction triangle with zero-safe denominator delta_safe = (x_{k+1} ^ x_{j+1}) ^ [x_{k+1}=0] != 0.",
+  "needs": [
+    "Reversible variable-degree GCD (D, Q) -> (D_L, D_R) without classical branching on quantum degrees",
+    "Width-compressed uncomputation of Cartier intermediates W_j (either reversible half-size EEA on (P_0, P_1) with quantum m = ord_X(D), or sub-polynomial splitting avoiding a 420-bit dense polynomial at h=0)",
+    "Reversible routing and encoding/decoding of the 851-bit canonical prefix-tree header",
+    "Gate-level H and H^-1 under the 290B Q^2 T budget"
+  ],
+  "provides": [
+    "Exact affine trace collapse and half-trace doubling (6 squarings at h=0 matching the degree-doubling lower bound ceil(log2(2048/34))=6; 21 vs 132 squarings over 12 levels; 0 squarings and no T register at h >= 6)",
+    "Zero-tolerant reduction-free Cartier-Horner construction of Q = D_L D_R' cutting root mask mul12 by 21.1x (735 vs 15,505) and 12-level worst-case path by 43.9x (4,235 vs 186,060), linear in sum(r_i)=35 independent of root clustering, plus 1-step Sylvester-Bezout local inverse C_1^-1 and r-mul12 post-split uncomputation Q ^= D_L D_R'",
+    "Half-Trace Cartier variant cutting sequential Cartier depth from 11 to s = max(0, 6-h) with involution C_1^6 at h=0",
+    "Deferred-N D-only tree interface (same 851-bit frontier) + verified 100% in-place Newton/partial-fraction leaf conversion safe for all zero paddings 0 <= m <= 35",
+    "Additive folding tower F_{k+1} = A_k^2 + eta_k A_k B_k + Z B_k^2 (385 mul12 for exact root degrees r_L, r_R) + rational-reconstruction pullback",
+    "Explicit Type I ONB construction in 0x1053 (zeta_13=0xa85, delta=0xa07, C_N=23) and proof of basis-invariance of s = max(0, 6-h)",
+    "Seven falsification witnesses W1-W7 covering naive gcd(D,T), squaring non-injectivity at m>=2, Sylvester singularity off physical subspace, nonzero kappa(0) at odd m, egcd(D,Q) Bezout mismatch, folding non-injectivity, and normal-basis Frobenius non-transferability"
+  ],
+  "evidence": {
+    "VERIFIED": {
+      "script": "check.py",
+      "receipt": "receipt.json",
+      "command": "python -I -B ..\\guard.py check.py",
+      "common_shots_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+      "peak_RSS_bytes": 70561792,
+      "time_s": 26.979,
+      "exhaustive_field_checks": 196608,
+      "cohort_cases": 654,
+      "directed_cases": 154,
+      "weighted_cases": 500,
+      "nodes_split_via_cartier": 131466,
+      "niederreiter_fixed_points_checked": 31153,
+      "r_point_eval_checked": 3192,
+      "sylvester_bezout_inverses_checked": 12616,
+      "deferred_N_inplace_roundtrips": 654,
+      "folding_towers_checked": 204,
+      "full_11step_pullbacks_checked": 75,
+      "witnesses_verified": ["W1", "W2", "W3", "W4", "W5", "W6", "W7"],
+      "errors": 0
+    },
+    "PROJECTED": {
+      "scope": "Word-level mul12 arithmetic model only (42 T/mul12), excluding uncomputation, reversible GCD, routing, header coding, H/H^-1, and HMR",
+      "root_h0_mul12_naive_vs_halftraceB_vs_cartierHornerQ": [15505, 9415, 735],
+      "worst_case_12lvl_mul12_naive_vs_halftraceB_vs_cartierHornerQ": [186060, 41615, 4235],
+      "empirical_mean_12lvl_mul12_naive_vs_halftraceB_vs_cartierHornerQ": [48237.66, 27520.79, 3546.58],
+      "cartier_horner_Q_12lvl_max_T_one_way_mask_only": 177870,
+      "quantum_coset_kappa_Dprime_overhead_T_upper": 6264,
+      "vqcc_290B_T_budget_Q876": 317236.432078,
+      "vqcc_290B_T_budget_Q1271": 150695.459817,
+      "vqcc_290B_T_budget_Q1691": 85134.198934,
+      "vqcc_290B_T_budget_Q2111": 54627.937328
+    },
+    "CERTIFIED": {
+      "archive": "#76",
+      "Q": 889,
+      "score_B": 306.231705418,
+      "errors": 0,
+      "official_shots": 307200,
+      "not_rerun": true
+    }
+  },
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "assumptions": [
+    "GF(2^12) polynomial basis with modulus 0x1053; numeric GROUP16 ordering preserved by V_d = span{1, theta, ..., theta^(d-1)}",
+    "All zero padding X^m follows the left child (c = 0) at every split, ensuring kappa_d(0) = 0 and gcd(D_L, D_R) = 1",
+    "Clifford operations (field squaring, square root, public-constant multiplication, fixed-point evaluation/interpolation, Taylor decomposition in Y^2 + eta_k Y) cost 0 T",
+    "Projected mul12-to-T conversions use 42 T/mul12 reference only and do not price reversible GCD, intermediate uncomputation, variable-degree routing, header coding, or H/H^-1",
+    "Materializing any dense 420-bit polynomial (T, B, or Q) at h=0 exceeds Q=876 (leaving only 36 clean qubits at h=0 and 25 at h>=1) and shrinks the 290B budget quadratically in Q"
+  ],
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "receipt.json"
+  ],
+  "sources": [
+    {
+      "title": "On a special class of polynomials (O. Ore, Trans. AMS 35(3):559-584, 1933)",
+      "url": "https://doi.org/10.1090/S0002-9947-1933-1501703-0",
+      "result_used": "Linearized polynomials, subspace-vanishing polynomials, Moore determinant invertibility",
+      "checked": "Verified subspace polynomials s_0..s_11 and positive/inverted Moore systems exhaustively on all 4,096 elements of GF(2^12) across 12 depths"
+    },
+    {
+      "title": "Une nouvelle operation sur les formes differentielles (P. Cartier, C. R. Acad. Sci. Paris 244:426-428, 1957); Questions de rationalite des diviseurs en geometrie algebrique (P. Cartier, Bull. SMF 86:177-251, 1958)",
+      "url": "https://doi.org/10.24033/bsmf.1503",
+      "result_used": "Cartier operator in characteristic 2 acting on rational differentials and fixing logarithmic derivatives",
+      "checked": "Derived and verified C_1(M) = M_0 D_1 + M_1 D_0, exact zero-padding invariance X^m | C_1(M), C_1^12 = id on physical subspace, and Sylvester-Bezout inverse C_1^-1 on 131,466 tree nodes"
+    },
+    {
+      "title": "Factoring polynomials over large finite fields (E. R. Berlekamp, Math. Comp. 24(111):713-735, 1970)",
+      "url": "https://doi.org/10.1090/S0025-5718-1970-0276200-X",
+      "result_used": "Characteristic-2 trace polynomial splitting Tr(alpha X) mod D",
+      "checked": "Verified exact equivalence with affine collapse T_{d,c} on c + V_d and constructed Witness W1 showing naive gcd(D, T) fails at m >= 2"
+    },
+    {
+      "title": "Optimal normal bases in GF(p^n) (R. C. Mullin, I. M. Onyszchuk, S. A. Vanstone, R. M. Wilson, Discrete Appl. Math. 22(2):149-161, 1988)",
+      "url": "https://doi.org/10.1016/0166-218X(88)90090-X",
+      "result_used": "Type I ONB existence criterion (n+1 prime, 2 primitive root mod n+1) and multiplication complexity C_N = 2n - 1",
+      "checked": "Constructed explicit Type I ONB in 0x1053 (zeta_13=0xa85, dual delta=0xa07, C_N=23) and Witness W7 disproving Frobenius transfer of T_j mod D"
+    },
+    {
+      "title": "On arithmetical algorithms over finite fields (D. G. Cantor, J. Combin. Theory Ser. A 50(2):285-300, 1989)",
+      "url": "https://doi.org/10.1016/0097-3165(89)90020-4",
+      "result_used": "Subspace-polynomial recurrence s_{k+1} = s_k^2 + eta_k s_k and additive transforms",
+      "checked": "Verified 11-step folding tower F_{k+1} = A_k^2 + eta_k A_k B_k + Z B_k^2 on 204 cases, 75 full pullbacks, and Witness W6"
+    },
+    {
+      "title": "Computing Frobenius maps and factoring polynomials (J. von zur Gathen, V. Shoup, Comput. Complexity 2(3):187-224, 1992)",
+      "url": "https://doi.org/10.1007/BF01272074",
+      "result_used": "Iterated Frobenius, trace evaluation, and modular composition complexity",
+      "checked": "Verified half-trace doubling H_6 + H_6^64 achieves the degree-doubling lower bound 6 at r=35, while Brent-Kung modular composition costs >= 11 modular products + 1,260 mul12"
+    },
+    {
+      "title": "Factorization of polynomials and some linear-algebra problems over finite fields (H. Niederreiter, Linear Algebra Appl. 192:301-328, 1993); Factoring polynomials over finite fields using differential equations and normal bases (H. Niederreiter, Math. Comp. 62(206):819-830, 1994); An acceleration of the Niederreiter factorization algorithm in characteristic 2 (R. Gottfert, Math. Comp. 62(206):831-839, 1994)",
+      "url": "https://doi.org/10.1016/0024-3795(93)90247-L",
+      "result_used": "Characteristic-2 differential equation (Q/D)' = (Q/D)^2 <=> Q'D + QD' = Q^2 characterizing factor-splitting numerators Q = D_L D_R'",
+      "checked": "Verified deterministic Cartier-Horner construction of exact bit-(d-1) solution Q without linear-system solving on 31,153 nodes and Witness W5"
+    },
+    {
+      "title": "Additive Fast Fourier Transforms over Finite Fields (S. Gao, T. Mateer, IEEE Trans. Inform. Theory 56(12):6265-6272, 2010)",
+      "url": "https://doi.org/10.1109/TIT.2010.2078655",
+      "result_used": "Taylor expansion in Z = Y^2 + eta_k Y for additive FFT over binary fields",
+      "checked": "Verified Clifford bijection F_k(Y) <-> (A_k(Z), B_k(Z)) and exact folding/pullback identities across 204 test towers"
+    },
+    {
+      "title": "Novel Polynomial Basis and Its Application to Reed-Solomon Erasure Codes (S.-J. Lin, W.-H. Chung, Y. S. Han, FOCS 2014)",
+      "url": "https://arxiv.org/abs/1404.3458",
+      "result_used": "Normalized subspace polynomial basis s_k(X)/eta_k on nested subspaces V_k",
+      "checked": "Verified T_{d,c}(X) = s_{d-1}(X)/eta_{d-1} + s_{d-1}(c)/eta_{d-1} preserves numeric 0x1053 GROUP16 order"
+    },
+    {
+      "title": "Algebraic solutions of linear differential equations: an arithmetic approach (A. Bostan, X. Caruso, J. Roques, Bull. AMS 61(4):609-658, 2024)",
+      "url": "https://doi.org/10.1090/bull/1835",
+      "result_used": "Order-1 differential equations in characteristic p and Cartier characterization of logarithmic derivatives",
+      "checked": "Verified exact correspondence between Cartier fixed points C_1(Q) = Q and Q = D_L D_R' under arbitrary X^m zero padding"
+    }
+  ]
+}

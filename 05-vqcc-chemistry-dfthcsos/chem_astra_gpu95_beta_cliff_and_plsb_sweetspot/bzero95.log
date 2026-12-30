@@ -1,0 +1,19 @@
+S2_r8_14_planted patch0 265 264 555 3485 3484
+S3_r6_14_planted patch0 287 279 555 3745 3737
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu95_beta_cliff_and_plsb_sweetspot\bzero95.py", line 37, in <module>
+    for p in sys.argv[1:]:tryzero(p)
+                          ~~~~~~~^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra_gpu95_beta_cliff_and_plsb_sweetspot\bzero95.py", line 30, in tryzero
+    proof=readproof=json.loads((path.parent/'proof/proof.json').read_text())
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Andrei\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\chem_astra_gpu95_beta_cliff_and_plsb_sweetspot\\synthetic\\r6_p1_fb0\\proof\\proof.json'

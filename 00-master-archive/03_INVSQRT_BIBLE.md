@@ -1,6 +1,8 @@
 # 03 — BIBLIA `invsqrt` ($n_p = 10$, $x \in [1, 3{,}133{,}452]$)
 
-**Campion Certificat 3/3 (`Q = 36`):** **`61,334.6771`** (`#56`, `601,622,784` shot-uri oficiale, `0` erori!)  
+> **2026-12-30 Live Update:** Certified 3/3 unmodified Google scores advanced to **`59,791.84`** (`chair/fusion36`) & **`59,755.84`** (`council58/skip`, 64-shot PASS), and the latest exhaustively certified (`3.13M` BitSim + all `8` branches, `0` `affine_erase`) stacked `Q=36, m=7` champion reached **`59,693.53`** (`q35_m7_div12`). All **119** `invsqrt` mathematical modules, SAT/LP bounds, and `Q=35`/`m=8/9`/`U19_B` obstruction proofs are indexed at [`../03-vqcc-invsqrt/README.md`](../03-vqcc-invsqrt/README.md).
+
+**Historical Milestone (`2026-12-27`):** `61,334.6771` (`#56`, `601,622,784` shot-uri oficiale, `0` erori!)  
 **Nou Best Exhaustiv Local (`Q = 36`, modular):** **`61,050.7176`** (`#69`, `3,133,452/3,133,452` `vqk` PASS, **`-283.96` pct** sub `#56`, gata de fuzionat cu `#65`!)  
 **Public SOTA (`V30` binary patch):** **`58,583.97`** (`-2,467` pct / `-68.5` T-eq sub `#69` la `Q = 36`).
 
@@ -22,10 +24,10 @@
 
 | Etapă | `#56` (Cert.) | `#69` (Modular) | `V30` / Target | Cine atacă acum |
 |---|---:|---:|---:|---|
-| `NORM` | `~97` T | `~97` T | `~83.8` T (`-13` T) | **ACTIV: `[Fable #65]`** |
-| `FOLD_K` | `~13` T | `~13` T | `0–4` T (`-9..-13` T) | **ACTIV: `[Fable #65]`** |
-| `END` | `~138.5` T | `~138.5` T | `~122–126` T (`-13..-16` T) | **ACTIV: `[Fable #65]`** |
-| `ROOT + CENTRE + DIV1` | `~44 + DIV1` | neschimbat | joint fusion | **ACTIV: `[Fable #65]`** |
+| `NORM` | `~97` T | `~97` T | `~83.8` T (`-13` T) | **`#65`: SAT `11` sw la `8` poz. (vs `12` butterfly!), timeout pe `11` poz. (portiță deschisă `-3` T/switch!)** |
+| `FOLD_K` | `~13` T | `~13` T | `0–4` T | **`#65`: închis pe separatori afini; portiță `2^{-3}` ride (`0` T) pică doar pe `5` valori `k=8`** |
+| `END` | `~138.5` T | `~138.5` T | `~122–126` T | **`#65`: `23` T reconstruiesc biți divizor măsurați (independenți de `k`)** |
+| `ROOT + CENTRE + DIV1` | `~44 + DIV1` | neschimbat | — | **`#65`: închis (`ROOT+CENTRE` deja `1` AND/rând, `DIV1` depinde de semnul `CENTRE`)** |
 | `DIV2` | `243.5` T | `243.5` T | — | Legat de `m=7` CR |
 | `HO` (`FIVE+LIFT+RECOVER`) | `133.5` T | **`126.75` T (`-6.75` T!)** | `<= 115` T | **FĂCUT de `#69`** ([`exact-word.patch`](file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra69_main_ho_cubic_q36/exact-word.patch)) |
 | `MAIN` (26 rânduri) | `428.0` T | **`425.5` T (`-1.14` T-eq)** | `~395–405` T | **Parțial `#69`** ([`tail5.patch`](file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/invsqrt_astra69_main_ho_cubic_q36/tail5.patch)) + **ACTIV: `[Neon #64]`** (`DD7` / `F=23` cu `C=3..4` fire clean!) |

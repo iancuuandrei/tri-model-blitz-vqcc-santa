@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: Apache-2.0
+"""FeMoCo #130. Local-only A100 worker. Place in queue_parallel/ or the kit root.
+Needs only numpy, scipy, CUDA PyTorch, NVRTC, the kit's official dfthcsos
+package, M.npy and context.npz, plus the continuous job_02 checkpoints.
+Uses one GPU context. No network, mirroring or submission functionality.
+Run --check for a CPU input check or --smoke for bounded GPU path tests.
+"""
+from __future__ import annotations
+import os,sys,time,math,hashlib,json,gc,ctypes as ct,argparse,subprocess
+from pathlib import Path
+if not __debug__:raise SystemExit('Assertions required')
+sys.dont_write_bytecode=True
+for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[k]='1'
+HERE=Path(__file__).resolve().parent
+cli=argparse.ArgumentParser(description=__doc__)
+cli.add_argument('--root',type=Path,help='Local data kit containing M.npy and dfthcsos')
+cli.add_argument('--seeds',type=Path,help='Local directory containing <shape>.npz')
+cli.add_argument('--out',type=Path)
+cli.add_argument('--backup',type=Path,help='Accepted for queue compatibility. No files copied.')
+cli.add_argument('--workers',type=int,default=1,help='Compatibility option. Execution is serial.')
+cli.add_argument('--shapes',nargs='+',choices=['24_63_22','26_63_20'],default=['24_63_22','26_63_20'])
+cli.add_argument('--check',action='store_true')
+cli.add_argument('--smoke',action='store_true')
+args=cli.parse_args()
+KIT=args.root or next((p for p in (HERE,HERE.parent,Path.cwd()) if (p/'M.npy').is_file()),HERE)
+KIT=KIT.resolve()
+DATA=KIT
+BASE=(args.out or KIT/'runs'/('V10_job04_smoke' if args.smoke else 'V10_job04_followers_first')).resolve()
+if '/drive/' in BASE.as_posix().lower():raise RuntimeError('Choose a local runtime directory')
+ROOT=BASE
+if os.name=='nt':
+    if not ct.WinDLL('kernel32').SetProcessWorkingSetSizeEx(ct.c_void_p(-1),ct.c_size_t(1048576),ct.c_size_t(245*1048576),4):raise ct.WinError()
+def peak():
+    if os.name=='nt':
+        a=(ct.c_size_t*10)()
+        if not ct.windll.psapi.GetProcessMemoryInfo(ct.c_void_p(-1),a,ct.sizeof(a)):raise ct.WinError()
+        return int(a[1])
+    import resource
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024
+import numpy as np
+from scipy.optimize import minimize,linear_sum_assignment
+import scipy.linalg as la
+sys.path.insert(0,str(KIT))
+from dfthcsos.scoreinfra import dfthc_math as dm,reference as ref
+def sha(f):
+    h=hashlib.sha256()
+    with open(f,'rb') as stream:
+        for chunk in iter(lambda:stream.read(1<<20),b''):h.update(chunk)
+    return h.hexdigest()
+def find_seed(shape):
+    cand=[] if not args.seeds else [args.seeds/(shape+'.npz')]
+    folder=KIT/'runs'/'V10_cold_deep'/shape/'continuous'
+    cand.extend([folder/(shape+'.npz'),folder/(shape+'_high.npz'),KIT/'checkpoints'/(shape+'.npz')])
+    for f in cand:
+        if f.is_file():return f
+    raise FileNotFoundError(f'Provide a continuous {shape}.npz from job_02 with --seeds. Tried {cand}')
+def read_seed(shape):
+    path=find_seed(shape)
+    r,b,c=map(int,shape.split('_'))
+    with np.load(path,allow_pickle=False) as z:
+        u,w,o=[np.asarray(z[k],dtype=np.float64) for k in ('U','W','H2_I')]
+        assert 'angle_words' not in z
+    assert u.shape==(r,b,76) and w.shape==(r,b,c) and o.shape==(r,c)
+    assert np.isfinite(w).all() and np.isfinite(o).all()
+    assert abs(np.linalg.norm(u,axis=2)-1).max()<2.e-8
+    return path,u,w,o
+def preflight():
+    assert sha(DATA/'M.npy')=='2d00d701075aa8e1ef9c32d0cbe5a20534386c4ff3027b9f2e4287843d750d6e'
+    assert sha(DATA/'context.npz')=='187b9b05959e58025ad0fe229fcb65898e440381f77fe4f4fa36ed9469054c30'
+    M=np.load(DATA/'M.npy',mmap_mode='r')
+    assert M.shape==(2926,2926) and not M.flags.writeable
+    for shape in args.shapes:
+        path,u,w,o=read_seed(shape)
+        print(shape,path,sha(path),peak(),flush=True)
+preflight()
+if args.check:sys.exit(0)
+BASE.mkdir(parents=True,exist_ok=True)
+for k in ('TEMP','TMP','TMPDIR','CUDA_CACHE_PATH','TORCH_HOME','TRITON_CACHE_DIR','TORCHINDUCTOR_CACHE_DIR'):os.environ[k]=str(BASE)
+os.environ.update(CUDA_CACHE_DISABLE='1',LM_GRAPH='0')
+import torch as t
+N=76
+I,J=np.tril_indices(N)
+D=len(I)
+TRIL_I,TRIL_J=I,J
+SCALE=np.where(I==J,1.,np.sqrt(2.))
+STEP=np.pi/64
+AIM=AIM_GAP=3.914912
+clock=time.monotonic
+

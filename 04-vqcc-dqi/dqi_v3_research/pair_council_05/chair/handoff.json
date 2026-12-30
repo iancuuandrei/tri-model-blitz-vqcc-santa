@@ -1,0 +1,78 @@
+{
+  "track": "R5 chair / rational numerator, compatible and direct boundaries",
+  "input": "H→N1,D or weighted N_w,D with 35+35 nonleading slots. Alternative interface L,D has exact reversible conversion.",
+  "output": "Each odd r≥3 yields N',C and b,v,a,u on r+r words with existing packing. At the final cut Q=750, inverse restores 840 wires.",
+  "identity": "D=qC, C=qE+R, N=qF+T. With gamma=(bu+av)+(u+v)X, N'=F+gamma E+(u+v)R1. T1=U+V, T0=bU+aV, U=uC(a), V=vC(b).",
+  "needs": [
+    "Competitive implementation of H and inverse. Astra word schedule is costly.",
+    "Joint selection and cofactor construction beyond small direct emission blocks. F5 has a connected reference."
+  ],
+  "provides": [
+    "chair/numerator.py rational for r≥3. ab=true only for r≥9, for r=3 uses DomainF3. Uses R4 oracle with same XOR input and output contracts, can override oracle with astra_selector/bridge.py.",
+    "chair/quintic.py stage can replace both r=5 steps including their selectors. Costs 11223 + 11210 T total, adding 19792 T to direct AB subtotal after overlaps.",
+    "chair/triangular.py adapter does L,D to N1,D or inverse with 6174 T, Q=840 and no HMR.",
+    "H value-only models via two degree-35 fields and via a repeated degree-35 modulus with one extension-field reciprocal.",
+    "A second architecture from (N1,D): split by one label bit, no separation of repeated zeros. All 12 layers of 851-bit payloads, fixed-length prefix code, CPU values only. See TREE.md.",
+    "Verified 3-bit suffixes given different prefix windows and the conditional lower bound, see SUFFIX.md. See PROJECTOR.md for T*T*N=T*N without extra Frobenius powers."
+  ],
+  "evidence": {
+    "VERIFIED": {
+      "measure": "T per shot, both ways incl packing and phase. CPU selectors r>=5 excluded. F3 included.",
+      "cases_weighted": 102400,
+      "common_directed": 40,
+      "errors": 0,
+      "local_peak": 876,
+      "direct_N_w_SP": 168102,
+      "direct_N_w_AB": 166618,
+      "compatible_L_SP": 180450,
+      "compatible_L_AB": 178966,
+      "r4_AB_reference": 182794,
+      "compatible_net_local_AB": 3828,
+      "F5_connected_increment": 19792,
+      "tree": {
+        "payload_bits": 851,
+        "weighted": 102400,
+        "directed": 154,
+        "errors": 0,
+        "depth": 12,
+        "T": null,
+        "Q_peak": null
+      }
+    },
+    "PROJECTED": {
+      "remaining_direct_AB_exclusive": 150618.4320781094,
+      "remaining_AB_with_Neon5_exclusive": 130826.4320781094,
+      "whole_score": null
+    }
+  },
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "assumptions": [
+    "Original H(L,D) and D-only selectors held unchanged only for compatible branch.",
+    "Weights are fixed and nonzero on real support. In the direct branch the phase bank must use the matching mask transform.",
+    "Counting direct N1 arithmetic needs no converter for astra_link H. No KMB or verifier."
+  ],
+  "files": [
+    "NUMERATOR.md",
+    "ANCHORS.md",
+    "CONFLUENT.md",
+    "OBSTRUCTIONS.md",
+    "numerator.py",
+    "quintic.py",
+    "triangular.py",
+    "../RESULTS.json",
+    "../receipts/selector_budget.csv",
+    "TREE.md",
+    "PROJECTOR.md",
+    "SUFFIX.md",
+    "../receipts/join.json",
+    "../receipts/tree.json"
+  ],
+  "sources": [
+    "https://people.math.ethz.ch/~mhg/pub/mhg-published/60-GraGut94-ISNM119.pdf",
+    "https://arxiv.org/pdf/2002.10304#page=2",
+    "https://cs.uwaterloo.ca/~eschost/publications/RelaxMiddle.pdf#page=3",
+    "https://mtlsites.mit.edu/Courses/6.050/2014/notes/chapter6.pdf#page=2"
+  ]
+}

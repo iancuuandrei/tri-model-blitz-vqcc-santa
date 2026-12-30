@@ -1,0 +1,51 @@
+{
+  "worker": "neon_leaf",
+  "round": "s3_scalar_02",
+  "build": false,
+  "net_saving": null,
+  "official_run": false,
+  "upload": false,
+  "verdict": "NO_300B_PATH_FROM_INNER_1_TO_3_SCALAR_REPLACEMENT",
+  "receipt_sha256": "344ce85b77956933bd5b4556322ab4d4f787367909aa1baf389ce05200df97ef",
+  "theorems_verified": {
+    "master_polynomial_and_universal_bridge_L1_L2_L3": 103004,
+    "singular_classes_passed_by_universal_bridge": 6,
+    "outer_centre_interface": "Exact 2-word (tau_in, sigma_in) handoff per RHS; sigma_in paid at 0 T via bilinear HMR phase_product."
+  },
+  "gate_verified_primitives_at_Q889": {
+    "L1_root_rho": {
+      "fwd_T": 2004,
+      "ret_T": 2106,
+      "both_T": 4110,
+      "displaced_76_T": 4664,
+      "regular_delta_T": -554,
+      "shots_verified": 102961,
+      "hmr_bit_lane_pairs": 89473109,
+      "weighted_zero_pivot_failures": 43
+    },
+    "L1_hybrid_scalar_c": {
+      "fwd_T": 1102,
+      "ret_T": 1140,
+      "both_T": 2242,
+      "displaced_76_T": 2594,
+      "regular_delta_T": -352,
+      "shots_verified": 102976,
+      "hmr_bit_lane_pairs": 41396352,
+      "weighted_zero_pivot_failures": 28
+    }
+  },
+  "weighted_zero_condition_census": {
+    "L1_b2_zero": 23,
+    "L1_r1_zero": 20,
+    "L1_a3_zero": 19,
+    "L1_c1_zero": 28,
+    "L2_total_scalar_zero_rows": 96,
+    "L3_total_scalar_zero_rows": 128
+  },
+  "projected_crossover_summary": {
+    "quadratic_76_slope_fwd_per_delta_n2": "351*n + 1333 T (exact at n=5: 3,088 T and n=7: 3,790 T)",
+    "scalar_point_eval_ldlt_slope_fwd_per_delta_n2": "504*n + 594 T (2 scalar steps per quadratic level; n=5: 3,114 T, n=7: 4,122 T)",
+    "exact_marginal_crossover_n": 4.83,
+    "conclusion": "Only level 7 (n=3 < 4.83) beats #76 on the unguarded regular path (-554 T VERIFIED clean-room / -738 T PROJECTED with #76 primitives); levels 6 (n=5 > 4.83) and 5 (n=7) lose marginally even without jump guards. Furthermore, every unguarded GF(2^12) scalar pivot fails ~1/4096 (~25 hits per pivot on 102.4k weighted rows, ~75 on 307.2k official shots), and R29-scale coherent 1-bit guards (>=644 T/pivot both ways) eliminate the remaining L=1 regular gain. None of L=1..3 reaches the 86,900 T dev threshold (-2,027 T) or 300 B (-6,619 T)."
+  }
+}

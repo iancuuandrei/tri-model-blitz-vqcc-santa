@@ -1,0 +1,81 @@
+{
+  "discovery_id": "D-CHEM-0024",
+  "title": "Split-L + Cross-Lane P_LSB + Decoupled Banks 0..1/0..4 Real Kickmix v2 Forge (132-273 CCX, 52/52 Verified Circuits, First CPU-Refit P_LSB ALL-GREEN PASS on 11/127/37 & 11/127/42)",
+  "source_run": "Council 2 Seat 1 c2_splitL_plsb_neon (COMPLETED)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Decoupling 1-body banks h=0..4 (or top-32 stiffest orbitals h=0..1, 92.5% of sum(ev^2)) with offset compensation + progressive stiffness-ordered one_grid_solve breaks Council 1's e1 wall on P_LSB without blowing up write rank m, and composing Split-L (L_MSB=12/8/7/6, L_LSB=6) with Cross-Lane P_LSB + planted pure-high controls drops real Q<=128 Z_POW=0 follower cost from 228 CCX down to 132-195 CCX.",
+  "mechanism": "Three verified breakthroughs delivered in drop-in module v8_plsb_splitL_patch.py: (1) Mixed-bank h=4 anatomy & e1 wall cure: on A=1,473=76+1,397, bank h=4 (rows 64..79) is MIXED (12 one-body rows 64..75 + 4 two-body rows 76..79, rho=0 b=0..3; pure 2-body banks are h=5..92 = 1,393 rows), while banks h=0..1 (rows 0..31, ZERO 2-body overlap) capture 92.4-92.7% of sum(ev^2). >90% of Council 1's e1 blowup (41-160 mHa) came from h1_prime(X_new) eigenvector rotation via -sum o*Delta X plus naive np.rint depth-6 tree cascade (90-108 mHa). Curing this with compensate_offsets + stiffness-ordered one_grid_solve + polish_one_fast yields the FIRST ALL-GREEN frozen/CPU-refit P_LSB PASSES on both 11/127/37 and 11/127/42, including with the surgical 2-bank patch fb=2 (+13..+14 CCX -> 273 CCX, 18.77/19.69 mHa PASS on 78_37 [16.89/19.68 at full share=0.065], 19.60/18.54 PASS on 78_42) and fb=5 (+20..+22 CCX -> 281 CCX, 18.09/19.62 r=5 & 17.47/19.81 r=6 PASS on 78_37); (2) Exact B-bank residual patch circuit: building bank indicators I_0..I_{B-1} as the first 6-9 high-basis products (0 extra hi CCX, exploiting (~h_6)&(~h_5)=1^h_6^h_5 linear identity on h<=92) plus 3-bank x 2-bit ceil(B*r/2) writes avoids naive m->30 blowup (293 CCX), costing only +13..+18 CCX (fb=2: 273/254/246 CCX) or +20..+33 CCX (fb=5: 281/276/266/261 CCX) inside Q<=128, Z_POW=0; (3) Real Split-L + P_LSB circuit & Pareto forge: shared plane84 Split-L (12,6) beats disjoint by -4 CCX (199/188/180 vs 203/192/184) and uniform (12,12) by -10..-24 CCX while keeping L12 QR span floor 2.4x lower than L_MSB=7 (138.5 vs 333.1 mHa); Split-L (7,6) delivers a FREE UNCOUPLED 7th MSB mode (mon 5 = l_0*l_2) at 149 CCX (r=8 H, Q=120) and 141 CCX (r=10 H, Q=118), relaxing D-CHEM-0015's coupled-7th-mode assumption; odd_m20 + r=10 H reaches 218 CCX (Q=120) and (6,6) r=10 H reaches 132 CCX (Q=117).",
+  "component": "bitplane",
+  "requires": [
+    "pure_M16_gauge",
+    "cross_lane_lsb_only_parity_P_LSB",
+    "555_delayed_monomial_emitter",
+    "m20_exact_555_join_singles_228ccx",
+    "soft_terminal_batches"
+  ],
+  "provides": [
+    "v8_plsb_splitL_patch_dropin_module",
+    "decoupled_banks_0_1_fb2_plus13ccx_patch",
+    "decoupled_banks_0_4_fb5_exact_residual_patch",
+    "mixed_bank_h4_anatomy_rows_64_75_76_79",
+    "h1_prime_eigenvector_rotation_e1_cure",
+    "splitL_12_6_shared_188_180ccx_emitter",
+    "splitL_7_6_free_7th_mode_149_141ccx_emitter",
+    "odd_m20_planted_r10_218ccx_emitter"
+  ],
+  "incompatible_with": [
+    "naive_decoupled_compile_without_residual_patch_m30_blowup",
+    "naive_rint_givens_encode_1body_reencoding",
+    "weak_L04_4_banks04_patch_for_1body_pass"
+  ],
+  "relaxes_assumptions": [
+    "7th_feature_coupled_to_first_6",
+    "frozen_CPU_P_LSB_cannot_pass_e1_and_e2_simultaneously",
+    "decoupling_1body_banks_blows_up_write_rank_m_to_30"
+  ],
+  "resource_delta": {
+    "ccx_coupled_r10_H_odd20": 218,
+    "ccx_patch_fb2_r5_delta_vs_coupled": 13,
+    "ccx_patch_fb2_r5_r8_r10": [273, 254, 246],
+    "ccx_patch_fb5_r5_r6_r8_r10": [281, 276, 266, 261],
+    "ccx_naive_blowup_m30": 293,
+    "ccx_splitL_15_6_r8_r10_H": [211, 203],
+    "ccx_splitL_12_6_sh_r5_r8_r10_H": [199, 188, 180],
+    "ccx_splitL_8_6_cl_r8_r10_H": [158, 150],
+    "ccx_splitL_7_6_cl_r8_r10_H": [149, 141],
+    "ccx_splitL_7c_7c_cl_r8_r10_H": [146, 138],
+    "ccx_splitL_6_6_cl_r8_r10_H": [140, 132],
+    "projected_11_127_37_12x_SL_12_6_r8_H_M": 239.54,
+    "projected_11_127_37_14x_SL_12_6_r8_H_M": 233.23,
+    "projected_11_127_37_14x_SL_7_6_r8_H_M": 212.47,
+    "projected_22_63_24_12x_SL_12_6_r8_H_M": 208.81,
+    "projected_22_63_24_12x_SL_7_6_r8_H_M": 191.68,
+    "projected_22_63_24_14x_SL_7_6_r8_H_M": 182.75
+  },
+  "assumptions": [
+    "L_ge_4_SplitL_and_L_ge_6_P_LSB_require_GPU_V8_OMEGA_SHL320_angle_cotraining_because_frozen_QR_span_floors_exceed_20mHa",
+    "full_pass_projections_assume_V8_OMEGA_achieves_e1_le_20_e2_le_20_and_lambda_eff_le_46.93_across_12_to_14_followers",
+    "22_63_24_Q390_projections_assume_B63_chemistry_converges_below_20mHa_with_H16_92_loaders"
+  ],
+  "evidence": [
+    "52/52 real Kickmix v2 circuits emitted & bidirectionally verified via guard.py (153,192 directed address transitions = 2,946 x 52, 1,092/1,092 adversarial mutations rejected, max_Q=128, max_z_pow=0, exact 0 HMR phase, peak RSS 553.61 MB < 880 MB) in council_02/c2_splitL_plsb_neon/receipt.json",
+    "Unmodified dfthc_math.py FIRST ALL-GREEN CPU-refit P_LSB PASSES: on 11/127/37, fb=2 (+13/+14 CCX, 273 CCX, top-32 stiffest 1-body rows 92.7% ev^2) = 18.77/19.69 mHa PASS (16.89/19.68 mHa at full share=0.065, inner=50), fb=5 r=5 A = 18.09/19.62 mHa PASS (16.74/19.62 full), fb=5 r=6 A = 17.47/19.81 mHa PASS; on 11/127/42, fb=2 = 19.60/18.54 mHa PASS, fb=5 r=5 A = 18.85/18.48 mHa PASS (15.47/18.46 full), fb=5 r=6 A = 15.98/18.90 mHa PASS",
+    "Exact mixed-bank h=4 anatomy verified: bank h=4 covers rows 64..79 = 12 one-body rows (64..75) + 4 two-body rows (76..79); pure 2-body banks are h=5..92 (1,393 rows); banks h=0..1 cover rows 0..31 (32 pure 1-body rows, 92.4-92.7% sum(ev^2)) with 0 two-body rows",
+    "Unit verification of v8_plsb_splitL_patch.py: givens_encode inverse error 3.33e-16; parity_loss_splitL_plsb analytical gradient max error 4.14e-10 (planted=False) / 3.24e-10 (planted=True) vs finite differences, with identically zero gradient on decoupled banks h=0..4",
+    "Exact Split-L + P_LSB circuit & QR span floor Pareto frontier (78_42 base QR=9.134 mHa): P_LSB r=10 H odd_m20 (218 CCX, L12 QR=69.6), SL_15_6 r=8 H (211 CCX, QR=102.5), SL_12_12 r=8 H (204 CCX, QR=109.6), SL_12_6 shared r=8 H (188 CCX, QR=138.5 — beats disjoint 192 by -4 CCX), SL_8_6 r=8 H (158 CCX, QR=286.9), SL_7_6 free-7th-mode r=8/10 H (149/141 CCX, QR=333.1), SL_7c_7c r=8/10 H (146/138 CCX, QR=437.7), SL_6_6 r=8/10 H (140/132 CCX, QR=395.9)"
+  ],
+  "counterexamples": [
+    "Naive decoupled banks 0..4 compile without our residual patch blows up write rank m -> 30 (293 CCX at both r=5 and r=10, erasing +34..+65 CCX of savings)",
+    "Weakly constrained L_04=4 patch on banks 0..4 (+9..+11 CCX, 270/265 CCX) fails e1 at 24.37-25.81 mHa (L=2) and 43.01 mHa (L=6), and fb=0 prefix-only one_grid fails e1 at 23.64-25.63 mHa (L=2) and 37.81 mHa (L=6)",
+    "Naive bottom-up np.rint(givens_encode(V_new)*64) fails e1 at 90.0-108.3 mHa due to uncompensated depth-6 Givens rounding cascade",
+    "SL_7c_7c (closed M=8 subalgebra {1..7}) has worse frozen QR span floor (437.7 mHa) than SL_6_6 (395.9 mHa) and SL_7_6 (333.1 mHa) because dropping l_3 halves bank resolution",
+    "On Certified Champion #89 (baseline e2=19.9274 mHa, only 0.073 mHa headroom), fb=5 crushes e1 to 13.39-19.59 mHa across L=2..12, but frozen-CPU e2=20.44 mHa at L=2 misses 20.00 by +0.44 mHa without GPU angle co-training"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_02/c2_splitL_plsb_neon/v8_plsb_splitL_patch.py",
+  "reproduction_command": "python -I -B ..\\guard.py check.py (in council_02\\c2_splitL_plsb_neon)",
+  "unresolved_questions": [
+    "In GPU V8-OMEGA SHL320 co-training across 12-14 followers, whether fb=0 with continuous co-training keeps e1<=20 mHa at 0 CCX patch overhead or whether surgical fb=2 (+13..+18 CCX) is needed on the stiffest 2-4 followers",
+    "Actual GPU convergence threshold of Split-L (12,6) (188/180 CCX -> 233-239M on 11/127/37, 208.81M on 22/63/24) vs Split-L (7,6) free-7th-mode (149/141 CCX -> 212M on 11/127/37, 182-191M on 22/63/24)"
+  ]
+}

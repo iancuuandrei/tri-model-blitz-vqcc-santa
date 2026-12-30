@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeMoCo frozen comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#202826);font:14px/1.45 var(--font-sans,system-ui)}
+strong{font-weight:620}p{margin:6px 0 12px}.muted{color:var(--muted-foreground,#78817e);font-size:12px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}.filters label{display:grid;font-size:12px;gap:4px;flex:1}
+select{appearance:auto;border-radius:6px;padding:5px 7px;background:var(--card,#fafbf9);color:var(--foreground,#182623);border:1px solid var(--border,#d6dbd8);font:inherit;font-weight:550}
+#plot{width:100%;height:266px;display:block;margin:7px 0 2px}
+text{font-family:inherit;font-size:11px;fill:currentColor}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12px}th,td{text-align:right;border-bottom:1px solid var(--border,#d8deda);padding:6px 3px}th{font-weight:550}td:first-child,th:first-child{text-align:left}
+.pointer{cursor:pointer}tr.selected{background:var(--secondary,#edf1ed)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:5px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+@media(max-width:450px){table{font-size:11px}.filters{gap:6px}label,select{min-width:0}select{padding:5px}.legend{gap:4px 10px}}
+</style>
+<body><p><strong>Frozen chemistry error by number of locked loaders</strong><br><span class="muted">Each point shows the larger of the two official errors. Lower is better.</span></p>
+<div class="filters">
+<label>Base<select id="copy"><option value="42">11 / 127 / 42</option><option value="37">11 / 127 / 37</option></select></label>
+<label>CCX ceiling<select id="budget"><option>135</option><option>149</option><option>170</option><option selected>183</option></select></label>
+<label>Inspect locks<select id="locks"><option>1</option><option>2</option><option>4</option><option>8</option><option>14</option></select></label></div>
+<div class="legend" id="legend"></div>
+<svg id="plot" role="img" aria-label="Logarithmic error curves and a 20 millihartree pass threshold"></svg>
+<div class="muted">Log scale in mHa. Select a lock count on the chart or in the menu.</div>
+<p style="margin-top:12px"><strong id="focus"></strong></p>
+<table><thead><tr><th>Method</th><th>CCX</th><th>e₁</th><th>e₂</th><th>Pass</th></tr></thead><tbody id="metrics"></tbody></table>
+<p class="muted">The M16 rows use the fresh product-code fits. Historical trained controls and the separate weight refits are excluded.</p>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id);
+const groups=[['full35','M32 · 35 bits','var(--chart-1,#348e7b)'],['full30','M32 · 5 signs','var(--chart-2,#4374c1)'],['M16','M16','var(--chart-3,#cc8532)'],['plant16','M16 · planted','var(--chart-4,#bd607b)']];
+const names={L6:'M32 · L6',L8:'M32 · L8',L12:'M32 · L12',...Object.fromEntries(groups.map(([id,n])=>[id,n]))};
+const locks=[1,2,4,8,14];
+$('legend').innerHTML=groups.map(([id,n,c])=>'<span class="chip"><i class="dot" style="background:'+c+'"></i>'+n+'</span>').join('');
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2});
+function draw(){
+ const n=+$('locks').value, b=+$('budget').value, c=+$('copy').value;
+ const subset=data.filter(r=>r.copies===c&&r.budget===b);
+ const plot=$('plot'),w=plot.clientWidth||650,x=i=>57+i*(w-83)/4, y=v=>234-(Math.log10(Math.max(10,v))-1)*54;
+ let out='<rect x="'+(x(locks.indexOf(n))-13)+'" y="12" width="26" height="226" rx="6" fill="currentColor" opacity=".045"/>';
+ for (let t of [20,100,1000,10000,100000]){
+  let s=t===20?'var(--success,#3e9976)':'currentColor';
+  out+='<line x1="49" x2="'+(w-8)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="'+s+'" stroke-opacity="'+(t===20?1:.14)+'" stroke-dasharray="'+(t===20?'5 3':'0')+'"/><text text-anchor="end" x="41" y="'+(y(t)+4)+'">'+(t>=1000?t/1000+'k':t)+'</text>';
+ }
+ out+='<text x="54" y="'+(y(20)-6)+'" style="fill:var(--success,#3e9976)">20 mHa limit</text>';
+ for(let [id,name,color] of groups){
+  let a=locks.map(k=>subset.find(r=>r.method===id&&r.locks===k));
+  out+='<polyline stroke="'+color+'" stroke-width="2" fill="none" points="'+a.map((r,i)=>x(i)+','+y(r.worst_mHa)).join(' ')+'"/>';
+  a.forEach((r,i)=>out+='<circle cx="'+x(i)+'" cy="'+y(r.worst_mHa)+'" r="'+(r.locks===n?4.8:3)+'" fill="'+color+'" />');
+ }
+ locks.forEach((k,i)=>out+='<g data-count="'+k+'" class="pointer"><text x="'+x(i)+'" y="255" text-anchor="middle" font-weight="'+(n===k?700:400)+'">'+k+'</text><rect x="'+(x(i)-21)+'" width="42" height="264" fill="transparent"/></g>');
+ plot.innerHTML=out;
+ plot.querySelectorAll('g').forEach(el=>el.onclick=()=>{$('locks').value=el.dataset.count;draw()});
+ let rows=subset.filter(r=>r.locks===n).sort((a,b)=>a.worst_mHa-b.worst_mHa);
+ $('focus').textContent=n+(n===1?' lock':' locks')+' · errors in mHa';
+ $('metrics').innerHTML=rows.map((r,i)=>'<tr class="'+(i?'':'selected')+'"><td>'+names[r.method]+'</td><td>'+r.ccx_min+(r.ccx_min!==r.ccx_max?'–'+r.ccx_max:'')+'</td><td>'+fmt(r.error1_mHa)+'</td><td>'+fmt(r.error2_mHa)+'</td><td>'+(r.passes_chemistry?'Yes':'No')+'</td></tr>').join('');
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=draw);window.addEventListener('resize',draw);draw();
+</script></body></html>

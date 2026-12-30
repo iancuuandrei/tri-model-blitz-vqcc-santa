@@ -1,0 +1,98 @@
+{
+  "track": "neon_chien: S3 + Chien on deflated locator, alternative linearizable basis, and D'W = P_X^4 mod D with reduction",
+  "source_call": "source76/polarized_gf16_kernels.py:fwalk_unified + final_cells_fused0 + emit_finish_member.py:finish_map + trace_scan.py/dynamic55.py",
+  "inputs": {
+    "live_entry_Q": 865,
+    "registers": "D[0..35] (36 GF(2^12) words), N[0..34] (35 GF(2^12) words), carry_hi[12], flag[1]",
+    "fixtures": "../tmp/dn.npy (102,400 weighted w_k^2 + 14 historical #76 cases, original unnormalized scale, sha256 f352f4f26d1b82c49438c100bf9c4b74104b05f5d1c324a6a6cc96edaed50530)"
+  },
+  "outputs": {
+    "verdict": "DECISIVE_COUNTEREXAMPLE_AND_OBSTRUCTION",
+    "build_eligible": false,
+    "phase_target": "(-1)^{sum_{x in SCAN} [D(x)==0] <m_x, N(x)/D'(x)>} with exact restoration of (D, N) and all HMR signs",
+    "key_obstructions": [
+      "Deflated-locator Chien at ANY cut depth k in {1..8} has exact phase degree >= 24k + 25 -> circuit-free lower bound >= 24k + 23 T/active pt (189,175.80 T at k=1 up to 865,378.67 T at k=8) vs 4,702..18,128 T middle locator sweeps eliminated (net regression >= +140,508.76..+803,285.63 T even with 0-T HMR; >= +56,284.00..+732,486.87 T even against ENTIRE S3+Chien+S3_ret).",
+      "Even skipping ONLY the 1-word border shear B_e = B_0 + gamma*A (1,428 T) forces phase degree 25 -> >= 23 T/pt (92,575.39 T, regression >= +47,182.35 T); explicit 0-T HMR Circuit B verified at 53 T/pt = 213,325.91 T (Q=887, regression +167,932.87 T).",
+      "Even with an infinite-qubit 0-T oracle precomputing M_{<k}(X), [a_k e_k + b_k c_k == 0] has degree 25 -> >= 23 T/pt (regression >= +30,482.35 T; explicit Griesmer [L,12,24] >= 54+11 = 65 T/pt = 261,626.11 T).",
+      "Denominator vanishing on real w_k^2 SCAN (102,400 weighted + 14 hist): g_0(sqrt(x))=0 hits 67,552/102,400 (65.969%, mean 0.9852 zeros/shot; 8/14 hist), r_0(x)=0 hits 98.289% (14/14 hist), q_0(x)=0 hits 98.265% (13/14 hist).",
+      "Cofactor D'W = P_X^4 mod D (deg W <= 33): verified 102,414/102,414; sharp 12-CCZ bilinear phase Circuit A verified at exact 11+12 = 23 T/pt (tight by exhaustive symp_rank=24 across all 4,095 nonzero masks, correcting Round 1's 84 T/pt), yet materializing W adds +408 Q (Q=1,297, Q^2 ratio 2.128514x -> min_score 614.336B vs 306.232B, +308.104B penalty); overwriting D with W loses 12 bits on full domain (4,096-to-1 fiber D_u = D + u^2 B_8^2 W verified 102,414/102,414) and W(r)!=0 on 100% of roots; reducing K_4 = N W mod D in-place in 35 words is equivalent to #76 fwalk and still requires restoring D before Chien.",
+      "Mod-P_X non-locality: K_loc(X) = D(X)(Xi_0^2 + X Xi_1^2) == 0 mod D(X) identically on 102,414/102,414 inputs while K(X) != 0 mod D(X); reduction mod P_X (final_cells) cannot be skipped.",
+      "Pre-deflation quotient scan D1 (0 T S3): deg 24 (>= 22 T/pt = 88,550.38 T unrestricted; >= 33 T/pt = 132,825.56 T linear-in-N phase synthesis), actual #76 phase17 = 70..76 T/pt (281,751.20..305,901.30 T, regression +148,859.39..+173,009.49 T); V6 coset batching fails multi-root collisions even on low-weight slice dn[:2048] (7.178% at B=2 up to 89.746% at B=32).",
+      "Alternative 36-word linearizable basis Psi(D): MDS/GRS rigidity restricts Psi(D) to public 0-T linear/Mobius/Frobenius map times scalar lambda(D); all deflation ratios (r_i, q_i) are projectively invariant under D -> lambda*D (verified 1,024/1,024; 0 locator sweeps saved)."
+    ]
+  },
+  "baseline_T": {
+    "certified_whole_76_charged": 325266.92369466147,
+    "certified_whole_76_static": 325796,
+    "s3_fwd_static": 41921,
+    "s3_ret_static": 47038,
+    "s3_ret_charged": 47005.763743,
+    "chien_static": 44286,
+    "chien_charged_residual": 43965.040407,
+    "s3_plus_chien_static": 133245,
+    "s3_plus_chien_charged": 132891.80415,
+    "middle_locator_sweeps_static": 18128
+  },
+  "candidate_T": null,
+  "net_saved_T": null,
+  "peak_Q": 889,
+  "coverage": {
+    "weighted_w_k2_shots": 102400,
+    "historical_witnesses": 14,
+    "total_dn_inputs": 102414,
+    "explicit_SCAN_roots": {
+      "historical_cases": 14,
+      "historical_roots": 432,
+      "weighted_low_weight_slice_shots": 2048,
+      "weighted_low_weight_slice_roots": 50212,
+      "errors": 0
+    },
+    "small_field_exhaustive_ANF": "6 truth tables (GF(4) k=1..3, GF(8) k=1..2, GF(16) k=1), all passed",
+    "gate_level_bitsliced": "Circuit A (12-CCZ & 12-CCX+HMR, 16 masks x 512 = 8,192 shots + all 4,095 mask symp_rank=24); Circuit B (53-T 0-T HMR border shear, 1,024 shots + 12/12 negative omission checks)",
+    "guard_peak_RSS_bytes": 64278528,
+    "guard_time_s": 36.339,
+    "status": "VERIFIED_COMPLETE"
+  },
+  "HMR": {
+    "model": "Exact formal bit-sliced HMR debt cancellation (0-T classically controlled CZ/phase_product when operands remain live)",
+    "circuit_A_hmr_errors": 0,
+    "circuit_B_hmr_variables": 22,
+    "circuit_B_hmr_errors": 0,
+    "circuit_B_negative_omission_detected": "12/12"
+  },
+  "assumptions": [
+    "VQCC charged-gate model: CCX, CCZ, init_and, CSWAP = 1 T; X, CX, CZ, del_and, HMR + classically controlled Cliffords = 0 T.",
+    "Phase-degree lower bound M >= deg(F) - 2 holds for any circuit in this gate set without ancilla or depth restriction.",
+    "D1 linear-in-N lower bound (33 T/pt) applies to linear-in-N phase synthesis (e.g. phase17); unrestricted degree lower bound is 22 T/pt.",
+    "Per-point totals scale by expected active SCAN points 4026 * (4095/4096) = 4025.01709."
+  ],
+  "missing": [
+    "No positive build candidate exists in this track; any S3 savings >= 500 T must stay inside S3 with linearizable (D, K) at Chien entry.",
+    "Physical-syndrome-only collision for W(X) is NOT claimed (expected count ~2^-121 on weight-35 supports); only full-domain 4,096-to-1 non-injectivity and linear-test impossibility are proved."
+  ],
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "receipt.json"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../receipts/fixtures.json",
+    "../tmp/dn.npy",
+    "../../RESULTS.md",
+    "../../council/neon/ROUND1.md",
+    "../../council/chair/S3.md",
+    "../../council/chair/review_neon.json",
+    "../../audit/budget.json",
+    "../../audit/levels.csv",
+    "../../source76/polarized_gf16_kernels.py",
+    "../../source76/trace_scan.py",
+    "../../source76/dynamic55.py",
+    "../../source76/trace_plan.py",
+    "../../source76/phase17_component.py",
+    "../../source76/tower_terms.json",
+    "../../../dqi_astra76_grandfusion_q889/RESULTS.json",
+    "../../../dqi_astra76_grandfusion_q889/evidence.zip"
+  ]
+}

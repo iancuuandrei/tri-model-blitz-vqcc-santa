@@ -1,0 +1,65 @@
+{
+  "track": "neon_convolution",
+  "input": "Live 70-word frame (D[1..m] with D(0)=1 implicit, Q[0..m-1], E[0..69-2m]) in increasing z-order over GF(4096). Isolated gate prototype Bruhat_HighRows_m18_t5 operates on 51 active word ports [D_rev(18), Q_rev(18), v_rev(5), u_rev(5), q_rev(5)] inside 840 live qubits plus 1 supplied branch bit c.",
+  "output": "Constructive joint Strassen 2x2 row evaluator (A, B), fused Tellegen middle-product W=floor(AE/z^(2t)), and reversible unimodular 4-step Bruhat-Toeplitz in-place high-row update (D_rev, Q_rev) <-> (A_hi_rev, B_hi_rev) verified at exact gate level on all 103,078 cases (peak 883 Q, 9780 T each way, 0 errors).",
+  "compatible_with": [
+    "joint.py push/pop_step/unpack/join normalized adjacent-pair convention",
+    "free_width_arch_02/chair/sweep.py canonical 70-word frame and terminal (D,Q) hashes",
+    "free_width_arch_02/chair/opening.py and bridge.py 840+1 supplied branch-bit ExactGateSim convention"
+  ],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "Joint interpolation, polynomial matrix evaluation, transposed multipoint / short local algebras, fused convolutions, and in-place unimodular Bruhat-Toeplitz overwrite analysis across the full 17-degree path (18->35). Isolated gate prototype verified for the 36-word high-row transition at m=18, t=5 (v_5!=0 ordinary branch); full solver not built.",
+  "verified": {
+    "total_cases": 103078,
+    "word_witness_errors": 0,
+    "strassen_m30_t2_saving_products": 12,
+    "fused_mp_m18_t5_products": 46,
+    "crt_local_alg_m18_t5_products": 47,
+    "affine_rank_m18_t5_DAHT": 900,
+    "affine_rank_m18_t5_DQvuqT": 900,
+    "affine_rank_m18_t5_DQvuqpT": 948,
+    "affine_rank_m18_t5_DABHT": 1176,
+    "DAuT_m18_t5_local_gcd_collisions": 26,
+    "DAuT_m18_t5_designed_gcd_collisions": 0,
+    "gate_bruhat_high_m18_t5": {
+      "peak_Q": 883,
+      "forward_T": 9780,
+      "return_T": 9780,
+      "both_T": 19560,
+      "HMR_both": 4680,
+      "HMR_checked_lanes": 482405040,
+      "active_weighted": 102222,
+      "v5_zero_exceptions_local": 21,
+      "v5_zero_exceptions_designed": 1,
+      "errors": 0
+    }
+  },
+  "projected": {
+    "Q889_budget_300B_T": 90860.054259,
+    "Q889_budget_290B_T": 80238.458979,
+    "baseline_frontier_T": 102228,
+    "OOP_Strassen_flat_FusedMP_T": 79044,
+    "OOP_Strassen_flat_FusedMP_B": 288.875443,
+    "OOP_Strassen_RecPrefix_FusedMP_T": 76692,
+    "OOP_Strassen_RecPrefix_FusedMP_B": 286.661086,
+    "IPRows_OOPTails_T": 94752,
+    "IPRows_OOPTails_B": 303.664182,
+    "FullIP_Hybrid_FusedIPTail_T": 117852,
+    "FullIP_Hybrid_FusedIPTail_B": 325.412327,
+    "best_HMR_chunked_IP_Q": 889,
+    "best_HMR_chunked_IP_T": 114240,
+    "best_HMR_chunked_IP_B": 322.011708,
+    "all_honest_inplace_models_exceed_300B": true
+  },
+  "missing": [
+    "In-place reversible implementation of the low-2t Sylvester block (A[1..t], B[0..t-1]) and (v,u)<->(v,q) involution",
+    "Simultaneous low-width transport of residual V without losing D and H (rank(D,A,H,T)=840+12t > 889 for t>=5)",
+    "Coherent handling of v_t=0 column-swap fallback, E_0=0 delays, short advances, and variable-cut routing (m=0..18)",
+    "Short-prefix solver M_t at gate level and downstream Q->N / S3 converter integration"
+  ],
+  "net_saving": null,
+  "build": false
+}

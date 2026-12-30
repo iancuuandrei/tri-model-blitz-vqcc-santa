@@ -1,0 +1,849 @@
+{
+  "VERIFIED": {
+    "license": "Apache-2.0",
+    "owner": "neon_front",
+    "round": "free_width_arch_28",
+    "target": "Reversed raw moments -> R13 weighted first column (D*, A*) with q = X^2+X+2048, no terminal inversion",
+    "word_route": {
+      "rows": 103737,
+      "raw_sha256": "59798f41dd83850810163a8dac94bd1d2ce2f2a04a3fa917e9e5bc339d808e76",
+      "DP_sha256": "945886342b4dd5fbbb5471db9541dc54b7683bc9905509f03d507329aabc9d72",
+      "DA_sha256": "30eaa1e6a024c4d04629c4061a35b0ca68dd15a4c702c1d8c2fe4efb0fc2086a",
+      "matches_R27_raw_and_DP_sha": true,
+      "fused_hgcd_DA_verified_full35_rows": 146,
+      "cohorts": {
+        "weighted": {
+          "rows": 102400,
+          "simple_rows": 102400,
+          "raw_sha256": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+          "tape_sha256": "8ec5bf5541e4708d18998b5f13a17abc95e4f95565b42197311501c5f17892a2",
+          "DA_sha256": "6c911e59a8e7f34e046521b382c92e01834b500fbbe89a51c80cc20a01c54df7",
+          "b2_forward_events": {
+            "b2_triple": 1025599,
+            "odd_h1": 102168,
+            "stop": 99582
+          },
+          "b2_inverse_events": {
+            "b2_triple_inv": 1025599,
+            "odd_inv_h1": 102168
+          },
+          "failed_values": 0,
+          "failed_return": 0
+        },
+        "historical": {
+          "rows": 14,
+          "simple_rows": 14,
+          "raw_sha256": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+          "tape_sha256": "8e3d7e482e976403e703246a0fec51f86db247507cc26939ee25ec26952b34a1",
+          "DA_sha256": "65cc3cbb898e51584f044c40399a1c920ff555ae76454c4c344d3ffabdca5a25",
+          "b2_forward_events": {
+            "b2_triple": 143,
+            "odd_h1": 11,
+            "stop": 14
+          },
+          "b2_inverse_events": {
+            "b2_triple_inv": 143,
+            "odd_inv_h1": 11
+          },
+          "failed_values": 0,
+          "failed_return": 0
+        },
+        "directed": {
+          "rows": 664,
+          "simple_rows": 530,
+          "raw_sha256": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+          "tape_sha256": "9668a66406cd4ec5349cb49cb3dc5fe984b06cb865ba46d050b5752a7f7bad60",
+          "DA_sha256": "1b12d39f0a701985003c7d879833b1473dd405e0f0bcd4086880989dfd5d4fe4",
+          "b2_forward_events": {
+            "b2_triple": 4650,
+            "odd_h1": 857,
+            "odd_h3": 57,
+            "odd_h5": 39,
+            "odd_h7": 50,
+            "stop": 618
+          },
+          "b2_inverse_events": {
+            "b2_triple_inv": 4650,
+            "odd_inv_h1": 857,
+            "odd_inv_h3": 57,
+            "odd_inv_h5": 39,
+            "odd_inv_h7": 50
+          },
+          "failed_values": 0,
+          "failed_return": 0
+        },
+        "missed_draws": {
+          "rows": 6,
+          "simple_rows": 6,
+          "raw_sha256": "9d1a8b85f8a553dd8ff2985406bfcc26067ccd72d53f6f09fe63d5ffd6f8fd75",
+          "tape_sha256": "0bbf7d3b9fb4792c3f1707110bb4e5e5da8d89430760fac82fb5cdebd7a67d40",
+          "DA_sha256": "0792a68b041d7f1087ea4825b948a7db0607e2a23eede460f7573d7b4f14aba7",
+          "b2_forward_events": {
+            "b2_triple": 61,
+            "odd_h1": 5,
+            "stop": 6
+          },
+          "b2_inverse_events": {
+            "b2_triple_inv": 61,
+            "odd_inv_h1": 5
+          },
+          "failed_values": 0,
+          "failed_return": 0
+        },
+        "synthetic": {
+          "rows": 648,
+          "simple_rows": 648,
+          "raw_sha256": "1551c50bd68c8391bd0cb88b0e42d11c0a95d2c9715865d0e5b9fe3a8ff9abbc",
+          "tape_sha256": "1fee22deeae99047cc59948a87b262a9999f1b3fce1788214a5edcdb358edbe1",
+          "DA_sha256": "b84d32dfedfa618a19d45eb00e69525dcef4c7324387e47db0eb9278cf25f223",
+          "b2_forward_events": {
+            "b2_triple": 4854,
+            "odd_h1": 672,
+            "stop": 612
+          },
+          "b2_inverse_events": {
+            "b2_triple_inv": 4854,
+            "odd_inv_h1": 672
+          },
+          "failed_values": 0,
+          "failed_return": 0
+        },
+        "extra": {
+          "rows": 5,
+          "simple_rows": 5,
+          "raw_sha256": "5afb10b98af676154002f29bbf7118d6168f84639165dcd9c14a316030b20012",
+          "tape_sha256": "6c00d6e19295692435e37571986fe67ceeb6919170c4238fddaaedfe8467f13a",
+          "DA_sha256": "6c5c4db2c00ce72480b6a3082792a6c9eccf52d1f711832144e3a31f5ddfd4ec",
+          "b2_forward_events": {
+            "b2_triple": 52,
+            "odd_h1": 3,
+            "stop": 5
+          },
+          "b2_inverse_events": {
+            "b2_triple_inv": 52,
+            "odd_inv_h1": 3
+          },
+          "failed_values": 0,
+          "failed_return": 0
+        }
+      },
+      "structural_identities": {
+        "block4_U_identity_verified_lanes": 64,
+        "block4_telescoping_Omega_identity_verified_lanes": 64,
+        "full_2x2_matrix_plus_tail_words_formula": "70 + 2*i (exceeds 74 words / 888 Q for all i >= 3; peak 138 words = 1,656 Q at i=34)",
+        "two_residual_placed_row_words_formula": "140 - 2*i (peak 138 words = 1,656 Q at i=1; >= 74 words for all i <= 33)",
+        "two_residual_placed_antidiag_words_formula": "68 + 4*k (peak 204 words = 2,448 Q at k=34)",
+        "peel_and_build_DG_to_DA_both_T": 137360,
+        "mobius_4b_frame_overflow_words": "2*b extra words above 70 (exceeds 889 Q for b >= 3; resolved to 71 words = 852 Q by our in-place factored handover)"
+      },
+      "scope": "All 103,737 reversed-moment inputs (R25/R27 cohorts): R13 (D*, A*) with no terminal inversion, greedy Factored-Mobius b=2 + all-odd round-trip, and Fused Half-GCD DA(35) on m=35 simple rows."
+    },
+    "gate_middle_block": {
+      "block": "16 -> 19 (3 consecutive digits d_16, d_17, d_18; L = 19 -> 16)",
+      "boundary_words": 70,
+      "boundary_Q": 840,
+      "peak_Q": 888,
+      "rows": 102400,
+      "chunks": 4,
+      "forward_T": 22344,
+      "return_T": 22956,
+      "total_T": 45300,
+      "T_per_digit_both": 15100.0,
+      "pending_HMR_at_phase": 96,
+      "HMR_forward": 2913,
+      "HMR_return": 3153,
+      "sign_lane_pairs": 621158400,
+      "forward_ops": {
+        "CX": 1606789,
+        "CCX": 22344,
+        "X": 184,
+        "HMR": 2913,
+        "CZ_IF": 56151,
+        "Z_IF": 4500,
+        "SWAP": 1628
+      },
+      "return_ops": {
+        "CX": 1724349,
+        "CCX": 22956,
+        "X": 208,
+        "HMR": 3153,
+        "CZ_IF": 60731,
+        "Z_IF": 4950,
+        "SWAP": 1676
+      },
+      "forward_ledger": {
+        "step1_d0_y": 291,
+        "tau_enter_fwd": 600,
+        "f2_mul_sweep": 2742,
+        "border_q0_q1": 2256,
+        "tau_exit_fwd": 516,
+        "flip_d1": 192,
+        "flip_u0": 192,
+        "norm_tail": 1812,
+        "ratio_inv17": 6633,
+        "add_c1_c2": 1068,
+        "tau_enter_div": 600,
+        "f2_div_sweep": 2544,
+        "tau_exit_div": 516,
+        "form_d2": 570,
+        "scale_out": 1812
+      },
+      "return_ledger": {
+        "scale_out": 2232,
+        "form_d2": 570,
+        "tau_enter_div": 600,
+        "f2_div_sweep": 2544,
+        "tau_exit_div": 516,
+        "add_c1_c2": 1068,
+        "ratio_inv17": 6633,
+        "flip_u0": 228,
+        "norm_tail": 1812,
+        "flip_d1": 228,
+        "tau_enter_fwd": 600,
+        "border_q0_q1": 2256,
+        "f2_mul_sweep": 2742,
+        "tau_exit_fwd": 516,
+        "step1_d0_y": 411
+      },
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "negative_control_caught": true,
+      "input_sha256": "50e6cd31b8bbeb0872652b1d0b1f35d758cee81d0f0037cb6c83737f42e1c61b",
+      "output_sha256": "c893459cea108b80df2357c8ea52108c62726153bd56cd88f9bb1d4fa867d4c9",
+      "no_supplied_pivot_or_oracle": true,
+      "comparison_R27_whole18_1digit_both_T": 39610,
+      "comparison_R23_neon_local_16_18_k1_both_T": 70092,
+      "comparison_R23_neon_local_16_18_k2_both_T": 49002,
+      "per_digit_ratio_vs_R27_whole18": 2.623,
+      "scope": "Exact gate-level 3-consecutive-digit middle block 16->19 (reversed moments, active simple cut) on all 102,400 weighted w_k^2 inputs. No supplied pivot, low tap, or length oracle. Does not include preceding/following blocks, odd-jump coherent routing, stop controls, or R13 first_column."
+    },
+    "empirical_rank_measurements": {
+      "sample_rows": 2048,
+      "degree_m": 35,
+      "b2_11block_plus_fc_spare0": {
+        "spare_bits_credited": 0,
+        "total_new_bits_both": 12348,
+        "T42_model_fwd": 21630,
+        "T42_model_ret": 21588,
+        "T42_model_both": 43218,
+        "cuts": [
+          {
+            "cut": "S_0->3",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1681,
+            "new_fwd": 840,
+            "new_ret": 840,
+            "T42_both": 5880
+          },
+          {
+            "cut": "S_3->6",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1609,
+            "new_fwd": 768,
+            "new_ret": 768,
+            "T42_both": 5376
+          },
+          {
+            "cut": "S_6->9",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1537,
+            "new_fwd": 696,
+            "new_ret": 696,
+            "T42_both": 4872
+          },
+          {
+            "cut": "S_9->12",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1465,
+            "new_fwd": 624,
+            "new_ret": 624,
+            "T42_both": 4368
+          },
+          {
+            "cut": "S_12->15",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1393,
+            "new_fwd": 552,
+            "new_ret": 552,
+            "T42_both": 3864
+          },
+          {
+            "cut": "S_15->18",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1321,
+            "new_fwd": 480,
+            "new_ret": 480,
+            "T42_both": 3360
+          },
+          {
+            "cut": "S_18->21",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1249,
+            "new_fwd": 408,
+            "new_ret": 408,
+            "T42_both": 2856
+          },
+          {
+            "cut": "S_21->24",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1177,
+            "new_fwd": 336,
+            "new_ret": 336,
+            "T42_both": 2352
+          },
+          {
+            "cut": "S_24->27",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1105,
+            "new_fwd": 264,
+            "new_ret": 264,
+            "T42_both": 1848
+          },
+          {
+            "cut": "S_27->30",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1033,
+            "new_fwd": 192,
+            "new_ret": 192,
+            "T42_both": 1344
+          },
+          {
+            "cut": "S_30->33",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 961,
+            "new_fwd": 120,
+            "new_ret": 120,
+            "T42_both": 840
+          },
+          {
+            "cut": "S_33->tape",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 889,
+            "new_fwd": 48,
+            "new_ret": 48,
+            "T42_both": 336
+          },
+          {
+            "cut": "tape->DA",
+            "rX": 841,
+            "rY": 853,
+            "rXY": 1693,
+            "new_fwd": 852,
+            "new_ret": 840,
+            "T42_both": 5922
+          }
+        ]
+      },
+      "b2_11block_plus_fc_spare49": {
+        "spare_bits_credited": 49,
+        "total_new_bits_both": 11076,
+        "T42_model_fwd": 19446,
+        "T42_model_ret": 19404,
+        "T42_model_both": 38850,
+        "cuts": [
+          {
+            "cut": "S_0->3",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1681,
+            "new_fwd": 791,
+            "new_ret": 791,
+            "T42_both": 5544
+          },
+          {
+            "cut": "S_3->6",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1609,
+            "new_fwd": 719,
+            "new_ret": 719,
+            "T42_both": 5040
+          },
+          {
+            "cut": "S_6->9",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1537,
+            "new_fwd": 647,
+            "new_ret": 647,
+            "T42_both": 4536
+          },
+          {
+            "cut": "S_9->12",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1465,
+            "new_fwd": 575,
+            "new_ret": 575,
+            "T42_both": 4032
+          },
+          {
+            "cut": "S_12->15",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1393,
+            "new_fwd": 503,
+            "new_ret": 503,
+            "T42_both": 3528
+          },
+          {
+            "cut": "S_15->18",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1321,
+            "new_fwd": 431,
+            "new_ret": 431,
+            "T42_both": 3024
+          },
+          {
+            "cut": "S_18->21",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1249,
+            "new_fwd": 359,
+            "new_ret": 359,
+            "T42_both": 2520
+          },
+          {
+            "cut": "S_21->24",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1177,
+            "new_fwd": 287,
+            "new_ret": 287,
+            "T42_both": 2016
+          },
+          {
+            "cut": "S_24->27",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1105,
+            "new_fwd": 215,
+            "new_ret": 215,
+            "T42_both": 1512
+          },
+          {
+            "cut": "S_27->30",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1033,
+            "new_fwd": 143,
+            "new_ret": 143,
+            "T42_both": 1008
+          },
+          {
+            "cut": "S_30->33",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 961,
+            "new_fwd": 71,
+            "new_ret": 71,
+            "T42_both": 504
+          },
+          {
+            "cut": "S_33->tape",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 889,
+            "new_fwd": 0,
+            "new_ret": 0,
+            "T42_both": 0
+          },
+          {
+            "cut": "tape->DA",
+            "rX": 841,
+            "rY": 853,
+            "rXY": 1693,
+            "new_fwd": 803,
+            "new_ret": 791,
+            "T42_both": 5586
+          }
+        ]
+      },
+      "b8_4block_plus_fc_spare49": {
+        "spare_bits_credited": 49,
+        "total_new_bits_both": 5330,
+        "T42_model_fwd": 9366,
+        "T42_model_ret": 9324,
+        "T42_model_both": 18690,
+        "cuts": [
+          {
+            "cut": "S_0->9",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1681,
+            "new_fwd": 791,
+            "new_ret": 791,
+            "T42_both": 5544
+          },
+          {
+            "cut": "S_9->18",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1465,
+            "new_fwd": 575,
+            "new_ret": 575,
+            "T42_both": 4032
+          },
+          {
+            "cut": "S_18->27",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1249,
+            "new_fwd": 359,
+            "new_ret": 359,
+            "T42_both": 2520
+          },
+          {
+            "cut": "S_27->tape",
+            "rX": 841,
+            "rY": 841,
+            "rXY": 1033,
+            "new_fwd": 143,
+            "new_ret": 143,
+            "T42_both": 1008
+          },
+          {
+            "cut": "tape->DA",
+            "rX": 841,
+            "rY": 853,
+            "rXY": 1693,
+            "new_fwd": 803,
+            "new_ret": 791,
+            "T42_both": 5586
+          }
+        ]
+      },
+      "single_e2e_cut_spare49": {
+        "spare_bits_credited": 49,
+        "total_new_bits_both": 1594,
+        "T42_model_fwd": 2814,
+        "T42_model_ret": 2772,
+        "T42_model_both": 5586,
+        "cuts": [
+          {
+            "cut": "H->DA",
+            "rX": 841,
+            "rY": 853,
+            "rXY": 1693,
+            "new_fwd": 803,
+            "new_ret": 791,
+            "T42_both": 5586
+          }
+        ]
+      },
+      "model_note": "Conditional rank bound (42 T per 12 new GF(2) dimensions across visible cuts, crediting all 49 spare bits below 889 Q). Bounds only implementations that materialize these intermediate cuts; not an unconditional circuit lower bound."
+    },
+    "sources": {
+      "R27/chair/product.py": "9e5c314ba0835b109aa57245f99f5f047fcec6b25060b2004ea1032f798b99a8",
+      "R27/chair/normalized_product.py": "3cf73fff9a39801b937fa77b3b08b5258fb63999277d00a13fc09743f5b91f65",
+      "R27/receipts/product.json": "4c056b9515653c29520ffd7018764abb227624a3ba329ab41a8f41c42c11fd5c",
+      "R27/receipts/whole18.json": "c7c3f0a813527f21db6f06655558a45852d170a5c3e8ad836013cba5e48ab0ca",
+      "R17/chair/ratio.py": "4e9e1d7394b3cffe723e84f09d0b311ea3385d0cb39480ce40154376862ef31a",
+      "R13/chair/head.py": "7d0fc6ce3a81764c6cf96f70aaf405a86789e186001452da2eaf342af89d708c",
+      "R13/chair/odd.py": "22a1ef12d9852365bdff744b99af880996fc2d22f204c0ae762d616f7e99865c",
+      "R13/chair/first_column.py": "5df3aef54beb68d5e5106610540dec5925480560fda37e60fa61247544cbb197"
+    }
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "official_run": false,
+    "upload": false,
+    "target_input_budget_both_T": 160000,
+    "pareto_pricing_simple_path": {
+      "first_column_R13_verified_T": {
+        "forward": 29444,
+        "return_": 39236,
+        "both": 68680
+      },
+      "peel_and_build_DG_to_DA_both_T": 137360,
+      "uniform_b2_chain": {
+        "blocks": [
+          {
+            "L": 35,
+            "r": 33,
+            "fwd_T": 44817,
+            "ret_T": 45429,
+            "total_T": 90246,
+            "inv_both_T": 42372
+          },
+          {
+            "L": 32,
+            "r": 30,
+            "fwd_T": 40164,
+            "ret_T": 40776,
+            "total_T": 80940,
+            "inv_both_T": 36036
+          },
+          {
+            "L": 29,
+            "r": 27,
+            "fwd_T": 35808,
+            "ret_T": 36420,
+            "total_T": 72228,
+            "inv_both_T": 30294
+          },
+          {
+            "L": 26,
+            "r": 24,
+            "fwd_T": 31650,
+            "ret_T": 32262,
+            "total_T": 63912,
+            "inv_both_T": 24948
+          },
+          {
+            "L": 23,
+            "r": 21,
+            "fwd_T": 27690,
+            "ret_T": 28302,
+            "total_T": 55992,
+            "inv_both_T": 19998
+          },
+          {
+            "L": 20,
+            "r": 18,
+            "fwd_T": 23631,
+            "ret_T": 24243,
+            "total_T": 47874,
+            "inv_both_T": 14850
+          },
+          {
+            "L": 17,
+            "r": 15,
+            "fwd_T": 19968,
+            "ret_T": 20580,
+            "total_T": 40548,
+            "inv_both_T": 10494
+          },
+          {
+            "L": 14,
+            "r": 12,
+            "fwd_T": 16602,
+            "ret_T": 17214,
+            "total_T": 33816,
+            "inv_both_T": 6732
+          },
+          {
+            "L": 11,
+            "r": 9,
+            "fwd_T": 13335,
+            "ret_T": 13947,
+            "total_T": 27282,
+            "inv_both_T": 3168
+          },
+          {
+            "L": 8,
+            "r": 6,
+            "fwd_T": 10761,
+            "ret_T": 11373,
+            "total_T": 22134,
+            "inv_both_T": 990
+          },
+          {
+            "L": 5,
+            "r": 3,
+            "fwd_T": 8781,
+            "ret_T": 9393,
+            "total_T": 18174,
+            "inv_both_T": 0
+          }
+        ],
+        "extraction_only_both_T": 554360,
+        "inversions_only_both_T": 189882,
+        "full_to_DA_both_T": 623040,
+        "over_160k_T": 463040
+      },
+      "optimal_variable_mobius_plus_fc": {
+        "tape_extraction_both_T": 329924,
+        "full_to_DA_both_T": 398604,
+        "plan": [
+          "mobius_b12(L=35->L=22)",
+          "mobius_b8(L=22->L=13)",
+          "mobius_b4(L=13->L=8)",
+          "mobius_b3(L=8->L=4)",
+          "leaf4_r14jet4"
+        ],
+        "over_160k_T": 238604
+      },
+      "fused_hgcd_DA_tree": {
+        "optimal_both_T": 398604,
+        "plan": "tape+fc(35)",
+        "explicit_split_17_1_17_level0_only_both_T": 201458,
+        "explicit_split_17_1_17_level0_parts": {
+          "q17_shift_both_T": 30096,
+          "tail18_mobius_both_T": 60186,
+          "convert_FA_to_FG_both_T": 40520,
+          "merge_FG18_DA17_both_T": 70656
+        },
+        "explicit_split_17_1_17_full_both_T": 420714,
+        "over_160k_T": 238604
+      },
+      "inversion_plus_fc_floors": {
+        "b=1_step=2": {
+          "block_size_b": 1,
+          "digits_per_block": 2,
+          "inversion_lengths": [
+            34,
+            32,
+            30,
+            28,
+            26,
+            24,
+            22,
+            20,
+            18,
+            16,
+            14,
+            12,
+            10,
+            8,
+            6,
+            4,
+            2
+          ],
+          "inversions_only_both_T": 295020,
+          "inversions_plus_first_column_both_T": 363700,
+          "over_160k_before_frames_and_sweeps_T": 203700
+        },
+        "b=2_step=3": {
+          "block_size_b": 2,
+          "digits_per_block": 3,
+          "inversion_lengths": [
+            33,
+            30,
+            27,
+            24,
+            21,
+            18,
+            15,
+            12,
+            9,
+            6,
+            3
+          ],
+          "inversions_only_both_T": 189882,
+          "inversions_plus_first_column_both_T": 258562,
+          "over_160k_before_frames_and_sweeps_T": 98562
+        },
+        "b=3_step=4": {
+          "block_size_b": 3,
+          "digits_per_block": 4,
+          "inversion_lengths": [
+            32,
+            28,
+            24,
+            20,
+            16,
+            12,
+            8,
+            4
+          ],
+          "inversions_only_both_T": 135828,
+          "inversions_plus_first_column_both_T": 204508,
+          "over_160k_before_frames_and_sweeps_T": 44508
+        },
+        "b=4_step=5": {
+          "block_size_b": 4,
+          "digits_per_block": 5,
+          "inversion_lengths": [
+            31,
+            26,
+            21,
+            16,
+            11,
+            6
+          ],
+          "inversions_only_both_T": 104544,
+          "inversions_plus_first_column_both_T": 173224,
+          "over_160k_before_frames_and_sweeps_T": 13224
+        },
+        "b=5_step=6": {
+          "block_size_b": 5,
+          "digits_per_block": 6,
+          "inversion_lengths": [
+            30,
+            24,
+            18,
+            12,
+            6
+          ],
+          "inversions_only_both_T": 83556,
+          "inversions_plus_first_column_both_T": 152236,
+          "over_160k_before_frames_and_sweeps_T": -7764
+        },
+        "b=6_step=7": {
+          "block_size_b": 6,
+          "digits_per_block": 7,
+          "inversion_lengths": [
+            29,
+            22,
+            15,
+            8
+          ],
+          "inversions_only_both_T": 68904,
+          "inversions_plus_first_column_both_T": 137584,
+          "over_160k_before_frames_and_sweeps_T": -22416
+        },
+        "b=8_step=9": {
+          "block_size_b": 8,
+          "digits_per_block": 9,
+          "inversion_lengths": [
+            27,
+            18,
+            9
+          ],
+          "inversions_only_both_T": 48312,
+          "inversions_plus_first_column_both_T": 116992,
+          "over_160k_before_frames_and_sweeps_T": -43008
+        },
+        "b=11_step=12": {
+          "block_size_b": 11,
+          "digits_per_block": 12,
+          "inversion_lengths": [
+            24,
+            12
+          ],
+          "inversions_only_both_T": 31680,
+          "inversions_plus_first_column_both_T": 100360,
+          "over_160k_before_frames_and_sweeps_T": -59640
+        },
+        "b=17_step=18": {
+          "block_size_b": 17,
+          "digits_per_block": 18,
+          "inversion_lengths": [
+            18
+          ],
+          "inversions_only_both_T": 14850,
+          "inversions_plus_first_column_both_T": 83530,
+          "over_160k_before_frames_and_sweeps_T": -76470
+        }
+      },
+      "budget_target_both_T": 160000
+    },
+    "best_projected_full_input_both_T": 398604,
+    "blocker_summary": "Every single-place q-adic route under 889 Q hits a quantitative Pareto wall above 160k T: (1) forward right-multiplication preserves rows (F,G) rather than Column 1 (D,A), while full T_i+tail requires 70+2i words (>889 Q for i>=3, 1,656 Q peak) and (D,G)<->(D,A) peel-and-build alone costs 137,360 T; (2) two-residual O(N^2) placed.py needs 140-2i words (1,656 Q at i=1); (3) our 71-word In-Place Factored-Mobius route resolves the R14/R17 4b-word frame overflow and cuts middle-block cost to 15,100 T/digit at 888 Q (2.6x below R27 whole18), yet across all block partitions and fused Half-GCD trees the sum of ratio inversions, banded F_b sweeps, in-place (F_b,A_b)<->(F_b,G_b) frame handovers, and first_column/merge still lands well above the 160,000 T both-directions target before coherent jump/stop controls.",
+    "missing": [
+      "Other blocks (L=35..5) and initial/terminal boundary wiring from 70 reversed raw moments to R13 first_column",
+      "Coherent odd-jump (h >= 3) and terminal-stop (m < 35) quantum control routing on gates",
+      "Integration with R13 first_column (68,680 T simple) and R24/R28 squarefree adapter + #76 S3/Chien",
+      "Full global width/charge reconciliation and independent qualification (no KMB/KMX emission or verifier)"
+    ]
+  }
+}

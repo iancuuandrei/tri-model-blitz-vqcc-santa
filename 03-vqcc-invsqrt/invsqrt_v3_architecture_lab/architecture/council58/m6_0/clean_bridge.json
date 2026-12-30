@@ -1,0 +1,121 @@
+{
+  "complete_circuit": false,
+  "peak_per_block": 35,
+  "domain": 3133452,
+  "distinct_back_inputs": 3133452,
+  "margin": 28958391,
+  "worst_margin_x": 1075946,
+  "max_error_ratio": 0.9999543821047614,
+  "front": {
+    "measurements": 629,
+    "products_by_probability": {
+      "1": 789,
+      "1/2": 45,
+      "1/4": 3
+    },
+    "static": 837,
+    "expected": 812.25,
+    "products_by_kind": {
+      "CCX": 744.25,
+      "CSWAP": 66.0,
+      "CCZ": 2.0
+    },
+    "phases": {
+      "direct_t": 1
+    },
+    "arbitrary_wires": []
+  },
+  "back": {
+    "measurements": 369,
+    "products_by_probability": {
+      "1": 479,
+      "1/2": 65
+    },
+    "static": 544,
+    "expected": 511.5,
+    "products_by_kind": {
+      "CCX": 473.0,
+      "CSWAP": 17.0,
+      "CCZ": 21.5
+    },
+    "phases": {
+      "arbitrary": 33,
+      "clifford": 1
+    },
+    "arbitrary_wires": [
+      2,
+      3,
+      26,
+      27
+    ]
+  },
+  "proofs": [
+    {
+      "kmx_sha256": "3a38758ea7965fe1039964f9797fe84c7a5f5329cf10c9d44f560b865238d9ec",
+      "measurements": 629,
+      "residual_signs": 0,
+      "input_restored": true,
+      "scratch_clean": true,
+      "external_measurements": 585,
+      "fixed_phase_operations": 2,
+      "local_measurements": 44,
+      "conditional_intervals": 34,
+      "assignments_checked": 70,
+      "largest_group": 2,
+      "nested_controls": 1,
+      "nested_assignments": 4,
+      "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin"
+    },
+    {
+      "kmx_sha256": "30fea91b6e5670e53dbba6a6d758a8b99b19c6a64b8c4b7108b352c4ff89e14f",
+      "measurements": 369,
+      "residual_signs": 0,
+      "input_restored": true,
+      "scratch_clean": true,
+      "external_measurements": 347,
+      "local_measurements": 22,
+      "conditional_intervals": 21,
+      "assignments_checked": 42,
+      "largest_group": 1,
+      "result": "all measured sign coefficients vanish; all conditioned data intervals rejoin"
+    }
+  ],
+  "front_split_operation": 5226,
+  "front_wires": [
+    26,
+    27,
+    29,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    28
+  ],
+  "arithmetic_two_blocks": 1323.75,
+  "phase": 240.81203984901856,
+  "strict_budget_remaining": 92.58081729383855,
+  "unpriced": [
+    "reversible P to U arithmetic, inverse, its own work wires and measurement phases"
+  ],
+  "scope": "Numerical bridge, two separately parsed KMX programs, complete reference comparison. No score for the unfinished combination.",
+  "clean_front_wires": [
+    32,
+    34,
+    31,
+    33,
+    25,
+    30
+  ]
+}

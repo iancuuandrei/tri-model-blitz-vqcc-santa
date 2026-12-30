@@ -1,0 +1,352 @@
+{
+  "schema": "recombination_report_v3_post_council_02",
+  "total_discoveries": 39,
+  "stepping_stones_from_failed_runs": [
+    "D-CHEM-0009",
+    "D-CHEM-0013",
+    "D-CHEM-0014",
+    "D-CHEM-0016",
+    "D-CHEM-0018",
+    "D-CHEM-0019",
+    "D-CHEM-0021",
+    "D-CHEM-0022",
+    "D-CHEM-0023",
+    "D-CHEM-0026",
+    "D-CHEM-0028",
+    "D-CHEM-0029",
+    "D-CHEM-0030",
+    "D-CHEM-0031",
+    "D-CHEM-0032",
+    "D-CHEM-0033",
+    "D-CHEM-0038",
+    "D-CHEM-0039"
+  ],
+  "auto_reopened_failures": [
+    {
+      "failure_id": "F-CHEM-02/25",
+      "summary": "28/63/24 (A=1840, H16=115) under separated 4+7 has verified cost 5,791 CCX (319.69M) and exact lower bound 4,875 CCX = 286.16M > 267.48M (1,453 forced evictions); 0/5 follower fits passed",
+      "triggers": [
+        [
+          "Compilator local reversibil fără HMR și variantă cu HMR corectat",
+          "D-CHEM-0026"
+        ],
+        [
+          "relaxes:Un singur produs încrucișat pentru fiecare CCX",
+          "D-CHEM-0026"
+        ]
+      ]
+    },
+    {
+      "failure_id": "F-CHEM-15/20/22",
+      "summary": "Frozen 4+ locks of L=12 (33.8 mHa) and 2+ locks of L=6 (63.0 mHa) failed without GPU prefix co-training; D-CHEM-0024 verified Split-L (12,6) frozen QR=138.5 mHa and SL(7,6) frozen QR=333.1 mHa",
+      "triggers": [
+        [
+          "cross_lane_lsb_only_parity_P_LSB",
+          "D-CHEM-0019"
+        ],
+        [
+          "relaxes:dense_P_must_couple_MSBs_b3_to_b5",
+          "D-CHEM-0019"
+        ],
+        [
+          "v8_plsb_splitL_patch_dropin_module",
+          "D-CHEM-0024"
+        ]
+      ]
+    },
+    {
+      "failure_id": "F-CHEM-23",
+      "summary": "Frozen M=32 GF(2) CP-rank projection failed 0/280 (best 103.55/29.42 mHa)",
+      "triggers": [
+        [
+          "cross_lane_lsb_only_parity_P_LSB",
+          "D-CHEM-0019"
+        ],
+        [
+          "relaxes:dense_P_must_couple_MSBs_b3_to_b5",
+          "D-CHEM-0019"
+        ]
+      ]
+    },
+    {
+      "failure_id": "F-CHEM-26",
+      "summary": "Sparse u_b (44% zero words -> 288 mHa; >=2,604/2,926 pairs required), region/block localization (59-204 mHa), and shared vector dictionaries D<<R*B (4.3x weaker per RC, 0 CCX saved) all fail (C1 Pista D)",
+      "triggers": [
+        [
+          "cross_lane_lsb_only_parity_P_LSB",
+          "D-CHEM-0019"
+        ]
+      ]
+    },
+    {
+      "failure_id": "F-CHEM-32",
+      "summary": "Full-chain adjacent & multi-even 4-row bank-coupled locks (L=12 / L16=8 d=80): 0/11 fresh adjacent pairs passed in #92 (closest 20.096/20.339 mHa; 2-lock d=80 span floor >=26.09 mHa); in #93, 4-even L=12 failed (25.6-26.4 mHa), 2-even d=80 failed (31.6-33.4 mHa), and 0%-pinned adjacent B0..B12 degraded +24..+117 mHa (NO-GO for Colab full-chain adjacent L=12/L16=8!)",
+      "triggers": [
+        [
+          "odd_m20_planted_r10_218ccx_emitter",
+          "D-CHEM-0024"
+        ],
+        [
+          "splitL_12_6_shared_188_180ccx_emitter",
+          "D-CHEM-0024"
+        ],
+        [
+          "v8_plsb_splitL_patch_dropin_module",
+          "D-CHEM-0024"
+        ]
+      ]
+    },
+    {
+      "failure_id": "F-CHEM-33",
+      "summary": "Arbitrary bank 0..4 decoupling across all followers (+40..+57 CCX/follower = +575..+779 CCX/pass Reviewer B; exact fb=5 +20..+33 CCX/follower D-CHEM-0024), naive decoupled compile (m->30 = 293 CCX), weak L_04=4 patch (e1=24.4-43.0 mHa), SL(7c,7c) frozen (QR=437.7 mHa), and #90 discrete 2-opt (1.276M pairs -> 20.174 mHa, D-CHEM-0027)",
+      "triggers": [
+        [
+          "decoupled_banks_0_1_fb2_plus13ccx_patch",
+          "D-CHEM-0024"
+        ],
+        [
+          "h1_prime_eigenvector_rotation_e1_cure",
+          "D-CHEM-0024"
+        ]
+      ]
+    },
+    {
+      "failure_id": "F-CHEM-34",
+      "summary": "Information-theoretic counting floor (D-CHEM-0025): ANY incompressible 30-effective-bit table at J=5 requires >=185 CCX/loader as XOR oracle, >=159 as arbitrary involution, and >=137 even with 5 free MSB/gauge bits (>=200.50M score floor)",
+      "triggers": [
+        [
+          "Compilator local reversibil fără HMR și variantă cu HMR corectat",
+          "D-CHEM-0026"
+        ],
+        [
+          "v8_plsb_splitL_patch_dropin_module",
+          "D-CHEM-0024"
+        ]
+      ]
+    }
+  ],
+  "ranked_lego_stacks": [
+    {
+      "name": "STACK-0 (CERTIFIED #89): 11/127/37 + 8x m=22 pure-M16 + 5+5+5",
+      "tier": "CERTIFIED_BASELINE",
+      "bricks": [
+        "D-CHEM-0001",
+        "D-CHEM-0003",
+        "D-CHEM-0004",
+        "D-CHEM-0017"
+      ],
+      "projection": {
+        "shape": "11/127/37",
+        "A": 1473,
+        "Q": 405,
+        "T_nl": 6439,
+        "CCX_pass": 3817,
+        "lambda_eff": 46.9295,
+        "score_M": 267.478
+      },
+      "note": "3/3 Official WSL CERTIFIED at 267,477,822.73 (peak RSS 933.41 MiB, 26.59 MiB margin).",
+      "conflicts": [],
+      "synergy_count": 2,
+      "valid": true
+    },
+    {
+      "name": "STACK-1A-REV (LIVE IN #94): 11/127/37 Row-Independent L=15 P_LSB + Planted Pure-High + odd_m20 (218/202/186 CCX, +0 patch or surgical fb=2)",
+      "tier": "ACTIVE_GPU94_PRIMARY",
+      "bricks": [
+        "D-CHEM-0001",
+        "D-CHEM-0003",
+        "D-CHEM-0004",
+        "D-CHEM-0005",
+        "D-CHEM-0010",
+        "D-CHEM-0017",
+        "D-CHEM-0019",
+        "D-CHEM-0020",
+        "D-CHEM-0024"
+      ],
+      "projection": {
+        "shape": "11/127/37",
+        "A": 1473,
+        "Q": 405,
+        "T_nl": 6439,
+        "CCX_pass": 3061,
+        "lambda_eff": 46.922,
+        "score_M": 238.702
+      },
+      "note": "ZERO 4-row bank parity coupling! Verified 15-loader proofs in #94: B2_14 = 3,061 CCX (238.7M) & M1_14 = 3,292 CCX (247.5M); surgical fb=2 (+13..+18 CCX) cures e1 if needed.",
+      "conflicts": [],
+      "synergy_count": 6,
+      "valid": true
+    },
+    {
+      "name": "STACK-1B-HYBRID (DISJOINT TERMINAL HYBRID): #89 + 2x183 Disjoint L=12 (#93) + 132-CCX Terminal (#92) + odd_m20",
+      "tier": "VERIFIED_HYBRID_CASH",
+      "bricks": [
+        "D-CHEM-0001",
+        "D-CHEM-0003",
+        "D-CHEM-0004",
+        "D-CHEM-0006",
+        "D-CHEM-0007",
+        "D-CHEM-0010",
+        "D-CHEM-0017",
+        "D-CHEM-0020",
+        "D-CHEM-0026",
+        "D-CHEM-0028",
+        "D-CHEM-0029"
+      ],
+      "projection": {
+        "shape": "11/127/37",
+        "A": 1473,
+        "Q": 405,
+        "T_nl": 6439,
+        "CCX_pass": 3620,
+        "lambda_eff": 46.922,
+        "score_M": 259.948
+      },
+      "note": "All pieces already individually ALL-GREEN verified on raw FCIDUMP (#92 132-CCX, #93 2x183 disjoint, #89 8xm22).",
+      "conflicts": [],
+      "synergy_count": 6,
+      "valid": true
+    },
+    {
+      "name": "STACK-2B-REV (AUDITED V8-OMEGA SPLIT-L 12,6 SHARED on 11/127/37): 14x SL(12,6) sh r=8 H (188 CCX) + B0 (284 CCX)",
+      "tier": "AUDITED_V8_SPLITL_12_6",
+      "bricks": [
+        "D-CHEM-0001",
+        "D-CHEM-0002",
+        "D-CHEM-0003",
+        "D-CHEM-0004",
+        "D-CHEM-0005",
+        "D-CHEM-0006",
+        "D-CHEM-0007",
+        "D-CHEM-0010",
+        "D-CHEM-0013",
+        "D-CHEM-0015",
+        "D-CHEM-0016",
+        "D-CHEM-0019",
+        "D-CHEM-0020",
+        "D-CHEM-0021",
+        "D-CHEM-0022",
+        "D-CHEM-0024"
+      ],
+      "projection": {
+        "shape": "11/127/37",
+        "A": 1473,
+        "Q": 405,
+        "T_nl": 6439,
+        "CCX_pass": 2916,
+        "lambda_eff": 46.9295,
+        "score_M": 233.228
+      },
+      "note": "Audit-clean arithmetic (284 + 14x188 = 2,916 CCX -> 233.23M; 12x188+826=3,082 -> 239.54M; SL 7,6 free-7th-mode 14x149+284=2,370 -> 212.47M). Pending GPU SHL320 convergence.",
+      "conflicts": [],
+      "synergy_count": 11,
+      "valid": true
+    },
+    {
+      "name": "STACK-2D-NONSEP (REOPENED 28/63/24 Q=390 via D-CHEM-0026): Non-Separated (u^q)(v^p) 2-Bank/CCX Compiler (247 CCX/loader) on PROVEN 7-Bit Shape!",
+      "tier": "REOPENED_PROVEN_B63_NONSEP",
+      "bricks": [
+        "D-CHEM-0001",
+        "D-CHEM-0002",
+        "D-CHEM-0005",
+        "D-CHEM-0010",
+        "D-CHEM-0016",
+        "D-CHEM-0018",
+        "D-CHEM-0019",
+        "D-CHEM-0024",
+        "D-CHEM-0026"
+      ],
+      "projection": {
+        "shape": "28/63/24",
+        "A": 1840,
+        "Q": 390,
+        "T_nl": 5885,
+        "CCX_pass": 3705,
+        "lambda_eff": 46.9276,
+        "score_M": 243.322
+      },
+      "note": "ZERO shape-capacity risk (28/63/24 ALREADY passed cold 7-bit at 19.01 mHa in #60!) + Q=390 (-15 Q) + T_nl=5,885 (-554 T) + D-CHEM-0026 breaks 4,875-CCX separated LB by -1,170 CCX -> 243.13M at 247 CCX/loader (sub-230M with P_LSB)!",
+      "conflicts": [],
+      "synergy_count": 4,
+      "valid": true
+    },
+    {
+      "name": "STACK-REJECTED-A1 (CLOSED BY #92): D-CHEM-0025 A1 Sign-Twist Templates (124.12 mHa Wall)",
+      "tier": "REJECTED_CONFLICT_CONTROL",
+      "bricks": [
+        "D-CHEM-0025",
+        "D-CHEM-0028"
+      ],
+      "projection": {
+        "shape": "11/127/37",
+        "A": 1473,
+        "Q": 405,
+        "T_nl": 6439,
+        "CCX_pass": 1660,
+        "lambda_eff": 46.9295,
+        "score_M": 185.484
+      },
+      "note": "Auto-flagged Conflicting: #92 proved 256/128 templates x unconstrained signs + exact PSD recovery stalls at 124.12/206.52 mHa (span floor 54.41 mHa).",
+      "conflicts": [
+        [
+          "D-CHEM-0025",
+          "D-CHEM-0028"
+        ]
+      ],
+      "synergy_count": 0,
+      "valid": false
+    },
+    {
+      "name": "STACK-REJECTED-SHAPES (CLOSED BY #91): Uncharted B=16/47/63/95 Low-RC Shapes (14.74-189.12 mHa)",
+      "tier": "REJECTED_CONFLICT_CONTROL",
+      "bricks": [
+        "D-CHEM-0001",
+        "D-CHEM-0023"
+      ],
+      "projection": {
+        "shape": "22/63/26",
+        "A": 1462,
+        "Q": 390,
+        "T_nl": 5444,
+        "CCX_pass": 2600,
+        "lambda_eff": 46.88,
+        "score_M": 194.606
+      },
+      "note": "Auto-flagged Conflicting: #91 (26 cold replays) proved 87/16/5 (126.2), 28/47/28 (22.67), 22/63/26 (17.84), 15/95/29 (14.74) all miss 13 mHa continuous gate.",
+      "conflicts": [
+        [
+          "D-CHEM-0001",
+          "D-CHEM-0023"
+        ]
+      ],
+      "synergy_count": 0,
+      "valid": false
+    },
+    {
+      "name": "STACK-REJECTED-SEP28 (CLOSED BY C1 PISTA B): 28/63/24 under Separated 4+7",
+      "tier": "REJECTED_CONFLICT_CONTROL",
+      "bricks": [
+        "D-CHEM-0004",
+        "D-CHEM-0018"
+      ],
+      "projection": {
+        "shape": "28/63/24",
+        "A": 1840,
+        "Q": 390,
+        "T_nl": 5885,
+        "CCX_pass": 4875,
+        "lambda_eff": 46.93,
+        "score_M": 286.163
+      },
+      "note": "Auto-flagged Conflicting: separated 4+7 lower bound on A=1,840 is 4,875 CCX = 286.16M > 267.48M (reopened ONLY via D-CHEM-0026 non-separated compiler!).",
+      "conflicts": [
+        [
+          "D-CHEM-0004",
+          "D-CHEM-0018"
+        ]
+      ],
+      "synergy_count": 0,
+      "valid": false
+    }
+  ]
+}

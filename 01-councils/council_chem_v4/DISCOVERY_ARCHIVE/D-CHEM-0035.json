@@ -1,0 +1,164 @@
+{
+  "discovery_id": "D-CHEM-0035",
+  "title": "Long signed continuation, reset probe and mixed-rank follower islands on FeMoCo76o113e",
+  "source_run": "chem_astra_gpu98_227k_sub256m_and_r9_gamma0",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Additional zero-gamma steps after a positive warm-up can reduce grid error. Disjoint follower islands can trade that margin for lower loader cost.",
+  "mechanism": "Select the reset branch or uninterrupted trajectory by a matched 64-wave probe, then lock 984 + 160 waves. Minimize lane costs over common check labels, refit within the fixed assignment and evaluate actual physical words. Reopen the four-row L12 groups, alternate blockwise weight fitting with legal row moves, restore the one-body assignment, and recheck all loaders in both directions.",
+  "component": "unified_solver",
+  "requires": [
+    "Pinned local cold-source manifests",
+    "Unmodified raw reference and fixed shifts",
+    "M16 gauge",
+    "15 physical J=5 loaders"
+  ],
+  "provides": [
+    "Two continuation curves",
+    "Measured SHL1280 checkpoint ledger",
+    "Mixed-rank and four-row parity updates",
+    "Replayed loader traces"
+  ],
+  "incompatible_with": [
+    "Applying the 11-group loader constants to other shapes",
+    "Treating a partially locked grid as a submission"
+  ],
+  "relaxes_assumptions": [
+    "A three-link chain need not have identical ranks at every link",
+    "The best continuous state need not win a short quantization probe"
+  ],
+  "resource_delta": {
+    "reference_ccx": 3675,
+    "ccx": 3639,
+    "change_ccx": -36,
+    "projected_score": 260801819.03708598,
+    "projected_change": -1279286.1596425176,
+    "score_status": "PROJECTED",
+    "Q": 405,
+    "T_nl": 6439
+  },
+  "assumptions": [
+    "Same local evaluator, shape 11/127/37 and seven-bit words",
+    "No claim of a globally optimal circuit or formal competition assessment"
+  ],
+  "evidence": {
+    "records": [
+      "RESULTS.json",
+      "raw_vectors98.json",
+      "independent_best.json",
+      "proof_best.json",
+      "audit98.json"
+    ],
+    "sha256": "2221ab4ab9bbf6bdb199cb825737fa24f282ba0f8ec577ac9c97224b6dc361b3",
+    "source": "endgame",
+    "arm": "N1final",
+    "mHa": [
+      19.96102348592068,
+      19.996646138330416
+    ],
+    "postfit_mHa": 17.420036102453746,
+    "r9_gate": "OPEN",
+    "checks": 44190,
+    "mutations": 90
+  },
+  "counterexamples": [
+    {
+      "arm": "H1",
+      "e1": 28.85465415814281,
+      "e2": 22.2884572128791
+    },
+    {
+      "arm": "H1allordered",
+      "e1": 30.767126392076612,
+      "e2": 20.590147073714146
+    },
+    {
+      "arm": "H1mix",
+      "e1": 26.327622591641045,
+      "e2": 20.950510345590875
+    },
+    {
+      "arm": "H1ordered",
+      "e1": 25.281869558054765,
+      "e2": 21.184827167025148
+    },
+    {
+      "arm": "H1right",
+      "e1": 26.784291275605778,
+      "e2": 20.318511942370417
+    },
+    {
+      "arm": "H2",
+      "e1": 33.941339946086174,
+      "e2": 21.94708540198311
+    },
+    {
+      "arm": "H2B3",
+      "e1": 30.83907585220852,
+      "e2": 23.242091561238983
+    },
+    {
+      "arm": "H2lite",
+      "e1": 26.42217251849441,
+      "e2": 21.63283725165825
+    },
+    {
+      "arm": "H2six",
+      "e1": 25.817670823566473,
+      "e2": 21.54350725304263
+    },
+    {
+      "arm": "H3",
+      "e1": 34.4916475696766,
+      "e2": 23.76633274840625
+    },
+    {
+      "arm": "H3safe",
+      "e1": 31.350473234222708,
+      "e2": 22.689232406498537
+    },
+    {
+      "arm": "H4",
+      "e1": 33.170337493740874,
+      "e2": 21.510923007087815
+    },
+    {
+      "arm": "H4full",
+      "e1": 39.74454157398761,
+      "e2": 21.289583422968892
+    },
+    {
+      "arm": "H4safe",
+      "e1": 29.31496374208025,
+      "e2": 23.06319999806183
+    },
+    {
+      "arm": "H5",
+      "e1": 23.423539346762215,
+      "e2": 20.614839765114034
+    },
+    {
+      "arm": "H5pair",
+      "e1": 24.45543661160102,
+      "e2": 20.55568304632321
+    }
+  ],
+  "implementation_patch": [
+    "depth98.py",
+    "lock98.py",
+    "project96.py",
+    "improve98.py",
+    "bank98.py",
+    "exact98.py",
+    "relax98.py",
+    "dual98.py",
+    "lead98.py",
+    "lead394_98.py",
+    "replay96.py"
+  ],
+  "reproduction_command": "pwsh -NoProfile -File .\\verify98.ps1",
+  "unresolved_questions": [
+    "How repeatable is the probe ranking across independent seeds?",
+    "Can alternate legal terminal bases reduce four-island loss?"
+  ]
+}

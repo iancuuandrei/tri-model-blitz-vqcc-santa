@@ -74,3 +74,32 @@ def search_assignment(plans,start,block,n,seed,tries=10):
     return best
 
 def signed(q):return (q.astype(int)+64)%128-64
+
+def separated(seed):
+    """Five complementary 3-bit spans for the least significant increments.
+
+    A pair of different lanes can supply any six-bit tag with low triples
+    alone. Choose distinct lines in GF(8)^2, and randomize each line basis.
+    """
+    from resources import rank
+    rng=np.random.default_rng(seed)
+    def mul(x,y):
+        v=0
+        for _ in range(3):
+            if y&1:v^=x
+            y>>=1; x<<=1
+            if x&8:x^=11
+        return v
+    out=[]
+    for a in rng.choice(9,5,replace=False):
+        span=[(x<<3 if a==8 else x|(mul(x,int(a))<<3)) for x in range(1,8)]
+        cols=[]
+        for j in rng.permutation(span):
+            if rank(cols+[int(j)])>len(cols):cols.append(int(j))
+        while len(cols)<6:
+            v=int(rng.integers(1,64))
+            if rank(cols+[v])>len(cols):cols.append(v)
+        out.append(cols)
+    for i,x in enumerate(out):
+        for y in out[:i]:assert rank(x[:3]+y[:3])==6
+    return np.tile(np.array(out,'u2'),(2,1))

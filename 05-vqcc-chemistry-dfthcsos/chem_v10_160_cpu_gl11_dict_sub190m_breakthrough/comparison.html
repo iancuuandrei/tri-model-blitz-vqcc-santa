@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+body{margin:0;color:var(--foreground);font:13px/1.35 var(--font-sans)}
+header,.key,.tick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:22px}
+b{font-weight:600}.key{font-size:12px;color:var(--muted-foreground)}.key i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.g{display:grid;grid-template-columns:150px minmax(0,1fr) 112px;gap:6px;align-items:center;margin-bottom:14px}
+small{display:block;color:var(--muted-foreground);font-size:11px}
+.bar{height:33px;position:relative;background:repeating-linear-gradient(to right,var(--border) 0px,var(--border) 1px,transparent 1px,transparent 20%);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.bar:after{position:absolute;content:"";left:40%;height:45px;border-left:1.5px dashed var(--foreground);opacity:.84}
+.bar i{display:block;height:10px;border-radius:0 2px 2px 0}
+.a{background:var(--chart-1)}.b{background:var(--chart-2)}
+.values{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.axis{margin-top:-6px;color:var(--muted-foreground);font-size:11px}.tick{justify-content:space-between;position:relative;gap:0}
+.tick span{position:absolute;left:40%;transform:translateX(-50%);white-space:nowrap;color:var(--foreground)}
+@media(max-width:530px){.g{grid-template-columns:93px minmax(0,1fr) 73px;font-size:12px}.values{white-space:normal;font-size:11px}.values span{display:block}.values em{display:none}.key{gap:9px}header{gap:5px;margin-bottom:15px}.tick span{font-size:10px}}
+</style></head><body>
+<header><b>11/127/37 · Raw FCIDUMP errors in mHa</b><div class="key"><span><i class="a"></i>e1</span><span><i class="b"></i>e2</span><span>Both must be ≤20</span></div></header>
+<div class="g"><div><b>#158 reference</b><small>Earlier run</small></div><div class="bar"><i class="a" style="width:51.96528%"></i><i class="b" style="width:46.22126%"></i></div><div class="values"><span>25.98</span><em> / </em><span>23.11</span></div></div><div class="g"><div><b>B14 only</b><small>Eight banks free</small></div><div class="bar"><i class="a" style="width:42.2604%"></i><i class="b" style="width:45.389%"></i></div><div class="values"><span>21.13</span><em> / </em><span>22.69</span></div></div><div class="g"><div><b>B14 repaired</b><small>Official PASS · rank 30</small></div><div class="bar"><i class="a" style="width:36.3285878%"></i><i class="b" style="width:38.79334%"></i></div><div class="values"><span>18.16</span><em> / </em><span>19.40</span></div></div><div class="g"><div><b>B13 + B14</b><small>Core rank 16</small></div><div class="bar"><i class="a" style="width:41.3136%"></i><i class="b" style="width:89.6112%"></i></div><div class="values"><span>20.66</span><em> / </em><span>44.81</span></div></div>
+<div class="g axis"><div></div><div class="tick"><b>0</b><span>20 limit</span><b>50</b></div></div></body></html>

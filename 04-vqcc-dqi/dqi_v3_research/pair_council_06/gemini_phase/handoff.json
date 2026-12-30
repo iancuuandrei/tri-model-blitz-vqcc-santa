@@ -1,0 +1,98 @@
+{
+  "track": "R6 gemini_phase / interpolation polynomials, child-numerator linear forms, data-access obstructions (s=1..4), and verified depth-11 (s=1) fused bridge+phase circuit at Q=876",
+  "input": "Lossless 750-qubit Elias-Fano encoding of the depth-11 (s=1) tree frontier: 50 Elias-Fano markers H[0..49] for top 4 prefix bits + 35 slots of (7 low prefix bits, 1 bit b_i, 12-bit depth-11 numerator word w_i), where nonzero degree-2 nodes store raw (N_{p,0}, N_{p,1}), degree-1 nodes store g_x, and p=0 stores (0..0, N_{0,r_0-1}). Algebraically also covers depths h=11,10,9,8 (s=1..4) child polynomials (N_p, D_p).",
+  "output": "Exact phase (-1)^(sum_{x in S} <M_x, e_x>) for all 4095 independent classical 12-bit masks M_x, with bit-exact restoration of all 750 input depth-11 numerator qubits, all 126 clean ancillas, and all 49152 classical mask bits (0 phase errors, 0 restoration errors, 0 unpaid HMR).",
+  "identity": "On affine window W_p = c_p + V_s with subspace vanishing polynomial L_s(X) = prod_{d in V_s}(X+d) (constant formal derivative L_s'(X) = l_{s,0} != 0, W_p(X) = L_s(X) + L_s(c_p)): hat_N_p(X) = [L_s(X) N_p(X) / D_p(X)]_{>=0} has no c_p dependence in the quotient and cancels zero padding X^m at p=0; phi_p = Tr(sum_{t=0}^{2^s-1} mu_{p,t} hat_n_{p,t}) = Tr(sum_{j=0}^{2^s-1} a_{p,j} M_{p,j}) = Tr(sum_{k=0}^{r_p-1} Lambda_k(p, Delta_p) N_{p,k}), with degree-blind Laurent recurrence M_{p,j} = n_j + sum_{i=1}^j d_i M_{p,j-i}. At depth 11 (s=1), c_i = [p_i == p_{i+1}] drives the involutive in-place bridge w_i ^= c_i*(2*p_i)*w_{i+1}, w_{i+1} ^= c_i*w_i (identity at p=0 without testing p != 0).",
+  "needs": [
+    "Reversible tree splitting circuit for levels h=1..11 (forward and inverse) from (N1, D) outputting directly to the 750-qubit depth-11 Elias-Fano frontier (or an explicit 851->750 converter within Q=876).",
+    "Competitive reversible implementation of H and H^-1."
+  ],
+  "provides": [
+    "Exact algebraic subspace-interpolation and Laurent-residue phase bridge verified with 0 errors across 102554 cases (102400 weighted + 40 common directed + 114 extra directed) at all four depths h=11,10,9,8 (s=1,2,3,4), including p=0 arbitrary zero-padding X^m.",
+    "Narrow data-access and width exclusions: exact unshifted raw-numerator table-bloat rank theorem rank_{GF(2^12)} = C(2^s+1, 2) in {1, 3, 10, 36, 136} and rank_{F_2} = min(2^{12-s}, 12*C(2^s+1,2)) in {12, 36, 120, 432, 256} (full saturation at s=4); CZ-bilinear data-access conservation law T_node(s, h_L) = 12*2^{12-h_L} + 2^{h_L} + 2^{12-s-h_L} - 12*2^s + s - 14; 851-bit frontier width wall (25 clean ancillas -> h_L <= 4 -> 101570..116130 T); single-slot bilinear rank bounds (289 T general quadratic / 419 T separated V0,V1); shifted local lifting cost comparison vs TREE.md §5 recombination savings.",
+    "Bit-exact, HMR-verified depth-11 (s=1) fused numerator-to-phase circuit run_depth11_phase_circuit in check.py at exact Q=876 (boundary Q=750, bridge-only peak 789): 2958 T forward bridge + 19215 T phase core + 2958 T inverse bridge = 25131 T total, using a 41-CCX in-place 11x12 multiplier (gamma=3892) and 0 extra CSWAPs, eliminating tree level-12 Tr/gcd/quot and p=0 X^m splitting.",
+    "Exhaustive 15-subset verification of s=2 (4-point window) fixed Clifford Vandermonde leaf recovery from shifted local moments."
+  ],
+  "evidence": {
+    "VERIFIED": {
+      "scope": "Local deterministic and w_k^2 cohorts via guard.py (peak RSS 170717184 B, 313.9 s). Circuit cost covers depth-11 fused bridge+phase+restore only; tree levels h=1..11, H/H^-1, and 851->750 reformatting excluded.",
+      "pair_sha256_102440": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+      "pair_sha256_extra114": "2a314bc0ab2f7cb9d6a4749d8c59b509db08c165b60ea095c9df2119cf870c5e",
+      "algebraic_depths_s1_to_s4_cases": 102554,
+      "algebraic_errors": 0,
+      "unshifted_table_bloat_GF4096": {
+        "s0": 1,
+        "s1": 3,
+        "s2": 10,
+        "s3": 36,
+        "s4": 136
+      },
+      "unshifted_table_bloat_F2": {
+        "s0": 12,
+        "s1": 36,
+        "s2": 120,
+        "s3": 432,
+        "s4": 256
+      },
+      "depth11_circuit": {
+        "weighted_cases": 102400,
+        "common_directed_cases": 40,
+        "extra_directed_cases": 114,
+        "deg2_nonzero_pairs_total": 12385,
+        "boundary_Q": 750,
+        "peak_Q": 876,
+        "bridge_standalone_peak_Q": 789,
+        "T_bridge_forward": 2958,
+        "T_phase_core": 19215,
+        "T_bridge_inverse": 2958,
+        "T_total": 25131,
+        "mul_11x12_CCX": 41,
+        "HMR_per_shot": 20065,
+        "HMR_coefficients_weighted": 2054656000,
+        "delayed_HMR": 70,
+        "classical_bits": 49154,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "unpaid_HMR": 0
+      },
+      "peak_RSS_bytes": 170717184
+    },
+    "PROJECTED": {
+      "replaces_tree_level_12_and_leaf_phase": true,
+      "missing_components": [
+        "tree levels h=1..11 forward and inverse",
+        "851->750 conversion if level 11 does not emit Elias-Fano directly",
+        "H and H^-1"
+      ],
+      "whole_score": null
+    },
+    "CERTIFIED": {
+      "official_archive_only": "#76 (Q=889, 306.231705418 B, 0 errors at 307200 shots; not run here)"
+    }
+  },
+  "T_forward": 2958,
+  "T_inverse": 2958,
+  "peak_Q": 876,
+  "assumptions": [
+    "Depth-11 fused circuit starts and ends on the lossless 750-qubit Elias-Fano depth-11 frontier (101 qubits below TREE.md's 851-bit canonical cut). Total depth-11 module cost including the 19215 T phase core is 25131 T (T_forward=2958 and T_inverse=2958 report the depth-11 bridge around the 19215 T phase core).",
+    "CCX, CCZ, CSWAP cost 1 charged T; Clifford gates, classical BIT_INVERT_IF mask transforms, and Z_IF_M/CZ_IF_M/Z_IF_HMR/CZ_IF_HMR cost 0 T. All 49152 classical mask bits are restored.",
+    "Single-slot bilinear rank bounds (289 T general / 419 T separated) apply to circuits with mask-independent quantum skeletons using Z_IF_M/CZ_IF_M; circuits using mask-controlled CX or joint multi-slot phase synthesis fall outside that bound.",
+    "No classical branching on degree or prefix, no dirty wires left unrestored, no .kmb/verifier/upload."
+  ],
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "receipt.json"
+  ],
+  "sources": [
+    "https://specfun.inria.fr/bostan/publications/BoLeSc03.pdf",
+    "https://hal.science/hal-00186758",
+    "https://doi.org/10.1109/TIT.2010.2079016",
+    "https://arxiv.org/abs/1404.3458",
+    "https://arxiv.org/abs/1805.03662",
+    "https://arxiv.org/abs/1812.00954",
+    "https://arxiv.org/abs/1902.02134",
+    "https://arxiv.org/abs/1709.06648"
+  ]
+}

@@ -1,0 +1,1057 @@
+{
+  "VERIFIED": {
+    "F3": {
+      "forms": {
+        "all_inputs": 4096,
+        "section12": 16384,
+        "section6": 256,
+        "cubes_including_zero": 1366,
+        "costs": [
+          9,
+          18,
+          9,
+          15,
+          30
+        ],
+        "bases": [
+          [
+            1,
+            679,
+            937,
+            1069,
+            1198,
+            1380
+          ],
+          [
+            1,
+            679,
+            2,
+            1358,
+            4,
+            2716,
+            8,
+            1387,
+            16,
+            2774,
+            256,
+            3934
+          ]
+        ]
+      },
+      "forward": {
+        "Q": 876,
+        "base": 759,
+        "T": 797,
+        "ops": {
+          "CX": 84663,
+          "CCX": 773,
+          "HMR": 254,
+          "Z_IF": 268,
+          "CZ_IF": 3479,
+          "X": 100,
+          "CSWAP": 24,
+          "SWAP": 36
+        },
+        "stages": [
+          {
+            "stage": "depress",
+            "T": 42,
+            "HMR": 0,
+            "live_after": 771
+          },
+          {
+            "stage": "Artin-Schreier",
+            "T": 201,
+            "HMR": 60,
+            "live_after": 783
+          },
+          {
+            "stage": "two-bit cube branch and inverse norm",
+            "T": 249,
+            "HMR": 0,
+            "live_after": 869
+          },
+          {
+            "stage": "mixed carries and flag phases",
+            "T": 104,
+            "HMR": 24,
+            "live_after": 869
+          },
+          {
+            "stage": "cleanup",
+            "T": 159,
+            "HMR": 158,
+            "live_after": 771
+          },
+          {
+            "stage": "finish",
+            "T": 42,
+            "HMR": 12,
+            "live_after": 759
+          }
+        ],
+        "ledger_sha256": "0def0e20ca96e917959a02d3193c632f8416c676972eaddf81af032d5a5d04f4",
+        "HMR_unpaid": 0
+      },
+      "reverse": {
+        "Q": 876,
+        "base": 759,
+        "T": 839,
+        "ops": {
+          "CX": 80391,
+          "CCX": 815,
+          "HMR": 242,
+          "Z_IF": 268,
+          "CZ_IF": 3217,
+          "X": 100,
+          "CSWAP": 24,
+          "SWAP": 24
+        },
+        "stages": [
+          {
+            "stage": "recover depressed coefficients",
+            "T": 84,
+            "HMR": 0,
+            "live_after": 771
+          },
+          {
+            "stage": "Artin-Schreier",
+            "T": 201,
+            "HMR": 60,
+            "live_after": 783
+          },
+          {
+            "stage": "two-bit cube branch and inverse norm",
+            "T": 249,
+            "HMR": 0,
+            "live_after": 869
+          },
+          {
+            "stage": "mixed carries and flag phases",
+            "T": 104,
+            "HMR": 24,
+            "live_after": 869
+          },
+          {
+            "stage": "cleanup",
+            "T": 159,
+            "HMR": 158,
+            "live_after": 771
+          },
+          {
+            "stage": "finish",
+            "T": 42,
+            "HMR": 0,
+            "live_after": 759
+          }
+        ],
+        "ledger_sha256": "c61b91ec09aa27b548a91bfbcd1ccc70c454c89c0860d48b0c403e7273510b71",
+        "HMR_unpaid": 0
+      },
+      "rows": 118821,
+      "weighted": 102400,
+      "same_directed": 40,
+      "extra_directed": 16381,
+      "x_sha256": "a60061efcd5e675b2f611cc5220d5046c092a5b71a40f70853d93dacd94f6d4a",
+      "value_or_reset_errors": 0,
+      "unpaid_HMR": 0,
+      "weighted_HMR_coefficients": 50790400,
+      "T_both": 1636,
+      "delta_from_three_factor": 114
+    },
+    "source_rows_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "mixed": {
+      "rows_per_level": 102512,
+      "weighted": 102400,
+      "directed": 112,
+      "support_sha256": "31556a753c54ae10a1b52c6c83d5b4359a8f4a6b9a96bdf4c67510450387f18a",
+      "by_degree": {
+        "35": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 840
+        },
+        "33": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 840
+        },
+        "31": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 840
+        },
+        "29": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 837
+        },
+        "27": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 831
+        },
+        "25": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 825
+        },
+        "23": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 819
+        },
+        "21": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 813
+        },
+        "19": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 807
+        },
+        "17": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 801
+        },
+        "15": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 795
+        },
+        "13": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 789
+        },
+        "11": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 783
+        },
+        "9": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 777
+        },
+        "7": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 771
+        },
+        "5": {
+          "forward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "fa729ff69b4d909cb5066cd191da7a3dba1130ee10b143056bb3fcee98707ad9"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1356,
+              "CCX": 42
+            },
+            "hash": "d13864af91787bff7ab055860a95c6c26b0d90e5722ad30cf45eaea04e7d0cac"
+          },
+          "Q": 765
+        },
+        "3": {
+          "forward": {
+            "ops": {
+              "CX": 1344,
+              "CCX": 42
+            },
+            "hash": "674ef9a2a9ad9f34f7152359699e5f66b0c45254af704d499255bc04b0dac647"
+          },
+          "backward": {
+            "ops": {
+              "CX": 1344,
+              "CCX": 42
+            },
+            "hash": "fbbd8ab59118b63399ce5a6ae44bafdfbf877f01adc07b03cd4b1efbd08904f4"
+          },
+          "Q": 759
+        }
+      },
+      "peak_Q": 840,
+      "scratch": 0,
+      "HMR": 0,
+      "errors": 0,
+      "T_per_use": 42,
+      "T_both_per_degree": 84
+    },
+    "algebra": {
+      "ordered_pairs_by_r": [
+        [
+          3,
+          8382466
+        ],
+        [
+          5,
+          8374279
+        ],
+        [
+          7,
+          8366096
+        ],
+        [
+          9,
+          8357917
+        ],
+        [
+          11,
+          8349742
+        ],
+        [
+          13,
+          8341571
+        ],
+        [
+          15,
+          8333404
+        ],
+        [
+          17,
+          8325241
+        ],
+        [
+          19,
+          8317082
+        ],
+        [
+          21,
+          8308927
+        ],
+        [
+          23,
+          8300776
+        ],
+        [
+          25,
+          8292629
+        ],
+        [
+          27,
+          8284486
+        ],
+        [
+          29,
+          8276347
+        ],
+        [
+          31,
+          8268212
+        ],
+        [
+          33,
+          8260081
+        ],
+        [
+          35,
+          8251954
+        ]
+      ],
+      "cube_witnesses": [
+        {
+          "d": 1,
+          "L": 2048,
+          "points": 4,
+          "pairs": 2094082,
+          "rank_at_least": 21,
+          "reserve": [
+            2049,
+            2050,
+            2051,
+            2052,
+            2053,
+            2054,
+            2055,
+            2056,
+            2057,
+            2058,
+            2059,
+            2060,
+            2061,
+            2062,
+            2063,
+            2064,
+            2065,
+            2066,
+            2067,
+            2068,
+            2069,
+            2070,
+            2071,
+            2072,
+            2073,
+            2074,
+            2075,
+            2076,
+            2077,
+            2078,
+            2079,
+            2080
+          ]
+        },
+        {
+          "d": 2,
+          "L": 1024,
+          "points": 8,
+          "pairs": 522754,
+          "rank_at_least": 19,
+          "reserve": [
+            1025,
+            1026,
+            1027,
+            1028,
+            1029,
+            1030,
+            1031,
+            1032,
+            1033,
+            1034,
+            1035,
+            1036,
+            1037,
+            1038,
+            1039,
+            1040,
+            1041,
+            1042,
+            1043,
+            1044,
+            1045,
+            1046,
+            1047,
+            1048,
+            1049,
+            1050,
+            1051,
+            1052,
+            1053,
+            1054,
+            1055,
+            1056
+          ]
+        },
+        {
+          "d": 3,
+          "L": 512,
+          "points": 16,
+          "pairs": 130306,
+          "rank_at_least": 17,
+          "reserve": [
+            513,
+            514,
+            515,
+            516,
+            517,
+            518,
+            519,
+            520,
+            521,
+            522,
+            523,
+            524,
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            531,
+            532,
+            533,
+            534,
+            535,
+            536,
+            537,
+            538,
+            539,
+            540,
+            541,
+            542,
+            543,
+            544
+          ]
+        },
+        {
+          "d": 4,
+          "L": 256,
+          "points": 32,
+          "pairs": 32386,
+          "rank_at_least": 15,
+          "reserve": [
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288
+          ]
+        },
+        {
+          "d": 5,
+          "L": 128,
+          "points": 64,
+          "pairs": 8002,
+          "rank_at_least": 13,
+          "reserve": [
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160
+          ]
+        },
+        {
+          "d": 6,
+          "L": 64,
+          "points": 128,
+          "pairs": 1954,
+          "rank_at_least": 11,
+          "reserve": [
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96
+          ]
+        },
+        {
+          "d": 7,
+          "L": 32,
+          "points": 256,
+          "pairs": 466,
+          "rank_at_least": 9,
+          "reserve": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            65,
+            66
+          ]
+        },
+        {
+          "d": 8,
+          "L": 16,
+          "points": 512,
+          "pairs": 106,
+          "rank_at_least": 7,
+          "reserve": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            49,
+            50,
+            51,
+            52
+          ]
+        },
+        {
+          "d": 9,
+          "L": 8,
+          "points": 1024,
+          "pairs": 22,
+          "rank_at_least": 5,
+          "reserve": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            49,
+            50
+          ]
+        },
+        {
+          "d": 10,
+          "L": 4,
+          "points": 2048,
+          "pairs": 4,
+          "rank_at_least": 2,
+          "reserve": [
+            5,
+            6,
+            9,
+            10,
+            13,
+            14,
+            17,
+            18,
+            21,
+            22,
+            25,
+            26,
+            29,
+            30,
+            33,
+            34,
+            37,
+            38,
+            41,
+            42,
+            45,
+            46,
+            49,
+            50,
+            53,
+            54,
+            57,
+            58,
+            61,
+            62,
+            65,
+            66
+          ]
+        }
+      ]
+    },
+    "interpolation": {
+      "binary_degree": 4,
+      "low_bits": 8,
+      "rank": 12951,
+      "groups": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          16,
+          525
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          18,
+          68
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          20,
+          64
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          13
+        ],
+        [
+          24,
+          21
+        ]
+      ],
+      "powers_sha256": "5a36a4c985668bd56cc62cdd31e4cc1764701a0dc6d85969138a34f0f42194b2"
+    }
+  },
+  "PROJECTED": {
+    "global_cost": null,
+    "global_score": null,
+    "build": false,
+    "remaining": "H and selection from D for F35 through F5, both directions"
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "control": {
+    "name": "chair/fusion36",
+    "Q": 36,
+    "A": 1422.0,
+    "phase": 238.884442596504,
+    "score": 59791.83993347414,
+    "target_score": 58000.0,
+    "q35_max_A_at_f36_phase": 1418.2584145463532
+  },
+  "proved_obstructions": {
+    "direct_22bit_nonrestoring_bm_head_impossible": {
+      "mechanism": "At t=13 (and t=12), opposite s_14 branches differ by d*2^15 = (257+2v)*2^15 = 32768 (mod 2^22) at v=0, far smaller than |U| span (~1.04e6). Thus (v, R_13 mod 2^22) collides with opposite sign s_13 even given ALL 22 bits of reg[0..21].",
+      "witnesses": {
+        "t13": [
+          {
+            "x1": 18582,
+            "x2": 18737,
+            "v": 8,
+            "d": 273,
+            "R_mod_2p22": 4129900,
+            "R1_exact": -4258708,
+            "s1": 0,
+            "R2_exact": 4129900,
+            "s2": 1,
+            "diff_exact": 8388608
+          },
+          {
+            "x1": 18582,
+            "x2": 74948,
+            "v": 8,
+            "d": 273,
+            "R_mod_2p22": 4129900,
+            "R1_exact": -4258708,
+            "s1": 0,
+            "R2_exact": 4129900,
+            "s2": 1,
+            "diff_exact": 8388608
+          },
+          {
+            "x1": 74645,
+            "x2": 296115,
+            "v": 8,
+            "d": 273,
+            "R_mod_2p22": 206966,
+            "R1_exact": 4401270,
+            "s1": 1,
+            "R2_exact": -3987338,
+            "s2": 0,
+            "diff_exact": -8388608
+          }
+        ],
+        "t12": [
+          {
+            "x1": 21513,
+            "x2": 85279,
+            "v": 18,
+            "d": 293,
+            "R_mod_2p22": 2045242,
+            "R1_exact": 2045242,
+            "s1": 1,
+            "R2_exact": -2149062,
+            "s2": 0,
+            "diff_exact": -4194304
+          },
+          {
+            "x1": 69982,
+            "x2": 279315,
+            "v": 4,
+            "d": 265,
+            "R_mod_2p22": 2026868,
+            "R1_exact": 2026868,
+            "s1": 1,
+            "R2_exact": -2167436,
+            "s2": 0,
+            "diff_exact": -4194304
+          },
+          {
+            "x1": 279015,
+            "x2": 279627,
+            "v": 4,
+            "d": 265,
+            "R_mod_2p22": 2099211,
+            "R1_exact": -2095093,
+            "s1": 0,
+            "R2_exact": 2099211,
+            "s2": 1,
+            "diff_exact": 4194304
+          }
+        ]
+      }
+    },
+    "bm11_sU_unrecoverable_from_top_y": "U[19] sign bit flips near U=0 and requires nearly full y precision to recover at END."
+  },
+  "measured_reversible_prototypes": {
+    "controlled_add_d_10bit_q35": {
+      "fwd": 16.0,
+      "rev": 41.1875,
+      "tot": 57.1875,
+      "peak": 35,
+      "errors": 0
+    },
+    "head22_m2_full_excl_Q0": {
+      "35": {
+        "fwd": 50.0,
+        "rev": 80.4375,
+        "tot": 130.4375
+      },
+      "36": {
+        "fwd": 50.0,
+        "rev": 78.1875,
+        "tot": 128.1875
+      }
+    },
+    "head22_m1_excl_Q0_q35": {
+      "fwd": 52.0,
+      "rev": 63.25,
+      "tot": 115.25,
+      "peak": 35
+    },
+    "bm12_body_q35": {
+      "fwd": 131.0,
+      "rev": 163.75,
+      "tot": 294.75,
+      "peak": 35
+    },
+    "bm11_body_31_live": {
+      "34": {
+        "peak": 34,
+        "fwd": 123.0,
+        "rev": 153.5,
+        "tot": 276.5
+      },
+      "35": {
+        "peak": 35,
+        "fwd": 123.0,
+        "rev": 143.0,
+        "tot": 266.0
+      },
+      "36": {
+        "peak": 36,
+        "fwd": 123.0,
+        "rev": 136.0,
+        "tot": 259.0
+      }
+    },
+    "head21_m1_31_live_excl_Q11": {
+      "34": {
+        "fwd": 53.0,
+        "rev": 64.25,
+        "tot": 117.25
+      },
+      "35": {
+        "fwd": 53.0,
+        "rev": 60.0,
+        "tot": 113.0
+      },
+      "36": {
+        "fwd": 53.0,
+        "rev": 57.5,
+        "tot": 110.5
+      }
+    },
+    "q26_compact_xor_and_synth": {
+      "cost_T": 58.0,
+      "clean_wires": 3,
+      "care_states": 191,
+      "errors": 0,
+      "vs_handover_lut_138T": -80.0
+    },
+    "five_lin_4_extra_rows": {
+      "35": {
+        "fwd": 32.0,
+        "rev": 38.0,
+        "tot": 70.0
+      },
+      "36": {
+        "fwd": 32.0,
+        "rev": 36.0,
+        "tot": 68.0
+      }
+    },
+    "q0_and_B_shared_3x4_upper": {
+      "Q0": {
+        "hi_ands": 4,
+        "lo_ands": 11,
+        "raw_prods": 39,
+        "unique_prods": 39,
+        "total_fwd": 54
+      },
+      "B": {
+        "hi_ands": 4,
+        "lo_ands": 11,
+        "raw_prods": 63,
+        "unique_prods": 63,
+        "total_fwd": 78
+      }
+    }
+  },
+  "family_c_algebraic_linear_frontend": {
+    "formula": "h(t) = ((3*w15(t) + 4) >> 3) + cub4_16(t) - offset, parity-forced to t&1 (ZERO W12, ZERO LUTs!)",
+    "w15_full_3133452_result": {
+      "pass_idx": 3,
+      "out": 0,
+      "fails": 7717,
+      "margin": -333907368,
+      "phase": 999.0,
+      "worst_x": 72900
+    },
+    "five_lin_extra_rows_measured_T": {
+      "35": {
+        "fwd": 32.0,
+        "rev": 38.0,
+        "tot": 70.0
+      },
+      "36": {
+        "fwd": 32.0,
+        "rev": 36.0,
+        "tot": 68.0
+      }
+    }
+  },
+  "budget_table": [
+    {
+      "name": "Control chair/fusion36 [MEASURED KMB]",
+      "Q": 36,
+      "stages_1_to_9": 875.25,
+      "main": 415.25,
+      "end": 131.5,
+      "phase": 238.884443,
+      "total_A": 1422.0,
+      "score": 59791.84,
+      "vs_58000": 1791.84,
+      "status": "MEASURED"
+    },
+    {
+      "name": "Path A1: f36 Q35 + Head22-M1 (115.25) + BM12 (294.75) + ZERO-cost Q0/END [FLOOR]",
+      "Q": 35,
+      "stages_1_to_9": 898.8125,
+      "main": 410.0,
+      "end": 131.5,
+      "phase": 238.884443,
+      "total_A": 1440.3125,
+      "score": 58771.89,
+      "vs_58000": 771.89,
+      "status": "MEASURED_FLOOR"
+    },
+    {
+      "name": "Path A2: f36 Q35 + Head22-M2_verif (130.44) + BM12 (294.75) + Q0(54) + END(+12)",
+      "Q": 35,
+      "stages_1_to_9": 898.8125,
+      "main": 479.1875,
+      "end": 143.5,
+      "phase": 238.884443,
+      "total_A": 1521.5,
+      "score": 61613.46,
+      "vs_58000": 3613.46,
+      "status": "MEASURED+PROJ"
+    },
+    {
+      "name": "Path B1: f36 Q35 + 23->22 short_head (153.75) + NEW q26 (58.0) + BM12 (294.75) + END(+12)",
+      "Q": 35,
+      "stages_1_to_9": 898.8125,
+      "main": 506.5,
+      "end": 143.5,
+      "phase": 238.884443,
+      "total_A": 1548.8125,
+      "score": 62569.39,
+      "vs_58000": 4569.39,
+      "status": "MEASURED+PROJ"
+    },
+    {
+      "name": "Path B2: f36 Q35 + 23->22 short_head (153.75) + LB q26 (4) + BM12 (294.75) + END(+4 LB) [FLOOR]",
+      "Q": 35,
+      "stages_1_to_9": 898.8125,
+      "main": 452.5,
+      "end": 135.5,
+      "phase": 238.884443,
+      "total_A": 1486.8125,
+      "score": 60399.39,
+      "vs_58000": 2399.39,
+      "status": "PROVED_FLOOR"
+    },
+    {
+      "name": "Path C1: Linear DIV1+2 Q35 (525) + Alg FIVE_lin (195.31) + Head22-M1 (115.25) + BM12 (294.75) + ZERO Q0/END [FLOOR]",
+      "Q": 35,
+      "stages_1_to_9": 915.0625,
+      "main": 410.0,
+      "end": 131.5,
+      "phase": 235.52915,
+      "total_A": 1456.5625,
+      "score": 59223.21,
+      "vs_58000": 1223.21,
+      "status": "MEASURED_FLOOR"
+    },
+    {
+      "name": "Path C2: Linear DIV1+2 Q35 (525) + Alg FIVE_lin + 23->22 (153.75) + NEW q26 (58.0) + BM12 (294.75) + END(+12)",
+      "Q": 35,
+      "stages_1_to_9": 915.0625,
+      "main": 506.5,
+      "end": 143.5,
+      "phase": 235.52915,
+      "total_A": 1565.0625,
+      "score": 63020.71,
+      "vs_58000": 5020.71,
+      "status": "MEASURED+PROJ"
+    },
+    {
+      "name": "Path D:  f36 Q35 + BM_11 (31 live! 266.00) + Head21-M1 (113.00) + ZERO Q11/sU/END [FLOOR]",
+      "Q": 35,
+      "stages_1_to_9": 898.8125,
+      "main": 379.0,
+      "end": 131.5,
+      "phase": 238.884443,
+      "total_A": 1409.3125,
+      "score": 57686.89,
+      "vs_58000": -313.11,
+      "status": "MEASURED_FLOOR"
+    }
+  ],
+  "verdict": {
+    "sub_58000_achieved": false,
+    "full_kmb_emitted": false,
+    "blocking_proof_summary": "Every Q35 data-line removal path in MAIN/END is blocked from clearing <58,000 by concrete, verified gate floors: (1) on fusion36 upstream (898.81 T at Q35), even ZERO-cost Q0 and ZERO-cost END recode with Head22-M1 (115.25) + BM12 (294.75) gives 1440.31 T (score 58,772 > 58,000); (2) our verified Head22-M2 with controlled +p*d costs 130.44 T (worse than M1); (3) 22-bit direct non-restoring BM_HEAD is proved information-theoretically impossible with concrete 22-bit collision witnesses at t=13 and t=12; (4) 31-live BM11 (266.00 T at Q35, -47 T!) pushes Head21-M1 up to 118+ T and breaks END recovery of s_U; (5) our new Family-C algebraic folded (3/2)P^2+(5/4)P^3 frontend eliminates W12/LUTs on linear dividers, but its extra triangular rows add ~60+ T at Q35, offsetting linear DIV1+DIV2's -58.75 T gain."
+  }
+}

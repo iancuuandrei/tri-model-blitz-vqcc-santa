@@ -1,0 +1,21 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InvSqrt · Împărțirea fără pantă</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground);font:14px/1.45 var(--font-sans);font-variant-numeric:tabular-nums}strong{font-weight:620}.sub,small{font-size:12px;color:var(--muted-foreground)}.head,.entry,.legend,.slider{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}.head{margin-bottom:14px}.row{margin-bottom:17px}.bar{height:15px;display:flex;overflow:hidden;border-radius:4px;background:var(--secondary);margin-top:5px}.bar span{border-right:1px solid var(--background)}.a{background:var(--chart-1)}.b{background:var(--chart-2)}.c{background:var(--chart-3)}.x{background:repeating-linear-gradient(120deg,transparent 0,transparent 4px,var(--muted-foreground) 4px,var(--muted-foreground) 5px)}.legend{font-size:12px;gap:8px;justify-content:flex-start}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}.measure{padding-top:12px;border-top:1px solid var(--border);margin-top:14px}input{width:100%;margin:12px 0 5px;accent-color:var(--chart-1)}.result{font-size:17px;font-weight:630}.outcome{margin-top:6px;font-size:13px}.entry span,.entry strong{font-size:13px}.hint{font-size:12px;color:var(--muted-foreground);margin-top:7px}.slider small{font-size:11px}button{cursor:pointer;border:1px solid var(--border);background:var(--secondary);color:var(--foreground);border-radius:5px;padding:4px 8px;font-size:12px}button:focus-visible{outline:2px solid var(--ring)}.controls{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 5px}label{font-size:13px}@media(max-width:460px){.entry strong,.entry span{font-size:12px}.legend{gap:7px}.controls{gap:5px}.sub{font-size:11px}}
+</style></head>
+<body><main>
+<div class="head"><strong>Bugetul primei împărțiri</strong><span class="sub">36 de qubiți · dus și retur</span></div>
+<div class="row"><div class="entry"><span>12 + 9 pași</span><strong>413,25 produse înainte de îmbinare</strong></div><div class="bar"><span class="a" style="width:47.73%"></span><span class="b" style="width:52.27%"></span></div><div class="hint">Cele două segmente depășesc deja plafonul de 380,94.</div></div>
+<div class="row"><div class="entry"><span>9 + 10 pași</span><strong>313,25 măsurate · sub 67,653 rămase</strong></div><div class="bar"><span class="a" style="width:34.9667%"></span><span class="b" style="width:37.0841%"></span><span class="c" style="width:3.7508%"></span><span class="x" style="width:16.371%"></span></div><div class="hint">Plafonul este 380,903 după recalcularea costului fazei.</div></div>
+<div class="legend"><span><i class="a"></i>Prefix</span><span><i class="b"></i>Cifre finale</span><span><i class="c"></i>Îmbinare</span><span><i class="x"></i>Buget disponibil</span></div>
+<div class="measure">
+<div class="entry"><label for="price">Cost ipotetic al corecției și al recuperării</label><strong id="num">68</strong></div>
+<input type="range" min="0" max="120" value="68" id="price" aria-label="Produse pentru blocurile nesintetizate" step="0.125">
+<div class="slider"><small>0 produse</small><small>120 produse</small></div>
+<div class="controls"><button type="button" data-v="60">Ipoteza de 60</button><button type="button" data-v="68">Limita de 68</button><button type="button" data-v="73">Limita de 73</button></div>
+<div class="outcome">Scor ipotetic <span id="total" class="result"></span> <span id="qual"></span></div>
+<div class="hint">Simulare de buget pentru varianta de bază. Cele două limite se aplică numai construcțiilor care expun valorile intermediare indicate în raport.</div></div>
+</main><script>
+const el=id=>document.getElementById(id);const fmt=(n,d=2)=>n.toLocaleString("ro-RO",{maximumFractionDigits:d,minimumFractionDigits:d});
+function update(){const v=Number(el('price').value);const total=36*(987+243.20813468816226+313.25+v);el('num').textContent=fmt(v,3);el('total').textContent=fmt(total);el('qual').textContent=' · '+fmt(Math.abs(total-58000))+(total<58000?' sub prag':' peste prag')}
+el('price').addEventListener('input',update);document.querySelectorAll('button').forEach(b=>b.onclick=()=>{el('price').value=b.dataset.v;update()});update()
+</script></body></html>

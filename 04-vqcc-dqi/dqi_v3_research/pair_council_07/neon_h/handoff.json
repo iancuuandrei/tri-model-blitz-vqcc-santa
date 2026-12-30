@@ -1,0 +1,106 @@
+{
+  "SPDX_License_Identifier": "Apache-2.0",
+  "track": "neon_h",
+  "input": "S[0..69] over GF(4096) (mod 0x1053), 70 words = 840 bits, S_i = sum g_x x^i, 0 <= k <= 35 distinct nonzero x and nonzero g, left-padded with (0,0)",
+  "output": "Compatible directly with ascending monic (N, D) (840 bits, Q=876, 0-T static wire-order reversal, exact R5 linked_H.json SHA-256 match, same output as series7 after a static wire permutation) and (S_0..34, D) via bit-verified low_bit (+6,174 T, Q=840). NOT compatible with pre-formed monic U form consumed by compact (2,720 T/dir). Optional projective port (beta_s*N, beta_s*D, beta_s) (852 bits, Q=888) is non-monic and compatible only with projective tower folds, not monic U.",
+  "identity": "Block-Pade Mobius transition D1^*(z)S(z)=B^*(z)+z^(2d)u(z), a_(s+1)/f_tilde_s(z) = (1/D1^*(z))*(u0/u_tilde(z) + u0*z^(h_s+h_(s+1))*C_hat^*(z)) with d+h_(s+1)>=m+1, P_len<=2n-m-1; O(n^2) reversible Horner decomposition of variable-degree jumps; 0-ancilla 3-CCX in-place GF(8) inversion; projective unit-off-diagonal conjugation [[0,1],[1,Q_tilde_j]]",
+  "needs": [
+    "To fit inside the remaining 251,855.432 T round-trip budget before h=9 at Q=876, an end-to-end architecture must either bypass explicit CF-based (N,D) construction (mapping S[0..69] directly to projected tower coordinates) or further reduce series+merge below ~125k T/dir",
+    "Full bit-level compilation of the BlockH internal series orchestration (LFSR tail, banded convolution/deconvolution, and left-to-right C_hat merge) if BlockH is ever integrated directly"
+  ],
+  "provides": [
+    "Bit-level VERIFIED low_bit ((N,D) <-> (S_0..34,D)): 6,174 T/dir, Q=840, 0 ancillas, 0 HMR, 102,440 + 176 cases",
+    "Bit-level VERIFIED O(n^2) horner_merge_monic_bit (CF <-> (N,D)): 150,486 T fwd / 150,416 T inv, Q=876, 7,209,574,400 weighted HMR checks, 0 errors, 4.23x below R5 merge (636,846 T)",
+    "Bit-level VERIFIED O(n^2) horner_merge_proj_bit (CF_proj <-> (beta_s*N, beta_s*D, beta_s)): 132,114 T fwd / 132,044 T inv, Q=888, 0 E-scaling, 6,273,228,800 weighted HMR checks, 0 errors, 4.82x below R5 merge",
+    "Bit-level VERIFIED dc_series_inv_bit root involution (min_P=24, max_P=58): 53,178 T, aux=24 (Q<=864), 2,268 HMR, 0 errors",
+    "Bit-level VERIFIED 0-ancilla 3-CCX in-place GF(8) inversion enabling Q=876 peak inside retain.py scaling",
+    "Word-level VERIFIED end-to-end history-free reversible BlockH (forward + inverse) on all 102,440 common R5 shots (exact 4/4 SHA-256 match with R5 linked_H.json) + 176 edge cases, and bit-calibrated projection 495,686 T fwd / 495,616 T inv at Q=876 (6.49x below R5 3,215,440 T/dir)",
+    "Verified projective tower compatibility (beta_s^64 cancellation in R6 transfer.py) and exact Q=888 live-wire boundary tradeoff"
+  ],
+  "T_forward": 495686,
+  "T_inverse": 495616,
+  "peak_Q": 876,
+  "assumptions": {
+    "T_forward_and_T_inverse_status": "PROJECTED (bit-calibrated full BlockH monic SPLIT_MONIC to (N,D) at Q=876; +6,174 T for (S_0..34,D) port = 501,860 / 501,790 T; full_proj variant is 502,198 / 502,128 T at Q=888)",
+    "verified_bit_level_subcircuits": {
+      "low_bit": {
+        "T_forward": 6174,
+        "T_inverse": 6174,
+        "peak_Q": 840,
+        "status": "VERIFIED"
+      },
+      "horner_merge_monic_bit": {
+        "T_forward": 150486,
+        "T_inverse": 150416,
+        "peak_Q": 876,
+        "status": "VERIFIED"
+      },
+      "horner_merge_proj_bit": {
+        "T_forward": 132114,
+        "T_inverse": 132044,
+        "peak_Q": 888,
+        "status": "VERIFIED"
+      },
+      "dc_series_inv_bit_root": {
+        "T_forward": 53178,
+        "T_inverse": 53178,
+        "peak_Q": 864,
+        "status": "VERIFIED"
+      }
+    },
+    "global_score": null,
+    "build": false,
+    "certified_status": null
+  },
+  "evidence": {
+    "receipt": "receipt.json",
+    "common_cohort_cases": 102440,
+    "weighted_shots": 102400,
+    "directed_common_shots": 40,
+    "edge_cases": 176,
+    "matches_R5_linked_H_sha256": true,
+    "pair_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+    "initial_sha256": "13bb8968e8252b5ce08e2edc276bed7853776a029440711b54363017c961e75d",
+    "numerator_sha256": "d6af49f39e7742bd2b0dfd384973054fdc76f2e2da0dd02797ccf17da3c4d938",
+    "locator_sha256": "85978249d06d3c2ab72f16928ca92e6385a5a54aa4e5e8187592c599ee447715",
+    "weighted_HMR_checks_horner_merge_monic": 7209574400,
+    "weighted_HMR_checks_horner_merge_proj": 6273228800,
+    "value_errors": 0,
+    "restoration_errors": 0,
+    "unpaid_HMR": 0,
+    "peak_RSS_bytes": 177762304,
+    "runtime_s": 604.71
+  },
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "receipt.json",
+    "check.py",
+    "gf.py",
+    "bit_ops.py",
+    "block_h.py",
+    "opt_schedule.py"
+  ],
+  "sources": [
+    "../BRIEF.md",
+    "../../pair_council_06/RESULTS.md",
+    "../../pair_council_06/synthesis/SYNTHESIS.md",
+    "../../pair_council_06/synthesis/transfer.py",
+    "../../pair_council_06/synthesis/graded.py",
+    "../../pair_council_06/chair/TAIL.md",
+    "../../pair_council_06/chair/OBSTRUCTION.md",
+    "../../pair_council_06/chair/tower.py",
+    "../../pair_council_06/chair/roll.py",
+    "../../pair_council_06/chair/norm.cpp",
+    "../../pair_council_05/astra_link/MATH.md",
+    "../../pair_council_05/astra_link/bridge.py",
+    "../../pair_council_05/astra_link/receipt.json",
+    "../../pair_council_05/chair/linked_H.py",
+    "../../pair_council_05/receipts/linked_H.json",
+    "../../pair_council_02/chair/boolean.py",
+    "../../pair_council_02/chair/retain.py",
+    "../../pair_council_02/chair/check.py",
+    "../../pair_council_03/chair/dual.py"
+  ],
+  "integration_note": "Corrected at consolidation. BlockH and series7 implement alternative maps from S to ND. Root inversion was isolated on 176 cases. See ../chair/JOINT.md."
+}

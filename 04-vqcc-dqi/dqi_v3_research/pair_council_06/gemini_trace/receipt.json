@@ -1,0 +1,366 @@
+{
+  "track": "gemini_trace",
+  "scope": "Algebraic/structural identities, exact finite-field verification, and falsification witnesses W1-W7. No full gate-level tree circuit, no HMR test, no KMB/verifier/upload.",
+  "common_shots_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+  "runtime_s": 26.65,
+  "peak_RSS_bytes": 70561792,
+  "VERIFIED": {
+    "suite1_affine_and_halftrace": {
+      "status": "VERIFIED",
+      "field_modulus_hex": "0x1053",
+      "exhaustive_field_elements": 4096,
+      "depths_checked": 12,
+      "total_evaluations": 196608,
+      "h0_H6_self_dual": true,
+      "eta_hex": [
+        "0x1",
+        "0x6",
+        "0x168",
+        "0x4d0",
+        "0x6ac",
+        "0x9df",
+        "0x41a",
+        "0xc9f",
+        "0x4bf",
+        "0x60d",
+        "0x767",
+        "0x1"
+      ],
+      "errors": 0
+    },
+    "suite2_3_cartier_and_deferred_N": {
+      "status": "VERIFIED",
+      "cohort_cases": 654,
+      "directed_cases": 154,
+      "weighted_cases": 500,
+      "full_cross_cases": 214,
+      "nodes_split_via_cartier": 131466,
+      "niederreiter_fixed_points_checked": 31153,
+      "r_point_eval_checked": 3192,
+      "sylvester_bezout_inverses_checked": 12616,
+      "cartier_order12_checked": 428,
+      "deferred_N_inplace_roundtrips": 654,
+      "errors": 0
+    },
+    "suite4_additive_folding": {
+      "status": "VERIFIED",
+      "folding_towers_checked": 204,
+      "full_11step_pullbacks_checked": 75,
+      "matched_pair_stripping_events": 273,
+      "errors": 0
+    },
+    "suite5_normal_basis": {
+      "status": "VERIFIED",
+      "type1_onb_zeta13_hex": "0xa85",
+      "dual_nb_delta_hex": "0xa07",
+      "multiplication_complexity_CN": 23,
+      "degree_doubling_lower_bound_h0": 6,
+      "brent_kung_modcomp_r35_min_modmuls": 11,
+      "brent_kung_modcomp_r35_matrix_mul12": 1260,
+      "errors": 0
+    },
+    "suite6_witnesses_W1_W7": {
+      "status": "VERIFIED",
+      "W1_naive_gcd_DT_fails_at_m2": {
+        "D_roots": [
+          0,
+          0,
+          2048
+        ],
+        "gcd_DT": [
+          0,
+          1
+        ],
+        "gcd_DQ": [
+          0,
+          0,
+          1
+        ]
+      },
+      "W2_squaring_non_injective_at_m2": {
+        "D": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "Pa": [
+          0,
+          1,
+          1
+        ],
+        "Pb": [],
+        "common_square": []
+      },
+      "W3_sylvester_singular_off_physical": {
+        "D": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "M_off": [
+          1,
+          1
+        ],
+        "C1_M_off": []
+      },
+      "W4_nonzero_kappa0_breaks_odd_m": {
+        "D": [
+          0,
+          2048,
+          1
+        ],
+        "gcd_good": [
+          0,
+          1
+        ],
+        "gcd_bad_kappa1": [
+          2048,
+          1
+        ],
+        "gcd_bad_kappa2": [
+          1
+        ]
+      },
+      "W5_egcd_DQ_bezout_mismatch": {
+        "DL": [
+          2,
+          3,
+          1
+        ],
+        "DR": [
+          124,
+          1,
+          1
+        ],
+        "b_times_DL_mod_DR": [
+          126,
+          2
+        ]
+      },
+      "W6_folding_collision": {
+        "Da": [
+          8,
+          6,
+          1
+        ],
+        "Db": [
+          12,
+          7,
+          1
+        ],
+        "common_F1": [
+          120,
+          18,
+          1
+        ]
+      },
+      "W7_normal_basis_non_transfer": {
+        "x1": 2843,
+        "x2": 3506,
+        "D": [
+          3391,
+          1705,
+          1
+        ],
+        "T0_mod_D": [],
+        "T1_mod_D": [
+          531,
+          3817
+        ],
+        "sigma_X2_ne_X2": true
+      },
+      "errors": 0
+    }
+  },
+  "PROJECTED": {
+    "status": "PROJECTED_ARITHMETIC_MODEL_ONLY",
+    "note": "Word-level mul12 counts and VQCC Q^2 budgets. Does NOT include routing, reversible GCD, header encode/decode, H/H^-1, or HMR gate synthesis.",
+    "T_per_mul12_ref": 42,
+    "vqcc_290B_T_budget_by_Q": {
+      "876": 317236.432078,
+      "1000": 243439.624302,
+      "1260": 153338.135741,
+      "1271": 150695.459817,
+      "1691": 85134.198934,
+      "2111": 54627.937328,
+      "2520": 38334.533935
+    },
+    "costs": {
+      "per_depth_r35": [
+        {
+          "h": 0,
+          "d": 12,
+          "s_half": 6,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 9415,
+          "cartier_halftrace_Q_mul12": 1540,
+          "cartier_horner_Q_mul12": 735
+        },
+        {
+          "h": 1,
+          "d": 11,
+          "s_half": 5,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 8365,
+          "cartier_halftrace_Q_mul12": 2030,
+          "cartier_horner_Q_mul12": 665
+        },
+        {
+          "h": 2,
+          "d": 10,
+          "s_half": 4,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 7175,
+          "cartier_halftrace_Q_mul12": 1680,
+          "cartier_horner_Q_mul12": 595
+        },
+        {
+          "h": 3,
+          "d": 9,
+          "s_half": 3,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 5985,
+          "cartier_halftrace_Q_mul12": 1470,
+          "cartier_horner_Q_mul12": 525
+        },
+        {
+          "h": 4,
+          "d": 8,
+          "s_half": 2,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 4795,
+          "cartier_halftrace_Q_mul12": 1330,
+          "cartier_horner_Q_mul12": 455
+        },
+        {
+          "h": 5,
+          "d": 7,
+          "s_half": 1,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 3465,
+          "cartier_halftrace_Q_mul12": 1225,
+          "cartier_horner_Q_mul12": 385
+        },
+        {
+          "h": 6,
+          "d": 6,
+          "s_half": 0,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 1155,
+          "cartier_halftrace_Q_mul12": 1120,
+          "cartier_horner_Q_mul12": 315
+        },
+        {
+          "h": 7,
+          "d": 5,
+          "s_half": 0,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 595,
+          "cartier_halftrace_Q_mul12": 560,
+          "cartier_horner_Q_mul12": 245
+        },
+        {
+          "h": 8,
+          "d": 4,
+          "s_half": 0,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 315,
+          "cartier_halftrace_Q_mul12": 280,
+          "cartier_horner_Q_mul12": 175
+        },
+        {
+          "h": 9,
+          "d": 3,
+          "s_half": 0,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 175,
+          "cartier_halftrace_Q_mul12": 140,
+          "cartier_horner_Q_mul12": 105
+        },
+        {
+          "h": 10,
+          "d": 2,
+          "s_half": 0,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 105,
+          "cartier_halftrace_Q_mul12": 70,
+          "cartier_horner_Q_mul12": 35
+        },
+        {
+          "h": 11,
+          "d": 1,
+          "s_half": 0,
+          "naive_B_mul12": 15505,
+          "halftrace_B_mul12": 70,
+          "cartier_halftrace_Q_mul12": 35,
+          "cartier_horner_Q_mul12": 0
+        }
+      ],
+      "worst_case_deg35_path_mul12": {
+        "naive_tree_cpp": 186060,
+        "subspace_collapse_only": 107520,
+        "affine_halftrace_B": 41615,
+        "cartier_horner_Q_eval": 4235,
+        "cartier_halftrace_Q_eval": 11480,
+        "ratio_naive_over_cartier_horner": 43.934,
+        "ratio_naive_over_halftrace_B": 4.471
+      },
+      "root_h0_deg35_mul12": {
+        "naive_tree_cpp": 15505,
+        "affine_halftrace_B_schoolbook": 9415,
+        "cartier_horner_Q_eval": 735,
+        "cartier_halftrace_Q_eval_schoolbook_U6": 1540,
+        "folding_tower_degrees_only": 385,
+        "deferred_N_leaf_backward_mul12": 1190,
+        "deferred_N_leaf_forward_mul12_plus_34_inv": 2380
+      },
+      "empirical_cohort": {
+        "naive_B": {
+          "mean_mul12": 48237.66,
+          "max_mul12": 186060,
+          "min_mul12": 29872,
+          "mean_T_at_42": 2025981.9,
+          "max_T_at_42": 7814520
+        },
+        "halftrace_B_schoolbook": {
+          "mean_mul12": 27520.79,
+          "max_mul12": 41893,
+          "min_mul12": 24292,
+          "mean_T_at_42": 1155873.3,
+          "max_T_at_42": 1759506
+        },
+        "cartier_horner_Q_eval": {
+          "mean_mul12": 3546.58,
+          "max_mul12": 4235,
+          "min_mul12": 3197,
+          "mean_T_at_42": 148956.5,
+          "max_T_at_42": 177870
+        },
+        "cartier_halftrace_Q_eval": {
+          "mean_mul12": 9717.72,
+          "max_mul12": 11480,
+          "min_mul12": 8784,
+          "mean_T_at_42": 408144.1,
+          "max_T_at_42": 482160
+        },
+        "folding_tower_rL_rR_h0": {
+          "mean_mul12": 385.0,
+          "max_mul12": 385,
+          "min_mul12": 385,
+          "mean_T_at_42": 16170.0,
+          "max_T_at_42": 16170
+        }
+      }
+    }
+  },
+  "CERTIFIED": {
+    "archive": "#76",
+    "Q": 889,
+    "score_B": 306.231705418,
+    "errors": 0,
+    "official_shots": 307200,
+    "not_rerun": true
+  }
+}

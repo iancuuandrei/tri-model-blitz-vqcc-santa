@@ -1,0 +1,427 @@
+{
+  "flags": [
+    "g++",
+    "-std=c++20",
+    "-O3",
+    "-march=native",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wl,--no-insert-timestamp"
+  ],
+  "sha256": {
+    "bound.cpp": "5d5e77441beaf09172338a5726ef29b77e4c075aab69733814aecd9c528123cc",
+    "tests.cpp": "278f7965b6f99bc66f90e1f65c60cb6986c1db2da1ea8e6ab299d76c0974df6b",
+    "corpus.py": "52cf84d7d42bb197a2081c5de13e941aa3412132ce5c79005ad0545fd5a3b63a",
+    "run.py": "e8bf41c8b87884d999f323fabd225f8abfd36a1eba5421638e09fd0ae4d122f0",
+    "../common/abi.hpp": "5627ef67559c1a3d2c41a5121d02300e7810fd1963c95018baf0cfdb332227c8",
+    "../../meta_flip_37/chair/bounded.hpp": "2801867c8d5ebfa4cf823ef27d17e7fa4db873adc9fa1df8bc3a9c8543928781"
+  },
+  "sampled_compile_peak_rss_bytes": 196255744,
+  "chair_parents_sha256": "ee4e27486bf4c8bfe3898fc6a1f31ba1b9bfeb28f01d1369f489b819b70cd984",
+  "r37_windows_sha256": "4368d68fb92b1c159fec5c968b91308c80886538ceead702976bbab3840a9532",
+  "sampled_tests_peak_rss_bytes": 5136384,
+  "raw_slice_rank_checks": 288665,
+  "feasible_tight_profiles_checked": 19263,
+  "tests": {
+    "cancellation": {
+      "n": 150,
+      "proved": 0,
+      "by_proof": {
+        "unknown": 150
+      }
+    },
+    "dependent": {
+      "n": 150,
+      "proved": 0,
+      "by_proof": {
+        "unknown": 150
+      }
+    },
+    "diag": {
+      "n": 150,
+      "proved": 0,
+      "by_proof": {
+        "unknown": 150
+      }
+    },
+    "even_code": {
+      "n": 5,
+      "proved": 5,
+      "by_proof": {
+        "span": 5
+      }
+    },
+    "mm": {
+      "n": 150,
+      "proved": 0,
+      "by_proof": {
+        "unknown": 150
+      }
+    },
+    "tiny_exact": {
+      "n": 1135,
+      "proved": 1135,
+      "by_proof": {
+        "flatten": 967,
+        "span": 168
+      }
+    },
+    "tiny_shorter": {
+      "n": 2961,
+      "proved": 0,
+      "by_proof": {
+        "unknown": 2961
+      }
+    }
+  },
+  "r37": {
+    "all": {
+      "n": 1270,
+      "proved": 1270,
+      "by_proof": {
+        "flatten": 720,
+        "four": 10,
+        "mean": 91,
+        "pair": 19,
+        "span": 400,
+        "tight": 10,
+        "walsh": 20
+      }
+    },
+    "cluster": {
+      "n": 635,
+      "proved": 635,
+      "by_proof": {
+        "flatten": 101,
+        "four": 10,
+        "mean": 90,
+        "pair": 19,
+        "span": 385,
+        "tight": 10,
+        "walsh": 20
+      }
+    },
+    "cluster_lift": {
+      "n": 250,
+      "proved": 250,
+      "by_proof": {
+        "flatten": 52,
+        "mean": 6,
+        "pair": 7,
+        "span": 178,
+        "tight": 6,
+        "walsh": 1
+      }
+    },
+    "cluster_mul12": {
+      "n": 60,
+      "proved": 60,
+      "by_proof": {
+        "flatten": 1,
+        "four": 1,
+        "mean": 37,
+        "span": 11,
+        "walsh": 10
+      }
+    },
+    "cluster_mul24": {
+      "n": 75,
+      "proved": 75,
+      "by_proof": {
+        "four": 9,
+        "mean": 43,
+        "span": 15,
+        "walsh": 8
+      }
+    },
+    "cluster_wr12": {
+      "n": 250,
+      "proved": 250,
+      "by_proof": {
+        "flatten": 48,
+        "mean": 4,
+        "pair": 12,
+        "span": 181,
+        "tight": 4,
+        "walsh": 1
+      }
+    },
+    "random": {
+      "n": 635,
+      "proved": 635,
+      "by_proof": {
+        "flatten": 619,
+        "mean": 1,
+        "span": 15
+      }
+    },
+    "random_lift": {
+      "n": 250,
+      "proved": 250,
+      "by_proof": {
+        "flatten": 249,
+        "span": 1
+      }
+    },
+    "random_mul12": {
+      "n": 60,
+      "proved": 60,
+      "by_proof": {
+        "flatten": 48,
+        "mean": 1,
+        "span": 11
+      }
+    },
+    "random_mul24": {
+      "n": 75,
+      "proved": 75,
+      "by_proof": {
+        "flatten": 72,
+        "span": 3
+      }
+    },
+    "random_wr12": {
+      "n": 250,
+      "proved": 250,
+      "by_proof": {
+        "flatten": 250
+      }
+    },
+    "wide": {
+      "n": 1217,
+      "proved": 1217,
+      "by_proof": {
+        "flatten": 720,
+        "four": 10,
+        "mean": 84,
+        "pair": 19,
+        "span": 367,
+        "tight": 1,
+        "walsh": 16
+      }
+    },
+    "wide_below_k": {
+      "n": 524,
+      "proved": 524,
+      "by_proof": {
+        "flatten": 27,
+        "four": 10,
+        "mean": 84,
+        "pair": 19,
+        "span": 367,
+        "tight": 1,
+        "walsh": 16
+      }
+    },
+    "wide_cluster": {
+      "n": 582,
+      "proved": 582,
+      "by_proof": {
+        "flatten": 101,
+        "four": 10,
+        "mean": 83,
+        "pair": 19,
+        "span": 352,
+        "tight": 1,
+        "walsh": 16
+      }
+    },
+    "wide_cluster_deficit_0": {
+      "n": 100,
+      "proved": 100,
+      "by_proof": {
+        "flatten": 100
+      }
+    },
+    "wide_cluster_deficit_1": {
+      "n": 338,
+      "proved": 338,
+      "by_proof": {
+        "flatten": 1,
+        "span": 337
+      }
+    },
+    "wide_cluster_deficit_2": {
+      "n": 55,
+      "proved": 55,
+      "by_proof": {
+        "mean": 24,
+        "pair": 19,
+        "span": 12
+      }
+    },
+    "wide_cluster_deficit_3": {
+      "n": 41,
+      "proved": 41,
+      "by_proof": {
+        "mean": 35,
+        "span": 3,
+        "tight": 1,
+        "walsh": 2
+      }
+    },
+    "wide_cluster_deficit_4": {
+      "n": 31,
+      "proved": 31,
+      "by_proof": {
+        "mean": 23,
+        "walsh": 8
+      }
+    },
+    "wide_cluster_deficit_5": {
+      "n": 14,
+      "proved": 14,
+      "by_proof": {
+        "four": 8,
+        "mean": 1,
+        "walsh": 5
+      }
+    },
+    "wide_cluster_deficit_6": {
+      "n": 3,
+      "proved": 3,
+      "by_proof": {
+        "four": 2,
+        "walsh": 1
+      }
+    },
+    "wide_random": {
+      "n": 635,
+      "proved": 635,
+      "by_proof": {
+        "flatten": 619,
+        "mean": 1,
+        "span": 15
+      }
+    },
+    "wide_random_deficit_0": {
+      "n": 593,
+      "proved": 593,
+      "by_proof": {
+        "flatten": 593
+      }
+    },
+    "wide_random_deficit_1": {
+      "n": 28,
+      "proved": 28,
+      "by_proof": {
+        "flatten": 21,
+        "span": 7
+      }
+    },
+    "wide_random_deficit_2": {
+      "n": 13,
+      "proved": 13,
+      "by_proof": {
+        "flatten": 5,
+        "mean": 1,
+        "span": 7
+      }
+    },
+    "wide_random_deficit_3": {
+      "n": 1,
+      "proved": 1,
+      "by_proof": {
+        "span": 1
+      }
+    }
+  },
+  "pool": {
+    "pool": {
+      "n": 450,
+      "proved": 426,
+      "by_proof": {
+        "flatten": 39,
+        "four": 21,
+        "mean": 161,
+        "pair": 3,
+        "span": 141,
+        "tight": 2,
+        "unknown": 24,
+        "walsh": 59
+      }
+    },
+    "pool_mul12": {
+      "n": 150,
+      "proved": 138,
+      "by_proof": {
+        "flatten": 2,
+        "four": 2,
+        "mean": 84,
+        "span": 5,
+        "unknown": 12,
+        "walsh": 45
+      }
+    },
+    "pool_mul24": {
+      "n": 150,
+      "proved": 144,
+      "by_proof": {
+        "flatten": 5,
+        "four": 19,
+        "mean": 74,
+        "span": 34,
+        "unknown": 6,
+        "walsh": 12
+      }
+    },
+    "pool_wide": {
+      "n": 408,
+      "proved": 396,
+      "by_proof": {
+        "flatten": 39,
+        "four": 18,
+        "mean": 155,
+        "pair": 2,
+        "span": 130,
+        "unknown": 12,
+        "walsh": 52
+      }
+    },
+    "pool_wide_below_k": {
+      "n": 372,
+      "proved": 360,
+      "by_proof": {
+        "flatten": 3,
+        "four": 18,
+        "mean": 155,
+        "pair": 2,
+        "span": 130,
+        "unknown": 12,
+        "walsh": 52
+      }
+    },
+    "pool_wr12": {
+      "n": 150,
+      "proved": 144,
+      "by_proof": {
+        "flatten": 32,
+        "mean": 3,
+        "pair": 3,
+        "span": 102,
+        "tight": 2,
+        "unknown": 6,
+        "walsh": 2
+      }
+    }
+  },
+  "unresolved_shapes": {},
+  "ns_per_public_call": {
+    "cluster": {
+      "mean": 22333,
+      "median": 5500,
+      "max": 1171000
+    },
+    "random": {
+      "mean": 2600,
+      "median": 1200,
+      "max": 144800
+    },
+    "pool": {
+      "mean": 13095,
+      "median": 5500,
+      "max": 188500
+    }
+  }
+}

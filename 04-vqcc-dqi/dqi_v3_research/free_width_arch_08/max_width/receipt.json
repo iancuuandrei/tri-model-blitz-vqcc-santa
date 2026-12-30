@@ -1,0 +1,439 @@
+{
+  "VERIFIED": {
+    "track": "max_width",
+    "samples_per_window": 103078,
+    "tape_sha256": "4287662131e3d3ee235fc92cbe21abce321950db447ee554f4bd4d903ec979f8",
+    "script_sha256": "3fa464a38f79cf4458b3f4ec02787fd6b8a4209e0c7597559f70d7f23c8f65b2",
+    "scope": "Supplied arrival bit and reciprocal at the E port. Each of four unit and six jump edges is gated, including packet transitions, tags, selection, permutation, cleanup and inverse. Same execution also verifies the fixed common-enable interface.",
+    "raw_conversion": {
+      "scope": "Word-only T <-> E using current A,B,T or A,B,E. No gate or width estimate.",
+      "gates": null,
+      "HMR": null,
+      "Q": null
+    },
+    "live": {
+      "data": 852,
+      "enable": 1,
+      "masked_packet": 12,
+      "free_at_boundaries": 24,
+      "persistent_history_flags": 0
+    },
+    "windows": {
+      "9": {
+        "real_samples": 103078,
+        "fixed_active": 102104,
+        "fixed_bypass": 974,
+        "actual_entry": 102565,
+        "actual_exit": 102487,
+        "no_arrival_at_entry": 513,
+        "early_stops": 40,
+        "crosses_right_cut": 38,
+        "jumps_by_length": {
+          "1": 409908,
+          "2": 79,
+          "3": 8,
+          "4": 1
+        },
+        "events": {
+          "10->11": 102480,
+          "10->12": 21,
+          "10->13": 1,
+          "11->12": 102461,
+          "11->13": 33,
+          "12->13": 102452,
+          "9->10": 102515,
+          "9->11": 25,
+          "9->12": 7,
+          "9->13": 1,
+          "pending_past_end": 38,
+          "prefix_regular_at_entry": 102209,
+          "prior_gap_arrived": 356,
+          "true_stop_at_10": 10,
+          "true_stop_at_11": 10,
+          "true_stop_at_12": 10,
+          "true_stop_at_9": 10
+        },
+        "fixed_input_sha256": "573688df388fcb7957c754d7aa4cc927daadfec9e6ceed600e55c10c17fcc41d",
+        "fixed_output_sha256": "c1c4e72a7c80064f141cc1a8cdcb4ef5f408d00ba4b73e2ebd79f5422a9bf6f9",
+        "actual_input_restored_sha256": "8e4f6af330599580314d71d19bf739dcda7baef50937afbbff2dbfe14ae5c471",
+        "actual_E_sha256": "96e72a895c58557b8a729c7926b7cf1c869b00ea754c6c503ce8091af6fa87d9",
+        "actual_output_sha256": "669cebfcc031f10f90b7393f66ea6c7a8abeb40468c5b3371b0e3da0421ceaf1",
+        "active_controls": [
+          {
+            "degree": 10,
+            "arrivals": 102515,
+            "dormant": 50,
+            "enable_sha256": "781dbb5ecaf4b360a767436d4f8d9fe41030657a336ef640714815fea544d55c",
+            "packet_sha256": "e9294cf95193afcaf70b0037e0d4c361cea0afa69276ae18042772e13c185828"
+          },
+          {
+            "degree": 11,
+            "arrivals": 102505,
+            "dormant": 60,
+            "enable_sha256": "49f2ae6af2da7a3cbc4b04bf5c9648241793b608aa399b76f5beae258641845c",
+            "packet_sha256": "eddb6a09b3bf63fb791a0993838daa477b49a1fae9f06bd7d5af96b44f4cbe5b"
+          },
+          {
+            "degree": 12,
+            "arrivals": 102489,
+            "dormant": 76,
+            "enable_sha256": "af93eb9876e7885f1885b60c9be0bb1b011aab5418b496f35ba0f739c828adb2",
+            "packet_sha256": "0e29ecb0c273523c9c78be8d2d88bbd847e06836be09e0969e12ef556b794cbe"
+          },
+          {
+            "degree": 13,
+            "arrivals": 102487,
+            "dormant": 78,
+            "enable_sha256": "ce3e9d455e81065e36d1d0f6ca85baea973eea5053ad5588f77bdf0540003b51",
+            "packet_sha256": "21f260eeab3adb1a9945ca3a5942836c6bc450e30172cf059808fd92037fa8cc"
+          }
+        ],
+        "additional_bypass_copies": 461,
+        "stress_rows": 256,
+        "stress_edges": {
+          "10->11": 64,
+          "10->12": 32,
+          "10->13": 16,
+          "11->12": 64,
+          "11->13": 32,
+          "12->13": 64,
+          "9->10": 128,
+          "9->11": 64,
+          "9->12": 32,
+          "9->13": 16
+        },
+        "gates": {
+          "rows": 103795,
+          "forward_T": 28803,
+          "return_T": 28821,
+          "peak_Q": 889,
+          "HMR_forward": 7259,
+          "HMR_return": 7271,
+          "sign_lane_pairs": 1508141350,
+          "forward_ops": {
+            "CX": 1733909,
+            "CCX": 28803,
+            "X": 1444,
+            "HMR": 7259,
+            "CZ_IF": 51158,
+            "Z_IF": 4245,
+            "SWAP": 300
+          },
+          "return_ops": {
+            "CX": 1733927,
+            "CCX": 28821,
+            "X": 1444,
+            "HMR": 7271,
+            "CZ_IF": 51170,
+            "Z_IF": 4215,
+            "SWAP": 300
+          },
+          "failed_values": 0,
+          "failed_phases": 0,
+          "unclean_scratch": 0,
+          "inside_forward_T": 28734,
+          "inside_return_T": 28782,
+          "both_inside_T": 57516,
+          "forward_details": {
+            "stop_latch": 348,
+            "unit": 6852,
+            "jump_2": 10674,
+            "jump_3": 7400,
+            "jump_4": 3460
+          },
+          "return_details": {
+            "jump_4": 3460,
+            "jump_3": 7400,
+            "jump_2": 10674,
+            "unit": 6900,
+            "stop_latch": 348
+          },
+          "fixed_order_edges": 10,
+          "all_words_control_packet_checks": 8
+        },
+        "gate_signs_on_original_103078": 1497723340
+      },
+      "17": {
+        "real_samples": 103078,
+        "fixed_active": 101880,
+        "fixed_bypass": 1198,
+        "actual_entry": 102674,
+        "actual_exit": 102531,
+        "no_arrival_at_entry": 404,
+        "early_stops": 80,
+        "crosses_right_cut": 63,
+        "jumps_by_length": {
+          "1": 410196,
+          "2": 81,
+          "3": 7,
+          "4": 2
+        },
+        "events": {
+          "17->18": 102596,
+          "17->19": 43,
+          "17->20": 5,
+          "17->21": 2,
+          "18->19": 102544,
+          "18->20": 23,
+          "18->21": 2,
+          "19->20": 102544,
+          "19->21": 15,
+          "20->21": 102512,
+          "pending_past_end": 63,
+          "prefix_regular_at_entry": 101995,
+          "prior_gap_arrived": 679,
+          "true_stop_at_17": 18,
+          "true_stop_at_18": 18,
+          "true_stop_at_19": 18,
+          "true_stop_at_20": 26
+        },
+        "fixed_input_sha256": "65c58a3be94b7816158246606831b75d4f7738bda5d45ba1da6b86b95bf68d47",
+        "fixed_output_sha256": "a3797ef04141d9be56c5d23193a165ad1f75e3d172e3fb53b6e8eb8a43151131",
+        "actual_input_restored_sha256": "a694b1642e52a4375c6a5de37643ebbc59ce7f93938f3655de1e8fc1d37ebbc4",
+        "actual_E_sha256": "5ec958261a820937377ee7a87e880dac0ed1194c144ea6fc8d5e24397e8f1b9e",
+        "actual_output_sha256": "88ac8b4fadd2bad21dd32a2b209b0a74e0ae26e90a254fd863d0acb337611d95",
+        "active_controls": [
+          {
+            "degree": 18,
+            "arrivals": 102596,
+            "dormant": 78,
+            "enable_sha256": "ecc095600bb0fe2493483136c7a71beb8f40df5398b3d2f9b367245937eaf86b",
+            "packet_sha256": "a22d364cf4bef1ef9f251d53fe6d4a2c9af06ae1f0a6c95f513efec0f4e9d4e1"
+          },
+          {
+            "degree": 19,
+            "arrivals": 102587,
+            "dormant": 87,
+            "enable_sha256": "d11a48298a2b714d1c303b0e11200b0bc2080a707a09200f878350e19b1c07ca",
+            "packet_sha256": "6f783ac26bbbade83082597470d2ff34d28c94ed64bab3e084c4f5771b288990"
+          },
+          {
+            "degree": 20,
+            "arrivals": 102572,
+            "dormant": 102,
+            "enable_sha256": "adc10f34332aa05624bc9e94bb5a36b6e2d7e41c2377c14426b1e18986306aee",
+            "packet_sha256": "78006575a2445923b5aca683d5df5d6ea62f9838fce4ebf896447e858f0482ce"
+          },
+          {
+            "degree": 21,
+            "arrivals": 102531,
+            "dormant": 143,
+            "enable_sha256": "87c9e2c53a08f69b5b6d84f94b2c7b3b5c74987ae12ca806dfe3f74f4fe65557",
+            "packet_sha256": "c0ca4105d1306da79fdded85739309dabfeba6342d61742022a5fda3896f5060"
+          }
+        ],
+        "additional_bypass_copies": 794,
+        "stress_rows": 256,
+        "stress_edges": {
+          "17->18": 128,
+          "17->19": 64,
+          "17->20": 32,
+          "17->21": 16,
+          "18->19": 64,
+          "18->20": 32,
+          "18->21": 16,
+          "19->20": 64,
+          "19->21": 32,
+          "20->21": 64
+        },
+        "gates": {
+          "rows": 104128,
+          "forward_T": 33123,
+          "return_T": 33141,
+          "peak_Q": 889,
+          "HMR_forward": 7835,
+          "HMR_return": 7847,
+          "sign_lane_pairs": 1632935296,
+          "forward_ops": {
+            "CX": 2477096,
+            "CCX": 33123,
+            "X": 1444,
+            "HMR": 7835,
+            "CZ_IF": 51734,
+            "Z_IF": 4245,
+            "SWAP": 300
+          },
+          "return_ops": {
+            "CX": 2477114,
+            "CCX": 33141,
+            "X": 1444,
+            "HMR": 7847,
+            "CZ_IF": 51746,
+            "Z_IF": 4215,
+            "SWAP": 300
+          },
+          "failed_values": 0,
+          "failed_phases": 0,
+          "unclean_scratch": 0,
+          "inside_forward_T": 33054,
+          "inside_return_T": 33102,
+          "both_inside_T": 66156,
+          "forward_details": {
+            "stop_latch": 348,
+            "unit": 8196,
+            "jump_2": 12258,
+            "jump_3": 8264,
+            "jump_4": 3988
+          },
+          "return_details": {
+            "jump_4": 3988,
+            "jump_3": 8264,
+            "jump_2": 12258,
+            "unit": 8244,
+            "stop_latch": 348
+          },
+          "fixed_order_edges": 10,
+          "all_words_control_packet_checks": 8
+        },
+        "gate_signs_on_original_103078": 1616469196
+      },
+      "25": {
+        "real_samples": 103078,
+        "fixed_active": 88732,
+        "fixed_bypass": 14346,
+        "actual_entry": 102133,
+        "actual_exit": 89477,
+        "no_arrival_at_entry": 945,
+        "early_stops": 12643,
+        "crosses_right_cut": 13,
+        "jumps_by_length": {
+          "1": 386020,
+          "2": 68,
+          "3": 6,
+          "4": 0
+        },
+        "events": {
+          "25->26": 101280,
+          "25->27": 19,
+          "25->28": 6,
+          "26->27": 99406,
+          "26->28": 29,
+          "27->28": 95877,
+          "27->29": 20,
+          "28->29": 89457,
+          "pending_past_end": 13,
+          "prefix_regular_at_entry": 101272,
+          "prior_gap_arrived": 861,
+          "true_stop_at_25": 828,
+          "true_stop_at_26": 1845,
+          "true_stop_at_27": 3528,
+          "true_stop_at_28": 6442
+        },
+        "fixed_input_sha256": "6aef4af42617f4ff258a4d8f8b664ec9db1b0f545449043ecdb56d8af230afa9",
+        "fixed_output_sha256": "916335a915b92a6db9a78d43212f2c738a6bcae4af1e2b3e5eb54894d66721ba",
+        "actual_input_restored_sha256": "1ddee613f6ca010e14b44af25d5874e896b1083dedb5cdddd19cbdebf2de85e2",
+        "actual_E_sha256": "4da66d3a8e096d887854c8365d287defbf4f754de74225a992d5c73bb28129e2",
+        "actual_output_sha256": "86cd92525e5ae0c6e4d0eacd0fa676b4569ab4815121c79377beaa69d57b4052",
+        "active_controls": [
+          {
+            "degree": 26,
+            "arrivals": 101280,
+            "dormant": 853,
+            "enable_sha256": "5575a8b7a71f4a22d01d8ab8b970904739051549044b9786a2fc2aab43680723",
+            "packet_sha256": "8543e996c84781a29c399472b7734be1e6993eafd5519c6157d5154863006853"
+          },
+          {
+            "degree": 27,
+            "arrivals": 99425,
+            "dormant": 2708,
+            "enable_sha256": "e2df624a92ad1f146c86b829e47bc64167b0a27369cae7295575f643f6fe356c",
+            "packet_sha256": "6c226a8df2b281bd60a9d4a36e4a743bf08d40af6f8696960f4069b142430714"
+          },
+          {
+            "degree": 28,
+            "arrivals": 95912,
+            "dormant": 6221,
+            "enable_sha256": "35df6ed6824ace75a235f2a8121faa073458c9b6536c95a22efbefe32c7d3302",
+            "packet_sha256": "71bef12e80f0567716f905cca4ba18ee0f4073a34647490075ec745ed9cfa2d5"
+          },
+          {
+            "degree": 29,
+            "arrivals": 89477,
+            "dormant": 12656,
+            "enable_sha256": "2e9b1f51ed96cbb0bf0f216369ceb5201a10fbf7ff7a18617bff1b2f19612a1c",
+            "packet_sha256": "dab926806ef16eeb4356d3df8408eb4af7b55de3f37b986310bfbfd1ffbd71ff"
+          }
+        ],
+        "additional_bypass_copies": 13401,
+        "stress_rows": 256,
+        "stress_edges": {
+          "25->26": 128,
+          "25->27": 64,
+          "25->28": 32,
+          "25->29": 16,
+          "26->27": 64,
+          "26->28": 32,
+          "26->29": 16,
+          "27->28": 64,
+          "27->29": 32,
+          "28->29": 64
+        },
+        "gates": {
+          "rows": 116735,
+          "forward_T": 37443,
+          "return_T": 37461,
+          "peak_Q": 889,
+          "HMR_forward": 8411,
+          "HMR_return": 8423,
+          "sign_lane_pairs": 1965116990,
+          "forward_ops": {
+            "CX": 3628184,
+            "CCX": 37443,
+            "X": 1444,
+            "HMR": 8411,
+            "CZ_IF": 52310,
+            "Z_IF": 4245,
+            "SWAP": 300
+          },
+          "return_ops": {
+            "CX": 3628202,
+            "CCX": 37461,
+            "X": 1444,
+            "HMR": 8423,
+            "CZ_IF": 52322,
+            "Z_IF": 4215,
+            "SWAP": 300
+          },
+          "failed_values": 0,
+          "failed_phases": 0,
+          "unclean_scratch": 0,
+          "inside_forward_T": 37374,
+          "inside_return_T": 37422,
+          "both_inside_T": 74796,
+          "forward_details": {
+            "stop_latch": 348,
+            "unit": 9540,
+            "jump_2": 13842,
+            "jump_3": 9128,
+            "jump_4": 4516
+          },
+          "return_details": {
+            "jump_4": 4516,
+            "jump_3": 9128,
+            "jump_2": 13842,
+            "unit": 9588,
+            "stop_latch": 348
+          },
+          "fixed_order_edges": 10,
+          "all_words_control_packet_checks": 8
+        },
+        "gate_signs_on_original_103078": 1735215052
+      }
+    }
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "global_Q": null,
+    "full_T": null,
+    "raw_chart_T": null,
+    "across_windows_T": null,
+    "missing": [
+      "Coherent initial arrival at m",
+      "Gate implementation of T <-> E and its inverse",
+      "Continuation of tagged degrees across a raw cut and true exit",
+      "Complete prefix, terminal and Chien integration"
+    ]
+  }
+}

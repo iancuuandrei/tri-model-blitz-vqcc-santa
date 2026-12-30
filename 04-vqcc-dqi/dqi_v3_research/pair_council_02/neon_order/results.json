@@ -1,0 +1,342 @@
+{
+  "VERIFIED": {
+    "scope": "Gate-level bit-parallel simulation of phase+packing protocols on 256 w_k^2 + 44 directed shots (all 4095 independent masks, zero phase/reset/HMR errors), plus exact degree/combinatorial proofs and E3/E4/cyclotomic algebraic checks. Missing E_2..E_35 quantum circuits for general r<=35.",
+    "shots_total": 300,
+    "shots_weighted": 256,
+    "shots_directed": 44,
+    "baseline_EXCHANGE_phase_plus_pack_T": 25413,
+    "part1_degrees_and_obstructions": {
+      "right_padding_any_total_order": {
+        "degree_at_r35": 420,
+        "witness_rank": 24,
+        "forward_lower_bound_sum": 7922
+      },
+      "r3_median_min_counterexample": {
+        "indicator_degrees_per_point": [
+          2,
+          2,
+          0
+        ],
+        "boolean_degree": 24,
+        "baseline_degree": 36,
+        "top_monomial_vanishes_all_triples": true
+      },
+      "two_adic_lucas_obstruction": {
+        "2": {
+          "M": 3,
+          "min_boolean_degree_any_extractor": 24
+        },
+        "4": {
+          "M": 7,
+          "min_boolean_degree_any_extractor": 48
+        },
+        "8": {
+          "M": 15,
+          "min_boolean_degree_any_extractor": 96
+        },
+        "16": {
+          "M": 31,
+          "min_boolean_degree_any_extractor": 192
+        },
+        "32": {
+          "M": 63,
+          "min_boolean_degree_any_extractor": 384
+        }
+      },
+      "order_statistic_min_degree_r2_to_r7": {
+        "2": {
+          "min_indicator_degree": 2,
+          "min_boolean_degree": 24,
+          "witness_rule_k1_to_kr": null
+        },
+        "3": {
+          "min_indicator_degree": 2,
+          "min_boolean_degree": 24,
+          "witness_rule_k1_to_kr": [
+            0,
+            1,
+            2
+          ]
+        },
+        "4": {
+          "min_indicator_degree": 4,
+          "min_boolean_degree": 48,
+          "witness_rule_k1_to_kr": null
+        },
+        "5": {
+          "min_indicator_degree": 4,
+          "min_boolean_degree": 48,
+          "witness_rule_k1_to_kr": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ]
+        },
+        "6": {
+          "min_indicator_degree": 4,
+          "min_boolean_degree": 48,
+          "witness_rule_k1_to_kr": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "7": {
+          "min_indicator_degree": 4,
+          "min_boolean_degree": 48,
+          "witness_rule_k1_to_kr": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "universal_dyadic_tail_rank_extractor": {
+        "r31_boolean_degree": 192,
+        "r31_baseline_degree": 372,
+        "r35_boolean_degree": 384,
+        "r35_baseline_degree": 420,
+        "sum_12D_plus_11_r2_to_35": 5990,
+        "baseline_sum_12r_plus_11": 7922,
+        "bruteforce_verified_up_to_r": 12,
+        "lucas_verified_all_r2_to_35": true
+      },
+      "entropy_wall": {
+        "total_promise_entropy_bits": 706.840727,
+        "k35_slice_entropy_bits": 706.840724,
+        "log2_35_factorial_bits": 132.924404,
+        "min_Q_for_clean_4_8_phase": 958
+      },
+      "hall_static_slot_obstruction": {
+        "35": {
+          "extra_slots": 0,
+          "min_avg_slot_domain": 4061.0,
+          "min_bits_per_slot_address": 12
+        },
+        "36": {
+          "extra_slots": 1,
+          "min_avg_slot_domain": 3665.84,
+          "min_bits_per_slot_address": 12
+        },
+        "37": {
+          "extra_slots": 2,
+          "min_avg_slot_domain": 3172.68,
+          "min_bits_per_slot_address": 12
+        },
+        "38": {
+          "extra_slots": 3,
+          "min_avg_slot_domain": 2740.47,
+          "min_bits_per_slot_address": 12
+        },
+        "40": {
+          "extra_slots": 5,
+          "min_avg_slot_domain": 2104.44,
+          "min_bits_per_slot_address": 12
+        },
+        "45": {
+          "extra_slots": 10,
+          "min_avg_slot_domain": 1274.99,
+          "min_bits_per_slot_address": 11
+        }
+      },
+      "linear_moment_grouping_wall": {
+        "max_G_impossible_for_deg_le_69": 59,
+        "min_deg_by_G": {
+          "2": 2048,
+          "3": 1365,
+          "4": 1024,
+          "8": 512,
+          "16": 256,
+          "32": 128,
+          "58": 71,
+          "59": 70,
+          "63": 65,
+          "64": 64,
+          "65": 63
+        }
+      }
+    },
+    "part2_protocols": {
+      "pack_g16": {
+        "peak_Q": 859,
+        "per_direction_T": 1133,
+        "roundtrip_T": 2266,
+        "HMR_per_dir": 1133
+      },
+      "group16_q877": {
+        "mode": "q877",
+        "boundary_Q": 750,
+        "peak_Q": 877,
+        "T": 19635,
+        "HMR": 19056,
+        "breakdown": {
+          "low": 4200,
+          "high_times_g": 13440,
+          "high_dfs": 875,
+          "high_quint_dirty": 70,
+          "high_dfs_recomp": 140,
+          "pointer_rebuild": 385
+        },
+        "CSWAP": 525
+      },
+      "group16_q879": {
+        "mode": "q879",
+        "boundary_Q": 750,
+        "peak_Q": 879,
+        "T": 19040,
+        "HMR": 18531,
+        "breakdown": {
+          "low": 4200,
+          "high_times_g": 13020,
+          "high_dfs": 910,
+          "pointer_rebuild": 385
+        },
+        "CSWAP": 525
+      },
+      "group16_q888": {
+        "mode": "q888",
+        "boundary_Q": 750,
+        "peak_Q": 888,
+        "T": 18270,
+        "HMR": 17761,
+        "breakdown": {
+          "low": 4200,
+          "high_times_g": 13020,
+          "oh_times_b4": 525
+        },
+        "CSWAP": 525
+      },
+      "group32_2x16_q877": {
+        "cache_limit": 9,
+        "boundary_Q": 731,
+        "peak_Q": 877,
+        "T": 19040,
+        "HMR": 18022,
+        "breakdown": {
+          "low": 4200,
+          "high_times_g": 13020,
+          "ab_prod": 525,
+          "ab_rebuild": 210
+        },
+        "CSWAP": 1085
+      },
+      "group32_2x16_q883": {
+        "cache_limit": 15,
+        "boundary_Q": 731,
+        "peak_Q": 883,
+        "T": 18830,
+        "HMR": 17812,
+        "breakdown": {
+          "low": 4200,
+          "high_times_g": 13020,
+          "ab_prod": 525
+        },
+        "CSWAP": 1085
+      },
+      "group32_direct_q884": {
+        "boundary_Q": 731,
+        "peak_Q": 884,
+        "T": 18305,
+        "HMR": 17252,
+        "breakdown": {
+          "low": 4200,
+          "high_times_g": 13020
+        },
+        "CSWAP": 1085
+      },
+      "orderfree_dirty_v_q874": {
+        "b1_b2": "5+3",
+        "boundary_Q": 840,
+        "peak_Q": 874,
+        "T": 29610,
+        "HMR": 14420,
+        "dirty_qubits_per_slot": 217,
+        "breakdown": {
+          "low_clean_A": 910,
+          "low_clean_B": 140,
+          "high_times_g": 12600,
+          "high_dfs": 770,
+          "dirty_toggle": 15190
+        }
+      },
+      "orderfree_dirty_v_q866": {
+        "b1_b2": "4+4",
+        "boundary_Q": 840,
+        "peak_Q": 866,
+        "T": 29890,
+        "HMR": 14140,
+        "dirty_qubits_per_slot": 225,
+        "breakdown": {
+          "low_clean_A": 385,
+          "low_clean_B": 385,
+          "high_times_g": 12600,
+          "high_dfs": 770,
+          "dirty_toggle": 15750
+        }
+      },
+      "orderfree_dirty_zeta_q847": {
+        "boundary_Q": 840,
+        "peak_Q": 847,
+        "clean_ancillas": 7,
+        "T": 30660,
+        "HMR": 30660,
+        "dirty_qubits_per_slot": 256,
+        "breakdown": {
+          "low8_dfs": 17290,
+          "high_times_g": 12600,
+          "high4_dfs": 770
+        }
+      }
+    },
+    "part3_algebraic_and_cyclotomic": {
+      "directed_lagrange_identities_verified_k": [
+        1,
+        2,
+        3,
+        4,
+        35
+      ],
+      "cyclotomic_splitting_checks_passed": 12,
+      "e3_cardano_tests_passed": 2605,
+      "e3_projective_forward_ops": {
+        "mul": 40,
+        "inv": 3,
+        "half_trace_0T": 1,
+        "cube_lut_1ccx": 1
+      },
+      "e3_projective_forward_equiv_mults_with_5mul_inv": 55,
+      "e3_projective_forward_T_floor_at_42T_per_mul": 2311,
+      "e3_q_never_zero_for_distinct_roots_char2": true,
+      "e4_ferrari_tests_passed": 1991
+    },
+    "seconds": 64.193
+  },
+  "PROJECTED": {
+    "R0": 1.1912604648115832,
+    "total_T_ceiling_for_290B_by_Q": {
+      "847": 339331.712179,
+      "866": 324605.209242,
+      "874": 318689.976256,
+      "877": 316513.386314,
+      "879": 315074.690966,
+      "884": 311520.577361,
+      "888": 308720.4066,
+      "889": 308026.263129
+    },
+    "remaining_68_exchanges_budget_EXCHANGE_baseline_Q877": 96136.386314,
+    "remaining_68_exchanges_budget_GROUP16_packed_Q877": 99648.386314,
+    "remaining_68_exchanges_budget_GROUP16_direct_Q877": 101914.386314,
+    "remaining_68_exchanges_budget_ORDERFREE_DIRTY_V_Q874": 94115.976256,
+    "remaining_68_exchanges_budget_ORDERFREE_DIRTY_ZETA_Q847_if_global_Q847": 113707.712179,
+    "note": "Projected budgets assume shear=194,208 T and E1=756 T remain fixed; last.py currently hits Q=877 so global Q<877 also requires narrowing last.py and missing exchanges."
+  }
+}

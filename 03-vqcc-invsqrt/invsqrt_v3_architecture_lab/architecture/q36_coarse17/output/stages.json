@@ -1,0 +1,224 @@
+{
+  "Q": 36,
+  "m": 7,
+  "L": 7,
+  "architecture": "Q36_m7_L7_DIV1lin_F5dm1_D2m17_j12lin_s15_m5ex",
+  "fmask": 3,
+  "stages": [
+    [
+      "NORM",
+      22,
+      36,
+      52.0,
+      42.75
+    ],
+    [
+      "ROOT",
+      27,
+      36,
+      35.0,
+      35.0
+    ],
+    [
+      "CENTRE",
+      27,
+      36,
+      9.0,
+      9.0
+    ],
+    [
+      "DIV1_LIN",
+      26,
+      36,
+      118.0,
+      119.0
+    ],
+    [
+      "DIV2",
+      30,
+      36,
+      121.0,
+      129.0
+    ],
+    [
+      "FOLD_K",
+      30,
+      35,
+      1.0,
+      9.5
+    ],
+    [
+      "FIVE",
+      29,
+      36,
+      268.75,
+      318.0
+    ],
+    [
+      "LIFT",
+      31,
+      36,
+      15.0,
+      16.5
+    ],
+    [
+      "RECOVER",
+      31,
+      36,
+      0.0,
+      21.5
+    ],
+    [
+      "BM_HEAD",
+      30,
+      36,
+      47.0,
+      55.25
+    ],
+    [
+      "BM",
+      34,
+      36,
+      104.0,
+      133.25
+    ],
+    [
+      "BM_TAIL",
+      34,
+      36,
+      35.0,
+      40.75
+    ],
+    [
+      "END",
+      34,
+      36,
+      131.5,
+      0
+    ]
+  ],
+  "endpoint": {
+    "digits": 7.0,
+    "class": 9.5,
+    "rotations": 101.5,
+    "unclass": 0.0,
+    "undigits": 13.5
+  },
+  "raw_estimate_toffolis": 1866.75,
+  "quadratic_rewrites": {
+    "rank_reductions": [
+      [
+        7427,
+        7443,
+        1
+      ],
+      [
+        21681,
+        21697,
+        1
+      ]
+    ],
+    "products_saved": 2,
+    "signs_cancelled": 48
+  },
+  "expected_toffolis": 1864.75,
+  "rotation_equivalents": 237.5083008598435,
+  "direct_t_equivalents": 0.25,
+  "total_toffolis": 2102.5083008598435,
+  "expected_score": 75690.29883095437,
+  "baseline_skip_score": 59755.839933,
+  "delta_toffolis_vs_skip": 442.6238578598436,
+  "delta_score_vs_skip": 15934.45889795437,
+  "margin": 45787821,
+  "worst_x": 1279030,
+  "arbitrary_phase_wires": [
+    18,
+    20,
+    24,
+    26
+  ],
+  "audit_cost": {
+    "measurements": 1448,
+    "products_by_probability": {
+      "1": 1656,
+      "1/2": 364,
+      "1/4": 107
+    },
+    "static": 2127,
+    "expected": 1864.75,
+    "products_by_kind": {
+      "CCX": 1742.5,
+      "CSWAP": 83.0,
+      "CCZ": 39.25
+    },
+    "phases": {
+      "direct_t": 1,
+      "clifford": 2,
+      "arbitrary": 33
+    },
+    "arbitrary_wires": [
+      18,
+      20,
+      24,
+      26
+    ]
+  },
+  "kmx_sha256": "03912ca760a19801f98894893f5a58f97719ef6af1f3ec612371abbb452b7299",
+  "kmb_sha256": "724e5b8fdb7b96bd15240193f08b6885df1d80f20e5ec4d98642bd43b6bed8c9",
+  "kmb_roundtrip": {
+    "version": 2,
+    "nqubits": 36,
+    "nbits": 1458,
+    "nregs": 1,
+    "n_ops": 32652,
+    "kmb_bytes": 309461,
+    "byte_exact_roundtrip": true
+  },
+  "ksim_multiseed": {
+    "seeds": [
+      42,
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "n_per_seed": 4129,
+    "passed": true
+  },
+  "bitsim_3m": {
+    "domain": 3133452,
+    "qubits": 36,
+    "failures": 0,
+    "margin": 45787821,
+    "worst_x": 1279030,
+    "max_ratio": 0.9999068816736928,
+    "x_restored": true,
+    "scratch_clean": true,
+    "random_hmr_bitsim_seeds": [
+      42,
+      101,
+      202,
+      303,
+      404,
+      505
+    ],
+    "random_hmr_bitsim_passed": true,
+    "kmx_sha256": "03912ca760a19801f98894893f5a58f97719ef6af1f3ec612371abbb452b7299",
+    "seconds": 5.08
+  },
+  "branches_3m": {
+    "kmx_sha256": "03912ca760a19801f98894893f5a58f97719ef6af1f3ec612371abbb452b7299",
+    "domain": 3133452,
+    "bit_invert_keys": [
+      285,
+      392
+    ],
+    "branches_checked": 4,
+    "residual_signs": 0,
+    "input_restored": true,
+    "scratch_clean": true,
+    "seconds": 35.6
+  },
+  "elapsed_seconds": 42.27
+}

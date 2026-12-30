@@ -1,0 +1,44 @@
+{
+  "discovery_id": "D-CHEM-0018",
+  "title": "28/63/24 Cold-FCIDUMP Passing Table (19.01 mHa, Q=390) — CLOSED under Separated 4+7 (>=286.16M LB!) (#60 + C1 Pista B)",
+  "source_run": "Astra GPU #60 + Council 1 astra_b28_smallr",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "28/63/24 saves -15 qubits and -554 T_nl, giving +524 CCX more budget than 11/127/37 if compiled without 3+8 thrashing.",
+  "mechanism": "Council 1 astra_b28_smallr proved H16=115 > 90-92 clean ancillas STILL forces 1,453 evictions in separated 4+7: verified 5,791 CCX = 319.693M, exact separated 4+7 lower bound = 4,875 CCX (286.163M > certified 267.48M!), and 0/5 follower configs passed even after 2 refits.",
+  "component": "shape",
+  "requires": [
+    "non_separated_A1840_compiler_breaking_286M_LB"
+  ],
+  "provides": [
+    "shape_28_63_24_Q390_closed_under_4plus7"
+  ],
+  "incompatible_with": [
+    "3plus8_uncompressed_leaders_A_gt_1473",
+    "555_delayed_monomial_emitter"
+  ],
+  "relaxes_assumptions": [
+    "Q_floor_at_405"
+  ],
+  "resource_delta": {
+    "Q": 390,
+    "T_nl": 5885,
+    "verified_4plus7_ccx": 5791,
+    "verified_4plus7_score_M": 319.693,
+    "separated_4plus7_LB_M": 286.163
+  },
+  "assumptions": [
+    "separated_high_low_4plus7_architecture_at_Q128"
+  ],
+  "evidence": [
+    "Council 1 astra_b28_smallr verified 5,791 CCX (319.693M), architectural LB 4,875 CCX (286.163M), 0/5 follower passes after 2 refits, RSS 744.5 MB, 27/27 hashes"
+  ],
+  "counterexamples": [
+    "Separated 4+7 cannot beat certified 267.48M on 28/63/24 (LB 286.163M); 3+8 scored 308.81M (#71)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/astra_b28_smallr/check.py",
+  "reproduction_command": "python -I -B ../guard.py check.py (in council_01/astra_b28_smallr)",
+  "unresolved_questions": [
+    "24/63/18 (Q=387, Tnl=4777) continuous capacity remains open (short CPU probe at 55.36 mHa)"
+  ]
+}

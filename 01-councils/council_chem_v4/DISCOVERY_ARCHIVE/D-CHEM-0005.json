@@ -1,0 +1,42 @@
+{
+  "discovery_id": "D-CHEM-0005",
+  "title": "Planted Pure-High Invariant Controls P x_k(a) = H(a>>4) (#84/#87)",
+  "source_run": "Astra #84 / Astra #87",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Planting r=30-m linear combinations of payload bits as pure high-bank functions shared across adjacent batches saves extra high-basis CCX.",
+  "mechanism": "Exposes r additional free high-bank controls from persistent word registers, cutting M16 basis by r CCX.",
+  "component": "table_code",
+  "requires": [
+    "pure_M16_gauge",
+    "555_delayed_monomial_emitter"
+  ],
+  "provides": [
+    "planted_pure_high_controls"
+  ],
+  "incompatible_with": [],
+  "relaxes_assumptions": [
+    "only_5_word_controls_available"
+  ],
+  "resource_delta": {
+    "ccx_per_follower": -14,
+    "qubits": 0,
+    "projected_ccx_m16_L15": 186,
+    "projected_ccx_m16_L12": 171,
+    "projected_ccx_m22_L6": 141
+  },
+  "assumptions": [
+    "must_be_cotrained_not_frozen_posthoc"
+  ],
+  "evidence": [
+    "Verified symbolically in #84 (186 CCX at m=16, L=15, Q=118) and #87 (171 CCX L=12, 141 CCX L=6, 360/360 mutations)"
+  ],
+  "counterexamples": [
+    "Frozen post-hoc planting without GPU SHL320 failed chemistry at 991-1291 mHa (#87)"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra84_compiler_gap_cracker/training_contract.json",
+  "reproduction_command": "See chem_astra84_compiler_gap_cracker/COMPILER_GAP_DOSSIER.md",
+  "unresolved_questions": [
+    "How many planted controls r survive coupled GPU V8-OMEGA training without exceeding 20 mHa?"
+  ]
+}

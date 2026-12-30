@@ -1,0 +1,794 @@
+{
+  "elapsed_s": 121.55,
+  "peak_rss_mb": 35.66,
+  "cases": {
+    "A1473_129_B1_38_r30_L7": {
+      "kind": "38",
+      "R": 183,
+      "L": 7,
+      "m": 30,
+      "nullity": 27,
+      "baseline_writes": 96,
+      "global_dt": 10,
+      "global_writes": 100,
+      "partitions": [],
+      "best_writes": 100,
+      "best_method": "global(dt=10)",
+      "delta_vs_baseline": 4,
+      "info_lb_writes": 94.19,
+      "cse_stats": {
+        "R": 183,
+        "L": 7,
+        "m": 30,
+        "tensor_bits": 38430,
+        "info_lb_writes": 94.19,
+        "naive_unshared_writes": 105,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 27
+      },
+      "elapsed_s": 0.17
+    },
+    "A1473_129_B1_47_r30_L15": {
+      "kind": "47",
+      "R": 91,
+      "L": 15,
+      "m": 30,
+      "nullity": 359,
+      "baseline_writes": 202,
+      "global_dt": 18,
+      "global_writes": 216,
+      "partitions": [
+        {
+          "partition": [
+            7,
+            7,
+            8,
+            8
+          ],
+          "total_writes": 198,
+          "blocks": [
+            {
+              "cols": 7,
+              "nullity": 14,
+              "dt": 14,
+              "writes": 46
+            },
+            {
+              "cols": 7,
+              "nullity": 14,
+              "dt": 14,
+              "writes": 46
+            },
+            {
+              "cols": 8,
+              "nullity": 29,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 8,
+              "nullity": 29,
+              "dt": 14,
+              "writes": 53
+            }
+          ]
+        },
+        {
+          "partition": [
+            7,
+            7,
+            7,
+            9
+          ],
+          "total_writes": 198,
+          "blocks": [
+            {
+              "cols": 7,
+              "nullity": 14,
+              "dt": 14,
+              "writes": 46
+            },
+            {
+              "cols": 7,
+              "nullity": 14,
+              "dt": 14,
+              "writes": 46
+            },
+            {
+              "cols": 7,
+              "nullity": 14,
+              "dt": 14,
+              "writes": 46
+            },
+            {
+              "cols": 9,
+              "nullity": 44,
+              "dt": 15,
+              "writes": 60
+            }
+          ]
+        },
+        {
+          "partition": [
+            8,
+            8,
+            7,
+            7
+          ],
+          "total_writes": 198,
+          "blocks": [
+            {
+              "cols": 8,
+              "nullity": 29,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 8,
+              "nullity": 29,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 7,
+              "nullity": 14,
+              "dt": 14,
+              "writes": 46
+            },
+            {
+              "cols": 7,
+              "nullity": 14,
+              "dt": 14,
+              "writes": 46
+            }
+          ]
+        },
+        {
+          "partition": [
+            10,
+            10,
+            10
+          ],
+          "total_writes": 204,
+          "blocks": [
+            {
+              "cols": 10,
+              "nullity": 59,
+              "dt": 14,
+              "writes": 68
+            },
+            {
+              "cols": 10,
+              "nullity": 59,
+              "dt": 14,
+              "writes": 68
+            },
+            {
+              "cols": 10,
+              "nullity": 59,
+              "dt": 14,
+              "writes": 68
+            }
+          ]
+        }
+      ],
+      "best_writes": 198,
+      "best_method": "out_part([7, 7, 8, 8])",
+      "delta_vs_baseline": -4,
+      "info_lb_writes": 170.62,
+      "cse_stats": {
+        "R": 91,
+        "L": 15,
+        "m": 30,
+        "tensor_bits": 40950,
+        "info_lb_writes": 170.62,
+        "naive_unshared_writes": 225,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 7
+      },
+      "elapsed_s": 42.25
+    },
+    "A1473_129_B4_47_r20_L15": {
+      "kind": "47",
+      "R": 91,
+      "L": 15,
+      "m": 20,
+      "nullity": 209,
+      "baseline_writes": 135,
+      "global_dt": 18,
+      "global_writes": 141,
+      "partitions": [
+        {
+          "partition": [
+            7,
+            13
+          ],
+          "total_writes": 135,
+          "blocks": [
+            {
+              "cols": 7,
+              "nullity": 14,
+              "dt": 14,
+              "writes": 46
+            },
+            {
+              "cols": 13,
+              "nullity": 104,
+              "dt": 17,
+              "writes": 89
+            }
+          ]
+        },
+        {
+          "partition": [
+            8,
+            12
+          ],
+          "total_writes": 135,
+          "blocks": [
+            {
+              "cols": 8,
+              "nullity": 29,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 12,
+              "nullity": 89,
+              "dt": 16,
+              "writes": 82
+            }
+          ]
+        },
+        {
+          "partition": [
+            9,
+            11
+          ],
+          "total_writes": 135,
+          "blocks": [
+            {
+              "cols": 9,
+              "nullity": 44,
+              "dt": 15,
+              "writes": 60
+            },
+            {
+              "cols": 11,
+              "nullity": 74,
+              "dt": 15,
+              "writes": 75
+            }
+          ]
+        },
+        {
+          "partition": [
+            10,
+            10
+          ],
+          "total_writes": 136,
+          "blocks": [
+            {
+              "cols": 10,
+              "nullity": 59,
+              "dt": 14,
+              "writes": 68
+            },
+            {
+              "cols": 10,
+              "nullity": 59,
+              "dt": 14,
+              "writes": 68
+            }
+          ]
+        }
+      ],
+      "best_writes": 135,
+      "best_method": "out_part([7, 13])",
+      "delta_vs_baseline": 0,
+      "info_lb_writes": 118.7,
+      "cse_stats": {
+        "R": 91,
+        "L": 15,
+        "m": 20,
+        "tensor_bits": 27300,
+        "info_lb_writes": 118.7,
+        "naive_unshared_writes": 150,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 7
+      },
+      "elapsed_s": 17.26
+    },
+    "A1473_129_B10_47_r16_L12": {
+      "kind": "47",
+      "R": 91,
+      "L": 12,
+      "m": 16,
+      "nullity": 101,
+      "baseline_writes": 89,
+      "global_dt": 14,
+      "global_writes": 89,
+      "partitions": [
+        {
+          "partition": [
+            8,
+            8
+          ],
+          "total_writes": 92,
+          "blocks": [
+            {
+              "cols": 8,
+              "nullity": 5,
+              "dt": 4,
+              "writes": 46
+            },
+            {
+              "cols": 8,
+              "nullity": 5,
+              "dt": 4,
+              "writes": 46
+            }
+          ]
+        }
+      ],
+      "best_writes": 89,
+      "best_method": "global(dt=14)",
+      "delta_vs_baseline": 0,
+      "info_lb_writes": 79.42,
+      "cse_stats": {
+        "R": 91,
+        "L": 12,
+        "m": 16,
+        "tensor_bits": 17472,
+        "info_lb_writes": 79.42,
+        "naive_unshared_writes": 96,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 8
+      },
+      "elapsed_s": 1.33
+    },
+    "A1501_comp_B1_47_r30_L15": {
+      "kind": "47",
+      "R": 93,
+      "L": 15,
+      "m": 30,
+      "nullity": 357,
+      "baseline_writes": 202,
+      "global_dt": 18,
+      "global_writes": 216,
+      "partitions": [
+        {
+          "partition": [
+            7,
+            7,
+            8,
+            8
+          ],
+          "total_writes": 200,
+          "blocks": [
+            {
+              "cols": 7,
+              "nullity": 12,
+              "dt": 12,
+              "writes": 47
+            },
+            {
+              "cols": 7,
+              "nullity": 12,
+              "dt": 12,
+              "writes": 47
+            },
+            {
+              "cols": 8,
+              "nullity": 27,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 8,
+              "nullity": 27,
+              "dt": 14,
+              "writes": 53
+            }
+          ]
+        },
+        {
+          "partition": [
+            8,
+            8,
+            7,
+            7
+          ],
+          "total_writes": 200,
+          "blocks": [
+            {
+              "cols": 8,
+              "nullity": 27,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 8,
+              "nullity": 27,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 7,
+              "nullity": 12,
+              "dt": 12,
+              "writes": 47
+            },
+            {
+              "cols": 7,
+              "nullity": 12,
+              "dt": 12,
+              "writes": 47
+            }
+          ]
+        },
+        {
+          "partition": [
+            10,
+            10,
+            10
+          ],
+          "total_writes": 204,
+          "blocks": [
+            {
+              "cols": 10,
+              "nullity": 57,
+              "dt": 14,
+              "writes": 68
+            },
+            {
+              "cols": 10,
+              "nullity": 57,
+              "dt": 14,
+              "writes": 68
+            },
+            {
+              "cols": 10,
+              "nullity": 57,
+              "dt": 14,
+              "writes": 68
+            }
+          ]
+        }
+      ],
+      "best_writes": 200,
+      "best_method": "out_part([7, 7, 8, 8])",
+      "delta_vs_baseline": -2,
+      "info_lb_writes": 171.52,
+      "cse_stats": {
+        "R": 93,
+        "L": 15,
+        "m": 30,
+        "tensor_bits": 41850,
+        "info_lb_writes": 171.52,
+        "naive_unshared_writes": 225,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 7
+      },
+      "elapsed_s": 28.0
+    },
+    "A1501_F02_B14_47_r16_L12": {
+      "kind": "47",
+      "R": 93,
+      "L": 12,
+      "m": 16,
+      "nullity": 99,
+      "baseline_writes": 89,
+      "global_dt": 14,
+      "global_writes": 89,
+      "partitions": [
+        {
+          "partition": [
+            8,
+            8
+          ],
+          "total_writes": 93,
+          "blocks": [
+            {
+              "cols": 8,
+              "nullity": 4,
+              "dt": 4,
+              "writes": 46
+            },
+            {
+              "cols": 8,
+              "nullity": 3,
+              "dt": 2,
+              "writes": 47
+            }
+          ]
+        }
+      ],
+      "best_writes": 89,
+      "best_method": "global(dt=14)",
+      "delta_vs_baseline": 0,
+      "info_lb_writes": 79.71,
+      "cse_stats": {
+        "R": 93,
+        "L": 12,
+        "m": 16,
+        "tensor_bits": 17856,
+        "info_lb_writes": 79.71,
+        "naive_unshared_writes": 96,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 8
+      },
+      "elapsed_s": 1.38
+    },
+    "A1588_diag_B1_38_r30_L7": {
+      "kind": "38",
+      "R": 198,
+      "L": 7,
+      "m": 30,
+      "nullity": 12,
+      "baseline_writes": 99,
+      "global_dt": 10,
+      "global_writes": 100,
+      "partitions": [],
+      "best_writes": 100,
+      "best_method": "global(dt=10)",
+      "delta_vs_baseline": 1,
+      "info_lb_writes": 94.93,
+      "cse_stats": {
+        "R": 198,
+        "L": 7,
+        "m": 30,
+        "tensor_bits": 41580,
+        "info_lb_writes": 94.93,
+        "naive_unshared_writes": 105,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 29
+      },
+      "elapsed_s": 0.13
+    },
+    "A1588_diag_B1_47_r30_L15": {
+      "kind": "47",
+      "R": 99,
+      "L": 15,
+      "m": 30,
+      "nullity": 351,
+      "baseline_writes": 202,
+      "global_dt": 18,
+      "global_writes": 216,
+      "partitions": [
+        {
+          "partition": [
+            8,
+            8,
+            7,
+            7
+          ],
+          "total_writes": 206,
+          "blocks": [
+            {
+              "cols": 8,
+              "nullity": 21,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 8,
+              "nullity": 21,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 7,
+              "nullity": 6,
+              "dt": 5,
+              "writes": 50
+            },
+            {
+              "cols": 7,
+              "nullity": 6,
+              "dt": 5,
+              "writes": 50
+            }
+          ]
+        },
+        {
+          "partition": [
+            8,
+            8,
+            14
+          ],
+          "total_writes": 203,
+          "blocks": [
+            {
+              "cols": 8,
+              "nullity": 21,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 8,
+              "nullity": 21,
+              "dt": 14,
+              "writes": 53
+            },
+            {
+              "cols": 14,
+              "nullity": 111,
+              "dt": 16,
+              "writes": 97
+            }
+          ]
+        },
+        {
+          "partition": [
+            10,
+            10,
+            10
+          ],
+          "total_writes": 204,
+          "blocks": [
+            {
+              "cols": 10,
+              "nullity": 51,
+              "dt": 14,
+              "writes": 68
+            },
+            {
+              "cols": 10,
+              "nullity": 51,
+              "dt": 14,
+              "writes": 68
+            },
+            {
+              "cols": 10,
+              "nullity": 51,
+              "dt": 14,
+              "writes": 68
+            }
+          ]
+        }
+      ],
+      "best_writes": 203,
+      "best_method": "out_part([8, 8, 14])",
+      "delta_vs_baseline": 1,
+      "info_lb_writes": 174.02,
+      "cse_stats": {
+        "R": 99,
+        "L": 15,
+        "m": 30,
+        "tensor_bits": 44550,
+        "info_lb_writes": 174.02,
+        "naive_unshared_writes": 225,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 7
+      },
+      "elapsed_s": 28.6
+    },
+    "A1588_m16_L12_47": {
+      "kind": "47",
+      "R": 99,
+      "L": 12,
+      "m": 16,
+      "nullity": 93,
+      "baseline_writes": 89,
+      "global_dt": 14,
+      "global_writes": 89,
+      "partitions": [
+        {
+          "partition": [
+            8,
+            8
+          ],
+          "total_writes": 96,
+          "blocks": [
+            {
+              "cols": 8,
+              "nullity": 0,
+              "dt": 0,
+              "writes": 48
+            },
+            {
+              "cols": 8,
+              "nullity": 0,
+              "dt": 0,
+              "writes": 48
+            }
+          ]
+        }
+      ],
+      "best_writes": 89,
+      "best_method": "global(dt=14)",
+      "delta_vs_baseline": 0,
+      "info_lb_writes": 80.54,
+      "cse_stats": {
+        "R": 99,
+        "L": 12,
+        "m": 16,
+        "tensor_bits": 19008,
+        "info_lb_writes": 80.54,
+        "naive_unshared_writes": 96,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 9
+      },
+      "elapsed_s": 0.91
+    },
+    "A1588_m16_L10_47": {
+      "kind": "47",
+      "R": 99,
+      "L": 10,
+      "m": 16,
+      "nullity": 61,
+      "baseline_writes": 73,
+      "global_dt": 12,
+      "global_writes": 74,
+      "partitions": [],
+      "best_writes": 74,
+      "best_method": "global(dt=12)",
+      "delta_vs_baseline": 1,
+      "info_lb_writes": 68.28,
+      "cse_stats": {
+        "R": 99,
+        "L": 10,
+        "m": 16,
+        "tensor_bits": 15840,
+        "info_lb_writes": 68.28,
+        "naive_unshared_writes": 80,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 10
+      },
+      "elapsed_s": 0.58
+    },
+    "A1588_m12_L12_47": {
+      "kind": "47",
+      "R": 99,
+      "L": 12,
+      "m": 12,
+      "nullity": 45,
+      "baseline_writes": 66,
+      "global_dt": 12,
+      "global_writes": 66,
+      "partitions": [],
+      "best_writes": 66,
+      "best_method": "global(dt=12)",
+      "delta_vs_baseline": 0,
+      "info_lb_writes": 61.45,
+      "cse_stats": {
+        "R": 99,
+        "L": 12,
+        "m": 12,
+        "tensor_bits": 14256,
+        "info_lb_writes": 61.45,
+        "naive_unshared_writes": 72,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 9
+      },
+      "elapsed_s": 0.09
+    },
+    "A1714_m16_L12_47": {
+      "kind": "47",
+      "R": 107,
+      "L": 12,
+      "m": 16,
+      "nullity": 85,
+      "baseline_writes": 89,
+      "global_dt": 14,
+      "global_writes": 89,
+      "partitions": [],
+      "best_writes": 89,
+      "best_method": "global(dt=14)",
+      "delta_vs_baseline": 0,
+      "info_lb_writes": 81.52,
+      "cse_stats": {
+        "R": 107,
+        "L": 12,
+        "m": 16,
+        "tensor_bits": 20544,
+        "info_lb_writes": 81.52,
+        "naive_unshared_writes": 96,
+        "pairwise_colspan_intersections": 0,
+        "min_k_outputs_for_shared_h_vec": 9
+      },
+      "elapsed_s": 0.77
+    }
+  }
+}

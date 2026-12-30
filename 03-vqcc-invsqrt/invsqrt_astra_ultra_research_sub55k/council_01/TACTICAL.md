@@ -1,0 +1,12 @@
+# Tactical scope agreed during round one
+
+There is one council and a maximum of two rounds. Only four experiments may be advanced. First-round proposals use the frozen key12 input. Integration can also use key13, whose new FOLD_K and adder order leave a better starting budget. No new unrelated architecture or survey is part of this council.
+
+1. The NORM specialist has the 11-position network and the cost of the missing lead operations on the 28-product core. The first handoff is in [astra_norm/REPORT.md](astra_norm/REPORT.md).
+2. The scale specialist has the 2^-3 transport. Recompute the named five witnesses 17, 18, 19, 30 and 49 and the three pairs (4,16), (10,40) and (14,56) before proposing a correction.
+3. The DIV1 specialist has a separate directory, astra_div35. Price the continued-root stage with at most 35 physical qubits including the adjoint, check real adder and low-residue storage and report the exact interface left for HO. Test whether any carry or scale encoding can remain available into HO without an extra qubit. The 15-state packing in [wildpacked.py](../research/wildpacked.py) recovers its low pair at j=2. This is a consumption time, not evidence that every other stage fits in 35. Do not retry the old DD6 or fixed CR7 C=2 HO design. A candidate within the budget must also be tested in the full pipeline. Otherwise make the obstruction reproducible with emitted gates. Document peak width over each stage, sign cleanup and any interface left unverified.
+4. The chair owns the R32 phase fit at the updated DIV1 and DIV2 controls, the signed encoder and a complete integration of compatible proposals. All results of the round are judged by the full width, expected count, phase margin and accuracy under unsigned 64-bit arithmetic.
+
+The budget at the frozen angular cost is strict. At Q35 and one direct T, the expected arithmetic count must be below 1,432.397044 for 58,500. Starting at 1,426 this gives under 6.397044 extra products. Starting at 1,424 it gives under 8.397044. For the supplied 58,583.97 threshold, the corresponding extra allowances are 8.796187 and 10.796187. A 36-wire stage anywhere in the emitted file uses the 36-wire score.
+
+Use the CPU, RAM, workspace and cleanup limits in [BRIEF.md](BRIEF.md). A single successful local run is evidence of a candidate. The chair independently checks the integration and handles all three official salts.

@@ -1,0 +1,22 @@
+{"time": 1798559684.7048998, "pid": 28592, "kind": "device", "rss_peak": 547266560, "name": "NVIDIA GeForce RTX 5050 Laptop GPU", "cap_mib": 1520, "tf32": false, "argv": ["train.py", "P7_m16_35,160,50,94", "P9_mix_35,108,36,74", "P11_sota_35,108,36,74", "P9_mix_37,120,40,78", "P7_m16_12,108,36,74", "shared7_37,108,36,74", "dense15,254,68,135"]}
+{"time": 1798559686.5960457, "pid": 28592, "kind": "input", "rss_peak": 870006784, "tag": "P7_m16_35", "first": 1, "source": "inputs\\continuous\\11_127_35.npz", "sha256": "2ce81ae245d6f1d5165a4933dd8b559ebbaf054f638b2f6a4e4d8a989a28e79b", "front": 160, "tail": 50, "steps": 94, "beta": 5e-07, "e2": 11.62937091378458, "raw": 11.629350771361123, "E_gap": 3.91491199999939, "initial_gap": 3.914927934304842, "Lambda": 283.6558004479164, "lambda_eff": 46.96433176484279, "allocated": 173575168, "reserved": 350224384, "max_reserved": 350224384, "max_allocated": 275479040}
+{"time": 1798559689.6693573, "pid": 28592, "kind": "lock", "rss_peak": 870010880, "tag": "P7_m16_35", "j": 1, "locked": 12, "alt": 0, "updates": 40180, "elapsed": 2.416294900000139, "it": 94, "lm": 0, "e2": 12.30001344196232, "raw": 12.29218370089499, "E_gap": 3.9149119999999584, "initial_gap": 3.9216374048744456, "Lambda": 283.6828916504671, "lambda_eff": 46.96659001318341, "allocated": 269313536, "reserved": 534773760, "max_reserved": 534773760, "max_allocated": 407354368}
+{"time": 1798559705.243546, "pid": 28592, "kind": "lock", "rss_peak": 870010880, "tag": "P7_m16_35", "j": 15, "locked": 26, "alt": 0, "updates": 72720, "elapsed": 17.869105800000398, "it": 1410, "lm": 2, "e2": 12.128952356670498, "raw": 12.120217821820571, "E_gap": 3.9149119999998447, "initial_gap": 3.922277430823101, "Lambda": 283.62929063323645, "lambda_eff": 46.96212187428566, "allocated": 269024768, "reserved": 736100352, "max_reserved": 736100352, "max_allocated": 662077440}
+{"time": 1798559717.4312284, "pid": 28592, "kind": "release", "rss_peak": 870010880, "allocated": 284474880, "reserved": 320864256, "max_reserved": 736100352, "max_allocated": 662077440}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_157_rtx5050_planted_purehigh_cotrain_sub243m\train.py", line 141, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_157_rtx5050_planted_purehigh_cotrain_sub243m\train.py", line 138, in main
+    run_arm(p,tag,int(front),int(tail),int(steps))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_157_rtx5050_planted_purehigh_cotrain_sub243m\train.py", line 116, in run_arm
+    job.lock(target,j)
+    ~~~~~~~~^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_157_rtx5050_planted_purehigh_cotrain_sub243m\train.py", line 53, in lock
+    self.choose(v,h)
+    ~~~~~~~~~~~^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_157_rtx5050_planted_purehigh_cotrain_sub243m\train.py", line 46, in choose
+    assert not bool(((new!=self.dither[:,sl])&~self.active[:,sl]).any())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

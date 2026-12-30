@@ -1,0 +1,68 @@
+{
+  "discovery_id": "D-CHEM-0036",
+  "title": "Reversible low-coordinate shear, 3x rank-90 balanced m=20 (225 CCX), and 8-low-product cubic-complemented L=12 (177 CCX) -> 3/3 Official WSL Certified 259.43M (3,603 CCX/pass)",
+  "source_run": "chem_astra100_certify_gpu98_260m_allgreen",
+  "status_tag": "CERTIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Applying D-CHEM-0032 leader terminal construction plus reversible low-coordinate basis changes and cubic-complemented 6+6 sparse monomial grouping on unchanged #98 N1final words can cut both leaders and followers below 3,628 CCX and break 260M officially 3/3.",
+  "mechanism": "1) Leaders: D-CHEM-0032 terminal functional T on 184 complete 8-address banks + address 1472 hits B0=281 (8 retained phase-repair controls, suffix at pair 18, zero CCZ_IF) and B1,B2,B3,B6,B9,B11,B13=270 (-11 CCX vs #98). 2) m=20 followers (B4,B5,B7,B8): reversible low-address coordinate remap (CX sandwich) + linear basis shear balances the 5+5+5 coefficient blocks into three exact rank-90 blocks (45 paired writes each = 135 writes, 11 low, 79 high = 225 CCX, -2 CCX each). 3) L=12 followers (B10,B12,B14): three vanishing mixed ANF monomial coefficients (9,11,13) cut low products from 11 -> 8 (-3 CCX) and high products from 82 -> 79 (-3 CCX), while complementing one cubic input (flip7) lets both 6-term blocks hit rank 90 (90 writes, 2 quadratic phase corrections) -> 177 CCX on B12/B14 and 178 CCX on B10 (-17 CCX across 3 loaders)!",
+  "component": "angle_compiler",
+  "requires": [
+    "Pinned #98 N1final words (word SHA b2de11d08d8580ee3645072129a6c858b43492a9cec0009547bf3987a88153cd)",
+    "M16 gauge with 5 free word controls",
+    "D-CHEM-0032 terminal construction",
+    "Unmodified Google DF-THC verifier (verify.py SHA 0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d)"
+  ],
+  "provides": [
+    "3/3 official WSL certified 259,432,880.42 (3,603 CCX/pass, -2.38M vs #97, -8.04M vs #89)",
+    "225-CCX m=20 follower compiler (balanced_555, 11 low + 79 high + 135 writes)",
+    "177-CCX L=12 follower compiler (priority_66 + flip7, 8 low + 79 high + 90 writes)",
+    "Apache-2.0 clean-room build kit (source.zip SHA 5db2e8cb6de15c9a5dc04251346cccb8411d6267ebce980fd42010e78dd490ec)"
+  ],
+  "incompatible_with": [
+    "Non-L12 tables where ANF monomials (9,11,13) do not vanish"
+  ],
+  "relaxes_assumptions": [
+    "L=12 followers need 11 low and 82 high products (cut to 8 low + 79 high = 177 CCX!)",
+    "m=20 5+5+5 blocks need 137 writes with rank-91 singletons (balanced to 3x rank-90 = 135 writes = 225 CCX!)"
+  ],
+  "resource_delta": {
+    "certified_score": 259432880.4229087,
+    "vs_97_certified": -2382133.28982865,
+    "vs_89_certified": -8044942.31203478,
+    "vs_98_projected": -1368938.61417728,
+    "ccx_pass": 3603,
+    "ccx_vs_97": -65,
+    "ccx_vs_98": -36,
+    "Q": 405,
+    "T_walk": 13645,
+    "peak_wsl_rss_kib": 955388
+  },
+  "assumptions": [
+    "11/127/37 shape, J=5, brot=7, 100% cold-FCIDUMP unchanged N1final words",
+    "Local official Google verifier 3/3 salts; zero Kaggle uploads"
+  ],
+  "evidence": {
+    "best_zip_sha256": "3b7c24cf1a81085d7dfa82492a79f1f32c934dd0273824003895ce6596957aa1",
+    "source_zip_sha256": "5db2e8cb6de15c9a5dc04251346cccb8411d6267ebce980fd42010e78dd490ec",
+    "verifier_sha256": "0775be7a528922367caebe9e4d051d6199811f1aefeaa4b793eaaa4621b8ec9d",
+    "salts": ["", "allgreen100-A", "allgreen100-B"],
+    "official_shots": 282816,
+    "transitions_checked": 44190,
+    "mutations_rejected": 315,
+    "terminal_faults_rejected": 30,
+    "byte_identical_rebuild": "19/19 + best.zip"
+  },
+  "counterexamples": [
+    "B10 stayed at 91 writes (178 CCX) while B12/B14 reached 90 writes (177 CCX) under the bounded search."
+  ],
+  "implementation_patch": [
+    "chem_astra100_certify_gpu98_260m_allgreen/src/follow100.py",
+    "chem_astra100_certify_gpu98_260m_allgreen/source.zip"
+  ],
+  "reproduction_command": "See chem_astra100_certify_gpu98_260m_allgreen/REPRODUCE.md",
+  "unresolved_questions": [
+    "Does priority_66 + flip7 generalize directly to A=1346 (10/127/43 -> ~169 CCX L=12) and A=1219 (9/127/48 -> ~161 CCX L=12)?",
+    "Can non-bilinear / depth-2+ / Lupanov synthesis drop the 8 uncompressed leaders from 270 CCX toward Fable's 159-185 CCX floor?"
+  ]
+}

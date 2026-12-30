@@ -1,0 +1,508 @@
+{
+  "status": "PASS",
+  "elapsed_s": 4.917,
+  "epistemic_summary": {
+    "CERTIFIED": "Archived #76 baseline only (Q=889, 325,796 static T, 325,266.92369466147 mean charged T, 306.231705418 B).",
+    "VERIFIED": "All S1/Terminal/S2 return call-site audits, exact 3,379,662-transition S2 replay on ../tmp/dn.npy (102,400 weighted + 14 historical, SHA-256 verified), exact 4,095-mask Griesmer obstruction on N_12, Polarized Conservation Law on GF(16) R=5, inv6 workspace-vs-T bounds, multi-level HMR-tree DP for 24-bit zero/flag circuits, and exhaustive gate-level bit-plane simulation of retire_flag_opt across all 2^24 states x all 3 reachable HMR branches + 102,400 forward/return cswap round-trips + negative control.",
+    "PROJECTED": "Full-circuit build projection for retire_flag_opt (-1.75 mean T / -7 static T across 7 calls at Q=889; far below 500 T review gate; no build credit)."
+  },
+  "archive76_census": {
+    "CERTIFIED_archive": {
+      "qubits": 889,
+      "static_T": 325796,
+      "mean_charged_T": 325266.92369466147,
+      "official_score_B": 306.231705418,
+      "stage_means": {
+        "registers": 0.0,
+        "mask_projection": 0.0,
+        "geometry": 0.0,
+        "extract": 55212.0,
+        "terminal": 6323.0,
+        "synthesis": 27720.0,
+        "converter": 41921.0,
+        "chien": 43965.04040690104,
+        "converter_return": 47005.76374348958,
+        "synthesis_return": 36099.93010416667,
+        "terminal_return": 7193.3875553385415,
+        "extract_return": 59826.80188476562,
+        "mask_restore": 0.0,
+        "total": 325266.9236946614
+      },
+      "s1_return_mean_premium": 4614.801885,
+      "terminal_return_mean_premium": 870.387555,
+      "s2_return_mean_premium": 8379.930104,
+      "handoff_archive": {
+        "nodes": 7,
+        "expected_saving_T": 66.5,
+        "static_saving_T": 14,
+        "exhaustive_test": {
+          "flags": 16777216,
+          "flag_phase_errors": 0,
+          "flag_scratch_errors": 0,
+          "flag_value_errors": 0,
+          "phase_mean_T": 13.501047194004059,
+          "phase_static_T": 32,
+          "retirement_peak": 888,
+          "full_peak": 889,
+          "norm_basis_cases": 2107,
+          "norm_errors": 0
+        }
+      }
+    },
+    "VERIFIED_stage_static_T": {
+      "extract": 55213,
+      "extract_return": 59973,
+      "terminal": 6365,
+      "terminal_return": 7222,
+      "synthesis": 27720,
+      "synthesis_return": 36102,
+      "s2_static_premium": 8382
+    },
+    "VERIFIED_bucket_census": {
+      "npclose_calls_by_stage": {
+        "converter_return": 8,
+        "synthesis_return": 33
+      },
+      "npclose_total_calls": 41,
+      "npclose_static_T": 13858,
+      "return_pass_stream_by_stage": {
+        "converter_return": 16,
+        "extract_return": 6
+      },
+      "return_pass_stream_total_calls": 22,
+      "return_pass_stream_static_T": 4796,
+      "s1_dual_finish_calls": 10,
+      "s1_dual_finish_static_T": 2938,
+      "phase6_calls": 15,
+      "phase6_static_T": 1140,
+      "narrow19_calls": 195,
+      "narrow19_static_T": 3705,
+      "phase_inverse_six_calls": 75,
+      "phase_inverse_six_static_T": 300,
+      "r2_early_sequential_calls": 8,
+      "r2_early_sequential_static_T": 5808,
+      "seam76_retire_flag_calls": 7,
+      "seam76_retire_flag_static_T": 224,
+      "terminal67_zero20_static_T": 175,
+      "ripple22_zero24_static_T": 48,
+      "inverse20_spare_histogram": {
+        "12": 1,
+        "11": 1,
+        "6": 128,
+        "7": 6
+      },
+      "fusion_counts_subset": {
+        "s1_chart_return": 10,
+        "s1_transformed_keep": 2,
+        "stream220": 22,
+        "shared_terminal": 7,
+        "shared_terminal_fused0": 1
+      },
+      "total_zero_flag_static_T_all_stages": 904
+    }
+  },
+  "s2_dn_replay": {
+    "dn_sha256_verified": true,
+    "dn_data_sha256": "f352f4f26d1b82c49438c100bf9c4b74104b05f5d1c324a6a6cc96edaed50530",
+    "kappa_convention": "ordered",
+    "trajectories_total": 102414,
+    "weighted_trajectories": 102400,
+    "historical_trajectories": 14,
+    "total_s2_closing_transitions": 3379662,
+    "singular_transitions_weighted": 128753,
+    "singular_transitions_historical": 14,
+    "norm12_zero_equiv_errors": 0,
+    "norm6_zero_equiv_errors": 0,
+    "remainder_errors_regular": 0,
+    "remainder_errors_singular": 0,
+    "zero_witnesses_slots": [
+      "19",
+      "21",
+      "23",
+      "25",
+      "27",
+      "29",
+      "31"
+    ],
+    "cases63_count": 5,
+    "additional76_count": 7,
+    "historical_d24_slot0": [
+      13376911,
+      11321616,
+      16148435,
+      15348288,
+      658439,
+      5437928,
+      9709449,
+      13370658,
+      6886851,
+      3286792,
+      13423450,
+      14064221,
+      13841248,
+      3010030
+    ]
+  },
+  "s2_npclose_obstructions": {
+    "norm12_all_4095_masks_exact_polar_rank": {
+      "min": 12,
+      "max": 12
+    },
+    "partial_hmr_griesmer_obstruction": {
+      "1": {
+        "freed_qubits": 1,
+        "griesmer_min_ANDs": 12,
+        "max_possible_savings_in_npclose": 2,
+        "strictly_net_negative": true
+      },
+      "2": {
+        "freed_qubits": 2,
+        "griesmer_min_ANDs": 18,
+        "max_possible_savings_in_npclose": 2,
+        "strictly_net_negative": true
+      },
+      "3": {
+        "freed_qubits": 3,
+        "griesmer_min_ANDs": 21,
+        "max_possible_savings_in_npclose": 2,
+        "strictly_net_negative": true
+      },
+      "4": {
+        "freed_qubits": 4,
+        "griesmer_min_ANDs": 23,
+        "max_possible_savings_in_npclose": 2,
+        "strictly_net_negative": true
+      },
+      "5": {
+        "freed_qubits": 5,
+        "griesmer_min_ANDs": 24,
+        "max_possible_savings_in_npclose": 2,
+        "strictly_net_negative": true
+      },
+      "6": {
+        "freed_qubits": 6,
+        "griesmer_min_ANDs": 25,
+        "max_possible_savings_in_npclose": 15,
+        "strictly_net_negative": true
+      },
+      "7": {
+        "freed_qubits": 7,
+        "griesmer_min_ANDs": 26,
+        "max_possible_savings_in_npclose": 15,
+        "strictly_net_negative": true
+      },
+      "8": {
+        "freed_qubits": 8,
+        "griesmer_min_ANDs": 27,
+        "max_possible_savings_in_npclose": 15,
+        "strictly_net_negative": true
+      },
+      "9": {
+        "freed_qubits": 9,
+        "griesmer_min_ANDs": 28,
+        "max_possible_savings_in_npclose": 19,
+        "strictly_net_negative": true
+      },
+      "10": {
+        "freed_qubits": 10,
+        "griesmer_min_ANDs": 29,
+        "max_possible_savings_in_npclose": 19,
+        "strictly_net_negative": true
+      },
+      "11": {
+        "freed_qubits": 11,
+        "griesmer_min_ANDs": 30,
+        "max_possible_savings_in_npclose": 19,
+        "strictly_net_negative": true
+      },
+      "12": {
+        "freed_qubits": 12,
+        "griesmer_min_ANDs": 31,
+        "max_possible_savings_in_npclose": 19,
+        "strictly_net_negative": true
+      }
+    },
+    "polarized_gf16_r5_verified_all_256_pairs": true,
+    "polarized_conservation_law": {
+      "GF4": "2+1=3",
+      "GF8": "4+2=6",
+      "GF16": "5+4=9"
+    },
+    "step1_step2_fusion_obstruction": {
+      "peak_Q_if_simultaneous": 901,
+      "polarized_gf16_T": 143,
+      "baseline_T": 141
+    },
+    "subfield_towers": {
+      "24->12 (direct)": {
+        "static_T_min": 348,
+        "breakdown": "99+42+64+84+42+17..27",
+        "beats_338": false
+      },
+      "24->12->6 (npclose #76)": {
+        "static_T": 338,
+        "breakdown": "99+42+84+15+19+60+15+4",
+        "beats_338": false,
+        "unique_min": true
+      },
+      "24->12->6->3": {
+        "static_T": 363,
+        "breakdown": "99+42+84+15+36+3+48+15+15+6",
+        "beats_338": false
+      },
+      "24->12->4": {
+        "static_T_min": 368,
+        "peak_Q_exceeds_889": true,
+        "beats_338": false
+      },
+      "24->8->4": {
+        "static_T_min": 400,
+        "beats_338": false
+      }
+    },
+    "phase_inverse_six_cert_verified_all_64": true,
+    "phase_inverse_six_anf_by_deg": {
+      "1": 5,
+      "2": 6,
+      "3": 11,
+      "4": 6,
+      "5": 1
+    },
+    "direct_tr_inv_N6_anf_by_deg": {
+      "1": 7,
+      "2": 30,
+      "3": 105,
+      "4": 257,
+      "5": 424,
+      "6": 440,
+      "7": 359,
+      "8": 188,
+      "9": 74,
+      "10": 7
+    },
+    "direct_tr_inv_N6_total_anf_terms": 1891
+  },
+  "s1_inv6_and_transplants": {
+    "G17_gate_count": 8,
+    "reduced17_min_work_qubits_verified": 11,
+    "narrow19_post0_null_dim": 0,
+    "narrow19_post0_polar_rank_hist": {
+      "2": 6,
+      "3": 15,
+      "4": 42
+    },
+    "narrow19_post0_weight_sum": 225,
+    "narrow19_post0_gate_lower_bound": 8,
+    "narrow19_9wire_spanning_drops": 0,
+    "bw_12wire_quad_null_dim": 15,
+    "transplant_deficit_table": [
+      {
+        "source": "pair_council_07/neon_tower/gf_gates.py:inv64_wire",
+        "target": "source76/kernel19.py:narrow19 (195 calls)",
+        "baseline_T": 19,
+        "candidate_T": "21 (12 anc) or 27 (9 anc)",
+        "baseline_anc": 6,
+        "candidate_anc": "9..12",
+        "verdict": "DOMINATED (+2..+8 T and +3..+6 qubits)"
+      },
+      {
+        "source": "pair_council_07/neon_tower/gf_gates.py:scale12_by_6_inplace",
+        "target": "source76/stack/code/npclose.py:four_scales",
+        "baseline_T": "60 (4x15)",
+        "candidate_T": "60 (2x30)",
+        "baseline_anc": 6,
+        "candidate_anc": 6,
+        "verdict": "EXACT_TIE (0 T saved)"
+      },
+      {
+        "source": "pair_council_07/neon_h/bit_ops.py:inv_alloc/inv_erase",
+        "target": "source76/lift64.py / nested_norm_inverse (115 calls)",
+        "baseline_T": "63..64",
+        "candidate_T": 120,
+        "baseline_anc": "12..13",
+        "candidate_anc": 27,
+        "verdict": "EXCLUDED (+56 T and +3 qubits over Q=889 cap -> Q=892)"
+      },
+      {
+        "source": "pair_council_07/neon_h/bit_ops.py:low_bit + chair/series7.py + shift_moments.py",
+        "target": "#76 S1/S2 CRT return heads",
+        "baseline_T": null,
+        "candidate_T": 6174,
+        "baseline_anc": 0,
+        "candidate_anc": 0,
+        "verdict": "INCOMPATIBLE_REPRESENTATION ((N,D)<->(S,D) Hankel/power-series vs #76 quadratic-residue confluent heads)"
+      },
+      {
+        "source": "source76/polarized_gf16_kernels.py:divide_opt_retained",
+        "target": "source76/stack/code/npclose.py:_body (41 calls)",
+        "baseline_T": 338,
+        "candidate_T": 319,
+        "baseline_anc": 24,
+        "candidate_anc": 33,
+        "verdict": "EXCLUDED_QUBIT_AND_GRIESMER (+9 qubits -> Q=898 > 889; partial HMR of norm blocked by g(9,12)=28 > 19)"
+      },
+      {
+        "source": "source76/retire_child.py (keep w3)",
+        "target": "source76/s1_dual.py:finish (10 calls) / return_pass.py:stream (22 calls) / npclose.py (41 calls)",
+        "baseline_T": "294 / 218 / 338",
+        "candidate_T": "292 / 216 / 336",
+        "baseline_anc": 24,
+        "candidate_anc": "26..27",
+        "verdict": "EXCLUDED_QUBIT (peak Q=892 / 891..892 / 892 > 889)"
+      },
+      {
+        "source": "source76/lift64.py:inverse12 (63 T)",
+        "target": "nested_norm_inverse / last_return_retained_norm (64 T, 71 calls at entry=865)",
+        "baseline_T": 64,
+        "candidate_T": 63,
+        "baseline_anc": 12,
+        "candidate_anc": 13,
+        "verdict": "EXCLUDED_QUBIT (peak Q=890 > 889 by 1 qubit)"
+      },
+      {
+        "source": "source76/reduced17.py (17 T inv6)",
+        "target": "source76/kernel19.py:narrow19 (19 T, 195 calls)",
+        "baseline_T": 19,
+        "candidate_T": 17,
+        "baseline_anc": 6,
+        "candidate_anc": 11,
+        "verdict": "EXCLUDED_QUBIT (G17 DP lower bound = 17 wires / 11 work -> peak Q=894 > 889)"
+      },
+      {
+        "source": "r2_early.py:sequential invert-s-first / deferred-npclose / hold-inv",
+        "target": "source76/r2_early.py:sequential (8 calls, 726 T)",
+        "baseline_T": 726,
+        "candidate_T": "753 / 756 / Q=901",
+        "baseline_anc": 24,
+        "candidate_anc": "24 / 24 / 36",
+        "verdict": "EXCLUDED (+27 T invert-s-first; +30 T deferred-npclose; Q=901 > 889 if holding inv across conj(s)*V)"
+      },
+      {
+        "source": "carry_flip.py:reverse divide-before-invert",
+        "target": "source76/stack/.../carry_flip.py:reverse (13 calls, 803..880 T)",
+        "baseline_T": 803,
+        "candidate_T": 997,
+        "baseline_anc": 24,
+        "candidate_anc": 24,
+        "verdict": "EXCLUDED (+194 T: 4x84 half-scales exceed 1x84 + 4x99)"
+      },
+      {
+        "source": "endnode.py z32 reuse across invert_and_hold & norm(heads[32]) handoff across F1",
+        "target": "source76/stack/code/endnode.py:SeqEnd.reverse",
+        "baseline_T": "23.5 / 42",
+        "candidate_T": "0 / 11",
+        "baseline_anc": "22 / 22",
+        "candidate_anc": "23 / 34",
+        "verdict": "EXCLUDED_QUBIT (peak Q=890 > 889 and Q=900 > 889)"
+      }
+    ]
+  },
+  "zero_flag_dp_and_cswap": {
+    "retire_flag_dp_by_H": {
+      "10": {
+        "inner_E_T": 27.5,
+        "outer_E_T": 13.75,
+        "plan": "('part', (11,), 13, ('part', (4,), 10, ('direct', 11)))"
+      },
+      "11": {
+        "inner_E_T": 27.0,
+        "outer_E_T": 13.5,
+        "plan": "('part', (12,), 12, ('direct', 13))"
+      },
+      "12": {
+        "inner_E_T": 26.5,
+        "outer_E_T": 13.25,
+        "plan": "('part', (11,), 13, ('direct', 14))"
+      },
+      "13": {
+        "inner_E_T": 26.0,
+        "outer_E_T": 13.0,
+        "plan": "('part', (10,), 14, ('direct', 15))"
+      },
+      "14": {
+        "inner_E_T": 25.5,
+        "outer_E_T": 12.75,
+        "plan": "('part', (9,), 15, ('direct', 16))"
+      },
+      "18": {
+        "inner_E_T": 23.5,
+        "outer_E_T": 11.75,
+        "plan": "('part', (5,), 19, ('direct', 20))"
+      },
+      "21": {
+        "inner_E_T": 22.0,
+        "outer_E_T": 11.0,
+        "plan": "('direct', 24)"
+      }
+    },
+    "zero_xor_dp_by_H": {
+      "19": {
+        "E_T": 24.5,
+        "plan": "('part', (5,), 19, ('direct', 20))"
+      },
+      "20": {
+        "E_T": 24.0,
+        "plan": "('part', (4,), 20, ('direct', 21))"
+      },
+      "21": {
+        "E_T": 23.5,
+        "plan": "('part', (3,), 21, ('direct', 22))"
+      },
+      "22": {
+        "E_T": 23.0,
+        "plan": "('direct', 24)"
+      }
+    },
+    "cswap_24bit_quadratic_rank_under_zero_promise": 24
+  },
+  "retire_flag_opt_verification": {
+    "baseline_seam76_retire_flag": {
+      "peak_Q": 888,
+      "static_T": 32,
+      "expected_mean_T": 13.5,
+      "inner_hmr_bits": 7,
+      "reachable_hmr_branches_verified": 129,
+      "phase_errors": 0
+    },
+    "candidate_retire_flag_opt": {
+      "peak_Q": 889,
+      "static_T": 31,
+      "expected_mean_T": 13.25,
+      "inner_hmr_bits": 1,
+      "reachable_hmr_branches_verified": 3,
+      "branch_T": {
+        "m0=0": 0,
+        "m0=1,m1=0": 22,
+        "m0=1,m1=1": 31
+      },
+      "exhaustive_24bit_states_verified": 16777216,
+      "total_state_branch_evals": 50331648,
+      "value_errors": 0,
+      "phase_errors": 0
+    },
+    "round_trip_cswap_plus_retire_flag_opt": {
+      "samples": 102400,
+      "hmr_branches": 3,
+      "peak_Q": 889,
+      "value_errors": 0,
+      "phase_errors": 0
+    },
+    "net_delta_over_7_calls_in_extract_return": {
+      "calls": 7,
+      "baseline_static_T_7calls": 224,
+      "candidate_static_T_7calls": 217,
+      "saved_static_T": 7,
+      "baseline_mean_T_7calls": 94.5,
+      "candidate_mean_T_7calls": 92.75,
+      "saved_mean_T": 1.75,
+      "saved_hmr_bits": 42,
+      "meets_500T_review_gate": false
+    },
+    "negative_control": {
+      "omitted_repayment": "m_part=1 on 11-bit partial AND",
+      "detected_phase_errors": 8192,
+      "expected_phase_errors": 8192,
+      "caught": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "spdx": "Apache-2.0",
+  "owner": "neon_twostep",
+  "build": false,
+  "net_saving": null,
+  "status": "VERIFIED_GATES_AND_SHARP_OBSTRUCTION",
+  "report": "REPORT.md",
+  "program": "check.py",
+  "receipt": "receipt.json",
+  "reference_rows": 103078,
+  "neg8_rows": 2768,
+  "structured_exceptional_rows": 1184,
+  "complete_e8": {
+    "forward_T": 77568,
+    "return_T": 81984,
+    "both_T": 159552,
+    "peak_Q": 937,
+    "saving_vs_neon_regular_T": 25284,
+    "overhead_vs_deferred_T": 55076,
+    "peak_Q_delta_vs_neon_regular": -2
+  },
+  "sliding_twostep_e1": {
+    "forward_T": 62563,
+    "return_T": 66966,
+    "both_T": 129529,
+    "peak_Q": 904,
+    "saving_vs_neon_regular_T": 55307,
+    "overhead_vs_deferred_T": 25053,
+    "falsified_at_e2": true
+  },
+  "interface": {
+    "complete_drop_in": "solve_gates_full(s, w, reverse)",
+    "complete_narrow_drop_in": "solve_gates_full_narrow(s, w, reverse)",
+    "sliding_e1_drop_in": "solve_gates_e1(s, w, reverse)",
+    "parameterized_factory": "make_pure_tent_solver(e_max, target_q)",
+    "word_tent_block": "word_tent_block(b_poly, c_poly, f_poly, m)",
+    "lattice_obstruction": "lattice_minima_Lk(b_poly, c_poly, k)"
+  },
+  "failed": 0,
+  "missing": [
+    "direct conversion of all 35 digits from the 70 original moments",
+    "coherent jump handling during extraction",
+    "global full-circuit integration and qualification"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "discovery_id": "D-CHEM-0029",
+  "title": "Two disjoint 183-CCX transitions on both FeMoCo shapes and a passing 37-copy odd hybrid",
+  "source_run": "sota_strike/chem_astra_gpu93_disjoint_even_and_unpinned_v8/RESULTS.json",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Separating endpoint words permits low-cost even transitions to scale. Releasing B0 through B12 may remove the adjacent bottleneck.",
+  "mechanism": "Pair commuting Givens splits by simultaneous stiffness, jointly permute addresses, price affine bank syndromes, close four-row parity checks, refit W and offsets and verify all gates. Test free B12 closure separately.",
+  "component": "unified_solver",
+  "requires": [
+    "cold #78 grids and continuous states",
+    "fixed official shifts",
+    "joint within-rho order",
+    "seven-bit words"
+  ],
+  "provides": [
+    "verified disjoint pair at 37 and 42 copies",
+    "37-copy m22 odd hybrid",
+    "42-copy two-odd hybrid",
+    "full B12-root release diagnostic"
+  ],
+  "incompatible_with": [
+    "claiming single-lock prices for every follower",
+    "claiming official certification from modeled scores"
+  ],
+  "relaxes_assumptions": [
+    "independent common XOR for each disjoint pair",
+    "no fixed prefix entries in the adjacent diagnostic"
+  ],
+  "resource_delta": {
+    "best_ccx": 3923,
+    "best_modeled_score": 271521356.5395857,
+    "incumbent_ccx": 3817,
+    "delta_ccx": 106,
+    "delta_modeled_vs_certified": 4043533.8046422303,
+    "patch_ccx": 0,
+    "min_ccx": 3886,
+    "max_local_qubits": 128
+  },
+  "assumptions": [
+    "same cold factors, shape and fixed-shift evaluator",
+    "only legal addresses and reachable endpoints",
+    "finite local search"
+  ],
+  "evidence": [
+    "RESULTS.json",
+    "audit.json",
+    "trials.csv",
+    "independent_best.json",
+    "raw_replays.json",
+    "hybrids/multi37/single/refit/bridge/full/proof.json",
+    "hybrids/multi42/pair/refit/tight/one/full/proof.json"
+  ],
+  "counterexamples": [
+    "Both d80 disjoint pairs missed the error gates.",
+    "Both four-even m16 arms failed.",
+    "No zero-pinning adjacent arm passed."
+  ],
+  "implementation_patch": "prep93.py, quad93.cpp, coset93.cpp, train93.py, all65.py, recover93.py, hybrid93.py, triple93.py and audit93.py",
+  "reproduction_command": "In a fresh source-only sibling copy, run . .\\env93.ps1 followed by & $py -u -B replay93.py",
+  "unresolved_questions": [
+    "Can three odd transitions coexist with the two passing 37-copy even locks?",
+    "Can a different four-pair ordering clear the chemistry gate?"
+  ]
+}

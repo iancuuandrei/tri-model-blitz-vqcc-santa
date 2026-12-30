@@ -1,0 +1,147 @@
+{
+  "track": "neon_walk",
+  "source_call": {
+    "primary_s3_walk_family": "source76/polarized_gf16_kernels.py:fwalk_unified (lines 1190-1309)",
+    "related_s3_calls": [
+      "source76/return_pass.py:stream",
+      "source76/r2_early.py:sequential",
+      "source76/converter.py:install",
+      "source76/fused_cell.py:restore_divide_fused0",
+      "source76/leaf_schedule.py:leaf_div",
+      "source76/phase6.py:phase",
+      "source76/kernel19.py:narrow19",
+      "source76/phase17_component.py",
+      "source76/stack/fixed_input/runs/.../emit_pairwalk.py:restore_divide",
+      "source76/stack/fixed_input/runs/.../held_mask_timing.py"
+    ],
+    "verdict": "DECISIVE_EXCLUSION_AT_Q889"
+  },
+  "inputs": {
+    "physical_s3_interface_Q": 865,
+    "registers": "D[0..35] (36 x 12b = 432 Q) + N[0..34] (35 x 12b = 420 Q) + 13 Q environment = 865 Q; 24 clean helpers available -> Q = 889",
+    "walk_places": [3092, 4045, 4033, 3890, 2089, 3639, 3133, 2502],
+    "test_fixture": "../tmp/dn.npy (102400 w_k^2 weighted + 14 historical cases, columns D[0..35], N[0..34] original scale; SHA-256 f352f4f26d1b82c49438c100bf9c4b74104b05f5d1c324a6a6cc96edaed50530 verified against ../receipts/fixtures.json)"
+  },
+  "outputs": {
+    "physical_s3_exit_Q": 865,
+    "converter_and_converter_return_peak_Q": 889,
+    "clean_helpers_restored": true,
+    "replacement_proposed_at_Q889": null
+  },
+  "baseline_T": {
+    "CERTIFIED_full_circuit_static_T": 325796,
+    "CERTIFIED_full_circuit_charged_T": 325266.92369466147,
+    "CERTIFIED_full_circuit_score_B": 306.231705418,
+    "CERTIFIED_s3_static_T": 88959,
+    "CERTIFIED_s3_charged_T": 88926.763743,
+    "VERIFIED_s3_fwalk_services_static_T": 25864,
+    "VERIFIED_s3_walk_plus_r2_sequential_static_T": 31672,
+    "VERIFIED_stream_per_call_static_T": 218,
+    "VERIFIED_stream_per_call_charged_T": 217.703125
+  },
+  "candidate_T": {
+    "eligible_at_Q889_s3_static_T": 88959,
+    "eligible_at_Q889_full_circuit_charged_T": null,
+    "exp_3B_dual_trace_collapse_per_call_static_T": 158,
+    "exp_3B_dual_trace_collapse_per_call_charged_T": 158.0,
+    "exp_3B_eligible_at_Q889": false,
+    "exp_3B_recompute_variant_per_call_static_T": 257,
+    "exp_3C_keep_hi_early_hmr_lo_per_call_static_T": 225,
+    "exp_3C_keep_hi_early_hmr_lo_per_call_charged_T": 224.703125,
+    "exp_3D_inv24_190_multi_div_k3_T": 677,
+    "exp_3D_inv24_190_sequential_k2_T": 753
+  },
+  "net_saved_T": {
+    "eligible_at_Q889": 0,
+    "projected_if_Q910_exp_3B_s3_16_calls": 960,
+    "projected_if_Q910_exp_3B_all_22_calls": 1320,
+    "r7_gf64_15ccx_net_saved_T": 0,
+    "r7_inv8_wire_eligible_at_Q889": 0,
+    "r7_inv8_wire_max_if_Q892": 2
+  },
+  "peak_Q": {
+    "CERTIFIED_baseline_76": 889,
+    "VERIFIED_exp_3A_stream76": 889,
+    "VERIFIED_exp_3B_dual_trace_collapse": 910,
+    "VERIFIED_exp_3B_recompute_variant": 901,
+    "VERIFIED_exp_3C_keep_hi_early_hmr_lo": 889,
+    "VERIFIED_exp_3D_inplace_inv24_190": 889,
+    "VERIFIED_r7_inv64_compact_false": 895,
+    "VERIFIED_r7_inv64_compact_true": 892
+  },
+  "coverage": {
+    "weighted_w_k2_samples": 102400,
+    "weighted_seed": 7787280,
+    "weighted_s3_singularities": 0,
+    "weighted_non_monic_normalized": 102373,
+    "historical_cases_from_dn_npy": 14,
+    "historical_s3_pairs_tested": 112,
+    "historical_s3_singularities": 0,
+    "zero_witnesses_slots": 7,
+    "zero_witnesses_s3_pairs_tested": 56,
+    "zero_witnesses_s3_singularities": 0,
+    "forced_edge_cases": 7,
+    "total_gate_tested_shots_3A_3B_3C": 102575,
+    "total_gate_tested_shots_3D": 4271,
+    "exhaustive_primitives": {
+      "gf64_mul_15ccx_pairs": 4096,
+      "narrow19_inputs": 64,
+      "phase_inverse_six_pairs": 4032,
+      "phase17_pairs": 4096,
+      "polarized_xform3_5point_subsets": 4368,
+      "virtual63_non_leaf_levels": 7,
+      "single_row_degree_d_checked": [2, 4, 6]
+    },
+    "phase_errors_all_experiments": 0
+  },
+  "HMR": {
+    "all_independent_outcomes_checked": true,
+    "exp_3A_hmr_checked_lanes": 12514150,
+    "exp_3B_hmr_checked_lanes": 4615875,
+    "exp_3C_hmr_checked_lanes": 12206425,
+    "exp_3D_hmr_checked_lanes": 555230,
+    "phase17_exhaustive_hmr_checked_lanes": 36864,
+    "hmr_errors_positive_tests": 0,
+    "negative_control_exp_3B_dropped_1_term_errors": 230
+  },
+  "assumptions": [
+    "Fixed #76 S3 physical entry/exit width is 865 Q (peak 889 Q, 24 free clean helpers) as verified in evidence.zip isolated/stack/stages.json.",
+    "Original non-monic scale inputs in ../tmp/dn.npy (102373 weighted + 14 historical with D[-1] != 1) are normalized by I[D[-1]] before monic S3 walk extraction, matching projective.py and source76 F10 top-scalar scaling.",
+    "Charged T for return_pass.stream reflects the exact 1/64 zero-mask probability (19/64 T saving over static 218 T -> 217.703125 T); dual_trace_collapse (158 T) has no classical branch so static == charged == 158.0 T.",
+    "No sub-circuit change claims savings unless it fits Q <= 889 (or saves > 10,000 T at Q <= 900) with both forward/reverse directions and exact HMR."
+  ],
+  "missing": [
+    "Full #76 circuit build / .kmb emission and official verifier execution are prohibited by BRIEF.md (full_circuit_charged_T and score_B for any candidate are null).",
+    "Isolated gate checks cover S3 walk-service kernels and locator algebraic obstructions rather than a full end-to-end 325k-T circuit replay.",
+    "Global cross-stage redesign freeing >= 21 qubits across S2/S3/Chien (which would allow Exp 3B at Q <= 889 for -960 T S3 / -1320 T total, still below the 2017.79 T competitive target) is outside isolated neon_walk scope."
+  ],
+  "files": [
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\s3_chien_s2_council_01\\neon_walk\\check.py",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\s3_chien_s2_council_01\\neon_walk\\receipt.json",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\s3_chien_s2_council_01\\neon_walk\\REPORT.md",
+    "D:\\tri-model-blitz\\04-google-quantum-vqcc\\sota_strike\\dqi_v3_research\\s3_chien_s2_council_01\\neon_walk\\handoff.json"
+  ],
+  "sources": [
+    "dqi_astra76_grandfusion_q889/RESULTS.json",
+    "dqi_astra76_grandfusion_q889/evidence.zip",
+    "dqi_v3_research/source76/polarized_gf16_kernels.py",
+    "dqi_v3_research/source76/converter.py",
+    "dqi_v3_research/source76/return_pass.py",
+    "dqi_v3_research/source76/r2_early.py",
+    "dqi_v3_research/source76/fused_cell.py",
+    "dqi_v3_research/source76/leaf_schedule.py",
+    "dqi_v3_research/source76/phase6.py",
+    "dqi_v3_research/source76/kernel19.py",
+    "dqi_v3_research/source76/narrow19.py",
+    "dqi_v3_research/source76/phase17_component.py",
+    "dqi_v3_research/source76/THEOREM_POLARIZED_GF16_R5.md",
+    "dqi_v3_research/source76/vendor/dqi_source.zip",
+    "dqi_v3_research/pair_council_07/neon_tower/gf_gates.py",
+    "dqi_v3_research/council/chair/projective.py",
+    "dqi_v3_research/council/chair/zero_witnesses.json",
+    "dqi_v3_research/council/chair/moments.json",
+    "dqi_v3_research/s3_chien_s2_council_01/BRIEF.md",
+    "dqi_v3_research/s3_chien_s2_council_01/receipts/fixtures.json",
+    "dqi_v3_research/s3_chien_s2_council_01/tmp/dn.npy"
+  ]
+}

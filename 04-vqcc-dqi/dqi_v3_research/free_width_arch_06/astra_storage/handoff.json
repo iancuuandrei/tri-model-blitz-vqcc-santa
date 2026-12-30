@@ -1,0 +1,92 @@
+{
+  "track": "astra_storage",
+  "scope": "RS(4095,4025), regular 5 to 7, field words only",
+  "verified": {
+    "corpus": {
+      "total": 103078,
+      "cut_5_active": 102329,
+      "cut_5_bypass": 749,
+      "rows_to_7_active": 102268,
+      "rows_to_7_bypass": 810,
+      "word_mismatches": 0,
+      "sha256_u16le_case_major_71_words": {
+        "chart": "5009444b4103118eb27b3a1967463b860ffc4414a1db7b8b75fa9f495805634a",
+        "after_join": "fc61acee9f6aabaae106cb6def4376f575ea9bf62ec124aa96cec46a78b6655c",
+        "after_rows": "22edc1c87f1a2795c9c1fa268031ec3d16a3ff5a352c40d847ad267d2aae4c82",
+        "restored": "c140412932ca397983e9921986db48ac9c3c335b972ef6e02d85ef1ae9025e84"
+      }
+    },
+    "word_prices": {
+      "one_evaluation": {
+        "live_to_chart": {
+          "M": 44,
+          "I": 4
+        },
+        "raw_to_chart_and_packet": {
+          "M": 40,
+          "I": 6
+        },
+        "restore_rows": {
+          "M": 37,
+          "I": 0
+        },
+        "restore_rows_and_even": {
+          "M": 59,
+          "I": 0
+        },
+        "AB_and_projection": {
+          "M": 22,
+          "I": 0
+        }
+      },
+      "reversible_word_schedule": {
+        "live_entry": {
+          "M": 162,
+          "I": 8
+        },
+        "raw_entry_with_packet": {
+          "M": 198,
+          "I": 12
+        },
+        "use_including_recovery_and_copy_of_rows": {
+          "M": 150,
+          "I": 0
+        },
+        "erase_chart_using_recovered_rows": {
+          "M": 88,
+          "I": 8
+        },
+        "live_join_each_direction": {
+          "M": 400,
+          "I": 16
+        },
+        "raw_through_H5_each_direction": {
+          "M": 436,
+          "I": 20
+        }
+      }
+    },
+    "collision_pairs": 3,
+    "mixture_ratios": 4095,
+    "verdict": "A plus one fixed mixing of the two raw parities is noninjective. The L/odd chart works at word level but the priced schedule misses the target.",
+    "Q": null,
+    "gate_T": null
+  },
+  "projected": {
+    "build": false,
+    "net_saving": null,
+    "Q": null,
+    "gate_T": null,
+    "score_B": null,
+    "join_budget_T_each": 1437,
+    "conditional_products_if_42T_and_everything_else_free": 34,
+    "scope": "No width-compliant implementation or new front score. No claims about other charts."
+  },
+  "missing": [
+    "Ancillary word bank and arithmetic temporaries within the 24 spare qubits",
+    "Gate synthesis, masked execution, inverse packet handling on physical wires, HMR signs, phase and scratch",
+    "Generation of control, skipped steps, later joins and final interface"
+  ],
+  "build": false,
+  "net_saving": null
+}

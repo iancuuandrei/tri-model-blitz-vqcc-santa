@@ -1,0 +1,69 @@
+{
+  "discovery_id": "D-CHEM-0019",
+  "title": "Cross-Lane LSB-Only Parity P_LSB (ZERO MSB Support, 4.0-8.2x Error Drop) & 0-CCX Gray Negative Lattice Theorem (C1 Pista E1)",
+  "source_run": "Council 1 neon_bitplane (Pista E1, STEPPING STONE)",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": false,
+  "hypothesis": "Restricting GF(2) follower parity constraints exclusively to LSB bit-planes b_0..b_2 (or 0-CCX Gray g_0..g_2) while keeping MSBs b_3..b_5 exact (L=15) eliminates #85/#87 MSB wraparound and unlocks 10-12 simultaneous followers.",
+  "mechanism": "Proved two core results: (1) Exact Lattice-Spacing Theorem shows 0-CCX Gray LSB locking is strictly inferior to two's-complement Binary for k>=2 (+66.7% MSE at k=2, +90.9% at k=3, identical CCX), while carry-aware MSB re-rounding cuts error -10.3%/-13.7% at 0 CCX; (2) Replacing dense MSB-coupled P (bank_solver82.output_basis) and single-lane bin_k1..k3 with Cross-Lane LSB-Only RREF parity P_LSB supported strictly on the 15 LSB bits {b_0,b_1,b_2} across all 5 lanes (ZERO MSB support) routes edits via 5-lane DP onto the softest lanes of each row, slashing L=12 error 4.0-8.2x vs single-lane LSB locking and 2.58x vs #85's 11-lock (24,12) at identical verified CCX (254/247/230 CCX, Q<=125). Also proved L=15 bit-plane locking alone is information-theoretically capped at >=241M (m=20) / >=223M (m=15) on A=1,473, so P_LSB must compose with L_MSB<=12/7 (D-CHEM-0008/0015) and/or A=1,219 (D-CHEM-0012).",
+  "component": "bitplane",
+  "requires": [
+    "pure_M16_gauge",
+    "555_delayed_monomial_emitter",
+    "soft_terminal_batches",
+    "continuous_warmup_before_discrete_locking"
+  ],
+  "provides": [
+    "cross_lane_lsb_only_parity_P_LSB",
+    "zero_ccx_gray_negative_lattice_theorem",
+    "carry_aware_msb_rerounding",
+    "split_L_bitplane_asymmetric_code",
+    "L15_bitplane_counting_ceiling"
+  ],
+  "incompatible_with": [
+    "zero_ccx_gray_lsb_locking_k_ge_2",
+    "range_clamp_g4_zero",
+    "sign_magnitude_bit_locking"
+  ],
+  "relaxes_assumptions": [
+    "dense_P_must_couple_MSBs_b3_to_b5",
+    "uniform_low_mode_rank_L_across_all_6_bit_planes"
+  ],
+  "resource_delta": {
+    "ccx_cross_lsb_r5_H_555": 254,
+    "ccx_cross_lsb_r6_H_555": 247,
+    "ccx_cross_lsb_r8_H_555": 230,
+    "ccx_k2_H_87": 218,
+    "ccx_k3_H_87": 179,
+    "e2_ratio_vs_single_lane_L12": 0.212,
+    "e2_ratio_vs_85_L11_12": 0.388,
+    "qr_span_floor_L12_cross_r5_A_mHa": 22.653,
+    "projected_14x_hybrid_L6_A1473_M": 203.96,
+    "projected_14x_hybrid_L6_9_127_45_M": 194.51
+  },
+  "assumptions": [
+    "frozen_CPU_QR_span_floor_L12_is_22.653mHa_gt_20mHa_so_GPU_SHL320_angle_cotraining_is_required",
+    "one_body_rows_0_to_75_in_banks_0_to_4_require_independent_offset_and_prefix_recovery_D_CHEM_0011",
+    "sub_220M_requires_combining_P_LSB_with_L_MSB_le_12_or_7_and_or_H16_77"
+  ],
+  "evidence": [
+    "Unmodified dfthc_math.py via guard.py (peak RSS 399.77 MB, 0 GPU, 0 WSL, 0 KMB) in council_01/neon_bitplane/receipt.json",
+    "Exact Lattice-Spacing Theorem: Binary MSE 0.5/1.5/5.5 vs 0-CCX Gray 0.5/2.5/10.5 (1.000x/1.667x/1.909x); FeMoCo L=12 bin_k2_H 629.31 vs gray_k2_H 715.63 mHa, bin_k3_H 1346.83 vs gray_k3_H 1445.95 mHa; carry-aware rerounding saves -10.3%/-13.7%",
+    "Cross-Lane LSB-Only r=5 (A) on 11/127/42: e2=18.50 (18.40 refit, <20 mHa!) at L=2, 20.28 at L=4, 23.93 (23.68) at L=6, 25.66 at L=8, 28.47 at L=10, 33.60 (33.18) at L=12 vs single-lane bin_k1_A 156.73 mHa (4.72x drop) and #85 11-lock (24,12) 85.58 mHa (2.58x drop); on 11/127/37: L=2 e2=19.63 (<20 mHa), L=6 e2=21.79 mHa",
+    "Cross-Lane LSB-Only r=5 (H, planted): L=2 20.70 (20.57), L=6 32.42 (31.53), L=12 42.63 (41.38) mHa vs bank-aligned bin_k1_H 166.60 mHa (4.03x drop); r=6 (A) L=2 19.11, L=12 40.29 mHa; r=8 (A) L=2 20.87, L=12 56.43 mHa",
+    "Exact Unconditional QR Span Floors at L=12 (base 9.134 mHa): cross_lsb_r5_A 22.653, cross_lsb_r5_H 27.054, cross_lsb_r6_A 27.059, cross_lsb_r8_A 35.603 vs single-lane bin_k1_A 61.082, bin_k1_H 66.394, bin_k2_H 100.378, bin_k3_H 185.995 mHa",
+    "14/14 real emitted 4+7 / #84 5+5+5 & 8+7 circuits verified bidirectionally (41,244 directed address checks, 294/294 adversarial mutations rejected, Q<=128, Z_POW=0, exact 0 HMR phase): cross_lsb_r5/6/8_H = 254/247/230 CCX, bin/gray_k2_H_87 = 218 CCX, bin/gray_k3_H_87 = 179 CCX (-11 CCX vs 5+5+5's 190 CCX)"
+  ],
+  "counterexamples": [
+    "0 frozen-CPU runs passed BOTH e1<=20 and e2<=20 simultaneously (1-body e1/e2 ratio = 2.3x-5.5x on frozen terminal splits, e.g. 41.93/18.40 mHa at L=2)",
+    "All L=12 frozen tables are QR-span obstructed (>20 mHa: 22.653-185.995 mHa), ruling out W-only frozen rescue at 12 locks",
+    "0-CCX Gray LSB locking loses at k>=2 (1.667x/1.909x MSE); gray_g4zero fails at 2,620-11,951 mHa (|s|_med=12-18 uniform across B0..B14); pg_sm6 fails b0 at 3,618.7 mHa",
+    "Pure L=15 LSB locking on A=1,473 hits separated bilinear counting floor >=236/216/203/170 CCX/follower (m=25/22/20/15), unable to break <200M without L_MSB<=12/7 or H16=77"
+  ],
+  "implementation_patch": "D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_v4_council/council_01/neon_bitplane/check.py (drop-in P=bank.null(H_LSB) for omega_cotrain85.py:407 & Split-L in _parity:274)",
+  "reproduction_command": "python -I -B ..\\guard.py check.py (in council_01\\neon_bitplane)",
+  "unresolved_questions": [
+    "Exact GPU V8-OMEGA SHL320 convergence of 10-14 chained followers using P=bank.null(H_LSB) (r=6..10) + Split-L (L_MSB=12/7, L_LSB=6) + independent 1-body offset recovery on banks 0..4",
+    "Joint optimization of H_LSB sparsity pattern per batch with D-CHEM-0013 leaf-aligned 14/14 sign-safe tree on 11/127/36 and 9/127/48"
+  ]
+}

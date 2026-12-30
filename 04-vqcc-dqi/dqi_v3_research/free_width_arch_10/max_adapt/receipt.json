@@ -1,0 +1,2840 @@
+{
+  "VERIFIED": {
+    "scope": "Word arithmetic only, public fixed 70-moment DQI task. References are outside the cost ledger.",
+    "inputs": {
+      "D_fixture_sha256": "c09f0fe7c7f5006bf25f3e02da685b405d7f268abf93c53261d3d308140ec9d3",
+      "P_fixture_sha256": "1627c4c0d368fe0deac5301c45226e2e1f83184f2ca8e56131d077e68e9afe41",
+      "source": "Read-only D*,P* maps in arch_09. Recover raw S from rev(P*)/rev(D*) mod z^70. Require double35 raw hashes.",
+      "check_sha256": "c600735b470066c7be58d64d4a291478b672c43489737158c71270e2e1247620"
+    },
+    "arithmetic": "Counts by executed branch. Accumulations x ^= a*b, nonzero scalings, scalar inversions, Frobenius squarings and word XOR including accumulations. Excludes parsing, permutations and temporary cleanup below the field interface.",
+    "cohorts": {
+      "historical": {
+        "rows": 14,
+        "hashes": {
+          "moments": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+          "quotients": "e8115d15e8b4fd4ecdb6948d762f168e42c0ff889af0be89b189ca1c2ca0b40b",
+          "supported_tape": "e8115d15e8b4fd4ecdb6948d762f168e42c0ff889af0be89b189ca1c2ca0b40b",
+          "reversal_with_leading_zeros": "1cfe276eafa2ed0723e29cbca9203e4aa60736bf65100503280f76ebbd44ae78",
+          "padded_DP": "6470258e426dbac242b0da938aca92c7ca655fd5356b5b8a1dd1e73a1b2936ca",
+          "recovered": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518",
+          "all_padded_DP": "6470258e426dbac242b0da938aca92c7ca655fd5356b5b8a1dd1e73a1b2936ca"
+        },
+        "idle35_compatible": 14,
+        "all_DP_checked": 14,
+        "jumps": {
+          "jump_1": 440
+        },
+        "support": {
+          "31": 3,
+          "33": 4,
+          "34": 1,
+          "32": 2,
+          "30": 2,
+          "29": 1,
+          "28": 1
+        },
+        "repeated_reciprocal_by_block": {
+          "unit_length_histogram": {
+            "4": 1,
+            "6": 5,
+            "8": 7,
+            "10": 10,
+            "12": 12,
+            "14": 13,
+            "16": 14,
+            "18": 14,
+            "20": 14,
+            "22": 14,
+            "24": 14,
+            "26": 14,
+            "28": 14,
+            "30": 14,
+            "32": 14,
+            "34": 14,
+            "36": 14,
+            "38": 14,
+            "40": 14,
+            "42": 14,
+            "44": 14,
+            "46": 14,
+            "48": 14,
+            "50": 14,
+            "52": 14,
+            "54": 14,
+            "56": 14,
+            "58": 14,
+            "60": 14,
+            "62": 14,
+            "64": 14,
+            "66": 14,
+            "68": 14,
+            "70": 14
+          },
+          "each_direction": {
+            "accumulate": 299949,
+            "scale": 33864,
+            "inversion": 440,
+            "frob": 462366,
+            "xor": 313050,
+            "products": 333813
+          },
+          "scope": "Exact arithmetic count from the true block lengths for repeated normalized 3,5,17 suffix inversion. Only the regular witness reruns this comparator end to end."
+        },
+        "bands_each_direction": {
+          "order": "L,e,calls,schoolbook,transposed",
+          "by_shape": [
+            [
+              10,
+              0,
+              28,
+              16,
+              9
+            ],
+            [
+              12,
+              0,
+              28,
+              20,
+              11
+            ],
+            [
+              14,
+              0,
+              28,
+              24,
+              13
+            ],
+            [
+              16,
+              0,
+              28,
+              28,
+              15
+            ],
+            [
+              18,
+              0,
+              28,
+              32,
+              17
+            ],
+            [
+              20,
+              0,
+              14,
+              36,
+              19
+            ],
+            [
+              22,
+              0,
+              14,
+              40,
+              21
+            ],
+            [
+              24,
+              0,
+              14,
+              44,
+              23
+            ],
+            [
+              26,
+              0,
+              14,
+              48,
+              25
+            ],
+            [
+              28,
+              0,
+              14,
+              52,
+              27
+            ],
+            [
+              30,
+              0,
+              14,
+              56,
+              29
+            ],
+            [
+              32,
+              0,
+              14,
+              60,
+              31
+            ],
+            [
+              34,
+              0,
+              14,
+              64,
+              33
+            ],
+            [
+              4,
+              0,
+              51,
+              4,
+              3
+            ],
+            [
+              6,
+              0,
+              42,
+              8,
+              5
+            ],
+            [
+              8,
+              0,
+              42,
+              12,
+              7
+            ]
+          ],
+          "direct_mac": 10004,
+          "transposed_products": 5389,
+          "certificate": "All basis pairs for every distinct band. Public linear maps not priced. Includes retried windows."
+        },
+        "routing": {
+          "split": 58,
+          "split_n34_r34": 14,
+          "split_n18_r18": 14,
+          "split_n8_r4": 1,
+          "split_n8_r6": 1,
+          "split_n8_r8": 12,
+          "zero_suffix": 14,
+          "zero_words_14": 1,
+          "zero_words_12": 1,
+          "zero_words_10": 2,
+          "split_n4_r2": 3,
+          "split_n4_r4": 7,
+          "zero_words_8": 3,
+          "zero_words_6": 2,
+          "split_n2_r2": 6,
+          "zero_words_4": 4,
+          "zero_words_2": 1
+        },
+        "forward": {
+          "total": {
+            "accumulate": 105274,
+            "scale": 12234,
+            "inversion": 1893,
+            "frob": 16394,
+            "xor": 106817,
+            "products": 117508
+          },
+          "min_products": 8130,
+          "max_products": 8509,
+          "stages": {
+            "encode": {
+              "accumulate": 10454,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 10454,
+              "products": 10454
+            },
+            "head": {
+              "accumulate": 440,
+              "scale": 880,
+              "inversion": 440,
+              "frob": 0,
+              "xor": 440,
+              "products": 1320
+            },
+            "update": {
+              "accumulate": 10004,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 10004,
+              "products": 10004
+            },
+            "synthesis": {
+              "accumulate": 19928,
+              "scale": 3056,
+              "inversion": 764,
+              "frob": 0,
+              "xor": 19928,
+              "products": 22984
+            },
+            "carrier": {
+              "accumulate": 4982,
+              "scale": 764,
+              "inversion": 382,
+              "frob": 0,
+              "xor": 4982,
+              "products": 5746
+            },
+            "join": {
+              "accumulate": 6146,
+              "scale": 1036,
+              "inversion": 0,
+              "frob": 6917,
+              "xor": 6644,
+              "products": 7182
+            },
+            "boundary": {
+              "accumulate": 2123,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 2123,
+              "products": 2123
+            },
+            "project": {
+              "accumulate": 19944,
+              "scale": 3568,
+              "inversion": 250,
+              "frob": 0,
+              "xor": 20384,
+              "products": 23512
+            },
+            "shear_basis": {
+              "accumulate": 16042,
+              "scale": 1952,
+              "inversion": 57,
+              "frob": 0,
+              "xor": 16042,
+              "products": 17994
+            },
+            "shear": {
+              "accumulate": 6652,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 9477,
+              "xor": 7257,
+              "products": 6652
+            },
+            "out": {
+              "accumulate": 8559,
+              "scale": 978,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 8559,
+              "products": 9537
+            }
+          }
+        },
+        "backward": {
+          "total": {
+            "accumulate": 105274,
+            "scale": 12234,
+            "inversion": 1303,
+            "frob": 16394,
+            "xor": 106817,
+            "products": 117508
+          },
+          "min_products": 8130,
+          "max_products": 8509,
+          "stages": {
+            "encode": {
+              "accumulate": 10454,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 10454,
+              "products": 10454
+            },
+            "head": {
+              "accumulate": 440,
+              "scale": 880,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 440,
+              "products": 1320
+            },
+            "update": {
+              "accumulate": 10004,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 10004,
+              "products": 10004
+            },
+            "synthesis": {
+              "accumulate": 19928,
+              "scale": 3056,
+              "inversion": 764,
+              "frob": 0,
+              "xor": 19928,
+              "products": 22984
+            },
+            "carrier": {
+              "accumulate": 4982,
+              "scale": 764,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 4982,
+              "products": 5746
+            },
+            "join": {
+              "accumulate": 6146,
+              "scale": 1036,
+              "inversion": 174,
+              "frob": 6917,
+              "xor": 6644,
+              "products": 7182
+            },
+            "boundary": {
+              "accumulate": 2123,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 2123,
+              "products": 2123
+            },
+            "project": {
+              "accumulate": 19944,
+              "scale": 3568,
+              "inversion": 250,
+              "frob": 0,
+              "xor": 20384,
+              "products": 23512
+            },
+            "shear_basis": {
+              "accumulate": 16042,
+              "scale": 1952,
+              "inversion": 57,
+              "frob": 0,
+              "xor": 16042,
+              "products": 17994
+            },
+            "shear": {
+              "accumulate": 6652,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 9477,
+              "xor": 7257,
+              "products": 6652
+            },
+            "out": {
+              "accumulate": 8559,
+              "scale": 978,
+              "inversion": 58,
+              "frob": 0,
+              "xor": 8559,
+              "products": 9537
+            }
+          }
+        },
+        "failed_tape": 0,
+        "failed_raw": 0,
+        "failed_DP": 0
+      },
+      "directed": {
+        "rows": 664,
+        "hashes": {
+          "moments": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+          "quotients": "850c98d7a7806f74dd24820ae12475189ddc1153568579cdf1d2db950cb92e32",
+          "supported_tape": "41e53145ca859098d085a62e94ebac9353745ca990ff9ad3148d3a5dc62a4aa4",
+          "reversal_with_leading_zeros": "886be57070816ee157588c9f2d0a9ace93dd1d7d7598aa7a98ea4a4708ada925",
+          "padded_DP": "9f909cadbcc0439d62a681c309b4948c4177a16d0b48c627f78f136da0e8b61b",
+          "recovered": "13409f024f904e9706d013a06ff61ba09195abed67b2288ba3b7c7fc83b6672b",
+          "all_padded_DP": "004aaaee6023b1614358601f993f9587b40fb9718221114d61bfa20035ed01fa"
+        },
+        "idle35_compatible": 55,
+        "all_DP_checked": 664,
+        "jumps": {
+          "jump_1": 5956,
+          "jump_2": 167,
+          "jump_3": 112,
+          "jump_4": 78,
+          "jump_5": 67,
+          "jump_6": 53,
+          "jump_7": 46,
+          "jump_8": 38,
+          "jump_9": 37,
+          "jump_10": 34,
+          "jump_11": 34,
+          "jump_12": 31,
+          "jump_13": 29,
+          "jump_14": 25,
+          "jump_15": 24,
+          "jump_16": 20,
+          "jump_17": 19,
+          "jump_18": 20,
+          "jump_19": 18,
+          "jump_20": 17,
+          "jump_21": 15,
+          "jump_22": 14,
+          "jump_23": 13,
+          "jump_24": 12,
+          "jump_25": 11,
+          "jump_26": 10,
+          "jump_27": 9,
+          "jump_28": 8,
+          "jump_29": 7,
+          "jump_30": 6,
+          "jump_31": 5,
+          "jump_32": 4,
+          "jump_33": 3,
+          "jump_34": 2,
+          "jump_35": 2
+        },
+        "support": {
+          "1": 2,
+          "2": 3,
+          "3": 4,
+          "4": 5,
+          "5": 6,
+          "6": 7,
+          "7": 8,
+          "8": 9,
+          "9": 10,
+          "10": 11,
+          "11": 12,
+          "12": 13,
+          "13": 14,
+          "14": 15,
+          "15": 16,
+          "16": 17,
+          "17": 18,
+          "18": 20,
+          "19": 20,
+          "20": 21,
+          "21": 21,
+          "22": 22,
+          "23": 23,
+          "24": 24,
+          "25": 25,
+          "26": 26,
+          "27": 27,
+          "28": 28,
+          "29": 29,
+          "30": 30,
+          "31": 31,
+          "32": 32,
+          "33": 33,
+          "34": 34,
+          "35": 46,
+          "0": 2
+        },
+        "repeated_reciprocal_by_block": {
+          "unit_length_histogram": {
+            "2": 43,
+            "4": 75,
+            "6": 105,
+            "8": 133,
+            "10": 159,
+            "12": 179,
+            "13": 4,
+            "14": 201,
+            "16": 208,
+            "17": 9,
+            "18": 224,
+            "19": 7,
+            "20": 238,
+            "21": 9,
+            "22": 256,
+            "24": 234,
+            "25": 10,
+            "26": 236,
+            "27": 12,
+            "28": 239,
+            "29": 17,
+            "30": 247,
+            "31": 7,
+            "32": 247,
+            "33": 10,
+            "34": 255,
+            "35": 12,
+            "36": 263,
+            "37": 18,
+            "38": 274,
+            "39": 4,
+            "40": 252,
+            "41": 11,
+            "42": 239,
+            "43": 14,
+            "44": 222,
+            "45": 23,
+            "46": 214,
+            "47": 20,
+            "48": 195,
+            "49": 32,
+            "50": 187,
+            "51": 34,
+            "52": 182,
+            "53": 38,
+            "54": 183,
+            "55": 20,
+            "56": 155,
+            "57": 29,
+            "58": 144,
+            "59": 31,
+            "60": 132,
+            "61": 37,
+            "62": 125,
+            "63": 29,
+            "64": 108,
+            "65": 36,
+            "66": 103,
+            "67": 32,
+            "68": 86,
+            "69": 34,
+            "70": 64
+          },
+          "each_direction": {
+            "accumulate": 3952222,
+            "scale": 486990,
+            "inversion": 6946,
+            "frob": 6094296,
+            "xor": 4140215,
+            "products": 4439212
+          },
+          "scope": "Exact arithmetic count from the true block lengths for repeated normalized 3,5,17 suffix inversion. Only the regular witness reruns this comparator end to end."
+        },
+        "bands_each_direction": {
+          "order": "L,e,calls,schoolbook,transposed",
+          "by_shape": [
+            [
+              10,
+              0,
+              495,
+              16,
+              9
+            ],
+            [
+              10,
+              1,
+              17,
+              18,
+              8
+            ],
+            [
+              10,
+              2,
+              16,
+              16,
+              7
+            ],
+            [
+              10,
+              3,
+              13,
+              10,
+              6
+            ],
+            [
+              12,
+              0,
+              440,
+              20,
+              11
+            ],
+            [
+              12,
+              1,
+              12,
+              24,
+              10
+            ],
+            [
+              12,
+              2,
+              3,
+              24,
+              9
+            ],
+            [
+              12,
+              3,
+              5,
+              20,
+              8
+            ],
+            [
+              12,
+              4,
+              5,
+              12,
+              7
+            ],
+            [
+              14,
+              0,
+              412,
+              24,
+              13
+            ],
+            [
+              14,
+              1,
+              14,
+              30,
+              12
+            ],
+            [
+              14,
+              2,
+              12,
+              32,
+              11
+            ],
+            [
+              14,
+              3,
+              10,
+              30,
+              10
+            ],
+            [
+              14,
+              4,
+              5,
+              24,
+              9
+            ],
+            [
+              14,
+              5,
+              6,
+              14,
+              8
+            ],
+            [
+              16,
+              0,
+              396,
+              28,
+              15
+            ],
+            [
+              16,
+              1,
+              9,
+              36,
+              14
+            ],
+            [
+              16,
+              2,
+              9,
+              40,
+              13
+            ],
+            [
+              16,
+              3,
+              3,
+              40,
+              12
+            ],
+            [
+              16,
+              4,
+              9,
+              36,
+              11
+            ],
+            [
+              16,
+              5,
+              13,
+              28,
+              10
+            ],
+            [
+              16,
+              6,
+              5,
+              16,
+              9
+            ],
+            [
+              18,
+              0,
+              406,
+              32,
+              17
+            ],
+            [
+              18,
+              1,
+              31,
+              42,
+              16
+            ],
+            [
+              18,
+              2,
+              19,
+              48,
+              15
+            ],
+            [
+              18,
+              3,
+              12,
+              50,
+              14
+            ],
+            [
+              18,
+              4,
+              7,
+              48,
+              13
+            ],
+            [
+              18,
+              5,
+              12,
+              42,
+              12
+            ],
+            [
+              18,
+              6,
+              7,
+              32,
+              11
+            ],
+            [
+              18,
+              7,
+              8,
+              18,
+              10
+            ],
+            [
+              20,
+              0,
+              138,
+              36,
+              19
+            ],
+            [
+              20,
+              2,
+              1,
+              56,
+              17
+            ],
+            [
+              20,
+              3,
+              1,
+              60,
+              16
+            ],
+            [
+              20,
+              4,
+              2,
+              60,
+              15
+            ],
+            [
+              20,
+              5,
+              1,
+              56,
+              14
+            ],
+            [
+              20,
+              6,
+              1,
+              48,
+              13
+            ],
+            [
+              20,
+              7,
+              2,
+              36,
+              12
+            ],
+            [
+              20,
+              8,
+              6,
+              20,
+              11
+            ],
+            [
+              22,
+              0,
+              120,
+              40,
+              21
+            ],
+            [
+              22,
+              1,
+              7,
+              54,
+              20
+            ],
+            [
+              22,
+              4,
+              2,
+              72,
+              17
+            ],
+            [
+              22,
+              5,
+              1,
+              70,
+              16
+            ],
+            [
+              22,
+              6,
+              1,
+              64,
+              15
+            ],
+            [
+              22,
+              7,
+              1,
+              54,
+              14
+            ],
+            [
+              22,
+              8,
+              1,
+              40,
+              13
+            ],
+            [
+              22,
+              9,
+              6,
+              22,
+              12
+            ],
+            [
+              24,
+              0,
+              104,
+              44,
+              23
+            ],
+            [
+              24,
+              1,
+              2,
+              60,
+              22
+            ],
+            [
+              24,
+              10,
+              5,
+              24,
+              13
+            ],
+            [
+              24,
+              2,
+              6,
+              72,
+              21
+            ],
+            [
+              24,
+              6,
+              1,
+              80,
+              17
+            ],
+            [
+              24,
+              7,
+              1,
+              72,
+              16
+            ],
+            [
+              24,
+              8,
+              1,
+              60,
+              15
+            ],
+            [
+              24,
+              9,
+              1,
+              44,
+              14
+            ],
+            [
+              26,
+              0,
+              95,
+              48,
+              25
+            ],
+            [
+              26,
+              1,
+              6,
+              66,
+              24
+            ],
+            [
+              26,
+              10,
+              2,
+              48,
+              15
+            ],
+            [
+              26,
+              11,
+              7,
+              26,
+              14
+            ],
+            [
+              26,
+              2,
+              2,
+              80,
+              23
+            ],
+            [
+              26,
+              3,
+              5,
+              90,
+              22
+            ],
+            [
+              26,
+              8,
+              2,
+              80,
+              17
+            ],
+            [
+              26,
+              9,
+              2,
+              66,
+              16
+            ],
+            [
+              28,
+              0,
+              81,
+              52,
+              27
+            ],
+            [
+              28,
+              1,
+              1,
+              72,
+              26
+            ],
+            [
+              28,
+              10,
+              2,
+              72,
+              17
+            ],
+            [
+              28,
+              11,
+              2,
+              52,
+              16
+            ],
+            [
+              28,
+              12,
+              4,
+              28,
+              15
+            ],
+            [
+              28,
+              2,
+              2,
+              88,
+              25
+            ],
+            [
+              28,
+              3,
+              2,
+              100,
+              24
+            ],
+            [
+              28,
+              4,
+              4,
+              108,
+              23
+            ],
+            [
+              28,
+              8,
+              2,
+              100,
+              19
+            ],
+            [
+              30,
+              0,
+              71,
+              56,
+              29
+            ],
+            [
+              30,
+              1,
+              6,
+              78,
+              28
+            ],
+            [
+              30,
+              12,
+              2,
+              56,
+              17
+            ],
+            [
+              30,
+              13,
+              3,
+              30,
+              16
+            ],
+            [
+              30,
+              4,
+              2,
+              120,
+              25
+            ],
+            [
+              30,
+              5,
+              3,
+              126,
+              24
+            ],
+            [
+              32,
+              0,
+              56,
+              60,
+              31
+            ],
+            [
+              32,
+              11,
+              1,
+              104,
+              20
+            ],
+            [
+              32,
+              14,
+              2,
+              32,
+              17
+            ],
+            [
+              32,
+              2,
+              4,
+              104,
+              29
+            ],
+            [
+              32,
+              3,
+              2,
+              120,
+              28
+            ],
+            [
+              32,
+              5,
+              3,
+              140,
+              26
+            ],
+            [
+              32,
+              6,
+              2,
+              144,
+              25
+            ],
+            [
+              32,
+              9,
+              7,
+              132,
+              22
+            ],
+            [
+              34,
+              0,
+              67,
+              64,
+              33
+            ],
+            [
+              34,
+              1,
+              34,
+              90,
+              32
+            ],
+            [
+              34,
+              10,
+              25,
+              144,
+              23
+            ],
+            [
+              34,
+              11,
+              25,
+              130,
+              22
+            ],
+            [
+              34,
+              12,
+              23,
+              112,
+              21
+            ],
+            [
+              34,
+              13,
+              22,
+              90,
+              20
+            ],
+            [
+              34,
+              14,
+              21,
+              64,
+              19
+            ],
+            [
+              34,
+              15,
+              22,
+              34,
+              18
+            ],
+            [
+              34,
+              2,
+              33,
+              112,
+              31
+            ],
+            [
+              34,
+              3,
+              34,
+              130,
+              30
+            ],
+            [
+              34,
+              4,
+              31,
+              144,
+              29
+            ],
+            [
+              34,
+              5,
+              33,
+              154,
+              28
+            ],
+            [
+              34,
+              6,
+              29,
+              160,
+              27
+            ],
+            [
+              34,
+              7,
+              28,
+              162,
+              26
+            ],
+            [
+              34,
+              8,
+              27,
+              160,
+              25
+            ],
+            [
+              34,
+              9,
+              33,
+              154,
+              24
+            ],
+            [
+              4,
+              0,
+              861,
+              4,
+              3
+            ],
+            [
+              6,
+              0,
+              698,
+              8,
+              5
+            ],
+            [
+              6,
+              1,
+              12,
+              6,
+              4
+            ],
+            [
+              8,
+              0,
+              647,
+              12,
+              7
+            ],
+            [
+              8,
+              1,
+              20,
+              12,
+              6
+            ],
+            [
+              8,
+              2,
+              5,
+              8,
+              5
+            ]
+          ],
+          "direct_mac": 172586,
+          "transposed_products": 72635,
+          "certificate": "All basis pairs for every distinct band. Public linear maps not priced. Includes retried windows."
+        },
+        "routing": {
+          "zero_suffix": 618,
+          "zero_words_70": 2,
+          "large_jump": 177,
+          "single_length_53": 18,
+          "single_length_52": 18,
+          "single_length_51": 18,
+          "single_length_50": 15,
+          "single_length_49": 14,
+          "single_length_48": 13,
+          "single_length_47": 12,
+          "single_length_46": 11,
+          "single_length_45": 10,
+          "single_length_44": 9,
+          "single_length_43": 8,
+          "single_length_42": 7,
+          "single_length_41": 6,
+          "single_length_40": 5,
+          "single_length_39": 4,
+          "single_length_38": 3,
+          "single_length_37": 2,
+          "single_length_36": 3,
+          "split": 1459,
+          "split_n34_r2": 2,
+          "split_n2_r2": 159,
+          "seam_retry": 25,
+          "split_n34_r4": 3,
+          "split_n34_r6": 4,
+          "split_n34_r8": 5,
+          "split_n34_r10": 6,
+          "split_n34_r12": 7,
+          "split_n34_r14": 8,
+          "split_n34_r16": 9,
+          "split_n34_r18": 10,
+          "split_n34_r20": 12,
+          "split_n34_r22": 12,
+          "split_n34_r24": 13,
+          "split_n34_r26": 14,
+          "split_n26_r26": 1,
+          "split_n34_r28": 15,
+          "split_n34_r30": 17,
+          "split_n34_r32": 43,
+          "split_n32_r32": 16,
+          "split_n34_r34": 290,
+          "defective_F": 25,
+          "zero_words_68": 2,
+          "zero_words_66": 3,
+          "zero_words_64": 4,
+          "zero_words_62": 5,
+          "zero_words_60": 6,
+          "zero_words_58": 7,
+          "zero_words_56": 8,
+          "zero_words_54": 9,
+          "zero_words_52": 10,
+          "zero_words_50": 11,
+          "zero_words_48": 12,
+          "zero_words_46": 13,
+          "zero_words_44": 14,
+          "split_n22_r10": 1,
+          "zero_words_42": 15,
+          "zero_words_40": 16,
+          "split_n20_r20": 1,
+          "zero_words_38": 17,
+          "split_n18_r14": 18,
+          "constant_F": 82,
+          "split_n18_r16": 23,
+          "split_n16_r16": 25,
+          "split_n18_r18": 165,
+          "zero_words_36": 18,
+          "single_length_19": 1,
+          "split_n18_r2": 18,
+          "split_n18_r4": 17,
+          "split_n18_r6": 17,
+          "split_n18_r8": 17,
+          "split_n18_r10": 17,
+          "split_n18_r12": 16,
+          "zero_words_34": 20,
+          "split_n16_r2": 2,
+          "split_n16_r4": 2,
+          "split_n16_r6": 2,
+          "split_n16_r8": 2,
+          "split_n16_r10": 2,
+          "split_n16_r12": 2,
+          "split_n16_r14": 2,
+          "zero_words_32": 20,
+          "zero_words_30": 21,
+          "split_n14_r2": 2,
+          "split_n14_r4": 2,
+          "split_n14_r6": 2,
+          "split_n14_r8": 2,
+          "split_n14_r10": 2,
+          "split_n14_r12": 2,
+          "split_n14_r14": 17,
+          "zero_words_28": 21,
+          "zero_words_26": 22,
+          "split_n12_r2": 2,
+          "split_n12_r4": 2,
+          "split_n12_r6": 2,
+          "split_n12_r8": 2,
+          "split_n12_r10": 2,
+          "split_n12_r12": 15,
+          "zero_words_24": 23,
+          "zero_words_22": 24,
+          "split_n10_r2": 4,
+          "split_n10_r4": 5,
+          "split_n10_r6": 6,
+          "split_n10_r8": 7,
+          "split_n8_r8": 107,
+          "split_n10_r10": 45,
+          "zero_words_20": 25,
+          "zero_words_18": 26,
+          "split_n8_r2": 19,
+          "split_n8_r4": 18,
+          "split_n8_r6": 16,
+          "zero_words_16": 27,
+          "zero_words_14": 28,
+          "split_n6_r2": 8,
+          "split_n6_r4": 7,
+          "split_n6_r6": 29,
+          "zero_words_12": 29,
+          "zero_words_10": 30,
+          "split_n4_r2": 25,
+          "split_n4_r4": 114,
+          "zero_words_8": 31,
+          "zero_words_6": 32,
+          "zero_words_4": 33,
+          "zero_words_2": 34,
+          "leaf": 43,
+          "single_length_2": 43
+        },
+        "forward": {
+          "total": {
+            "accumulate": 2732011,
+            "scale": 323355,
+            "inversion": 33210,
+            "frob": 636316,
+            "xor": 2776684,
+            "products": 3055366
+          },
+          "min_products": 0,
+          "max_products": 10837,
+          "stages": {
+            "encode": {
+              "accumulate": 348546,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 348546,
+              "products": 348546
+            },
+            "head": {
+              "accumulate": 35856,
+              "scale": 18450,
+              "inversion": 6824,
+              "frob": 0,
+              "xor": 35856,
+              "products": 54306
+            },
+            "update": {
+              "accumulate": 168642,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 168642,
+              "products": 168642
+            },
+            "synthesis": {
+              "accumulate": 282136,
+              "scale": 52266,
+              "inversion": 10534,
+              "frob": 0,
+              "xor": 282136,
+              "products": 334402
+            },
+            "carrier": {
+              "accumulate": 128840,
+              "scale": 19148,
+              "inversion": 6080,
+              "frob": 0,
+              "xor": 128840,
+              "products": 147988
+            },
+            "join": {
+              "accumulate": 183358,
+              "scale": 30035,
+              "inversion": 0,
+              "frob": 206575,
+              "xor": 196125,
+              "products": 213393
+            },
+            "boundary": {
+              "accumulate": 60169,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 60169,
+              "products": 60169
+            },
+            "project": {
+              "accumulate": 545210,
+              "scale": 102158,
+              "inversion": 8207,
+              "frob": 0,
+              "xor": 556199,
+              "products": 647368
+            },
+            "shear_basis": {
+              "accumulate": 426488,
+              "scale": 55896,
+              "inversion": 1345,
+              "frob": 0,
+              "xor": 426488,
+              "products": 482384
+            },
+            "shear": {
+              "accumulate": 148072,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 209698,
+              "xor": 162540,
+              "products": 148072
+            },
+            "out": {
+              "accumulate": 245734,
+              "scale": 28576,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 245734,
+              "products": 274310
+            },
+            "large_jump": {
+              "accumulate": 142695,
+              "scale": 16324,
+              "inversion": 177,
+              "frob": 220043,
+              "xor": 149144,
+              "products": 159019
+            },
+            "leaf": {
+              "accumulate": 0,
+              "scale": 86,
+              "inversion": 43,
+              "frob": 0,
+              "xor": 0,
+              "products": 86
+            },
+            "probe": {
+              "accumulate": 16265,
+              "scale": 416,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 16265,
+              "products": 16681
+            }
+          }
+        },
+        "backward": {
+          "total": {
+            "accumulate": 2732011,
+            "scale": 323355,
+            "inversion": 26240,
+            "frob": 636316,
+            "xor": 2776684,
+            "products": 3055366
+          },
+          "min_products": 0,
+          "max_products": 10837,
+          "stages": {
+            "encode": {
+              "accumulate": 348546,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 348546,
+              "products": 348546
+            },
+            "head": {
+              "accumulate": 35856,
+              "scale": 18450,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 35856,
+              "products": 54306
+            },
+            "update": {
+              "accumulate": 168642,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 168642,
+              "products": 168642
+            },
+            "synthesis": {
+              "accumulate": 282136,
+              "scale": 52266,
+              "inversion": 10534,
+              "frob": 0,
+              "xor": 282136,
+              "products": 334402
+            },
+            "carrier": {
+              "accumulate": 128840,
+              "scale": 19148,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 128840,
+              "products": 147988
+            },
+            "join": {
+              "accumulate": 183358,
+              "scale": 30035,
+              "inversion": 4377,
+              "frob": 206575,
+              "xor": 196125,
+              "products": 213393
+            },
+            "boundary": {
+              "accumulate": 60169,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 60169,
+              "products": 60169
+            },
+            "project": {
+              "accumulate": 545210,
+              "scale": 102158,
+              "inversion": 8207,
+              "frob": 0,
+              "xor": 556199,
+              "products": 647368
+            },
+            "shear_basis": {
+              "accumulate": 426488,
+              "scale": 55896,
+              "inversion": 1345,
+              "frob": 0,
+              "xor": 426488,
+              "products": 482384
+            },
+            "shear": {
+              "accumulate": 148072,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 209698,
+              "xor": 162540,
+              "products": 148072
+            },
+            "out": {
+              "accumulate": 245734,
+              "scale": 28576,
+              "inversion": 1459,
+              "frob": 0,
+              "xor": 245734,
+              "products": 274310
+            },
+            "large_jump": {
+              "accumulate": 142695,
+              "scale": 16324,
+              "inversion": 177,
+              "frob": 220043,
+              "xor": 149144,
+              "products": 159019
+            },
+            "leaf": {
+              "accumulate": 0,
+              "scale": 86,
+              "inversion": 43,
+              "frob": 0,
+              "xor": 0,
+              "products": 86
+            },
+            "probe": {
+              "accumulate": 16265,
+              "scale": 416,
+              "inversion": 98,
+              "frob": 0,
+              "xor": 16265,
+              "products": 16681
+            }
+          }
+        },
+        "failed_tape": 0,
+        "failed_raw": 0,
+        "failed_DP": 0
+      },
+      "weighted": {
+        "rows": 102400,
+        "hashes": {
+          "moments": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+          "quotients": "7a492e037952e655a183bc81b0cc261dedadf8b0c3eff23d8f5ce7636b617d55",
+          "supported_tape": "7a492e037952e655a183bc81b0cc261dedadf8b0c3eff23d8f5ce7636b617d55",
+          "reversal_with_leading_zeros": "9a876d96d1dd639fedface517ae95f142f1e9491c3fef89cce46d1968832dbef",
+          "padded_DP": "fc7bd84bae1ad0d9c57f7d709d0324447718fed53a68e07c9bc94e6515cf3cc2",
+          "recovered": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7",
+          "all_padded_DP": "fc7bd84bae1ad0d9c57f7d709d0324447718fed53a68e07c9bc94e6515cf3cc2"
+        },
+        "idle35_compatible": 102400,
+        "all_DP_checked": 102400,
+        "jumps": {
+          "jump_1": 3177503,
+          "jump_2": 731
+        },
+        "support": {
+          "19": 1,
+          "20": 9,
+          "21": 17,
+          "22": 50,
+          "23": 129,
+          "24": 314,
+          "25": 803,
+          "26": 1821,
+          "27": 3504,
+          "28": 6416,
+          "29": 10086,
+          "30": 14497,
+          "31": 17620,
+          "32": 19024,
+          "33": 15787,
+          "34": 9504,
+          "35": 2818
+        },
+        "repeated_reciprocal_by_block": {
+          "unit_length_histogram": {
+            "2": 2815,
+            "3": 3,
+            "4": 12316,
+            "5": 3,
+            "6": 28099,
+            "7": 7,
+            "8": 47114,
+            "9": 12,
+            "10": 64732,
+            "11": 9,
+            "12": 79228,
+            "13": 13,
+            "14": 89303,
+            "15": 20,
+            "16": 95709,
+            "17": 23,
+            "18": 99218,
+            "19": 15,
+            "20": 101032,
+            "21": 30,
+            "22": 101827,
+            "23": 23,
+            "24": 102148,
+            "25": 23,
+            "26": 102276,
+            "27": 24,
+            "28": 102322,
+            "29": 27,
+            "30": 102350,
+            "31": 13,
+            "32": 102367,
+            "33": 19,
+            "34": 102343,
+            "35": 38,
+            "36": 102332,
+            "37": 30,
+            "38": 102343,
+            "39": 27,
+            "40": 102352,
+            "41": 21,
+            "42": 102356,
+            "43": 23,
+            "44": 102350,
+            "45": 27,
+            "46": 102341,
+            "47": 32,
+            "48": 102351,
+            "49": 17,
+            "50": 102363,
+            "51": 20,
+            "52": 102351,
+            "53": 29,
+            "54": 102344,
+            "55": 27,
+            "56": 102338,
+            "57": 35,
+            "58": 102344,
+            "59": 21,
+            "60": 102345,
+            "61": 34,
+            "62": 102342,
+            "63": 24,
+            "64": 102354,
+            "65": 22,
+            "66": 102359,
+            "67": 19,
+            "68": 102360,
+            "69": 21,
+            "70": 102379
+          },
+          "each_direction": {
+            "accumulate": 2191483247,
+            "scale": 246645638,
+            "inversion": 3178234,
+            "frob": 3378115931,
+            "xor": 2286947669,
+            "products": 2438128885
+          },
+          "scope": "Exact arithmetic count from the true block lengths for repeated normalized 3,5,17 suffix inversion. Only the regular witness reruns this comparator end to end."
+        },
+        "bands_each_direction": {
+          "order": "L,e,calls,schoolbook,transposed",
+          "by_shape": [
+            [
+              10,
+              0,
+              204782,
+              16,
+              9
+            ],
+            [
+              10,
+              1,
+              66,
+              18,
+              8
+            ],
+            [
+              12,
+              0,
+              204791,
+              20,
+              11
+            ],
+            [
+              12,
+              1,
+              59,
+              24,
+              10
+            ],
+            [
+              14,
+              0,
+              204820,
+              24,
+              13
+            ],
+            [
+              14,
+              1,
+              30,
+              30,
+              12
+            ],
+            [
+              16,
+              0,
+              204754,
+              28,
+              15
+            ],
+            [
+              16,
+              1,
+              39,
+              36,
+              14
+            ],
+            [
+              18,
+              0,
+              204751,
+              32,
+              17
+            ],
+            [
+              18,
+              1,
+              97,
+              42,
+              16
+            ],
+            [
+              20,
+              0,
+              102398,
+              36,
+              19
+            ],
+            [
+              20,
+              1,
+              27,
+              48,
+              18
+            ],
+            [
+              22,
+              0,
+              102404,
+              40,
+              21
+            ],
+            [
+              22,
+              1,
+              35,
+              54,
+              20
+            ],
+            [
+              24,
+              0,
+              102405,
+              44,
+              23
+            ],
+            [
+              24,
+              1,
+              21,
+              60,
+              22
+            ],
+            [
+              26,
+              0,
+              102402,
+              48,
+              25
+            ],
+            [
+              26,
+              1,
+              34,
+              66,
+              24
+            ],
+            [
+              28,
+              0,
+              102414,
+              52,
+              27
+            ],
+            [
+              28,
+              1,
+              24,
+              72,
+              26
+            ],
+            [
+              30,
+              0,
+              102419,
+              56,
+              29
+            ],
+            [
+              30,
+              1,
+              22,
+              78,
+              28
+            ],
+            [
+              32,
+              0,
+              102420,
+              60,
+              31
+            ],
+            [
+              32,
+              1,
+              19,
+              84,
+              30
+            ],
+            [
+              34,
+              0,
+              102409,
+              64,
+              33
+            ],
+            [
+              34,
+              1,
+              21,
+              90,
+              32
+            ],
+            [
+              4,
+              0,
+              358330,
+              4,
+              3
+            ],
+            [
+              6,
+              0,
+              300321,
+              8,
+              5
+            ],
+            [
+              6,
+              1,
+              73,
+              6,
+              4
+            ],
+            [
+              8,
+              0,
+              303943,
+              12,
+              7
+            ],
+            [
+              8,
+              1,
+              69,
+              12,
+              6
+            ]
+          ],
+          "direct_mac": 73044200,
+          "transposed_products": 39325157,
+          "certificate": "All basis pairs for every distinct band. Public linear maps not priced. Includes retried windows."
+        },
+        "routing": {
+          "split": 409232,
+          "split_n32_r32": 30,
+          "seam_retry": 61,
+          "split_n34_r34": 102370,
+          "defective_F": 86,
+          "split_n18_r16": 804,
+          "split_n18_r18": 101062,
+          "split_n18_r4": 1,
+          "split_n18_r6": 9,
+          "split_n18_r8": 17,
+          "split_n18_r10": 50,
+          "split_n18_r12": 129,
+          "split_n18_r14": 313,
+          "zero_suffix": 99582,
+          "zero_words_32": 1,
+          "zero_words_30": 9,
+          "zero_words_28": 17,
+          "zero_words_26": 50,
+          "zero_words_24": 129,
+          "zero_words_22": 314,
+          "zero_words_20": 803,
+          "split_n10_r2": 1,
+          "zero_words_18": 1821,
+          "split_n8_r2": 3502,
+          "zero_words_16": 3504,
+          "split_n16_r16": 15,
+          "split_n10_r4": 2,
+          "split_n10_r6": 2,
+          "split_n8_r4": 6414,
+          "zero_words_14": 6416,
+          "split_n8_r6": 10083,
+          "zero_words_12": 10086,
+          "split_n10_r8": 3,
+          "split_n8_r8": 79205,
+          "zero_words_10": 14497,
+          "split_n10_r10": 36,
+          "split_n6_r6": 13,
+          "split_n6_r4": 5,
+          "split_n4_r2": 17615,
+          "zero_words_8": 17620,
+          "constant_F": 7,
+          "split_n4_r4": 47129,
+          "zero_words_6": 19024,
+          "split_n2_r2": 40422,
+          "zero_words_4": 15787,
+          "zero_words_2": 9504,
+          "large_jump": 6,
+          "single_length_5": 3,
+          "single_length_3": 3,
+          "leaf": 2815,
+          "single_length_2": 2815
+        },
+        "forward": {
+          "total": {
+            "accumulate": 767270823,
+            "scale": 88411903,
+            "inversion": 13673487,
+            "frob": 119359121,
+            "xor": 778399459,
+            "products": 855682726
+          },
+          "min_products": 6723,
+          "max_products": 10837,
+          "stages": {
+            "encode": {
+              "accumulate": 76339422,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 76339422,
+              "products": 76339422
+            },
+            "head": {
+              "accumulate": 3177497,
+              "scale": 6352819,
+              "inversion": 3176047,
+              "frob": 0,
+              "xor": 3177497,
+              "products": 9530316
+            },
+            "update": {
+              "accumulate": 73025476,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 73025476,
+              "products": 73025476
+            },
+            "synthesis": {
+              "accumulate": 145224154,
+              "scale": 22131838,
+              "inversion": 5532362,
+              "frob": 0,
+              "xor": 145224154,
+              "products": 167355992
+            },
+            "carrier": {
+              "accumulate": 36311348,
+              "scale": 5533712,
+              "inversion": 2766906,
+              "frob": 0,
+              "xor": 36311348,
+              "products": 41845060
+            },
+            "join": {
+              "accumulate": 44716513,
+              "scale": 7457158,
+              "inversion": 0,
+              "frob": 50340162,
+              "xor": 48301883,
+              "products": 52173671
+            },
+            "boundary": {
+              "accumulate": 15297104,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 15297104,
+              "products": 15297104
+            },
+            "project": {
+              "accumulate": 145425586,
+              "scale": 25834948,
+              "inversion": 1798436,
+              "frob": 0,
+              "xor": 148601631,
+              "products": 171260534
+            },
+            "shear_basis": {
+              "accumulate": 116918272,
+              "scale": 14046568,
+              "inversion": 396915,
+              "frob": 0,
+              "xor": 116918272,
+              "products": 130964840
+            },
+            "shear": {
+              "accumulate": 48464656,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 69018938,
+              "xor": 52831865,
+              "products": 48464656
+            },
+            "out": {
+              "accumulate": 62332012,
+              "scale": 7047926,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 62332012,
+              "products": 69379938
+            },
+            "large_jump": {
+              "accumulate": 6,
+              "scale": 36,
+              "inversion": 6,
+              "frob": 21,
+              "xor": 18,
+              "products": 42
+            },
+            "leaf": {
+              "accumulate": 0,
+              "scale": 5630,
+              "inversion": 2815,
+              "frob": 0,
+              "xor": 0,
+              "products": 5630
+            },
+            "probe": {
+              "accumulate": 38777,
+              "scale": 1268,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 38777,
+              "products": 40045
+            }
+          }
+        },
+        "backward": {
+          "total": {
+            "accumulate": 767270823,
+            "scale": 88411903,
+            "inversion": 9368096,
+            "frob": 119359121,
+            "xor": 778399459,
+            "products": 855682726
+          },
+          "min_products": 6723,
+          "max_products": 10837,
+          "stages": {
+            "encode": {
+              "accumulate": 76339422,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 76339422,
+              "products": 76339422
+            },
+            "head": {
+              "accumulate": 3177497,
+              "scale": 6352819,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 3177497,
+              "products": 9530316
+            },
+            "update": {
+              "accumulate": 73025476,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 73025476,
+              "products": 73025476
+            },
+            "synthesis": {
+              "accumulate": 145224154,
+              "scale": 22131838,
+              "inversion": 5532362,
+              "frob": 0,
+              "xor": 145224154,
+              "products": 167355992
+            },
+            "carrier": {
+              "accumulate": 36311348,
+              "scale": 5533712,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 36311348,
+              "products": 41845060
+            },
+            "join": {
+              "accumulate": 44716513,
+              "scale": 7457158,
+              "inversion": 1227696,
+              "frob": 50340162,
+              "xor": 48301883,
+              "products": 52173671
+            },
+            "boundary": {
+              "accumulate": 15297104,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 0,
+              "xor": 15297104,
+              "products": 15297104
+            },
+            "project": {
+              "accumulate": 145425586,
+              "scale": 25834948,
+              "inversion": 1798436,
+              "frob": 0,
+              "xor": 148601631,
+              "products": 171260534
+            },
+            "shear_basis": {
+              "accumulate": 116918272,
+              "scale": 14046568,
+              "inversion": 396915,
+              "frob": 0,
+              "xor": 116918272,
+              "products": 130964840
+            },
+            "shear": {
+              "accumulate": 48464656,
+              "scale": 0,
+              "inversion": 0,
+              "frob": 69018938,
+              "xor": 52831865,
+              "products": 48464656
+            },
+            "out": {
+              "accumulate": 62332012,
+              "scale": 7047926,
+              "inversion": 409232,
+              "frob": 0,
+              "xor": 62332012,
+              "products": 69379938
+            },
+            "large_jump": {
+              "accumulate": 6,
+              "scale": 36,
+              "inversion": 6,
+              "frob": 21,
+              "xor": 18,
+              "products": 42
+            },
+            "leaf": {
+              "accumulate": 0,
+              "scale": 5630,
+              "inversion": 2815,
+              "frob": 0,
+              "xor": 0,
+              "products": 5630
+            },
+            "probe": {
+              "accumulate": 38777,
+              "scale": 1268,
+              "inversion": 634,
+              "frob": 0,
+              "xor": 38777,
+              "products": 40045
+            }
+          }
+        },
+        "failed_tape": 0,
+        "failed_raw": 0,
+        "failed_DP": 0
+      }
+    },
+    "regular_35": {
+      "weighted_index": 99582,
+      "bands": {
+        "order": "L,e,calls,schoolbook,transposed",
+        "by_shape": [
+          [
+            10,
+            0,
+            2,
+            16,
+            9
+          ],
+          [
+            12,
+            0,
+            2,
+            20,
+            11
+          ],
+          [
+            14,
+            0,
+            2,
+            24,
+            13
+          ],
+          [
+            16,
+            0,
+            2,
+            28,
+            15
+          ],
+          [
+            18,
+            0,
+            2,
+            32,
+            17
+          ],
+          [
+            20,
+            0,
+            1,
+            36,
+            19
+          ],
+          [
+            22,
+            0,
+            1,
+            40,
+            21
+          ],
+          [
+            24,
+            0,
+            1,
+            44,
+            23
+          ],
+          [
+            26,
+            0,
+            1,
+            48,
+            25
+          ],
+          [
+            28,
+            0,
+            1,
+            52,
+            27
+          ],
+          [
+            30,
+            0,
+            1,
+            56,
+            29
+          ],
+          [
+            32,
+            0,
+            1,
+            60,
+            31
+          ],
+          [
+            34,
+            0,
+            1,
+            64,
+            33
+          ],
+          [
+            4,
+            0,
+            4,
+            4,
+            3
+          ],
+          [
+            6,
+            0,
+            3,
+            8,
+            5
+          ],
+          [
+            8,
+            0,
+            3,
+            12,
+            7
+          ]
+        ],
+        "direct_mac": 716,
+        "transposed_products": 386,
+        "certificate": "All basis pairs for every distinct band. Public linear maps not priced. Includes retried windows."
+      },
+      "repeated_reciprocal_each_direction_checked": {
+        "accumulate": 21450,
+        "scale": 2450,
+        "inversion": 35,
+        "frob": 33068,
+        "xor": 22394,
+        "products": 23900
+      },
+      "tape_sha256": "8a8b53b916aead4b8a05b173592d6b6e0e5e318ddfbfe3440285aa5bcf183e06",
+      "raw_sha256": "cc064e49738b9d35c09890d39c6c209919128df330d078a4b87023a62d8da72f",
+      "events": {
+        "band_34_0": 1,
+        "band_32_0": 1,
+        "band_30_0": 1,
+        "band_28_0": 1,
+        "band_26_0": 1,
+        "band_24_0": 1,
+        "band_22_0": 1,
+        "band_20_0": 1,
+        "band_18_0": 2,
+        "band_16_0": 2,
+        "band_14_0": 2,
+        "band_12_0": 2,
+        "band_10_0": 2,
+        "band_8_0": 3,
+        "band_6_0": 3,
+        "band_4_0": 4,
+        "split": 6,
+        "split_n34_r34": 1,
+        "split_n18_r18": 1,
+        "split_n8_r8": 1,
+        "split_n4_r4": 1,
+        "split_n2_r2": 2,
+        "leaf": 1,
+        "single_length_2": 1
+      },
+      "forward": {
+        "total": {
+          "accumulate": 7583,
+          "scale": 928,
+          "inversion": 148,
+          "frob": 1186,
+          "xor": 7702,
+          "products": 8511
+        },
+        "min_products": 8511,
+        "max_products": 8511,
+        "stages": {
+          "encode": {
+            "accumulate": 750,
+            "scale": 0,
+            "inversion": 0,
+            "frob": 0,
+            "xor": 750,
+            "products": 750
+          },
+          "head": {
+            "accumulate": 34,
+            "scale": 68,
+            "inversion": 34,
+            "frob": 0,
+            "xor": 34,
+            "products": 102
+          },
+          "update": {
+            "accumulate": 716,
+            "scale": 0,
+            "inversion": 0,
+            "frob": 0,
+            "xor": 716,
+            "products": 716
+          },
+          "synthesis": {
+            "accumulate": 1432,
+            "scale": 224,
+            "inversion": 56,
+            "frob": 0,
+            "xor": 1432,
+            "products": 1656
+          },
+          "carrier": {
+            "accumulate": 358,
+            "scale": 56,
+            "inversion": 28,
+            "frob": 0,
+            "xor": 358,
+            "products": 414
+          },
+          "join": {
+            "accumulate": 447,
+            "scale": 82,
+            "inversion": 0,
+            "frob": 504,
+            "xor": 487,
+            "products": 529
+          },
+          "boundary": {
+            "accumulate": 163,
+            "scale": 0,
+            "inversion": 0,
+            "frob": 0,
+            "xor": 163,
+            "products": 163
+          },
+          "project": {
+            "accumulate": 1432,
+            "scale": 272,
+            "inversion": 24,
+            "frob": 0,
+            "xor": 1466,
+            "products": 1704
+          },
+          "shear_basis": {
+            "accumulate": 1154,
+            "scale": 148,
+            "inversion": 5,
+            "frob": 0,
+            "xor": 1154,
+            "products": 1302
+          },
+          "shear": {
+            "accumulate": 478,
+            "scale": 0,
+            "inversion": 0,
+            "frob": 682,
+            "xor": 523,
+            "products": 478
+          },
+          "out": {
+            "accumulate": 619,
+            "scale": 76,
+            "inversion": 0,
+            "frob": 0,
+            "xor": 619,
+            "products": 695
+          },
+          "leaf": {
+            "accumulate": 0,
+            "scale": 2,
+            "inversion": 1,
+            "frob": 0,
+            "xor": 0,
+            "products": 2
+          }
+        }
+      },
+      "backward": {
+        "total": {
+          "accumulate": 7583,
+          "scale": 928,
+          "inversion": 110,
+          "frob": 1186,
+          "xor": 7702,
+          "products": 8511
+        },
+        "min_products": 8511,
+        "max_products": 8511,
+        "stages": {
+          "encode": {
+            "accumulate": 750,
+            "scale": 0,
+            "inversion": 0,
+            "frob": 0,
+            "xor": 750,
+            "products": 750
+          },
+          "head": {
+            "accumulate": 34,
+            "scale": 68,
+            "inversion": 0,
+            "frob": 0,
+            "xor": 34,
+            "products": 102
+          },
+          "update": {
+            "accumulate": 716,
+            "scale": 0,
+            "inversion": 0,
+            "frob": 0,
+            "xor": 716,
+            "products": 716
+          },
+          "synthesis": {
+            "accumulate": 1432,
+            "scale": 224,
+            "inversion": 56,
+            "frob": 0,
+            "xor": 1432,
+            "products": 1656
+          },
+          "carrier": {
+            "accumulate": 358,
+            "scale": 56,
+            "inversion": 0,
+            "frob": 0,
+            "xor": 358,
+            "products": 414
+          },
+          "join": {
+            "accumulate": 447,
+            "scale": 82,
+            "inversion": 18,
+            "frob": 504,
+            "xor": 487,
+            "products": 529
+          },
+          "boundary": {
+            "accumulate": 163,
+            "scale": 0,
+            "inversion": 0,
+            "frob": 0,
+            "xor": 163,
+            "products": 163
+          },
+          "project": {
+            "accumulate": 1432,
+            "scale": 272,
+            "inversion": 24,
+            "frob": 0,
+            "xor": 1466,
+            "products": 1704
+          },
+          "shear_basis": {
+            "accumulate": 1154,
+            "scale": 148,
+            "inversion": 5,
+            "frob": 0,
+            "xor": 1154,
+            "products": 1302
+          },
+          "shear": {
+            "accumulate": 478,
+            "scale": 0,
+            "inversion": 0,
+            "frob": 682,
+            "xor": 523,
+            "products": 478
+          },
+          "out": {
+            "accumulate": 619,
+            "scale": 76,
+            "inversion": 6,
+            "frob": 0,
+            "xor": 619,
+            "products": 695
+          },
+          "leaf": {
+            "accumulate": 0,
+            "scale": 2,
+            "inversion": 1,
+            "frob": 0,
+            "xor": 0,
+            "products": 2
+          }
+        }
+      }
+    },
+    "live_layout": "70 input words plus a scale head and a seed for synthesis. One streamed accumulator at the truncated join. Control, inverse and arithmetic scratch below word level are not allocated."
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "full_T": null,
+    "peak_Q": null,
+    "HMR": null,
+    "new_score": null,
+    "missing": [
+      "Coherent branch scheduling and seam rollback, including long jumps and stop",
+      "Physical field kernels, inversions and ancilla allocation",
+      "HMR phases, end-to-end live width, scan and score"
+    ],
+    "conditional_bound": {
+      "model": "Separated generic stages only, one nonlinear word at >=42 T, no nonlinear reuse across the specified cuts.",
+      "regular_index": 99582,
+      "splits_N_n_b_m": [
+        [
+          70,
+          34,
+          36,
+          17
+        ],
+        [
+          36,
+          18,
+          18,
+          9
+        ],
+        [
+          18,
+          8,
+          10,
+          4
+        ],
+        [
+          10,
+          4,
+          6,
+          2
+        ],
+        [
+          6,
+          2,
+          4,
+          1
+        ],
+        [
+          4,
+          2,
+          2,
+          1
+        ]
+      ],
+      "per_direction": {
+        "encode": 62,
+        "update": 358,
+        "synthesis": 716,
+        "join": 62,
+        "project": 272,
+        "out": 76,
+        "shear_basis": 140
+      },
+      "per_direction_floor_words": 1686,
+      "both_floor_T_if_42": 141624,
+      "remaining_all_missing_T_strict": 139803.425,
+      "excludes": "These are not universal circuit lower bounds or savings. No price assigned to omitted stages."
+    },
+    "ledger": "Dynamic CPU paths are not a fixed coherent gate network."
+  }
+}

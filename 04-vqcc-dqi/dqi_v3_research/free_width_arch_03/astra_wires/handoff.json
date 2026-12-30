@@ -1,0 +1,53 @@
+{
+  "HMR": {
+    "checks": 398293392,
+    "each": 1932
+  },
+  "build": false,
+  "compatible_with": [
+    "compact.py packed u,v plus D,Q and tail, fixed public permutation",
+    "exchange.py via the opening.py adapter, independently tested old-to-old",
+    "next 23 to 27 residual prefix only, requires adjacent B and remaining A"
+  ],
+  "forward_T": 9576,
+  "input": "D[1:19],Q[:4],v[1:6],Q[4:18],u[:5],T[:24], c",
+  "missing": {
+    "branch_alignment_and_erasure_T": null,
+    "cofactor_B_T": null,
+    "compact_solver_T": null,
+    "final_Q_to_N_T": null,
+    "other_jump_gates_T": null,
+    "remaining_16_T": null
+  },
+  "net_saving": null,
+  "output": "D[1:19],Q[:4],A[1:20],X[:5],V[:8],T[8:24], c (bypass identical)",
+  "peak_Q": 889,
+  "projected": {
+    "gap": {
+      "290": {
+        "excess_T": 16361.541021394602,
+        "products_per_direction_to_cut": 195
+      },
+      "300": {
+        "excess_T": 5739.945741084346,
+        "products_per_direction_to_cut": 69
+      }
+    },
+    "total_replacement_T": 96600,
+    "whole_B": 305.40403356520727
+  },
+  "return_T": 9576,
+  "scope": "Fixed DQI. Word proofs on six cuts. Exact reversible circuits at m=18,t=5,s=0 only, one supplied bit. Inactive inputs pass unchanged.",
+  "track": "astra_wires",
+  "verified": {
+    "active": 102412,
+    "core_T_each": 4458,
+    "dirty_scratch": 0,
+    "legacy_layout_T_each": 8862,
+    "legacy_layout_peak_Q": 889,
+    "phase_errors": 0,
+    "prep_T_each": 5118,
+    "rows": 103078,
+    "value_errors": 0
+  }
+}

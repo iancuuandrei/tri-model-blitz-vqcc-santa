@@ -1,0 +1,48 @@
+start cone54.npz heavy54 heavy
+initial 17.605880114661232 shares [0.40341584 0.139332   0.09555133 0.06336819 0.04982335 0.04044594
+ 0.03429928 0.03279822 0.03129646 0.02756718 0.02219903 0.01939947
+ 0.01613837 0.01368389 0.01068146] first6 0.7919366478517639
+relations 120 [(0, 56, 12, 185265.702), (1, 45, 9, 253844.1789), (2, 19, 6, 258442.6317)]
+/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_8_127_54_h69/upstream/round_gpu.py:329: UserWarning: Specified kernel cache directory could not be created! This disables kernel caching. Specified directory is /mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_8_127_54_h69/.cache/torch/kernels. This warning will appear only once per process. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1505.)
+  v = trig[:, self.iv].prod(dim=2)
+0 27.9013602 38 LM 1 cg 22.0 time 134.64
+1 27.2231829 38 LM 1 cg 22.0 time 138.24
+2 33.8618156 114 LM 0 cg 0 time 140.81
+3 44.6551708 191 LM 1 cg 22.0 time 144.59
+4 52.9633378 381 LM 0 cg 0 time 147.23
+5 70.327764 762 LM 0 cg 0 time 150.56
+6 82.5575586 1143 LM 0 cg 0 time 153.2
+7 85.8316996 1143 LM 1 cg 22.0 time 160.58
+8 97.1958475 1905 LM 0 cg 0 time 163.05
+9 107.939769 1905 LM 0 cg 0 time 165.81
+10 124.2615976 3048 LM 0 cg 0 time 169.12
+11 129.9914147 3048 LM 1 cg 22.0 time 172.41
+12 146.0882644 3810 LM 0 cg 0 time 174.95
+13 160.0962442 3810 LM 0 cg 0 time 177.66
+14 158.1929902 4572 LM 0 cg 0 time 181.47
+15 150.2695387 4572 LM 1 cg 22.0 time 186.21
+16 175.0395435 4572 LM 0 cg 0 time 188.55
+17 210.5070018 4572 LM 0 cg 0 time 191.28
+18 168.3021604 4572 LM 0 cg 0 time 193.83
+19 167.6780606 4572 LM 1 cg 22.0 time 197.7
+20 211.3444104 4572 LM 0 cg 0 time 202.95
+21 189.6741143 3810 LM 0 cg 0 time 205.15
+22 189.1341409 3810 LM 0 cg 0 time 208.18
+23 179.9009707 3048 LM 1 cg 22.0 time 212.54
+24 192.2952105 3048 LM 0 cg 0 time 214.94
+25 179.9004891 2286 LM 0 cg 0 time 217.71
+26 181.5114448 1905 LM 0 cg 0 time 220.49
+27 178.8502094 1524 LM 1 cg 20.0 time 226.39
+28 4.279520460862014e+17 1143 LM 0 cg 0 time 231.25
+29 6.34058431264702e+22 762 LM 0 cg 0 time 248.04
+30 7.210582483345341e+22 610 LM 0 cg 0 time 266.01
+31 6.870608732041171e+22 457 LM 1 cg 4.0 time 289.1
+32 3.3104586404555365e+20 457 LM 1 cg 2.0 time 298.73
+Traceback (most recent call last):
+  File "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_8_127_54_h69/round_main.py", line 120, in <module>
+    run(**vars(p.parse_args()))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/tri-model-blitz/04-google-quantum-vqcc/sota_strike/chem_astra_8_127_54_h69/round_main.py", line 109, in run
+    assert abs(t/step-np.rint(t/step)).max()<1.e-10
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

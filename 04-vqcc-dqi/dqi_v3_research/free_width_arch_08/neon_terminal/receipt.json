@@ -1,0 +1,460 @@
+{
+  "VERIFIED": {
+    "scope": "Word-level algebraic proofs and checks across all 103,078 real trajectories (102,400 weighted + 14 historical + 664 directed), multi-cohort Residue Theorem and mask-reduction checks across all 36 weights k=0..35, exhaustive small-field ANF degree proofs, and exact single-point gate-level prototypes (57 T and 177 T at 889 Q) verified on all 103,078 real terminal samples with full HMR sign settlement. Global compiled circuit T, global Q, and global HMR remain null.",
+    "experiment_1_support_interpolants": {
+      "total_rows": 103078,
+      "cohorts": {
+        "weighted": {
+          "explicit_involution_return_verified": 8192,
+          "K0_differs_from_Kinv": 99578,
+          "padded_cases": 99582,
+          "X_pow_pad_singular_k_le_33": 90078,
+          "full_deg35_GW_inv_verified": 3535,
+          "coprime_GW_D": 102400,
+          "B_divisible_by_X_in_F": 7,
+          "rows": 102400,
+          "sha256": {
+            "unpadded_K0": "416725ab75127467d49d7f57b54ea38db0b5e3ba45d47138b8322b08dca876f9",
+            "sqrt_V": "756f78edc0a4344b9fc0e3310d8e9ffd7fe04f1d7411fb498c74da721d539ac5",
+            "padded_Vhat": "cecac154eb8995a7ac8f21b5d145e703b3d8e5f7d36128d5ec54938c39910803",
+            "padded_DK_inv": "273c7702e4a32e987656ebdff4a6efa3021d6fb6b5c9bef5bf3e0e1411266df1"
+          }
+        },
+        "historical": {
+          "explicit_involution_return_verified": 14,
+          "K0_differs_from_Kinv": 14,
+          "padded_cases": 14,
+          "X_pow_pad_singular_k_le_33": 13,
+          "full_deg35_GW_inv_verified": 14,
+          "coprime_GW_D": 14,
+          "B_divisible_by_X_in_F": 0,
+          "rows": 14,
+          "sha256": {
+            "unpadded_K0": "be6bcb8ceec0e407d36e020b9755e9ce5578803d61530b7f3631fc2cfe928936",
+            "sqrt_V": "2a5ff549e7b898602b31a5ab61b8aa596921e45f96f59f272e950211aba50ee4",
+            "padded_Vhat": "9f5528ddb8283f3d76c3ad8b6f5e39ed3423d5bd263ba77cb98ca328dc85d68e",
+            "padded_DK_inv": "3186277aea527555d650cab3ebad6f63530dfb2c7c469046108d6f562ea2165f"
+          }
+        },
+        "directed": {
+          "empty_k0": 2,
+          "coprime_GW_D": 664,
+          "explicit_involution_return_verified": 662,
+          "K0_differs_from_Kinv": 597,
+          "padded_cases": 616,
+          "X_pow_pad_singular_k_le_33": 582,
+          "full_deg35_GW_inv_verified": 662,
+          "B_divisible_by_X_in_F": 0,
+          "rows": 664,
+          "sha256": {
+            "unpadded_K0": "db6a518dde55ab0868a4369b104c756c9db6b1a687bd7727666de362a93481c4",
+            "sqrt_V": "99d1394606c803e45254dc8f1f9ef09c257b49873f509900d7c60fae625773f5",
+            "padded_Vhat": "8ad158a4142aaa3e469621d6e86cccf093f4f76e4cecfc47613de4b23fd75f72",
+            "padded_DK_inv": "abb7771ea36ee67ad27c0d50d426a859d4472077f5324c8eadd4ee796137a66a"
+          }
+        }
+      },
+      "frobenius_mask_basis_pairs": 144,
+      "unpadded_scaled_A_259_trace_checks": {
+        "rows": 1190,
+        "relations": 259,
+        "failures": 0
+      },
+      "B_not_coprime_to_F_witness": {
+        "cohort": "weighted",
+        "tape_index": 12192,
+        "degree_k": 28,
+        "B_const_term": 0,
+        "F_const_term": 0,
+        "reason": "X divides both B(X) and F_k(X) for even k, so gcd(B, F_k A) != 1"
+      },
+      "partial_euclid_0_over_0_counterexample": {
+        "tested_full_degree_35_rows": 2818,
+        "failures_on_ApB_mod_A": {
+          "1": 25,
+          "2": 33,
+          "4": 29,
+          "8": 27,
+          "17": 14
+        },
+        "failures_on_W_sqrt_ABp": {
+          "1": 31,
+          "2": 29,
+          "4": 22,
+          "8": 20,
+          "17": 16
+        },
+        "witness_ApB": {
+          "step_r": 1,
+          "local_index": 17,
+          "degree_k": 35,
+          "shared_roots": [
+            788
+          ],
+          "in_SCAN": [
+            true
+          ],
+          "deg_U_r": 1,
+          "deg_R_r": 33
+        },
+        "witness_W": {
+          "step_r": 1,
+          "local_index": 27,
+          "degree_k": 35,
+          "shared_roots": [
+            3263
+          ],
+          "in_SCAN": [
+            true
+          ],
+          "deg_U_r": 1,
+          "deg_R_r": 33
+        }
+      },
+      "all_involution_and_sqrt_V_errors": 0
+    },
+    "experiment_2_extension_cotangent_residue": {
+      "quadratics_M": 2048,
+      "modulus_poly": "2*X^4096 + 2*X + 1",
+      "P_verified_all_4096_points": 4096,
+      "padding_disjointness_checks": 73728,
+      "distinct_weights_covered": 36,
+      "total_tested_rows": 934,
+      "cohorts": {
+        "historical": {
+          "rows": 14,
+          "D_zero_at_Q2": 0,
+          "residue_DN_errors": 0,
+          "naive_1_over_AB_errors": 9,
+          "B_zero_at_Q2_hits": 0,
+          "partial_fraction_reconciled_rows": 14
+        },
+        "directed": {
+          "rows": 664,
+          "D_zero_at_Q2": 0,
+          "residue_DN_errors": 0,
+          "naive_1_over_AB_errors": 325,
+          "B_zero_at_Q2_hits": 1,
+          "partial_fraction_reconciled_rows": 663
+        },
+        "weighted": {
+          "rows": 256,
+          "D_zero_at_Q2": 0,
+          "residue_DN_errors": 0,
+          "naive_1_over_AB_errors": 120,
+          "B_zero_at_Q2_hits": 0,
+          "partial_fraction_reconciled_rows": 256
+        }
+      },
+      "spurious_B_pole_witness": {
+        "cohort": "historical",
+        "local_index": 0,
+        "degree_k": 31,
+        "phi_true": 1,
+        "phi_naive_1_over_AB": 0,
+        "phi_spurious_Q_over_B": 1
+      },
+      "B_pole_hit_witness": {
+        "cohort": "directed",
+        "local_index": 48,
+        "degree_k": 10,
+        "quadratic_d": 2577
+      },
+      "pole_count_lower_bound_M": 2048,
+      "anf_degree_Tr24_quotient": 24,
+      "anf_min_T_per_quadratic": 22,
+      "anf_min_T_total_2048": 45056,
+      "verified_dual_trace_910Q_per_quad_T": 158,
+      "verified_dual_trace_910Q_total_T": 323584,
+      "verified_dual_trace_889Q_per_quad_T": 225,
+      "verified_dual_trace_889Q_total_T": 460800,
+      "obstructions_889Q_repay_floor_total_T": 428032
+    },
+    "experiment_3_gate_prototypes_and_anf_bounds": {
+      "anf_degree_proofs": {
+        "GF_4_FW": {
+          "bits": 4,
+          "exact_deg_c0": 3,
+          "exact_deg_c1": 4,
+          "min_deg_with_arbitrary_dont_cares": 3,
+          "deg_2bm1_monomials_at_a_all": 1
+        },
+        "GF_4_FAB": {
+          "bits": 6,
+          "exact_deg": 4,
+          "min_deg_with_arbitrary_dont_cares": 4,
+          "deg_3bm2_monomials_at_a_all": 3
+        },
+        "GF_8_FW": {
+          "bits": 6,
+          "exact_deg_c0": 5,
+          "exact_deg_c1": 6,
+          "min_deg_with_arbitrary_dont_cares": 5,
+          "deg_2bm1_monomials_at_a_all": 1
+        },
+        "GF_8_FAB": {
+          "bits": 9,
+          "exact_deg": 7,
+          "min_deg_with_arbitrary_dont_cares": 7,
+          "deg_3bm2_monomials_at_a_all": 3
+        },
+        "GF_16_FW": {
+          "bits": 8,
+          "exact_deg_c0": 7,
+          "exact_deg_c1": 8,
+          "min_deg_with_arbitrary_dont_cares": 7,
+          "deg_2bm1_monomials_at_a_all": 1
+        },
+        "GF_4096_exact": {
+          "Tr_inv_w_deg": 11,
+          "Tr_inv_w_top12_coeff": 0,
+          "Tr_inv_w_deg11_monomials": 1,
+          "FW_min_deg_any_dont_cares": 23,
+          "FW_min_T_per_point": 21,
+          "FAB_min_deg_any_dont_cares": 34,
+          "FAB_min_T_per_point": 32
+        }
+      },
+      "phase17_exhaustive_4096_pairs_errors": 0,
+      "real_x0_point": 2084,
+      "real_x0_root_hits_in_103078": 790,
+      "real_x0_zero_w_nonroots": 27,
+      "real_x0_zero_ap_or_b_nonroots": 42,
+      "cell_AW_57_all_103078": {
+        "shots": 103078,
+        "t_count": 57,
+        "ccx": 49,
+        "ccz": 8,
+        "hmr_ops": 40,
+        "hmr_checked_lanes": 4123120,
+        "peak_Q": 889,
+        "hmr_error_detected": false
+      },
+      "cell_AW_49_all_103078": {
+        "shots": 103078,
+        "t_count": 49,
+        "ccx": 41,
+        "ccz": 8,
+        "hmr_ops": 32,
+        "hmr_checked_lanes": 3298496,
+        "peak_Q": 897,
+        "hmr_error_detected": false
+      },
+      "cell_AB_177_all_103078": {
+        "shots": 103078,
+        "t_count": 177,
+        "ccx": 169,
+        "ccz": 8,
+        "hmr_ops": 76,
+        "hmr_checked_lanes": 7833928,
+        "peak_Q": 889,
+        "hmr_error_detected": false
+      },
+      "cell_AW_57_edge_8192": {
+        "shots": 8192,
+        "t_count": 57,
+        "ccx": 49,
+        "ccz": 8,
+        "hmr_ops": 40,
+        "hmr_checked_lanes": 327680,
+        "peak_Q": 889,
+        "hmr_error_detected": false
+      },
+      "cell_AB_177_edge_8192": {
+        "shots": 8192,
+        "t_count": 177,
+        "ccx": 169,
+        "ccz": 8,
+        "hmr_ops": 76,
+        "hmr_checked_lanes": 622592,
+        "peak_Q": 889,
+        "hmr_error_detected": false
+      },
+      "negative_hmr_controls_caught": {
+        "cell_AW_57": true,
+        "cell_AB_177": true
+      },
+      "gate_prototype_scope": "Single-point Chien cell verified on all 103,078 real terminal samples at x0=SCAN[0], edge cases, and negative controls. Not a full 4,026-point compiled circuit."
+    },
+    "experiment_4_transposed_mask_reduction": {
+      "distinct_weights_covered": 36,
+      "total_tested_rows": 934,
+      "cohorts": {
+        "historical": {
+          "rows": 14,
+          "P_mod_D_errors": 0,
+          "P_mod_A_errors": 0,
+          "phi_ones": 7
+        },
+        "directed": {
+          "rows": 664,
+          "P_mod_D_errors": 0,
+          "P_mod_A_errors": 0,
+          "phi_ones": 330
+        },
+        "weighted": {
+          "rows": 256,
+          "P_mod_D_errors": 0,
+          "P_mod_A_errors": 0,
+          "phi_ones": 134
+        }
+      },
+      "horner_field_mults_each": 142100,
+      "horner_both_T_at_42": 11936400,
+      "paterson_stockmeyer_blocks": 11,
+      "paterson_stockmeyer_min_ancilla_Q": 4620,
+      "paterson_stockmeyer_optimistic_both_T": 258720
+    },
+    "experiment_5_kloosterman_rigidity": {
+      "kloosterman_bias": 515,
+      "any_scale_and_linear_bijection_min_both_T": 654,
+      "fixed_or_same_scale_min_both_T": 710,
+      "frobenius_spectrum_checks": [
+        {
+          "frobenius_power": 0,
+          "adjoint_a": 5,
+          "sample_max_abs_sum": 121
+        },
+        {
+          "frobenius_power": 1,
+          "adjoint_a": 3,
+          "sample_max_abs_sum": 103
+        },
+        {
+          "frobenius_power": 2,
+          "adjoint_a": 76,
+          "sample_max_abs_sum": 65
+        },
+        {
+          "frobenius_power": 3,
+          "adjoint_a": 144,
+          "sample_max_abs_sum": 115
+        },
+        {
+          "frobenius_power": 4,
+          "adjoint_a": 620,
+          "sample_max_abs_sum": 117
+        },
+        {
+          "frobenius_power": 5,
+          "adjoint_a": 1396,
+          "sample_max_abs_sum": 115
+        },
+        {
+          "frobenius_power": 6,
+          "adjoint_a": 266,
+          "sample_max_abs_sum": 89
+        },
+        {
+          "frobenius_power": 7,
+          "adjoint_a": 199,
+          "sample_max_abs_sum": 115
+        },
+        {
+          "frobenius_power": 8,
+          "adjoint_a": 558,
+          "sample_max_abs_sum": 115
+        },
+        {
+          "frobenius_power": 9,
+          "adjoint_a": 1329,
+          "sample_max_abs_sum": 115
+        },
+        {
+          "frobenius_power": 10,
+          "adjoint_a": 257,
+          "sample_max_abs_sum": 101
+        },
+        {
+          "frobenius_power": 11,
+          "adjoint_a": 17,
+          "sample_max_abs_sum": 89
+        }
+      ]
+    },
+    "global_gates": null,
+    "global_HMR": null,
+    "global_Q": null
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "complete_Q": null,
+    "complete_T": null,
+    "HMR": null,
+    "new_score": null,
+    "certified_76_B": 306.231705417759,
+    "certified_76_Q": 889,
+    "certified_76_charged_T": 325266.92369466147,
+    "legacy_S3_charged_T": 88926.76374348957,
+    "legacy_Chien_charged_T": 43965.04040690104,
+    "legacy_S3_plus_Chien_T": 132891.8041503906,
+    "regular_front_subtotal_T": 148858,
+    "separate_52_chart_rank_min_T": 13104,
+    "mean_active_SCAN_points_bounds": [
+      4019.804040690104,
+      4020.3673097182764
+    ],
+    "allowance_285B_terminal_S3_only_T": 109892.4250819399,
+    "allowance_285B_terminal_S3_after_chart_min_T": 96788.4250819399,
+    "allowance_285B_combined_terminal_S3_Chien_T": 153857.46548884094,
+    "allowance_285B_combined_after_chart_min_T": 140753.46548884094,
+    "allowance_290B_combined_after_chart_min_T": 146064.263128996,
+    "allowance_300B_combined_after_chart_min_T": 156685.85840930627,
+    "candidates": {
+      "A_unpadded_K0_or_sqrt_V_euclid_plus_old_Chien": {
+        "interface": "(A, B) -> (A, K0) or (A, V) -> standard Chien",
+        "replaces": "terminal + S3 (keeps Chien)",
+        "terminal_low_only_T": 99960.0,
+        "terminal_cell_tariff_T": 132216.0,
+        "chien_T": 43965.04040690104,
+        "combined_low_only_T": 143925.04040690104,
+        "combined_cell_tariff_T": 176181.04040690104,
+        "peak_Q_note": "889 Q unbuilt (deg-35 coherent variable-k inversion not yet constructed)",
+        "vs_285B_after_chart_T": 3171.574918060098
+      },
+      "B_extension_cotangent_residue_2048_quads_DN": {
+        "interface": "(D, N) -> 2,048 irreducible quadratics in GF(4096^2)",
+        "replaces": "S3 + Chien (still needs N, fails on (A,B) due to B-poles!)",
+        "anf_degree_floor_T": 45056,
+        "dual_trace_910Q_T": 323584,
+        "dual_trace_889Q_T": 460800,
+        "repay_floor_889Q_T": 428032,
+        "breakeven_per_quad_vs_legacy_S3_Chien_T": 64.88857624530792,
+        "vs_legacy_S3_Chien_889Q_T": 327908.1958496094,
+        "vs_285B_after_chart_889Q_T": 320046.53451115906
+      },
+      "C_direct_cotangent_Chien_on_AB_no_terminal": {
+        "interface": "(A, B) -> direct pointwise [A(x)=0]*Tr(mu/(A'(x)B(x)))",
+        "replaces": "terminal + S3 + Chien (0 T terminal!)",
+        "anf_degree_floor_T": 128633.72930208333,
+        "gate_cell_889Q_per_pt_T": 177,
+        "gate_cell_889Q_total_T": 711505.3152021484,
+        "gate_cell_909Q_est_per_pt_T": 91,
+        "gate_cell_909Q_est_total_T": 365802.1677027995,
+        "vs_285B_after_chart_889Q_T": 570751.8497133075
+      },
+      "D_half_converted_AW_cotangent_Chien": {
+        "interface": "(A, B) -> (A, W) with W^2=(AB)' -> [A(x)=0]*Tr(sqrt(mu)/W(x))",
+        "replaces": "terminal + S3 + Chien (BUT erasing B needs S3, keeping B needs 1,309 Q!)",
+        "anf_degree_floor_T": 84415.8848544922,
+        "gate_cell_889Q_per_pt_T": 57,
+        "gate_cell_889Q_Chien_only_T": 229128.83031933595,
+        "gate_cell_897Q_per_pt_T": 49,
+        "gate_cell_897Q_Chien_only_T": 196970.3979938151,
+        "keep_B_width_Q": 1309,
+        "keep_B_Q2_penalty_ratio": 2.1680823361646726,
+        "erase_B_extra_S3_T": 88926.76374348957,
+        "vs_285B_after_chart_Chien_only_889Q_T": 88375.364830495
+      },
+      "E_transposed_mask_reduction_P_mod_D": {
+        "interface": "(D, S[0:35]) -> Tr(<P mod D, S>)",
+        "replaces": "S3 + Chien (unavailable at (A,B) without S[0:35])",
+        "horner_both_T": 11936400,
+        "paterson_stockmeyer_min_Q": 5485,
+        "paterson_stockmeyer_optimistic_both_T": 258720
+      }
+    },
+    "scope": "Conditional arithmetic at Q=889 anchored to evidence.json and BRIEF.md. Single-point gate prototypes do not constitute a compiled global circuit. Only real replacements credited once; no new score claim."
+  }
+}

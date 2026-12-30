@@ -1,0 +1,89 @@
+{
+  "discovery_id": "D-CHEM-0037",
+  "title": "Last-bank equations for two and three legal rows in FeMoCo angle loaders",
+  "source_run": "chem_astra_gpu101_r10_r9_shape_cliff_sub250m",
+  "status_tag": "VERIFIED",
+  "parent_experiment_passed": true,
+  "hypothesis": "Reducing the private group count lowers the number of high address values needed per loader. Longer signed optimization and a matched tree comparison may preserve enough accuracy for disjoint followers.",
+  "mechanism": "Use the lowest unshifted 64-wave probe, then lock 984 early and 160 closing waves. Refit physical words and weights. Model all legal low addresses in the last bank. Add linear constraints for each extra low in the terminal extension and retain a complete high basis when required.",
+  "component": "shape",
+  "requires": [
+    "Official raw FeMoCo76o113e FCIDUMP and fixed shifts",
+    "Pinned cold states from Astra 90 and 98",
+    "Seven-bit angle words",
+    "M16 gauge",
+    "Single RTX 5050 for training"
+  ],
+  "provides": [
+    "Matched tree probes",
+    "Symbolic compiler for short final banks",
+    "Raw vector readback",
+    "Per-packet two-decoder verification for passing tables"
+  ],
+  "incompatible_with": [
+    "Treating all short banks as singletons",
+    "Changing the angle words without a new symbolic proof"
+  ],
+  "relaxes_assumptions": [
+    "Fixed address count",
+    "Single native tree per group count"
+  ],
+  "resource_delta": {
+    "target_260380000_met": false,
+    "projected_gain_vs_260380000": -3748447.0762010217,
+    "score_status": "PROJECTED",
+    "best_ccx_per_pass": 3628,
+    "certified": false
+  },
+  "assumptions": [
+    "The step labels include the supplied upstream phase counts",
+    "Single cold trajectory for each original shape",
+    "Resource projections use the original preparation model"
+  ],
+  "evidence": {
+    "report": "RESULTS.md",
+    "ledger": "RESULTS.json",
+    "audit": "audit101.json",
+    "probe_minimum_mHa": 20.758908260886656,
+    "best_table": "771aa3777d9bb4d221411ac3474e0848ceea67e6621fd3e1be564823842b2ad1",
+    "artifacts": {
+      "audit101.json": "38e9fdf9ad54fd82f1637091c1220702b830aadfbf5d0c1d25825868b0058985",
+      "raw_vectors101.json": "004a10b77efc9ef2df39fa8acb213b7fbdd7e3ff02880a2905649ddd2e77ec61",
+      "raw_endpoints101.json": "6cc582ad08ff0cf53df86c7e04df7ee76e10ab7f4cd12364e4c547bbabdca3d0",
+      "regression9/regression.json": "5b0c754ab71c061f27372fedaa1a98fb1bed22e0a75ad092561bacf9f0c57562",
+      "best_submission.npz": "771aa3777d9bb4d221411ac3474e0848ceea67e6621fd3e1be564823842b2ad1",
+      "proof_best.json": "39f45893816505f65a3695692665dcce9339e89fe7d3e354feb968a6cd181abe",
+      "independent_best.json": "39adb939bad07103bd6bcaf613da83dc5fb33a92a145fab6fc303d51001fd3c3",
+      "gpu_final.csv": "a43d9c7a1932eb2922b34e6c1dbd316a829cbfee26c506740dfafd3b80a5f327"
+    }
+  },
+  "counterexamples": [
+    "The fresh 137k R10 tree gave 21.561018310 mHa versus 21.120246593 mHa for the archived aligned tree.",
+    "R10_B2 missed at least one error threshold.",
+    "R10_H4 missed at least one error threshold.",
+    "R10_L3 missed at least one error threshold.",
+    "R10_N1 missed at least one error threshold.",
+    "R10_B2fit missed at least one error threshold.",
+    "R10_B2relax missed at least one error threshold.",
+    "R10_H4fit missed at least one error threshold.",
+    "R10_H4relax missed at least one error threshold.",
+    "R10_N1fit missed at least one error threshold.",
+    "R10_N1relax missed at least one error threshold."
+  ],
+  "implementation_patch": [
+    "tree101.py",
+    "depth101.py",
+    "lock101.py",
+    "project96.py",
+    "leader101.py",
+    "terminal101.py",
+    "council96.py",
+    "batch101.py",
+    "replay101.py"
+  ],
+  "reproduction_command": "pwsh -NoProfile -File .\\verify101.ps1",
+  "unresolved_questions": [
+    "Do the projected scores survive independent full circuit certification?",
+    "How stable is the tree ranking across seeds?"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "VERIFIED": {
+    "cohorts": {
+      "historical": {
+        "counts": {
+          "rows": 14,
+          "supported": 14,
+          "additional": 0,
+          "excluded": 0,
+          "paired_doubles": 0,
+          "terminal_doubles": 0
+        },
+        "hashes": {
+          "tape": "e8115d15e8b4fd4ecdb6948d762f168e42c0ff889af0be89b189ca1c2ca0b40b",
+          "D_K": "d75d22564ebad39d12af5d47ea4c17daf22ec2aa2f638fa9abfb2c1dc100ac6f",
+          "P_D": "0a86fbe5d017c906e06b9706cedee04a8b2f2fc6e45eb27d20c95b1b0bd4d423",
+          "S": "be38b5ffa6c01dd6664e2a7e16a5017c5b995c64727f7a271284ed01ad42e518"
+        }
+      },
+      "directed": {
+        "counts": {
+          "rows": 664,
+          "supported": 55,
+          "additional": 22,
+          "excluded": 609,
+          "paired_doubles": 31,
+          "terminal_doubles": 0
+        },
+        "hashes": {
+          "tape": "41e53145ca859098d085a62e94ebac9353745ca990ff9ad3148d3a5dc62a4aa4",
+          "D_K": "3040f6e4e0d75d322743946b0eed953f99b680275c56ec3e768beb49ec33503e",
+          "P_D": "1a2b523ff1254463ad1df40d1e90e425e70b1ab76f96367c3134117771aa5a79",
+          "S": "4bb052089281d48bd9a8113c5e0d58267f4c3c9ebe32751fb0b051add5b5dddb"
+        }
+      },
+      "weighted": {
+        "counts": {
+          "rows": 102400,
+          "supported": 102400,
+          "additional": 0,
+          "excluded": 0,
+          "paired_doubles": 731,
+          "terminal_doubles": 356
+        },
+        "hashes": {
+          "tape": "7a492e037952e655a183bc81b0cc261dedadf8b0c3eff23d8f5ce7636b617d55",
+          "D_K": "1ced6aff66fdde9136607347c6b76b69434c6d40002fb045a2a011beda647ad5",
+          "P_D": "0a9030120616cd1afcaed6b5283632d6853b02fd2d556ac87e5e9fdaff643659",
+          "S": "98f2f9be82100bf156490fb2367851cfd6c512fe8dbe907c7a1d8e88ece2eea7"
+        }
+      }
+    },
+    "physical": {
+      "rows": 102400,
+      "peak_Q": 879,
+      "forward_T": 99461,
+      "return_T": 115198,
+      "total_T": 259704,
+      "parts": {
+        "synthesis": 38847,
+        "inlet": 858,
+        "common": 51590,
+        "outlet": 8166,
+        "scan": 45045,
+        "undo_outlet": 8166,
+        "undo_common": 52886,
+        "undo_inlet": 858,
+        "undo_synthesis": 53288
+      },
+      "HMR_forward": 10331,
+      "HMR_return": 15372,
+      "pending_at_entry": 3057,
+      "sign_lane_pairs": 7244595200,
+      "forward_ops": {
+        "X": 9552,
+        "CCX": 99461,
+        "HMR": 10331,
+        "CZ_IF": 85910,
+        "CX": 10092535,
+        "SWAP": 5741,
+        "Z_IF": 2448
+      },
+      "scan_ops": {
+        "X": 98280,
+        "CCX": 45045,
+        "HMR": 45045,
+        "CZ_IF": 45045,
+        "CX": 41301002,
+        "CZ": 49140
+      },
+      "return_ops": {
+        "X": 11895,
+        "CCX": 115198,
+        "HMR": 15372,
+        "CZ_IF": 200850,
+        "CX": 11865065,
+        "SWAP": 5693,
+        "Z_IF": 11414
+      },
+      "input_sha": "7a492e037952e655a183bc81b0cc261dedadf8b0c3eff23d8f5ce7636b617d55",
+      "output_sha": "1ced6aff66fdde9136607347c6b76b69434c6d40002fb045a2a011beda647ad5",
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0,
+      "nonzero_points": 4095,
+      "mask_family": "independent public bit masks, one per point, bit and lane",
+      "mask_seed": 247472405,
+      "mask_sha": "a32d657f76f487912195020986fdbc5f863e378ba44307b16d23cb8114513083",
+      "support_sha": "2becac43fab58499198caf2362c867b70495ff68bb2683903590cb18a987d7fb",
+      "root_incidents": 3178965,
+      "phase_negative": 51390,
+      "phase_sha": "2f158af2fb9bd0855d13c76604c4e81b9d4833d8cef2e3eceec04862ee0f2889",
+      "scan_T": 45045,
+      "scan_masks": 45045,
+      "selector_lane_pairs": 419328000,
+      "payload_basis_lane_pairs": 5031936000,
+      "failed_selectors": 0,
+      "failed_payload_coefficients": 0
+    },
+    "scope": "Same quadratic K, narrow synthesis, all 102400 weighted inputs. Additional 69 cases in the monomial scan."
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "missing": [
+      "physical paired tape preparation",
+      "nonzero multiple of Q",
+      "longer synthesis gaps",
+      "official masks and global qualification"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+11_127_37_B14m20_I 0.65 208449536 SNAP schur_dp_fixed_I 469.427386556602 88.70997482907315
+11_127_37_B14m20_I 2.59 208449536 H1 {'warm': 469.4273865566004, 'solve_one_unlocked': 24.404342886751163, 'locked': 49.891306147864555, 'polish': 44.4776863696525, 'absorbed': 43.18763660470959}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\strike.py", line 187, in <module>
+    trial(name,title,sh);gc.collect()
+    ~~~~~^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\strike.py", line 161, in trial
+    log('FIT',fit1)
+    ~~~^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\strike.py", line 129, in log
+    def log(*a):print(key,round(time.monotonic()-start,2),g.peak_rss_bytes(),*a,flush=True)
+                                                          ~~~~~~~~~~~~~~~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\guard143.py", line 83, in peak_rss_bytes
+    assert val <= 240_000_000, f"Peak RSS {val} exceeded 240 MB hard limit!"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: Peak RSS 248000512 exceeded 240 MB hard limit!
+Exception ignored in atexit callback <function peak at 0x00000282411074C0>:
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\common150.py", line 15, in peak
+    print(json.dumps(dict(pid=os.getpid(),argv=sys.argv,cap_requested=g._CAP_BYTES,peak_rss_bytes=g.peak_rss_bytes())),file=f)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\guard143.py", line 83, in peak_rss_bytes
+    assert val <= 240_000_000, f"Peak RSS {val} exceeded 240 MB hard limit!"
+AssertionError: Peak RSS 248000512 exceeded 240 MB hard limit!

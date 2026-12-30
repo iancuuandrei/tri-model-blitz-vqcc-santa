@@ -1,0 +1,38 @@
+{
+  "license": "Apache-2.0",
+  "scope": "Changed representation investigation for R23 DQI short reciprocal: obstructions on (Q,R)/staggered/split/paired-node prefixes and verified 71-word (F,G,U mod q^(35-i)) k=1 & k=2 alternative.",
+  "decision": "obstruction_on_QR_prefix_solved_by_71_word_FU_tail_absorption",
+  "build": false,
+  "net_saving": null,
+  "new_score": null,
+  "check_sha256": "8237effe49d210cdfdcd03cb2052f95d198f7cfef9a1a03fe746e8be764ee993",
+  "receipt_sha256": "99400c168d49ead25de6304492e1006d1d3f1fdc293835f165b7554d82cf7a7a",
+  "key_obstructions": [
+    "(Q,R), (F,Q), (F,R), (F,U), (F,Q,R) are 4096-to-1 non-injective at i=3 even on simple-pivot prefixes (lam, c, 0); (G,R) and (G,V) are 4096-to-1 non-injective at i=4; (G,Q) is 4095-to-1 at i=1.",
+    "Even on the generic full-degree locus, pure (Q,R) and staggered (F_i,Q_i)<->(G_{i+1},R_{i+1}) still require a full degree-i modular inverse per step.",
+    "Split q-adic W_3 mod q collides 2-to-1 on generic constant digits and loses 1 q-digit per step.",
+    "Paired fixed nodes {x, x+1} (2048 pairs with q(x)=q(x+1)!=0) need >=3 words/node for W_i in SL_2(F) (>=71+i words with untouched tail; 4 words/node linearly caps prefix-only at i<=17); 2-word/node splits leave 2i-|B| < 2i+1 linear equations."
+  ],
+  "concrete_alternative": {
+    "state": "(F_i, G_i, U_i mod q^(35-i)) where U_i = Q_i + F_i * H_tail (71 F-words = 852 data qubits at every step boundary)",
+    "k1_identity": "q^(e+1) * F_i * U_{i+2e+1} = 1 + F_{i+2e+1} * (U_i / q^e) mod q^(35-i-e)",
+    "k2_identity": "q^2 * F_i * U_{i+2} = d_1 + F_{i+2} * U_i mod q^(35-i)",
+    "word_verified_rows": 103732,
+    "gate_k1_rows": 103016,
+    "gate_k1_peak_Q": 900,
+    "gate_k1_forward_T": 491088,
+    "gate_k1_return_T": 500880,
+    "gate_k1_total_T": 991968,
+    "gate_k1_HMR_total": 98514,
+    "gate_k1_sign_lane_pairs": 10148518224,
+    "gate_k2_midpoint_rows": 102784,
+    "gate_k2_midpoint_peak_Q": 936,
+    "gate_k2_midpoint_saving_T": 21090,
+    "r16_output_sha256_match": true
+  },
+  "limits": [
+    "coherent quantum branching for the 134 exceptional directed odd-jump rows (h > 1)",
+    "coherent odd-stop branching to deploy two-pivot k=2 across arbitrary degree m < 35",
+    "wiring (F_35, G_35) output to R19 phase/scan and global circuit qualification"
+  ]
+}

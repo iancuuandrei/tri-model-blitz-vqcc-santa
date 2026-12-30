@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Leveraging verifiable structure in quantum circuits to find more efficient compilations with agentic AI",
+    "authors": "Tanuj Khattar, Nicholas C. Rubin, Craig Gidney, Michael Broughton, Guang Hao Low, Ryan Babbush",
+    "year": 2026,
+    "url": "https://arxiv.org/html/2610.23832",
+    "locator": "Section II.1 (Eq. 1, kickmix gate set and HMR phase fixup); Section III.2 (Eqs. 32-43, Benchmark II DQI Reed-Solomon MBUC contract, weight matrix A, and Q^2*T scoring)",
+    "depth": "full_text",
+    "insight": "Defines the exact Benchmark II contract over GF(2^12) (mod 0x1053, m=4095, n=70, l=35) and the kickmix cost model: only 3-qubit CCX/CCZ/CSWAP incur charged T, while classically controlled Z, CX, CZ and HMR+CZ fixups of bilinear products cost 0 charged T; the score R(eps+)*Q^2*T penalizes qubits quadratically.",
+    "transferable_step": "Exploit 0-T classically controlled CZ gates to evaluate any classical-weighted bilinear form Tr(A(S)^T W(M) B(S)) directly into phase, and use 0-T HMR+CZ uncomputation for every out-of-place bilinear product and Itoh-Tsujii chain step."
+  },
+  {
+    "title": "Verifiable Quantum Advantage via Optimized DQI Circuits",
+    "authors": "Tanuj Khattar, Noah Shutty, Craig Gidney et al.",
+    "year": 2025,
+    "url": "https://arxiv.org/html/2510.10967",
+    "locator": "Section III.2 (explicit synchronized reversible EEA vs. implicit Dialog representation); Section III.4 (Eqs. 12-15, key equation, Chien search, and Forney's formula)",
+    "depth": "full_text",
+    "insight": "Establishes the sequential MBUC formulation that reduces DQI decoding to computing (-1)^{c . bin(e(s))} on computational basis syndrome inputs, and contrasts explicit vs. implicit Bezout access in space-constrained reversible EEA decoders.",
+    "transferable_step": "Separate key-equation state (Lambda, Omega) from root recovery (Chien + Forney), testing whether the target phase can be extracted directly from (Lambda, Omega) as a single rational-series linear functional."
+  },
+  {
+    "title": "A Simple and Fast Algorithm for Computing the N-th Term of a Linearly Recurrent Sequence",
+    "authors": "Alin Bostan, Ryuhei Mori",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2008.08822",
+    "locator": "Section 2.1 (Proof of Theorem 1, LSB-first even/odd reduction P(x)Q(-x)/V(x^2)); Section 3.1 (MSB-first variant); Section 3.3 (Algorithm 4 NewFiduccia Hankel inner product)",
+    "depth": "full_text",
+    "insight": "Computes [x^N] P(x)/Q(x) in O(M(d) log N) via Graeffe halving Q(x)Q(-x)=V(x^2) and relates it to Fiduccia's dual inner product <x^N mod Gamma, v_0>. Over characteristic 2, Q(-x)=Q(x) so V(x^2)=Q(x)^2=Q^(2)(x^2), making every denominator update a zero-Toffoli Frobenius squaring.",
+    "transferable_step": "Rewrite the entire weighted syndrome sum sum_{d=0}^{4094} mu_hat_d S_d as a single rational coefficient [z^4094] (M_tilde^rev(z) * Omega(z) / Lambda(z)), and exploit V(z^2) = Lambda^(2)(z^2) in characteristic 2 to make denominator evolution 0-T."
+  },
+  {
+    "title": "Fast Computation of the Nth Term of an Algebraic Series over a Finite Prime Field",
+    "authors": "Alin Bostan, Gilles Christol, Philippe Dumas",
+    "year": 2016,
+    "url": "https://arxiv.org/abs/1602.00545",
+    "locator": "Section 2.3 (Definition of radix-p section/Cartier operators S_r, product identity S_r[f(x)h(x^p)] = S_r[f(x)]*h(x), Lemma for h_N as operator product); Section 3.1 (Furstenberg diagonal representation)",
+    "depth": "full_text",
+    "insight": "Formalizes Cartier/section operators S_r in positive characteristic and proves the pull-out law S_r[f(x) h(x^p)] = S_r[f(x)] h(x), enabling exact radix-p decimation of rational and algebraic power series.",
+    "transferable_step": "Apply the characteristic-2 2^K-section pull-out identity to split Omega(z)/Lambda(z) mod z^4095 into U^(K)(z) = Omega(z)*Lambda(z)^{2^K-1} paired with the Frobenius-twisted reciprocal I_K^(2^K)(z^{2^K}) where I_K(y) = Lambda(y)^{-1} mod y^{2^{12-K}}."
+  },
+  {
+    "title": "Power Series Composition and Change of Basis",
+    "authors": "Alin Bostan, Bruno Salvy, Eric Schost",
+    "year": 2008,
+    "url": "https://arxiv.org/abs/0804.2337",
+    "locator": "Section 1 (Eval_{m,n}); Section 3.1 (Theorem 3, three-factor matrix decomposition Eval_n(.,F*,t) = Eval_n(.,g) o Diag o Eval^t_n(.,h)); Section 3.3 (Theorem 4 & Figure 2, explicit transposed evaluation Eval^t)",
+    "depth": "full_text",
+    "insight": "Demonstrates constructive Tellegen transposition of linear polynomial pipelines (preserving non-linear precomputations while reversing linear maps into transposed multiplications and middle products), yielding explicit transposed evaluation/power projection circuits.",
+    "transferable_step": "Transpose multipoint evaluation on M = half + L - 1 fixed points of GF(2^12) to implement each characteristic-2 Newton doubling middle product with exact bilinear rank M (zero-T Vandermonde linear layers + M quantum field products)."
+  },
+  {
+    "title": "Power Series Composition in Near-Linear Time",
+    "authors": "Yasunori Kinoshita, Baitian Li",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2404.05177",
+    "locator": "Section 4.1 (Algorithm 1 PowProj: bivariate Graeffe/Bostan-Mori halving on w^R(x)/(1-yg(x))); Section 4.2 (Algorithm 2 Comp: direct transposed derivation with window extraction F_{l,r})",
+    "depth": "full_text",
+    "insight": "Unifies Bostan-Mori rational halving with power projection via bivariate rational series [x^{n-1}] P(x,y)/Q(x,y) and proves how reversing the Graeffe recursion computes transposed composition in softly linear arithmetic time.",
+    "transferable_step": "Analyze both directions of the characteristic-2 Graeffe/Newton chain: forward Newton doubling (length 1 -> N_K) vs. transposed Bostan-Mori decimation (length N_K -> 1), showing they share the exact same space-time barrier N_K when avoiding O(l)-width unbatched sliding windows."
+  },
+  {
+    "title": "Faster Modular Composition",
+    "authors": "Vincent Neiger, Bruno Salvy, Eric Schost, Gilles Villard",
+    "year": 2023,
+    "url": "https://arxiv.org/html/2110.08354",
+    "locator": "Section 1.3.3 (modular composition with precomputation); Section 3.1.2 (Brent-Kung power projection); Section 3.4.2 (Complexity equivalence L_{1,n}^{(a,f)} v_b = (M_b K_{1,n}^{(a,f)})^T 1 and Hankel duality)",
+    "depth": "full_text",
+    "insight": "Establishes the exact duality between modular composition, power projection, and Hankel linear systems when f(0) != 0, and develops baby-step/giant-step and relation-matrix algorithms for modular operations.",
+    "transferable_step": "Use the Hankel duality <M_hat mod sigma, S_{<k}> = <M_hat, rem_sigma^T(S_{<k})> to eliminate both Forney inversion and explicit error-evaluator conversion in baby-step/giant-step pairing, and quantify why giant steps V_b = X^{bB} mod sigma still fail the Q^2*T budget."
+  },
+  {
+    "title": "Faster modular composition using two relation matrices",
+    "authors": "Vincent Neiger, Bruno Salvy, Eric Schost, Gilles Villard",
+    "year": 2026,
+    "url": "https://arxiv.org/html/2601.17422",
+    "locator": "Section 3.1 (Proposition 3.1, inverse Kronecker bivariate modular composition modulo relation bases); Section 4.2 (High part of a Euclidean remainder and truncated powers)",
+    "depth": "full_text",
+    "insight": "Uses inverse Kronecker splitting and high-part Euclidean remainder extraction to cut univariate modular composition down to O~(n^{(omega+3)/4}) arithmetic operations.",
+    "transferable_step": "Apply the high-part remainder / inverse-Kronecker perspective to M_hat(X) mod sigma(X): extracting R(X) needs only the top k coefficients of Q^rev = M_hat^rev * Lambda^{-1} mod z^{4095-k}, proving why direct Barrett remainder reduction collapses to computing Lambda^{-1} mod z^{4060} (K=0)."
+  },
+  {
+    "title": "Fast Multivariate Multipoint Evaluation Over All Finite Fields",
+    "authors": "Vishwas Bhargava, Sumanta Ghosh, Zeyu Guo, Mrinal Kumar, Chris Umans",
+    "year": 2022,
+    "url": "https://arxiv.org/html/2205.00342",
+    "locator": "Section 2.1 & 2.4 (Bombieri-Vinogradov and elementary finite-field ring reductions); Section 6 (Proof of Theorem 1.1, homogeneous-component multivariate multipoint evaluation)",
+    "depth": "full_text",
+    "insight": "Solves deterministic multivariate multipoint evaluation over arbitrary finite fields in near-linear (d^m + N)^{1+o(1)} time by decomposing polynomials into homogeneous components and reducing via structured ring lifts.",
+    "transferable_step": "Clarifies the sharp contrast with our quantum circuit model: evaluating a quantum polynomial at fixed classical points of GF(2^12) already costs 0 Toffolis (pure CNOTs), whereas evaluating a classical polynomial M_hat at unknown quantum roots x_{j_r} cannot exploit fixed-point linearity without materializing roots or dense banks."
+  },
+  {
+    "title": "Efficient evaluations of polynomials over finite fields",
+    "authors": "Davide Schipani, Michele Elia, Joachim Rosenthal",
+    "year": 2011,
+    "url": "https://arxiv.org/abs/1102.4771",
+    "locator": "Section 2 (Polynomial automorphic evaluation P(x) = sum_i x^i P_i^{(-1)}(x)^p via Frobenius splitting, optimal split equations optpoint and optvalue, RS syndrome application)",
+    "depth": "full_text",
+    "insight": "Exploits the Frobenius automorphism in GF(p^m) to split high-degree polynomial evaluation into p^L sub-polynomials of degree n/p^L, cutting non-linear multiplications when coefficients/points are over finite fields.",
+    "transferable_step": "Motivates testing Frobenius-automorphic splitting on M_hat(X) mod sigma(X) via sigma(X) | sigma^(2)(X^2), while revealing that without fixed evaluation points the tree splits into distinct classical masks across branches, reproducing the dense Frobenius-bank space barrier."
+  },
+  {
+    "title": "On matrices with displacement structure: generalized operators and faster algorithms",
+    "authors": "Alin Bostan, Claude-Pierre Jeannerod, Christophe Mouilleron, Eric Schost",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1703.03734",
+    "locator": "Section 1 (Sylvester operator nabla_{M,N}, Stein operator Delta_{M,N}, Eq. 1 inverse displacement rank duality); Section 3-4 (Krylov/Hankel companion reductions)",
+    "depth": "full_text",
+    "insight": "Develops general displacement-operator frameworks (Sylvester and Stein) linking Hankel, Vandermonde, Cauchy, and Krylov companion matrices so structured matrix-vector products and inversions reduce to polynomial multiplication.",
+    "transferable_step": "Frames the syndrome Hankel matrix H_{i,j}=S_{i+j} and companion operator C_sigma as low-displacement-rank objects whose quantum-quantum Krylov stepping costs O(l) muls per step unless diagonalized into the error-location eigenbasis (Chien)."
+  },
+  {
+    "title": "Novel Polynomial Basis and Its Application to Reed-Solomon Erasure Codes",
+    "authors": "Sian-Jheng Lin, Wei-Ho Chung, Yunghsiang S. Han",
+    "year": 2014,
+    "url": "https://arxiv.org/abs/1404.3458",
+    "locator": "Section 1 (subspace-vanishing polynomial basis over F_{2^r}[x]/(x^{2^r}-x)); Section 4 (Eqs. XDhx3 and B, O(h log h) formal derivative in the novel basis for RS codes)",
+    "depth": "full_text",
+    "insight": "Constructs an F_2-subspace-vanishing polynomial basis over GF(2^r) enabling O(h log h) additive FFT evaluation and O(h log h) formal derivative computation directly in the novel basis.",
+    "transferable_step": "Enables zero-Toffoli (CNOT-only) evaluation of Omega(x_i) and Lambda(x_i) on arbitrary D_K-point subsets of GF(2^12) while absorbing the inverse Lagrange/subspace transform purely classically into the folded weight matrix W_tilde."
+  }
+]

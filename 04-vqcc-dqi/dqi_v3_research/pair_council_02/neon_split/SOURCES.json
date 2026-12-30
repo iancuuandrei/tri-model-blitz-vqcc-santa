@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Factoring polynomials over large finite fields",
+    "authors": "Elwyn R. Berlekamp",
+    "url": "https://doi.org/10.1090/S0025-5718-1970-0276200-X",
+    "locator": "Math. Comp. 24(111):713-735 (1970), Sections 4-5 (trace splitting in characteristic 2)",
+    "insight": "In characteristic 2, multiplicative quadratic-character splitting fails and is replaced by additive trace maps Tr(beta*x) in GF(2^m) and gcd(f, Tr(beta*x)) to deterministically split equal-degree polynomials into linear factors.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "A geometric approach to root finding in GF(q^m)",
+    "authors": "Paul C. van Oorschot, Scott A. Vanstone",
+    "url": "https://doi.org/10.1109/18.32128",
+    "locator": "IEEE Trans. Inf. Theory 35(2):444-453 (1989), Sections II-IV (affine hyperplane intersections)",
+    "insight": "Viewing GF(q^m) as an m-dimensional affine geometry over GF(q) decomposes root-finding into recursive intersections with affine hyperplanes via linearized/trace polynomials.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Computing Frobenius maps and factoring polynomials",
+    "authors": "Joachim von zur Gathen, Victor Shoup",
+    "url": "https://doi.org/10.1007/BF01272074",
+    "locator": "Computational Complexity 2(3):187-224 (1992), Sections 2-3 (Frobenius representation and trace maps in F_q[x]/(f))",
+    "insight": "Representing Frobenius powers X^(2^i) mod D(X) in the quotient ring F[X]/(D(X)) allows sharing the Frobenius basis across multiple trace functionals, which we exploit to share only 6 powers R_6..R_11 across all 12 dual-basis bit-idempotents.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Finding roots of polynomials over finite fields",
+    "authors": "Sergei V. Fedorenko, Peter V. Trifonov",
+    "url": "https://arxiv.org/abs/cs/0606035",
+    "locator": "IEEE Trans. Commun. 50(11):1709-1711 (2002) / arXiv:cs/0606035, linearized and affine polynomial decomposition",
+    "insight": "Decomposing a polynomial over GF(2^m) into linearized (p-)polynomials and affine translates enables evaluation over affine subspaces without naive element-by-element Chien multiplication.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Fast computation of special resultants",
+    "authors": "Alin Bostan, Philippe Flajolet, Bruno Salvy, Eric Schost",
+    "url": "https://hal.science/inria-00000960",
+    "locator": "J. Symb. Comput. 41(1):1-29 (2006) / HAL inria-00000960, composed sums, power-sum series, and subproduct trees",
+    "insight": "Power-sum generating series (moments) and balanced subproduct trees convert between roots and polynomial representations efficiently; we apply the subproduct-tree merge asymmetry and additive folding D(X)D(X+w) = D_tilde(X^2+wX) to analyze forward-split vs reverse-merge costs.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Additive Fast Fourier Transforms over Finite Fields",
+    "authors": "Shuhong Gao, Todd Mateer",
+    "url": "https://doi.org/10.1109/TIT.2010.2079016",
+    "locator": "IEEE Trans. Inf. Theory 56(12):6265-6272 (2010), Sections II-III (subspace polynomials and generalized Taylor expansion)",
+    "insight": "Expanding polynomials in powers of subspace vanishing polynomials s_m(X) (starting from X^2+wX) yields a 0-T invertible linear basis change P(X)=A(Y)+X*B(Y) that reduces one additive Graeffe folding step to a single half-degree product A(Y)*B(Y).",
+    "depth": "search_summary"
+  },
+  {
+    "title": "McBits: fast constant-time code-based cryptography",
+    "authors": "Daniel J. Bernstein, Tung Chou, Peter Schwabe",
+    "url": "https://eprint.iacr.org/2015/610",
+    "locator": "IACR ePrint 2015/610 (CHES 2013), Section 3 (constant-time bitsliced additive FFT root-finding)",
+    "insight": "Eliminating data-dependent branching in GF(2^m) root-finding forces oblivious schedules; in quantum circuits this obliviousness collides sharply with worst-case single-bucket clustering and empty-bucket overhead.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Novel Polynomial Basis and Its Application to Reed-Solomon Erasure Codes",
+    "authors": "Sian-Jheng Lin, Wei-Ho Chung, Yunghsiang S. Han",
+    "url": "https://arxiv.org/abs/1404.3458",
+    "locator": "arXiv:1404.3458, Section II-B (subspace vanishing polynomials W_j(x))",
+    "insight": "The subspace vanishing basis W_j(x) gives a 0-T lower-triangular change of basis on the 70 moments S_0..S_69, enabling exact analysis of how coset-filtered moments saturate Hankel rank when degree 2^m consumes 2^(m-1) Hankel rows.",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Frobenius Additive Fast Fourier Transform",
+    "authors": "Wen-Ding Li, Ming-Shing Chen, Po-Chun Kuo, Chen-Mou Cheng, Bo-Yin Yang",
+    "url": "https://arxiv.org/abs/1802.03932",
+    "locator": "ISSAC 2018 / arXiv:1802.03932, Sections 2-3 (Frobenius orbits over additive subspaces W_m)",
+    "insight": "Combining Frobenius structure with additive subspaces motivates our subfield-closed GF(2^6)-trace partition V(X)=X+(X^64 mod D(X)), whose multiplicative closure uniquely compresses all 64 shifted bucket polynomials to 6-bit coefficients (728 live qubits).",
+    "depth": "search_summary"
+  },
+  {
+    "title": "Leveraging verifiable structure in quantum circuits to find more efficient compilations with agentic AI",
+    "authors": "Google Quantum AI / VQCC benchmark authors",
+    "url": "https://arxiv.org/abs/2610.23832",
+    "locator": "arXiv:2610.23832, Section III.2, Eqs. (38)-(43) (DQI Reed-Solomon contract and R(eps+) * Q^2 * T metric)",
+    "insight": "Fixes the GF(2^12) (0x1053) benchmark instance, 70 syndromes on 840 qubits, k<=35 promise, zero-error R0=1.1912604648115832, and Q^2*T scoring against the 290B target.",
+    "depth": "abstract"
+  }
+]

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font:13px var(--font-sans);color:var(--foreground);font-variant-numeric:tabular-nums}
+main{width:100%}.r{display:grid;grid-template-columns:112px minmax(95px,1fr) 65px 62px;gap:8px;align-items:center;min-height:33px}
+.h{font-size:11px;color:var(--muted-foreground);border-bottom:1px solid var(--border)}.val{text-align:right}
+.group{margin:12px 0 3px;font-size:12px;font-weight:600}.track{position:relative;height:32px}
+.track:before{content:"";position:absolute;inset:0 auto 0 25%;border-left:1px dashed var(--muted-foreground)}
+.track:after{content:"";position:absolute;height:3px;top:15px;left:var(--left);width:var(--span);background:var(--border)}
+.dot{position:absolute;width:9px;height:9px;top:12px;border-radius:50%;transform:translateX(-50%);z-index:1}
+.old{background:var(--muted-foreground)}.new{background:var(--col)}.newnum{color:var(--col);font-weight:600}
+.pass{--col:var(--success)}.miss{--col:var(--warning)}.axis{position:relative;height:14px;font-size:10px;color:var(--muted-foreground)}
+.axis span{position:absolute;transform:translateX(-50%)}.note{color:var(--muted-foreground);font-size:11px;line-height:1.55;margin-top:8px}
+@media(max-width:500px){.r{grid-template-columns:64px minmax(68px,1fr) 53px 53px;gap:5px;font-size:12px}.h{font-size:10px}}
+</style><main><div class="r h"><div>e₂ · mHa</div><div class="axis"><span style="left:25%">20 gate</span><span style="left:75%">30</span></div><div class="val">Frozen</div><div class="val">Best</div></div>
+<div class="group">2 locks · L = 12 · 42 copies</div>
+<div class="r pass" title="ref_low24_02 → A_42_2_24_12"><div>m = 24</div><div class="track" style="--left:23.15549328673585%;--span:28.057666495751636%"><i class="dot old" style="left:51.21315978248749%"></i><i class="dot new" style="left:23.15549328673585%"></i></div><div class="val">25.243</div><div class="val newnum">19.631</div></div>
+<div class="r pass" title="F_42_2_22_12 → RA_42_2_22_12"><div>m = 22</div><div class="track" style="--left:21.553517378242297%;--span:30.59157730325071%"><i class="dot old" style="left:52.145094681493006%"></i><i class="dot new" style="left:21.553517378242297%"></i></div><div class="val">25.429</div><div class="val newnum">19.311</div></div>
+<div class="r pass" title="F_42_2_18_12 → RX_42_2_18_12"><div>m = 18</div><div class="track" style="--left:24.63230703437473%;--span:55.384198450092526%"><i class="dot old" style="left:80.01650548446726%"></i><i class="dot new" style="left:24.63230703437473%"></i></div><div class="val">31.003</div><div class="val newnum">19.926</div></div>
+<div class="r pass" title="ref_low16_02 → V9_42_2_16_12"><div>m = 16</div><div class="track" style="--left:24.962806075610402%;--span:58.04552479018179%"><i class="dot old" style="left:83.00833086579219%"></i><i class="dot new" style="left:24.962806075610402%"></i></div><div class="val">31.602</div><div class="val newnum">19.993</div></div>
+<div class="group">1 lock · L = 6 · 42 copies</div>
+<div class="r pass" title="ref_j30_6 → T_42_1_30_6"><div>m = 30</div><div class="track" style="--left:16.99617338286794%;--span:40.89214431751513%"><i class="dot old" style="left:57.88831770038307%"></i><i class="dot new" style="left:16.99617338286794%"></i></div><div class="val">26.578</div><div class="val newnum">18.399</div></div>
+<div class="r pass" title="ref_j22_6 → T_42_1_22_6"><div>m = 22</div><div class="track" style="--left:23.473337094017683%;--span:39.80304020565684%"><i class="dot old" style="left:63.27637729967453%"></i><i class="dot new" style="left:23.473337094017683%"></i></div><div class="val">27.655</div><div class="val newnum">19.695</div></div>
+<div class="note">Green indicates all chemistry gates passed. Amber indicates a miss. Best selects passing rows first, then the lowest e₂. Extra recovery and terminal reordering are included. Two controls are local replays of the frozen method.</div></main></html>

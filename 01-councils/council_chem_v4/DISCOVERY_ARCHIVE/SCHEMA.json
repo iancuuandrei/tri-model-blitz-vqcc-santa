@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VQCC Chemistry LEGO Discovery Contract",
+  "type": "object",
+  "required": [
+    "discovery_id",
+    "title",
+    "source_run",
+    "status_tag",
+    "parent_experiment_passed",
+    "hypothesis",
+    "mechanism",
+    "component",
+    "requires",
+    "provides",
+    "incompatible_with",
+    "relaxes_assumptions",
+    "resource_delta",
+    "assumptions",
+    "evidence",
+    "counterexamples",
+    "implementation_patch",
+    "reproduction_command",
+    "unresolved_questions"
+  ],
+  "properties": {
+    "discovery_id": { "type": "string", "pattern": "^D-CHEM-[0-9]{4}$" },
+    "status_tag": { "type": "string", "enum": ["CERTIFIED", "VERIFIED", "PROJECTED"] },
+    "parent_experiment_passed": { "type": "boolean" },
+    "component": {
+      "type": "string",
+      "enum": [
+        "shape",
+        "tree",
+        "continuous_init",
+        "quantizer",
+        "table_code",
+        "angle_compiler",
+        "normalization",
+        "one_body",
+        "unified_solver",
+        "bitplane"
+      ]
+    }
+  }
+}

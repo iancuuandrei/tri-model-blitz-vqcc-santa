@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V7-APEX cost comparison</title><style>
+* { box-sizing:border-box }
+body{margin:0;color:var(--foreground,#202a31);font:14px/1.35 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{max-width:860px;margin-inline:auto}
+.row{display:grid;grid-template-columns:125px 1fr 86px;column-gap:18px;align-items:center;min-height:44px}
+.top{display:flex;justify-content:space-between;font-size:12px;gap:12px;margin-bottom:8px;align-items:center}
+small,.top,.axis{color:var(--muted-foreground,#68757d)}
+b{font-weight:620}
+small{display:block;font-size:11.5px}
+.track{height:44px;position:relative;background:repeating-linear-gradient(to right,var(--border,#d9e0e5) 0px, var(--border,#d9e0e5) 1px, transparent 1px,transparent 25%);border-right:1px solid var(--border,#d9e0e5)}
+.track:before{content:"";position:absolute;inset:0 auto 0 6.25%;border-left:1.6px dashed var(--success,#027357)}
+.track:after{content:"";position:absolute;left:var(--at);top:50%;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid currentColor;background:var(--background,#fff);box-sizing:border-box}
+.official .track:after{background:currentColor;width:12px;height:12px}
+.win,.goal{color:var(--success,#027357);font-weight:650}
+.num{text-align:right;font-size:14px}
+.num small{font-weight:400}
+.axis{min-height:18px;font-size:11px}
+.scale{display:flex;justify-content:space-between;margin:0 -10px}
+.goal:before{content:"";display:inline-block;width:15px;vertical-align:middle;border-top:1.6px dashed;margin-right:5px}
+@media(max-width:480px){body{font-size:13px}.row{grid-template-columns:81px 1fr 76px;column-gap:12px}.num{font-size:13px}.top{font-size:11.5px}small{font-size:11px}.scale span:nth-child(even){visibility:hidden}}
+</style></head>
+<body><main aria-label="Score in millions, lower is better">
+<div class="top"><b>Score in millions · lower is better</b><span class="goal">267.5M target</span></div>
+<div class="row official " title="#86 • 274279553.9219718 points"><div><b>#86</b><small>3/3 official</small></div><div class="track" style="--at:90.99442402464746%"></div><div class="num">274.280<small>3,996 CCX</small></div></div>
+<div class="row  " title="#83 A • 269466489.6012566 points"><div><b>#83 A</b><small>Modeled</small></div><div class="track" style="--at:30.831120015707825%"></div><div class="num">269.466<small>3,870 CCX</small></div></div>
+<div class="row  " title="#83 B • 270328790.78796995 points"><div><b>#83 B</b><small>Modeled</small></div><div class="track" style="--at:41.609884849624024%"></div><div class="num">270.329<small>3,892 CCX</small></div></div>
+<div class="row  " title="#89 A • 268136166.2870534 points"><div><b>#89 A</b><small>Modeled</small></div><div class="track" style="--at:14.202078588167666%"></div><div class="num">268.136<small>3,835 CCX</small></div></div>
+<div class="row official win" title="#89 B • 267477822.73494348 points"><div><b>#89 B</b><small>3/3 official</small></div><div class="track" style="--at:5.972784186793234%"></div><div class="num">267.478<small>3,817 CCX</small></div></div>
+<div class="row axis"><span></span><div class="scale"><span>267</span><span>269</span><span>271</span><span>273</span><span>275</span></div><span></span></div></main></body></html>

@@ -1,0 +1,154 @@
+{
+  "VERIFIED": {
+    "track": "gemini_projection",
+    "scope": "Rigorous obstructions for mixed F2-affine projections L(D) and joint L(D,N) accompanying F(D), plus two verified nonlinear in-place realizations on GF(64)->GF(8) (r=2 zero-scan gate-level circuit and r=1..35 in-place <=36-ancilla Galois-CRT transfer). No global DQI circuit or score claimed.",
+    "parity_theorem_small_check": {
+      "r2_checked_a0_functionals": 448,
+      "r2_zeros_in_a0_functionals": 0,
+      "r3_checked_a0_functionals": 28672,
+      "r3_zeros_in_a0_functionals": 0
+    },
+    "theorem1_deg35_witness_q64": {
+      "b_field_value": 70,
+      "b_tower_coord": 8,
+      "collisions_in_single_fiber": 7,
+      "distinct_b_after_B64_scaling": 36,
+      "witness_sha256": "6569afacc2e1e6ab1c195e0b01ba17699bfe3f7192792e9d1d3670175b6bf131",
+      "lower_bound_rank_L_D_bits": 211,
+      "lower_bound_rank_L_DN_bits": 631
+    },
+    "theorem3_exhaustive_q8_r2_r3_r4": {
+      "r2": {
+        "covered": 511,
+        "total_nonzero": 511,
+        "min_rank_D": 9,
+        "total_bits_D": 12,
+        "min_rank_DN": 21,
+        "total_bits_DN": 24
+      },
+      "r3": {
+        "covered": 32767,
+        "total_nonzero": 32767,
+        "squarefree_fibers_used": 12,
+        "min_rank_D": 15,
+        "total_bits_D": 18,
+        "min_rank_DN": 33,
+        "total_bits_DN": 36
+      },
+      "r4": {
+        "covered": 2097151,
+        "total_nonzero": 2097151,
+        "single_fiber_hits": 2007088,
+        "squarefree_fibers_used": 7,
+        "min_rank_D": 21,
+        "total_bits_D": 24,
+        "min_rank_DN": 45,
+        "total_bits_DN": 48
+      }
+    },
+    "theorem4_delta3_analytic_q64": {
+      "c2_nonzero_verified": 63,
+      "c0_all_nonzero_verified": 4095,
+      "min_solutions_avoiding_32_roots": 3688,
+      "subspace_dim_bits": 30
+    },
+    "theorem5_extended_single_coords_q64": [
+      {
+        "r": 9,
+        "coordinate": 26,
+        "nonzero_differences": 511,
+        "tested_subspaces": 1
+      },
+      {
+        "r": 21,
+        "coordinate": 14,
+        "nonzero_differences": 3672,
+        "tested_subspaces": 1
+      },
+      {
+        "r": 14,
+        "coordinate": 21,
+        "nonzero_differences": 1467,
+        "tested_subspaces": 63
+      },
+      {
+        "r": 18,
+        "coordinate": 17,
+        "nonzero_differences": 0,
+        "tested_subspaces": 63
+      }
+    ],
+    "galois_resultant_diagnosis": {
+      "squarefree_roots": [
+        11,
+        16,
+        47
+      ],
+      "squarefree_resultant_F8_zeros": [
+        1,
+        2,
+        5
+      ],
+      "collision_roots": [
+        8,
+        11,
+        47
+      ],
+      "collision_true_F8_roots": [
+        1,
+        5
+      ],
+      "collision_resultant_F8_zeros": [
+        1,
+        2,
+        5
+      ],
+      "spurious_root": 2
+    },
+    "realization1_r2_gate_circuit_q8": {
+      "cases": 2017,
+      "T_forward": 192,
+      "T_inverse": 192,
+      "peak_ancillas": 23,
+      "peak_Q_D_only": 35,
+      "ops": {
+        "X": 14,
+        "CCX": 180,
+        "CX": 572,
+        "CSWAP": 12
+      },
+      "ledger_sha256": "25f01f4514afde559ccc446e0b3d0d80ccba11afbe869cdfd7b949c8a404ab65",
+      "errors": 0,
+      "T_without_graded_norm": 147,
+      "peak_ancillas_without_graded_norm": 23
+    },
+    "realization1_r2_algebraic_q64": {
+      "cases": 504,
+      "errors": 0
+    },
+    "realization2_gf64_to_gf8_adversarial": {
+      "adversarial_cases": 14,
+      "max_peak_ancillas_forward": 36,
+      "max_peak_ancillas_inverse": 36,
+      "errors": 0
+    },
+    "realization2_gf64_to_gf8_r6_tables": {
+      "sha_h6_verified": "0437e5fdd1f9c1eccca3b4b6a056ba16f4fa252c4bb49a2e1c908210edcd01e8",
+      "sha_h9_verified": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599",
+      "rows_checked": 2138,
+      "deg35_single_group_rows": 136,
+      "groups_checked": 31588,
+      "max_group_degree": 35,
+      "max_peak_ancillas_forward": 36,
+      "max_peak_ancillas_inverse": 36,
+      "errors": 0
+    },
+    "source_sha256": {
+      "check.py": "f567e65e42c949fa086ba801df5c298508c291db74f35e7d70b4bb2721661888",
+      "obstruction_suite.py": "b91dff18a9a23cfdfbb6cb7134c4891cd831d3f33ed3e0ed4d9fc751483c13e4",
+      "r2_circuit.py": "f7ba3fad48e2cc42ce41319a1b791802497b88c0052c60ba7285d0d46b27667b",
+      "gf64_transfer.py": "5e2b0fc18bbf03f02defca00284cc6b516cb6e912caa7006a36763e16a9e182b"
+    },
+    "peak_RSS_bytes": 83214336
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "official": {
+    "verified": true,
+    "A": 1406,
+    "J": 5,
+    "n_loaders": 2,
+    "words_sha256": "13f9dba2e6cee9928de65dd5c59eb5ec920498106be3c831dd7d4cc6b09fb32d",
+    "submission_or_family_sha256": "397238d071a21525d5ece1d5b699208770312569270a8be56fa8e040084c6052",
+    "expected_one_way_pass": 137.0,
+    "observed_mean_one_way_pass": 137.0,
+    "salt_std_one_way_pass": 0.0,
+    "total_ccz_if": 0,
+    "max_qubits": 73,
+    "shots_per_addr_per_dir": 64,
+    "word_errors": 0,
+    "phase_errors": 0,
+    "selection_errors": 0,
+    "scratch_errors": 0,
+    "z_pow": 0,
+    "batches": [
+      {
+        "salt": "160-k7_A1406-0",
+        "seed": "99376411185409814503802973987126424638024555288021524669453058287231965307198",
+        "repeats": 16,
+        "toffoli_both": 274.0,
+        "toffoli_one_way": 137.0,
+        "total_executed": 6163904,
+        "peak_rss_mb": 107.97
+      },
+      {
+        "salt": "160-k7_A1406-1",
+        "seed": "101939242001365986873480152774655636216269090330641812596430199236324789388621",
+        "repeats": 16,
+        "toffoli_both": 274.0,
+        "toffoli_one_way": 137.0,
+        "total_executed": 6163904,
+        "peak_rss_mb": 108.08
+      },
+      {
+        "salt": "160-k7_A1406-2",
+        "seed": "10886884521595077611729083102789243678672042874119810933590586976296663099032",
+        "repeats": 16,
+        "toffoli_both": 274.0,
+        "toffoli_one_way": 137.0,
+        "total_executed": 6163904,
+        "peak_rss_mb": 108.28
+      },
+      {
+        "salt": "160-k7_A1406-3",
+        "seed": "66899206438875999961124993428073125684108903679268871909184986190969828025596",
+        "repeats": 16,
+        "toffoli_both": 274.0,
+        "toffoli_one_way": 137.0,
+        "total_executed": 6163904,
+        "peak_rss_mb": 108.28
+      }
+    ],
+    "records": [
+      {
+        "k": 0,
+        "sha256": "b612d2e5d31fc976a65583005bd62dc30e0059577798ab9758272c0a336414be",
+        "symbolic_mode": "strict",
+        "ccx": 71,
+        "ccz_if": 0,
+        "expected_one_way": 71.0,
+        "qubits": 73,
+        "instructions": 4986,
+        "hmr": 27
+      },
+      {
+        "k": 1,
+        "sha256": "2121341178b10624363264a6e80a04a9db1b3291b11e8c96dd66a7b5b5796cb8",
+        "symbolic_mode": "strict",
+        "ccx": 66,
+        "ccz_if": 0,
+        "expected_one_way": 66.0,
+        "qubits": 73,
+        "instructions": 4623,
+        "hmr": 27
+      }
+    ],
+    "seconds": 1.73,
+    "peak_rss_mb": 108.28
+  },
+  "details": [
+    {
+      "key": "k7_A1406_0_B0_car5",
+      "ccx": 71,
+      "qubits": 73,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 72)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 6",
+        "remove HMR 4926",
+        "remove CZ 4927",
+        "last word"
+      ],
+      "sha256": "b612d2e5d31fc976a65583005bd62dc30e0059577798ab9758272c0a336414be",
+      "extra": {
+        "kind": "B0_car5",
+        "pre": [
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            3
+          ]
+        ],
+        "wrapper_ccx": 0,
+        "inner": {
+          "engine": "160-planes153",
+          "rank": 30,
+          "low_bits": 2,
+          "stats": {
+            "monomial": 27,
+            "writes": 44
+          }
+        }
+      }
+    },
+    {
+      "key": "k7_A1406_1_B1_dense_car5",
+      "ccx": 66,
+      "qubits": 73,
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 72)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 6",
+        "remove HMR 4563",
+        "remove CZ 4564",
+        "last word"
+      ],
+      "sha256": "2121341178b10624363264a6e80a04a9db1b3291b11e8c96dd66a7b5b5796cb8",
+      "extra": {
+        "kind": "B1_dense_car5",
+        "pre": [
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            3
+          ]
+        ],
+        "wrapper_ccx": 0,
+        "inner": {
+          "engine": "160-planes153",
+          "rank": 30,
+          "low_bits": 2,
+          "stats": {
+            "monomial": 27,
+            "writes": 39
+          }
+        }
+      }
+    }
+  ],
+  "peak": 108281856
+}

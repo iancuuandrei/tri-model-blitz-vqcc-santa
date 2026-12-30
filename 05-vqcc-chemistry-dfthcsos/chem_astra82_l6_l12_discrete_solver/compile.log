@@ -1,0 +1,38 @@
+14 24 15 beam77-d16+beam77-d14 270 128 5.015 115568640
+peak RSS 115568640
+14 22 15 beam77-d14+beam77-d14 251 128 2.388 118628352
+peak RSS 118628352
+14 18 15 beam77-d12+beam77-d12 221 128 1.75 119840768
+peak RSS 119840768
+14 16 15 beam77-d12+beam77-d10 207 128 1.37 119840768
+peak RSS 119840768
+14 24 12 beam77-d16+planes79 236 128 2.638 119840768
+peak RSS 119840768
+14 22 12 beam77-d14+planes79 225 128 1.184 119840768
+peak RSS 119840768
+14 18 12 beam77-d12+planes79 195 128 1.115 119840768
+peak RSS 119840768
+14 16 12 beam77-d12+planes79 183 128 1.125 120934400
+peak RSS 120934400
+14 24 10 beam77-d16+planes79 207 128 3.154 120934400
+peak RSS 120934400
+14 22 10 beam77-d14+planes79 198 128 1.171 120934400
+peak RSS 120934400
+14 24 8 eight 182 128 0.351 120934400
+peak RSS 120934400
+14 22 8 eight 174 128 0.299 120934400
+peak RSS 120934400
+14 30 6 six_monomials 174 128 0.271 120934400
+14 30 6 six_monomials 184 128 0.307 120934400
+peak RSS 120934400
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra82_l6_l12_discrete_solver\emit82.py", line 86, in <module>
+    else:compile_file(name)
+         ~~~~~~~~~~~~^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_astra82_l6_l12_discrete_solver\emit82.py", line 74, in compile_file
+    q=np.load(path)['angle_words'];kset=range(15) if full else [14]
+      ~~~~~~~^^^^^^
+  File "D:\tri-model-blitz\00-alphaevolve-arena\sota_infra\win_gpu_venv\Lib\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tables/k_24_6.npz'

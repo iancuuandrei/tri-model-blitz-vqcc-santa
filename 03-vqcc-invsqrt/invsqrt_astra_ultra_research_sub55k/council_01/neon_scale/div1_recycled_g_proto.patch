@@ -1,0 +1,49 @@
+--- a/front.py
++++ b/front.py
+@@ -56,7 +56,7 @@
+     return t, c.mirror(c.ops[i:])
+ 
+ 
+-def div1(c, delta, v):
++def div1(c, delta, v, g_wire=None):
+     c.tag("DIV1")
+     r = dict(enumerate(delta))
+     sig = {}
+@@ -178,14 +178,16 @@
+         elif j == 6:
+             pos6 = len(c.ops)
+             d6 = NW.fwd(c, bits, tgt, cin)
+-            def undo_div1_j6(bits=bits, tgt=tgt, cin=cin, d6=d6, a=a, s5=sig[5], s4=sig[4]):
++            def undo_div1_j6(bits=bits, tgt=tgt, cin=cin, d6=d6, a=a, s5=sig[5], s4=sig[4], keep_r3=(g_wire is not None)):
+                 c.flip(tgt)
+                 NW._xor_src(c, bits[0], tgt[0]); NW._xor_lit(c, NW._lit(cin), tgt[0])
+                 c1 = _compute_s_carry(c, NW, bits[0], tgt[0], NW._lit(cin), d6.get(1))
+-                c.xor(tgt[0], ONE, s5, s4, a); c.free_([tgt[0]])
++                if not keep_r3:
++                    c.xor(tgt[0], ONE, s5, s4, a); c.free_([tgt[0]])
+                 NW.game_add(c, bits[1:], tgt[1:], c1, {k-1:m for k,m in d6.items() if k>1}, len(c.free),
+                             settle_inner=(cross, cin, s5, s4))
+-                c.reclaim([tgt[0]]); c.xor(tgt[0], ONE, s5, s4, a)
++                if not keep_r3:
++                    c.reclaim([tgt[0]]); c.xor(tgt[0], ONE, s5, s4, a)
+                 _erase_s_carry(c, NW, bits[0], tgt[0], NW._lit(cin), c1)
+                 c.flip(tgt)
+             c.install(pos6, undo_div1_j6)
+@@ -226,7 +228,7 @@
+             c.xor(r[-1], ONE, sig[4], sig[3])
+             c.x(r[-2])
+         if j == 6:
+-            r[-3] = c.alloc()[0]
++            r[-3] = g_wire if g_wire is not None else c.alloc()[0]
+             c.xor(r[-3], ONE, sig[5], sig[4])
+         if j == 7:
+             r[-4], r[-5] = c.alloc(2)
+@@ -289,7 +291,7 @@
+                 c.cx(x,cb)
+             else:cb=dig(-6)
+             c.cx(cb,bits[0]);c.cx(cb,low[0])
+-            if j>14:
++            if j>14 or g_wire is not None:
+                 carry=c.and_compute(bits[0],low[0])
+                 c.cx(cb,carry)
+                 c.xor(low[1],bits[1],carry)

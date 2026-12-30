@@ -1,0 +1,85 @@
+{
+  "track": "neon_joint",
+  "input": "S[0..69] in GF(4096) (basis 0x1053, 840 bits): S_i = sum_{x in S} g_x x^i, k <= 35 distinct nonzero x, nonzero g_x, left-padded with (0,0); no support oracle.",
+  "output": "Exact R6 local frontiers h=6 and h=9 (35 x 24 = 840 bits each in aligned tower basis alpha=937, beta=70, gamma=12), plus exact r=2 in-place graded form (F,P,T) and five falsifiable structural obstruction theorems.",
+  "identity": [
+    "Theorem 1 (Spectral-Hankel Tower Decomposition, zero D/N materialization): On reduced Hankel space K^k (k = rank H), M_X = H_k^-1 H_k^(1), M_U = delta_64^-1 (M_X^64 + M_X) satisfies M_U^64 = M_U (strictly diagonalizable, zero Jordan blocks) and H_k M_U = M_U^T H_k (mutually H_k-orthogonal eigenspaces E_u = ker(M_U + u I)). Restricted form H_u = B^T H_k B is always invertible even under complete fiber weight cancellation, and l_u = B^T s_k extracts (D_u, N_u) without forming D, N or projectors Pi_u; nested M_U' = M_Vu^8 + M_Vu yields h=9 directly.",
+    "Construction II (Direct h=9 psi_3 Deformed Norm): psi_6(X) = psi_3(psi_3(X)) with psi_3(X) = X^8 + X, delta_3 = 1; every nonzero h=9 fiber has m_p <= 8 (and D_p(Y) = Y^8 + Y automatically at m_p = 8, p != 0), cutting dense Taylor folds from 6 folds at h<=17 (21630 mul12) to 3 folds at J_0, J_1 <= t^7 (4725 mul12, 4.58x reduction), while non-subfield Im(psi_3) = ker(Tr_{4096/8}) expands unsorted graded storage to 1257 bits vs 840 bits at h=6.",
+    "Construction III (Exact Closed-Form Reversible In-Place r=2 Rewrite): delta^2 F_0^2 + N(d_1) F_0 + (b_0^2 + a_1 b_1 b_0 + b_1^2 a_0) = 0 with Artin-Schreier disambiguation via Tr(mu/delta^2) = 1 overwrites (D,N) -> (F,P,T) using only w = log2(q) ancilla bits (3 bits for F64/F8, 6 bits for F4096/F64), valid under collisions, double zeros, and cancelling weights (n_1 = 0).",
+    "Theorem 2A (Linear Bivariate Functional Access): dim_K(L_70 cap K[W_d]) = floor(69/2^d) + 1 = {1:35, 2:18, 3:9, 4:5, 5:3, 6:2}; only 2 moments of u_x and 9 of y_x = x^8+x are linearly accessible from S[0..69].",
+    "Theorem 2B (Structured Multi-Channel Vector Pade Underdetermination): Independent vector Pade on the q = 2^d Clifford-transformed channels E_a(W_d) is strictly underdetermined whenever m > floor(70/(q+1)) = {1:23, 2:14, 3:7, 4:4, 5:2, 6:1}; enforcing cross-channel shift-by-X coupling is algebraically equivalent to full 1D X-Pade.",
+    "Theorem 2C (Deformed Resolvent Cancellation Blindness): Over K[[t]], gcd(J_0^red, J_1^red) = 1 always with ord_t det H(t) = sum_u m_u^red (m_u^red - 1) (up to 1190); modulo t^d (including d=1 projection and d=2 projection+tangent), any fiber of size m_u >= d+1 with Lagrange weights g_x = 1/D_u'(v_x) (N_u = 1, all g_x != 0) vanishes identically from all deformed moments M_m(t) mod t^d.",
+    "Theorem 2D (Displacement-Schur Congruence): H_1 = L_1 (S_0 H(h)) L_1^T explains the exact space-time dichotomy between 840-bit single-series continued-fraction H (O(n^3), inverting L_1 per step) and >=1680-bit two-series displacement Schur / Euclid / BM (O(n^2)).",
+    "Theorem 2E (Global F2-Linear Compression Obstruction): No global F2-linear/affine compression M(D) saves even 1 bit beyond F_{r-1} = b_{r-1} alongside (F,N) at r=2 (all 511/511 deltas in {b_1=0} over F64/F8 and all 2^18-1 over F4096/F64 forbidden, also nested as k=2 inside r=35) and r=3 over F64/F8 (all 32767/32767 deltas in {b_2=0} forbidden)."
+  ],
+  "needs": [
+    "Reversible sub-125k-T quantum synthesis of rational reconstruction H (or a width-876 replacement) avoiding O(n^3) series inversions without doubling live data width to >=1680 bits.",
+    "Low-width (<=36 clean ancillas at Q=876) nonlinear in-place rewrite D -> (F, P_j) for degrees r = 3..35 (bypassing Theorem 2E's linear obstruction) and gate-level reversible extraction of fiber quotients/kernels with full HMR accounting."
+  ],
+  "provides": [
+    "VERIFIED word-level Spectral-Hankel direct transfer from S[0..69] to h=6 and h=9 with zero D/N materialization and full immunity to arbitrary fiber cancellations.",
+    "VERIFIED Direct h=9 deformed norm via psi_3(X) = X^8 + X reducing dense fold arithmetic 4.58x (4725 vs 21630 mul12) with exact non-subfield 1257-bit unsorted storage proof.",
+    "VERIFIED exact closed-form reversible in-place r=2 rewrite (F64/F8 exhaustive on all 2017 locators / 5986 cases; F4096/F64 on 1689 cases) using only log2(q) ancilla bits.",
+    "VERIFIED falsifiable obstructions (Theorems 2A-2E) with finite witnesses in GF(4096) (0x1053) ruling out linear functional shortcuts, uncoupled vector Pade, truncated deformed resolvents under fiber cancellation, and global F2-linear D-compressions."
+  ],
+  "T_forward": null,
+  "T_inverse": null,
+  "peak_Q": null,
+  "assumptions": [
+    "Fixed public structured [4095,4025,71] DQI bounded-distance promise: k <= 35 distinct nonzero x in GF(4096) (0x1053), nonzero g_x, left-padded with (0,0).",
+    "PROJECTED arithmetic comparisons use 42 T per GF(4096) multiplication (mul12) and Alder-Strassen bilinear rank for K[t]/(t^8) x K[eps]/(eps^2); no gate-level compilation, HMR phase verification, or competitive Q=876 score is claimed.",
+    "CERTIFIED status applies exclusively to historical archive #76 (306.231705418 B, Q=889, 325266.923695 T/shot)."
+  ],
+  "evidence": {
+    "status": "VERIFIED_WORD_LEVEL_AND_WITNESSES",
+    "r2_inplace_f64_f8_exhaustive_locators": 2017,
+    "r2_inplace_f64_f8_cases": 5986,
+    "r2_inplace_f4096_f64_cases": 1689,
+    "global_linear_obstruction_r2_f8": "511/511",
+    "global_linear_obstruction_r3_f8": "32767/32767",
+    "theorem_2a_linear_dims": {"1": 35, "2": 18, "3": 9, "4": 5, "5": 3, "6": 2},
+    "theorem_2b_vpade_d1_m24_rank": "22/24",
+    "theorem_2c_blind_orders_verified": [1, 2, 3, 7, 17, 34],
+    "theorem_2c_ord_t_det_H_3plus1": 6,
+    "theorem_2d_schur_congruence_verified": true,
+    "hankel_spectral_and_direct_h9_tower_rows": 30,
+    "hankel_spectral_h6_groups": 447,
+    "hankel_spectral_h9_groups": 519,
+    "hankel_spectral_and_direct_h9_errors": 0,
+    "sha_h6_ref": "0437e5fdd1f9c1eccca3b4b6a056ba16f4fa252c4bb49a2e1c908210edcd01e8",
+    "sha_h9_ref": "356435b0f660551a2fe52c6e37eb7098d28c1e3f4f234ed218ff23a21bee4599",
+    "direct_h9_psi3_mul12_projected": 4725,
+    "r6_dense_h6_mul12_projected": 21630,
+    "direct_h9_unsorted_bits": 1257,
+    "guard_peak_RSS_bytes": 84643840,
+    "guard_time_s": 31.622,
+    "receipt": "receipt.json"
+  },
+  "files": [
+    "REPORT.md",
+    "handoff.json",
+    "check.py",
+    "receipt.json"
+  ],
+  "sources": [
+    "https://doi.org/10.1016/0304-3975(81)90070-0",
+    "https://doi.org/10.1137/S0895479892230031",
+    "https://doi.org/10.1016/0196-6774(80)90013-9",
+    "https://doi.org/10.1137/1037082",
+    "https://doi.org/10.1016/S0747-7171(85)80035-3",
+    "https://doi.org/10.1007/s10208-017-9372-3",
+    "https://arxiv.org/abs/1609.05720",
+    "../../pair_council_06/RESULTS.md",
+    "../../pair_council_06/synthesis/SYNTHESIS.md",
+    "../../pair_council_06/chair/TAIL.md",
+    "../../pair_council_06/chair/OBSTRUCTION.md",
+    "../../pair_council_05/astra_link/MATH.md",
+    "../../pair_council_05/astra_link/bridge.py",
+    "../../pair_council_06/chair/tower.py",
+    "../../pair_council_06/synthesis/transfer.py",
+    "../../pair_council_06/synthesis/graded.py",
+    "../../pair_council_06/chair/norm.cpp",
+    "../../pair_council_06/chair/roll.py",
+    "../../pair_council_06/receipts/tower.json"
+  ]
+}

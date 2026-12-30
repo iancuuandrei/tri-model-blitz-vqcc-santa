@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Leveraging verifiable structure in quantum circuits to find more efficient compilations with agentic AI (arXiv:2610.23832)",
+    "url": "https://arxiv.org/html/2610.23832",
+    "locator": "Eq. (4) and the paragraph after it (one-sided Clopper-Pearson bound, delta = 2^-128, eps+ about 88.7/N); the Fiat-Shamir paragraph (SHA-256 of the circuit file seeds the inputs, private salt in competition); section III.2.2 eq. (39) (m,n,b,r) = (4095,70,12,2016); eq. (42) weight law; last paragraph of III.2 before III.3 (eps+ >= 1/16 gets no finite score, zero failures in 102,400 shots give R about 1.19 for every exact submission). Only these passages were read, see paper_read.txt and paper_read_2.txt.",
+    "insight": "The 1.19 multiplier is a fixed statistical floor tied to N = 102,400, failed shots are priced rather than rejected below eps+ = 1/16, and the leaderboard draw uses a private salt, so every local run is a different sample from the one that is scored.",
+    "depth": "full_text",
+    "status": "published"
+  },
+  {
+    "title": "Official DQI verifier, module docstring",
+    "url": "file:///D:/tri-model-blitz/04-google-quantum-vqcc/data/official/verifiers/dqi/verify_submission_dqi.py",
+    "locator": "Lines 1-28 only (read, not imported or run). Lines 13-16 scoring rule, 18-22 test distribution, 24-28 seed from SHA-256 of the .kmb, same seed for HMR and R outcomes.",
+    "insight": "Score = R(eps+) * Q^2 * T with k = value + phase failures; T is the mean count of Toffoli-like gates per shot, so it is a sample mean with draw-to-draw noise; rare branches get their HMR signs tested only as often as the branch is drawn.",
+    "depth": "full_text",
+    "status": "published"
+  },
+  {
+    "title": "DQI 76 Grand Fusion, archived results",
+    "url": "file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_astra76_grandfusion_q889/RESULTS.md",
+    "locator": "Lines 3-5, Qualification table, the paragraph under it, 'The slot-5 repair', 'Savings after overlap' table and its footnote; RESULTS.json keys official, native, historical, sampling, baseline_comparisons, static_T.",
+    "insight": "The three official runs repeat native draws 1-3, so there are 512,000 unique random shots; stage means are replayed from classical guards with Chien as the residual; the archive itself records zero_error_guarantee false and that a changed geometry moves the exceptional set.",
+    "depth": "full_text",
+    "status": "archive, CERTIFIED totals"
+  },
+  {
+    "title": "DQI v3 research council, round 1 results",
+    "url": "file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/RESULTS.md",
+    "locator": "Section 1 (budget table, one-error price 1,493.835 T, stage table, note that public competitor stage figures mix stage boundaries and widths) and section 4 (shared seed 0x76D310 cohort, observed weights 19-35).",
+    "insight": "All round-1 council tests share one 102,400-shot cohort, so their pass counts are one sample, and weights at or below 18 were never exercised.",
+    "depth": "full_text",
+    "status": "archive, VERIFIED by the chair"
+  },
+  {
+    "title": "Chair sampler for the w_k^2 law",
+    "url": "file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/council/chair/projective.py",
+    "locator": "Lines 17-24 (weights()), and projective.json key expected_weight = 31.046737331746634.",
+    "insight": "Used only as a cross-check target: an independent Sturm-bisection recomputation in pure Python agrees to 7e-15 in the mean weight.",
+    "depth": "full_text",
+    "status": "archive"
+  },
+  {
+    "title": "Master archive 05, failures and negative theorems, Part II (DQI)",
+    "url": "file:///D:/tri-model-blitz/00-alphaevolve-arena/MASTER_ARCHIVE/05_BIBLIORAFT_ESECURI_SI_TEORII.md",
+    "locator": "Lines 30-44, rows F-DQI-09 (all nine stages peak at 889, Q=900 variant at 323,445 T), F-DQI-10 (2^-12 elisions fail about 25 shots in 102,400), F-DQI-11 (#55-Full, two official errors, 307.785B; 1-in-512k family on #55-Clean).",
+    "insight": "The lineage has an observed base rate of rare singular failures near 2e-6 to 7e-6 per shot that a new hash can activate; the 307.785B figure matches one error in each of two averaged draws under the public formula. The statement that the verifier rejects any single error is a team policy, not the published rule.",
+    "depth": "full_text",
+    "status": "archive, rates not re-derived from the #55 and #63 reports"
+  },
+  {
+    "title": "Clean sheet council brief, 290B",
+    "url": "file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/clean_sheet_290/BRIEF.md",
+    "locator": "Hard constraints 2 and 3 (threshold list by Q) and the candidate gate in the last paragraph.",
+    "insight": "All twelve thresholds reproduce to within 5e-7 T; five are rounded up, which is below the 1/102,400 granularity of a draw mean. The 500 T net-saving gate needs a definition when there is no parent circuit.",
+    "depth": "full_text",
+    "status": "brief"
+  },
+  {
+    "title": "zero_error_budget.py and check_output.txt (this folder)",
+    "url": "file:///D:/tri-model-blitz/04-google-quantum-vqcc/sota_strike/dqi_v3_research/clean_sheet_290/fable/zero_error_budget.py",
+    "locator": "Sections A, A2, A3, B, C, D of the printed output. Script SHA-256 ec7bddc5b2572a862212697bffb4c44b9bef97f5ddaededd24d4611b1b7e253a.",
+    "insight": "Exact budgets by Q, price of failed shots, low-weight mass P(k<=18) = 3.47e-6, miss probabilities for rare events, and the noise floor of the archived stage comparison (converter and synthesis return deltas are within noise).",
+    "depth": "full_text",
+    "status": "derived"
+  }
+]

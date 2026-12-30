@@ -1,0 +1,61 @@
+{
+  "track": "neon_project",
+  "input": "Right boundary only: active bit, a=d3[:8], b=d2[:6], T=e0[6:8] (unmodified). Off-branch data arbitrary occupied words.",
+  "output": "Y = a(T + eta)/d0 mod z^2 on active branch; Y = T identity off branch. Inverse restores T exactly.",
+  "compatible_with": [
+    "four.batches4 / four.views right-boundary contract at m=18 and m=28",
+    "free_width_arch_03/chair/direct3.py exact active digests",
+    "free_width_arch_03/chair/retree.py unroll=2 intervention slots (18,21,22) and (28,31,32)"
+  ],
+  "forward_T": null,
+  "return_T": null,
+  "peak_Q": null,
+  "HMR": null,
+  "scope": "Word-level algebraic reduction and sharp obstruction for eliminating 32 products in the two length-3 transfers. Genuine reduction from 90 to 73 products/dir (eta subproblem from 6+10+4=20 to 4+8+4=16, or 12/11 normalized; projective w=b/a cuts reciprocals 7->4) verified on all 103078 rows x 2 sites x 2 directions. Proves right-boundary algebraic reductions alone leave a >=1233.95 T (muls-only) / >=2661.95 T (with reciprocals) deficit above 300 B at 889 Q.",
+  "verified": {
+    "rows_per_site": 103078,
+    "m18_active": 102492,
+    "m28_active": 64863,
+    "alg1_m18_muls_invs_fwd": [
+      34,
+      3
+    ],
+    "alg1_m28_muls_invs_fwd": [
+      39,
+      4
+    ],
+    "alg1_combined_muls_per_dir": 73,
+    "direct3_combined_muls_per_dir": 90,
+    "eliminated_muls_per_dir": 17,
+    "alg2_combined_invs_per_dir": 4,
+    "m18_output_Y_sha": "f6cb76f646f1583235bee4aace4bed167ff457be23282d6f33612d8b14c4b92f",
+    "m28_output_Y_sha": "7a81c57b2c8e031fb07e69f6620b72bf9b3b2fe94556b4daefadfb8872c19dc8",
+    "matches_direct3_receipt_exact": true,
+    "all_16_inputs_full_f2_rank_12": true,
+    "pencil_exact_rank": 6,
+    "cartier_parity_exact_rank": 4,
+    "receipt_sha": "b469e31ece1e4197e9c73aee21b904132040c2a75bb6140240b7487d28c6792e"
+  },
+  "projected": {
+    "room4_889_300_T": 4898.054258915654,
+    "alg1_muls_only_T_both": 6132,
+    "alg1_muls_only_whole_B": 301.16173296808984,
+    "alg1_muls_and_7_invs_T_both": 7560,
+    "alg1_muls_and_7_invs_whole_B": 302.50616378315505,
+    "alg2_muls_and_4_invs_T_both": 8040,
+    "alg2_muls_and_4_invs_whole_B": 302.95807330082397,
+    "complete_Q": null,
+    "HMR": null,
+    "charged_T": null,
+    "net_saving": null,
+    "build": false
+  },
+  "missing": [
+    "gate-level circuit for the length-3 transfer within 36 clean bits at q=889",
+    "control-bit generation, active masking, and HMR uncomputation charges",
+    "disjoint non-right-boundary architectural relocation or alternative tree cuts saving >=1234..2662 T",
+    "remaining unimplemented long nodes (k-i >= 4) and coherent routing"
+  ],
+  "net_saving": null,
+  "build": false
+}

@@ -1,0 +1,369 @@
+{
+  "VERIFIED": {
+    "scope": "Full gate-level verification of CRJP-R and CRJP-ab (both directions, every CX/CCX/CSWAP/HMR/CZ_IF/Z_IF executed literally) on 102,400 weighted w_k^2 + 40 shared directed + 36 singular Hankel (k=0..35) + 124 adversarial equal-weight/padding/M0=0 cases, plus exact integer bounds and algebraic theorems. Source-state conversion S[0..69] <-> (S[0..36], R) and downstream E33..E4 selectors are NOT included.",
+    "field_modulus": "0x1053",
+    "suite1_selector_bounds": {
+      "B_ordered_min_bits": 199,
+      "B_unconstrained_rem_min_bits": 208,
+      "B_entropy_R_bits": 274,
+      "R_polynomial_bits": 396,
+      "D_polynomial_bits": 420,
+      "nullspace_checks": [
+        {
+          "case": "random_k35",
+          "rank_F2": 396,
+          "null_dim_F2": 444,
+          "deg_R": 33
+        },
+        {
+          "case": "consecutive_1_35",
+          "rank_F2": 396,
+          "null_dim_F2": 444,
+          "deg_R": 33
+        }
+      ],
+      "generalized_m_node_checks": 24
+    },
+    "suite2_lowrank_and_idempotent": {
+      "christoffel_and_bezoutian_k35_verified": true,
+      "woodbury_rank1_downdate_denom_at_k35": 0,
+      "k34_H35_det": 0,
+      "k34_gcd_D_N": [
+        0,
+        1
+      ],
+      "singular_hankel_k35_leading_zero_minors": 34,
+      "singular_hankel_k35_shifted_dets_nonzero": true,
+      "singular_hankel_k34_shifted_dets_nonzero": true,
+      "idempotent_H_deg_max": 34,
+      "idempotent_H_words_plus_S0_37": 73,
+      "idempotent_H_qubits_minimum": 876,
+      "idempotent_deg_drop_witness": {
+        "a": 49,
+        "b": 57,
+        "R_val": 1571
+      }
+    },
+    "suite3_physical_primitives": {
+      "tower_counts": [
+        15,
+        6,
+        3,
+        12,
+        30
+      ],
+      "burst_0_32_symbolic": {
+        "peak_scratch_qubits": 36,
+        "T": 1164,
+        "HMR": 96,
+        "exponents_covered": 32
+      },
+      "burst_0_32_physical_lanes": 4240,
+      "burst_0_32_T": 1164,
+      "burst_0_32_HMR": 96,
+      "burst_0_32_Q": 876,
+      "TL4_cached_T": 1596,
+      "TL4_cached_CX": 382416,
+      "TL4_cached_Q": 864,
+      "TL4_zero_ancilla_T": 1596,
+      "TL4_zero_ancilla_CX": 1110044,
+      "TL4_zero_ancilla_Q": 840,
+      "TL2_zero_ancilla_T": 1428,
+      "TL2_zero_ancilla_Q": 840
+    },
+    "suite4_gate_level_protocols": {
+      "quick": false,
+      "shared_pair_sha256": "2e53884691117029329a84b7117068e43311840ba445466137b46a9b2bc8e51c",
+      "cohort_stats": {
+        "n_total": 102593,
+        "k_le_33": 90278,
+        "k_eq_33": 15711,
+        "k_eq_34": 9383,
+        "k_eq_35": 2932,
+        "k_eq_0": 4,
+        "k35_with_M0_zero": 42,
+        "k35_with_S0_zero": 3,
+        "R0_zero_cases": 74567
+      },
+      "adversarial_breakdown": {
+        "singular_hankel_0_35": 36,
+        "padding_equal_g": 12,
+        "padding_high_support": 5,
+        "k34_equal_g": 5,
+        "k34_high_equal_g": 5,
+        "k34_random": 20,
+        "k35_equal_g_consec": 6,
+        "k35_equal_g_high": 6,
+        "k35_equal_g_random": 6,
+        "k35_engineered_M0_zero": 24,
+        "k35_R_equal_and_equal_g": 4,
+        "k35_all_msb_M0_zero": 12,
+        "k35_all_msb_general": 12
+      },
+      "CRJP_R": {
+        "forward": {
+          "T": 10805,
+          "Q": 877,
+          "ops": {
+            "CX": 862102,
+            "CCX": 10697,
+            "X": 129,
+            "HMR": 723,
+            "CZ_IF": 9845,
+            "CSWAP": 108,
+            "Z_IF": 540,
+            "SWAP": 144
+          },
+          "stages": [
+            {
+              "stage": "S1_tellegen_lagrange_4",
+              "T": 1596,
+              "CCX": 1596,
+              "CSWAP": 0,
+              "HMR": 0,
+              "CX": 382416,
+              "peak_Q_so_far": 864
+            },
+            {
+              "stage": "S2_e2_e1_joint_roots_weights",
+              "T": 1271,
+              "CCX": 1163,
+              "CSWAP": 108,
+              "HMR": 435,
+              "CX": 107138,
+              "peak_Q_so_far": 877
+            },
+            {
+              "stage": "S3_dual_ruffini_unscale",
+              "T": 5610,
+              "CCX": 5610,
+              "CSWAP": 0,
+              "HMR": 96,
+              "CX": 192528,
+              "peak_Q_so_far": 877
+            },
+            {
+              "stage": "S4_moment_update_33x2",
+              "T": 2328,
+              "CCX": 2328,
+              "CSWAP": 0,
+              "HMR": 192,
+              "CX": 180020,
+              "peak_Q_so_far": 877
+            }
+          ],
+          "HMR_unpaid": 0,
+          "ledger_sha256": "e7d10513b5e940d41035efaf904923bf1d3faa1906b8f9d1bc57d16b803bb89a"
+        },
+        "inverse": {
+          "T": 10805,
+          "Q": 877,
+          "ops": {
+            "CX": 862102,
+            "CCX": 10697,
+            "HMR": 723,
+            "CZ_IF": 9845,
+            "Z_IF": 540,
+            "SWAP": 144,
+            "X": 131,
+            "CSWAP": 108
+          },
+          "stages": [
+            {
+              "stage": "S4_inv_moment_update_33x2",
+              "T": 2328,
+              "CCX": 2328,
+              "CSWAP": 0,
+              "HMR": 192,
+              "CX": 180020,
+              "peak_Q_so_far": 876
+            },
+            {
+              "stage": "S3_inv_dual_ruffini_rescale",
+              "T": 5610,
+              "CCX": 5610,
+              "CSWAP": 0,
+              "HMR": 96,
+              "CX": 192528,
+              "peak_Q_so_far": 876
+            },
+            {
+              "stage": "S2_inv_e2_e1",
+              "T": 1271,
+              "CCX": 1163,
+              "CSWAP": 108,
+              "HMR": 435,
+              "CX": 107138,
+              "peak_Q_so_far": 877
+            },
+            {
+              "stage": "S1_inv_tellegen_lagrange_4",
+              "T": 1596,
+              "CCX": 1596,
+              "CSWAP": 0,
+              "HMR": 0,
+              "CX": 382416,
+              "peak_Q_so_far": 877
+            }
+          ],
+          "HMR_unpaid": 0,
+          "ledger_sha256": "da6a3e17b81136e512fe20bfe79d06bdd81fd06b1a6e9ae309212160adfcb86b"
+        },
+        "both_ways_T": 21610,
+        "HMR_coefficients_checked": 148349478,
+        "value_errors": 0,
+        "restoration_errors": 0,
+        "HMR_errors": 0
+      },
+      "CRJP_ab": {
+        "forward": {
+          "T": 9525,
+          "Q": 876,
+          "ops": {
+            "CX": 721024,
+            "CCX": 9525,
+            "HMR": 336,
+            "Z_IF": 180,
+            "CZ_IF": 5710,
+            "SWAP": 48
+          },
+          "stages": [
+            {
+              "stage": "S1_tellegen_lagrange_2",
+              "T": 1428,
+              "CCX": 1428,
+              "CSWAP": 0,
+              "HMR": 0,
+              "CX": 336140,
+              "peak_Q_so_far": 864
+            },
+            {
+              "stage": "S2_joint_weight_split",
+              "T": 159,
+              "CCX": 159,
+              "CSWAP": 0,
+              "HMR": 48,
+              "CX": 12336,
+              "peak_Q_so_far": 876
+            },
+            {
+              "stage": "S3_dual_ruffini_unscale",
+              "T": 5610,
+              "CCX": 5610,
+              "CSWAP": 0,
+              "HMR": 96,
+              "CX": 192528,
+              "peak_Q_so_far": 876
+            },
+            {
+              "stage": "S4_moment_update_33x2",
+              "T": 2328,
+              "CCX": 2328,
+              "CSWAP": 0,
+              "HMR": 192,
+              "CX": 180020,
+              "peak_Q_so_far": 876
+            }
+          ],
+          "HMR_unpaid": 0,
+          "ledger_sha256": "9826d99993bf74d1db8f8675ce32472384018a2c4ea5f5e7201397094d551b13"
+        },
+        "inverse": {
+          "T": 9525,
+          "Q": 876,
+          "ops": {
+            "CX": 721024,
+            "CCX": 9525,
+            "HMR": 336,
+            "CZ_IF": 5710,
+            "Z_IF": 180,
+            "SWAP": 48
+          },
+          "stages": [
+            {
+              "stage": "S4_inv_moment_update_33x2",
+              "T": 2328,
+              "CCX": 2328,
+              "CSWAP": 0,
+              "HMR": 192,
+              "CX": 180020,
+              "peak_Q_so_far": 876
+            },
+            {
+              "stage": "S3_inv_dual_ruffini_rescale",
+              "T": 5610,
+              "CCX": 5610,
+              "CSWAP": 0,
+              "HMR": 96,
+              "CX": 192528,
+              "peak_Q_so_far": 876
+            },
+            {
+              "stage": "S2_inv_joint_weight_split",
+              "T": 159,
+              "CCX": 159,
+              "CSWAP": 0,
+              "HMR": 48,
+              "CX": 12336,
+              "peak_Q_so_far": 876
+            },
+            {
+              "stage": "S1_inv_tellegen_lagrange_2",
+              "T": 1428,
+              "CCX": 1428,
+              "CSWAP": 0,
+              "HMR": 0,
+              "CX": 336140,
+              "peak_Q_so_far": 876
+            }
+          ],
+          "HMR_unpaid": 0,
+          "ledger_sha256": "a8a852ad9b49463929a9a9d9974b9fdfedbcebf0f799e5ed2a08eb570298dd5f"
+        },
+        "both_ways_T": 19050,
+        "HMR_coefficients_checked": 68942496,
+        "value_errors": 0,
+        "restoration_errors": 0,
+        "HMR_errors": 0
+      },
+      "seconds": 304.29
+    },
+    "suite5_downstream_and_budget": {
+      "downstream_reconstruction_checks": 72,
+      "comparisons_E35_E34_one_way_T": {
+        "group16_updates_only_no_exchange": 4608,
+        "chair_RETURN_md_given_ab_ND": 11322,
+        "astra_REPORT_md_orig_given_ab_ND": 12138,
+        "astra_REPORT_md_repriced_given_ab_ND": 11355,
+        "NEW_CRJP_R_only_R_finds_ab": 10805,
+        "NEW_CRJP_ab_given_R_and_ab": 9525,
+        "delta_CRJP_R_vs_RETURN_one_way": -517,
+        "delta_CRJP_ab_vs_RETURN_one_way": -1797,
+        "delta_CRJP_ab_vs_astra_repriced_one_way": -1830
+      },
+      "comparisons_E35_E34_both_ways_T": {
+        "diagnostic_equal_share_with_updates_Q876": 22020.964505,
+        "chair_RETURN_md_both_ways": 22644,
+        "NEW_CRJP_R_both_ways_Q877": 21610,
+        "NEW_CRJP_ab_both_ways_Q876": 19050
+      },
+      "R0": 1.1912604648115832,
+      "projected_total_budget_Q876": 317236.4320781094,
+      "projected_total_budget_Q877": 316513.38631409203,
+      "group16_verified_partial_T": 112357,
+      "first_missing_operation": "Reversible in-place conversion S[0..69] <-> (S[0..36], R[0..32]) (or (S[0..34], a, b, R[0..32])) and downstream E33..E4 selectors."
+    },
+    "peak_RSS_bytes": 152825856,
+    "seconds": 350.283
+  },
+  "PROJECTED": {
+    "CRJP_R_both_ways_T": 21610,
+    "CRJP_R_local_Q": 877,
+    "CRJP_ab_both_ways_T": 19050,
+    "CRJP_ab_local_Q": 876,
+    "missing_for_full_circuit": "In-place selector/converter S[0..69] <-> (S[0..36], R) (or (S[0..34], a, b, R)) and downstream E33..E4 selectors.",
+    "global_Q": null,
+    "global_T": null,
+    "build_approved": false
+  }
+}

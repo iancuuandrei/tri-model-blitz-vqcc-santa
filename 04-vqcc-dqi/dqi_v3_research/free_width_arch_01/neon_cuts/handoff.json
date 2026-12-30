@@ -1,0 +1,115 @@
+{
+  "track": "neon_cuts",
+  "input": {
+    "gate_circuit_1_coherent_cut_boundary": "74 active GF(4096) words (N[0..17], D[1..18], P[0..16], Q[0..17], U, d0, d1) [888 Q] + 34 untouched live environment words W[36..69] [408 Q] => base_live_Q = 1296 (0 overlap with W[36..69])",
+    "gate_circuit_2_slack_d1sq_and_cut_probe": "71 persistent GF(4096) words: 70-word split state (N1[0..17], D1[1..18], W[36..69]) [840 Q] + 1 slack word U [12 Q] => base_live_Q = 852"
+  },
+  "output": {
+    "gate_circuit_1_coherent_cut_boundary": "Coherent 4-branch transition (b17_18, b16_18, b17_17, ovf identity bypass) updating (N, D, P, Q, U, d0, d1) with 0 live control flags and 0 permutation of W[36..69]; on b17_17 routes Delta_35 into slack word U with d0=d1=0",
+    "gate_circuit_2_slack_d1sq_and_cut_probe": "Branch-free D1^2 slack coupling W[36+2k-1] ^= U * D1[k]^2 (k=1..17) with local Bezout cut probe c=[N1[17]==0 & D1[18]==0] computed and cleanly uncomputed to |0>"
+  },
+  "compatible_with": [
+    "../chair/lifting.py (m in {17, 18} adaptive top split, 1-slack zero-permutation layout)",
+    "../chair/pivot.py (ExactGateSim, inv_into, zero, xorprod, payprod)",
+    "../chair/leaf.py (unit Padé leaf and HMR payment discipline)"
+  ],
+  "forward_T": {
+    "gate_circuit_1_coherent_cut_boundary": 8447,
+    "gate_circuit_2_slack_d1sq_and_cut_probe": 760,
+    "gate_circuit_2_disjoint_breakdown": {
+      "cut_probe": 23,
+      "branch_free_d1sq_slack_coupling": 714,
+      "cut_uncompute": 23
+    },
+    "complete_S_to_DN": null
+  },
+  "return_T": {
+    "gate_circuit_1_coherent_cut_boundary": 8459,
+    "gate_circuit_2_slack_d1sq_and_cut_probe": 760,
+    "complete_S_to_DN": null
+  },
+  "peak_Q": {
+    "gate_circuit_1_coherent_cut_boundary": 1402,
+    "gate_circuit_1_disjoint_breakdown": {
+      "persistent_70_words": 840,
+      "cofactors_P_Q_35_words": 420,
+      "slack_and_discrepancies_U_d0_d1_3_words": 36,
+      "clean_aux_ancillas": 106
+    },
+    "gate_circuit_2_slack_d1sq_and_cut_probe": 875,
+    "gate_circuit_2_disjoint_breakdown": {
+      "persistent_70_words": 840,
+      "slack_word_U": 12,
+      "d1sq_coupling_aux": 0,
+      "cut_probe_aux": 23
+    },
+    "complete_S_to_DN": null
+  },
+  "HMR": {
+    "gate_circuit_1_forward": 1245,
+    "gate_circuit_1_reverse": 1245,
+    "gate_circuit_1_max_pending": 12,
+    "gate_circuit_1_total_checked_lanes": 256664220,
+    "gate_circuit_2_forward": 44,
+    "gate_circuit_2_reverse": 44,
+    "gate_circuit_2_max_pending": 1,
+    "gate_circuit_2_total_checked_lanes": 9070864
+  },
+  "scope": "Gate-level reversible verification of coherent Padé cut selection (16/17 <-> 17/18) and 1-slack zero-permutation D1^2 coupling with Bezout flag uncomputation across 103,078 shots (102,400 weighted + 14 historical + 631 direct.special()+0 + 33 long-jump/low-weight witnesses), plus exact Lemma 1 valid-RS 70-word collision impossibility and s-slack width/budget obstruction proofs. Scoped negative verdict for <300B under separated lifting.",
+  "verified": {
+    "receipt_lf_sha256": "1f5255f65a193f8d2534d1edbca0d40e7fa60370b68cc3a6d1639cb8c5a30cc0",
+    "receipt_disk_sha256": "ac033b0e5ed830b79b59d2dde21326b6bc6a7e2593e05828f1a315624edd5f2f",
+    "guard_peak_RSS_bytes": 114364416,
+    "guard_runtime_s": 40.959,
+    "input_S_sha256": "70d5835bf7d6fb007428f18b599f5f2e9524ee8e3843b6589165b11ee27d40ac",
+    "total_shots": 103078,
+    "weighted_102400_branches": {
+      "b17_18": 102332,
+      "b16_18": 30,
+      "b17_17": 38,
+      "ovf": 0
+    },
+    "historical_14_branches": {
+      "b17_18": 14,
+      "b16_18": 0,
+      "b17_17": 0,
+      "ovf": 0
+    },
+    "direct_special_631_branches": {
+      "b17_18": 249,
+      "b16_18": 15,
+      "b17_17": 35,
+      "ovf": 332
+    },
+    "targeted_33_branches": {
+      "b17_18": 1,
+      "b16_18": 1,
+      "b17_17": 5,
+      "ovf": 26
+    },
+    "lemma1_zero_slack_collisions_verified": 2,
+    "bezout_endpoint_violations": 0,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "hmr_errors": 0
+  },
+  "projected": {
+    "optimistic_screen_baseline_Q889_B": 303.317717959,
+    "gate1_peak_Q1402_DN_budget_T": -4771.341,
+    "streaming_1slack_Q895_gate2_only_DN_B": 308.876241,
+    "streaming_1slack_Q895_gate1_plus_gate2_DN_B": 325.008443,
+    "streaming_1slack_Q901_gate2_only_DN_B": 309.132268,
+    "streaming_1slack_Q901_gate1_plus_gate2_DN_B": 325.481493,
+    "full_unitarity_s18_Q1056_screen_DN_B": 375.086371607,
+    "complete_Q": null,
+    "charged_T": null
+  },
+  "missing": [
+    "in-place cofactor (P1, Q1) streaming/refresh without 420-Q holding width",
+    "coherent routing of variable-size right child (r=17 vs r=18) and merge (N1, D1, N2, D2) -> (N, D)",
+    "reversible uncomputation of (N1, D1) and cut choice from final merged (N, D)",
+    "recursive coherent cut handling across all 34 internal splits of n=35 and general long jumps d>=3 / low weights k<=16 (m<=16)"
+  ],
+  "net_saving": null,
+  "build": false
+}

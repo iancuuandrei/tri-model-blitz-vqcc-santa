@@ -1,0 +1,198 @@
+{
+  "official": {
+    "verified": true,
+    "A": 1219,
+    "J": 5,
+    "n_loaders": 2,
+    "words_sha256": "7da7cb2d1283311bfdf31adbcea8b8dfd8e7cfb77f36be91497ae2303313717b",
+    "submission_or_family_sha256": "7a74d7074dcf93389ccc971e75509d6606deb34fd0fa6bd021d0609c16f96969",
+    "expected_one_way_pass": 557.0,
+    "observed_mean_one_way_pass": 557.0,
+    "salt_std_one_way_pass": 0.0,
+    "total_ccz_if": 0,
+    "max_qubits": 120,
+    "shots_per_addr_per_dir": 64,
+    "word_errors": 0,
+    "phase_errors": 0,
+    "selection_errors": 0,
+    "scratch_errors": 0,
+    "z_pow": 0,
+    "batches": [
+      {
+        "salt": "158-dense-0",
+        "seed": "86461515616067513431087566875155722143776042077449471411435471554581972054709",
+        "repeats": 16,
+        "toffoli_both": 1114.0,
+        "toffoli_one_way": 557.0,
+        "total_executed": 21727456,
+        "peak_rss_mb": 149.94
+      },
+      {
+        "salt": "158-dense-1",
+        "seed": "19950864662532959866109185046323072804517719986285220468029755670778035815443",
+        "repeats": 16,
+        "toffoli_both": 1114.0,
+        "toffoli_one_way": 557.0,
+        "total_executed": 21727456,
+        "peak_rss_mb": 149.94
+      },
+      {
+        "salt": "158-dense-2",
+        "seed": "45127060703412268382086004406765859483091881777073944442225307216931346347015",
+        "repeats": 16,
+        "toffoli_both": 1114.0,
+        "toffoli_one_way": 557.0,
+        "total_executed": 21727456,
+        "peak_rss_mb": 149.94
+      },
+      {
+        "salt": "158-dense-3",
+        "seed": "55283779171314253412483386809150271301059206683633634935209976563918609129093",
+        "repeats": 16,
+        "toffoli_both": 1114.0,
+        "toffoli_one_way": 557.0,
+        "total_executed": 21727456,
+        "peak_rss_mb": 149.94
+      }
+    ],
+    "records": [
+      {
+        "k": 0,
+        "sha256": "1532a22f81f454a41086d4d013bc7201b5ae4d0aa4e095777db6eed5ea296cbc",
+        "symbolic_mode": "strict",
+        "ccx": 281,
+        "ccz_if": 0,
+        "expected_one_way": 281.0,
+        "qubits": 120,
+        "instructions": 43826,
+        "hmr": 80
+      },
+      {
+        "k": 1,
+        "sha256": "bff16e30c666ef16ba22081e9395c5207d77b15de29fc9aa6a91d9ea895c748e",
+        "symbolic_mode": "trajectory",
+        "ccx": 276,
+        "ccz_if": 0,
+        "expected_one_way": 276.0,
+        "qubits": 115,
+        "instructions": 43996,
+        "hmr": 75
+      }
+    ],
+    "seconds": 11.16,
+    "peak_rss_mb": 149.94
+  },
+  "details": [
+    {
+      "key": "dense1219_0",
+      "extra": {},
+      "meta": {
+        "engine": "engine47_v10",
+        "A": 1219,
+        "J": 5,
+        "H": 77,
+        "H_eff": 77,
+        "t_hyperplane": false,
+        "rank": 30,
+        "L": 15,
+        "n_borrow_zero": 0,
+        "n_planted_high": 0,
+        "components": {
+          "high": 69,
+          "low": 11,
+          "writes": 201
+        },
+        "ccx": 281,
+        "ccz_if": 0,
+        "expected_one_way": 281.0,
+        "evictions": 0,
+        "bracket_cx_x": 0,
+        "word_cx": 0,
+        "plan_name": "555_full_p012",
+        "dts": [
+          16,
+          16,
+          16
+        ],
+        "gl11_idx": 0,
+        "zero_rels": [],
+        "mode": "strict",
+        "seconds": 15.2,
+        "peak_rss_mb": 143.29
+      },
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 119)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 149",
+        "remove HMR 16776",
+        "remove CZ 16777",
+        "last word"
+      ],
+      "sha256": "1532a22f81f454a41086d4d013bc7201b5ae4d0aa4e095777db6eed5ea296cbc",
+      "fixture": "3cb5c36a6ebb34fd8ce551fd221697b056ffd39ea9661013fe5782584d7593cf",
+      "qubits": 120
+    },
+    {
+      "key": "dense1219_1",
+      "extra": {},
+      "meta": {
+        "engine": "engine47_v10",
+        "A": 1219,
+        "J": 5,
+        "H": 77,
+        "H_eff": 77,
+        "t_hyperplane": false,
+        "rank": 30,
+        "L": 15,
+        "n_borrow_zero": 0,
+        "n_planted_high": 5,
+        "components": {
+          "high": 64,
+          "low": 11,
+          "writes": 201
+        },
+        "ccx": 276,
+        "ccz_if": 0,
+        "expected_one_way": 276.0,
+        "evictions": 0,
+        "bracket_cx_x": 0,
+        "word_cx": 11,
+        "plan_name": "555_full_p012",
+        "dts": [
+          16,
+          16,
+          16
+        ],
+        "gl11_idx": 0,
+        "zero_rels": [],
+        "mode": "trajectory",
+        "seconds": 14.48,
+        "peak_rss_mb": 149.94
+      },
+      "mutations": [
+        "('X', 0)",
+        "('X', 11)",
+        "('X', 45)",
+        "('X', 114)",
+        "('CX', 11, 12)",
+        "('Z_POW', 0, 0.5)",
+        "('HMR', 11, 0)",
+        "('Z', 0, 0)",
+        "remove CCX 218",
+        "remove HMR 16398",
+        "remove CZ 16399",
+        "last word"
+      ],
+      "sha256": "bff16e30c666ef16ba22081e9395c5207d77b15de29fc9aa6a91d9ea895c748e",
+      "fixture": "3a49bb1c4cea0299041a92c3cc5d7c7fec3f9840a3c283cdfa4cf8b2081e0c25",
+      "qubits": 115
+    }
+  ],
+  "peak": 149938176
+}

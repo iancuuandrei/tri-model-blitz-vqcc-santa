@@ -1,0 +1,64 @@
+{
+  "track": "astra_scan",
+  "source_call": "../../source76/trace_scan.py:install.run -> ../../source76/dynamic55.py:Shortener.cell (SCAN55=Full)",
+  "inputs": [
+    "36 cuvinte D, 35 cuvinte K, măști #76 după scalare, 4026 puncte",
+    "865 Q la intrare, 14 acumulatoare, 10 fire locale"
+  ],
+  "outputs": [
+    "D, K și măști restaurate",
+    "faza XOR [D(x)=0] ori paritatea selectată din K(x)",
+    "auxiliari curați"
+  ],
+  "baseline_T": 43965.04040690104,
+  "candidate_T": null,
+  "net_saved_T": null,
+  "peak_Q": null,
+  "coverage": {
+    "status": "VERIFIED local · excludere fără candidat calificat",
+    "spectral_exponents": 4095,
+    "weighted_D_only": 102400,
+    "historical_Df": 14,
+    "block107_phase_checks": 1753088,
+    "block71_arbitrary_pairs": 512,
+    "local_errors": 0,
+    "cap_net_T_selected_bit": 277.9813986463248,
+    "cap_net_T_quadratic_both_words": 293.4411687240849,
+    "cap_net_T_selected_bit_any_mask": 497,
+    "peak_Q_reference": 889,
+    "projected_peak_Q_isolated_blocks": 876,
+    "projected_peak_Q_other_stages": 889,
+    "projected_71_active_T": 1550,
+    "projected_107_active_T": 1176
+  },
+  "HMR": "Verificat separat fiecare coeficient al semnului pe ambele roluri. Ștergerea lui Tr(λDK) folosește un rezultat și 12 CZ condiționate. Fără verificare la nivel de circuit integral.",
+  "assumptions": [
+    "O trecere, 14 fire de combinații XOR, recuperări locale exacte modulo funcții afine, fază locală.",
+    "Aceleași măști și aceleași costuri în celelalte etape. Media Chien este reziduul din arhivă.",
+    "Identități polinomiale pentru D de grad cel mult 35 și K de grad cel mult 34. Cazul monic este separat.",
+    "Orice funcție de D și un bit selectat sau funcții pătratice de D și K integrale."
+  ],
+  "missing": [
+    "Fără economie declarată, fără generator, fără verificator oficial și fără cost după compilare.",
+    "Eșantionul w_k² și martorii istorici acoperă D la blocul 107. Interacțiunile neliniare între poziții și alte promisiuni fizice rămân deschise."
+  ],
+  "files": [
+    "REPORT.md",
+    "check.py",
+    "receipt.json",
+    "handoff.json"
+  ],
+  "sources": [
+    "../../source76/trace_scan.py",
+    "../../source76/dynamic55.py",
+    "../../source76/trace_plan.py",
+    "../../source76/charge_trace.py",
+    "../../source76/vendor/dqi_source.zip",
+    "../../source76/cases63.json",
+    "../../source76/additional76.json",
+    "../../council/chair/projective.py",
+    "../../audit/budget.json",
+    "../../../dqi_astra76_grandfusion_q889/RESULTS.json",
+    "../../../dqi_astra76_grandfusion_q889/evidence.zip (audit/ranks76.json)"
+  ]
+}

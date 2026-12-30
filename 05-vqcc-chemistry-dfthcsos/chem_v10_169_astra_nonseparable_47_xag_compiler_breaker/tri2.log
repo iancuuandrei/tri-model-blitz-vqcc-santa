@@ -1,0 +1,14 @@
+{'engine': 'cascade_3_2_6', 'components': {'decoder': 45, 'mixed': 480, 'writes': 210}, 'shared_uses': 0, 'ccx': 735, 'ccz_total': 1, 'ccz_single': 1, 'ccz_batched_ks': [], 'expected_one_way': 735.5, 'variance_one_way': 0.25}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_169_astra_nonseparable_47_xag_compiler_breaker\tri169.py", line 99, in <module>
+    bench(f'tri{l}_B1',x,y,out)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_169_astra_nonseparable_47_xag_compiler_breaker\bench169.py", line 6, in bench
+    v=verify_single_kmb(raw,x,y,mode=mode,salt=name,repeats=16)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_153_neon_b79_compiler_v153_and_batched_cczif\verify153.py", line 405, in verify_single_kmb
+    prove_symbolic(ops, nq, x_in, y_out, mode=mode, zero_rels=zero_rels)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_153_neon_b79_compiler_v153_and_batched_cczif\verify153.py", line 382, in prove_symbolic
+    assert q == want, "Symbolic final state mismatch!"
+           ^^^^^^^^^
+AssertionError: Symbolic final state mismatch!

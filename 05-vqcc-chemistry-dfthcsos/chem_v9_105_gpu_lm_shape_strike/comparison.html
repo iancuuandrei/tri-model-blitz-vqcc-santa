@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;color:var(--foreground,#202830);font:13px var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+.head,.row{display:grid;grid-template-columns:81px 1fr 67px 77px;gap:8px;align-items:center}
+.head{font-size:11px;color:var(--muted-foreground,#78808a);padding-bottom:7px;border-bottom:1px solid var(--border,#ddd)}
+.row{min-height:32px}
+.row>*:nth-child(n+3),.head>*:nth-child(n+3){text-align:right}
+.track{height:8px;position:relative;background:var(--secondary,#edf1f3);border-radius:8px}
+.track:after{content:'';position:absolute;left:25%;top:-5px;height:18px;border-left:1.5px dashed var(--foreground,#2a3642)}
+.line{height:8px;border-radius:8px;background:var(--chart-2,#517caa)}
+.pass .line{background:var(--success,#198560)}
+.pass b{color:var(--success,#198560)}
+.other .line{background:var(--muted-foreground,#8a949e)}
+p{font-size:12px;line-height:1.55;color:var(--muted-foreground,#75828d);margin:7px 0}
+.g{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:15px 0 6px}
+@media(max-width:450px){body{font-size:12px}.row,.head{grid-template-columns:68px 1fr 52px 63px;gap:5px}}
+</style>
+<body><div class="head"><div>R / B / C</div><div>13.5 gate</div><div>mHa</div><div>Projected</div></div><div class="g">Under 238M at 3,217 CCX per pass</div><div class="row pass" title="λ_eff 46.969757582"><div>15/95/29</div><div class="track"><div class="line" style="width:14.7578%"></div></div><b>12.4758</b><div>231.79M</div></div><div class="row pass" title="λ_eff 46.999018869"><div>24/63/24</div><div class="track"><div class="line" style="width:24.7187%"></div></div><b>13.4719</b><div>218.05M</div></div><div class="row " title="λ_eff 46.955057474"><div>24/63/22</div><div class="track"><div class="line" style="width:41.3678%"></div></div><b>15.1368</b><div>213.87M</div></div><div class="row " title="λ_eff 46.961522690"><div>13/95/33</div><div class="track"><div class="line" style="width:48.2961%"></div></div><b>15.8296</b><div>230.99M</div></div><div class="row " title="λ_eff 46.971765648"><div>16/79/27</div><div class="track"><div class="line" style="width:80.6030%"></div></div><b>19.0603</b><div>222.58M</div></div><div class="row " title="λ_eff 46.975552675"><div>20/63/26</div><div class="track"><div class="line" style="width:90.8097%"></div></div><b>20.0810</b><div>213.31M</div></div><div class="g">Controls above 238M at the same loader cost</div><div class="row other" title="λ_eff 46.959556206"><div>9/127/48</div><div class="track"><div class="line" style="width:15.7439%"></div></div><b>12.5744</b><div>248.99M</div></div><div class="row other" title="λ_eff 46.948194044"><div>9/127/46</div><div class="track"><div class="line" style="width:24.3860%"></div></div><b>13.4386</b><div>245.93M</div></div><div class="row other" title="λ_eff 46.991677884"><div>9/127/45</div><div class="track"><div class="line" style="width:28.2132%"></div></div><b>13.8213</b><div>244.67M</div></div><div class="row other" title="λ_eff 46.947445578"><div>9/127/44</div><div class="track"><div class="line" style="width:34.4640%"></div></div><b>14.4464</b><div>242.90M</div></div><p>Bars span 11–21 mHa. The dashed line marks 13.5 mHa. Each row uses the lowest replayed error with λ_eff below 47. Projections assume continuous λ_eff and a hypothetical loader.</p></body></html>

@@ -1,0 +1,159 @@
+--- a/front.py
++++ b/front.py
+@@ -112,27 +112,67 @@
+                     tgt_f = [y] + tgt
+                     pos7 = len(c.ops)
+                     d7 = NW.fwd(c, src_f, tgt_f, a)
+-                    def undo_div1_j7(src_f=src_f, tgt_f=tgt_f, a=a, d7=d7, y=y, s6=sig[6], s4=sig[4], rm5=tgt[0], rm4=tgt[1]):
++                    def undo_div1_j7(src_f=src_f, tgt_f=tgt_f, a=a, d7=d7, x=x, y=y, rm5=tgt[0], rm4=tgt[1], rm3=tgt[2]):
++                        # Free affine carries c1,c2,c3 + early wire release of rm5,rm3 +
++                        # generalized Theorem 3 HMR+CCZ (live-wire cin) erasure of c4 from c2 on rm4 (-0.50 T net).
+                         c.flip(tgt_f)
++                        # Bit 0: restore y = ~pre_0
+                         NW._xor_src(c, src_f[0], tgt_f[0]); NW._xor_lit(c, NW._lit(a), tgt_f[0])
+-                        c1 = _compute_s_carry(c, NW, src_f[0], tgt_f[0], NW._lit(a), d7.get(1))
+-                        NW._xor_src(c, src_f[1], tgt_f[1]); c.cx(c1, tgt_f[1])
+-                        c2 = _compute_s_carry(c, NW, src_f[1], tgt_f[1], ("w", c1, 0), d7.get(2))
+-                        _erase_s_carry(c, NW, src_f[0], tgt_f[0], NW._lit(a), c1)
+-                        # r[-5] restored to s6 ^ y ^ a -> zero & free!
+-                        c.xor(rm5, s6, y, a)
++                        # Bit 1: transform rm5 in-place to c1, pay d7[1], erase via HMR+CZ (0 T) & free rm5
++                        c.xor(rm5, a, x, y, src_f[1])
++                        if 1 in d7: c.z(rm5, d7[1])
++                        m1 = c.hmr(rm5)
+                         c.free_([rm5])
+-                        NW._xor_src(c, src_f[2], tgt_f[2]); c.cx(c2, tgt_f[2])
+-                        c3 = _compute_s_carry(c, NW, src_f[2], tgt_f[2], ("w", c2, 0), d7.get(3))
+-                        # r[-4] restored to ONE ^ s6 ^ s4 ^ a -> zero & free!
+-                        c.xor(rm4, ONE, s6, s4, a)
++                        c.z(a, m1)
++                        c.x(y); c.cx(a, x); c.cx(a, y)
++                        c.cz(x, y, m1)
++                        c.cx(a, y); c.cx(a, x); c.x(y)
++                        # Bit 2: transform rm4 in-place to c2, pay d7[2] (keep c2 on rm4)
++                        c.xor(rm4, ONE, a, x, src_f[1], src_f[2])
++                        if 2 in d7: c.z(rm4, d7[2])
++                        # Bit 3: transform rm3 in-place to c3, pay d7[3]
++                        c.xor(rm3, a, x, y, src_f[1], src_f[2], src_f[3])
++                        if 3 in d7: c.z(rm3, d7[3])
++                        # Compute w_c4 = MAJ(src_f[3], pre_3, c3) onto clean wire (1 ANDC), pay d7[4]
++                        c.xor(a, ONE, x, y, src_f[1], src_f[2])
++                        c.cx(rm3, src_f[3]); c.cx(rm3, a)
++                        w_c4 = c.and_compute(src_f[3], a)
++                        c.cx(rm3, w_c4)
++                        c.cx(rm3, a); c.cx(rm3, src_f[3])
++                        c.xor(a, ONE, x, y, src_f[1], src_f[2])
++                        if 4 in d7: c.z(w_c4, d7[4])
++                        # Erase c3 on rm3 using c2 on rm4 (0 T and_erase) & free rm3 -> C = 6 for L = 8!
++                        c.xor(a, x, src_f[1])
++                        c.cx(rm4, rm3)
++                        c.cx(rm4, src_f[2]); c.cx(rm4, a)
++                        c.and_erase(src_f[2], a, rm3)
++                        c.cx(rm4, a); c.cx(rm4, src_f[2])
++                        c.xor(a, x, src_f[1])
++                        # Upper adder: L = 8 carries in C = 6 clean wires (10.00 T)
++                        NW.game_add(c, src_f[4:], tgt_f[4:], w_c4, {k-4:m for k,m in d7.items() if k>4}, len(c.free))
++                        # Erase w_c4 = c4 from c2 on rm4 via generalized Theorem 3 HMR+CCZ (0.50 T)
++                        m4 = c.hmr(w_c4)
++                        c.free_([w_c4])
++                        c.z(rm4, m4)
++                        c.xor(a, ONE, x, y, src_f[1], src_f[2])
++                        c.cx(rm4, src_f[3]); c.cx(rm4, a)
++                        c.cz(src_f[3], a, m4)
++                        c.cx(rm4, a); c.cx(rm4, src_f[3])
++                        c.xor(a, ONE, x, y, src_f[1], src_f[2])
++                        c.xor(src_f[3], ONE, a, x, y, src_f[1], src_f[2])
++                        c.cx(rm4, src_f[2])
++                        c.xor(a, x, src_f[1], rm4)
++                        c.ccz(src_f[3], src_f[2], a, m4)
++                        c.xor(a, x, src_f[1], rm4)
++                        c.cx(rm4, src_f[2])
++                        c.xor(src_f[3], ONE, a, x, y, src_f[1], src_f[2])
++                        # Erase c2 on rm4 via cross (paid for 0 T in j=6)
++                        c.ops.append(("HMR", rm4, cross))
+                         c.free_([rm4])
+-                        NW.game_add(c, src_f[3:], tgt_f[3:], c3, {k-3:m for k,m in d7.items() if k>3}, len(c.free))
+-                        c.reclaim([rm4]); c.xor(rm4, ONE, s6, s4, a)
+-                        _erase_s_carry(c, NW, src_f[2], tgt_f[2], ("w", c2, 0), c3)
+-                        c.ops.append(("HMR", c2, cross))
+-                        c.free_([c2])
+-                        c.reclaim([rm5]); c.xor(rm5, s6, y, a)
++                        # Reclaim rm3, rm4, rm5 and restore ~pre_3, ~pre_2, ~pre_1
++                        c.reclaim([rm3]); c.xor(rm3, a, x, y, src_f[1], src_f[2])
++                        c.reclaim([rm4]); c.xor(rm4, ONE, a, x, src_f[1])
++                        c.reclaim([rm5]); c.xor(rm5, a, x, y)
+                         c.flip(tgt_f)
+                     c.install(pos7, undo_div1_j7)
+                     f7 = c.ops[pos7:]
+@@ -180,14 +220,56 @@
+             pos6 = len(c.ops)
+             d6 = NW.fwd(c, bits, tgt, cin)
+             def undo_div1_j6(bits=bits, tgt=tgt, cin=cin, d6=d6, a=a, s5=sig[5], s4=sig[4]):
++                # Free affine carry c1 + early release of tgt[0],tgt[1] + cross settlement +
++                # generalized Theorem 3 HMR+CCZ (live-wire cin) erasure of c2 (-0.50 T net).
+                 c.flip(tgt)
++                # Bit 0: restore tgt[0] = ~pre_0, zero & free
+                 NW._xor_src(c, bits[0], tgt[0]); NW._xor_lit(c, NW._lit(cin), tgt[0])
+-                c1 = _compute_s_carry(c, NW, bits[0], tgt[0], NW._lit(cin), d6.get(1))
+                 c.xor(tgt[0], ONE, s5, s4, a); c.free_([tgt[0]])
+-                NW.game_add(c, bits[1:], tgt[1:], c1, {k-1:m for k,m in d6.items() if k>1}, len(c.free),
+-                            settle_inner=(cross, cin, s5, s4))
++                # Bit 1: transform tgt[1] in-place to c1, pay d6[1]
++                c.xor(tgt[1], a, s4, bits[0], bits[1])
++                if 1 in d6: c.z(tgt[1], d6[1])
++                # Compute w_c2 = MAJ(bits[1], pre_1, c1) onto clean wire (1 ANDC), pay d6[2]
++                c.xor(s4, ONE, a, bits[0])
++                c.cx(tgt[1], bits[1]); c.cx(tgt[1], s4)
++                w_c2 = c.and_compute(bits[1], s4)
++                c.cx(tgt[1], w_c2)
++                c.cx(tgt[1], s4); c.cx(tgt[1], bits[1])
++                c.xor(s4, ONE, a, bits[0])
++                if 2 in d6: c.z(w_c2, d6[2])
++                # Pay cross (c2 of row 7) while both c1 (tgt[1]) and c2 (w_c2) are live (0 T)!
++                s_top = tgt[-1]
++                c.neg(cross)
++                for u, wv in ((cin, s5), (cin, s4), (s5, s4)):
++                    c.cz(u, wv, cross)
++                for u in (s5, bits[1], bits[2], tgt[2], tgt[1], w_c2):
++                    c.cz(s_top, u, cross)
++                # Erase c1 on tgt[1] via HMR+CZ (0 T) & free tgt[1] -> C = 8 for L = 8!
++                m1 = c.hmr(tgt[1])
++                c.free_([tgt[1]])
++                c.z(cin, m1)
++                c.cx(cin, bits[0]); c.cx(s4, s5)
++                c.cz(bits[0], s5, m1)
++                c.cx(s4, s5); c.cx(cin, bits[0])
++                # Upper adder: L = 8 carries in C = 8 clean wires (9.00 T, 0.00 overhead!)
++                NW.game_add(c, bits[2:], tgt[2:], w_c2, {k-2:m for k,m in d6.items() if k>2}, len(c.free))
++                # Erase w_c2 = c2 via generalized Theorem 3 HMR+CCZ from live-wire cin (0.50 T)
++                m2 = c.hmr(w_c2)
++                c.free_([w_c2])
++                c.z(cin, m2)
++                c.xor(s4, ONE, bits[0])
++                c.cx(cin, bits[1])
++                c.cz(bits[1], s4, m2)
++                c.cx(cin, bits[1])
++                c.xor(s4, ONE, bits[0])
++                c.xor(bits[1], ONE, cin, s4, bits[0])
++                c.cx(cin, bits[0]); c.cx(s4, s5)
++                c.ccz(bits[1], bits[0], s5, m2)
++                c.cx(s4, s5); c.cx(cin, bits[0])
++                c.xor(bits[1], ONE, cin, s4, bits[0])
++                # Reclaim tgt[1], tgt[0] and restore ~pre_1, ~pre_0
++                c.reclaim([tgt[1]]); c.xor(tgt[1], a, s4, bits[0])
+                 c.reclaim([tgt[0]]); c.xor(tgt[0], ONE, s5, s4, a)
+-                _erase_s_carry(c, NW, bits[0], tgt[0], NW._lit(cin), c1)
+                 c.flip(tgt)
+             c.install(pos6, undo_div1_j6)
+             f6 = c.ops[pos6:]
+--- a/vendor/invsqrt_fc_narrow.py
++++ b/vendor/invsqrt_fc_narrow.py
+@@ -642,7 +642,7 @@
+           "top": top,
+           "credit": lambda k,l,h: c.ops.append(("CREDIT",carry[F+k][1],l,h)),
+           "mark": lambda m: c.ops.append(m)}
+-    if c.tags and c.tags[-1][1] in ('DIV2','FIVE','LIFT','BM_HEAD','BM','BM_TAIL'):
++    if c.tags and c.tags[-1][1] in ('DIV1','DIV2','FIVE','LIFT','BM_HEAD','BM','BM_TAIL'):
+         cb['pay2']=lambda k,b:pay2(F+k,b)
+     got = run_moves(L, C, list(moves), cb)
+     assert got is not None and abs(got + (0.5 if release else 0) - cost) < 1e-9

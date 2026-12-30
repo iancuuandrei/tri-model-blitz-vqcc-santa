@@ -1,0 +1,85 @@
+{
+  "VERIFIED": {
+    "labels": {
+      "fresh17": {
+        "extract | polarized_gf16_kernels.py:1647/gf24_inverse_deferred_169 > polarized_gf16_kernels.py:1603/inverse_twelve_deferred_57": 51,
+        "converter | stack_core.py:106/scalar > inverse17.py:112/fresh57": 17,
+        "converter_return | stack_core.py:106/scalar > inverse17.py:112/fresh57": 17,
+        "terminal_return | endnode.py:270/reverse > polarized_gf16_kernels.py:1829/dependent_opt_w3": 17,
+        "terminal_return | endnode.py:341/reverse > polarized_gf16_kernels.py:1773/divide_opt_retained": 17,
+        "extract_return | polarized_gf16_kernels.py:1690/gf24_inverse_closed_231 > polarized_gf16_kernels.py:1603/inverse_twelve_deferred_57": 51
+      },
+      "narrow19": {
+        "extract | stack_core.py:153/deferred > lift64.py:47/inverse12": 570,
+        "converter | nested_norm_inverse.py:79/inverse_twelve_deferred > inverse20.py:69/dispatch": 456,
+        "converter_return | nested_norm_inverse.py:79/inverse_twelve_deferred > inverse20.py:69/dispatch": 456,
+        "converter_return | npclose.py:55/_body > inverse20.py:69/dispatch": 152,
+        "converter_return | leaf_schedule.py:52/leaf_div > phase6.py:67/phase": 19,
+        "converter_return | return_pass.py:84/stream > inverse20.py:69/dispatch": 304,
+        "synthesis_return | npclose.py:55/_body > inverse20.py:69/dispatch": 627,
+        "extract_return | nested_norm_inverse.py:79/inverse_twelve_deferred > inverse20.py:69/dispatch": 285,
+        "extract_return | phase6.py:107/<lambda> > phase6.py:67/phase": 266,
+        "extract_return | last_return_retained_norm.py:35/inverse_twelve_keep_child > inverse20.py:69/dispatch": 152,
+        "extract_return | stack_core.py:153/deferred > lift64.py:47/inverse12": 266,
+        "extract_return | s1_dual.py:144/finish > lift64.py:47/inverse12": 38,
+        "extract_return | return_pass.py:84/stream > inverse20.py:69/dispatch": 114
+      },
+      "reduced17": {
+        "terminal | inverse20.py:64/dispatch > reduced17.py:105/deferred17": 34,
+        "terminal_return | endnode.py:283/reverse > terminal67.py:138/invert_and_hold": 17,
+        "terminal_return | endnode.py:315/reverse > terminal67.py:138/invert_and_hold": 17
+      }
+    },
+    "counts": {
+      "fresh17": 10,
+      "narrow19": 195,
+      "reduced17": 4
+    },
+    "narrow": {
+      "npclose.py": 41,
+      "return_pass.py": 22,
+      "lift64.py": 46,
+      "last_return_retained_norm.py": 8,
+      "phase6.py": 15,
+      "nested_norm_inverse.py": 63
+    },
+    "billing": {
+      "extract | polarized_gf16_kernels.py:1603/inverse_twelve_deferred_57 > inverse17.py:77/fresh17 > lowspace_field.py:40/inverse_three": 9,
+      "extract | lift64.py:47/inverse12 > kernel19.py:50/narrow19 > lowspace_field.py:40/inverse_three": 90,
+      "terminal | reduced17.py:105/deferred17 > reduced17.py:83/reduced17 > lowspace_field.py:40/inverse_three": 6,
+      "converter | inverse17.py:112/fresh57 > inverse17.py:77/fresh17 > lowspace_field.py:40/inverse_three": 3,
+      "converter | inverse20.py:69/dispatch > kernel19.py:50/narrow19 > lowspace_field.py:40/inverse_three": 72,
+      "converter_return | inverse20.py:69/dispatch > kernel19.py:50/narrow19 > lowspace_field.py:40/inverse_three": 144,
+      "converter_return | r2_early.py:136/sequential > npclose.py:82/_body > scalar_inverse_phase.py:144/phase_inverse_six": 32,
+      "converter_return | inverse17.py:112/fresh57 > inverse17.py:77/fresh17 > lowspace_field.py:40/inverse_three": 3,
+      "converter_return | phase6.py:67/phase > kernel19.py:49/narrow19 > lowspace_field.py:40/inverse_three": 3,
+      "converter_return | return_pass.py:153/restore > return_pass.py:115/stream > scalar_inverse_phase.py:144/phase_inverse_six": 64,
+      "converter_return | multi_qphase.py:55/emit > quotient_phase62.py:53/phase_inverse_trace_twelve > phase17_component.py:54/phase_trace_quotient_six": 17,
+      "synthesis_return | inverse20.py:69/dispatch > kernel19.py:50/narrow19 > lowspace_field.py:40/inverse_three": 99,
+      "synthesis_return | npclose.py:109/emit_closing > npclose.py:82/_body > scalar_inverse_phase.py:144/phase_inverse_six": 132,
+      "terminal_return | polarized_gf16_kernels.py:1829/dependent_opt_w3 > inverse17.py:77/fresh17 > lowspace_field.py:40/inverse_three": 3,
+      "terminal_return | terminal67.py:138/invert_and_hold > reduced17.py:83/reduced17 > lowspace_field.py:40/inverse_three": 6,
+      "terminal_return | endnode.py:299/reverse > terminal67.py:219/release > scalar_inverse_phase.py:144/phase_inverse_six": 4,
+      "terminal_return | endnode.py:318/reverse > terminal67.py:219/release > scalar_inverse_phase.py:144/phase_inverse_six": 4,
+      "terminal_return | polarized_gf16_kernels.py:1773/divide_opt_retained > inverse17.py:77/fresh17 > lowspace_field.py:40/inverse_three": 3,
+      "extract_return | phase6.py:67/phase > kernel19.py:49/narrow19 > lowspace_field.py:40/inverse_three": 42,
+      "extract_return | inverse20.py:69/dispatch > kernel19.py:50/narrow19 > lowspace_field.py:40/inverse_three": 63,
+      "extract_return | return_pass.py:157/restore > s1_dual.py:180/finish > scalar_inverse_phase.py:144/phase_inverse_six": 4,
+      "extract_return | carry_flip.py:42/reverse > s1_dual.py:180/finish > scalar_inverse_phase.py:144/phase_inverse_six": 36,
+      "extract_return | lift64.py:47/inverse12 > kernel19.py:50/narrow19 > lowspace_field.py:40/inverse_three": 45,
+      "extract_return | return_pass.py:129/affine > return_pass.py:115/stream > scalar_inverse_phase.py:144/phase_inverse_six": 24,
+      "extract_return | polarized_gf16_kernels.py:1603/inverse_twelve_deferred_57 > inverse17.py:77/fresh17 > lowspace_field.py:40/inverse_three": 9,
+      "extract_return | multi_qphase.py:55/emit > quotient_phase62.py:53/phase_inverse_trace_twelve > phase17_component.py:54/phase_trace_quotient_six": 51
+    }
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "new_score": null,
+    "full_T": null,
+    "full_Q": null,
+    "official_run": false,
+    "upload": false,
+    "scope": "Only call contexts, with no inferred availability of a second norm. The hook into inv3 and matching return masks must be checked before combining."
+  }
+}

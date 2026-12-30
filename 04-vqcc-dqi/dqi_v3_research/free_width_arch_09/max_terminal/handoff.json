@@ -1,0 +1,81 @@
+{
+  "track": "max_terminal",
+  "source_call": "python -I -B ..\\guard.py check.py",
+  "scope": "Words only, S -> true reversed odd blocks -> monic w,p -> w,Y -> tape and S.",
+  "verified": {
+    "rows": 103078,
+    "failures": 0,
+    "physical_words": 70,
+    "terminal": "C=(Z^2+R^2/z)/w, Y=C p mod w, inverse p=w' Y mod w",
+    "scan": "D(x)=x^35 w(1/x), K(x)=x Y(1/x) when D(x)=0 and x!=0",
+    "matches_lookahead": true,
+    "stress": {
+      "fixed_root": {
+        "legal_t": 4093,
+        "root": 1,
+        "pole": 4047,
+        "signed_exponents_through_depth": [
+          25,
+          241,
+          1137,
+          2817,
+          3969,
+          4095
+        ],
+        "adjacent_missing_after_denominator": [
+          1365,
+          1366
+        ],
+        "excluded_boolean_degree_at_most": 4
+      },
+      "single_location_walk": 4095,
+      "four_units_c": 2,
+      "legal_split_t": 2046,
+      "excluded_double_root_t": 4046,
+      "min_laurent_span_with_zero": 2045,
+      "failures": 0
+    },
+    "weighted_physical_sha256": "4404b910a55ac5b3ab0f61e768fd7b6bcd3c51ca532fb5c91ff72ae7a7a0396e"
+  },
+  "projected": {
+    "terminal_only": true,
+    "directions": "one clean exchange, same on return",
+    "rank_model": "balanced monic shear triangles, full interpolation, no HMR discount",
+    "products_by_part": {
+      "six_steps_compute_and_clean": 4200,
+      "padding_R_compute_and_clean": 700,
+      "high_C_solve_and_clean": 282,
+      "apply_pC": 473,
+      "erase_with_derivative": 488
+    },
+    "triangular_products": {
+      "33": 135,
+      "34": 141
+    },
+    "GF4096_products_each": 6143,
+    "T_if_42_per_product_each": 258006,
+    "direct_schedule_extra_words": 207,
+    "direct_schedule_data_words": 277,
+    "direct_schedule_data_qubits_before_local_ancillas": 3324,
+    "complete_T": null,
+    "peak_Q": null,
+    "HMR": null,
+    "new_score": null,
+    "build": false,
+    "net_saving": null,
+    "missing": [
+      "coherent reversed block routing and tape extraction",
+      "gate lowering for every block length",
+      "narrow reversible weighted step, controls, HMR, width and phase",
+      "Chien remap and complete gate ledger"
+    ]
+  },
+  "missing": [
+    "coherent reversed block routing and tape extraction",
+    "gate lowering for every block length",
+    "narrow reversible weighted step, controls, HMR, width and phase",
+    "Chien remap and complete gate ledger"
+  ],
+  "build": false,
+  "net_saving": null
+}

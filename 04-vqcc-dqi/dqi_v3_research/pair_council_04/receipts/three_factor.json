@@ -1,0 +1,125 @@
+{
+  "VERIFIED": {
+    "scope": "Exact F_3 only from 3 coefficients. Last 32 pairs are packed. 3 low moments and 687 packed bits idle.",
+    "weighted": 102400,
+    "same_directed": 40,
+    "additional_directed": 16381,
+    "rows": 118821,
+    "x_sha256": "a60061efcd5e675b2f611cc5220d5046c092a5b71a40f70853d93dacd94f6d4a",
+    "forward": {
+      "Q": 876,
+      "base": 759,
+      "T": 854,
+      "ops": {
+        "CX": 85213,
+        "CCX": 830,
+        "HMR": 246,
+        "Z_IF": 272,
+        "CZ_IF": 3522,
+        "X": 100,
+        "CSWAP": 24,
+        "SWAP": 36
+      },
+      "stages": [
+        {
+          "stage": "depress",
+          "T": 42,
+          "HMR": 0,
+          "live_after": 771
+        },
+        {
+          "stage": "Artin-Schreier",
+          "T": 201,
+          "HMR": 60,
+          "live_after": 783
+        },
+        {
+          "stage": "retained cube and quotient",
+          "T": 273,
+          "HMR": 6,
+          "live_after": 873
+        },
+        {
+          "stage": "maximum",
+          "T": 128,
+          "HMR": 0,
+          "live_after": 873
+        },
+        {
+          "stage": "cleanup",
+          "T": 168,
+          "HMR": 168,
+          "live_after": 771
+        },
+        {
+          "stage": "finish",
+          "T": 42,
+          "HMR": 12,
+          "live_after": 759
+        }
+      ],
+      "ledger_sha256": "e53a909a66c225b05a7a02b2e2c45d5735aef49bfa6406e4bd8a61d4499b4af2",
+      "HMR_unpaid": 0
+    },
+    "reverse": {
+      "Q": 876,
+      "base": 759,
+      "T": 896,
+      "ops": {
+        "CX": 80941,
+        "CCX": 872,
+        "HMR": 234,
+        "Z_IF": 272,
+        "CZ_IF": 3260,
+        "X": 100,
+        "CSWAP": 24,
+        "SWAP": 24
+      },
+      "stages": [
+        {
+          "stage": "recover depressed coefficients",
+          "T": 84,
+          "HMR": 0,
+          "live_after": 771
+        },
+        {
+          "stage": "Artin-Schreier",
+          "T": 201,
+          "HMR": 60,
+          "live_after": 783
+        },
+        {
+          "stage": "retained cube and quotient",
+          "T": 273,
+          "HMR": 6,
+          "live_after": 873
+        },
+        {
+          "stage": "maximum",
+          "T": 128,
+          "HMR": 0,
+          "live_after": 873
+        },
+        {
+          "stage": "cleanup",
+          "T": 168,
+          "HMR": 168,
+          "live_after": 771
+        },
+        {
+          "stage": "finish",
+          "T": 42,
+          "HMR": 0,
+          "live_after": 759
+        }
+      ],
+      "ledger_sha256": "caf3c42ff7acbdddedd6e83f3a52b8eafa8ace6c0cdbb2c27c22466c20e68c33",
+      "HMR_unpaid": 0
+    },
+    "T_both": 1750,
+    "peak_Q": 876,
+    "weighted_HMR_coefficients": 49152000,
+    "value_or_reset_errors": 0,
+    "unpaid_HMR": 0
+  }
+}

@@ -1,0 +1,23 @@
+11_127_35_B14m20_I 1.12 208904192 SNAP schur_dp_fixed_I 255.8237054669007 61.774848932481305
+11_127_35_B14m20_I 3.77 208904192 H1 {'warm': 255.82370546690137, 'solve_one_unlocked': 21.232357835586374, 'locked': 45.47191874694619, 'polish': 40.83980015267441, 'absorbed': 37.859722629880025}
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\strike.py", line 173, in <module>
+    trial(name,title,sh);gc.collect()
+    ~~~~~^^^^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\strike.py", line 147, in trial
+    log('FIT',fit1)
+    ~~~^^^^^^^^^^^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\strike.py", line 115, in log
+    def log(*a):print(key,round(time.monotonic()-start,2),g.peak_rss_bytes(),*a,flush=True)
+                                                          ~~~~~~~~~~~~~~~~^^
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\guard143.py", line 83, in peak_rss_bytes
+    assert val <= 240_000_000, f"Peak RSS {val} exceeded 240 MB hard limit!"
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: Peak RSS 248000512 exceeded 240 MB hard limit!
+Exception ignored in atexit callback <function peak at 0x0000020DDAB674C0>:
+Traceback (most recent call last):
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\common150.py", line 15, in peak
+    print(json.dumps(dict(pid=os.getpid(),argv=sys.argv,peak_rss_bytes=g.peak_rss_bytes())),file=f)
+  File "D:\tri-model-blitz\04-google-quantum-vqcc\sota_strike\chem_v10_158_cpu_waterfill_interleaved_planted_sub225m\guard143.py", line 83, in peak_rss_bytes
+    assert val <= 240_000_000, f"Peak RSS {val} exceeded 240 MB hard limit!"
+AssertionError: Peak RSS 248000512 exceeded 240 MB hard limit!

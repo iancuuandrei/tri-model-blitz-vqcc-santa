@@ -1,0 +1,1155 @@
+{
+  "VERIFIED": {
+    "scope": "Două rânduri E pe porți, separat pentru fiecare m impar de la 9 la 33. Control comun furnizat level>=m+2, 71 de cuvinte și pachet c/A0 la intrare. Ieșire D_(m+2), D_(m+1), pachet c/D0. Identitate la c=0.",
+    "script_sha256": "11745ebb5afe2397ac10a84d13a235206af79ebcfec113a841a13647d88346d1",
+    "tape_sha256": "4287662131e3d3ee235fc92cbe21abce321950db447ee554f4bd4d903ec979f8",
+    "comparison": "free_width_arch_06/receipts/recent.json, rows_E. I/O and control SHA-256 matched.",
+    "harness_T": {
+      "forward": 69,
+      "reverse": 39
+    },
+    "costs": "Inside excludes only harness. Op counts, HMR checks and forward_T/return_T include harness.",
+    "signs_between_rows": {
+      "forward": 24,
+      "reverse": 0
+    },
+    "packet_pins": [
+      853,
+      864
+    ],
+    "packet_tests": {
+      "3": {
+        "rows": 16,
+        "forward_T": 4,
+        "return_T": 0,
+        "peak_Q": 869,
+        "HMR_forward": 0,
+        "HMR_return": 4,
+        "sign_lane_pairs": 64,
+        "forward_ops": {
+          "CCX": 4,
+          "CX": 15
+        },
+        "return_ops": {
+          "CX": 15,
+          "HMR": 4,
+          "CZ_IF": 4
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      },
+      "12": {
+        "rows": 8192,
+        "forward_T": 67,
+        "return_T": 37,
+        "peak_Q": 884,
+        "HMR_forward": 19,
+        "HMR_return": 31,
+        "sign_lane_pairs": 409600,
+        "forward_ops": {
+          "CX": 2005,
+          "CCX": 67,
+          "HMR": 19,
+          "CZ_IF": 94,
+          "Z_IF": 69
+        },
+        "return_ops": {
+          "CX": 1927,
+          "CCX": 37,
+          "HMR": 31,
+          "CZ_IF": 154,
+          "Z_IF": 39
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0
+      }
+    },
+    "measurements": {
+      "sites": 13,
+      "rows_per_site": 103078,
+      "forward_inside_T": 38428,
+      "return_inside_T": 38428,
+      "both_inside_T": 76856,
+      "prior_both_inside_T": 80028,
+      "local_reduction_T": 3172,
+      "peak_Q": 889,
+      "sign_lane_pairs": 774528092,
+      "HMR_both": 7514,
+      "failed_values": 0,
+      "failed_phases": 0,
+      "unclean_scratch": 0
+    },
+    "sites": {
+      "9": {
+        "rows": 103078,
+        "forward_T": 2017,
+        "return_T": 1987,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 76605,
+          "CCX": 2017,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 76549,
+          "CCX": 1987,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 9,
+        "active": 102167,
+        "off": 911,
+        "active_cohorts": {
+          "weighted": 102131,
+          "historical": 14,
+          "directed": 22
+        },
+        "packet_sha": [
+          "855ef059a8ec69a8db0867e246e78808dcc3af9808006794ee8483e1aff542b9",
+          "065c294441e59c48fff791c4d6c5acd2319df4f1299048ab92146e2b2fad5d93",
+          "ded0ade167e253cd85db7c3bc8409f13257f0ca1185c58aa5daa8fdf0f6d350e"
+        ],
+        "mid_E_sha": "8c1c5af24d4b4391f25bca1029ade199043dc8371f2c335f91cd198e9c9f3303",
+        "input_hash": "571f47400266fe4ba5109bb0525e9021d1a7382a193f27acd338d05cb0464edc",
+        "output_hash": "72c8e17c98574e216f51ebbf124227c20d5f2e64eac0d336be92cf1d69189173",
+        "control_sha": "caad9f06f4a777319c0cbcc7e2da7517b19b49bc78bf6e9d65a9e39b924683de",
+        "inside_fwd": 1948,
+        "inside_back": 1948,
+        "prior_inside": [
+          2058,
+          2082
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 588,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 630,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 630,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 588,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "11": {
+        "rows": 103078,
+        "forward_T": 2185,
+        "return_T": 2155,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 86861,
+          "CCX": 2185,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 86805,
+          "CCX": 2155,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 11,
+        "active": 102104,
+        "off": 974,
+        "active_cohorts": {
+          "weighted": 102072,
+          "historical": 14,
+          "directed": 18
+        },
+        "packet_sha": [
+          "443439e05b279dce7fd4eec91e6f313d6f70373f5d1ce92d07fe3a6b3eaac0a1",
+          "ae7a7090f4c53495c1ca3ce6a2d0d1730b8baa02b56cfa9559da327cd7b697bc",
+          "2bd4ae0625985023dc273814e6da6ef731ff60a96e124bbb3579a5a1d9a887bf"
+        ],
+        "mid_E_sha": "fc753ba79ce40141fdbe6379af70ac160d6680b206368726d983ff9210cf32ca",
+        "input_hash": "593c644c83a2452bb91be2159b2744ad99101a6773636849d77254745d75ef3a",
+        "output_hash": "c1c4e72a7c80064f141cc1a8cdcb4ef5f408d00ba4b73e2ebd79f5422a9bf6f9",
+        "control_sha": "8031b34ff10a7361c4566af22de8ad97292a2618a72ac514f82b8db6e9ee4548",
+        "inside_fwd": 2116,
+        "inside_back": 2116,
+        "prior_inside": [
+          2226,
+          2250
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 672,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 714,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 714,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 672,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "13": {
+        "rows": 103078,
+        "forward_T": 2353,
+        "return_T": 2323,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 98933,
+          "CCX": 2353,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 98877,
+          "CCX": 2323,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 13,
+        "active": 102058,
+        "off": 1020,
+        "active_cohorts": {
+          "weighted": 102028,
+          "historical": 14,
+          "directed": 16
+        },
+        "packet_sha": [
+          "88488d4e6527ef82f77905c0c412f6f0a08a2c3772fb49f9d661e70677cb30a7",
+          "397bdf39fb3133f7f52a948171e0863a9d3508751344129ec4e85950fc1b6af8",
+          "bf590411236a1d70b51053296d451d7bbe189d4c08302df412db7a26adb8cbb1"
+        ],
+        "mid_E_sha": "0caecc7f6b4db2e272237b85a165025b4a8f2e3a7443d23157b1f5ae8f18fff4",
+        "input_hash": "68ae8c57d0b06ff32dddf41787ada9f0cae0f8fbc076bbf0b9e624a7bf6833b0",
+        "output_hash": "2155d5e73ebc488c5442fb57a1c051670765de6bf14941157d473283844b8770",
+        "control_sha": "c7c6caea20f1cec52b0a0d41445d9ac49a7f29dc7a7cadd14e661dbcbc73bd3c",
+        "inside_fwd": 2284,
+        "inside_back": 2284,
+        "prior_inside": [
+          2394,
+          2418
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 756,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 798,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 798,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 756,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "15": {
+        "rows": 103078,
+        "forward_T": 2521,
+        "return_T": 2491,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 108292,
+          "CCX": 2521,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 108236,
+          "CCX": 2491,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 15,
+        "active": 101995,
+        "off": 1083,
+        "active_cohorts": {
+          "weighted": 101971,
+          "historical": 14,
+          "directed": 10
+        },
+        "packet_sha": [
+          "6f7aa000c14c88bb5f812009236197d28d87bf0e167b7c4294a353d9c62c5775",
+          "8d84abd9364c34ab756736ca8dd3d94ccaf9ec0696a139ecc601aaf4b02eeb06",
+          "a33e78cba57bb5e217c87732febe928a83eb054d337f57449d2ef2c938663880"
+        ],
+        "mid_E_sha": "f44e5003f8a2772c624bbdb155cea26b756b60ba73f3b0f812ee5ddee733efa6",
+        "input_hash": "56ecd6fdb64c3dbc3b9b83766267ce72c10821a48ea6dd4085d7ddcde944ffbf",
+        "output_hash": "06da1b8cacdc42d339fc538516cc964f6d3c4537b056a9daf233bb12670d554a",
+        "control_sha": "924f684736e6cf08c69610bf198a0ddb67e7137686cdc8ea0cc24bd17781abf2",
+        "inside_fwd": 2452,
+        "inside_back": 2452,
+        "prior_inside": [
+          2562,
+          2586
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 840,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 882,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 882,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 840,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "17": {
+        "rows": 103078,
+        "forward_T": 2689,
+        "return_T": 2659,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 122496,
+          "CCX": 2689,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 122440,
+          "CCX": 2659,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 17,
+        "active": 101932,
+        "off": 1146,
+        "active_cohorts": {
+          "weighted": 101914,
+          "historical": 14,
+          "directed": 4
+        },
+        "packet_sha": [
+          "9391471a6b81d86fb2cdaf08f098aad30e9b1733deb920cc2449f1125fb08c24",
+          "3a56448773bb8f79d98cf7241012f39ef41a86f4fe1c3ebef370772754f8a50f",
+          "35b823032c607fd33faee6e27c98443794feaa848e0bdf2b144cd7d4e7542582"
+        ],
+        "mid_E_sha": "01646e36253a1ff37ec6ded7aea1a5b469cd5609a35c32300e02fedc240ed37a",
+        "input_hash": "9aed949fc8f41cab480bb4c206bb778f7903ef8b828132d26776a0012ac7aa9e",
+        "output_hash": "3f8893eb140d97146e435ac9b162583b899297c4df267729a6f7a95deb2bffbf",
+        "control_sha": "7a9830235609ca2212d2c268bfe42b614963505f1bac98b078ceab2036908d10",
+        "inside_fwd": 2620,
+        "inside_back": 2620,
+        "prior_inside": [
+          2730,
+          2754
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 924,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 966,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 966,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 924,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "19": {
+        "rows": 103078,
+        "forward_T": 2857,
+        "return_T": 2827,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 136250,
+          "CCX": 2857,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 136194,
+          "CCX": 2827,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 19,
+        "active": 101880,
+        "off": 1198,
+        "active_cohorts": {
+          "weighted": 101864,
+          "historical": 14,
+          "directed": 2
+        },
+        "packet_sha": [
+          "434046179989f2ed4aa92c542ff963ecc987687f3e747cc3d7cf9d8b74bb2f23",
+          "515d7f12e1d28ff787bcd5de1823fa8f90c5f5fae48fae31a91013926356905c",
+          "1310c687825bce394a3be4927f1bebea7837e1ad7f6cec24965a0743b4f99c84"
+        ],
+        "mid_E_sha": "cded2beb50b9571e786779ca258122b0ed3866a906b9e1d7d2b8b9897505ae00",
+        "input_hash": "7258305072354ed5fae9039e173d819dd4639e5f7e696531f80241e03e525a6b",
+        "output_hash": "a3797ef04141d9be56c5d23193a165ad1f75e3d172e3fb53b6e8eb8a43151131",
+        "control_sha": "f4d06130c3111b7d12f4ad17e7aa1642062d99950b03a47786e3e9035ebf83a3",
+        "inside_fwd": 2788,
+        "inside_back": 2788,
+        "prior_inside": [
+          2898,
+          2922
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 1008,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 1050,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 1050,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 1008,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "21": {
+        "rows": 103078,
+        "forward_T": 3025,
+        "return_T": 2995,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 151674,
+          "CCX": 3025,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 151618,
+          "CCX": 2995,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 21,
+        "active": 101765,
+        "off": 1313,
+        "active_cohorts": {
+          "weighted": 101751,
+          "historical": 14,
+          "directed": 0
+        },
+        "packet_sha": [
+          "b3880ab3cf73ddf40cc3f3f699e3e352e4c53d7d6e471f40385e87f23837e984",
+          "01765a09e95aa4c713424657370604ce045298c1cab1b3f2c41ad55c2aac3def",
+          "fa28baa9b4a247d1c191e902c048904de99ff422f05de0c8e999f4a319cca35d"
+        ],
+        "mid_E_sha": "5922997be65a28aa95c59ec18eadbfd88eb2f0194bdd84aa95568b18e5575698",
+        "input_hash": "e25100b9306507c25abfea7db365ae332acf6010155aecb3281eb37026e99a76",
+        "output_hash": "18f28c55f1d3bfa050ef65b726a7fcabb8fa9d3c43cc9601b0323a4f07db2d6a",
+        "control_sha": "c083710e351cf7a5be4610ba6044deeabd5de2d7f36dc2418ef29e8b896fef35",
+        "inside_fwd": 2956,
+        "inside_back": 2956,
+        "prior_inside": [
+          3066,
+          3090
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 1092,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 1134,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 1134,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 1092,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "23": {
+        "rows": 103078,
+        "forward_T": 3193,
+        "return_T": 3163,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 165482,
+          "CCX": 3193,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 165426,
+          "CCX": 3163,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 23,
+        "active": 101272,
+        "off": 1806,
+        "active_cohorts": {
+          "weighted": 101258,
+          "historical": 14,
+          "directed": 0
+        },
+        "packet_sha": [
+          "ed7814d38363ecbdb3aaa549033941ab2e229583dd5a99af4ea250143b31bb53",
+          "c2a9c4b1adb935e0c075722c6da8ee5105eb53865aee349533827dc4354abdd1",
+          "eaebbd78d8a4750cf0146f2af5254b9ae3be7b7f5162eee741ee3c828f3e45bf"
+        ],
+        "mid_E_sha": "88c49d2b043899ae2c40282574ab68dce5bd5f665a1b6e84dd4958a583877656",
+        "input_hash": "60a90f873359e96bcb02f99532c9aa98531c66220cbd764cf215c0cdb4ac62bb",
+        "output_hash": "012ba63492f67021ef1a256cfbfd544234ef1ae8a8471bc58d2dfed0058e4700",
+        "control_sha": "cd31aa1307cfe2cad7c39dbca0ba784b504465129c8aec7316de8adc30509fd3",
+        "inside_fwd": 3124,
+        "inside_back": 3124,
+        "prior_inside": [
+          3234,
+          3258
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 1176,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 1218,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 1218,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 1176,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "25": {
+        "rows": 103078,
+        "forward_T": 3361,
+        "return_T": 3331,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 183059,
+          "CCX": 3361,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 183003,
+          "CCX": 3331,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 25,
+        "active": 98625,
+        "off": 4453,
+        "active_cohorts": {
+          "weighted": 98611,
+          "historical": 14,
+          "directed": 0
+        },
+        "packet_sha": [
+          "247f2282b233b83ac4c257a4f116148b4f5b75ec9162bfb9881161a9b8eda6bd",
+          "0b065176b517dfcc520e6f8b954588db2d7022860f207fa562e9561b247f5131",
+          "aa59ecc9ac85a1f343564dbc6bb5d840d9e6a9d983189d4f7b86dc12694ab848"
+        ],
+        "mid_E_sha": "bdab7e630d5f8f370bccc9b2469244716937164c8b477ed7a22655b5bdb8433c",
+        "input_hash": "67d39482dd69ccf349f1ee21b48e3c979f1118b2c01d614c79cc0284a70f04dc",
+        "output_hash": "1d1100200770ecd6b4edeb016b61eb546678ac11291d6dac9254edf21f754dce",
+        "control_sha": "9b5498769751d88f8f4e227ac996381d946e421be91aaf4957713426bb44c353",
+        "inside_fwd": 3292,
+        "inside_back": 3292,
+        "prior_inside": [
+          3402,
+          3426
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 1260,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 1302,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 1302,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 1260,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "27": {
+        "rows": 103078,
+        "forward_T": 3529,
+        "return_T": 3499,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 199618,
+          "CCX": 3529,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 199562,
+          "CCX": 3499,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 27,
+        "active": 88732,
+        "off": 14346,
+        "active_cohorts": {
+          "weighted": 88719,
+          "historical": 13,
+          "directed": 0
+        },
+        "packet_sha": [
+          "be691a090092958ba88d164702f54caee1f5fcb6eb858f22510041d36881931e",
+          "8ba34683ccf8fb95a333d97ca9e0c98bfdfb6f5de8e3238b05fd05da7f84d94c",
+          "17f1b66fdf22d0e155516bdf70e0d4619b67f0183989cf3224842b7920bc4c1a"
+        ],
+        "mid_E_sha": "b0df53f7cef50586706b8b751924f246739fe052c5b4cf40b3d10cd05cb801ec",
+        "input_hash": "abcc7faa0cb4cbb298828c82cf6f2c5b1c73b51bc13c7b93c9a988f0f1c38d3b",
+        "output_hash": "916335a915b92a6db9a78d43212f2c738a6bcae4af1e2b3e5eb54894d66721ba",
+        "control_sha": "020ebd2cc4a147b5f5c953a311fc3cc7f9f2dd6e422f4e76d4585b9c40d42017",
+        "inside_fwd": 3460,
+        "inside_back": 3460,
+        "prior_inside": [
+          3570,
+          3594
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 1344,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 1386,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 1386,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 1344,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "29": {
+        "rows": 103078,
+        "forward_T": 3697,
+        "return_T": 3667,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 218257,
+          "CCX": 3697,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 218201,
+          "CCX": 3667,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 29,
+        "active": 64293,
+        "off": 38785,
+        "active_cohorts": {
+          "weighted": 64283,
+          "historical": 10,
+          "directed": 0
+        },
+        "packet_sha": [
+          "4530da6a5f99c760590d7e44df7ba5fe1ad719c63d033838f68f4d936007c1f4",
+          "6f8e2819b9aa181b4a1d3b75e938328e03c1dd2ae6cffb1435e5d0a29ebca639",
+          "c7142f7a03079091d4fa3b97401f829b1eda980ed5a833d4674e629030d580bf"
+        ],
+        "mid_E_sha": "44412dff8cd02f11f22b15708b65b9313b2f77b7711c2b4fbd1b99f60277787b",
+        "input_hash": "ea66681e379cbbc0d750018cd892cced5c9ee40fbbc6e60c8c2ac5b23922c9d2",
+        "output_hash": "73517e36e6f31a6c0610be9354a9cba9c048d6f92c89cf4e10aa88cca5f75e67",
+        "control_sha": "8e44855c07250ba4f9d8daef88f3766dc0e1366c26c20cb1d81fcf6d2153f3ef",
+        "inside_fwd": 3628,
+        "inside_back": 3628,
+        "prior_inside": [
+          3738,
+          3762
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 1428,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 1470,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 1470,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 1428,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "31": {
+        "rows": 103078,
+        "forward_T": 3865,
+        "return_T": 3835,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 229674,
+          "CCX": 3865,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 229618,
+          "CCX": 3835,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 31,
+        "active": 27899,
+        "off": 75179,
+        "active_cohorts": {
+          "weighted": 27894,
+          "historical": 5,
+          "directed": 0
+        },
+        "packet_sha": [
+          "630d44a63a34484b9f86a59bb1f99e7b27b58ab03f53630bbb6913854732ad88",
+          "6b2570f23f755451d6fe3b1fffb9487744134d2220751531833e995436ab9a36",
+          "42b316160113a27ac668b7867f0f4357de6aa8f2c24a6a2e7aba99dc5f763edd"
+        ],
+        "mid_E_sha": "938cc5924734798d8952269ccdf33b1e333f354a4a9fb2899a98f2203775a35d",
+        "input_hash": "6324dee6dd89c49d867a7388e0cf08401d14f70ef224ceb5ad226543d2518121",
+        "output_hash": "d9516fc6a499ddb0e51f4997694624abfa280d3ac05b12ccaf39df5679a12b76",
+        "control_sha": "43b8a6a2b94add87517a96bdbe44e4a7e72b31e686d5a6e2a7498c7a842ecdd3",
+        "inside_fwd": 3796,
+        "inside_back": 3796,
+        "prior_inside": [
+          3906,
+          3930
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 1512,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 1554,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 1554,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 1512,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      },
+      "33": {
+        "rows": 103078,
+        "forward_T": 4033,
+        "return_T": 4003,
+        "peak_Q": 889,
+        "HMR_forward": 289,
+        "HMR_return": 289,
+        "sign_lane_pairs": 59579084,
+        "forward_ops": {
+          "CX": 248260,
+          "CCX": 4033,
+          "X": 22,
+          "HMR": 289,
+          "CZ_IF": 5347,
+          "Z_IF": 291,
+          "SWAP": 72
+        },
+        "return_ops": {
+          "CX": 248204,
+          "CCX": 4003,
+          "X": 16,
+          "HMR": 289,
+          "CZ_IF": 5383,
+          "Z_IF": 261,
+          "SWAP": 48
+        },
+        "failed_values": 0,
+        "failed_phases": 0,
+        "unclean_scratch": 0,
+        "m": 33,
+        "active": 2794,
+        "off": 100284,
+        "active_cohorts": {
+          "weighted": 2794,
+          "historical": 0,
+          "directed": 0
+        },
+        "packet_sha": [
+          "9fc7fc006bed3ff35683bb93e64ffbf6ccb7b92ffa198f45ea8a369e34375259",
+          "cb4a78df5be766f7a16ced4a20cdd22cd33c996fefb59bafa1fe9749e110b12b",
+          "aaa380ea1b047ca8953ac0f8f21a2f7420571dfbce9f14b4157d6eec1014a778"
+        ],
+        "mid_E_sha": "2c18a8e2d0d25a40e834d77785cc32ef70f566a18c4df430a92d80889d83a463",
+        "input_hash": "07b8eebb9337755c2811066360a5d5e0aa7f9ded32c26aad08cf3021c8931d29",
+        "output_hash": "eaa0d87bb107494c2462e010a712a241f03b2cdd18a338241ec3be1bd3e885d2",
+        "control_sha": "7d99b5b69c649e577a6e5687bd968e8035747041e71decb79272329f0b22d7b5",
+        "inside_fwd": 3964,
+        "inside_back": 3964,
+        "prior_inside": [
+          4074,
+          4098
+        ],
+        "local_reduction_T": 244,
+        "forward_parts": {
+          "first_make": 67,
+          "first_pivot": 54,
+          "first_high": 1596,
+          "diagonal": 96,
+          "carry": 168,
+          "denominator": 138,
+          "first_clear": 37,
+          "second_make": 67,
+          "second_pivot": 54,
+          "second_high": 1638,
+          "second_off": 12,
+          "second_clear": 37
+        },
+        "return_parts": {
+          "second_make": 67,
+          "second_high": 1638,
+          "second_pivot": 54,
+          "second_clear": 37,
+          "first_make": 67,
+          "denominator": 150,
+          "carry": 168,
+          "diagonal": 96,
+          "first_high": 1596,
+          "first_pivot": 54,
+          "first_clear": 37
+        }
+      }
+    }
+  },
+  "PROJECTED": {
+    "build": false,
+    "net_saving": null,
+    "full_T": null,
+    "full_Q": null,
+    "new_score": null,
+    "regular_subtotal_before_T": 148858,
+    "regular_subtotal_after_T": 145686,
+    "condition": "Se înlocuiesc exact cele 13 perechi locale ale traseului regulat, o dată fiecare.",
+    "missing": [
+      "Proiecția și schimbările B/R",
+      "Controalele calculate coerent, salturile și rutarea",
+      "Conectarea segmentelor, ieșirea și scorul complet"
+    ]
+  }
+}
